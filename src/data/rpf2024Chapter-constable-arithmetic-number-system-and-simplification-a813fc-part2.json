@@ -1,0 +1,1442 @@
+[
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 41 - [21 - {11 - (15 - 6 ÷ 2 × 3)}]",
+   "hi": "हल कीजिए: 41 - [21 - {11 - (15 - 6 ÷ 2 × 3)}]"
+  },
+  "options": {
+   "en": [
+    "25",
+    "20",
+    "22",
+    "27"
+   ],
+   "hi": [
+    "25",
+    "20",
+    "22",
+    "27"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 25. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 25। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: √(92 + √(60 + √(11 + √(16 + √81)))).",
+   "hi": "मान निकालिए: √(92 + √(60 + √(11 + √(16 + √81))))।"
+  },
+  "options": {
+   "en": [
+    "6",
+    "9",
+    "10",
+    "13"
+   ],
+   "hi": [
+    "6",
+    "9",
+    "10",
+    "13"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 10. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 10। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification",
+  "sourceNotes": [
+   "Tick correction: HI tick 13 wrong; value=10"
+  ]
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify: 2 3/7 + 11/35 − 3 13/15.",
+   "hi": "सरल कीजिए: 2 3/7 + 11/35 − 3 13/15।"
+  },
+  "options": {
+   "en": [
+    "−13/105",
+    "1 13/105",
+    "−1 13/105",
+    "13/105"
+   ],
+   "hi": [
+    "−13/105",
+    "1 13/105",
+    "−1 13/105",
+    "13/105"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: −1 13/105. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: −1 13/105। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify: 5 1/2 + 6 1/2 − 8 1/4 + 24 − [9 − {6 − (10 − 4 − 3)}].",
+   "hi": "सरल कीजिए: 5 1/2 + 6 1/2 − 8 1/4 + 24 − [9 − {6 − (10 − 4 − 3)}]।"
+  },
+  "options": {
+   "en": [
+    "15 1/4",
+    "12 3/4",
+    "15 3/4",
+    "12 1/4"
+   ],
+   "hi": [
+    "15 1/4",
+    "12 3/4",
+    "15 3/4",
+    "12 1/4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 15 3/4. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 15 3/4। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The smallest number which, when divided by 36 and 45 leaves remainders 8 and 17, respectively, is:",
+   "hi": "वह सबसे छोटी संख्या कौन-सी है जिसे 36 और 45 से विभाजित करने पर क्रमशः 8 और 17 शेषफल प्राप्त होते हैं?"
+  },
+  "options": {
+   "en": [
+    "152",
+    "172",
+    "163",
+    "171"
+   ],
+   "hi": [
+    "152",
+    "172",
+    "163",
+    "171"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 152. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 152। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 2 × (8 -5)}",
+   "hi": "हल कीजिए: 2 × {17 - 2 × (8 -5)}"
+  },
+  "options": {
+   "en": [
+    "21",
+    "22",
+    "26",
+    "19"
+   ],
+   "hi": [
+    "21",
+    "22",
+    "26",
+    "19"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 22. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 22। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 2 × (9 -5)}",
+   "hi": "हल कीजिए: 2 × {17 - 2 × (9 -5)}"
+  },
+  "options": {
+   "en": [
+    "18",
+    "17",
+    "22",
+    "15"
+   ],
+   "hi": [
+    "18",
+    "17",
+    "22",
+    "15"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 18. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 18। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Which of the following numbers is divisible by 11?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 11 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "715896",
+    "715876",
+    "715891",
+    "715859"
+   ],
+   "hi": [
+    "715896",
+    "715876",
+    "715891",
+    "715859"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 715891. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 715891। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: √(2 + √(39 + √(97 + √(5 + √16)))).",
+   "hi": "मान निकालिए: √(2 + √(39 + √(97 + √(5 + √16))))।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "7",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "7",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 3. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 3। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "If A = (0.125 + 0.729)/(0.25 − 0.45 + 0.81) − 0.25 + 12/20 − 6/8, then the value of A is:",
+   "hi": "यदि A = (0.125 + 0.729)/(0.25 − 0.45 + 0.81) − 0.25 + 12/20 − 6/8 है, तो A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1.4",
+    "0",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "1.4",
+    "0",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 1. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 1। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 2 × (11 -4)}",
+   "hi": "हल कीजिए: 2 × {17 - 2 × (11 -4)}"
+  },
+  "options": {
+   "en": [
+    "6",
+    "3",
+    "5",
+    "10"
+   ],
+   "hi": [
+    "6",
+    "3",
+    "5",
+    "10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 6. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 6। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 2 × (8 -6)}",
+   "hi": "हल कीजिए: 2 × {17 - 2 × (8 -6)}"
+  },
+  "options": {
+   "en": [
+    "25",
+    "23",
+    "26",
+    "30"
+   ],
+   "hi": [
+    "25",
+    "23",
+    "26",
+    "30"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 26. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 26। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "For what value of 'K' is the number 6745K2 divisible by 9?",
+   "hi": "'K' के किस मान के लिए, संख्या 6745K2, 9 से विभाज्य होगी?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 3. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 3। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of 8.15 × 0.35 − 2.36 × 0.8 + 1.07 − 0.5 × 0.8 − 2.56.",
+   "hi": "8.15 × 0.35 − 2.36 × 0.8 + 1.07 − 0.5 × 0.8 − 2.56 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "−0.4356",
+    "−0.9255",
+    "−0.2235",
+    "−0.6354"
+   ],
+   "hi": [
+    "−0.4356",
+    "−0.9255",
+    "−0.2235",
+    "−0.6354"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: −0.9255. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: −0.9255। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "If A can complete a job in 15 days and B can complete the same job in 20 days, then how many days (rounded up to the nearest two decimal places) will it take for both A and B to complete the job together?",
+   "hi": "यदि A किसी कार्य को 15 दिनों में पूरा कर सकता है और B उसी कार्य को 20 दिनों में पूरा कर सकता है, तो A और B दोनोंं को एक साथ कार्य पूरा करने में कितने दिन (दशमलव के निकटतम दो स्थानों तक पूर्णांकित) लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "9.01 days",
+    "8.57 days",
+    "6.99 days",
+    "7.25 days"
+   ],
+   "hi": [
+    "9.01 दिन",
+    "8.57 दिन",
+    "6.99 दिन",
+    "7.25 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 8.57 days. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 8.57 दिन। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "What is the greatest four digit number which when divided by 6, 20, 33 and 66, leaves 2, 16, 29 and 62 as remainders, respectively?",
+   "hi": "चार अंकों की वह सबसे बड़ी संख्या ज्ञात कीजिए जिसे 6, 20, 33 और 66 से विभाजित करने पर शेषफल के रूप में क्रमशः 2, 16, 29 और 62 प्राप्त होता है।"
+  },
+  "options": {
+   "en": [
+    "9904",
+    "9896",
+    "9236",
+    "9698"
+   ],
+   "hi": [
+    "9904",
+    "9896",
+    "9236",
+    "9698"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9896. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9896। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: √(20 + √(22 + √(2 + √(40 + √81)))).",
+   "hi": "मान निकालिए: √(20 + √(22 + √(2 + √(40 + √81))))।"
+  },
+  "options": {
+   "en": [
+    "7",
+    "9",
+    "5",
+    "6"
+   ],
+   "hi": [
+    "7",
+    "9",
+    "5",
+    "6"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 5. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 5। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification",
+  "sourceNotes": [
+   "Hindi stem tail printed in Marathi in source; Hindi stem supplied."
+  ]
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Solve: (1/10 ÷ 16/100) of 3.2/0.4 + 120 ÷ 4 of 3 × 10.",
+   "hi": "(1/10 ÷ 16/100) of 3.2/0.4 + 120 ÷ 4 of 3 × 10 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "110",
+    "100",
+    "105",
+    "90"
+   ],
+   "hi": [
+    "110",
+    "100",
+    "105",
+    "90"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 105. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 105। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 41 - [21 - {11 - (15 - 6 ÷ 2 × 2)}]",
+   "hi": "हल कीजिए: 41 - [21 - {11 - (15 - 6 ÷ 2 × 2)}]"
+  },
+  "options": {
+   "en": [
+    "17",
+    "19",
+    "24",
+    "22"
+   ],
+   "hi": [
+    "17",
+    "19",
+    "24",
+    "22"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 22. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 22। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "What is the smallest possible number which when divided by 33, 56 and 84, leaves 6, 29 and 57 as the remainders, respectively?",
+   "hi": "वह संभावित सबसे छोटी संख्या ज्ञात कीजिए जिसे 33, 56 और 84 से विभाजित करने पर क्रमशः 6, 29 और 57 शेष बचते हैं?"
+  },
+  "options": {
+   "en": [
+    "1848",
+    "1821",
+    "1892",
+    "1875"
+   ],
+   "hi": [
+    "1848",
+    "1821",
+    "1892",
+    "1875"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 1821. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 1821। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of 47 -5 ÷ 47 11 × 47 -15",
+   "hi": "47 -5 ÷ 47 11 × 47 -15 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "47 -41",
+    "47 -27",
+    "47 -31",
+    "47 -38"
+   ],
+   "hi": [
+    "47 -41",
+    "47 -27",
+    "47 -31",
+    "47 -38"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 47 -31. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 47 -31। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of A for which the number 7365A2 is divisible by 9.",
+   "hi": "A का वह मान ज्ञात करें, जिसके लिए संख्या 7365A2, 9 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 4. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 4। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify the following expression: (6.5³ − 5³)/(42.25 + 32.5 + 25).",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए: (6.5³ − 5³)/(42.25 + 32.5 + 25)।"
+  },
+  "options": {
+   "en": [
+    "1.5",
+    "0.5",
+    "3.5",
+    "2.5"
+   ],
+   "hi": [
+    "1.5",
+    "0.5",
+    "3.5",
+    "2.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 1.5. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 1.5। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification",
+  "sourceNotes": [
+   "Tick correction: EN tick 2.5 wrong; value=1.5"
+  ]
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of 0³ − 3² + (30/10)² − 7 + 0 × 1 = ______",
+   "hi": "मान ज्ञात करें: 0³ − 3² + (30/10)² − 7 + 0 × 1 = ______"
+  },
+  "options": {
+   "en": [
+    "-4",
+    "-10",
+    "-7",
+    "1"
+   ],
+   "hi": [
+    "-4",
+    "-10",
+    "-7",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: -7. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: -7। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify the expression: (0.2)³ + (0.5)³ + (0.7)³ − (4 × 0.2 × 0.5 × 0.7).",
+   "hi": "व्यंजक का सरलीकृत मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.0196",
+    "19.60",
+    "0.196",
+    "1.96"
+   ],
+   "hi": [
+    "0.0196",
+    "19.60",
+    "0.196",
+    "1.96"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 0.196. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 0.196। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "What is the greatest number which, when it divides 2987, 3755 and 4331, leaves a remainder of 11 in each case?",
+   "hi": "वह सबसे बड़ी संख्या ज्ञात कीजिए जिससे 2987, 3755 और 4331 को विभाजित करने पर प्रत्येक स्थिति में शेषफल 11 प्राप्त हो?"
+  },
+  "options": {
+   "en": [
+    "96",
+    "94",
+    "90",
+    "92"
+   ],
+   "hi": [
+    "96",
+    "94",
+    "90",
+    "92"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 96. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 96। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of K for which the five-digit number 68K52 is divisible by 13.",
+   "hi": "पाँच अंकों वाली संख्या 68K52 में K का वह मान ज्ञात कीजिए, जिसके बाद वह संख्या 13 से विभाज्य हो जाएगी।"
+  },
+  "options": {
+   "en": [
+    "9",
+    "3",
+    "8",
+    "5"
+   ],
+   "hi": [
+    "9",
+    "3",
+    "8",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Four chimes ring simultaneously at 5:30 a.m. After that, they ring at the intervals of 15 seconds, 20 seconds, 25 seconds and 30 seconds, respectively. How many times will these chimes ring together till 8:15 a.m., including at 5:30 a.m.?",
+   "hi": "चार घंटियाँ 5:30 a.m. पर एक साथ बजती हैं। उसके बाद, वे क्रमशः 15 सेकंड, 20 सेकंड, 25 सेकंड और 30 सेकंड के अंतराल पर बजती हैं। 5:30 a.m. सहित 8:15 a.m. तक ये घंटियाँ कितनी बार एक साथ बजेंगी?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "32",
+    "33",
+    "31"
+   ],
+   "hi": [
+    "34",
+    "32",
+    "33",
+    "31"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 34. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 34। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 3 × (9 -5)}",
+   "hi": "हल कीजिए: 2 × {17 - 3 × (9 -5)}"
+  },
+  "options": {
+   "en": [
+    "10",
+    "7",
+    "14",
+    "9"
+   ],
+   "hi": [
+    "10",
+    "7",
+    "14",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 10. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 10। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of (1/4)⁻² + (1/8)⁻² + (1/5)⁻².",
+   "hi": "(1/4)⁻² + (1/8)⁻² + (1/5)⁻² का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "111",
+    "101",
+    "113",
+    "105"
+   ],
+   "hi": [
+    "111",
+    "101",
+    "113",
+    "105"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 105. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 105। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of ((2023)²⁰²⁴ + (2023)²⁰²³ + 2024)/((2023)²⁰²³ + 1) is:",
+   "hi": "((2023)²⁰²⁴ + (2023)²⁰²³ + 2024)/((2023)²⁰²³ + 1) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2023",
+    "2025",
+    "2024",
+    "4047"
+   ],
+   "hi": [
+    "2023",
+    "2025",
+    "2024",
+    "4047"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 2024. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 2024। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: √(76 + √(21 + √(9 + √(40 + √81)))).",
+   "hi": "मान निकालिए: √(76 + √(21 + √(9 + √(40 + √81))))।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "9",
+    "11",
+    "12"
+   ],
+   "hi": [
+    "8",
+    "9",
+    "11",
+    "12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification",
+  "sourceNotes": [
+   "Tick correction: HI tick 12 wrong; value=9"
+  ]
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify: 6/10 − (0.6 ÷ 10/3 of 0.6 + 7 − 10 ÷ 5) − 0.3.",
+   "hi": "6/10 − (0.6 ÷ 10/3 of 0.6 + 7 − 10 ÷ 5) − 0.3 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "-5",
+    "0.6",
+    "1",
+    "0"
+   ],
+   "hi": [
+    "-5",
+    "0.6",
+    "1",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: -5. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: -5। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "If 81 : y :: y : 196, find the positive value of y.",
+   "hi": "यदि 81 : y :: y : 196 है, तो y का धनात्मक मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "132",
+    "126",
+    "134",
+    "128"
+   ],
+   "hi": [
+    "132",
+    "126",
+    "134",
+    "128"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 126. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 126। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the greatest four-digit number which is exactly divisible by 39.",
+   "hi": "चार अंकों की वह बड़ी से बड़ी संख्या ज्ञात करें, जो 39 से पूर्णतः विभाज्य हो।"
+  },
+  "options": {
+   "en": [
+    "9867",
+    "9906",
+    "9984",
+    "9945"
+   ],
+   "hi": [
+    "9867",
+    "9906",
+    "9984",
+    "9945"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9984. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9984। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The product of two numbers is 5292 and their H.C.F. is 21. The number of such pairs is:",
+   "hi": "दो संख्याओं का गुणनफल 5292 है और उनका महत्तम समापर्वतक 21 है। ऐसे युग्मों की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 2. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 2। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 41 - [21 - {11 - (16 - 4 ÷ 3 × 3)}]",
+   "hi": "हल कीजिए: 41 - [21 - {11 - (16 - 4 ÷ 3 × 3)}]"
+  },
+  "options": {
+   "en": [
+    "14",
+    "19",
+    "21",
+    "16"
+   ],
+   "hi": [
+    "14",
+    "19",
+    "21",
+    "16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 19. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 19। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 1850 - [450 - {210 - (100 - 60 - 7)}]",
+   "hi": "हल कीजिए: 1850 - [450 - {210 - (100 - 60 - 7)}]"
+  },
+  "options": {
+   "en": [
+    "1577",
+    "1507",
+    "1652",
+    "1437"
+   ],
+   "hi": [
+    "1577",
+    "1507",
+    "1652",
+    "1437"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 1577. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 1577। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the LCM of 12, 40, 50 and 78.",
+   "hi": "12, 40, 50 और 78 का LCM ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "9200",
+    "3900",
+    "7800",
+    "15600"
+   ],
+   "hi": [
+    "9200",
+    "3900",
+    "7800",
+    "15600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 7800. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 7800। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of √289 + √0.0121 − √6.25 = ______",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए: √289 + √0.0121 − √6.25 = ______"
+  },
+  "options": {
+   "en": [
+    "12.98",
+    "10.13",
+    "10.1",
+    "14.61"
+   ],
+   "hi": [
+    "12.98",
+    "10.13",
+    "10.1",
+    "14.61"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 14.61. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 14.61। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of the expression 1/0.25 + 2/0.125 + 4/0.0625 − 1/0.5 − 1/0.05 is ______.",
+   "hi": "व्यंजक 1/0.25 + 2/0.125 + 4/0.0625 − 1/0.5 − 1/0.05 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "62",
+    "64",
+    "60",
+    "68"
+   ],
+   "hi": [
+    "62",
+    "64",
+    "60",
+    "68"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 62. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 62। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of 1/0.8 + 1/0.08 + 1/0.008 + ..... up to the seventh term is ______.",
+   "hi": "1/0.8 + 1/0.08 + 1/0.008 + ... सातवें पद तक का मान ______ होगा।"
+  },
+  "options": {
+   "en": [
+    "138888.25",
+    "138888.75",
+    "1388888.75",
+    "13888888.75"
+   ],
+   "hi": [
+    "138888.25",
+    "138888.75",
+    "1388888.75",
+    "13888888.75"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 13888888.75. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 13888888.75। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ }
+]

@@ -1,0 +1,954 @@
+[
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The HCF of 36, 48 and 172 is _______.",
+   "hi": "36, 48 और 172 का महत्‍तम समापर्वतक (HCF), _______ है।"
+  },
+  "options": {
+   "en": [
+    "12",
+    "8",
+    "6",
+    "4"
+   ],
+   "hi": [
+    "12",
+    "8",
+    "6",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Which of the following numbers is divisible by 7? a) 171 b) 119 c) 701 d) 387",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 7 से विभाज्य है? a) 171 b) 119 c) 701 d) 387"
+  },
+  "options": {
+   "en": [
+    "c",
+    "a",
+    "d",
+    "b"
+   ],
+   "hi": [
+    "c",
+    "a",
+    "d",
+    "b"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, 'b' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः 'b' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find HCF of 1826 and 2486.",
+   "hi": "1826 और 2486 का महत्तम समापर्वतक (HCF) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "44",
+    "22",
+    "11",
+    "33"
+   ],
+   "hi": [
+    "44",
+    "22",
+    "11",
+    "33"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '22' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '22' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Which of the following is the greatest number which divides 1658 and 2041 leaving remainders 7 and 9, respectively?",
+   "hi": "निम्नलिखित में से वह सबसे बड़ीी संख्या कौन-सी है जिससे 1658 और 2041 को विभाजित करने पर क्रमशः 7 और 9 शेष बचता है?"
+  },
+  "options": {
+   "en": [
+    "135",
+    "235",
+    "127",
+    "129"
+   ],
+   "hi": [
+    "135",
+    "235",
+    "127",
+    "129"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '127' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '127' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "If the HCF of two numbers is 23 and their sum is 161, the possible numbers CANNOT be:",
+   "hi": "यदि दो संख्याओं का म. स. प. (HCF) 23 है और उनका योगफल 161 है, तो संभावित संख्याएँ _________ नहीं हो सकतीं।"
+  },
+  "options": {
+   "en": [
+    "(23, 138)",
+    "(69, 92)",
+    "(61, 100)",
+    "(46, 115)"
+   ],
+   "hi": [
+    "(23, 138)",
+    "(69, 92)",
+    "(61, 100)",
+    "(46, 115)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '(61, 100)' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '(61, 100)' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The number divisible by 35 is:",
+   "hi": "35 से विभाज्य संख्या ____है।"
+  },
+  "options": {
+   "en": [
+    "29300",
+    "16630",
+    "38885",
+    "34972"
+   ],
+   "hi": [
+    "29300",
+    "16630",
+    "38885",
+    "34972"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '38885' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '38885' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the greatest number which when divided by 1124 and 1868, leaves remainders 17 and 23, respectively.",
+   "hi": "वह सबसे बड़ीी संख्या ज्ञात कीजिए जिससे 1124 और 1868 को भाग देने पर क्रमशः 17 और 23 शेष बचते हैं।"
+  },
+  "options": {
+   "en": [
+    "369",
+    "41",
+    "143",
+    "82"
+   ],
+   "hi": [
+    "369",
+    "41",
+    "143",
+    "82"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '369' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '369' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the greatest number which will exactly divide 2610, 2900 and 3190.",
+   "hi": "वह सबसे बड़ीी संख्या ज्ञात कीजिए जो 2610, 2900 और 3190 को पूणतः विभाजित करेगी।"
+  },
+  "options": {
+   "en": [
+    "305",
+    "580",
+    "290",
+    "145"
+   ],
+   "hi": [
+    "305",
+    "580",
+    "290",
+    "145"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '290' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '290' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Which of the following numbers is divisible by 6?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 6 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "608",
+    "534",
+    "622",
+    "584"
+   ],
+   "hi": [
+    "608",
+    "534",
+    "622",
+    "584"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '534' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '534' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Select the least number from among the following. a) 0.8  b) 0.8̅ (0.888...)  c) 1 ÷ 0.8  d) (2/5) × 0.8",
+   "hi": "निम्नलिखित में से सबसे छोटी संख्या ज्ञात कीजिए। a) 0.8  b) 0.8̅ (0.888...)  c) 1 ÷ 0.8  d) (2/5) × 0.8"
+  },
+  "options": {
+   "en": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "hi": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, 'd)' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः 'd)' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The HCF of a and b is h. Doubling the first number doubles the HCF and tripling the second number triples the HCF. Which two of the following numbers have HCF 6h?",
+   "hi": "a और b का महत्तम समापवर्तक (HCF), h है। पहली संख्या को दोगुना करने पर HCF दोगुना हो जाता है और दूसरी संख्या को तिगुना करने पर HCF तिगुना हो जाता है। नीचे दी गई किन दो संख्याओं का HCF, 6h है?"
+  },
+  "options": {
+   "en": [
+    "2a, 2b",
+    "3a, 3b",
+    "2a, 3b",
+    "3a, 2b"
+   ],
+   "hi": [
+    "2a, 2b",
+    "3a, 3b",
+    "2a, 3b",
+    "3a, 2b"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '2a, 3b' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '2a, 3b' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The LCM of two prime numbers K and P (where K > P) is 667. Find the value of 3P + K.",
+   "hi": "दो अभाज्य संख्याओं K और P (जहां K > P) का लघुत्तम समापर्वत्य (LCM) 667 है। 3P + K का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "108",
+    "98",
+    "128",
+    "88"
+   ],
+   "hi": [
+    "108",
+    "98",
+    "128",
+    "88"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '98' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '98' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The digit in place of A that makes 25432A7 divisible by 9 is:",
+   "hi": "25432A7 को 9 से विभाज्य बनाने के लिए, A के स्थान पर आने वाला अंक_________ है।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "3",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "0",
+    "3",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "If 25% of a number is added to 78, then the result is the same number. 80% of the same number is:",
+   "hi": "यदि किसी संख्या के 25% को 78 में जोड़ाा जाता है, तो परिणामस्वरूप समान संख्या प्राप्त होती है। उस संख्या का 80% ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "113.2",
+    "103.2",
+    "53.2",
+    "83.2"
+   ],
+   "hi": [
+    "113.2",
+    "103.2",
+    "53.2",
+    "83.2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '83.2' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '83.2' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest number which when diminished by 5, is divisible by 16, 18, 24 and 26 is _____.",
+   "hi": "वह सबसे छोटी संख्या ज्ञात कीजिए जिसमें से 5 घटाने पर वह 16, 18, 24 और 26 से विभाज्य हो जाए।"
+  },
+  "options": {
+   "en": [
+    "1879",
+    "1877",
+    "1887",
+    "1872"
+   ],
+   "hi": [
+    "1879",
+    "1877",
+    "1887",
+    "1872"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '1877' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '1877' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "A seven-digit number is divisible by 77. If 91 is added to this number, the resulting number is always divisible by which of the following numbers?",
+   "hi": "सात अंकों की एक संख्या 77 से विभाज्य है। यदि इस संख्या में 91 जोड़ दिया जाए, तो परिणामी संख्या सदैव निम्नलिखित में से किस संख्या से विभाज्य होगी?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "77",
+    "91",
+    "13"
+   ],
+   "hi": [
+    "7",
+    "77",
+    "91",
+    "13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Calculate the LCM of 36/25, 42/125, 54/55.",
+   "hi": "36/25, 42/125, 54/55 का LCM ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "151 2/5",
+    "151 1/5",
+    "151 4/5",
+    "151 3/5"
+   ],
+   "hi": [
+    "151 2/5",
+    "151 1/5",
+    "151 4/5",
+    "151 3/5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '151 1/5' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '151 1/5' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "A metal cylinder of diameter 24 cm and of length 168 cm is melted to form a cuboid metal object of dimensions 9 cm × 11 cm × 1 cm. The number of cuboid metal objects thus obtained are: (Use π = ) (Use π = 22/7)",
+   "hi": "24 cm व्यास और 168 cm लंबाई वाले एक धातु के बेलन को पिघलाकर 9 cm × 11 cm × 1 cm आयामों वाली घनाभ आकार की धात्विक वस्तु बनाई जाती है। इस प्रकार बनी घनाभ आकार की धात्विक वस्तुओं की संख्या क्या है? (π = प्रयोग कीजिए) (Use π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "867",
+    "678",
+    "657",
+    "768"
+   ],
+   "hi": [
+    "867",
+    "678",
+    "657",
+    "768"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '768' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '768' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "If the 7-digit number 689K348 is divisible by 9, then the value of K is:",
+   "hi": "यदि 7 अंकों की संख्या 689K348, 9 से विभाज्य है, तो K का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "7",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "8",
+    "7",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The HCF of 36, 45 and 54 is _____.",
+   "hi": "36, 45 और 54 का महत्तम समापर्वत्य (HCF) _____ है।"
+  },
+  "options": {
+   "en": [
+    "18",
+    "12",
+    "24",
+    "9"
+   ],
+   "hi": [
+    "18",
+    "12",
+    "24",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '9' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the greatest 5-digit number that is exactly divisible by 15, 18, 21.",
+   "hi": "पाँच अंकों की वह सबसे बड़ीी संख्या ज्ञात कीजिए जो 15, 18, 21 से पूणतः विभाज्य हो।"
+  },
+  "options": {
+   "en": [
+    "99660",
+    "98910",
+    "99999",
+    "99540"
+   ],
+   "hi": [
+    "99660",
+    "98910",
+    "99999",
+    "99540"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '99540' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '99540' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "20% of a number is more than 20% of 530 by 170. The number is:",
+   "hi": "किसी संख्या का 20%, 530 के 20% से 170 अधिक है। संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1380",
+    "1480",
+    "1430",
+    "1230"
+   ],
+   "hi": [
+    "1380",
+    "1480",
+    "1430",
+    "1230"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '1380' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '1380' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the greatest number of four digits which is divisible by 10, 20, 40 and 75.",
+   "hi": "चार अंकों की सबसे बड़ीी संख्या ज्ञात करें जो 10, 20, 40 और 75 से विभाज्य हो।"
+  },
+  "options": {
+   "en": [
+    "9500",
+    "9400",
+    "9600",
+    "9999"
+   ],
+   "hi": [
+    "9500",
+    "9400",
+    "9600",
+    "9999"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '9600' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '9600' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the value of (8K^2 − 5K) for which the number 25K583 is divisible by 11.",
+   "hi": "(8K^2 ^− 5K) का वह मान ज्ञात कीजिए जिसके लिए संख्या 25K583, 11 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "48",
+    "57",
+    "52",
+    "62"
+   ],
+   "hi": [
+    "48",
+    "57",
+    "52",
+    "62"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '57' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '57' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the LCM of 0.24, 0.36 and 0.48.",
+   "hi": "0.24, 0.36 और 0.48 का लघुत्तम समापर्वत्य (LCM) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1.44",
+    "1.80",
+    "1.96",
+    "1.20"
+   ],
+   "hi": [
+    "1.44",
+    "1.80",
+    "1.96",
+    "1.20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '1.44' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '1.44' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the least number, which, when divided by 20, 25, 35 and 40 leaves remainders 14, 19, 29 and 34, respectively.",
+   "hi": "वह सबसे छोटी संख्या ज्ञात कीजिए जिसे 20, 25, 35 और 40 से भाग देने पर क्रमशः 14, 19, 29 और 34 शेषफल प्राप्त होते हैं।"
+  },
+  "options": {
+   "en": [
+    "1238",
+    "1389",
+    "1498",
+    "1394"
+   ],
+   "hi": [
+    "1238",
+    "1389",
+    "1498",
+    "1394"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '1394' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '1394' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "For what prime number p in the number 3785p so that the number is exactly divisible by 3?",
+   "hi": "संख्या 3785p में किस अभाज्य संख्या p को रखने से, संख्या 3 से पूणतः विभाज्य होगी?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "1",
+    "3",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "1",
+    "3",
+    "7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Find the LCM of 10, 7 and 4.",
+   "hi": "10, 7 और 4 का LCM ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "280",
+    "7",
+    "140",
+    "1"
+   ],
+   "hi": [
+    "280",
+    "7",
+    "140",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '140' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '140' सही है।"
+  }
+ }
+]

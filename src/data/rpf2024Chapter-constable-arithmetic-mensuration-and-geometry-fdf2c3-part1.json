@@ -1,0 +1,1702 @@
+[
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The length and breadth of a rectangle are 12 cm and 9 cm, respectively. Its perimeter will be:",
+   "hi": "एक आयत की लंबाई और चौड़ाई क्रमशः 12 cm और 9 cm है। इसका परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "42 cm",
+    "6 cm",
+    "21 cm",
+    "10.5 cm"
+   ],
+   "hi": [
+    "42 cm",
+    "6 cm",
+    "21 cm",
+    "10.5 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '42 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '42 cm' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the length, breadth and height of a room are 25 m, 15 m and 30 m, respectively, then what will be the area (in m^2) of the four walls of the room?",
+   "hi": "यदि किसी कमरे की लंबाई, चौड़ाई और ऊंचाई क्रमशः 25 m, 15 m और 30 m है, तो कमरे की चारों दीवारों का क्षेत्रफल (m^2 में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1200",
+    "1600",
+    "2000",
+    "2400"
+   ],
+   "hi": [
+    "1200",
+    "1600",
+    "2000",
+    "2400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '2400' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '2400' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 8800 cm^2. If the length of the rod is 87 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 8800 cm^2 है। यदि छड़ की लंबाई 87 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "16.09",
+    "17.93",
+    "18.84",
+    "16.24"
+   ],
+   "hi": [
+    "16.09",
+    "17.93",
+    "18.84",
+    "16.24"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '16.09' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '16.09' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the perimeter of a cuboid is 96 m, whose length is 12 m and height is 7 m, what is the volume of the cuboid?",
+   "hi": "यदि एक घनाभ का परिमाप 96 m है, जिसकी लंबाई 12 m और ऊंचाई 7 m है, तो घनाभ का आयतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 430 m^3",
+    "2. 440 m^3",
+    "3. 420 m^3",
+    "4. 415 m^3"
+   ],
+   "hi": [
+    "1. 430 m^3",
+    "4. 440 m^3",
+    "3. 420 m^3",
+    "2. 415 m^3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '3. 420 m^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '3. 420 m^3' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the surface area of a sphere whose diameter is equal to 24 cm.",
+   "hi": "24 cm व्यास वाले एक गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 576π cm^2",
+    "2. 841π cm^2",
+    "3. 1161π cm^2",
+    "4. 839π cm^2"
+   ],
+   "hi": [
+    "1. 576π cm^2",
+    "4. 841π cm^2",
+    "2. 1161π cm^2",
+    "3. 839π cm^2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1. 576π cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1. 576π cm^2' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the perimeter of a rectangular garden, whose breadth is two-third of its length and area is 486 m^2.",
+   "hi": "उस आयताकार बगीचे का परिमाप ज्ञात कीजिए, जिसकी चौड़ाई उसकी लंबाई की दो-तिहाई है तथा क्षेत्रफल 486 m^2 है।"
+  },
+  "options": {
+   "en": [
+    "90 m",
+    "75 m",
+    "80 m",
+    "65 m"
+   ],
+   "hi": [
+    "90 m",
+    "75 m",
+    "80 m",
+    "65 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '90 m' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '90 m' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "N solid metallic spherical balls are melted and recast into a cylindrical rod whose radius is 5 times the radius of a spherical ball and height is 8 times the radius of a spherical ball. The value of N is:",
+   "hi": "ठोस धातु की गोलाकार N गेंदों को पिघलाया जाता है और एक बेलनाकार छड़ में बदल दिया जाता है, जिसकी त्रिज्या गोलाकार गेंद की त्रिज्या से 5 गुनी है और ऊँचाई उस गोलाकार गेंद की त्रिज्या से 8 गुनी है। N का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "175",
+    "100",
+    "75",
+    "150"
+   ],
+   "hi": [
+    "175",
+    "100",
+    "75",
+    "150"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '150' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '150' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A parallelogram has a base of 12 cm and a height of 5 cm. What is the area of the parallelogram?",
+   "hi": "एक समांतर चतुर्भुज का आधार 12cm और ऊंचाई 5cm है। समांतर चतुर्भुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 24 cm^2",
+    "2. 48 cm^2",
+    "3. 18 cm^2",
+    "4. 60 cm^2"
+   ],
+   "hi": [
+    "2. 24 cm^2",
+    "3. 48 cm^2",
+    "4. 18 cm^2",
+    "1. 60 cm^2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '4. 60 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1. 60 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cube has a surface area of 294 m^2. What is the length (in cm) of the side of the cube?",
+   "hi": "एक घन का पृष्ठीय क्षेत्रफल 294 m^2 है। घन की भुजा की लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.7 m",
+    "700 m",
+    "0.7 cm",
+    "700 cm"
+   ],
+   "hi": [
+    "0.7 m",
+    "700 m",
+    "0.7 cm",
+    "700 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '700 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '700 cm' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 3 g/cm^3. Its internal and external radius are 15 cm and 18 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 3 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 15 cm और 18 cm है। खोल का भार (kg में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "32.42",
+    "32.35",
+    "27.888",
+    "30.888"
+   ],
+   "hi": [
+    "32.42",
+    "32.35",
+    "27.888",
+    "30.888"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '30.888' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '30.888' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the length of cuboid is 8 cm, breadth is 3 cm and the volume of cuboid is 3384 cm^3, then find the height of cuboid (in cm).",
+   "hi": "यदि एक घनाभ की लंबाई 8 cm, चौड़ाई 3 cm और आयतन 3384 cm^3 है, तो घनाभ की ऊंचाई (cm में) ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "148",
+    "141",
+    "151",
+    "145"
+   ],
+   "hi": [
+    "148",
+    "141",
+    "151",
+    "145"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '141' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '141' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Calculate the area of the isosceles triangle with length of equal sides 5 cm and the third side 8 cm.",
+   "hi": "उस समद्विबाहु त्रिभुज के क्षेत्रफल की गणना कीजिए जिसकी समान भुजाओं में से प्रत्येक भुजा की लंबाई 5 cm और तीसरी भुजा की लंबाई 8 cm है।"
+  },
+  "options": {
+   "en": [
+    "1. 12 cm^2",
+    "2. 6 cm^2",
+    "3. 24 cm^2",
+    "4. 10 cm^2"
+   ],
+   "hi": [
+    "3. 12 cm^2",
+    "4. 6 cm^2",
+    "1. 24 cm^2",
+    "2. 10 cm^2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1. 12 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '3. 12 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the value of p so that the expression is a perfect cube. (15.97)^3 + 1.4373 × p + (0.03)^3 is a perfect cube.",
+   "hi": "p का ​वह मान ज्ञात कीजिए जिससे व्यंजक एक पूर्ण घन हो जाए। (15.97)^3 + 1.4373 × p + (0.03)^3 is a perfect cube."
+  },
+  "options": {
+   "en": [
+    "0.000027",
+    "47.91",
+    "16",
+    "4096"
+   ],
+   "hi": [
+    "0.000027",
+    "47.91",
+    "16",
+    "4096"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '16' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '16' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 5600 cm^2. If the length of the rod is 92 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 5600 cm^2 है। यदि छड़ की लंबाई 92 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "9.68",
+    "10.99",
+    "12.28",
+    "8.38"
+   ],
+   "hi": [
+    "9.68",
+    "10.99",
+    "12.28",
+    "8.38"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '9.68' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '9.68' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 36 g/cm^3. Its internal and external radius are 9 cm and 11 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 36 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 9 cm और 11 cm है। खोल का भार (kg में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "87.816",
+    "92.75",
+    "90.816",
+    "92.52"
+   ],
+   "hi": [
+    "87.816",
+    "92.75",
+    "90.816",
+    "92.52"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '90.816' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '90.816' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The sum of all the three sides of an equilateral triangle is 66√3 cm. What is the height (in cm) of this triangle?",
+   "hi": "यदि एक समबाहु त्रिभुज की तीनों भुजाओं का योगफल 66√3 cm है, तो इस त्रिभुज की ऊंचाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33",
+    "33/2",
+    "22",
+    "44"
+   ],
+   "hi": [
+    "33",
+    "33/2",
+    "22",
+    "44"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '33' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '33' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the volume of a cube whose diagonal is 18√3 cm long.",
+   "hi": "उस घन का आयतन ज्ञात कीजिए जिसके विकर्ण की लंबाई 18√3 cm है।"
+  },
+  "options": {
+   "en": [
+    "8,235 cm^3",
+    "2,538 cm^3",
+    "5,832 cm^3",
+    "3,258 cm^3"
+   ],
+   "hi": [
+    "8,235 cm^3",
+    "2,538 cm^3",
+    "5,832 cm^3",
+    "3,258 cm^3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '5,832 cm^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '5,832 cm^3' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The volume (in cm^3) of a wire of diameter 28 cm and length 14 m is: (take π = 22/7)",
+   "hi": "28 cm व्यास और 14 m लंबाई वाले किसी तार का आयतन (cm^3 में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "862400",
+    "861900",
+    "861400",
+    "862500"
+   ],
+   "hi": [
+    "862400",
+    "861900",
+    "861400",
+    "862500"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '862400' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '862400' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the length of cuboid is 2 cm, breadth is 7 cm and the volume of cuboid is 5278 cm^3, then find the height of cuboid (in cm).",
+   "hi": "यदि एक घनाभ की लंबाई 2 cm, चौड़ाई 7 cm और आयतन 5278 cm^3 है, तो घनाभ की ऊंचाई (cm में) ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "367",
+    "377",
+    "384",
+    "372"
+   ],
+   "hi": [
+    "367",
+    "377",
+    "384",
+    "372"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '377' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '377' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the perimeter of a triangle is doubled, then its area is _______ times the previous area.",
+   "hi": "यदि किसी त्रिभुज का परिमाप दोगुना कर दिया जाए, तो उसका क्षेत्रफल पिछले क्षेत्रफल का _______ गुना हो जाएगा।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "2.5",
+    "2",
+    "1.5"
+   ],
+   "hi": [
+    "4",
+    "2.5",
+    "2",
+    "1.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The volume (in cm^3) of a wire of diameter 2 cm and length 98 m is: (take π = 22/7)",
+   "hi": "2 cm व्यास और 98 m लंबाई वाले किसी तार का आयतन (cm^3 में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "31600",
+    "27300",
+    "30800",
+    "29800"
+   ],
+   "hi": [
+    "31600",
+    "27300",
+    "30800",
+    "29800"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '30800' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '30800' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Two solid cubes each of volume 8,000 cm^3 are joined end to end. Find the cost of paint the resulting cuboid all around at the rate of ₹25 per 100 cm^2.",
+   "hi": "8,000 cm^3 आयतन वाले दो ठोस घन सटाकर रखे हुए हैं। इस प्रकार बनने वाले घनाभ को चारों ओर से ₹25 प्रति 100 cm^2 की दर से रंगने की लागत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,000",
+    "₹1,140",
+    "₹1,100",
+    "₹1,060"
+   ],
+   "hi": [
+    "₹1,000",
+    "₹1,140",
+    "₹1,100",
+    "₹1,060"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '₹1,000' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '₹1,000' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The volume (in cm^3) of a wire of diameter 10 cm and length 28 m is: (take π = 22/7)",
+   "hi": "10 cm व्यास और 28 m लंबाई वाले किसी तार का आयतन (cm^3 में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "220100",
+    "220500",
+    "221000",
+    "220000"
+   ],
+   "hi": [
+    "220100",
+    "220500",
+    "221000",
+    "220000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '220000' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '220000' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The perimeter of a regular hexagon is 138 cm. How long is each side?",
+   "hi": "एक सम षट्भुज का परिमाप 138 cm है। प्रत्येक भुजा की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "23 cm",
+    "27.5 cm",
+    "17.25 cm",
+    "11.5 cm"
+   ],
+   "hi": [
+    "23 cm",
+    "27.5 cm",
+    "17.25 cm",
+    "11.5 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '23 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '23 cm' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the surface area of a cube-shaped box having a side of 7 cm.",
+   "hi": "7 cm भुजा वाले एक घनाकार बॉक्स का पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 294 cm^2",
+    "2. 290 cm^2",
+    "3. 147 cm^2",
+    "4. 280 cm^2"
+   ],
+   "hi": [
+    "2. 294 cm^2",
+    "1. 290 cm^2",
+    "4. 147 cm^2",
+    "3. 280 cm^2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1. 294 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '2. 294 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "What is the area (in cm^2) of a right-angled triangle having a hypotenuse of 89 cm and one side measuring 39 cm?",
+   "hi": "उस समकोण त्रिभुज का क्षेत्रफल (cm^2 में) ज्ञात कीजिए, जिसका कर्ण 89 cm तथा एक भुजा की माप 39 cm है।"
+  },
+  "options": {
+   "en": [
+    "1560",
+    "1650",
+    "1260",
+    "1150"
+   ],
+   "hi": [
+    "1560",
+    "1650",
+    "1260",
+    "1150"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1560' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1560' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 9900 cm^2. If the length of the rod is 82 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 9900 cm^2 है। यदि छड़ की लंबाई 82 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "17.55",
+    "19.21",
+    "20.39",
+    "17.09"
+   ],
+   "hi": [
+    "17.55",
+    "19.21",
+    "20.39",
+    "17.09"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '19.21' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '19.21' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 9 g/cm^3. Its internal and external radius are 10 cm and 13 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 9 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 10 cm और 13 cm है। खोल का भार (kg में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "46.2",
+    "45.144",
+    "46.67",
+    "42.144"
+   ],
+   "hi": [
+    "46.2",
+    "45.144",
+    "46.67",
+    "42.144"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '45.144' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '45.144' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the volume of a given cone with height of 14 cm and diameter of the circular base of 6 cm. (Use π = 22/7)",
+   "hi": "14 cm ऊंचाई और 6 cm वृत्ताकार आधार व्यास वाले दिए गए शंकु का आयतन ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "130 cm^3",
+    "396 cm^3",
+    "132 cm^3",
+    "232 cm^3"
+   ],
+   "hi": [
+    "130 cm^3",
+    "396 cm^3",
+    "132 cm^3",
+    "232 cm^3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '132 cm^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '132 cm^3' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 4500 cm^2. If the length of the rod is 62 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (Take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 4500 cm^2 है। यदि छड़ की लंबाई 62 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। लीजिए) ( (Take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "11.63",
+    "13.22",
+    "11.12",
+    "11.55"
+   ],
+   "hi": [
+    "11.63",
+    "13.22",
+    "11.12",
+    "11.55"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '11.55' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '11.55' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the area of an equilateral triangle whose side is 3.1 cm.",
+   "hi": "3.1 cm भुजा वाले एक समबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "(3.4325) cm^2",
+    "(2.3025)√3 cm^2",
+    "(4.4325) cm^2",
+    "(2.4025)√3 cm^2"
+   ],
+   "hi": [
+    "(3.4325) cm^2",
+    "(2.3025)√3 cm^2",
+    "(4.4325) cm^2",
+    "(2.4025)√3 cm^2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '(2.4025)√3 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '(2.4025)√3 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 6200 cm^2. If the length of the rod is 32 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (Take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 6200 cm^2 है। यदि छड़ की लंबाई 32 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। ( लीजिए) (Take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "29.64",
+    "30.31",
+    "30.82",
+    "32.46"
+   ],
+   "hi": [
+    "29.64",
+    "30.31",
+    "30.82",
+    "32.46"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '30.82' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '30.82' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "P is the perimeter of a square and D is the diagonal of the square, choose the correct relation.",
+   "hi": "P, एक वर्ग का परिमाप है और D, वर्ग का विकण है, तो सही संबंध का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "D = √2 P",
+    "4P = √2 D",
+    "P = 2√2 D",
+    "P = 4√2 D"
+   ],
+   "hi": [
+    "D = √2 P",
+    "4P = √2 D",
+    "P = 2√2 D",
+    "P = 4√2 D"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, 'P = 2√2 D' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः 'P = 2√2 D' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the diameter of the base of a cone is 75.36/π cm and its slant height is 88 cm, then what is the total surface area (in cm^2) of the cone? (Use π = 3.14)",
+   "hi": "यदि किसी शंकु के आधार का व्यास cm है तथा उसकी तियक ऊँचाई 88 cm है, तो शंकु का कुल पृष्ठीय क्षेत्रफल (cm^2 में) ज्ञात कीजिए। (π = 3.14 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "3768",
+    "5763",
+    "7536",
+    "1884"
+   ],
+   "hi": [
+    "3768",
+    "5763",
+    "7536",
+    "1884"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '3768' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '3768' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A rectangular park which is 105 m long and 75 m wide has a grassy walking path 2.5 m wide all around it on the inside. Find the cost of trimming the grass path at ₹18 per sq. m.",
+   "hi": "एक आयताकार पार्क जो 105 m लंबा और 75 m चौड़ाा है, इसके चारो ओर अंदर की तरफ 2.5 m चौड़ाा, घास से बना पैदल रास्ता है। ₹18 प्रति वर्ग मीटर की दर से इस घास पथ को ट्रिम करने की लागत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹15,750",
+    "₹7,000",
+    "₹18,250",
+    "₹7,875"
+   ],
+   "hi": [
+    "₹15,750",
+    "₹7,000",
+    "₹18,250",
+    "₹7,875"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '₹15,750' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '₹15,750' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The volume (in cm^3) of a wire of diameter 14 cm and length 30 m is: (take π = 22/7)",
+   "hi": "14 cm व्यास और 30 m लंबाई वाले किसी तार का आयतन (cm^3 में) ज्ञात कीजिए। (take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "461800",
+    "462000",
+    "462700",
+    "462400"
+   ],
+   "hi": [
+    "461800",
+    "462000",
+    "462700",
+    "462400"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '462000' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '462000' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A gift in the form of a cube, whose side measures 10 cm, has to be wrapped with gift paper, which costs ₹0.05 per cm^2. Find the cost of the gift wrap.",
+   "hi": "एक उपहार, 10 cm भुजा वाले घन के रूप में है, जिसे एक गिफ्ट पेपर से लपेटा (wrapped) जाना है, जिसकी लागत ₹0.05 प्रति cm^2 है। गिफ्ट रैप की लागत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹30",
+    "₹60",
+    "₹300",
+    "₹600"
+   ],
+   "hi": [
+    "₹30",
+    "₹60",
+    "₹300",
+    "₹600"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '₹30' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '₹30' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The perimeter of a square is 14 cm. If each side of the square is increased by x cm, its area increases by 120 cm^2. What is the value of x?",
+   "hi": "एक वर्ग का परिमाप 14 cm है। यदि वर्ग की प्रत्येक भुजा में x cm की वृद्धि की जाती है, तो इसका क्षेत्रफल 120 cm^2 बढ़ जाता है। x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "8",
+    "6",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "8",
+    "6",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '8' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 21 g/cm^3. Its internal and external radius are 16 cm and 17 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 21 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 16 cm और 17 cm है। खोल का भार (kg में) ज्ञात कीजिए। ( लीजिए) (take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "71.896",
+    "73.56",
+    "73.66",
+    "68.896"
+   ],
+   "hi": [
+    "71.896",
+    "73.56",
+    "73.66",
+    "68.896"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '71.896' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '71.896' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If y is the length of the median of an equilateral triangle, then find its area.",
+   "hi": "यदि y एक समबाहु त्रिभुज की माध्यिका की लंबाई है, तो उसका क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2y",
+    "√(3y)",
+    "y^2/√3",
+    "√3 y/4"
+   ],
+   "hi": [
+    "2y",
+    "√(3y)",
+    "y^2/√3",
+    "√3 y/4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, 'y^2/√3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः 'y^2/√3' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The perimeter of one face of a cube is 36 cm. What is its volume?",
+   "hi": "एक घन के एक फलक का परिमाप 36 cm है। इसका आयतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 729 cm^3",
+    "2. 314 cm^3",
+    "3. 942 cm^3",
+    "4. 243 cm^3"
+   ],
+   "hi": [
+    "4. 729 cm^3",
+    "3. 314 cm^3",
+    "1. 942 cm^3",
+    "2. 243 cm^3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1. 729 cm^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '4. 729 cm^3' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "8281 hollow spheres of external and internal diameters 1.2 cm and 1 cm, respectively, are melted and recast into a solid sphere. What is the change (in cm^2, rounded off to the nearest whole number) in the external surface area of the original spheres and that of the solid sphere? Take π = 22/7",
+   "hi": "क्रमशः 1.2 cm और 1 cm बाहरी और आंतरिक व्यास वाले 8281 खोखले गोलों को पिघलाकर एक ठोस गोला बनाया जाता है। मूल गोलों और ठोस गोले के बाहरी पृष्ठीय क्षेत्रफल में परिवर्तन (cm^2 में, निकटतम पूर्ण संख्या तक पूर्णांकित) कितना है? π = 22/7 लें।"
+  },
+  "options": {
+   "en": [
+    "32654",
+    "34663",
+    "36436",
+    "35456"
+   ],
+   "hi": [
+    "32654",
+    "34663",
+    "36436",
+    "35456"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '36436' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '36436' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The length of the base of a triangle is 1 cm more than the corresponding height. If the area of the triangle is 45 cm^2, find the length of the base of the triangle.",
+   "hi": "एक त्रिभुज के आधार की लंबाई उसकी संगत ऊंचाई से 1cm अधिक है। यदि त्रिभुज का क्षेत्रफल 45cm^2 है, तो त्रिभुज के आधार की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8 cm",
+    "12 cm",
+    "10 cm",
+    "14 cm"
+   ],
+   "hi": [
+    "8 cm",
+    "12 cm",
+    "10 cm",
+    "14 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '10 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '10 cm' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the area of a triangle, whose altitude and base are 28 cm and 12 cm, respectively.",
+   "hi": "उस त्रिभुज का क्षेत्रफल ज्ञात कीजिए, जिसका शीर्षलंब (altitude) और आधार क्रमशः 28 cm और 12 cm हैं।"
+  },
+  "options": {
+   "en": [
+    "1. 168 cm^2",
+    "2. 156 cm^2",
+    "3. 159 cm^2",
+    "4. 164 cm^2"
+   ],
+   "hi": [
+    "1. 168 cm^2",
+    "3. 156 cm^2",
+    "2. 159 cm^2",
+    "4. 164 cm^2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1. 168 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1. 168 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the length of cuboid is 2 cm, breadth is 4 cm and the volume of cuboid is 1712 cm^3, then find the height of cuboid (in cm).",
+   "hi": "यदि एक घनाभ की लंबाई 2 cm, चौड़ााई 4 cm और आयतन 1712 cm^3 है, तो घनाभ की ऊंचाई (cm में) ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "206",
+    "214",
+    "209",
+    "219"
+   ],
+   "hi": [
+    "206",
+    "214",
+    "209",
+    "219"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '214' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '214' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The dimensions of a rectangular solid are 8 cm × 4 cm × 1 cm. What is the length (in cm) of its diagonal?",
+   "hi": "एक आयताकार ठोस की विमाएँ 8 cm × 4 cm × 1 cm हैं। इसके विकण की लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15",
+    "10",
+    "13",
+    "9"
+   ],
+   "hi": [
+    "15",
+    "10",
+    "13",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '9' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A triangle has two equal sides of 13 cm each and third side of 10 cm. The area (in cm^2) of the triangle is:",
+   "hi": "एक त्रिभुज की दो भुजाएँ बराबर हैं, जिनमें से प्रत्येक भुजा 13 cm है और तीसरी भुजा 10 cm है। त्रिभुज का क्षेत्रफल (cm^2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40",
+    "60",
+    "45",
+    "50"
+   ],
+   "hi": [
+    "40",
+    "60",
+    "45",
+    "50"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '60' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '60' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 36 g/cm^3. Its internal and external radius are 1 cm and 2 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 36 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 1 cm और 2 cm है। खोल का भार (kg में) ज्ञात कीजिए। लीजिए) ( (take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "2.57",
+    "1.056",
+    "2.38",
+    "1.944"
+   ],
+   "hi": [
+    "2.57",
+    "1.056",
+    "2.38",
+    "1.944"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '1.056' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1.056' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the length of cuboid is 44 cm, breadth is 5 cm and the volume of cuboid is 1980 cm^3, then find the height of cuboid (in cm).",
+   "hi": "यदि एक घनाभ की लंबाई 44 cm, चौड़ााई 5 cm और आयतन 1980 cm^3 है, तो घनाभ की ऊंचाई (cm में) ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "14",
+    "9",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "14",
+    "9",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '9' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A lunch box has a length of 20 cm, a width of 12 cm and a height of 8 cm. Find the volume of the lunch box.",
+   "hi": "एक लंच बॉक्स की लंबाई 20 cm, चौड़ााई 12 cm और ऊंचाई 8 cm है। लंच बॉक्स का आयतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 182 cm^3",
+    "2. 1820 cm^3",
+    "3. 1920 cm^3",
+    "4. 192 cm^3"
+   ],
+   "hi": [
+    "4. 182 cm^3",
+    "2. 1820 cm^3",
+    "3. 1920 cm^3",
+    "1. 192 cm^3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '3. 1920 cm^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '3. 1920 cm^3' सही है।"
+  }
+ }
+]

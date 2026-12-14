@@ -1,0 +1,1702 @@
+[
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 136 even numbers is",
+   "hi": "प्रथम 136 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "137",
+    "138",
+    "137.5",
+    "136.5"
+   ],
+   "hi": [
+    "137",
+    "138",
+    "137.5",
+    "136.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '137' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '137' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 75 and the third number is 127. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योग 655 है। पहली दो संख्याओं का औसत 75 है और तीसरी संख्या 127 है। शेष दो संख्याओं का औसत ज्ञात कीजिए?"
+  },
+  "options": {
+   "en": [
+    "203",
+    "189",
+    "202",
+    "190"
+   ],
+   "hi": [
+    "203",
+    "189",
+    "202",
+    "190"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '189' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '189' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 420 m in 70 sec in the first lap. He covers the second lap of the same length in 140 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले चक्कर में 420 m की दूरी 70 सेकंड में तय करता है। वह समान लंबाई का दूसरा चक्कर 140 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of the marks of 14 students in a class is 62. If the marks of each student are doubled, find the new average?",
+   "hi": "एक कक्षा में 14 विद्यार्थी्थियों के अंकों का औसत 62 है। यदि प्रत्येक विद्यार्थी् के अंक दोगुने कर दिए जाएं, तो नया औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "124",
+    "14",
+    "62",
+    "28"
+   ],
+   "hi": [
+    "124",
+    "14",
+    "62",
+    "28"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '124' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '124' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "Tushar bought 52 books for Rs 1125 from one shop and 48 books for Rs 910 from another. What is the average price (in Rs) he paid per book ?",
+   "hi": "तुषार ने एक दुकान से ₹1125 में 52 किताबें खरीदीं और दूसरी दुकान से ₹910 में 48 किताबें खरीदीं। प्रति किताब के लिए उसके द्वारा भुगतान किया गया औसत मूल्य (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "1036.8",
+    "1021.8",
+    "1031.8",
+    "1011.8"
+   ],
+   "hi": [
+    "1036.8",
+    "1021.8",
+    "1031.8",
+    "1011.8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '1021.8' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '1021.8' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 75 and the third number is 129. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योग 655 है। पहली दो संख्याओं का औसत 75 है और तीसरी संख्या 129 है। शेष दो संख्याओं का औसत ज्ञात कीजिए?"
+  },
+  "options": {
+   "en": [
+    "204",
+    "189",
+    "188",
+    "205"
+   ],
+   "hi": [
+    "204",
+    "189",
+    "188",
+    "205"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '188' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '188' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 312 m in 156 sec in the first lap. He covers the second lap of the same length in 52 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले चक्कर में 312 m की दूरी 156 सेकंड मे तय करता है। वह समान लंबाई का दूसरा चक्कर 52 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12",
+    "2",
+    "3",
+    "6"
+   ],
+   "hi": [
+    "12",
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '3' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 122 even numbers is",
+   "hi": "प्रथम 122 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "124",
+    "123",
+    "123.5",
+    "122.5"
+   ],
+   "hi": [
+    "124",
+    "123",
+    "123.5",
+    "122.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '123' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '123' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 8 numbers is 888. Find their average.",
+   "hi": "8 संख्याओं का योगफल 888 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "111",
+    "110",
+    "109",
+    "112"
+   ],
+   "hi": [
+    "111",
+    "110",
+    "109",
+    "112"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '111' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '111' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 77 and the third number is 129. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 77 है और तीसरी संख्या 129 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "207",
+    "187",
+    "206",
+    "186"
+   ],
+   "hi": [
+    "207",
+    "187",
+    "206",
+    "186"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '186' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '186' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 138 even numbers is",
+   "hi": "प्रथम 138 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "139",
+    "138.5",
+    "140",
+    "139.5"
+   ],
+   "hi": [
+    "139",
+    "138.5",
+    "140",
+    "139.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '139' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '139' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "If the distance between A and B is 1084 Km. From A, Vishal goes to B with speed 104 km/h and return to A with the speed 112 km/h. Find the average speed of Vishal.(rounded off to two decimal place)",
+   "hi": "A और B के बीच की दूरी 1084 km है। विशाल A से B तक 104 km/h की चाल से जाता है और 112 km/h की चाल से A पर वापस आता है। विशाल की औसत चाल ज्ञात कीजिए। (दशमलव के दो स्थान तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "102.18 km/h",
+    "110.64 km/h",
+    "110.52 km/h",
+    "107.85 km/h"
+   ],
+   "hi": [
+    "102.18 km/h",
+    "110.64 km/h",
+    "110.52 km/h",
+    "107.85 km/h"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '107.85 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '107.85 km/h' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 336 m in 168 sec in the first lap. He covers the second lap of the same length in 56 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले चक्कर में 336 m की दूरी 168 सेकंड म तय करता है। वह समान लंबाई का दूसरा चक्कर 56 सेकंड में तय करता है। एथलीट की औसत चाल (m/s में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "10",
+    "12",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "10",
+    "12",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '3' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of the marks of 14 students in a class is 60. If the marks of each student are doubled, find the new average?",
+   "hi": "एक कक्षा में 14 विद्यार्थी्थियों के अंकों का औसत 60 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "120",
+    "28",
+    "14",
+    "60"
+   ],
+   "hi": [
+    "120",
+    "28",
+    "14",
+    "60"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '120' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '120' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 114 even numbers is",
+   "hi": "प्रथम 114 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "114.5",
+    "115.5",
+    "115",
+    "116"
+   ],
+   "hi": [
+    "114.5",
+    "115.5",
+    "115",
+    "116"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '115' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '115' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "Chetan bought 52 books for Rs 1125 from one shop and 48 books for Rs 925 from another. What is the average price (in Rs) he paid per book ?",
+   "hi": "चेतन ने एक दुकान से ₹1125 में 52 किताबें खरीदीं और दूसरी दुकान से ₹925 में 48 किताबें खरीदीं। प्रति किताब के लिए उसके द्वारा भुगतान किया गया औसत मूल्य (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "22.5",
+    "20.5",
+    "23.5",
+    "21.5"
+   ],
+   "hi": [
+    "22.5",
+    "20.5",
+    "23.5",
+    "21.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '20.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '20.5' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of the marks of 15 students in a class is 41. If the marks of each student are doubled, find the new average?",
+   "hi": "एक कक्षा में 15 विद्यार्थी्थियों के अंकों का औसत 41 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30",
+    "15",
+    "41",
+    "82"
+   ],
+   "hi": [
+    "30",
+    "15",
+    "41",
+    "82"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '82' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '82' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 129 even numbers is",
+   "hi": "प्रथम 129 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "131",
+    "129.5",
+    "130.5",
+    "130"
+   ],
+   "hi": [
+    "131",
+    "129.5",
+    "130.5",
+    "130"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '130' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '130' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A car travels 106 km in the first hour and 276 km in the second hour. What is the average speed (in km/h) of the car for the whole journey?",
+   "hi": "एक कार पहले घंटे में 106 km और दूसरे घंटे में 276 km की यात्रा करती है। पूरी यात्रा के दौरान कार की औसत चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "183",
+    "191",
+    "189",
+    "194"
+   ],
+   "hi": [
+    "183",
+    "191",
+    "189",
+    "194"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '191' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '191' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 108. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 108 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "196.5",
+    "187",
+    "186",
+    "195.5"
+   ],
+   "hi": [
+    "196.5",
+    "187",
+    "186",
+    "195.5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '195.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '195.5' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 125. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 125 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "187",
+    "188",
+    "204",
+    "203"
+   ],
+   "hi": [
+    "187",
+    "188",
+    "204",
+    "203"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '187' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '187' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 10 numbers is 300. Find their average.",
+   "hi": "10 संख्याओं का योगफल 300 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30",
+    "28",
+    "29",
+    "31"
+   ],
+   "hi": [
+    "30",
+    "28",
+    "29",
+    "31"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '30' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '30' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A car travels 187 km in the first hour and 77 km in the second hour. What is the average speed (in km/h) of the car for the whole journey?",
+   "hi": "एक कार पहले घंटे में 187 km और दूसरे घंटे में 77 km की यात्रा करती है। पूरी यात्रा के दौरान कार की औसत चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "139",
+    "134",
+    "133",
+    "132"
+   ],
+   "hi": [
+    "139",
+    "134",
+    "133",
+    "132"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '132' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '132' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 143 even numbers is",
+   "hi": "प्रथम 143 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "143.5",
+    "144.5",
+    "144",
+    "145"
+   ],
+   "hi": [
+    "143.5",
+    "144.5",
+    "144",
+    "145"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '144' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '144' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 75 and the third number is 123. Find the average of theremaining two numbers?",
+   "hi": "पाँच संख्याओं का योग 655 है। पहली दो संख्याओं का औसत 75 है और तीसरी संख्या 123 है। शेष दो संख्याओं का औसत ज्ञात कीजिए?"
+  },
+  "options": {
+   "en": [
+    "199",
+    "192",
+    "191",
+    "198"
+   ],
+   "hi": [
+    "199",
+    "192",
+    "191",
+    "198"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '191' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '191' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 116 even numbers is",
+   "hi": "प्रथम 116 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "117",
+    "116.5",
+    "118",
+    "117.5"
+   ],
+   "hi": [
+    "117",
+    "116.5",
+    "118",
+    "117.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '117' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '117' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 118. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 118 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "190.5",
+    "197",
+    "196",
+    "191.5"
+   ],
+   "hi": [
+    "190.5",
+    "197",
+    "196",
+    "191.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '190.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '190.5' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 10 numbers is 324. Find their average.",
+   "hi": "10 संख्याओं का योगफल 324 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33.4",
+    "31.4",
+    "32.4",
+    "30.4"
+   ],
+   "hi": [
+    "33.4",
+    "31.4",
+    "32.4",
+    "30.4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '32.4' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '32.4' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A car travels 243 km in the first hour and 225 km in the second hour. What is the average speed (in km/h) of the car for the whole journey?",
+   "hi": "एक कार पहले घंटे में 243 km और दूसरे घंटे में 225 km की यात्रा करती है। पूरी यात्रा के दौरान कार की औसत चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "238",
+    "234",
+    "240",
+    "243"
+   ],
+   "hi": [
+    "238",
+    "234",
+    "240",
+    "243"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '234' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '234' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 76 and the third number is 108. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योग 655 है। पहली दो संख्याओं का औसत 76 है और तीसरी संख्या 108 है। शेष दो संख्याओं का औसत ज्ञात कीजिए?"
+  },
+  "options": {
+   "en": [
+    "198.5",
+    "197.5",
+    "185",
+    "184"
+   ],
+   "hi": [
+    "198.5",
+    "197.5",
+    "185",
+    "184"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '197.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '197.5' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 141 even numbers is",
+   "hi": "प्रथम 141 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "143",
+    "142.5",
+    "142",
+    "141.5"
+   ],
+   "hi": [
+    "143",
+    "142.5",
+    "142",
+    "141.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '142' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '142' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 101. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 101 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "179",
+    "200",
+    "199",
+    "180"
+   ],
+   "hi": [
+    "179",
+    "200",
+    "199",
+    "180"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '199' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '199' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of X and Y is 40, that of Y and Z is 38, and that of Z and X is 42. Find the average of X, Y and Z.",
+   "hi": "X और Y का औसत 40 है, Y और Z का औसत 38 है, तथा Z और X का औसत 42 है। X, Y और Z का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "38",
+    "42",
+    "120",
+    "40"
+   ],
+   "hi": [
+    "38",
+    "42",
+    "120",
+    "40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '40' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '40' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of the marks of 14 students in a class is 67. If the marks of each student are doubled, find the new average?",
+   "hi": "एक कक्षा में 14 विद्यार्थी्थियों के अंकों का औसत 67 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "134",
+    "14",
+    "28",
+    "67"
+   ],
+   "hi": [
+    "134",
+    "14",
+    "28",
+    "67"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '134' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '134' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A car travels 209 km in the first hour and 157 km in the second hour. What is the average speed (in km/h) of the car for the whole journey?",
+   "hi": "एक कार पहले घंटे में 209 km और दूसरे घंटे में 157 km की यात्रा करती है। पूरी यात्रा के दौरान कार की औसत चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "174",
+    "183",
+    "193",
+    "179"
+   ],
+   "hi": [
+    "174",
+    "183",
+    "193",
+    "179"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '183' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '183' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A car travels 272 km in the first hour and 294 km in the second hour. What is the average speed (in km/h) of the car for the whole journey?",
+   "hi": "एक कार पहले घंटे में 272 km और दूसरे घंटे में 294 km की यात्रा करती है। पूरी यात्रा के दौरान कार की औसत चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "277",
+    "283",
+    "293",
+    "289"
+   ],
+   "hi": [
+    "277",
+    "283",
+    "293",
+    "289"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '283' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '283' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 8 numbers is 948. Find their average.",
+   "hi": "8 संख्याओं का योगफल 948 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "117.5",
+    "118.5",
+    "119.5",
+    "116.5"
+   ],
+   "hi": [
+    "117.5",
+    "118.5",
+    "119.5",
+    "116.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '118.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '118.5' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 124 even numbers is",
+   "hi": "प्रथम 124 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125",
+    "124.5",
+    "126",
+    "125.5"
+   ],
+   "hi": [
+    "125",
+    "124.5",
+    "126",
+    "125.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '125' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '125' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 111. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 111 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "194",
+    "195",
+    "190",
+    "189"
+   ],
+   "hi": [
+    "194",
+    "195",
+    "190",
+    "189"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '194' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '194' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of the marks of 14 students in a class is 59. If the marks of each student are doubled, find the new average?",
+   "hi": "एक कक्षा में 14 विद्यार्थी्थियों के अंकों का औसत 59 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "14",
+    "118",
+    "59"
+   ],
+   "hi": [
+    "28",
+    "14",
+    "118",
+    "59"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '118' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '118' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 126. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 126 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "204",
+    "186.5",
+    "205",
+    "187.5"
+   ],
+   "hi": [
+    "204",
+    "186.5",
+    "205",
+    "187.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '186.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '186.5' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 456 m in 152 sec in the first lap. He covers the second lap of the same length in 76 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले चक्कर में 456 m की दूरी 152 सेकंड म तय करता है। वह समान लंबाई का दूसरा चक्कर 76 सेकंड में तय करता है। एथलीट की औसत चाल (m/s में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "4",
+    "10",
+    "1"
+   ],
+   "hi": [
+    "5",
+    "4",
+    "10",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 128 odd natural numbers, is:",
+   "hi": "प्रथम 128 विषम प्राकृत संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "128.5",
+    "127.5",
+    "129",
+    "128"
+   ],
+   "hi": [
+    "128.5",
+    "127.5",
+    "129",
+    "128"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '128' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '128' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "A girl goes to school at a speed of 21 km/hr. She comes back with a speed of 42 km/hr. Find her average speed for the whole journey.",
+   "hi": "एक लड़की 21 km/hr की चाल से स्कूल जाती है। वह 42 km/hr की चाल से वापस आती है। पूरी यात्रा के दौरान उसकी औसत चाल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30 km/h",
+    "26 km/h",
+    "28 km/h",
+    "20 km/h"
+   ],
+   "hi": [
+    "30 km/h",
+    "26 km/h",
+    "28 km/h",
+    "20 km/h"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '28 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '28 km/h' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 123 odd natural numbers, is:",
+   "hi": "प्रथम 123 विषम प्राकृत संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "124",
+    "122.5",
+    "123.5",
+    "123"
+   ],
+   "hi": [
+    "124",
+    "122.5",
+    "123.5",
+    "123"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '123' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '123' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 75 and the third number is 130. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योग 655 है। पहली दो संख्याओं का औसत 75 है और तीसरी संख्या 130 है। शेष दो संख्याओं का औसत ज्ञात कीजिए?"
+  },
+  "options": {
+   "en": [
+    "188.5",
+    "187.5",
+    "205",
+    "206"
+   ],
+   "hi": [
+    "188.5",
+    "187.5",
+    "205",
+    "206"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '187.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '187.5' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 78 and the third number is 121. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 78 है और तीसरी संख्या 121 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "189",
+    "199",
+    "200",
+    "190"
+   ],
+   "hi": [
+    "189",
+    "199",
+    "200",
+    "190"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '189' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '189' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 10 numbers is 372. Find their average.",
+   "hi": "10 संख्याओं का योगफल 372 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "35.2",
+    "36.2",
+    "37.2",
+    "38.2"
+   ],
+   "hi": [
+    "35.2",
+    "36.2",
+    "37.2",
+    "38.2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '37.2' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '37.2' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "Anwar bought 52 books for Rs 1130 from one shop and 47 books for Rs 925 from another. What is the average price (in Rs) he paid per book ?",
+   "hi": "अनवर ने एक दुकान से ₹1130 में 52 किताबें खरीदीं और दूसरी दुकान से ₹925 में 47 किताबें खरीदीं। प्रति किताब के लिए उसके द्वारा भुगतान किया गया औसत मूल्य (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "23.76",
+    "21.76",
+    "22.76",
+    "20.76"
+   ],
+   "hi": [
+    "23.76",
+    "21.76",
+    "22.76",
+    "20.76"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '20.76' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '20.76' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 8 numbers is 876. Find their average.",
+   "hi": "8 संख्याओं का योगफल 876 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "108.5",
+    "109.5",
+    "107.5",
+    "110.5"
+   ],
+   "hi": [
+    "108.5",
+    "109.5",
+    "107.5",
+    "110.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '109.5' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '109.5' सही है।"
+  }
+ }
+]

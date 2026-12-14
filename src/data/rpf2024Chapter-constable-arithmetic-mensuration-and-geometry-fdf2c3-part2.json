@@ -1,0 +1,240 @@
+[
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "If the hypotenuse and base of a right-angled triangle are 65 cm and 60 cm, respectively, find the perimeter of the triangle.",
+   "hi": "यदि एक समकोण त्रिभुज का कण और आधार क्रमशः 65 cm और 60 cm है, तो त्रिभुज का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "150 cm",
+    "100 cm",
+    "195 cm",
+    "175 cm"
+   ],
+   "hi": [
+    "150 cm",
+    "100 cm",
+    "195 cm",
+    "175 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '150 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '150 cm' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The volume (in cm^3) of a wire of diameter 10 cm and length 56 m is: (take π = 22/7)",
+   "hi": "10 cm व्यास और 56 m लंबाई वाले किसी तार का आयतन (cm^3 में) ज्ञात कीजिए। (take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "440000",
+    "441000",
+    "440400",
+    "440700"
+   ],
+   "hi": [
+    "440000",
+    "441000",
+    "440400",
+    "440700"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '440000' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '440000' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The sides of a triangle are 7 cm, 24 cm, and 25 cm. What is the area of this triangle?",
+   "hi": "यदि एक त्रिभुज की भुजाएँ 7 cm, 24 cm, और 25 cm हैं, तो त्रिभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 70 cm^2",
+    "2. 96 cm^2",
+    "3. 50 cm^2",
+    "4. 84 cm^2"
+   ],
+   "hi": [
+    "2. 70 cm^2",
+    "3. 96 cm^2",
+    "4. 50 cm^2",
+    "1. 84 cm^2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '4. 84 cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '1. 84 cm^2' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the total surface area of a right circular cone, if the height and radius of the cone are 63 cm and 16 cm, respectively.",
+   "hi": "यदि शंकु की ऊंचाई और त्रिज्या क्रमशः 63 cm और 16 cm है, तो एक लंब वृत्तीय शंकु का सम्पूण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 1692π cm^2",
+    "2. 1962π cm^2",
+    "3. 1296π cm^2",
+    "4. 1269π cm^2"
+   ],
+   "hi": [
+    "3. 1692π cm^2",
+    "1. 1962π cm^2",
+    "2. 1296π cm^2",
+    "4. 1269π cm^2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '3. 1296π cm^2' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '2. 1296π cm^2' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "The area of a rectangular field is 2400 m^2. If the field is 80 m long, what is its perimeter?",
+   "hi": "एक आयताकार मैदान का क्षेत्रफल 2400m^2 है। यदि मैदान की लंबाई 80m है, तो इसका परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "220 m",
+    "210 m",
+    "110 m",
+    "30 m"
+   ],
+   "hi": [
+    "220 m",
+    "210 m",
+    "110 m",
+    "30 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '220 m' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '220 m' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A cylindrical rod has an outer curved surface area of 1900 cm^2. If the length of the rod is 39 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is: (Take π = 22/7)",
+   "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 1900 cm^2 है। यदि छड़ की लंबाई 39 cm है, तो छड़ की बाह्य त्रिज्या (cm में) दशमलव के दो स्थानों तक ज्ञात कीजिए। ( लीजिए) (Take π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "7.75",
+    "8.88",
+    "7.18",
+    "6.27"
+   ],
+   "hi": [
+    "7.75",
+    "8.88",
+    "7.18",
+    "6.27"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '7.75' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '7.75' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A metal sheet, 36 cm long, 6 cm wide and 1 cm thick, is melted and formed into a cube. Find the length of the edge of the cube.",
+   "hi": "36 cm लंबाई, 6 cm चौड़ाई और 1 cm मोटाई वाली एक धातु की शीट को पिघलाकर एक घन बनाया जाता है। घन के कोर की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6 cm",
+    "9 cm",
+    "3 cm",
+    "12 cm"
+   ],
+   "hi": [
+    "6 cm",
+    "9 cm",
+    "3 cm",
+    "12 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '6 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '6 cm' सही है।"
+  }
+ }
+]

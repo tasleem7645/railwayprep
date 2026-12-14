@@ -1,0 +1,580 @@
+[
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Ravi, Arvind and Vimal can complete a piece of work in 5 days, 6 days and 8 days, respectively. In how many days can all the three together complete the work?",
+   "hi": "रवि, ​अरविंद और विमल किसी काम को क्रमशः 5 दिन, 6 दिन और 8 दिन में पूरा कर सकते हैं। तीनों मिलकर उस काम को कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "2 2/59 days",
+    "3 4/51 days",
+    "3 6/65 days",
+    "2 3/47 days"
+   ],
+   "hi": [
+    "2 2/59 दिन",
+    "3 4/51 दिन",
+    "3 6/65 दिन",
+    "2 3/47 दिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '2 2/59 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '2 2/59 दिन' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Pipe P can fill 5/9 part of a tank in 25 hours and pipe Q can fill 8/9 part of the same tank in 24 hours. Both P and Q were kept open for 3 hours, then both were closed. Pipe R alone was then opened and it emptied the water in the tank in 8 hours. Pipes P, Q and R together can fill the empty tank in:",
+   "hi": "पाइप P किसी टैंक का 5/9 भाग 25 घंटे में भर सकता है और पाइप Q उसी टैंक का 8/9 भाग 24 घंटे में भर सकता है। P और Q दोनों पाइपों को 3 घंटे के लिए खुला रखा जाता है, फिर दोनों को बंद कर दिया जाता है। फिर केवल पाइप R को खोल दिया जाता है और यह टैंक को 8 घंटे में खाली कर देता है। पाइप P, Q और R एक साथ खोल दिए जाने पर, वही खाली टैंक कितने समय में भर जाएगा?"
+  },
+  "options": {
+   "en": [
+    "28 hours",
+    "23 hours",
+    "27 hours",
+    "44 hours"
+   ],
+   "hi": [
+    "28 घंटे",
+    "23 घंटे",
+    "27 घंटे",
+    "44 घंटे"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '27 hours' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '27 घंटे' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Amit can do a piece of work in 6 hours. Gopal can do it in 42 hours. With the assistance of Akshay, they completed the work in 3 hours. In how many hours can Akshay alone do it?",
+   "hi": "अमित किसी कार्य को 6 घंटे में कर सकता है। गोपाल उस कार्य को 42 घंटे में कर सकता है। अक्षय की सहायता से उन्होंने 3 घंटे में कार्य पूरा कर लिया। अक्षय अकेले उस कार्य को कितने घंटे में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "8",
+    "6"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "8",
+    "6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Anjani can do a certain piece of work in 30 days. Anjani and Khushbu can together do the same work in 24 days, and Anjani, Khushbu and Sushmita can do the same work together in 12 days. In how many days can Anjani and Sushmita do the same work?",
+   "hi": "अंजनी किसी कार्य को 30 दिनों में कर सकती है। अंजनी और खुशबू एक साथ मिलकर उसी कार्य को 24 दिनों में कर सकती हैं, तथा अंजनी, खुशबू और सुष्मिता एक साथ मिलकर उसी कार्य को 12 दिनों में कर सकती हैं। उसी कार्य को अंजनी और सुष्मिता कितने दिनों में कर सकती हैं?"
+  },
+  "options": {
+   "en": [
+    "40/3",
+    "38/5",
+    "47/4",
+    "49/3"
+   ],
+   "hi": [
+    "40/3",
+    "38/5",
+    "47/4",
+    "49/3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '40/3' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '40/3' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Alice can complete a task in 18 days, and Bob can complete the same task in 24 days. If they work together, how long will it take for them to complete the task?",
+   "hi": "ऐलिस एक काम 18 दिनों में पूरा कर सकती है, और बॉब उसी काम को 24 दिनों में पूरा कर सकता है। यदि वे एक साथ काम करते हैं, तो उन्हें काम पूरा करने म कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "10 2/7 days",
+    "10 days",
+    "8 days",
+    "9 3/5 days"
+   ],
+   "hi": [
+    "10 2/7 दिन",
+    "10 दिन",
+    "8 दिन",
+    "9 3/5 दिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '10 2/7 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '10 2/7 दिन' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "4 men can complete a piece of work in 14 days while 4 women can do it in 10 days. In how many days can 5 women and 7 men complete it?",
+   "hi": "4 पुरुष किसी कार्य को 14 दिनों में पूरा कर सकते हैं जबकि 4 महिलाए उसी कार्य को 10 दिनों में पूरा कर सकती हैं। 5 महिलाएं और 7 पुरुष इसे कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "2 days",
+    "4 days",
+    "3 days",
+    "8 days"
+   ],
+   "hi": [
+    "2 दिन",
+    "4 दिन",
+    "3 दिन",
+    "8 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '4 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '4 दिन' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "A pipe can fill a cistern in 3 hours. Due to a leak at the bottom, it is filled in 5 hours. When the cistern is full, in how much time will it be emptied by the leak?",
+   "hi": "एक पाइप एक टंकी को 3 घंटे में भर सकता है। तली में रिसाव (leak at the bottom) के कारण, यह 5 घंटे में भरती है। जब टंकी पूणतः भर जाती है, तो रिसाव के कारण इसे खाली होने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "7.5 hours",
+    "6 hours",
+    "8.5 hours",
+    "10 hours"
+   ],
+   "hi": [
+    "7.5 घंटे",
+    "6 घंटे",
+    "8.5 घंटे",
+    "10 घंटे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '7.5 hours' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '7.5 घंटे' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "A pipe can fill a tank in 6 hours. Another pipe can empty the filled tank in 12 hours. If both the pipes are opened simultaneously, then the time (in hours) in which the tank will be two-third filled, is:",
+   "hi": "एक पाइप एक टंकी को 6 घंटे में भर सकता है। दूसरा पाइप भरी हुई टंकी को 12 घंटे में खाली कर सकता है। यदि दोनों पाइपों को एक साथ खोल दिया जाए, तो टंकी का दो-तिहाई भाग भरने में कितना समय (घंटे में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "24",
+    "16",
+    "32"
+   ],
+   "hi": [
+    "8",
+    "24",
+    "16",
+    "32"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '8' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Veer can do a piece of work in 6 hours. Manoj can do it in 24 hours. With the assistance of Anand, they completed the work in 3 hours. In how many hours can Anand alone do it?",
+   "hi": "वीर किसी कार्य को 6 घंटे में कर सकता है। मनोज उस कार्य को 24 घंटे म कर सकता है। आनंद की सहायता से उन्होंने कार्य 3 घंटे में पूरा कर लिया। आनंद अकेले उस कार्य को कितने घंटे में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "10",
+    "9",
+    "7"
+   ],
+   "hi": [
+    "8",
+    "10",
+    "9",
+    "7"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '8' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Two pipes A and B can fill a tank in 24 minutes and 32 minutes, respectively. Both the pipes are opened together, but after 8 minutes pipe A is turned off. What is the total time required to fill the tank?",
+   "hi": "दो पाइप A और B एक टैंक को क्रमशः 24 मिनट और 32 मिनट में भर सकते हैं। दोनों पाइप एक साथ खोले जाते हैं, लेकिन 8 मिनट के बाद पाइप A को बंद कर दिया जाता है। टैंक भरने में कुल कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "29 min 20 sec",
+    "10 min 40 sec",
+    "24 min 36 sec",
+    "20 min 29 sec"
+   ],
+   "hi": [
+    "29 मिनट 20 सेकंड",
+    "10 मिनट 40 सेकंड",
+    "24 मिनट 36 सेकंड",
+    "20 मिनट 29 सेकंड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '29 min 20 sec' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '29 मिनट 20 सेकंड' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "9 men can complete a piece of work in 20 days while 4 women can do it in 15 days. In how many days can 5 women and 3 men complete it?",
+   "hi": "9 पुरुष किसी कार्य को 20 दिनों में पूरा कर सकते हैं जबकि 4 महिलाए उसी कार्य को 15 दिनों में पूरा कर सकती हैं। 5 महिलाएं और 3 पुरुष इसे कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "9 days",
+    "6 days",
+    "10 days",
+    "5 days"
+   ],
+   "hi": [
+    "9 दिन",
+    "6 दिन",
+    "10 दिन",
+    "5 दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '10 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '10 दिन' सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "7 men can complete a piece of work in 6 days while 4 women can do it in 14 days. In how many days can 2 women and 2 men complete it?",
+   "hi": "7 पुरुष किसी कार्य को 6 दिनों में पूरा कर सकते हैं जबकि 4 महिलाएँ उसी कार्य को 14 दिनों में पूरा कर सकती हैं। 2 महिलाएँ और 2 पुरुष इसे कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "12 days",
+    "9 days",
+    "14 days",
+    "17 days"
+   ],
+   "hi": [
+    "12 दिन",
+    "9 दिन",
+    "14 दिन",
+    "17 दिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '12 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '12 दिन' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "John and Mike can complete a piece of work in 10 hours and 15 hours, respectively. How long will it take for them to complete the work together?",
+   "hi": "जॉन और माइक किसी कार्य को क्रमशः 10 घंटे और 15 घंटे में पूरा कर सकते हैं। यदि दोनों मिलकर काम करें तो कार्य पूरा होने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "6.2 hours",
+    "6 hours",
+    "5 hours",
+    "8 hours"
+   ],
+   "hi": [
+    "6.2 घंटे",
+    "6 घंटे",
+    "5 घंटे",
+    "8 घंटे"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '6 hours' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '6 घंटे' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "An electric pump can fill a tank in 5 hours. Due to a leakage in the tank, it takes 6(1/4) hours to fill the tank. How much time will this leak take to empty the full tank if water does not get in or out of the tank through any other point during this period?",
+   "hi": "एक विद्युत पंप किसी टंकी को 5 घंटे में भर सकता है। लेकिन टंकी में रिसाव के कारण, टंकी को भरने में 6(1/4) घंटे लगते हैं। यदि इस अवधि के दौरान पानी किसी अन्य बिंदु से टंकी के अंदर या बाहर नहीं आता है, तो इस रिसाव से पूरी टंकी को खाली होने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "25 hrs",
+    "43 hrs",
+    "33 hrs",
+    "11 hrs"
+   ],
+   "hi": [
+    "25 घंटा",
+    "43 घंटा",
+    "33 घंटा",
+    "11 घंटा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '25 hrs' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '25 घंटा' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "A pipe can fill a tank in 8 hours. Another pipe can empty the filled tank in 72 hours. If both the pipes are opened simultaneously, then the time (in hours) in which the tank will be two-third filled, is:",
+   "hi": "एक पाइप एक टंकी को 8 घंटे में भर सकता है। दूसरा पाइप भरी हुई टंकी को 72 घंटे में खाली कर सकता है। यदि दोनों पाइपों को एक साथ खोल दिया जाए, तो टंकी का दो-तिहाई भाग भरने में कितना समय (घंटे में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "18",
+    "6",
+    "24"
+   ],
+   "hi": [
+    "12",
+    "18",
+    "6",
+    "24"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '6' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '6' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Abhinav is thrice as efficient as Arpan and can finish a piece of work in 34 days less than Arpan. In how many days can Arpan can finish this work?",
+   "hi": "अभिनव, अपण से तीन गुना कुशल है और किसी कार्य को अपण से 34 दिन कम समय में पूरा कर सकता है। उसी कार्य को अपण कितने दिनों म पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "48",
+    "54",
+    "51",
+    "69"
+   ],
+   "hi": [
+    "48",
+    "54",
+    "51",
+    "69"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '51' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '51' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "6 men can complete a piece of work in 12 days while 4 women can do it in 18 days. In how many days can 2 women and 2 men complete it?",
+   "hi": "6 पुरुष किसी कार्य को 12 दिनों में पूरा कर सकते हैं जबकि 4 महिलाएँ उसी कार्य को 18 दिनों में पूरा कर सकती हैं। 2 महिलाएँ और 2 पुरुष इसे कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "23 days",
+    "22 days",
+    "20 days",
+    "18 days"
+   ],
+   "hi": [
+    "23 दिन",
+    "22 दिन",
+    "20 दिन",
+    "18 दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '18 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '18 दिन' सही है।"
+  }
+ }
+]

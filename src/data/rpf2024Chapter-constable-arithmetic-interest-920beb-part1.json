@@ -1,0 +1,1702 @@
+[
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "At what rate per cent of compound interest will a sum of ₹2,000 amount to ₹4,394 in 3 years?",
+   "hi": "चक्रवृद्धि ब्याज की किस प्रतिशत दर से ₹2,000 की धनराशि 3 वर्षों मे ₹4,394 हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "35",
+    "30",
+    "25"
+   ],
+   "hi": [
+    "20",
+    "35",
+    "30",
+    "25"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '30' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '30' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A trader invests ₹50,000 at an annual compound interest rate of 6%. Find half of compound interest received after 3 years.",
+   "hi": "एक व्यापारी ₹50,000 की धनराशि 6% की वार्षिक चक्रवृद्धि ब्याज दर पर निवेश करता है। उसे 3 वर्ष बाद प्राप्त होने वाले चक्रवृद्धि ब्याज का आधा भाग ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹4,775.4",
+    "₹4,575.4",
+    "₹4,675.4",
+    "₹4,745.4"
+   ],
+   "hi": [
+    "₹4,775.4",
+    "₹4,575.4",
+    "₹4,675.4",
+    "₹4,745.4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹4,775.4' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹4,775.4' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹4560 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹4560 हो जाती है। समान राशि पर समान ब्याज दर से 1 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "380",
+    "1520",
+    "190",
+    "760"
+   ],
+   "hi": [
+    "380",
+    "1520",
+    "190",
+    "760"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '380' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '380' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹2640 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹2640 हो जाती है। समान राशि पर समान ब्याज दर से 2 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "880",
+    "220",
+    "1760",
+    "440"
+   ],
+   "hi": [
+    "880",
+    "220",
+    "1760",
+    "440"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '440' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '440' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Shagun invested ₹30,000 at compound interest of 40% per annum, compounded semi-annually. If she received ₹4x after 24 months, then what is the value of 1.5x (in ₹)?",
+   "hi": "शगुन ने ₹30,000, अर्ध-वार्षिक रूप से संयोजित होने वाले वाली 40% वार्षिक चक्रवृद्धि ब्याज दर पर निवेश किए। यदि उसे 24 महीनों के बाद ₹4x प्राप्त हुए, तो 1.5x का मान (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40,250",
+    "15,552",
+    "23,328",
+    "62,208"
+   ],
+   "hi": [
+    "40,250",
+    "15,552",
+    "23,328",
+    "62,208"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '23,328' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '23,328' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹2880 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹2880 हो जाती है। समान राशि पर समान ब्याज दर से 2 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "240",
+    "960",
+    "1920",
+    "480"
+   ],
+   "hi": [
+    "240",
+    "960",
+    "1920",
+    "480"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '480' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '480' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum of money invested at compound interest amounts to ₹9,600 in 2 years and to ₹10,800 in 3 years. Find the rate of interest per annum.",
+   "hi": "चक्रवृद्धि ब्याज पर निवेशित एक धनराशि 2 वर्ष में ₹9,600 तथा 3 वर्ष मे ₹10,800 हो जाती है। वार्षिक ब्याज दर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11.4%",
+    "13.4%",
+    "12.5%",
+    "10.5%"
+   ],
+   "hi": [
+    "11.4%",
+    "13.4%",
+    "12.5%",
+    "10.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '12.5%' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '12.5%' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Nisha lent a sum of ₹50,000 to Anu for one year and six months at a rate of 10% per annum compound interest, compounded half yearly. The amount Anu has to pay back is:",
+   "hi": "निशा ने अनु को ₹50,000 की राशि अर्धवार्षिक रूप से संयोजित होने वाली 10% वार्षिक चक्रवृद्धि ब्याज की दर से एक वर्ष छह माह के लिए उधार दी। अनु द्वारा वापस भुगतान किया जाने वाला मिश्रधन कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹58,522.25",
+    "₹57,881.25",
+    "₹58,000",
+    "₹5,57,987.50"
+   ],
+   "hi": [
+    "₹58,522.25",
+    "₹57,881.25",
+    "₹58,000",
+    "₹5,57,987.50"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹57,881.25' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹57,881.25' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Find the compound interest (in ₹) on ₹2,00,000 in 1.5 years at 4% per annum, the interest being compounded half- yearly.",
+   "hi": "यदि ब्याज अर्धवार्षिक रूप से संयोजित होता है, तो ₹2,00,000 की राशि पर 4% की वार्षिक दर से 1.5 वर्ष में प्राप्त होने वाला चक्रवृद्धि ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12,221.60",
+    "12,241.60",
+    "12,441.60",
+    "12,421.60"
+   ],
+   "hi": [
+    "12,221.60",
+    "12,241.60",
+    "12,441.60",
+    "12,421.60"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '12,241.60' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '12,241.60' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "What is the amount, including the interest, if ₹45,000 is invested for 3 years at the rate of 10% per annum compounded annually?",
+   "hi": "यदि ₹45,000 को 10% वार्षिक चक्रवृद्धि ब्याज की दर से 3 वर्षों के लिए निवेश किया जाए, तो ब्याज सहित धनराशि कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "₹59,895",
+    "₹59,890",
+    "₹59,885",
+    "₹59,900"
+   ],
+   "hi": [
+    "₹59,895",
+    "₹59,890",
+    "₹59,885",
+    "₹59,900"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹59,895' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹59,895' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Vijay borrowed an amount of ₹400000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Vijay after 3 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। विजय, प्रत्येक बैंक से ₹400000 की राशि उधार लेता है। 3 वर्ष बाद विजय द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "31000",
+    "30000",
+    "31500",
+    "29500"
+   ],
+   "hi": [
+    "31000",
+    "30000",
+    "31500",
+    "29500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '30000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '30000' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The difference between compound interest, compounded annually, and simple interest on a certain sum at 10% per annum for 2 years is ₹1,060. Find the sum (in ₹).",
+   "hi": "एक निश्चित राशि पर 10% की वार्षिक दर से 2 वर्षों में प्राप्त होने वाला चक्रवृद्धि ब्याज, यदि ब्याज वार्षिक रूप से संयोजित हो, और साधारण ब्याज का अंतर ₹1,060 है। वह राशि (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,06,000",
+    "1,06,600",
+    "1,06,060",
+    "1,60,000"
+   ],
+   "hi": [
+    "1,06,000",
+    "1,06,600",
+    "1,06,060",
+    "1,60,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '1,06,000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '1,06,000' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹3600 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹3600 हो जाती है। समान राशि पर समान ब्याज दर से 2 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1200",
+    "600",
+    "2400",
+    "300"
+   ],
+   "hi": [
+    "1200",
+    "600",
+    "2400",
+    "300"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '600' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '600' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Find the compound interest on ₹19,375 in 1 year at 8% per annum, the interest being compounded half-yearly.",
+   "hi": "₹19,375 पर अर्धवार्षिक रूप से चक्रवृद्धित 8% वार्षिक चक्रवृद्धि ब्याज दर से 1 वर्ष का चक्रवृद्धि ब्याज ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,581",
+    "₹1,561",
+    "₹1,541",
+    "₹1,591"
+   ],
+   "hi": [
+    "₹1,581",
+    "₹1,561",
+    "₹1,541",
+    "₹1,591"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹1,581' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹1,581' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Keshav borrowed an amount of ₹380000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Keshav after 4 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। केशव, प्रत्येक बैंक से ₹380000 की राशि उधार लेता है। 4 वर्ष बाद केशव द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "39500",
+    "37500",
+    "38000",
+    "39000"
+   ],
+   "hi": [
+    "39500",
+    "37500",
+    "38000",
+    "39000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '38000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '38000' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "There is a 40% increase in an amount in 4 years at simple interest. What will be the compound interest on ₹15,000 after 3 years at the same rate (compounded annually)?",
+   "hi": "किसी धनराशि में साधारण ब्याज दर से 4 वर्ष में 40% की वृद्धि होती है। ₹15,000 का समान ब्याज दर से 3 वर्ष बाद चक्रवृद्धि ब्याज कितना होगा (जबकि ब्याज वार्षिक रूप से संयोजित किया जाता है)?"
+  },
+  "options": {
+   "en": [
+    "₹5,000",
+    "₹4,965",
+    "₹19,965",
+    "₹1,331"
+   ],
+   "hi": [
+    "₹5,000",
+    "₹4,965",
+    "₹19,965",
+    "₹1,331"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹4,965' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹4,965' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "At what rate of compound interest per annum will a sum of ₹3,600 become ₹4,277.16 in 2 years?",
+   "hi": "₹3,600 की धनराशि वार्षिक चक्रवृद्धि ब्याज की किस दर से 2 वर्षों मे ₹4,277.16 हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "8%",
+    "8.5%",
+    "9%",
+    "9.5%"
+   ],
+   "hi": [
+    "8%",
+    "8.5%",
+    "9%",
+    "9.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '9%' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '9%' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Ajay borrowed an amount of ₹500000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Ajay after 2 years.",
+   "hi": "दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। अजय, प्रत्येक बैंक से ₹500000 की राशि ऋण पर लेता है। 2 वर्ष बाद अजय द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "26500",
+    "26000",
+    "25000",
+    "24500"
+   ],
+   "hi": [
+    "26500",
+    "26000",
+    "25000",
+    "24500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '25000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '25000' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A certain sum invested at 8% per annum compound interest, compounded annually, amounts to ₹10,580 at the end of 2 years. Find the sum.",
+   "hi": "कोई निश्चित धनराशि 8% वार्षिक चक्रवृद्धि ब्याज दर से निवेश करने पर 2 वर्ष के अंत में ₹10,580 हो जाती है जबकि ब्याज वार्षिक रूप से संयोजित होता है। धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹9,007.64",
+    "₹9,070.64",
+    "₹9,600.70",
+    "₹9,400.70"
+   ],
+   "hi": [
+    "₹9,007.64",
+    "₹9,070.64",
+    "₹9,600.70",
+    "₹9,400.70"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹9,070.64' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹9,070.64' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum of ₹5,000 is invested for 2 years at an annual interest rate of 6%. What will be the difference in the Compound Interest (CI) and Simple Interest (SI) at the end of 2 years? Use (1.06)^2 = 1.1236",
+   "hi": "₹5,000 की धनराशि 2 वर्षों के लिए 6% की वार्षिक ब्याज दर पर निवेश की जाती है। 2 वर्ष के अंत में, चक्रवृद्धि ब्याज (CI) और साधारण ब्याज (SI) में अंतर कितना होगा? (1.06)^2 = 1.1236 का उपयोग कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹28",
+    "₹18",
+    "₹16",
+    "₹48"
+   ],
+   "hi": [
+    "₹28",
+    "₹18",
+    "₹16",
+    "₹48"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹18' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹18' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Atul borrowed an amount of ₹420000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Atul after 3 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। अतुल, प्रत्येक बैंक से ₹420000 की राशि उधार लेता है। 3 वर्ष बाद अतुल द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33000",
+    "31000",
+    "32500",
+    "31500"
+   ],
+   "hi": [
+    "33000",
+    "31000",
+    "32500",
+    "31500"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '31500' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '31500' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹5040 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹5040 हो जाती है। समान राशि पर समान ब्याज दर से 2 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "420",
+    "840",
+    "3360",
+    "1680"
+   ],
+   "hi": [
+    "420",
+    "840",
+    "3360",
+    "1680"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '840' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '840' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "If you give ₹4,000 to your friend for 2 years at an interest rate of 5%, compounded annually. How much money (in ₹) will your friend return after 2 years?",
+   "hi": "यदि आप अपने मित्र को 5% वार्षिक चक्रवृद्धि ब्याज दर पर 2 वर्ष के लिए ₹4,000 देते हैं तो 2 वर्ष बाद आपका मित्र कितनी धनराशि (₹ में) लौटाएगा?"
+  },
+  "options": {
+   "en": [
+    "44,410",
+    "4,410",
+    "8,820",
+    "441"
+   ],
+   "hi": [
+    "44,410",
+    "4,410",
+    "8,820",
+    "441"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '4,410' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '4,410' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Radhika invested a sum of money at a compound interest of 40% per annum compounding half-yearly for 18 months. If the amount received by Radhika at the end of 18 months is ₹51,840, then what was the sum of money (in ₹) invested by Radhika?",
+   "hi": "राधिका ने 18 महीने के लिए किसी धनराशि को अर्धवार्षिक रूप से संयोजित होने वाले 40% वार्षिक चक्रवृद्धि ब्याज दर पर निवेश किया। यदि 18 महीने के अंत में राधिका को प्राप्त मिश्रधन ₹51,840 है, तो राधिका द्वारा निवेश की गई धनराशि (₹ में) कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "29,500",
+    "30,000",
+    "29,000",
+    "30,500"
+   ],
+   "hi": [
+    "29,500",
+    "30,000",
+    "29,000",
+    "30,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '30,000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '30,000' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Diya borrowed a sum of ₹25,000 from Abha for two years. If the rate of interest is 8% compounded annually, find the amount that Diya has to pay back.",
+   "hi": "दीया ने आभा से ₹25,000 की राशि दो वर्ष के लिए उधार ली। यदि ब्याज 8% वार्षिक की दर से चक्रवृद्धित किया जाता है, तो दीया द्वारा वापस भुगतान की जाने वाली राशि (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹27,610",
+    "₹29,160",
+    "₹26,910",
+    "₹28,360"
+   ],
+   "hi": [
+    "₹27,610",
+    "₹29,160",
+    "₹26,910",
+    "₹28,360"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹29,160' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹29,160' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹3120 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 3 वर्ष बाद ₹3120 हो जाती है। समान राशि पर समान ब्याज दर से 1 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "480",
+    "240",
+    "960",
+    "120"
+   ],
+   "hi": [
+    "480",
+    "240",
+    "960",
+    "120"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '240' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '240' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "An amount of ₹50,000 is invested at an annual interest rate of 4%, compounded half yearly. What will be the total amount after 2 years (round up to two decimal places)?",
+   "hi": "₹50,000 की धनराशि 4% वार्षिक ब्याज दर पर निवेश की जाती है, जबकि ब्याज अर्धवार्षिक रूप से चक्रवृद्धित होता है। 2 वर्ष बाद कुल कितनी धनराशि प्राप्त होगी (दो दशमलव स्थानों तक पूर्णांकित)?"
+  },
+  "options": {
+   "en": [
+    "₹52,121.61",
+    "₹55,000",
+    "₹54,121.61",
+    "₹53,120"
+   ],
+   "hi": [
+    "₹52,121.61",
+    "₹55,000",
+    "₹54,121.61",
+    "₹53,120"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹54,121.61' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹54,121.61' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Sachin borrowed an amount of ₹460000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Sachin after 2 (in ₹) years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। सचिन, प्रत्येक बैंक से ₹460000 की राशि उधार लेता है। 2 वर्ष बाद सचिन द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23000",
+    "22500",
+    "24500",
+    "24000"
+   ],
+   "hi": [
+    "23000",
+    "22500",
+    "24500",
+    "24000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '23000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '23000' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "On an amount, the difference in interests is ₹225 at 10% per annum rate when the interest is compounded semi- annually and annually, respectively, in a year. The amount (in ₹) is:",
+   "hi": "एक राशि पर, जब ब्याज 10% वार्षिक दर से एक वर्ष के लिए क्रमशः अर्ध- वार्षिक और वार्षिक रूप से संयोजित किया जाता है, तो ब्याज में अंतर ₹225 है। राशि (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "80,000",
+    "75,000",
+    "90,000",
+    "1,00,000"
+   ],
+   "hi": [
+    "80,000",
+    "75,000",
+    "90,000",
+    "1,00,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '90,000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '90,000' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum of ₹8,000 is invested at an annual interest rate of 12% compounded half-yearly for 2 years. Calculate the compound interest earned at the end of 2 years.(Rounded off to the nearest integer)",
+   "hi": "₹8,000 की राशि 2 वर्षों के लिए अर्धवार्षिक रूप से संयोजित 12% की वार्षिक ब्याज दर पर निवेश की जाती है। 2 वर्ष के अंत में अर्जित चक्रवृद्धि ब्याज की गणना करें। (निकटतम पूर्णांक तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "₹2,100",
+    "₹2,280",
+    "₹2,200",
+    "₹2,150"
+   ],
+   "hi": [
+    "₹2,100",
+    "₹2,280",
+    "₹2,200",
+    "₹2,150"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹2,100' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹2,100' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Chetan borrowed an amount of ₹420000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Chetan after 2 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। चेतन, प्रत्येक बैंक से ₹420000 की राशि ऋण पर लेता है। 2 वर्ष बाद चेतन द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22500",
+    "20500",
+    "21000",
+    "22000"
+   ],
+   "hi": [
+    "22500",
+    "20500",
+    "21000",
+    "22000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '21000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '21000' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "X invested ₹m for simple interest at 10% rate of interest per annum for 4 years, and Y invested ₹2,000 more than X for compound interest at 20% rate of interest per annum for 2 years. The ratio of the interest obtained by X and Y is 10 : 33, respectively. Find the investment of X.",
+   "hi": "X ने ₹m की धनराशि 10% वार्षिक साधारण ब्‍याज दर पर 4 वष के लिए निवेश की, और Y ने X से ₹2,000 अधिक की धनराशि 20% वार्षिक चक्रवृद्धि ब्याज दर पर 2 वष के लिए निवेश की। X और Y द्वारा प्राप्त ब्याज का अनुपात क्रमशः 10 : 33 है। X का निवेश ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1000",
+    "₹4,000",
+    "₹3,000",
+    "₹2,000"
+   ],
+   "hi": [
+    "₹1000",
+    "₹4,000",
+    "₹3,000",
+    "₹2,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹1000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹1000' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹4800 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वष बाद ₹4800 हो जाती है। समान राशि पर समान ब्याज दर से 2 वष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "400",
+    "1600",
+    "3200",
+    "800"
+   ],
+   "hi": [
+    "400",
+    "1600",
+    "3200",
+    "800"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '800' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '800' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Gopal borrowed an amount of ₹440000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Gopal after 2 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। गोपाल, प्रत्येक बैंक से ₹440000 की राशि उधार लेता है। 2 वष बाद गोपाल द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23500",
+    "21500",
+    "22000",
+    "23000"
+   ],
+   "hi": [
+    "23500",
+    "21500",
+    "22000",
+    "23000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '22000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '22000' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The difference between the compound interest (compounded annually) and the simple interest on a certain sum at 10% per annum for 2 years is ₹547. Find the sum.",
+   "hi": "एक निश्चित धनराशि पर 10% वार्षिक ब्याज दर से 2 वष के चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजित) और साधारण ब्याज के बीच का अंतर ₹547 है। धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹54,700",
+    "₹74,500",
+    "₹45,700",
+    "₹50,000"
+   ],
+   "hi": [
+    "₹54,700",
+    "₹74,500",
+    "₹45,700",
+    "₹50,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹54,700' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹54,700' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The difference between the compound interest and simple interest for the sum of ₹5,000 at 10% per annum for two years is:",
+   "hi": "₹5,000 की राशि पर 10% वार्षिक दर से दो वष के चक्रवृद्धि ब्याज और साधारण ब्याज के बीच का अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹50",
+    "₹53",
+    "₹49",
+    "₹52"
+   ],
+   "hi": [
+    "₹50",
+    "₹53",
+    "₹49",
+    "₹52"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹50' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹50' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Mamta invested a certain amount for compound interest at 10% per annum (compounded half yearly) for 2 years. If the interest obtained by Mamta is ₹1,034.43, then find the total amount invested by her.",
+   "hi": "ममता ने एक निश्चित धनराशि 10% वार्षिक चक्रवृद्धि ब्याज दर (अध- वार्षिक रूप से संयोजित) पर 2 वर्षों के लिए निवेश की। यदि ममता द्वारा प्राप्त ब्याज ₹1,034.43 है, तो उसके द्वारा निवेश की गई कुल धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹4,400",
+    "₹4,200",
+    "₹4,800",
+    "₹4,600"
+   ],
+   "hi": [
+    "₹4,400",
+    "₹4,200",
+    "₹4,800",
+    "₹4,600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹4,800' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹4,800' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹3840 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वष बाद ₹3840 हो जाती है। समान राशि पर समान ब्याज दर से 1 वष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "640",
+    "160",
+    "1280",
+    "320"
+   ],
+   "hi": [
+    "640",
+    "160",
+    "1280",
+    "320"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '320' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '320' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Mukund borrowed an amount of ₹440000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Mukund after 4 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। मुकुंद, प्रत्येक बैंक से ₹440000 की राशि उधार लेता है। 4 वष बाद मुकुंद द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "45500",
+    "44000",
+    "43500",
+    "45000"
+   ],
+   "hi": [
+    "45500",
+    "44000",
+    "43500",
+    "45000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '44000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '44000' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "An amount of ₹20,000 is invested at an annual interest rate of 10%, compounded annually. What will be the compound interest earned after 3 years?",
+   "hi": "₹20,000 की धनराशि 10% वार्षिक ब्याज दर पर निवेश की जाती है, जबकि ब्‍याज वार्षिक रूप से चक्रवृद्धि त होता है। 3 वष बाद प्राप्त चक्रवृद्धि ब्याज कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹5,625",
+    "₹6,430",
+    "₹6,777",
+    "₹6,620"
+   ],
+   "hi": [
+    "₹5,625",
+    "₹6,430",
+    "₹6,777",
+    "₹6,620"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹6,620' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹6,620' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The amount that ₹4,375 computes in 2 years at annual compound interest, if the rates for the successive years be 8% and 12% per annum, respectively, is:",
+   "hi": "₹4,375 पर वार्षिक चक्रवृद्धि ब्याज से 2 वर्षों में गणना करके प्राप्त किया जाने वाला मिश्रधन ज्ञात कीजिए, यदि क्रमिक वर्षों के लिए दरें क्रमशः 8% और 12% वार्षिक हों।"
+  },
+  "options": {
+   "en": [
+    "₹5,292",
+    "₹5,250",
+    "₹4,812",
+    "₹4,417"
+   ],
+   "hi": [
+    "₹5,292",
+    "₹5,250",
+    "₹4,812",
+    "₹4,417"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹5,292' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹5,292' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹2160 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वष बाद ₹2160 हो जाती है। समान राशि पर समान ब्याज दर से 1 वष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "720",
+    "360",
+    "90",
+    "180"
+   ],
+   "hi": [
+    "720",
+    "360",
+    "90",
+    "180"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '180' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '180' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The difference between the compound interest (compounded annually) and simple interest on a sum of money for two years at 11% per annum is ₹242. Find the sum.",
+   "hi": "किसी धनराशि पर 11% वार्षिक ब्याज की दर से दो वर्षों के लिए चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजित) और साधारण ब्याज के बीच का अंतर ₹242 है। धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹20,000",
+    "₹21,800",
+    "₹20,500",
+    "₹21,000"
+   ],
+   "hi": [
+    "₹20,000",
+    "₹21,800",
+    "₹20,500",
+    "₹21,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹20,000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹20,000' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "The rate of interest is 8% per annum and the interest is compounded semi-annually. The equivalent rate of interest per annum in a time period of one year is ____%.",
+   "hi": "8% की वार्षिक ब्याज दर पर, ब्याज अध-वार्षिक रूप से चक्रवृद्धि त होता है। एक वष की समय अवधि में ब्याज का समतुल्य वार्षिक ब्याज दर ____% है।"
+  },
+  "options": {
+   "en": [
+    "8.16",
+    "8.20",
+    "8.25",
+    "8.00"
+   ],
+   "hi": [
+    "8.16",
+    "8.20",
+    "8.25",
+    "8.00"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '8.16' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '8.16' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A bank offers 10% per annum compound interest calculated on half-yearly basis. A customer deposits ₹3,60,000 each on 1^st January and 1^st July of a year. At the end of the year, find the amount he would have gained by way of interest.",
+   "hi": "एक बैंक 10% चक्रवृद्धि ब्याज प्रदान करता है जिसकी अध-वार्षिक आधार पर गणना की जाती है। एक ग्राहक एक ही वष की 1 जनवरी और 1 जुलाई को प्रत्येक तारीख को ₹3,60,000 की राशि बैंक में जमा करता है। वष के अंत में, ब्याज के रूप में उसे कितनी धनराशि प्राप्त होगी।"
+  },
+  "options": {
+   "en": [
+    "₹4,33,800",
+    "₹3,24,900",
+    "₹3,75,600",
+    "₹54,900"
+   ],
+   "hi": [
+    "₹4,33,800",
+    "₹3,24,900",
+    "₹3,75,600",
+    "₹54,900"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹54,900' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹54,900' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹2880 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वष बाद ₹2880 हो जाती है। समान राशि पर समान ब्याज दर से 1 वष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "960",
+    "480",
+    "120",
+    "240"
+   ],
+   "hi": [
+    "960",
+    "480",
+    "120",
+    "240"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '240' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '240' सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "What will be the compound interest (in ₹) on a sum of ₹30,000 after two years at a rate of 16% per annum compounded annually?",
+   "hi": "₹30,000 की राशि पर ब्‍याज वार्षिक रूप से संयोजित किए जाने पर 16% वार्षिक दर से दो वष बाद चक्रवृद्धि ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "10,368",
+    "10,638",
+    "10,683",
+    "10,386"
+   ],
+   "hi": [
+    "10,368",
+    "10,638",
+    "10,683",
+    "10,386"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '10,368' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '10,368' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum of ₹4,000 is invested at 10% per annum, compounded annually. What will the difference between the compound interest (in ₹) earned in the second year and the first year be?",
+   "hi": "₹4,000 की धनराशि का 10% वार्षिक ब्याज दर पर निवेश किया जाता है, जो वार्षिक रूप से चक्रवृद्धि त होती है। दूसरे वष और पहले वष में अर्जित चक्रवृद्धि ब्याज (₹ में) के बीच कितना अंतर होगा?"
+  },
+  "options": {
+   "en": [
+    "60",
+    "40",
+    "50",
+    "46"
+   ],
+   "hi": [
+    "60",
+    "40",
+    "50",
+    "46"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '40' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '40' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Salim borrows a sum of ₹60,000 from the bank for 18 months at R% per annum compound interest (interest being calculated half yearly). The amount paid back by Salim to the bank was ₹69,457.5. The value of R is:",
+   "hi": "सलीम ने बैंक से ₹60,000 की राशि R% वार्षिक चक्रवृद्धि ब्याज (ब्याज की गणना अधवार्षिक रूप से की जाती है) की दर से 18 माह के लिए उधार ली। सलीम द्वारा बैंक को वापस भुगतान की गई राशि ₹69,457.5 थी। R का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5%",
+    "12%",
+    "20%",
+    "10%"
+   ],
+   "hi": [
+    "5%",
+    "12%",
+    "20%",
+    "10%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '10%' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '10%' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹5040 after 4 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 1 year?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 4 वष बाद ₹5040 हो जाती है। समान राशि पर समान ब्याज दर से 1 वष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "720",
+    "180",
+    "360",
+    "1440"
+   ],
+   "hi": [
+    "720",
+    "180",
+    "360",
+    "1440"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '360' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '360' सही है।"
+  }
+ }
+]
