@@ -1,0 +1,2561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Zero line",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "________ is the line of zero deviation and represents the basic size.",
+   "hi": "________ शून्य विचलन की रेखा है और मूल आमाप को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "Zero line",
+    "Actual size",
+    "Nominal size",
+    "Tolerable size"
+   ],
+   "hi": [
+    "शून्य रेखा",
+    "वास्तविक आमाप",
+    "अभिहित आमाप",
+    "सहनीय आमाप"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Zero line",
+   "keyConcept": "Limits, Fits & Tolerance • Turner",
+   "en": "The zero line is the reference line of zero deviation corresponding to the basic size.",
+   "hi": "शून्य रेखा मूल आमाप के संगत शून्य विचलन की संदर्भ रेखा होती है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "MDI mode",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "Which of the following is an important feature of MDI mode in CNC turning?",
+   "hi": "CNC टर्निंग में MDI मोड की महत्वपूर्ण विशेषता निम्नलिखित में से कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "It allows the operator to enter code manually.",
+    "It uses advanced simulation for error detection.",
+    "It executes the complete programme automatically.",
+    "It reduces the need for operator involvement."
+   ],
+   "hi": [
+    "यह ऑपरेटर को मैन्युअल रूप से कोड दर्ज करने की सुविधा देता है।",
+    "यह त्रुटि पहचान के लिए उन्नत सिमुलेशन का उपयोग करता है।",
+    "यह स्वचालित रूप से संपूर्ण प्रोग्राम निष्पादित करता है।",
+    "यह ऑपरेटर की भागीदारी की आवश्यकता को कम करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MDI mode",
+   "keyConcept": "CNC Machining • Turner",
+   "en": "In MDI mode the operator enters and executes programme commands manually, block by block.",
+   "hi": "MDI मोड में ऑपरेटर प्रोग्राम आदेशों को मैन्युअल रूप से दर्ज करके एक-एक ब्लॉक निष्पादित करता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Screwdrivers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following screwdrivers has cross-shaped tips that are unlikely to slip from the cruciform slots in Phillips recessed-head screws?",
+   "hi": "निम्नलिखित में से किस स्क्रूड्राइवर में क्रॉस-आकृति की नोक होती है, जिसके फिलिप्स रिसेस्ड हेड स्क्रू के क्रूसिफॉर्म खाँचों से फिसलने की संभावना नहीं होती है?"
+  },
+  "options": {
+   "en": [
+    "Stumpy screwdriver",
+    "Offset screwdriver",
+    "Cross-recess screwdriver",
+    "Ratchet screwdriver"
+   ],
+   "hi": [
+    "स्टम्पी स्क्रूड्राइवर",
+    "ऑफसेट स्क्रूड्राइवर",
+    "क्रॉस-रिसेस स्क्रूड्राइवर",
+    "रैचेट स्क्रूड्राइवर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Screwdrivers",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A cross-recess screwdriver fits the cruciform Phillips recess and resists slipping.",
+   "hi": "क्रॉस-रिसेस स्क्रूड्राइवर फिलिप्स के क्रूसिफॉर्म खाँचे में ठीक बैठता है और फिसलने से रोकता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Riveted joints",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "In a riveted joint, the diameter (d) for a given thickness of the plates is given by _________________, where t = thickness of plates in mm.",
+   "hi": "रिवेटेड जोड़ में, प्लेटों की दी गई मोटाई के लिए व्यास (d) _________________ द्वारा दिया जाता है, जहाँ t = प्लेटों की मोटाई mm में है।"
+  },
+  "options": {
+   "en": [
+    "d = 6√t",
+    "d = 3.5√t",
+    "d = 15√t",
+    "d = 12√t"
+   ],
+   "hi": [
+    "d = 6√t",
+    "d = 3.5√t",
+    "d = 15√t",
+    "d = 12√t"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Riveted joints",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "By Unwin's formula, rivet diameter d = 6√t, with t in mm.",
+   "hi": "अनविन सूत्र के अनुसार रिवेट व्यास d = 6√t होता है, जहाँ t mm में है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Plain turning",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "When one side of a job with parallel diameter is cut and turned completely or partially to reduce its diameter on the lathe machine, it is called _________.",
+   "hi": "जब समानांतर व्यास वाले जॉब के एक भाग को काटकर लेथ मशीन द्वारा उसका व्यास कम करने के लिए पूरी तरह अथवा आंशिक रूप से टर्न किया जाता है, तो इसे _________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "Knurling",
+    "Chamfering",
+    "Taper turning",
+    "Turning"
+   ],
+   "hi": [
+    "नर्लिंग",
+    "चैम्फरिंग",
+    "टेपर टर्निंग",
+    "टर्निंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Plain turning",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "Reducing the diameter of a parallel job on a lathe is plain turning.",
+   "hi": "लेथ पर समानांतर जॉब का व्यास कम करना साधारण टर्निंग कहलाता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Independent chuck",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "What is the main advantage of using an independent chuck on a lathe?",
+   "hi": "खराद में स्वतंत्र चक का उपयोग करने का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "It is used only for high-speed machining.",
+    "Each jaw can be adjusted independently for irregular workpieces.",
+    "It centres the workpiece automatically.",
+    "All jaws move together."
+   ],
+   "hi": [
+    "इसका उपयोग केवल उच्च गति वाली मशीनिंग के लिए किया जाता है।",
+    "अनियमित कार्यवस्तुओं के लिए प्रत्येक जबड़े को स्वतंत्र रूप से समायोजित किया जा सकता है।",
+    "यह कार्यवस्तु को स्वचालित रूप से केंद्र में रखता है।",
+    "सभी जबड़े एक साथ चलते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Independent chuck",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "In an independent (4-jaw) chuck each jaw moves separately, so irregular work can be held and centred.",
+   "hi": "स्वतंत्र (4-जबड़ा) चक में प्रत्येक जबड़ा अलग-अलग चलता है, इसलिए अनियमित कार्य को पकड़कर केंद्रित किया जा सकता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Friction",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Why do cars have treaded tyres?",
+   "hi": "कारों में ट्रेडेड टायर क्यों होते हैं?"
+  },
+  "options": {
+   "en": [
+    "To increase friction and grip on the road",
+    "To reduce weight",
+    "To decrease friction",
+    "To increase speed"
+   ],
+   "hi": [
+    "सड़क पर घर्षण और पकड़ बढ़ाने के लिए",
+    "भार कम करने के लिए",
+    "घर्षण कम करने के लिए",
+    "चाल बढ़ाने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Friction",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Tyre treads increase friction and grip between the tyre and the road.",
+   "hi": "टायर के ट्रेड टायर और सड़क के बीच घर्षण तथा पकड़ बढ़ाते हैं।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Malleability",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Malleability is most important for which type of industrial application?",
+   "hi": "आघातवर्धनीयता किस प्रकार के औद्योगिक अनुप्रयोग के लिए सर्वाधिक महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "Bearing production",
+    "Cutting tool manufacturing",
+    "Wire manufacturing",
+    "Sheet metal fabrication"
+   ],
+   "hi": [
+    "बेयरिंग उत्पादन",
+    "कर्तन टूल विनिर्माण",
+    "तार विनिर्माण",
+    "चादरी धातु संविरचन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Malleability",
+   "keyConcept": "Materials & Heat Treatment • Turner",
+   "en": "Malleability is the property of being beaten or rolled into thin sheets, essential in sheet-metal work.",
+   "hi": "आघातवर्धनीयता धातु को पीटकर या बेलकर पतली चादर बनाने का गुण है, जो चादरी धातु कार्य में आवश्यक है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Surface roughness grades",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Identify the roughness grade number for a roughness value of 0.025 µm.",
+   "hi": "0.025 µm के रूक्षता मान के लिए रूक्षता ग्रेड संख्या की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "N1",
+    "N4",
+    "N3",
+    "N2"
+   ],
+   "hi": [
+    "N1",
+    "N4",
+    "N3",
+    "N2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Surface roughness grades",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "Roughness grade N1 corresponds to Ra 0.025 µm, the finest grade in the series.",
+   "hi": "रूक्षता ग्रेड N1 का मान Ra 0.025 µm होता है, जो श्रेणी का सबसे सूक्ष्म ग्रेड है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Radius gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What type of surfaces can be checked using a radius gauge?",
+   "hi": "त्रिज्या प्रमापी का उपयोग करके किस प्रकार की सतहों की जाँच की जा सकती है?"
+  },
+  "options": {
+   "en": [
+    "Both internal and external curved surfaces",
+    "Only flat surfaces",
+    "Only internal curved surfaces",
+    "Only external curved surfaces"
+   ],
+   "hi": [
+    "आंतरिक और बाहरी दोनों वक्रित सतहें",
+    "केवल सपाट सतहें",
+    "केवल आंतरिक वक्रित सतहें",
+    "केवल बाहरी वक्रित सतहें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Radius gauge",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A radius gauge set has concave and convex leaves for checking internal and external radii.",
+   "hi": "त्रिज्या प्रमापी सेट में आंतरिक और बाहरी त्रिज्याओं की जाँच के लिए अवतल तथा उत्तल पत्तियाँ होती हैं।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Tempering",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "What is the maximum temperature generally used for tempering hardened steel?",
+   "hi": "कठोरीकृत स्टील के मृदुकरण के लिए प्रयुक्त अधिकतम तापमान सामान्यतः कितना है?"
+  },
+  "options": {
+   "en": [
+    "400°C",
+    "600°C",
+    "300°C",
+    "200°C"
+   ],
+   "hi": [
+    "400°C",
+    "600°C",
+    "300°C",
+    "200°C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Tempering",
+   "keyConcept": "Materials & Heat Treatment • Turner",
+   "en": "Tempering of hardened steel is generally carried out up to about 600°C to reduce brittleness.",
+   "hi": "भंगुरता कम करने के लिए कठोरीकृत स्टील का मृदुकरण सामान्यतः लगभग 600°C तक किया जाता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Hand reamer",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "The primary function of a hand reamer is ____________________.",
+   "hi": "दस्ती परिवेधक का प्राथमिक कार्य ____________________ है।"
+  },
+  "options": {
+   "en": [
+    "to drill new holes in the workpiece",
+    "to enlarge and finish an existing hole to accurate size",
+    "to make keyways in a shaft",
+    "to cut external threads on the workpiece"
+   ],
+   "hi": [
+    "कार्यवस्तु में नए छिद्र ड्रिल करना",
+    "विद्यमान छिद्र को सटीक आकार में बड़ा एवं परिसज्जित करना",
+    "शैफ्ट में की-वे बनाना",
+    "कार्यवस्तु पर बाहरी चूड़ी काटना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hand reamer",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "A reamer enlarges and finishes an already drilled hole to accurate size and finish.",
+   "hi": "परिवेधक पहले से ड्रिल किए छिद्र को सटीक आकार और परिसज्जा तक बड़ा करता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Planer gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "How is the height of a planer gauge adjusted?",
+   "hi": "प्लानर गेज की ऊँचाई कैसे समायोजित की जाती है?"
+  },
+  "options": {
+   "en": [
+    "By rotating a vernier scale",
+    "By tightening a micrometer screw",
+    "By using slip gauges",
+    "By applying pressure manually"
+   ],
+   "hi": [
+    "वर्नियर स्केल को घुमाकर",
+    "माइक्रोमीटर स्क्रू को कसकर",
+    "स्लिप गेज का उपयोग करके",
+    "मैन्युअल रूप से दाब डालकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Planer gauge",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A planer gauge is set to the required height with slip gauges.",
+   "hi": "प्लानर गेज को स्लिप गेज द्वारा आवश्यक ऊँचाई पर सेट किया जाता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Electrical safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a key electrical safety tip in a workshop?",
+   "hi": "निम्नलिखित में से कौन-सा कार्यशाला में प्रमुख विद्युत सुरक्षा सुझाव है?"
+  },
+  "options": {
+   "en": [
+    "Operate machines with wet hands",
+    "Ignore frayed wires if the device is still working",
+    "Use water to clean electrical panels",
+    "Ensure electrical equipment is properly grounded"
+   ],
+   "hi": [
+    "गीले हाथों से मशीनों को प्रचालित करें",
+    "यदि डिवाइस अभी भी कार्य कर रहा है तो घिसे हुए तारों की उपेक्षा करें",
+    "विद्युत पैनलों को साफ करने के लिए जल का उपयोग करें",
+    "सुनिश्चित करें कि विद्युत उपकरण ठीक से ग्राउंडेड है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrical safety",
+   "keyConcept": "Safety • Turner",
+   "en": "Proper earthing/grounding of electrical equipment prevents electric shock from faults.",
+   "hi": "विद्युत उपकरणों की उचित ग्राउंडिंग दोष की स्थिति में विद्युत झटके से बचाती है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Gas cylinder safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is acetylene gas not stored in its gaseous form under pressure above 1 kg/cm² in cylinders?",
+   "hi": "ऐसीटिलीन गैस को उसके गैसीय रूप में सिलेंडरों में 1 kg/cm² से अधिक दाब पर क्यों संग्रहित नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Because it loses its flammability and becomes ineffective",
+    "Because it reacts with the cylinder material and causes corrosion",
+    "Because it becomes unstable and may explode under high pressure",
+    "Because it condenses into a liquid and reduces efficiency"
+   ],
+   "hi": [
+    "क्योंकि यह अपनी ज्वलनशीलता खो देती है और अप्रभावी हो जाती है",
+    "क्योंकि यह सिलेंडर की सामग्री के साथ अभिक्रिया करती है और संक्षारण का कारण बनती है",
+    "क्योंकि यह अस्थिर हो जाती है और उच्च दाब में विस्फोट कर सकती है",
+    "क्योंकि यह द्रव में संघनित हो जाती है और दक्षता कम कर देती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Gas cylinder safety",
+   "keyConcept": "Safety • Turner",
+   "en": "Free acetylene under high pressure is unstable and can decompose explosively, so it is stored dissolved in acetone.",
+   "hi": "उच्च दाब पर मुक्त ऐसीटिलीन अस्थिर होती है और विस्फोटक रूप से विघटित हो सकती है, इसलिए इसे ऐसीटोन में घोलकर रखा जाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Grinding wheel grade",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "What does the grade of a grinding wheel indicate?",
+   "hi": "ग्राइंडिंग व्हील का ग्रेड क्या निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "The type of abrasive used",
+    "The bond strength that holds the abrasive grains in place",
+    "The wheel's rotational speed",
+    "The wheel's overall diameter"
+   ],
+   "hi": [
+    "प्रयुक्त अपघर्षी का प्रकार",
+    "अपघर्षी कणों को स्थान पर बनाए रखने वाली बंधन सामर्थ्य",
+    "व्हील की घूर्णन चाल",
+    "व्हील का समग्र व्यास"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Grinding wheel grade",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "Grade indicates the hardness/bond strength holding the abrasive grains.",
+   "hi": "ग्रेड अपघर्षी कणों को पकड़े रखने वाली बंधन सामर्थ्य अर्थात कठोरता को दर्शाता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Angles",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "An angle greater than 180 degrees is referred to as ________________.",
+   "hi": "180 डिग्री से अधिक के कोण को _______________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "a right angle",
+    "an acute angle",
+    "an obtuse angle",
+    "a reflex angle"
+   ],
+   "hi": [
+    "समकोण",
+    "न्यून कोण",
+    "अधिक कोण",
+    "प्रतिवर्ती कोण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Angles",
+   "keyConcept": "Workshop Calculation • Turner",
+   "en": "An angle greater than 180° and less than 360° is a reflex angle.",
+   "hi": "180° से अधिक और 360° से कम कोण प्रतिवर्ती कोण कहलाता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Feed drives",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "Which of the following is not a type of feed drive used in CNC machines?",
+   "hi": "निम्नलिखित में से कौन-सा CNC मशीनों में प्रयुक्त फीड ड्राइव का एक प्रकार नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Brushless DC servo motor",
+    "AC servo motor",
+    "Induction generator",
+    "DC servo motor"
+   ],
+   "hi": [
+    "ब्रशरहित DC सर्वो मोटर",
+    "AC सर्वो मोटर",
+    "प्रेरण जनित्र",
+    "DC सर्वो मोटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Feed drives",
+   "keyConcept": "CNC Machining • Turner",
+   "en": "CNC feed drives use servo motors; an induction generator is not a feed drive.",
+   "hi": "CNC फीड ड्राइव में सर्वो मोटर का उपयोग होता है; प्रेरण जनित्र फीड ड्राइव नहीं है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Fuel spillage",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a major risk associated with fuel spillage?",
+   "hi": "निम्नलिखित में से कौन-सा ईंधन उत्प्लाव से संबंधित प्रमुख जोखिम है?"
+  },
+  "options": {
+   "en": [
+    "Fire hazards and environmental contamination",
+    "Better lubrication for workshop floors",
+    "Increased productivity",
+    "Reduced need for ventilation"
+   ],
+   "hi": [
+    "अग्नि का संकट और पर्यावरण प्रदूषण",
+    "कार्यशाला के फर्श के लिए बेहतर स्नेहन",
+    "उत्पादकता में वृद्धि",
+    "वेंटिलेशन की कम आवश्यकता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuel spillage",
+   "keyConcept": "Safety • Turner",
+   "en": "Spilt fuel creates fire hazard and contaminates soil and water.",
+   "hi": "गिरा हुआ ईंधन अग्नि संकट पैदा करता है और मिट्टी तथा जल को प्रदूषित करता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "G codes",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "In CNC programming, what does the two-digit number after the letter 'G' represent?",
+   "hi": "CNC प्रोग्रामिंग में अक्षर 'G' के बाद दो अंकों की संख्या क्या निरूपित करती है?"
+  },
+  "options": {
+   "en": [
+    "A speed control function",
+    "A coolant control function",
+    "A preparatory function to initiate cutter motion",
+    "A machine tool change function"
+   ],
+   "hi": [
+    "चाल नियंत्रण कार्य",
+    "शीतलक नियंत्रण कार्य",
+    "कटर गति आरंभ करने के लिए प्रारंभिक कार्य",
+    "मशीन टूल परिवर्तन कार्य"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "G codes",
+   "keyConcept": "CNC Machining • Turner",
+   "en": "G codes are preparatory functions that set the mode of cutter motion.",
+   "hi": "G कोड प्रारंभिक कार्य होते हैं जो कटर गति का मोड निर्धारित करते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Emergency response",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following actions is part of the emergency response team's responsibilities during an active emergency?",
+   "hi": "सक्रिय आपातकाल के दौरान आपातकालीन सहायता दल के उत्तरदायित्वों में निम्नलिखित में से कौन-सी कार्यवाही शामिल है?"
+  },
+  "options": {
+   "en": [
+    "Preparing reports on emergency incidents",
+    "Rescuing persons in immediate danger",
+    "Conducting routine safety checks",
+    "Scheduling regular evacuation drills"
+   ],
+   "hi": [
+    "आपातकालीन घटनाओं पर रिपोर्ट तैयार करना",
+    "तत्काल खतरे में फँसे व्यक्तियों को बचाना",
+    "नियमित सुरक्षा जाँच आयोजित करना",
+    "नियमित निकासी अभ्यास का समय निर्धारित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Emergency response",
+   "keyConcept": "Safety • Turner",
+   "en": "During an active emergency the first duty is rescuing persons in immediate danger.",
+   "hi": "सक्रिय आपातकाल में पहला कर्तव्य तत्काल खतरे में फँसे व्यक्तियों को बचाना है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Allowance",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "A shaft with a basic size of 40 mm has an allowance of 0.06 mm for clearance. The design size of the shaft is _____.",
+   "hi": "40 mm मूल आमाप वाले शैफ्ट में निकासी के लिए 0.06 mm की छूट है। शैफ्ट का डिज़ाइन आमाप कितना है?"
+  },
+  "options": {
+   "en": [
+    "39.94 mm",
+    "40.00 mm",
+    "40.06 mm",
+    "39.04 mm"
+   ],
+   "hi": [
+    "39.94 mm",
+    "40.00 mm",
+    "40.06 mm",
+    "39.04 mm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Allowance",
+   "keyConcept": "Limits, Fits & Tolerance • Turner",
+   "en": "Design size of shaft = basic size − clearance allowance = 40 − 0.06 = 39.94 mm.",
+   "hi": "शैफ्ट का डिज़ाइन आमाप = मूल आमाप − निकासी छूट = 40 − 0.06 = 39.94 mm।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Malleability",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Which of the following materials is most malleable?",
+   "hi": "निम्नलिखित में से कौन-सा पदार्थ सबसे अधिक आघातवर्ध्य है?"
+  },
+  "options": {
+   "en": [
+    "Glass",
+    "Copper",
+    "Gold",
+    "Cast iron"
+   ],
+   "hi": [
+    "काँच",
+    "ताँबा",
+    "सोना",
+    "ढलवाँ लोहा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Malleability",
+   "keyConcept": "Materials & Heat Treatment • Turner",
+   "en": "Gold is the most malleable metal and can be beaten into extremely thin leaf.",
+   "hi": "सोना सबसे अधिक आघातवर्ध्य धातु है और अत्यंत पतले वर्क में पीटा जा सकता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Volume units",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following conversions are correct?",
+   "hi": "निम्नलिखित में से कौन-से रूपांतरण सही हैं?"
+  },
+  "options": {
+   "en": [
+    "1 L = 1000 dm³ and 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ and 1000 mL = 1 cm³",
+    "1 L = 1 dm³ and 1 mL = 1 cm³",
+    "1000 L = 1 dm³ and 1 mL = 1000 cm³"
+   ],
+   "hi": [
+    "1 L = 1000 dm³ और 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ और 1000 mL = 1 cm³",
+    "1 L = 1 dm³ और 1 mL = 1 cm³",
+    "1000 L = 1 dm³ और 1 mL = 1000 cm³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Volume units",
+   "keyConcept": "Workshop Calculation • Turner",
+   "en": "1 litre equals 1 dm³ and 1 millilitre equals 1 cm³.",
+   "hi": "1 लीटर 1 dm³ के बराबर और 1 मिलीलीटर 1 cm³ के बराबर होता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Stress units",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of 'ultimate stress' is ________.",
+   "hi": "'चरम प्रतिबल' का SI मात्रक ________ है।"
+  },
+  "options": {
+   "en": [
+    "pascal (Pa)",
+    "newton (N)",
+    "newton per metre (N/m)",
+    "joule per square metre (J/m²)"
+   ],
+   "hi": [
+    "पास्कल (Pa)",
+    "न्यूटन (N)",
+    "न्यूटन प्रति मीटर (N/m)",
+    "जूल प्रति वर्ग मीटर (J/m²)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Stress units",
+   "keyConcept": "Workshop Calculation • Turner",
+   "en": "Stress is force per unit area, so its SI unit is the pascal (N/m²).",
+   "hi": "प्रतिबल प्रति इकाई क्षेत्रफल बल है, इसलिए इसका SI मात्रक पास्कल (N/m²) है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Taper measurement",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which method is commonly used to check the dimensions of tapered components?",
+   "hi": "टेपर्ड घटकों के आयामों की जाँच करने के लिए आमतौर पर किस विधि का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Using a micrometer directly on the taper",
+    "Checking by visual inspection",
+    "Using precision rollers or balls along with slip gauges",
+    "Measuring with a steel scale and calipers"
+   ],
+   "hi": [
+    "टेपर पर सीधे माइक्रोमीटर का उपयोग करना",
+    "दृश्य निरीक्षण द्वारा जाँच करना",
+    "स्लिप गेज के साथ सटीक रोलर या बॉल का उपयोग करना",
+    "स्टील स्केल और कैलीपर से मापना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Taper measurement",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "Precision rollers/balls with slip gauges give accurate measurement of tapered components.",
+   "hi": "स्लिप गेज के साथ सटीक रोलर/बॉल टेपर्ड घटकों का यथार्थ मापन देते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Hardness tests",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Which hardness test uses a hardened steel ball as an indenter?",
+   "hi": "निम्नलिखित में से किस कठोरता परीक्षण में कठोर इस्पात गेंद को इंडेंटर के रूप में प्रयुक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Knoop hardness test",
+    "Vickers hardness test",
+    "Brinell hardness test",
+    "Rockwell hardness test"
+   ],
+   "hi": [
+    "नूप कठोरता परीक्षण",
+    "विकर्स कठोरता परीक्षण",
+    "ब्रिनेल कठोरता परीक्षण",
+    "रॉकवेल कठोरता परीक्षण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hardness tests",
+   "keyConcept": "Materials & Heat Treatment • Turner",
+   "en": "The Brinell test presses a hardened steel (or carbide) ball into the surface.",
+   "hi": "ब्रिनेल परीक्षण में कठोर इस्पात (या कार्बाइड) गेंद को सतह में दबाया जाता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Sheet sizes",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the following designations of sheets with their respective trimmed sizes in length and breadth. Designation: A) A0, B) A1, C) A2, D) A3. Trimmed size: P) 297 × 420, Q) 420 × 594, R) 594 × 841, S) 841 × 1189.",
+   "hi": "चादरों के निम्नलिखित पदों का मिलान उनकी लंबाई और चौड़ाई में समाकर्तित आकारों से कीजिए। पद: A) A0, B) A1, C) A2, D) A3। समाकर्तित आकार: P) 297 × 420, Q) 420 × 594, R) 594 × 841, S) 841 × 1189।"
+  },
+  "options": {
+   "en": [
+    "A-S; B-R; C-Q; D-P",
+    "A-Q; B-R; C-S; D-P",
+    "A-S; B-P; C-Q; D-R",
+    "A-P; B-R; C-Q; D-S"
+   ],
+   "hi": [
+    "A-S; B-R; C-Q; D-P",
+    "A-Q; B-R; C-S; D-P",
+    "A-S; B-P; C-Q; D-R",
+    "A-P; B-R; C-Q; D-S"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sheet sizes",
+   "keyConcept": "Engineering Drawing • Turner",
+   "en": "A0 = 841×1189, A1 = 594×841, A2 = 420×594 and A3 = 297×420 mm.",
+   "hi": "A0 = 841×1189, A1 = 594×841, A2 = 420×594 और A3 = 297×420 mm होता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Computer basics",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the term used to describe programs that distinguish between uppercase and lowercase letters, treating \"yes\" and \"YES\" as different inputs?",
+   "hi": "ऐसे प्रोग्राम का वर्णन करने के लिए किस शब्द का उपयोग किया जाता है जो अपरकेस और लोअरकेस अक्षरों के बीच भेद करते हैं, उदाहरण के लिए \"yes\" और \"YES\" को अलग-अलग इनपुट मानते हैं?"
+  },
+  "options": {
+   "en": [
+    "Case-insensitive",
+    "Numerical",
+    "Case-sensitive",
+    "Alphabetical"
+   ],
+   "hi": [
+    "केस-इनसेंसिटिव",
+    "संख्यात्मक",
+    "केस-सेंसिटिव",
+    "वर्णमाला"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer basics",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A case-sensitive program treats uppercase and lowercase letters as different.",
+   "hi": "केस-सेंसिटिव प्रोग्राम अपरकेस और लोअरकेस अक्षरों को अलग-अलग मानता है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Twist drill parts",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "Which of the following is NOT a component of a twist drill?",
+   "hi": "ट्विस्ट ड्रिल का घटक निम्नलिखित में से क्या नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Flutes",
+    "Shank",
+    "Body",
+    "Neck"
+   ],
+   "hi": [
+    "फ्लूट",
+    "शैंक",
+    "बॉडी",
+    "नेक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Twist drill parts",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "In the classification used here, flutes, shank and body are drill components; neck is not listed as a separate component.",
+   "hi": "यहाँ प्रयुक्त वर्गीकरण में फ्लूट, शैंक और बॉडी ड्रिल के घटक हैं; नेक को अलग घटक नहीं माना गया है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Planer gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following instruments is commonly used along with a planer gauge for precise height measurement?",
+   "hi": "परिशुद्ध ऊँचाई मापन के लिए प्लानर गेज के साथ प्रायः निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Vernier caliper",
+    "Depth gauge",
+    "Micrometer",
+    "Dial indicator"
+   ],
+   "hi": [
+    "वर्नियर कैलिपर",
+    "गहराई गेज",
+    "माइक्रोमीटर",
+    "डायल सूचक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Planer gauge",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A dial indicator used with a planer gauge detects small height differences precisely.",
+   "hi": "प्लानर गेज के साथ डायल सूचक छोटे ऊँचाई अंतरों को सटीक रूप से दर्शाता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Calipers",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "For which of the following calipers are a screw and nut provided for opening and closing the caliper legs?",
+   "hi": "निम्नलिखित में से किस कैलिपर के लिए कैलिपर पादों को खोलने और बंद करने के लिए स्क्रू और नट प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Firm joint calipers",
+    "Simple calipers",
+    "Leg and point calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जोड़ कैलिपर",
+    "दृढ़ संधि कैलिपर",
+    "सरल कैलिपर",
+    "पाद और बिंदु कैलिपर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calipers",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "Spring joint calipers are adjusted by a screw and nut against spring pressure.",
+   "hi": "स्प्रिंग जोड़ कैलिपर को स्प्रिंग दाब के विरुद्ध स्क्रू और नट द्वारा समायोजित किया जाता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Tailstock",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "What are the functions of the tailstock in a lathe machine?",
+   "hi": "खराद मशीन में टेलस्टॉक के कार्य क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "To hold and move the cutting tool",
+    "To support the free end of a long workpiece and to hold a drill bit for operations such as drilling",
+    "To rotate the workpiece",
+    "To control the spindle speed"
+   ],
+   "hi": [
+    "काटने वाले उपकरण को पकड़ना और हिलाना",
+    "लंबे कार्यवस्तु के मुक्त सिरे को सहारा देना और ड्रिलिंग जैसे कार्यों के लिए ड्रिल बिट को पकड़ना",
+    "कार्यवस्तु को घुमाना",
+    "स्पिंडल की गति को नियंत्रित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Tailstock",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "The tailstock supports the free end of long work and holds drills, reamers and centres.",
+   "hi": "टेलस्टॉक लंबे कार्य के मुक्त सिरे को सहारा देता है और ड्रिल, परिवेधक तथा केंद्र पकड़ता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Preventive maintenance",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the primary purpose of preventive maintenance?",
+   "hi": "निवारक अनुरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the workload of employees",
+    "To reduce unexpected equipment failures",
+    "To delay repairs until breakdowns occur",
+    "To eliminate the need for regular inspections"
+   ],
+   "hi": [
+    "कर्मचारियों के कार्यभार को बढ़ाना",
+    "अप्रत्याशित उपकरण विफलताओं को कम करना",
+    "ब्रेकडाउन होने तक मरम्मत में देरी करना",
+    "नियमित निरीक्षण की आवश्यकता को समाप्त करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Preventive maintenance",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Planned preventive maintenance reduces unexpected breakdowns and downtime.",
+   "hi": "नियोजित निवारक अनुरक्षण अप्रत्याशित ब्रेकडाउन और डाउनटाइम कम करता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Vernier principle",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "________ is a measuring device that uses the difference between two separate measuring instrument scales to determine a job's measurement.",
+   "hi": "_________________ एक मापन युक्ति है, जिसमें किसी जॉब की माप निर्धारित करने के लिए दो पृथक मापन यंत्र स्केलों के बीच के अंतर का उपयोग होता है।"
+  },
+  "options": {
+   "en": [
+    "Either the principle of vernier caliper or micrometer",
+    "The principle of the micrometer",
+    "Neither the principle of vernier caliper nor micrometer",
+    "The principle of vernier caliper"
+   ],
+   "hi": [
+    "वर्नियर कैलिपर या माइक्रोमीटर का सिद्धांत",
+    "माइक्रोमीटर का सिद्धांत",
+    "न तो वर्नियर कैलिपर का सिद्धांत और न ही माइक्रोमीटर का सिद्धांत",
+    "वर्नियर कैलिपर का सिद्धांत"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vernier principle",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "The vernier principle uses the difference between main-scale and vernier-scale divisions.",
+   "hi": "वर्नियर सिद्धांत मुख्य स्केल और वर्नियर स्केल के भागों के अंतर का उपयोग करता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Lapping",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What is the primary reason for lapping precision measuring instruments such as slip gauges and optical flats?",
+   "hi": "स्लिप गेज और प्रकाशिक समतल पट्टिका जैसे सटीक मापन उपकरणों के लैपन का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To remove material quickly",
+    "To obtain an extremely smooth and accurate surface",
+    "To improve corrosion resistance",
+    "To increase the weight of the component"
+   ],
+   "hi": [
+    "सामग्री को तेजी से हटाने के लिए",
+    "अत्यंत चिकनी और सटीक सतह प्राप्त करने के लिए",
+    "संक्षारण प्रतिरोध में सुधार करने के लिए",
+    "घटक का वजन बढ़ाने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Lapping",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "Lapping produces extremely smooth, flat and accurate surfaces on precision instruments.",
+   "hi": "लैपन सटीक उपकरणों पर अत्यंत चिकनी, समतल और यथार्थ सतह बनाता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Shaft alignment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "________ maintenance tool is essential for checking shaft alignment during overhaul.",
+   "hi": "_________ अनुरक्षण औजार ओवरहाल के दौरान शैफ्ट संरेखण की जाँच के लिए आवश्यक है।"
+  },
+  "options": {
+   "en": [
+    "Dial indicator",
+    "Vernier caliper",
+    "Torque wrench",
+    "Feeler gauge"
+   ],
+   "hi": [
+    "डायल प्रमापी",
+    "वर्नियर कैलिपर",
+    "टॉर्क रिंच",
+    "अंतराल मापी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Shaft alignment",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A dial indicator measures run-out and misalignment of shafts during overhaul.",
+   "hi": "डायल प्रमापी ओवरहाल के दौरान शैफ्ट के रन-आउट और कुसंरेखण को मापता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Electrochemical cells",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following is a primary difference between a primary and a secondary electrochemical cell?",
+   "hi": "प्राथमिक और द्वितीयक विद्युतरासायनिक सेल के बीच मुख्य अंतर निम्नलिखित में से क्या है?"
+  },
+  "options": {
+   "en": [
+    "A secondary cell produces more energy than a primary cell.",
+    "A primary cell can be recharged, while a secondary cell cannot be recharged.",
+    "A primary cell cannot be recharged, while a secondary cell can be recharged.",
+    "There is no difference between primary and secondary cells."
+   ],
+   "hi": [
+    "द्वितीयक सेल प्राथमिक सेल की तुलना में अधिक ऊर्जा उत्पन्न करता है।",
+    "प्राथमिक सेल को पुनः आवेशित किया जा सकता है, जबकि द्वितीयक सेल को पुनः आवेशित नहीं किया जा सकता।",
+    "प्राथमिक सेल को पुनः आवेशित नहीं किया जा सकता, जबकि द्वितीयक सेल को पुनः आवेशित किया जा सकता है।",
+    "प्राथमिक और द्वितीयक सेल में कोई अंतर नहीं है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electrochemical cells",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Secondary cells are rechargeable; primary cells are not.",
+   "hi": "द्वितीयक सेल पुनः आवेशित किए जा सकते हैं; प्राथमिक सेल नहीं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Belt drives",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following is an INCORRECT statement for a belt-pulley system?",
+   "hi": "पट्टा-घिरनी प्रणाली के लिए निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Arc of contact on the smaller pulley may be as small as possible.",
+    "A long belt tends to swing from side to side, causing the belt to run out of the pulleys.",
+    "The pulleys should not be too far apart.",
+    "The pulleys should not be too close together."
+   ],
+   "hi": [
+    "छोटी घिरनी पर संपर्क चाप जितना संभव हो उतना छोटा हो सकता है।",
+    "लंबा पट्टा एक तरफ से दूसरी तरफ प्रदोलन करता रहता है, जिससे पट्टा घिरनी से बाहर निकल जाता है।",
+    "घिरनियाँ एक-दूसरे से बहुत दूर नहीं होनी चाहिए।",
+    "घिरनियाँ एक-दूसरे के बहुत निकट नहीं होनी चाहिए।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Belt drives",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A larger arc of contact on the smaller pulley is desirable to prevent slip, not as small as possible.",
+   "hi": "फिसलन रोकने के लिए छोटी घिरनी पर बड़ा संपर्क चाप वांछनीय है, यथासंभव छोटा नहीं।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Digital caliper",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "On a digital vernier caliper, the purpose of pressing the zero button is to:",
+   "hi": "डिजिटल वर्नियर कैलिपर पर ज़ीरो बटन दबाने का उद्देश्य _________________ होता है।"
+  },
+  "options": {
+   "en": [
+    "change the units of measurement",
+    "lock the jaws in a fixed position",
+    "set the reading to zero",
+    "turn the LCD display on or off"
+   ],
+   "hi": [
+    "मापन की इकाइयों को बदलना",
+    "जबड़ों को एक निश्चित स्थिति में लॉक करना",
+    "रीडिंग को शून्य पर सेट करना",
+    "LCD डिस्प्ले को चालू या बंद करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Digital caliper",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "The zero button sets the display reading to zero at the current jaw position.",
+   "hi": "ज़ीरो बटन वर्तमान जबड़ा स्थिति पर डिस्प्ले रीडिंग को शून्य पर सेट करता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Drawing sheet margins",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "_________________ recommend(s) 20 mm wide margins for sheet sizes A0 and A1 in engineering drawings.",
+   "hi": "_________________ इंजीनियरिंग ड्राइंग में शीट आकार A0 और A1 के लिए 20 mm चौड़े मार्जिन का सुझाव देता है।"
+  },
+  "options": {
+   "en": [
+    "Borders and frames: SP: 46 (2003)",
+    "Geographic coordinate systems",
+    "Custom grids",
+    "Grid reference system"
+   ],
+   "hi": [
+    "बॉर्डर और फ्रेम: SP: 46 (2003)",
+    "भौगोलिक निर्देशांक पद्धति",
+    "कस्टम ग्रिड",
+    "ग्रिड संदर्भ पद्धति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet margins",
+   "keyConcept": "Engineering Drawing • Turner",
+   "en": "SP: 46 (2003) specifies 20 mm borders/margins for A0 and A1 sheets.",
+   "hi": "SP: 46 (2003) A0 और A1 शीटों के लिए 20 mm बॉर्डर/मार्जिन निर्दिष्ट करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Vulcanisation",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Natural rubber is soft at high temperatures and brittle at low temperatures; hence raw rubber is heated with sulphur and other additives at a temperature range between 373–415 K to make it strong. This process is called ______ of rubber.",
+   "hi": "प्राकृतिक रबर उच्च ताप पर नरम और निम्न ताप पर भंगुर होता है; इसलिए कच्चे रबर को प्रबल बनाने के लिए इसे 373–415 K तापमान पर सल्फर और अन्य योजकों के साथ गर्म किया जाता है। इस प्रक्रिया को रबर का ________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "vulcanisation",
+    "molding",
+    "latex",
+    "extrusion"
+   ],
+   "hi": [
+    "वल्कनीकरण",
+    "मोल्डिंग",
+    "लेटेक्स",
+    "उत्सारण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Vulcanisation",
+   "keyConcept": "Materials & Heat Treatment • Turner",
+   "en": "Heating raw rubber with sulphur is vulcanisation, which makes it strong and elastic.",
+   "hi": "कच्चे रबर को सल्फर के साथ गर्म करना वल्कनीकरण है, जिससे वह प्रबल और प्रत्यास्थ बनता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements is/are true about Non-Functional Dimensions (NF) in engineering drawing? Statement 1: Non-functional dimensions are shown without limits, as they do not affect the functionality of the component or space. Statement 2: Non-functional dimensions are typically used for reference purposes only, and do not impact the assembly or performance of the component or space.",
+   "hi": "इंजीनियरिंग ड्राइंग में गैर-कार्यात्मक विमाओं (NF) के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है? कथन 1: गैर-कार्यात्मक विमाओं को बिना किसी सीमा के दिखाया जाता है, क्योंकि वे घटक या स्थान की कार्यक्षमता को प्रभावित नहीं करती हैं। कथन 2: गैर-कार्यात्मक विमाओं का उपयोग विशिष्ट रूप से केवल संदर्भ उद्देश्यों के लिए किया जाता है और यह घटक या स्थान की असेंबली या प्रदर्शन को प्रभावित नहीं करती हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 2 is true",
+    "Only statement 1 is true",
+    "Both statements are true",
+    "Neither statement is true"
+   ],
+   "hi": [
+    "केवल कथन 2 सत्य है",
+    "केवल कथन 1 सत्य है",
+    "दोनों कथन सत्य हैं",
+    "कोई भी कथन सत्य नहीं है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Turner",
+   "en": "Statement 1 is false: non-functional dimensions still carry limits/general tolerances (only auxiliary/reference dimensions are shown without limits). Statement 2 is true: they are for reference and do not affect assembly or performance.",
+   "hi": "कथन 1 असत्य है: गैर-कार्यात्मक विमाओं पर भी सीमा/सामान्य सहनशीलता लागू होती है (केवल सहायक/संदर्भ विमाएं बिना सीमा के दिखाई जाती हैं)। कथन 2 सत्य है: ये संदर्भ के लिए होती हैं और असेंबली या प्रदर्शन को प्रभावित नहीं करतीं।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Sine bar",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Sine bars are used when a high degree of accuracy less than _________ is needed for measuring angles.",
+   "hi": "साइन बार का उपयोग तब किया जाता है जब कोणों को मापने के लिए _________ से कम उच्च कोटि की यथार्थता की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "1 degree",
+    "30 degrees",
+    "1 minute",
+    "30 minutes"
+   ],
+   "hi": [
+    "1 डिग्री",
+    "30 डिग्री",
+    "1 मिनट",
+    "30 मिनट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Sine bar",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A sine bar with slip gauges measures angles accurately to less than 1 minute.",
+   "hi": "स्लिप गेज के साथ साइन बार कोणों को 1 मिनट से भी कम यथार्थता से मापता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Cable shielding",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the primary purpose of shielding in electrical cables?",
+   "hi": "विद्युत केबलों में परिरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the voltage capacity of the cable",
+    "To increase the current-carrying capacity of the cable",
+    "To protect the cable from external electromagnetic interference",
+    "To prevent heat loss from the cable"
+   ],
+   "hi": [
+    "केबल की वोल्टेज क्षमता को बढ़ाना",
+    "केबल की धारावाही क्षमता को बढ़ाना",
+    "केबल को बाहरी विद्युतचुंबकीय व्यतिकरण से बचाना",
+    "केबल से ऊष्मा हानि को रोकना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cable shielding",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Cable shielding protects signals from external electromagnetic interference.",
+   "hi": "केबल परिरक्षण संकेतों को बाहरी विद्युतचुंबकीय व्यतिकरण से बचाता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Temperature conversion",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which option shows the correct answer when 27°C is converted to the kelvin scale?",
+   "hi": "27°C को केल्विन पैमाने में परिवर्तित करने पर कौन-सा विकल्प सही होगा?"
+  },
+  "options": {
+   "en": [
+    "−300 K",
+    "246 K",
+    "300 K",
+    "−246 K"
+   ],
+   "hi": [
+    "−300 K",
+    "246 K",
+    "300 K",
+    "−246 K"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Temperature conversion",
+   "keyConcept": "Workshop Calculation • Turner",
+   "en": "K = °C + 273, so 27°C = 300 K.",
+   "hi": "K = °C + 273, इसलिए 27°C = 300 K।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Line standard",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following is INCORRECT about a line standard?",
+   "hi": "रेखा मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "More accurate due to line thickness",
+    "Subject to parallax error",
+    "Quick measurements over a wide range",
+    "Used to measure the distance between two engraved lines"
+   ],
+   "hi": [
+    "रेखा की मोटाई के कारण अधिक परिशुद्ध होता है",
+    "लंबन त्रुटि के अधीन होता है",
+    "विस्तृत परास में त्वरित माप देता है",
+    "दो उत्कीर्ण रेखाओं के बीच दूरी मापने के लिए उपयोग किया जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Line standard",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "Line standards are less accurate because of line thickness and parallax, not more accurate.",
+   "hi": "रेखा मानक रेखा मोटाई और लंबन के कारण कम परिशुद्ध होते हैं, अधिक नहीं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Machining heat",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "What mainly happens due to the heat generated during machining?",
+   "hi": "मशीनिंग के दौरान उत्पन्न ऊष्मा से मुख्यतः क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Increase in tool life",
+    "Decrease in tool life",
+    "Increase in cutting speed",
+    "No effect on tool performance"
+   ],
+   "hi": [
+    "उपकरण के जीवनकाल में वृद्धि",
+    "उपकरण के जीवनकाल में कमी",
+    "काटने की गति में वृद्धि",
+    "उपकरण के प्रदर्शन पर कोई प्रभाव नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Machining heat",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "Excess machining heat softens and wears the tool, reducing tool life.",
+   "hi": "अधिक मशीनिंग ऊष्मा उपकरण को नरम करके घिसाती है और जीवनकाल घटाती है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Workshop matching",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Match the following columns. Column I: A) Hinge, B) Welding, C) Trowels, D) Gaggers. Column II: P) Reinforcing the downward projecting sand mass, Q) Finishing flat surfaces and joints, R) Permanent joint, S) Movable joint.",
+   "hi": "निम्नलिखित स्तंभों का मिलान कीजिए। स्तंभ I: A) कब्ज़ा, B) वेल्डिंग, C) करनी, D) गैगर। स्तंभ II: P) नीचे की ओर प्रक्षेपित रेत द्रव्यमान का प्रबलीकरण करना, Q) सपाट सतहों और जोड़ों की फिनिशिंग, R) स्थायी जोड़, S) चल जोड़।"
+  },
+  "options": {
+   "en": [
+    "A-R, B-S, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ],
+   "hi": [
+    "A-R, B-S, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Workshop matching",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Hinge is a movable joint, welding a permanent joint, trowels finish surfaces, and gaggers reinforce projecting sand.",
+   "hi": "कब्ज़ा चल जोड़, वेल्डिंग स्थायी जोड़ है, करनी सतह परिसज्जित करती है और गैगर प्रक्षेपित रेत को प्रबलित करता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Road test",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for conducting a vehicle road test?",
+   "hi": "वाहन सड़क परीक्षण कराने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To test how fast the vehicle can go",
+    "To avoid the need for inspections",
+    "To increase fuel efficiency",
+    "To ensure the vehicle is functioning safely and correctly"
+   ],
+   "hi": [
+    "यह जाँचने के लिए कि वाहन कितनी तेजी से चल सकता है",
+    "निरीक्षणों की आवश्यकता से बचने के लिए",
+    "ईंधन दक्षता बढ़ाने के लिए",
+    "यह सुनिश्चित करने के लिए कि वाहन सुरक्षित और उचित प्रकार से कार्य कर रहा है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Road test",
+   "keyConcept": "Safety • Turner",
+   "en": "A road test verifies that the vehicle functions safely and correctly in real conditions.",
+   "hi": "सड़क परीक्षण यह सत्यापित करता है कि वाहन वास्तविक परिस्थितियों में सुरक्षित और उचित प्रकार से कार्य करता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Centre punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A 100-mm centre punch could have a 10-mm diameter body and a 6-mm diameter point ground to an angle of _________.",
+   "hi": "100 mm केंद्र पंच में 10 mm व्यास का बॉडी तथा _________ के कोण पर ग्राउंड 6 mm व्यास का बिंदु हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ],
+   "hi": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Centre punch",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A centre punch point is ground to 90° for a clear, permanent centre mark.",
+   "hi": "स्पष्ट स्थायी केंद्र चिह्न के लिए केंद्र पंच का बिंदु 90° पर ग्राउंड किया जाता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "5S",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the primary goal of the 5S concept?",
+   "hi": "5S संकल्पना का प्राथमिक लक्ष्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To replace traditional safety measures",
+    "To increase the number of safety regulations",
+    "To improve workplace organisation and efficiency",
+    "To eliminate the need for maintenance"
+   ],
+   "hi": [
+    "पारंपरिक सुरक्षा उपायों को प्रतिस्थापित करना",
+    "सुरक्षा विनियमों की संख्या बढ़ाना",
+    "कार्यस्थल व्यवस्थापन और दक्षता में सुधार करना",
+    "अनुरक्षण की आवश्यकता को समाप्त करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "5S",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "5S improves workplace organisation, cleanliness and efficiency.",
+   "hi": "5S कार्यस्थल व्यवस्थापन, स्वच्छता और दक्षता में सुधार करता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Saw blades",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "________ work best for cutting soft materials like wood and plastic.",
+   "hi": "__________ लकड़ी और प्लास्टिक जैसे मृदु पदार्थों को काटने के लिए सबसे अच्छे तरीके से कार्य करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Bi-metal blades",
+    "Coarse-toothed blades",
+    "Fine-toothed blades",
+    "High-carbon steel blades"
+   ],
+   "hi": [
+    "द्वि-धात्विक ब्लेड",
+    "स्थूल दंतुर ब्लेड",
+    "सूक्ष्म दंतुर ब्लेड",
+    "उच्च कार्बन इस्पात ब्लेड"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Saw blades",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "Coarse teeth clear chips quickly and suit soft materials like wood and plastic.",
+   "hi": "स्थूल दाँत चिप्स को तेजी से निकालते हैं और लकड़ी तथा प्लास्टिक जैसे मृदु पदार्थों के लिए उपयुक्त हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A rectangular floor measuring 10 m × 8 m is to be tiled. If each tile covers 0.25 m², how many tiles are needed?",
+   "hi": "10 m × 8 m माप वाले एक आयताकार फर्श पर टाइल लगाई जानी है। यदि प्रत्येक टाइल 0.25 m² को कवर करती है, तो कितनी टाइलों की आवश्यकता होगी?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ],
+   "hi": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Area",
+   "keyConcept": "Workshop Calculation • Turner",
+   "en": "Floor area = 10×8 = 80 m²; tiles = 80/0.25 = 320.",
+   "hi": "फर्श का क्षेत्रफल = 10×8 = 80 m²; टाइलें = 80/0.25 = 320।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Gas welding",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements best describes the application of oxy-other fuel gas welding?",
+   "hi": "निम्नलिखित में से कौन-सा कथन ऑक्सी-अन्य ईंधन गैस वेल्डिंग के अनुप्रयोग का सर्वोत्तम वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "It is used for welding metals requiring high heat input.",
+    "It is mainly used for welding thick steel plates.",
+    "It produces a higher flame temperature than oxy-acetylene welding.",
+    "It is preferred for welding metals with lower heat requirements."
+   ],
+   "hi": [
+    "इसका उपयोग उच्च ऊष्मा निवेश आवश्यकता वाली धातुओं की वेल्डिंग के लिए किया जाता है।",
+    "इसका उपयोग मुख्य रूप से मोटी स्टील प्लेटों की वेल्डिंग के लिए किया जाता है।",
+    "यह ऑक्सी-ऐसीटिलीन वेल्डिंग की तुलना में उच्चतर ज्वाला ताप उत्पन्न करता है।",
+    "इसे निम्नतर ऊष्मा आवश्यकताओं वाली धातुओं की वेल्डिंग के लिए प्राथमिकता दी जाती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Gas welding",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Other fuel gases give lower flame temperature than acetylene and suit lower heat requirements.",
+   "hi": "अन्य ईंधन गैसें ऐसीटिलीन से कम ज्वाला ताप देती हैं और निम्न ऊष्मा आवश्यकताओं के लिए उपयुक्त हैं।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Pictorial drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A statement and conclusion for pictorial drawing are given below. Determine the logical relationship between them. Statement: Pictorial drawings are three-dimensional and provide a visual representation of an object. Conclusion: Therefore, pictorial drawings are useful for describing the shape of a piece part or component.",
+   "hi": "चित्रीय ड्राइंग के लिए एक कथन और निष्कर्ष नीचे दिया गया है। उनके बीच तार्किक संबंध निर्धारित कीजिए। कथन: चित्रीय ड्राइंग त्रि-विमीय होती हैं और किसी वस्तु का दृश्य निरूपण प्रदान करती हैं। निष्कर्ष: इसलिए, चित्रीय ड्राइंग किसी पीस पार्ट या घटक की आकृति का वर्णन करने के लिए उपयोगी होती हैं।"
+  },
+  "options": {
+   "en": [
+    "The conclusion does not logically follow from the statement.",
+    "The conclusion is partially supported by the statement.",
+    "The conclusion is unrelated to the statement.",
+    "The conclusion logically follows from the statement."
+   ],
+   "hi": [
+    "निष्कर्ष कथन का तार्किक रूप से अनुसरण नहीं करता है।",
+    "निष्कर्ष आंशिक रूप से कथन द्वारा समर्थित है।",
+    "निष्कर्ष कथन से असंबंधित है।",
+    "निष्कर्ष कथन का तार्किक रूप से अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pictorial drawing",
+   "keyConcept": "Engineering Drawing • Turner",
+   "en": "A 3D visual representation directly helps describe a part's shape, so the conclusion follows.",
+   "hi": "त्रि-विमीय दृश्य निरूपण सीधे भाग की आकृति बताने में सहायक है, इसलिए निष्कर्ष अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Force fit",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "A force fit will give ______ type of allowance.",
+   "hi": "बल फिट ______ प्रकार की छूट प्रदान करेगा।"
+  },
+  "options": {
+   "en": [
+    "positive",
+    "negative",
+    "neither positive nor negative",
+    "either positive or negative"
+   ],
+   "hi": [
+    "धनात्मक",
+    "ऋणात्मक",
+    "न तो धनात्मक और न ही ऋणात्मक",
+    "या तो धनात्मक या ऋणात्मक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Force fit",
+   "keyConcept": "Limits, Fits & Tolerance • Turner",
+   "en": "In a force/interference fit the shaft is larger than the hole, giving negative allowance.",
+   "hi": "बल/हस्तक्षेप फिट में शैफ्ट छिद्र से बड़ा होता है, जिससे ऋणात्मक छूट मिलती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Headstock testing",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "Which instrument is commonly used to check the correct operation of a lathe headstock?",
+   "hi": "खराद हेडस्टॉक के सही प्रचालन की जाँच करने के लिए आमतौर पर किस उपकरण का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Feeler gauge",
+    "Micrometer",
+    "Vernier caliper",
+    "Dial indicator with a test bar"
+   ],
+   "hi": [
+    "संस्पर्श प्रमापी",
+    "सूक्ष्ममापी",
+    "वर्नियर कैलिपर",
+    "परख छड़ युक्त डायल प्रमापी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Headstock testing",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "A test bar with a dial indicator checks spindle/headstock alignment and run-out.",
+   "hi": "डायल प्रमापी के साथ परख छड़ स्पिंडल/हेडस्टॉक संरेखण और रन-आउट की जाँच करती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Vernier caliper parts",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following is NOT a component of a vernier caliper?",
+   "hi": "निम्नलिखित में से कौन-सा वर्नियर कैलिपर का घटक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Locking screw",
+    "Vernier scale",
+    "Anvil",
+    "Main scale"
+   ],
+   "hi": [
+    "लॉकिंग स्क्रू",
+    "वर्नियर स्केल",
+    "एन्विल",
+    "मुख्य स्केल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Vernier caliper parts",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "An anvil is a micrometer part, not a vernier caliper part.",
+   "hi": "एन्विल माइक्रोमीटर का भाग है, वर्नियर कैलिपर का नहीं।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Try square",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "The accuracy of measurement by a try square is about:",
+   "hi": "ट्राई स्क्वायर द्वारा मापन की यथार्थता लगभग ____________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "0.02 mm per 10 mm length",
+    "0.001 mm per 10 mm length",
+    "0.004 mm per 10 mm length",
+    "0.002 mm per 10 mm length"
+   ],
+   "hi": [
+    "0.02 mm प्रति 10 mm लंबाई",
+    "0.001 mm प्रति 10 mm लंबाई",
+    "0.004 mm प्रति 10 mm लंबाई",
+    "0.002 mm प्रति 10 mm लंबाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Try square",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A good try square is accurate to about 0.002 mm per 10 mm of blade length.",
+   "hi": "अच्छा ट्राई स्क्वायर ब्लेड लंबाई के प्रति 10 mm लगभग 0.002 mm तक यथार्थ होता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Grinding wheel grade",
+  "chapter": "Turning & Cutting Tools",
+  "question": {
+   "en": "What does the 'grade' of a grinding wheel indicate?",
+   "hi": "ग्राइंडिंग व्हील का 'ग्रेड' क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The hardness of the wheel",
+    "The size of the abrasive grains",
+    "The speed at which the wheel operates",
+    "The type of abrasive material"
+   ],
+   "hi": [
+    "व्हील की कठोरता",
+    "अपघर्षक कणों का आकार",
+    "वह गति जिस पर व्हील संचालित होता है",
+    "अपघर्षक सामग्री का प्रकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Grinding wheel grade",
+   "keyConcept": "Turning & Cutting Tools • Turner",
+   "en": "Grade denotes wheel hardness, i.e. how strongly the bond holds the grains.",
+   "hi": "ग्रेड व्हील की कठोरता दर्शाता है, अर्थात बंधन कणों को कितनी मजबूती से पकड़ता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Belt drives",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following flat belt drives is provided to obtain a high velocity ratio and when the required belt tension cannot be obtained by other means?",
+   "hi": "जब आवश्यक बेल्ट तनाव अन्य तरीकों से प्राप्त नहीं किया जा सकता है, तो उच्च वेग अनुपात प्राप्त करने के लिए निम्नलिखित में से कौन-सा फ्लैट बेल्ट ड्राइव प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Crossed or twist belt drive",
+    "Belt drive with idler pulleys",
+    "Quarter-turn belt drive",
+    "Open belt drive"
+   ],
+   "hi": [
+    "क्रॉस्ड या ट्विस्ट बेल्ट ड्राइव",
+    "आइडलर घिरनियों युक्त बेल्ट ड्राइव",
+    "क्वार्टर-टर्न बेल्ट ड्राइव",
+    "ओपन बेल्ट ड्राइव"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Belt drives",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Idler pulleys increase belt tension and arc of contact, helping high velocity ratios.",
+   "hi": "आइडलर घिरनियाँ बेल्ट तनाव और संपर्क चाप बढ़ाकर उच्च वेग अनुपात में सहायक होती हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Marking table care",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following regarding care and maintenance of a marking table is INCORRECT?",
+   "hi": "मार्किंग टेबल की देखभाल और अनुरक्षण के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "The marking table should be protected from damage.",
+    "The marking table should be protected from rust.",
+    "After use, the marking table should be cleaned with a soft cloth.",
+    "The surface of the marking table should not be given a thin layer of oil."
+   ],
+   "hi": [
+    "मार्किंग टेबल को क्षतिग्रस्त होने से बचाना चाहिए।",
+    "मार्किंग टेबल को जंग लगने से बचाना चाहिए।",
+    "उपयोग के बाद मार्किंग टेबल को मुलायम कपड़े से साफ करना चाहिए।",
+    "मार्किंग टेबल की सतह पर तेल की पतली परत नहीं लगानी चाहिए।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Marking table care",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "A thin oil film protects the marking table surface from rust, so not oiling it is incorrect.",
+   "hi": "तेल की पतली परत मार्किंग टेबल की सतह को जंग से बचाती है, इसलिए तेल न लगाना गलत है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Logic circuits",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "In a logic circuit, three SPST (Single Pole Single Throw) switches are used to implement a logic gate. The switches are connected in series. What is the output of the circuit if all switches are closed?",
+   "hi": "एक तर्क परिपथ में तर्क गेट को क्रियान्वित करने के लिए तीन SPST (एक ध्रुवी एकक्षेपी) स्विच का उपयोग किया जाता है। स्विच श्रेणीक्रम में जुड़े होते हैं। यदि सभी स्विच बंद हैं तो परिपथ का आउटपुट कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "1",
+    "The output will depend on the type of gate used",
+    "0"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "1",
+    "आउटपुट प्रयुक्त गेट के प्रकार पर निर्भर करेगा",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Logic circuits",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Series switches act as AND; with all closed the circuit is complete and output is 1.",
+   "hi": "श्रेणी स्विच AND की तरह कार्य करते हैं; सभी बंद होने पर परिपथ पूर्ण होता है और आउटपुट 1 होता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "4-jaw chuck",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "The main drawback of using a 4-jaw chuck compared to a 3-jaw chuck is:",
+   "hi": "3-जबड़ा चक की तुलना में 4-जबड़ा चक का उपयोग करने का मुख्य दोष क्या है?"
+  },
+  "options": {
+   "en": [
+    "it provides a less secure grip",
+    "it cannot grip work on the inside surface",
+    "it requires more setting time",
+    "it can only hold regularly shaped jobs"
+   ],
+   "hi": [
+    "यह कम सुरक्षित पकड़ प्रदान करता है",
+    "यह अंदर की सतह पर कार्य को नहीं पकड़ सकता है",
+    "इसे अधिक सेटिंग समय की आवश्यकता होती है",
+    "यह केवल नियमित आकृति के जॉब को पकड़ सकता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "4-jaw chuck",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "Each jaw is adjusted separately in a 4-jaw chuck, so setting/centring takes more time.",
+   "hi": "4-जबड़ा चक में प्रत्येक जबड़ा अलग समायोजित होता है, इसलिए सेटिंग/केंद्रण में अधिक समय लगता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "3-jaw chuck",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "In a lathe machine with a 3-jaw chuck, the jaws are moved:",
+   "hi": "3-जबड़ा चक वाली लेथ मशीन में जबड़े किस प्रकार संचालित होते हैं?"
+  },
+  "options": {
+   "en": [
+    "by pneumatic pressure",
+    "by magnetic force",
+    "simultaneously in a radial direction by rotating a pinion",
+    "independently using individual levers"
+   ],
+   "hi": [
+    "वायुचालित दाब द्वारा",
+    "चुंबकीय बल द्वारा",
+    "पिनियन को घुमाकर एक साथ त्रिज्य दिशा में",
+    "व्यक्तिगत लीवर का उपयोग करके स्वतंत्र रूप से"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "3-jaw chuck",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "A scroll plate driven by a pinion moves all three jaws together radially.",
+   "hi": "पिनियन द्वारा संचालित स्क्रॉल प्लेट तीनों जबड़ों को एक साथ त्रिज्य दिशा में चलाती है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Try square",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following instruments is used to draw mutually perpendicular lines over a plane surface?",
+   "hi": "समतल सतह पर परस्पर लंबवत रेखाएँ खींचने के लिए निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Bevel square",
+    "Try square",
+    "Straight edge",
+    "Folding rule"
+   ],
+   "hi": [
+    "बेवेल स्क्वायर",
+    "ट्राई स्क्वायर",
+    "ऋजु कोर",
+    "वलयन मापनी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Try square",
+   "keyConcept": "Measurement & Inspection • Turner",
+   "en": "A try square has blade and stock at 90° for marking/checking perpendicular lines.",
+   "hi": "ट्राई स्क्वायर में ब्लेड और स्टॉक 90° पर होते हैं, जिससे लंबवत रेखाएँ अंकित/जाँची जाती हैं।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Heating effect of current",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the primary reason for the heating effect in a conductor when an electric current passes through it?",
+   "hi": "जब किसी चालक से विद्युत धारा प्रवाहित होती है, तो उसमें ऊष्मीय प्रभाव उत्पन्न होने का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "The electric field in the conductor causes heat generation.",
+    "The movement of electrons causes heat generation.",
+    "The conductor absorbs heat from the surrounding environment.",
+    "The movement of protons causes heat generation."
+   ],
+   "hi": [
+    "चालक में विद्युत क्षेत्र के कारण ऊष्मा उत्पन्न होती है।",
+    "इलेक्ट्रॉनों की गति के कारण ऊष्मा उत्पन्न होती है।",
+    "चालक आस-पास के वातावरण से ऊष्मा को अवशोषित करता है।",
+    "प्रोटॉन की गति के कारण ऊष्मा उत्पन्न होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Heating effect of current",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Moving electrons collide with conductor atoms, converting electrical energy into heat.",
+   "hi": "गतिमान इलेक्ट्रॉन चालक परमाणुओं से टकराकर विद्युत ऊर्जा को ऊष्मा में बदलते हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Shaft basis system",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "In the shaft basis system, what remains constant?",
+   "hi": "शाफ्ट आधार प्रणाली में क्या स्थिर रहता है?"
+  },
+  "options": {
+   "en": [
+    "The interference between mating parts",
+    "The hole size",
+    "The clearance between mating parts",
+    "The shaft size"
+   ],
+   "hi": [
+    "मेली अवयवों के बीच हस्तक्षेप",
+    "छिद्र का आकार",
+    "मेली अवयवों के बीच निकासी",
+    "शाफ्ट का आकार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Shaft basis system",
+   "keyConcept": "Limits, Fits & Tolerance • Turner",
+   "en": "In the shaft basis system the shaft size is kept constant and the hole is varied for the fit.",
+   "hi": "शाफ्ट आधार प्रणाली में शाफ्ट का आकार स्थिर रखा जाता है और फिट के लिए छिद्र बदला जाता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Belt drives",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Heavy belt drives are used to transmit large powers at belt speeds _______.",
+   "hi": "भारी पट्टा चालन का उपयोग ___________ की पट्टा चाल पर बड़ी शक्तियों को संचारित करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "between 15 m/s and 22 m/s",
+    "above 22 m/s",
+    "up to about 10 m/s",
+    "between 10 m/s and 15 m/s"
+   ],
+   "hi": [
+    "15 m/s से 22 m/s के बीच",
+    "22 m/s से ऊपर",
+    "लगभग 10 m/s तक",
+    "10 m/s से 15 m/s के बीच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Belt drives",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "Heavy belt drives transmit large power at belt speeds above about 22 m/s.",
+   "hi": "भारी पट्टा चालन लगभग 22 m/s से अधिक पट्टा चाल पर बड़ी शक्ति संचारित करते हैं।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Management standards",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "As per the BS standards, the Environment Management code is:",
+   "hi": "BS मानकों के अनुसार पर्यावरण प्रबंधन कोड क्या है?"
+  },
+  "options": {
+   "en": [
+    "BS ISO 45001",
+    "BS EN ISO 14001",
+    "BS EN ISO/IEC 27001",
+    "BS EN ISO 9001"
+   ],
+   "hi": [
+    "BS ISO 45001",
+    "BS EN ISO 14001",
+    "BS EN ISO/IEC 27001",
+    "BS EN ISO 9001"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Management standards",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "ISO 14001 is the environmental management system standard.",
+   "hi": "ISO 14001 पर्यावरण प्रबंधन प्रणाली का मानक है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Thermistor",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "In a circuit with an NTC thermistor and a fixed resistor connected in series to a DC power supply, the output voltage is taken across the fixed resistor. What will happen to the output voltage if there is a rise in temperature?",
+   "hi": "DC विद्युत प्रदाय से श्रेणी क्रम में जुड़े NTC थर्मिस्टर और एक अपरिवर्ती प्रतिरोधक वाले परिपथ में आउटपुट वोल्टता अपरिवर्ती प्रतिरोधक के सिरों पर ली जाती है। ताप में वृद्धि होने पर आउटपुट वोल्टता पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The output voltage will increase.",
+    "The output voltage will remain constant.",
+    "The output voltage will fluctuate depending on the resistor value.",
+    "The output voltage will decrease."
+   ],
+   "hi": [
+    "आउटपुट वोल्टता बढ़ जाएगी।",
+    "आउटपुट वोल्टता नियत बनी रहेगी।",
+    "प्रतिरोधक मान के आधार पर आउटपुट वोल्टता में उतार-चढ़ाव होगा।",
+    "आउटपुट वोल्टता कम हो जाएगी।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Thermistor",
+   "keyConcept": "Workshop Tools & Practice • Turner",
+   "en": "On heating, the NTC resistance falls, circuit current rises, so the voltage across the fixed resistor (I × R) increases.",
+   "hi": "ताप बढ़ने पर NTC का प्रतिरोध घटता है, परिपथ धारा बढ़ती है, इसलिए अपरिवर्ती प्रतिरोधक के सिरों पर वोल्टता (I × R) बढ़ जाती है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "ACME thread",
+  "chapter": "Threading",
+  "question": {
+   "en": "Identify the ACME thread.",
+   "hi": "ACME चूड़ी की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Rounded (knuckle-like) thread profile",
+    "V-thread profile with flat crest",
+    "Trapezoidal thread profile with flat crest and root",
+    "Buttress (saw-tooth) thread profile"
+   ],
+   "hi": [
+    "गोलाकार (नकल जैसी) चूड़ी प्रोफ़ाइल",
+    "चपटे शिखर वाली V-चूड़ी प्रोफ़ाइल",
+    "चपटे शिखर और मूल वाली समलंबाकार चूड़ी प्रोफ़ाइल",
+    "बट्रेस (आरा-दाँत) चूड़ी प्रोफ़ाइल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "ACME thread",
+   "keyConcept": "Threading • Turner",
+   "en": "An ACME thread has a trapezoidal profile with flat crest and root and 29° included angle.",
+   "hi": "ACME चूड़ी की प्रोफ़ाइल समलंबाकार होती है, जिसमें चपटा शिखर व मूल तथा 29° सम्मिलित कोण होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/turner_20250506_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Thread cutting",
+  "chapter": "Threading",
+  "question": {
+   "en": "In a thread cutting operation, symbols 1 and 2 indicate _____ and _____.",
+   "hi": "चूड़ी कर्तन कार्य में प्रतीक 1 और 2 _____ और _____ को इंगित करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Pull Off; Start Cut",
+    "Start Cut; Start Cut",
+    "Start Cut; Pull Off",
+    "Pull Off; Pull Off"
+   ],
+   "hi": [
+    "पुल ऑफ; स्टार्ट कट",
+    "स्टार्ट कट; स्टार्ट कट",
+    "स्टार्ट कट; पुल ऑफ",
+    "पुल ऑफ; पुल ऑफ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Thread cutting",
+   "keyConcept": "Threading • Turner",
+   "en": "Symbol 1 at the start of the cut is Start Cut and symbol 2 at the end is Pull Off.",
+   "hi": "कट के आरंभ पर प्रतीक 1 स्टार्ट कट और अंत पर प्रतीक 2 पुल ऑफ है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/turner_20250506_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Turner",
+  "subject": "Turner",
+  "topic": "Taper angle",
+  "chapter": "Lathe & Turning Operations",
+  "question": {
+   "en": "From the following relations, select the relation for taper angle (θ) in taper turning, where l = length of taper, D = large diameter and d = small diameter.",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प टेपर टर्निंग में टेपर कोण (θ) के लिए सही संबंध को संदर्भित करता है, जहाँ l = टेपर की लंबाई, D = दीर्घ व्यास और d = लघु व्यास है।"
+  },
+  "options": {
+   "en": [
+    "tanθ = (D − d)/(2l)",
+    "tanθ = (D + d)/(2l)",
+    "1/(2tanθ) = (D + d)/(2l)",
+    "1/(2tanθ) = (D − d)/(2l)"
+   ],
+   "hi": [
+    "tanθ = (D − d)/(2l)",
+    "tanθ = (D + d)/(2l)",
+    "1/(2tanθ) = (D + d)/(2l)",
+    "1/(2tanθ) = (D − d)/(2l)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Taper angle",
+   "keyConcept": "Lathe & Turning Operations • Turner",
+   "en": "For half taper angle θ, tanθ = (D−d)/(2l).",
+   "hi": "अर्ध टेपर कोण θ के लिए tanθ = (D−d)/(2l) होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/turner_20250506_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/turner_20250506_s1_q75.svg"
+ }
+]
