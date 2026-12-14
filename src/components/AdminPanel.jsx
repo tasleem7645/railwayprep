@@ -1,16 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, BarChart3, Bell, BookOpen, Bot, CalendarDays, CheckCircle2, ClipboardList, Crown,
-  Download, Flag, Gift, Megaphone, Printer, RefreshCw, Search, Send, Settings, ShieldCheck,
-  Sparkles, Users, Wallet, Wrench, XCircle,
+  Download, Eye, Flag, Gift, Megaphone, Printer, RefreshCw, Search, Send, Settings, ShieldCheck,
+  SlidersHorizontal, Sparkles, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import AdminAddons from './AdminAddons';
 import AdminCmsEditor from './AdminCmsEditor';
+import AdminDrilldownPanel from './AdminDrilldownPanel';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
 import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
+import { isAdFreeUser } from '../utils/passType';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -19,33 +21,48 @@ const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] 
 
 const CRM_PAGE_SIZE = 30;
 
-function Stat({ label, value, sub, accent = 'text-[#EA580C]' }) {
+function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, active = false, hint = '' }) {
+  const Tag = onClick ? 'button' : 'div';
   return (
-    <div className={cardCls}>
+    <Tag
+      type={onClick ? 'button' : undefined}
+      onClick={onClick || undefined}
+      className={`${cardCls} text-left w-full ${onClick ? 'cursor-pointer transition-all hover:border-[#EA580C]' : ''} ${active ? 'border-2 !border-[#EA580C] ring-2 ring-[#EA580C]/20' : ''}`}
+    >
       <p className={`text-[11px] font-black uppercase tracking-wider ${accent}`}>{label}</p>
       <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">{sub}</p> : null}
-    </div>
+      {onClick ? <p className="mt-1 text-[11px] font-bold text-[#EA580C]">{active ? 'Viewing details below ↓' : (hint || 'Tap for details →')}</p> : null}
+    </Tag>
   );
 }
 
-function Bars({ data, empty }) {
+function Bars({ data, empty, onBarClick = null, activeKey = '' }) {
   const entries = Object.entries(data || {}).sort((a, b) => b[1] - a[1]);
   if (!entries.length) return <p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">{empty}</p>;
   const max = Math.max(...entries.map(([, v]) => Number(v) || 0), 1);
   return (
     <div className="space-y-2.5">
-      {entries.map(([k, v]) => (
-        <div key={k}>
-          <div className="flex justify-between text-[13px] font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
-            <span className="truncate">{k}</span>
-            <span>{v}</span>
-          </div>
-          <div className="h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1C2230]">
-            <div className="h-2 rounded-full bg-[#EA580C]" style={{ width: `${Math.max(4, (Number(v) / max) * 100)}%` }} />
-          </div>
-        </div>
-      ))}
+      {entries.map(([k, v]) => {
+        const Row = onBarClick ? 'button' : 'div';
+        const isSel = activeKey === k;
+        return (
+          <Row
+            key={k}
+            type={onBarClick ? 'button' : undefined}
+            onClick={onBarClick ? () => onBarClick(k) : undefined}
+            className={`w-full text-left block ${onBarClick ? 'cursor-pointer rounded-lg p-1 -mx-1 hover:bg-[#F8FAFC] dark:hover:bg-[#1C2230]' : ''} ${isSel ? 'ring-1 ring-[#EA580C] bg-[#FFF7ED] dark:bg-[#2B1D14]' : ''}`}
+          >
+            <div className="flex justify-between text-[13px] font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
+              <span className="truncate">{k}{onBarClick ? ' →' : ''}</span>
+              <span>{v}</span>
+            </div>
+            <div className="h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1C2230]">
+              <div className="h-2 rounded-full bg-[#EA580C]" style={{ width: `${Math.max(4, (Number(v) / max) * 100)}%` }} />
+            </div>
+          </Row>
+        );
+      })}
     </div>
   );
 }
@@ -74,11 +91,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
   // Paginated server-side Users CRM state
   const [crmQuery, setCrmQuery] = useState('');
-  const [crmFilter, setCrmFilter] = useState('all'); // 'all' | 'pro' | 'paid' | 'free'
+  const [crmFilter, setCrmFilter] = useState('all'); // 'all' | 'pro' | 'paid' | 'nonpaid_pro' | 'free'
   const [crmPage, setCrmPage] = useState(0);
   const [crmRows, setCrmRows] = useState([]);
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
+
+  // Flexible Membership Customizer + User Inspector state
+  const [membershipOpenId, setMembershipOpenId] = useState(null);
+  const [membershipDraft, setMembershipDraft] = useState({});
+  const [inspectedUser, setInspectedUser] = useState(null);
+
+  // Dashboard & AK Data clickable drill-down state
+  const [homeDrilldown, setHomeDrilldown] = useState(null);
+  const [akDrilldownFilter, setAkDrilldownFilter] = useState(null);
 
   // Error Queue -> QBank fix prefill bridge
   const [prefillQbank, setPrefillQbank] = useState(null);
@@ -132,6 +158,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       }
       if (crmFilter === 'pro') q = q.eq('is_pass_pro', true);
       else if (crmFilter === 'paid') q = q.eq('pass_pro_plan', 'paid');
+      else if (crmFilter === 'nonpaid_pro') q = q.eq('is_pass_pro', true).not('pass_pro_plan', 'in', '("paid","maha_pack_vip")');
       else if (crmFilter === 'free') q = q.eq('is_pass_pro', false);
 
       const { data, count, error } = await q.range(from, to);
@@ -197,6 +224,31 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   }
 
   const open = (v) => { setView(v); window.scrollTo({ top: 0 }); };
+  const jumpToCrmUser = (queryStr = '') => {
+    setCrmQuery(queryStr || '');
+    setCrmFilter('all');
+    setCrmPage(0);
+    open('users');
+  };
+  const openMembershipCustom = (p) => {
+    if (membershipOpenId === p.id) {
+      setMembershipOpenId(null);
+      return;
+    }
+    const plan = p.pass_pro_plan || (p.is_pass_pro ? 'admin_grant' : 'free');
+    setMembershipDraft({
+      plan: plan === 'free' ? 'admin_grant' : plan,
+      days: 30,
+      adFree: isAdFreeUser(p),
+      note: '',
+    });
+    setMembershipOpenId(p.id);
+  };
+  const inspectCrmStudent = (userId) => act(`inspect-${userId}`, async () => {
+    const { data, error } = await supabase.rpc('admin_student_profile', { p_user_id: userId });
+    if (error) throw error;
+    setInspectedUser(data);
+  }, 'Loaded complete student profile.');
   const contributions = reports.filter((r) => String(r.issue_type || '').startsWith('Contribution:'));
   const openReports = reports.filter((r) => !String(r.issue_type || '').startsWith('Contribution:'));
   const pc = pending?.counts || {};
@@ -251,7 +303,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const crmTotalPages = Math.max(1, Math.ceil(crmTotal / CRM_PAGE_SIZE));
 
   return (
-    <main className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[75vh]">
+    <main className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[75vh] pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 py-6 space-y-5">
         <header className="rp-keep-dark rounded-2xl border border-[#2A303E] bg-gradient-to-r from-[#181B22] to-[#252936] p-5 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -323,14 +375,67 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         {!view && (
           <>
             <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <Stat label="Total Users" value={stats?.users} sub={`${stats?.pass_pro_users ?? '—'} active Pass Pro`} />
-              <Stat label="Tests Attempted" value={stats?.tests_attempted} sub={`${stats?.tests_today ?? '—'} today`} accent="text-[#16A34A]" />
-              <Stat label="Pass Pro Sales" value={stats ? `₹${Number(stats.sales_inr || 0).toLocaleString('en-IN')}` : null} sub={`${stats?.pending_payments ?? '—'} payments pending`} accent="text-[#1D6FB8]" />
-              <Stat label="Points Balance" value={stats?.points_balance_total} sub={`${stats?.points_issued ?? '—'} points issued`} accent="text-[#7C3AED]" />
+              <Stat
+                label="Total Users"
+                value={stats?.users}
+                sub={`${stats?.pass_pro_users ?? '—'} active Pass Pro`}
+                active={homeDrilldown?.metric === 'total_users'}
+                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'total_users' ? null : { metric: 'total_users' }))}
+              />
+              <Stat
+                label="Tests Attempted"
+                value={stats?.tests_attempted}
+                sub={`${stats?.tests_today ?? '—'} today`}
+                accent="text-[#16A34A]"
+                active={homeDrilldown?.metric === 'tests_attempted'}
+                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'tests_attempted' ? null : { metric: 'tests_attempted' }))}
+              />
+              <Stat
+                label="Pass Pro Sales"
+                value={stats ? `₹${Number(stats.sales_inr || 0).toLocaleString('en-IN')}` : null}
+                sub={`${stats?.pending_payments ?? '—'} payments pending`}
+                accent="text-[#1D6FB8]"
+                active={homeDrilldown?.metric === 'revenue_total'}
+                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'revenue_total' ? null : { metric: 'revenue_total' }))}
+              />
+              <Stat
+                label="Points Balance"
+                value={stats?.points_balance_total}
+                sub={`${stats?.points_issued ?? '—'} points issued`}
+                accent="text-[#7C3AED]"
+                active={homeDrilldown?.metric === 'points_balance'}
+                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'points_balance' ? null : { metric: 'points_balance' }))}
+              />
             </section>
+            {homeDrilldown && (
+              <AdminDrilldownPanel
+                metric={homeDrilldown.metric}
+                filter={homeDrilldown.filter}
+                onClose={() => setHomeDrilldown(null)}
+                onInspectUser={jumpToCrmUser}
+              />
+            )}
             <section className="grid md:grid-cols-2 gap-3">
-              <div className={cardCls}><h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-3">Exam Preferences</h2><Bars data={stats?.exam_preferences} empty="No exam preferences saved yet." /></div>
-              <div className={cardCls}><h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-3">Answer Key Entries by Exam</h2><Bars data={stats?.answer_key_by_exam} empty="No answer-key entries yet." /></div>
+              <div className={cardCls}>
+                <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Exam Preferences</h2>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to view students targeting it.</p>
+                <Bars
+                  data={stats?.exam_preferences}
+                  empty="No exam preferences saved yet."
+                  activeKey={homeDrilldown?.metric === 'exam_preferences' ? homeDrilldown.filter : ''}
+                  onBarClick={(k) => setHomeDrilldown({ metric: 'exam_preferences', filter: k })}
+                />
+              </div>
+              <div className={cardCls}>
+                <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Answer Key Entries by Exam</h2>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to inspect exact shift entries.</p>
+                <Bars
+                  data={stats?.answer_key_by_exam}
+                  empty="No answer-key entries yet."
+                  activeKey={homeDrilldown?.metric === 'answer_key_entries' ? homeDrilldown.filter : ''}
+                  onBarClick={(k) => setHomeDrilldown({ metric: 'answer_key_entries', filter: k })}
+                />
+              </div>
             </section>
             <ServiceHub
               title="Control Workspace (5 Domains)"
@@ -429,7 +534,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   {[
                     ['all', 'All Users'],
                     ['pro', 'Pass Pro Active'],
-                    ['paid', 'Paid Only'],
+                    ['paid', 'Paid (Ad-Free)'],
+                    ['nonpaid_pro', 'Granted/Promo (With Ads)'],
                     ['free', 'Free Plan'],
                   ].map(([k, lbl]) => (
                     <button key={k} className={crmFilter === k ? btnCls + ' !min-h-[34px] !py-1 !px-3 !text-xs' : ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'}
@@ -447,26 +553,142 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
             {crmLoading && <div className={cardCls}><p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">Querying directory…</p></div>}
 
-            {!crmLoading && crmRows.map((p) => (
-              <div key={p.id} className={cardCls}>
-                <div className="flex flex-wrap justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate">{p.full_name || 'Student'}</h3>
-                    <p className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] break-all">{p.email}</p>
-                    <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
-                      Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'} • Plan: <strong className={p.is_pass_pro ? 'text-[#16A34A]' : ''}>{p.pass_pro_plan || (p.is_pass_pro ? 'Pass Pro' : 'Free')}</strong>
-                      {p.is_pass_pro && p.pass_pro_expires_at ? ` until ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''} • Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}
-                    </p>
+            {!crmLoading && crmRows.map((p) => {
+              const adFree = isAdFreeUser(p);
+              const isCustomOpen = membershipOpenId === p.id;
+              return (
+                <div key={p.id} className={cardCls + ' space-y-3'}>
+                  <div className="flex flex-wrap justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate">{p.full_name || 'Student'}</h3>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${p.is_pass_pro ? 'bg-[#181B22] text-white' : 'bg-[#EEF2F6] dark:bg-[#1C2230] text-[#5B6570] dark:text-[#94A3B8]'}`}>
+                          {p.pass_pro_plan || (p.is_pass_pro ? 'Pass Pro' : 'Free')}
+                        </span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                          {adFree ? 'Ad-Free ✓' : 'Ads Shown'}
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{p.email}</p>
+                      <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
+                        Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'}
+                        {p.is_pass_pro && p.pass_pro_expires_at ? ` • Expiry: ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''}
+                        {p.paid_until && new Date(p.paid_until) > new Date() ? ` • Ad-Free until ${new Date(p.paid_until).toLocaleDateString('en-IN')}` : ''}
+                        {' '}• Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2 items-start">
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 30, p_plan: 'admin_grant', p_ad_free: false, p_note: 'quick_30d_ads' }); if (error) throw error; }, 'Granted 30d Admin Pass (With Ads).')}>+30d (Ads)</button>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 365, p_plan: 'admin_grant', p_ad_free: false, p_note: 'quick_1yr_ads' }); if (error) throw error; }, 'Granted 1Yr Admin Pass (With Ads).')}>+1Yr (Ads)</button>
+                      <button className={adFree ? ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs' : btnCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => {
+                        const targetPlan = !p.pass_pro_plan || p.pass_pro_plan === 'free' ? 'admin_grant' : p.pass_pro_plan;
+                        const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 0, p_plan: targetPlan, p_ad_free: !adFree, p_note: 'toggle_ad_free' });
+                        if (error) throw error;
+                      }, adFree ? 'Ads enabled for this user.' : 'Ad-Free enabled for this user.')}>
+                        {adFree ? 'Set Ads ON' : 'Enable Ad-Free'}
+                      </button>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => openMembershipCustom(p)}>
+                        <SlidersHorizontal className="inline w-3.5 h-3.5 mr-1" />Custom Plan
+                      </button>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => inspectCrmStudent(p.id)}>
+                        <Eye className="inline w-3.5 h-3.5 mr-1" />Details
+                      </button>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_adjust_points', { p_user_id: p.id, p_delta: 100, p_reason: 'admin_bonus' }); if (error) throw error; }, '100 points added.')}>+100 Pts</button>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs text-[#DC2626]'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: -3650, p_plan: 'free', p_ad_free: false, p_note: 'revoke' }); if (error) throw error; }, 'Pass Pro revoked.')}>Revoke</button>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_grant_pass', { p_user_id: p.id, p_days: 30 }); if (error) throw error; }, 'Pass Pro granted for 30 days.')}>Grant 30d</button>
-                    <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_grant_pass', { p_user_id: p.id, p_days: 365 }); if (error) throw error; }, 'Pass Pro granted for 1 year.')}>Grant 1 Year</button>
-                    <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_grant_pass', { p_user_id: p.id, p_days: -3650 }); if (error) throw error; }, 'Pass Pro revoked.')}>Revoke</button>
-                    <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_adjust_points', { p_user_id: p.id, p_delta: 100, p_reason: 'admin_bonus' }); if (error) throw error; }, '100 points added.')}>+100 Points</button>
-                  </div>
+
+                  {isCustomOpen && (
+                    <div className="rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-3 space-y-2.5">
+                      <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Flexible Membership &amp; Ad-Free Override</p>
+                      <div className="grid sm:grid-cols-3 gap-2">
+                        <select
+                          className={inputCls}
+                          value={membershipDraft.plan || 'admin_grant'}
+                          onChange={(e) => {
+                            const nextPlan = e.target.value;
+                            setMembershipDraft((s) => ({
+                              ...s,
+                              plan: nextPlan,
+                              adFree: nextPlan === 'paid' || nextPlan === 'maha_pack_vip',
+                            }));
+                          }}
+                        >
+                          <option value="admin_grant">Admin Grant (With Ads Default)</option>
+                          <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
+                          <option value="maha_pack_vip">Maha Pack VIP (Ad-Free Default)</option>
+                          <option value="coupon">Coupon Pass (With Ads Default)</option>
+                          <option value="points">Points Pass (With Ads Default)</option>
+                          <option value="referral_trial">Referral Trial (With Ads Default)</option>
+                          <option value="free">Free (No Pass Pro)</option>
+                        </select>
+                        <input
+                          type="number"
+                          className={inputCls}
+                          placeholder="Days (0 = keep current)"
+                          value={membershipDraft.days ?? 30}
+                          onChange={(e) => setMembershipDraft((s) => ({ ...s, days: Number(e.target.value) }))}
+                        />
+                        <input
+                          className={inputCls}
+                          placeholder="Reason / note (optional)"
+                          value={membershipDraft.note || ''}
+                          onChange={(e) => setMembershipDraft((s) => ({ ...s, note: e.target.value }))}
+                        />
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            className="accent-[#EA580C] w-4 h-4"
+                            checked={Boolean(membershipDraft.adFree)}
+                            onChange={(e) => setMembershipDraft((s) => ({ ...s, adFree: e.target.checked }))}
+                          />
+                          Ad-Free Experience (Hide All Ads for this user)
+                        </label>
+                        <div className="flex flex-wrap gap-1.5">
+                          {[0, 7, 30, 90, 365].map((d) => (
+                            <button key={d} type="button" className="rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 text-[11px] font-bold cursor-pointer" onClick={() => setMembershipDraft((s) => ({ ...s, days: d }))}>
+                              {d === 0 ? 'Keep Expiry' : `${d}d`}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            className={btnCls + ' !min-h-[34px] !py-1 !px-3.5 !text-xs'}
+                            disabled={busy === `custom-${p.id}`}
+                            onClick={() => act(`custom-${p.id}`, async () => {
+                              const { error } = await supabase.rpc('admin_set_membership', {
+                                p_user_id: p.id,
+                                p_days: Number(membershipDraft.days || 0),
+                                p_plan: membershipDraft.plan || 'admin_grant',
+                                p_ad_free: Boolean(membershipDraft.adFree),
+                                p_note: membershipDraft.note || 'custom_admin',
+                              });
+                              if (error) throw error;
+                              setMembershipOpenId(null);
+                            }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
+                          >
+                            Apply Membership
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {inspectedUser?.profile?.id === p.id && (
+                    <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 text-xs text-[#33475C] dark:text-[#CBD5E1] space-y-1">
+                      <p><b>Attempts:</b> {inspectedUser.attempts} • <b>Points Balance:</b> {inspectedUser.points} • <b>Active Pro:</b> {inspectedUser.profile.is_pass_pro ? 'Yes' : 'No'}</p>
+                      {(inspectedUser.recent_attempts || []).map((a, i) => (
+                        <p key={i}>• {a.test_id} — <b>{a.score}/{a.total_marks}</b> ({a.accuracy}%) • {formatIstDateTime(a.created_at)}</p>
+                      ))}
+                      {(inspectedUser.payments || []).map((pay, i) => (
+                        <p key={`p${i}`}>• Payment ₹{pay.amount} • {pay.status} • {pay.plan_key} • {formatIstDateTime(pay.created_at)}</p>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {!crmLoading && !crmRows.length && (
               <div className={cardCls}><p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">No users match this filter.</p></div>
@@ -567,9 +789,33 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         )}
 
         {view === 'akdata' && (
-          <section className="grid md:grid-cols-2 gap-3">
-            <div className={cardCls}><h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-3">Entries by Exam</h2><Bars data={stats?.answer_key_by_exam} empty="No entries yet." /></div>
-            <Stat label="Total Answer Key Entries" value={stats?.answer_key_entries} sub="Aggregate only — student names and roll numbers are never stored." />
+          <section className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-3">
+              <div className={cardCls}>
+                <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Entries by Exam</h2>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to view individual entries.</p>
+                <Bars
+                  data={stats?.answer_key_by_exam}
+                  empty="No entries yet."
+                  activeKey={akDrilldownFilter ?? ''}
+                  onBarClick={(k) => setAkDrilldownFilter(k)}
+                />
+              </div>
+              <Stat
+                label="Total Answer Key Entries"
+                value={stats?.answer_key_entries}
+                sub="Aggregate + anonymous shift score logs"
+                active={akDrilldownFilter === ''}
+                onClick={() => setAkDrilldownFilter('')}
+              />
+            </div>
+            {akDrilldownFilter !== null && (
+              <AdminDrilldownPanel
+                metric="answer_key_entries"
+                filter={akDrilldownFilter}
+                onClose={() => setAkDrilldownFilter(null)}
+              />
+            )}
           </section>
         )}
 
@@ -623,6 +869,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             setMsg={setMsg}
             prefillQbank={prefillQbank}
             onClearPrefill={() => setPrefillQbank(null)}
+            onInspectUser={jumpToCrmUser}
           />
         )}
       </div>

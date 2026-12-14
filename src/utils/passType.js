@@ -100,3 +100,24 @@ export function passTypeFromKey(key) {
   if (k === 'cbat_express_15d' || k === 'cbat' || k === 'express') return PASS_TYPES.pass_pro_annual;
   return PASS_TYPES[k] || PASS_TYPES.free;
 }
+
+/**
+ * Single source of truth for Ad-Free privilege:
+ *  - Only active paid users (`paid_until` in future, or legacy `pass_pro_plan === 'paid'`
+ *    with active Pass Pro and no epoch revoke) OR users explicitly granted `paid_until`
+ *    by Admin get Ad-Free experience.
+ *  - `admin_grant` (default), `points`, `coupon`, `referral_trial` unlock tests/notes
+ *    while STILL seeing ads unless Admin explicitly enables Ad-Free.
+ */
+export function isAdFreeUser(profile, hasPassPro = null) {
+  if (!profile) return false;
+  const activePro = hasPassPro !== null
+    ? Boolean(hasPassPro)
+    : Boolean(profile.is_pass_pro && (!profile.pass_pro_expires_at || new Date(profile.pass_pro_expires_at).getTime() > Date.now()));
+  if (!activePro) return false;
+  if (profile.paid_until) {
+    return new Date(profile.paid_until).getTime() > Date.now();
+  }
+  const plan = clean(profile.pass_pro_plan);
+  return plan === 'paid' || plan === 'maha_pack_vip';
+}

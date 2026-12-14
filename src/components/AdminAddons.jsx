@@ -3,6 +3,7 @@ import {
   Bot, CheckCircle2, Copy, ExternalLink, RefreshCw, Search, Send, Sparkles, Trash2,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import AdminDrilldownPanel from './AdminDrilldownPanel';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -60,10 +61,12 @@ export default function AdminAddons({
   setMsg,
   prefillQbank = null,
   onClearPrefill = null,
+  onInspectUser = null,
 }) {
   const [rows, setRows] = useState([]);
   const [qbankPool, setQbankPool] = useState([]);
   const [live, setLive] = useState(null);
+  const [activeLiveMetric, setActiveLiveMetric] = useState('live_students_15m');
   const [aiData, setAiData] = useState(null);
   const [aiTab, setAiTab] = useState('predicted');
   const [form, setForm] = useState({});
@@ -403,29 +406,44 @@ export default function AdminAddons({
     );
   }
 
-  if (view === 'live') return (
-    <section className="space-y-4">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {[
-          ['Live Students (15 min)', live?.live_students_15m],
-          ['Active Today', live?.active_today],
-          ['Revenue Today', live ? `₹${Number(live.revenue_today_inr || 0).toLocaleString('en-IN')}` : null],
-          ['Revenue Total', live ? `₹${Number(live.revenue_total_inr || 0).toLocaleString('en-IN')}` : null],
-          ['Tests Today', live?.tests_today],
-          ['New Users Today', live?.new_users_today],
-          ['Open Support', live?.open_support],
-          ['Queued Telegram', live?.queued_telegram],
-        ].map(([l, v]) => (
-          <div key={l} className={cardCls}>
-            <p className={labelCls}>{l}</p>
-            <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{v ?? '—'}</p>
-          </div>
-        ))}
-      </div>
-      <button className={ghostCls} onClick={load}><RefreshCw className="inline w-4 h-4 mr-1" />Refresh Live Data</button>
-      <p className={subCls}>Live student telemetry comes from signed-in heartbeat sessions while the portal is active.</p>
-    </section>
-  );
+  if (view === 'live') {
+    const liveCards = [
+      ['live_students_15m', 'Live Students (15 min)', live?.live_students_15m, 'See who is online right now'],
+      ['active_today', 'Active Today', live?.active_today, 'All students active today'],
+      ['revenue_today', 'Revenue Today', live ? `₹${Number(live.revenue_today_inr || 0).toLocaleString('en-IN')}` : null, 'Today approved payments'],
+      ['revenue_total', 'Revenue Total', live ? `₹${Number(live.revenue_total_inr || 0).toLocaleString('en-IN')}` : null, 'All approved sales'],
+      ['tests_today', 'Tests Today', live?.tests_today, 'See who attempted today'],
+      ['new_users_today', 'New Users Today', live?.new_users_today, 'Today signups'],
+      ['open_support', 'Open Support', live?.open_support, 'Pending support tickets'],
+      ['queued_telegram', 'Queued Telegram', live?.queued_telegram, 'Pending channel posts'],
+    ];
+    return (
+      <section className="space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {liveCards.map(([metricKey, label, val, hint]) => {
+            const active = activeLiveMetric === metricKey;
+            return (
+              <button
+                key={metricKey}
+                type="button"
+                onClick={() => setActiveLiveMetric(metricKey)}
+                className={`${cardCls} text-left cursor-pointer transition-all hover:border-[#EA580C] ${active ? 'border-2 !border-[#EA580C] ring-2 ring-[#EA580C]/20' : ''}`}
+              >
+                <p className={labelCls}>{label}</p>
+                <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{val ?? '—'}</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">{active ? 'Showing details below ↓' : `${hint} →`}</p>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button className={ghostCls} onClick={load}><RefreshCw className="inline w-4 h-4 mr-1" />Refresh Live Data</button>
+          <p className={subCls + ' text-xs'}>Tap any card above to inspect exact students, tests, or transactions.</p>
+        </div>
+        <AdminDrilldownPanel metric={activeLiveMetric} onInspectUser={onInspectUser} />
+      </section>
+    );
+  }
 
   if (view === 'builder') {
     const filteredPool = qbankPool.filter((q) => !pickerSearch || `${q.exam} ${q.subject} ${q.chapter} ${q.question}`.toLowerCase().includes(pickerSearch.toLowerCase()));
