@@ -1,0 +1,4086 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "Three partners invested in a business in the ratio 6:7:9. They invested their capitals for 7 months, 3 months and 9 months, respectively. What was the ratio of their profits?",
+   "hi": "तीन साझेदारों ने एक व्यवसाय में 6 : 7 : 9 के अनुपात में निवेश किया। उन्होंने अपनी पूंजी क्रमशः 7 माह, 3 माह और 9 माह के लिए निवेश की। उनके लाभों का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17:7:27",
+    "14:7:27",
+    "15:7:27",
+    "13:7:27"
+   ],
+   "hi": [
+    "17:7:27",
+    "14:7:27",
+    "15:7:27",
+    "13:7:27"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '14:7:27' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '14:7:27' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Arithmetic",
+  "chapter": "Arithmetic",
+  "question": {
+   "en": "If 40% of k is 10 less than 1200% of 10, then k is:",
+   "hi": "यदि k का 40%, 10 के 1200% से 10 कम है, तो k का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "235",
+    "275",
+    "315",
+    "255"
+   ],
+   "hi": [
+    "235",
+    "275",
+    "315",
+    "255"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "Arithmetic",
+   "en": "Standard general knowledge fact. Hence, '275' is correct.",
+   "hi": "मुख्य अवधारणा: Arithmetic। अतः '275' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Arithmetic",
+  "chapter": "Arithmetic",
+  "question": {
+   "en": "The price of milk was increased by 15% last year and this year, there is again an increment of 12% in the price. Two years ago, the price was ₹60, now the price of the milk is ₹________.",
+   "hi": "पिछले वर्ष दूध के मूल्य में 15% की वृद्धि हुई थी और इस वर्ष फिर से मूल्य में 12% की वृद्धि हुई है। दो वर्ष पूर्व मूल्य ₹60 था, अब दूध का मूल्य ₹________ है।"
+  },
+  "options": {
+   "en": [
+    "78.72",
+    "77.28",
+    "77.82",
+    "78.27"
+   ],
+   "hi": [
+    "78.72",
+    "77.28",
+    "77.82",
+    "78.27"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "Arithmetic",
+   "en": "Standard general knowledge fact. Hence, '77.28' is correct.",
+   "hi": "मुख्य अवधारणा: Arithmetic। अतः '77.28' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of 8 numbers is 888. Find their average.",
+   "hi": "8 संख्याओं का योगफल 888 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "111",
+    "110",
+    "109",
+    "112"
+   ],
+   "hi": [
+    "111",
+    "110",
+    "109",
+    "112"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '111' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '111' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A bus travelling at 56 km/h completes a journey in 16 hours. At what speed will it have to cover the same distance in 8 hours?",
+   "hi": "56 km/h की चाल से चलने वाली एक बस, 16 घंटे में एक यात्रा पूरी करती है। 8 घंटे में समान दूरी तय करने के लिए, बस किस चाल (km/h में) से यात्रा करेगी?"
+  },
+  "options": {
+   "en": [
+    "103 km/h",
+    "118 km/h",
+    "106 km/h",
+    "112 km/h"
+   ],
+   "hi": [
+    "103 km/h",
+    "118 km/h",
+    "106 km/h",
+    "112 km/h"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '112 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '112 km/h' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "In what ratio should sugar costing ₹84 per kg be mixed with sugar costing ₹51 per kg so that by selling the mixture at ₹90.2 per kg, there is a profit of 10%?",
+   "hi": "₹84 प्रति kg वाली चीनी को ₹51 प्रति kg वाली चीनी के साथ किस अनुपात में मिलाया जाना चाहिए ताकि मिश्रण को ₹90.2 प्रति kg पर बेचने पर 10% का लाभ हो?"
+  },
+  "options": {
+   "en": [
+    "32 : 3",
+    "35 : 2",
+    "31 : 2",
+    "33 : 3"
+   ],
+   "hi": [
+    "32 : 3",
+    "35 : 2",
+    "31 : 2",
+    "33 : 3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '31 : 2' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '31 : 2' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A 242 m long train crosses a man walking at a speed of 9.5 km/h in the opposite direction in 24 seconds. What is the speed (in km/h) of the train ?",
+   "hi": "एक 242 m लंबी रेलगाड़ी विपरीत दिशा में 9.5 km/h की चाल से चल रहे एक व्यक्ति को 24 सेकंड में पार करती है। रेलगाड़ी की चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22.4",
+    "28.3",
+    "26.8",
+    "23.8"
+   ],
+   "hi": [
+    "22.4",
+    "28.3",
+    "26.8",
+    "23.8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '26.8' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '26.8' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "The area of a trapezium is 330 cm^2, if the lengths of its parallel sides are 24 cm and 20 cm, find the distance between the parallel sides.",
+   "hi": "एक समलंब चतुर्भुज का क्षेत्रफल 330 cm^2 है। यदि इसकी समांतर भुजाओं की लंबाई 24 cm और 20 cm है, तो समांतर भुजाओं के बीच की दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "20 cm",
+    "15 cm",
+    "10 cm",
+    "25 cm"
+   ],
+   "hi": [
+    "20 cm",
+    "15 cm",
+    "10 cm",
+    "25 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '15 cm' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '15 cm' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 77 and the third number is 129. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 77 है और तीसरी संख्या 129 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "207",
+    "187",
+    "206",
+    "186"
+   ],
+   "hi": [
+    "207",
+    "187",
+    "206",
+    "186"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '186' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '186' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "2 men can complete a piece of work in 15 days while 5 women can do it in 14 days. In how many days can 7 women and 3 men complete it?",
+   "hi": "2 पुरुष एक कार्य को 15 दिनों में पूरा कर सकते हैं जबकि 5 महिलाएं उसी कार्य को 14 दिनों में पूरा कर सकती हैं। 7 महिलाएं और 3 पुरुष इसे कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "3 days",
+    "5 days",
+    "8 days",
+    "6 days"
+   ],
+   "hi": [
+    "3 दिन",
+    "5 दिन",
+    "8 दिन",
+    "6 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '5 days' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '5 दिन' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification",
+  "chapter": "Simplification",
+  "question": {
+   "en": "Find the value of 18 ^-13 ÷ 18 ^18 × 18 ^-3",
+   "hi": "18 ^-13 ÷ 18 ^18 × 18 ^-3 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1. 18 ^-41",
+    "2. 18 ^-34",
+    "3. 18 ^-40",
+    "4. 18 ^-29"
+   ],
+   "hi": [
+    "3. 18 ^-41",
+    "2. 18 ^-34",
+    "4. 18 ^-40",
+    "1. 18 ^-29"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply BODMAS and exponent/root rules step by step.",
+   "keyConcept": "Simplification",
+   "en": "Apply BODMAS and exponent/root rules step by step. Hence, '2. 18 ^-34' is correct.",
+   "hi": "मुख्य अवधारणा: Simplification। अतः '2. 18 ^-34' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "Arjun can do a piece of work in 4 hours. Kartik can do it in 48 hours. With the assistance of Ishan, they completed the work in 3 hours. In how many hours can Ishan alone do it?",
+   "hi": "अर्जुन किसी कार्य को 4 घंटे में कर सकता है। कार्तिक उस कार्य को 48 घंटे में कर सकता है। ईशान की सहायता से उन्होंने 3 घंटे में कार्य पूरा कर लिया। ईशान अकेले उस कार्य को कितने घंटे में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "16",
+    "18",
+    "17"
+   ],
+   "hi": [
+    "15",
+    "16",
+    "18",
+    "17"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '16' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '16' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "Calculate the smallest five-digit number divisible by 9, 11 and 21.",
+   "hi": "पाँच अंकों वाली सबसे छोटी संख्या ज्ञात कीजिए, जो 9, 11 और 21 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "10,830",
+    "10,395",
+    "10,385",
+    "10,390"
+   ],
+   "hi": [
+    "10,830",
+    "10,395",
+    "10,385",
+    "10,390"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '10,395' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '10,395' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "A sum of ₹8,000 is invested at an annual interest rate of 12% compounded half-yearly for 2 years. Calculate the compound interest earned at the end of 2 years.(Rounded off to the nearest integer)",
+   "hi": "₹8,000 की राशि 2 वर्षों के लिए अर्धवार्षिक रूप से संयोजित 12% की वार्षिक ब्याज दर पर निवेश की जाती है। 2 वर्ष के अंत में अर्जित चक्रवृद्धि ब्याज की गणना करें। (निकटतम पूर्णांक तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "₹2,100",
+    "₹2,280",
+    "₹2,200",
+    "₹2,150"
+   ],
+   "hi": [
+    "₹2,100",
+    "₹2,280",
+    "₹2,200",
+    "₹2,150"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '₹2,100' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '₹2,100' सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification",
+  "chapter": "Simplification",
+  "question": {
+   "en": "Evaluate: 41 - [36 - {48 ÷ 2 - (5 - 10 ÷ 2) ÷ 3}]",
+   "hi": "हल कीजिए: 41 - [36 - {48 ÷ 2 - (5 - 10 ÷ 2) ÷ 3}]"
+  },
+  "options": {
+   "en": [
+    "31",
+    "29",
+    "30",
+    "28"
+   ],
+   "hi": [
+    "31",
+    "29",
+    "30",
+    "28"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply BODMAS and exponent/root rules step by step.",
+   "keyConcept": "Simplification",
+   "en": "Apply BODMAS and exponent/root rules step by step. Hence, '29' is correct.",
+   "hi": "मुख्य अवधारणा: Simplification। अतः '29' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "A pipe A can fill a cistern in 12 hours, while pipe B can fill it in 8 hours. In how much time will the cistern be filled, if both pipes A and B are opened together?",
+   "hi": "एक पाइप A एक टंकी को 12 घंटे में भर सकता है, जबकि पाइप B इसे 8 घंटे में भर सकता है। यदि दोनों पाइप A और B को एक साथ खोल दिया जाए, तो टंकी कितने समय में भर जाएगी?"
+  },
+  "options": {
+   "en": [
+    "4 hours 48 minutes",
+    "3 hours 54 minutes",
+    "4 hours 12 minutes",
+    "3 hours 26 minutes"
+   ],
+   "hi": [
+    "4 घंटे 48 मिनट",
+    "3 घंटे 54 मिनट",
+    "4 घंटे 12 मिनट",
+    "3 घंटे 26 मिनट"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '4 hours 48 minutes' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '4 घंटे 48 मिनट' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio and Proportion",
+  "question": {
+   "en": "The population of a small city decreased every year due to water contamination. The present population of the town is 1,39,650. Last year, the migration was 2%, and the year before last, it was 5%. What was the population of the city two years ago?",
+   "hi": "जल प्रदूषण के कारण एक छोटे शहर की जनसंख्या प्रति वर्ष कम होती जा रही है। शहर की वर्तमान जनसंख्या 1,39,650 है। गत वर्ष प्रवासन 2% था, और गत वर्ष से पूर्व वर्ष यह 5% था। दो वर्ष पूर्व शहर की जनसंख्या कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "1. 1,55,000",
+    "1,25,000",
+    "1,45,000",
+    "1,50,000"
+   ],
+   "hi": [
+    "3. 1,55,000",
+    "1,25,000",
+    "1,45,000",
+    "1,50,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Shares follow the ratio of investments (× time for partnership).",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Shares follow the ratio of investments (× time for partnership). Hence, '1,50,000' is correct.",
+   "hi": "मुख्य अवधारणा: Ratio and Proportion। अतः '1,50,000' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "A merchant fixes the sale price of his goods at 90% above the cost price. He sells his goods at 18% discount. His percentage of profit is:",
+   "hi": "एक व्यापारी अपने माल का विक्रय मूल्य लागत मूल्य से 90% अधिक निर्धारित करता है। वह अपना माल 18% छूट पर बेचता है। उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "55.8%",
+    "58.5%",
+    "59.6%",
+    "53.7%"
+   ],
+   "hi": [
+    "55.8%",
+    "58.5%",
+    "59.6%",
+    "53.7%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '55.8%' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '55.8%' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "An article is sold at a profit of 17%. If the selling price is doubled, the profit will be:",
+   "hi": "किसी वस्तु को 17% के लाभ पर बेचा जाता है। यदि विक्रय मूल्य दोगुना कर दिया जाए, तो लाभ कितना होगा।"
+  },
+  "options": {
+   "en": [
+    "68%",
+    "134%",
+    "34%",
+    "200%"
+   ],
+   "hi": [
+    "68%",
+    "134%",
+    "34%",
+    "200%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '134%' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '134%' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Arithmetic",
+  "chapter": "Arithmetic",
+  "question": {
+   "en": "What is the greatest common divisor of 90, 1020 and 2340?",
+   "hi": "90, 1020 और 2340 का महत्तम सार्व भाजक ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10",
+    "45",
+    "5",
+    "30"
+   ],
+   "hi": [
+    "10",
+    "45",
+    "5",
+    "30"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "Arithmetic",
+   "en": "Standard general knowledge fact. Hence, '30' is correct.",
+   "hi": "मुख्य अवधारणा: Arithmetic। अतः '30' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of first 138 even numbers is",
+   "hi": "प्रथम 138 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "139",
+    "138.5",
+    "140",
+    "139.5"
+   ],
+   "hi": [
+    "139",
+    "138.5",
+    "140",
+    "139.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '139' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '139' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "question": {
+   "en": "After 56 litres of petrol was poured into an empty storage tank, it was still 10% empty. How much petrol (in litres, rounded off to two decimal place) must be poured into the storage tank in order to fill it?",
+   "hi": "एक खाली भंडारण टैंक में 56 लीटर पेट्रोल डालने के बाद भी यह 10% खाली रह गया था। भंडारण टैंक को भरने के लिए उसमें कितना पेट्रोल (लीटर में, दो दशमलव स्थान तक पूर्णांकित) डालना होगा?"
+  },
+  "options": {
+   "en": [
+    "61.22",
+    "62.22",
+    "57",
+    "63.22"
+   ],
+   "hi": [
+    "61.22",
+    "62.22",
+    "57",
+    "63.22"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work rate = 1/days; combined rate is sum of individual rates.",
+   "keyConcept": "Time and Work",
+   "en": "Work rate = 1/days; combined rate is sum of individual rates. Hence, '62.22' is correct.",
+   "hi": "मुख्य अवधारणा: Time and Work। अतः '62.22' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The least number which should be added to 6424 so that the sum is exactly divisible by 8, 9 and 12 is:",
+   "hi": "वह सबसे छोटी संख्या कौन-सी है जिसे 6424 में जोड़ा जाए ताकि योगफल 8, 9 और 12 से पूर्णतः विभाज्य हो?"
+  },
+  "options": {
+   "en": [
+    "56",
+    "36",
+    "46",
+    "26"
+   ],
+   "hi": [
+    "56",
+    "36",
+    "46",
+    "26"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisibility, HCF/LCM and remainder rules.",
+   "keyConcept": "Number System",
+   "en": "Divisibility, HCF/LCM and remainder rules. Hence, '56' is correct.",
+   "hi": "मुख्य अवधारणा: Number System। अतः '56' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio and Proportion",
+  "question": {
+   "en": "Two types of rice costing ₹50 per kg and ₹70 per kg are mixed together to make a blend that costs ₹60 per kg. In what ratio should the two types of rice be mixed?",
+   "hi": "दो प्रकार के चावल जिनकी कीमत ₹50 प्रति kg और ₹70 प्रति kg है, को एक साथ मिलाकर एक ऐसा मिश्रण बनाया जाना है जिसकी कीमत ₹60 प्रति kg हो। दोनों प्रकार के चावलों को किस अनुपात में मिलाया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "4 : 3",
+    "3 : 2",
+    "2 : 3",
+    "1 : 1"
+   ],
+   "hi": [
+    "4 : 3",
+    "3 : 2",
+    "2 : 3",
+    "1 : 1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Shares follow the ratio of investments (× time for partnership).",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Shares follow the ratio of investments (× time for partnership). Hence, '1 : 1' is correct.",
+   "hi": "मुख्य अवधारणा: Ratio and Proportion। अतः '1 : 1' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Interest",
+  "chapter": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 6% per annum, respectively. Chetan borrowed an amount of ₹420000 from each bank. Find the positive difference between the amounts of simple interest paid to the two banks by Chetan after 2 years.",
+   "hi": "​दो बैंक A और B क्रमशः 3.5% और 6% वार्षिक दर पर ऋण देते हैं। चेतन, प्रत्येक बैंक से ₹420000 की राशि ऋण पर लेता है। 2 वर्ष बाद चेतन द्वारा दोनों बैंकों को भुगतान की गई साधारण ब्याज की राशियों के बीच धनात्मक अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22500",
+    "20500",
+    "21000",
+    "22000"
+   ],
+   "hi": [
+    "22500",
+    "20500",
+    "21000",
+    "22000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple/compound interest formulas applied on principal, rate and time.",
+   "keyConcept": "Interest",
+   "en": "Simple/compound interest formulas applied on principal, rate and time. Hence, '21000' is correct.",
+   "hi": "मुख्य अवधारणा: Interest। अतः '21000' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "If the distance between A and B is 1084 Km. From A, Vishal goes to B with speed 104 km/h and return to A with the speed 112 km/h. Find the average speed of Vishal.(rounded off to two decimal place)",
+   "hi": "A और B के बीच की दूरी 1084 km है। विशाल A से B तक 104 km/h की चाल से जाता है और 112 km/h की चाल से A पर वापस आता है। विशाल की औसत चाल ज्ञात कीजिए। (दशमलव के दो स्थान तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "102.18 km/h",
+    "110.64 km/h",
+    "110.52 km/h",
+    "107.85 km/h"
+   ],
+   "hi": [
+    "102.18 km/h",
+    "110.64 km/h",
+    "110.52 km/h",
+    "107.85 km/h"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average = sum of observations ÷ number of observations.",
+   "keyConcept": "Average",
+   "en": "Average = sum of observations ÷ number of observations. Hence, '107.85 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Average। अतः '107.85 km/h' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio and Proportion",
+  "question": {
+   "en": "An amount of ₹968 is divided among three persons in the ratio of 16 : 13 : 15. The difference between the largest and the smallest shares (in ₹) in the distribution is:",
+   "hi": "₹968 की राशि को तीन व्यक्तियों के बीच 16 : 13 : 15 के अनुपात मे वितरित किया जाता है। वितरण में सबसे बड़े और सबसे छोटे हिस्से के बीच का अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "20",
+    "85",
+    "66"
+   ],
+   "hi": [
+    "28",
+    "20",
+    "85",
+    "66"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Shares follow the ratio of investments (× time for partnership).",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Shares follow the ratio of investments (× time for partnership). Hence, '66' is correct.",
+   "hi": "मुख्य अवधारणा: Ratio and Proportion। अतः '66' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "The cost price of 30 articles is the same as the marked price of x articles. If the profit is 20%, then find the value of x.",
+   "hi": "30 वस्तुओं का लागत मूल्य, x वस्तुओं के अंकित मूल्य के बराबर है। यदि लाभ 20% है, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "35",
+    "30",
+    "25",
+    "20"
+   ],
+   "hi": [
+    "35",
+    "30",
+    "25",
+    "20"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '25' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '25' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "A hollow spherical shell is made of a metal of density 9 g/cm^3. Its internal and external radius are 10 cm and 13 cm, respectively. What is the weight (in kg) of the shell ? ( ) (take π = 22/7)",
+   "hi": "एक खोखले गोलाकार खोल को 9 g/cm^3 घनत्व वाली धातु से बनाया गया है। इसकी आंतरिक त्रिज्या और बाह्य त्रिज्या क्रमशः 10 cm और 13 cm है। खोल का भार (kg में) ज्ञात कीजिए। (π लें = 22/7)"
+  },
+  "options": {
+   "en": [
+    "46.2",
+    "45.144",
+    "46.67",
+    "42.144"
+   ],
+   "hi": [
+    "46.2",
+    "45.144",
+    "46.67",
+    "42.144"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '45.144' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '45.144' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Mensuration and Geometry",
+  "chapter": "Mensuration and Geometry",
+  "question": {
+   "en": "Find the volume of a given cone with height of 14 cm and diameter of the circular base of 6 cm. (Use π = 22/7)",
+   "hi": "14 cm ऊंचाई और 6 cm वृत्ताकार आधार व्यास वाले दिए गए शंकु का आयतन ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "130 cm^3",
+    "396 cm^3",
+    "132 cm^3",
+    "232 cm^3"
+   ],
+   "hi": [
+    "130 cm^3",
+    "396 cm^3",
+    "132 cm^3",
+    "232 cm^3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard area/perimeter/volume formulas for the given figure.",
+   "keyConcept": "Mensuration and Geometry",
+   "en": "Standard area/perimeter/volume formulas for the given figure. Hence, '132 cm^3' is correct.",
+   "hi": "मुख्य अवधारणा: Mensuration and Geometry। अतः '132 cm^3' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Profit and Loss",
+  "chapter": "Profit and Loss",
+  "question": {
+   "en": "The prices of three items are ₹120, ₹150 and ₹180. On these items, respectively, 20%, 10% and 5% profits are earned. The overall profit on the items is ___%.",
+   "hi": "तीन वस्तुओं का मूल्य ₹120, ₹150 और ₹180 हैं। इन वस्तुओं पर क्रमशः 20%, 10% और 5% का लाभ अर्जित होता है। वस्तुओं पर कुल लाभ ___% है।"
+  },
+  "options": {
+   "en": [
+    "8 2/3",
+    "8 1/3",
+    "10 2/3",
+    "10 1/3"
+   ],
+   "hi": [
+    "8 2/3",
+    "8 1/3",
+    "10 2/3",
+    "10 1/3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Profit/loss percent is calculated on cost price.",
+   "keyConcept": "Profit and Loss",
+   "en": "Profit/loss percent is calculated on cost price. Hence, '10 2/3' is correct.",
+   "hi": "मुख्य अवधारणा: Profit and Loss। अतः '10 2/3' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Train A leaves station M at 7:30 AM and reaches station N at 2:30 PM on the same day. Train B leaves station N at 9:30 AM and reaches station M at 2:30 PM on the same day. Find the time when Trains A and B meet.",
+   "hi": "रेलगाड़ी A, स्टेशन M से 7:30 AM पर निकलती है और उसी दिन स्टेशन N पर 2:30 PM पर पहुँचती है। रेलगाड़ी B, स्टेशन N से 9:30 AM पर निकलती है और उसी दिन स्टेशन M पर 2:30 PM पर पहुँचती है। रेलगाड़ी A और B के मिलने का समय ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1:43 PM",
+    "11:30 PM",
+    "11:35 AM",
+    "7:08 AM"
+   ],
+   "hi": [
+    "1:43 PM",
+    "11:30 PM",
+    "11:35 AM",
+    "7:08 AM"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '11:35 AM' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '11:35 AM' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification",
+  "chapter": "Simplification",
+  "question": {
+   "en": "Evaluate: √[17 + √(56 + √(60 + √(9 + √(49))))]",
+   "hi": "मान निकालिए: √[17 + √(56 + √(60 + √(9 + √(49))))]"
+  },
+  "options": {
+   "en": [
+    "4",
+    "5",
+    "2",
+    "8"
+   ],
+   "hi": [
+    "4",
+    "5",
+    "2",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply BODMAS and exponent/root rules step by step.",
+   "keyConcept": "Simplification",
+   "en": "Apply BODMAS and exponent/root rules step by step. Hence, '5' is correct.",
+   "hi": "मुख्य अवधारणा: Simplification। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification",
+  "chapter": "Simplification",
+  "question": {
+   "en": "The simplified value of the expression is _____. ((0.75^2 − 0.25^2)/2) × ((2.5^2 − 1.5^2)/4) × (1/0.25) is ______.",
+   "hi": "व्यंजक का सरलीकृत मान _____ है। ((0.75^2 − 0.25^2)/2) × ((2.5^2 − 1.5^2)/4) × (1/0.25) is ______."
+  },
+  "options": {
+   "en": [
+    "1",
+    "−0.5",
+    "0.5",
+    "−1"
+   ],
+   "hi": [
+    "1",
+    "−0.5",
+    "0.5",
+    "−1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply BODMAS and exponent/root rules step by step.",
+   "keyConcept": "Simplification",
+   "en": "Apply BODMAS and exponent/root rules step by step. Hence, '1' is correct.",
+   "hi": "मुख्य अवधारणा: Simplification। अतः '1' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification",
+  "chapter": "Simplification",
+  "question": {
+   "en": "Find the value of . 62/4 − 7 × 2.5 + ∛2197.",
+   "hi": "का मान ज्ञात कीजिए। 62/4 − 7 × 2.5 + ∛2197."
+  },
+  "options": {
+   "en": [
+    "14",
+    "12.5",
+    "11",
+    "9.5"
+   ],
+   "hi": [
+    "14",
+    "12.5",
+    "11",
+    "9.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply BODMAS and exponent/root rules step by step.",
+   "keyConcept": "Simplification",
+   "en": "Apply BODMAS and exponent/root rules step by step. Hence, '11' is correct.",
+   "hi": "मुख्य अवधारणा: Simplification। अतः '11' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? FOR 16, JIV 29, NCZ 42, RWD 55, ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न चिह्न (?) को प्रतिस्थापित करेगा? FOR 16, JIV 29, NCZ 42, RWD 55, ?"
+  },
+  "options": {
+   "en": [
+    "NQZ 70",
+    "VQH 68",
+    "WQI 70",
+    "NCZ 68"
+   ],
+   "hi": [
+    "NQZ 70",
+    "VQH 68",
+    "WQI 70",
+    "NCZ 68"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'VQH 68' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'VQH 68' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? ADB 1, EHF 4, ILJ 16, MPN 64, ?",
+   "hi": "दी गई श्रृंखला को तार्किक रूप से पूर्ण बनाने के लिए, निम्नलिखित में से कौन-सा अक्षर-संख्या समूह प्रश्न-चिह्न (?) के स्थान पर आएगा? ADB 1, EHF 4, ILJ 16, MPN 64, ?"
+  },
+  "options": {
+   "en": [
+    "QTR 32",
+    "QTR 128",
+    "QRT 128",
+    "QTR 256"
+   ],
+   "hi": [
+    "QTR 32",
+    "QTR 128",
+    "QRT 128",
+    "QTR 256"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'QTR 256' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'QTR 256' सही है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following series and answer the question (all numbers are single digit numbers only). (Left) 3 5 9 7 8 6 6 8 7 2 6 1 4 5 6 2 9 1 1 9 1 (Right) How many such even digits are there each of which is immediately preceded by an odd digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित शृंखला का संदर्भ लीजिए और उसके आधार पर पूछे गए प्रश्न का उत्तर दीजिए (सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं)। (बाएं) 3 5 9 7 8 6 6 8 7 2 6 1 4 5 6 2 9 1 1 9 1 (दाएं) ऐसे कितने सम अंक हैं जिनमें से प्रत्येक के ठीक पहले एक विषम अंक और ठीक बाद एक सम अंक है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "Three",
+    "Four"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "तीन",
+    "चार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘tea and coffee’ is coded as ‘nm hg bv’ and ‘tea is better’ is coded as ‘mn vb hg’. How is ‘tea’ coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘tea and coffee’ को ‘nm hg bv’ के रूप मे कूटबद्ध किया जाता है और ‘tea is better’ को ‘mn vb hg’ के रूप मे कूटबद्ध किया जाता है। दी गई भाषा में ‘tea’ को किस रूप में कूटबद्ध किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "hg",
+    "bv",
+    "nm",
+    "vb"
+   ],
+   "hi": [
+    "hg",
+    "bv",
+    "nm",
+    "vb"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, 'hg' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः 'hg' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven students, Q, R, S, T, W, X and Y, are sitting in a straight line facing north. Only R sits to the left of Q. Only four people sit between R and X. Only W sits between S and T, and S is not an immediate neighbour of X. How many people sit between Y and S?",
+   "hi": "सात विद्यार्थी्थी, Q, R, S, T, W, X और Y, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। Q के बाईं ओर केवल R बैठा है। R और X के बीच केवल चार विद्यार्थी्थी बैठे हैं। S और T के बीच केवल W बैठा है, तथा S, X का निकटतम पड़ोसी नहीं है। Y और S के बीच कितने विद्यार्थी्थी बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism",
+  "chapter": "Syllogism",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All breads are donuts. Some donuts are muffins. No muffin is a fruit. Conclusions: (I): No bread is a fruit. (II): Some muffins are breads.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। यह मानते हुए कि कथनों मे दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी ब्रेड, डोनट हैं। कुछ डोनट, मफिन हैं। कोई भी मफिन, फल नहीं है। निष्कर्ष: (I): कोई भी ब्रेड, फल नहीं है। (II): कुछ मफिन, ब्रेड हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Only conclusions that follow in all cases are valid.",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusions that follow in all cases are valid. Hence, 'Neither conclusion (I) nor (II) follows.' is correct.",
+   "hi": "मुख्य अवधारणा: Syllogism। अतः 'न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।' सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Tigiri starts from Point A and drives 16 km towards west. He then takes a left turn, drives 17 km, turns right and drives 18 km. He then takes a right turn and drives 28 km. He takes a final right turn, drives 34 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "मिस्टर टिगिरी, बिंदु A से ड्राइव करना आरंभ करते हैं और पश्चिम की ओर 16 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं, और 17 km ड्राइव करते हैं, फिर वह दाएं मुड़ते हैं और 18 km ड्राइव करते हैं। फिर वह दाएं मुड़ते है और 28 km ड्राइव करते हैं। वह अंतिम बार दाएं मुड़ते हैं, और 34 km ड्राइव करके बिंदु P पर रुक जाते हैं। बिंदु A पर दोबारा पहुंचने के लिए उन्हें कितनी दूरी (न्यूनतम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "11 km to the south",
+    "11 km to the north",
+    "9 km to the west",
+    "9 km to the east"
+   ],
+   "hi": [
+    "11 km दक्षिण की ओर",
+    "11 km उत्तर की ओर",
+    "9 km पश्चिम की ओर",
+    "9 km पूर्व की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '11 km to the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '11 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism",
+  "chapter": "Syllogism",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All priests are teachers. Some priests are singers. Conclusions: (I) Some singers are teachers. (II) Some singers are priests.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। यह मानते हुए कि कथनों मे दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी पुजारी, शिक्षक हैं। कुछ पुजारी, गायक हैं। निष्कर्ष: (I) कुछ गायक, शिक्षक हैं। (II) कुछ गायक, पुजारी हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Only conclusions that follow in all cases are valid.",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusions that follow in all cases are valid. Hence, 'Both conclusions (I) and (II) follow.' is correct.",
+   "hi": "मुख्य अवधारणा: Syllogism। अतः 'निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "What is the difference between the number 49 and the number obtained by adding 4 to each digit of 49?",
+   "hi": "संख्या 49, और 49 के प्रत्येक अंक में 4 जोड़ने पर प्राप्त संख्या के बीच का अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "760",
+    "764",
+    "657",
+    "789"
+   ],
+   "hi": [
+    "760",
+    "764",
+    "657",
+    "789"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, '764' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः '764' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 86 94 110 142 ? 334",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 86 94 110 142 ? 334"
+  },
+  "options": {
+   "en": [
+    "204",
+    "205",
+    "206",
+    "208"
+   ],
+   "hi": [
+    "204",
+    "205",
+    "206",
+    "208"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '206' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '206' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "All 48 people are standing in a row facing North. Sridesh is 31^st from the right end while Niraj is 26^th from the left end. How many people are there between Sridesh and Niraj?",
+   "hi": "सभी 48 व्यक्ति उत्तर की ओर अभिमुख होकर एक पंक्ति में खड़े हैं। श्रीदेश, दाएं छोर से 31वें स्थान पर है जबकि नीरज, बाएं छोर से 26वें स्थान पर है। श्रीदेश और नीरज के बीच कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "7",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "5",
+    "7",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy",
+  "chapter": "Analogy",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE : Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting / multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (6, 11, 19) (7, 12, 21)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएं उसी प्रकार संबंधित हैं जिस प्रकार दिए गए समुच्चयों की संख्याएं संबंधित हैं। (नोट: संख्याओं को उसके घटक अंकों में तोड़े बिना, संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएँ जैसे कि 13 में जोड़ना / घटाना / गुणा करना, आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।) (6, 11, 19) (7, 12, 21)"
+  },
+  "options": {
+   "en": [
+    "(10, 5, 7)",
+    "(8, 13, 29)",
+    "(17, 23, 43)",
+    "(12, 17, 31)"
+   ],
+   "hi": [
+    "(10, 5, 7)",
+    "(8, 13, 29)",
+    "(17, 23, 43)",
+    "(12, 17, 31)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Same relationship applies to the second pair.",
+   "keyConcept": "Analogy",
+   "en": "Same relationship applies to the second pair. Hence, '(12, 17, 31)' is correct.",
+   "hi": "मुख्य अवधारणा: Analogy। अतः '(12, 17, 31)' सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism",
+  "chapter": "Syllogism",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some apples are rocks. Some peanuts are crows. All rocks are crows. Conclusions: (I): Some rocks are peanuts. (II): Some crows are apples.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करता है//करते हैं। कथन: कुछ सेब, चट्टानें हैं। कुछ मूंगफली, कौवे हैं। सभी चट्टानें, कौवे हैं। निष्कर्ष: (I): कुछ चट्टानें, मूंगफली हैं। (II): कुछ कौवे, सेब हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Only conclusions that follow in all cases are valid.",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusions that follow in all cases are valid. Hence, 'Only conclusion (II) follows.' is correct.",
+   "hi": "मुख्य अवधारणा: Syllogism। अतः 'केवल निष्कर्ष (II) अनुसरण करता है।' सही है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy",
+  "chapter": "Analogy",
+  "question": {
+   "en": "FOR is related to CLO in a certain way. In the same way, POT is related to MLQ. To which of the following is RUN related, following the same logic?",
+   "hi": "एक निश्चित तरीके से FOR का संबंध CLO से है। उसी तरह, POT का संबंध MLQ से है। उसी तर्क का पालन करते हुए, RUN का संबंध निम्नलिखित में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "QXU",
+    "UXQ",
+    "ORK",
+    "KRO"
+   ],
+   "hi": [
+    "QXU",
+    "UXQ",
+    "ORK",
+    "KRO"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Same relationship applies to the second pair.",
+   "keyConcept": "Analogy",
+   "en": "Same relationship applies to the second pair. Hence, 'ORK' is correct.",
+   "hi": "मुख्य अवधारणा: Analogy। अतः 'ORK' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 32 36 47 51 62 66 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आना चाहिए? 32 36 47 51 62 66 ?"
+  },
+  "options": {
+   "en": [
+    "78",
+    "76",
+    "77",
+    "70"
+   ],
+   "hi": [
+    "78",
+    "76",
+    "77",
+    "70"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '77' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '77' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, A + B means ‘A is the wife of B’ A – B means ‘A is the brother of B’ A × B means ‘A is the mother of B’ A ÷ B means ‘A is the father of B’ Based on the above, how is P related to T if ‘P + Q ÷ R – S × T’?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है कि 'A, B की पत्नी है' A – B का अर्थ है कि 'A, B का भाई है' A × B का अर्थ है कि 'A, B की माता है' A ÷ B का अर्थ है कि 'A, B का पिता है' उपरोक्त के आधार पर, यदि 'P + Q ÷ R – S × T' है तो P का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother-in-law",
+    "Granddaughter",
+    "Mother",
+    "Grandmother"
+   ],
+   "hi": [
+    "सास (Mother-in-law)",
+    "पौत्री/नातिन (Granddaughter)",
+    "माता (Mother)",
+    "दादी/नानी (Grandmother)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, 'Grandmother' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः 'दादी/नानी (Grandmother)' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "Select the pair that follows the same pattern as the one followed by the two set of pairs given below. Both pairs follow the same pattern. BDF : GKK GIK : LPP",
+   "hi": "उस युग्म का चयन करें जो नीचे दिए गए युग्मों के दो समुच्चयों के समान पैटर्न का अनुसरण करता है। दोनों युग्म एक ही पैटर्न का अनुसरण करते हैं। BDF : GKK GIK : LPP"
+  },
+  "options": {
+   "en": [
+    "JLO : NPQ",
+    "CMJ : HTO",
+    "MQT : QVX",
+    "ADE : EHI"
+   ],
+   "hi": [
+    "JLO : NPQ",
+    "CMJ : HTO",
+    "MQT : QVX",
+    "ADE : EHI"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, 'CMJ : HTO' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः 'CMJ : HTO' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Z starts from Point A and drives 3 km towards the north. He then takes a right turn, drives 2 km, turns right and drives 4 km. He then takes a right turn and drives 5 km. He takes a final right turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मिस्टर ज़ेड, बिंदु A से ड्राइव करना शुरू करता है और उत्तर की ओर 3 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 2 km ड्राइव करता है, वह पुनः दाएं मुड़ता है और 4 km ड्राइव करता है। वह फिर से दाएं मुड़ता है और 5 km ड्राइव करता है। वह अंतिम बार दाएं मुड़ता है और 1 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर पुनः पहुंचने के लिए उन्हें कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "2 km towards the south",
+    "1 km towards the west",
+    "3 km towards the east",
+    "2 km towards the north"
+   ],
+   "hi": [
+    "2 km दक्षिण की ओर",
+    "1 km पश्चिम की ओर",
+    "3 km पूर्व की ओर",
+    "2 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '3 km towards the east' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '3 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 57 70.4 88.8 112.2 140.6 ?",
+   "hi": "दी गई शृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 57 70.4 88.8 112.2 140.6 ?"
+  },
+  "options": {
+   "en": [
+    "174",
+    "168.8",
+    "188",
+    "182.2"
+   ],
+   "hi": [
+    "174",
+    "168.8",
+    "188",
+    "182.2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '174' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '174' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter- cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन अक्षर-समूह एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, अक्षर-समूह में व्यंजन/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "HEJN",
+    "KHMQ",
+    "PMRV",
+    "AXCH"
+   ],
+   "hi": [
+    "HEJN",
+    "KHMQ",
+    "PMRV",
+    "AXCH"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'AXCH' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'AXCH' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Y, A, K, S, E, N, and T are sitting around a circular table facing the centre. A sits second to the left of K. S sits second to the right of K. Only one person sits between S and E. T sits second to the right of Y. Only one person sits between E and N. Who sits to the immediate left of E?",
+   "hi": "Y, A, K, S, E, N, और T एक गोल-मेज के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। A, K के बाएं से दूसरे स्थान पर बैठा है। S, K के दाएं से दूसरे स्थान पर बैठा है। S और E के बीच केवल एक व्यक्ति बैठा है। T, Y के दाएं से दूसरे स्थान पर बैठा है। E और N के बीच केवल एक व्यक्ति बैठा है। E के ठीक बाएं पड़ोस में कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "K",
+    "T",
+    "S",
+    "A"
+   ],
+   "hi": [
+    "K",
+    "T",
+    "S",
+    "A"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'T' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'T' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "If 1 is added to each even digit and 3 is subtracted from each odd digit in the number 2935874, how many digits will appear more than once in the new number thus formed?",
+   "hi": "यदि संख्या 2935874 के प्रत्येक सम अंक में 1 जोड़ा जाए तथा प्रत्येक विषम अंक में से 3 घटाया जाए, तो बनने वाली नई संख्या में कितने अंक एक से अधिक बार आएंगे?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "एक भी नहीं",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, 'None' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः 'एक भी नहीं' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy",
+  "chapter": "Analogy",
+  "question": {
+   "en": "EGKN is related to PQVX in a certain way based on the English alphabetical order. In the same way, WUCB is related to HENL. To which of the given options is DYJF related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, EGKN एक निश्चित तरीके से PQVX से संबंधित है। WUCB उसी निश्चित तरीके से HENL से संबंधित है। समान तर्क का अनुसरण करते हुए, दिए गए विकल्पों में से DYJF किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "OUPI",
+    "POIU",
+    "PIOU",
+    "OIUP"
+   ],
+   "hi": [
+    "OUPI",
+    "POIU",
+    "PIOU",
+    "OIUP"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Same relationship applies to the second pair.",
+   "keyConcept": "Analogy",
+   "en": "Same relationship applies to the second pair. Hence, 'OIUP' is correct.",
+   "hi": "मुख्य अवधारणा: Analogy। अतः 'OIUP' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 458 652 483 617 456 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) (NOTE: All operations to be done from left to right.) What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 458 652 483 617 456 (दाएं) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) (नोट: सभी संक्रियाएं बाएं से दाएं की जानी हैं।) यदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक मे जोड़ा जाए तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "11",
+    "12",
+    "7",
+    "9"
+   ],
+   "hi": [
+    "11",
+    "12",
+    "7",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '7' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '7' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, A : B means ‘A is the son of B’ A = B means ‘ A is the wife of B’ A * B means ‘A is the brother of B’ A ? B means ‘A is the father of B’ Based on the above, how is F related to N if 'F * A : L ? E = N’?",
+   "hi": "एक निश्चित कूट भाषा में, A : B का अर्थ है कि ‘A, B का पुत्र है’ A = B का अर्थ है कि ‘A, B की पत्नी है’ A * B का अर्थ है कि ‘A, B का भाई है’ A ? B का अर्थ है कि ‘A, B का पिता है’ उपरोक्त के आधार पर, यदि 'F * A : L ? E = N’ है, तो F का N से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife's son",
+    "Wife's sister",
+    "Wife's brother",
+    "Wife's father"
+   ],
+   "hi": [
+    "पत्नी का पुत्र",
+    "पत्नी की बहन",
+    "पत्नी का भाई",
+    "पत्नी का पिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, 'Wife's brother' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः 'पत्नी का भाई' सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Six people T, U, V, W, X, and Y are sitting in a straight row facing north. Only one person sits between W and V when counted from the left of V. Y sits third to the right of V. U sits to the immediate left of X. How many people sit between T and X?",
+   "hi": "छह व्यक्ति T, U, V, W, X और Y उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। V के बाएं से गिनने पर W और V के बीच केवल एक व्यक्ति बैठा है। Y, V के दाएं से तीसरे स्थान पर बैठा है। U, X के ठीक बाएं पड़ोस में बैठा है। T और X के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "One",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "चार",
+    "एक",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "If you subtract the number formed by reversing the digits of 74 from the number 74 itself, what is the result?",
+   "hi": "यदि 74 के अंकों को उलटने (4 के स्थान पर 7, और 7 के स्थान पर 4 लिखने पर) से बनी संख्या को स्वयं 74 से घटाया जाए, तो प्राप्त मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "27",
+    "36",
+    "12",
+    "0"
+   ],
+   "hi": [
+    "27",
+    "36",
+    "12",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, '27' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः '27' सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘MOTION’ is coded as ‘121345’ and ‘SLOW’ is coded as ‘1689’. What is the code for ‘O’ in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘MOTION’ को ‘121345’ के रूप में कूटबद्ध किया जाता है और ‘SLOW’ को ‘1689’ के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में 'O' के लिए कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "4",
+    "6",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "4",
+    "6",
+    "3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, '1' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः '1' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 7 $ % 5 & 8 2 @ 4 & 3 Ω 1 * 9 £ # 6 (Right) If all the symbols are dropped from the series, which of the following will be fifth from the right?",
+   "hi": "निम्नलिखित संख्या और प्रतीक श्रृंखला का संदर्भ लीजिए और उसके बाद दिये गए प्रश्न का उत्तर दीजिये। गिनती केवल बाएं से दाएं की जानी है। (बाएं) 7 $ % 5 & 8 2 @ 4 & 3 Ω 1 * 9 £ # 6 (दाएं) यदि श्रृंखला से सभी प्रतीकों को हटा दिया जाए, तो निम्नलिखित में से कौन-सा दाएं से पांचवां होगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "9",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "9",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से एक-समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर समूह, अक्षर समूह में व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "NUB",
+    "VCI",
+    "GNU",
+    "IPW"
+   ],
+   "hi": [
+    "NUB",
+    "VCI",
+    "GNU",
+    "IPW"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'VCI' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'VCI' सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘how was exam’ is coded as ‘xp or hg’ and ‘exam is tough’ is coded as ‘fs xp wl’. How is ‘exam’ coded in the given language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘how was exam’ को ‘xp or hg’ के रूप में कूटबद्ध किया गया है और ‘exam is tough’ को ‘fs xp wl’ के रूप में कूटबद्ध किया गया है। दी गई भाषा में ‘exam’ को कैसे कूटबद्ध किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "xp",
+    "hg",
+    "or",
+    "fs"
+   ],
+   "hi": [
+    "xp",
+    "hg",
+    "or",
+    "fs"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, 'xp' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः 'xp' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? PRU NPS LNQ JLO ?",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? PRU NPS LNQ JLO ?"
+  },
+  "options": {
+   "en": [
+    "HJN",
+    "HIM",
+    "HIN",
+    "HJM"
+   ],
+   "hi": [
+    "HJN",
+    "HIM",
+    "HIN",
+    "HJM"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'HJM' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'HJM' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating and Ranking",
+  "chapter": "Seating and Ranking",
+  "question": {
+   "en": "Eden ranked 21^st from the bottom and 14^th from the top in his class. How many students are there in his class?",
+   "hi": "ईडन अपनी कक्षा में नीचे से 21वें और ऊपर से 14वें स्थान पर है। उसकी कक्षा में कितने छात्र हैं?"
+  },
+  "options": {
+   "en": [
+    "32",
+    "34",
+    "31",
+    "33"
+   ],
+   "hi": [
+    "32",
+    "34",
+    "31",
+    "33"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fix positions using the given relative clues.",
+   "keyConcept": "Seating and Ranking",
+   "en": "Fix positions using the given relative clues. Hence, '34' is correct.",
+   "hi": "मुख्य अवधारणा: Seating and Ranking। अतः '34' सही है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure and Mirror Image",
+  "chapter": "Figure and Mirror Image",
+  "question": {
+   "en": "Select the figure that will come next in the series. (symbols ○, △, ☆ and □ move around the four corners)",
+   "hi": "श्रृंखला में आगे आने वाली आकृति चुनिए। (चिह्न ○, △, ☆ और □ चारों कोनों के चारों ओर घूमते हैं)"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Mirror image flips left-right; figure series follows the element movement pattern.",
+   "keyConcept": "Figure and Mirror Image",
+   "en": "Mirror image flips left-right; figure series follows the element movement pattern. Hence, '○ top-left, △ top-right, ☆ bottom-left, □ bottom-right' is correct.",
+   "hi": "मुख्य अवधारणा: Figure and Mirror Image। अतः '○ ऊपर-बाएँ, △ ऊपर-दाएँ, ☆ नीचे-बाएँ, □ नीचे-दाएँ' सही है।"
+  },
+  "image": "/images/rpf2024/constable-set24-q69.svg",
+  "image_hi": "/images/rpf2024/constable-set24-q69.svg"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure and Mirror Image",
+  "chapter": "Figure and Mirror Image",
+  "question": {
+   "en": "Select the figure that will come next in the series. (symbols □, ⬢, ○, F, τ and ▲ move around six positions)",
+   "hi": "श्रृंखला में आगे आने वाली आकृति चुनिए। (चिह्न □, ⬢, ○, F, τ और ▲ छह स्थितियों के चारों ओर घूमते हैं)"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mirror image flips left-right; figure series follows the element movement pattern.",
+   "keyConcept": "Figure and Mirror Image",
+   "en": "Mirror image flips left-right; figure series follows the element movement pattern. Hence, '▲, F, □ top row; τ, ⬢ middle; ○ bottom' is correct.",
+   "hi": "मुख्य अवधारणा: Figure and Mirror Image। अतः '▲, F, □ ऊपरी पंक्ति; τ, ⬢ बीच; ○ नीचे' सही है।"
+  },
+  "image": "/images/rpf2024/constable-set24-q70.svg",
+  "image_hi": "/images/rpf2024/constable-set24-q70.svg"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "What has been a major environmental challenge linked to globalisation in India?",
+   "hi": "भारत में वैश्वीकरण से जुड़ी एक प्रमुख पर्यावरणीय चुनौती क्या रही है?"
+  },
+  "options": {
+   "en": [
+    "Reduction in industrialisation",
+    "Increase in deforestation laws",
+    "Pollution and overuse of natural resources",
+    "Decrease in foreign investments due to regulations"
+   ],
+   "hi": [
+    "औद्योगीकरण में कमी",
+    "वनोन्मूलन से संबंधित कानूनों में वृद्धि",
+    "प्रदूषण, एवं प्राकृतिक संसाधनों का अत्यधिक उपयोग",
+    "विनियमनों के कारण विदेशी निवेश में कमी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Pollution and overuse of natural resources' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'प्रदूषण, एवं प्राकृतिक संसाधनों का अत्यधिक उपयोग' सही है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Which commander in chief of British army captured Lucknow during the revolt of 1857?",
+   "hi": "1857 के विद्रोह के दौरान ब्रिटिश सेना के किस कमांडर-इन-चीफ ने लखनऊ पर कब्जा किया था?"
+  },
+  "options": {
+   "en": [
+    "Colonel Oncell",
+    "General Hugh Rose",
+    "Sir Colin Campbell",
+    "William Taylor and Eye"
+   ],
+   "hi": [
+    "कर्नल ऑनसेल (Colonel Oncell)",
+    "जनरल ह्यूग रोज़ (General Hugh Rose)",
+    "सर कॉलिन कैम्पबेल (Sir Colin Campbell)",
+    "विलियम टेलर एंड आई (William Taylor and Eye)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Sir Colin Campbell' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'सर कॉलिन कैम्पबेल (Sir Colin Campbell)' सही है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which of the following is the main purpose of focusing on human development?",
+   "hi": "मानव विकास पर ध्यान केंद्रित करने का मुख्य उद्देश्य निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "To promote economic growth only",
+    "To improve trade relations",
+    "To ensure that individuals lead healthy, educated and productive lives",
+    "To increase industrialisation"
+   ],
+   "hi": [
+    "केवल आर्थिक वृद्धि को बढ़ावा देना",
+    "व्यापार संबंधों में सुधार करना",
+    "व्यक्तियों का स्वस्थ, शिक्षित एवं उत्पादक जीवन यापन सुनिश्चित करना",
+    "औद्योगीकरण को बढ़ाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'To ensure that individuals lead healthy, educated and productive lives' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'व्यक्तियों का स्वस्थ, शिक्षित एवं उत्पादक जीवन यापन सुनिश्चित करना' सही है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Which of the following Articles states that the Chief Minister shall communicate to the Governor all decisions of the Council of Ministers?",
+   "hi": "निम्नलिखित में से कौन-से अनुच्छेद में यह प्रावधान किया गया है कि मुख्यमंत्री मंत्रिपरिषद के सभी निर्णयों से राज्यपाल को अवगत कराएगा?"
+  },
+  "options": {
+   "en": [
+    "Article 164",
+    "Article 168",
+    "Article 167",
+    "Article 163"
+   ],
+   "hi": [
+    "अनुच्छेद 164",
+    "अनुच्छेद 168",
+    "अनुच्छेद 167",
+    "अनुच्छेद 163"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Article 167' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'अनुच्छेद 167' सही है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Right to Education is contained in which of the following Articles of the Indian Constitution?",
+   "hi": "शिक्षा का अधिकार भारतीय संविधान के निम्नलिखित में से किस अनुच्छेद में निहित है?"
+  },
+  "options": {
+   "en": [
+    "Article 51 A",
+    "Article 21 A",
+    "Article 17",
+    "Article 19"
+   ],
+   "hi": [
+    "अनुच्छेद 51 A",
+    "अनुच्छेद 21 A",
+    "अनुच्छेद 17",
+    "अनुच्छेद 19"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Article 21 A' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'अनुच्छेद 21 A' सही है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Union cabinet in September 2024 approved Chandrayaan-4 and ___________.",
+   "hi": "सितंबर 2024 में, केंद्रीय मंत्रिमंडल ने चंद्रयान-4 और ___________ को स्वीकृति प्रदान की थी।"
+  },
+  "options": {
+   "en": [
+    "Jupiter Orbiter Mission",
+    "Neptune Orbiter Mission",
+    "Venus Orbiter Mission",
+    "Mars Orbiter Mission"
+   ],
+   "hi": [
+    "जुपिटर (बृहस्पति) ऑर्बिटर मिशन",
+    "नेपच्यून (वरुण) ऑर्बिटर मिशन",
+    "वीनस (शुक्र) ऑर्बिटर मिशन",
+    "मार्स (मंगल) ऑर्बिटर मिशन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Venus Orbiter Mission' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'वीनस (शुक्र) ऑर्बिटर मिशन' सही है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Who among the following gave sharp criticism of imperialism, termed as 'drain of wealth', which was a milestone in the mainstream Indian independence movement?",
+   "hi": "निम्नलिखित में से किसने साम्राज्यवाद की तीखी आलोचना की थी, जिसे 'ड्रेन ऑफ वेल्थ (drain of wealth)' कहा गया था, जो मुख्यधारा के भारतीय स्वतंत्रता आंदोलन में एक मील का पत्थर था?"
+  },
+  "options": {
+   "en": [
+    "Zakir Husain",
+    "Dadabhai Naoroji",
+    "Bhimrao Ramji Ambedkar",
+    "Chakravarti Rajagopalachari"
+   ],
+   "hi": [
+    "ज़ाकिर हुसैन",
+    "दादाभाई नौरोजी",
+    "भीमराव रामजी अंबेडकर",
+    "चक्रवर्ती राजगोपालाचारी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Dadabhai Naoroji' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'दादाभाई नौरोजी' सही है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following waterways of India is navigable by mechanical boats up to Patna and by ordinary boats up to Haridwar?",
+   "hi": "भारत के निम्नलिखित जलमार्गगों में से कौन-सा जलमार्गग, पटना तक यंत्रीकृत नौकाओं द्वारा तथा हरिद्वार तक साधारण नौकाओं द्वारा नौकायन योग्य है?"
+  },
+  "options": {
+   "en": [
+    "National Waterway 1 (NW 1)",
+    "National Waterway 4 (NW 4)",
+    "National Waterway 3 (NW 3)",
+    "National Waterway 2 (NW 2)"
+   ],
+   "hi": [
+    "राष्ट्रीय जलमार्गग 1 (NW 1)",
+    "राष्ट्रीय जलमार्गग 4 (NW 4)",
+    "राष्ट्रीय जलमार्गग 3 (NW 3)",
+    "राष्ट्रीय जलमार्गग 2 (NW 2)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'National Waterway 1 (NW 1)' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'राष्ट्रीय जलमार्गग 1 (NW 1)' सही है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "In September 2024, who was elected as the Chief Minister of Delhi?",
+   "hi": "सितंबर 2024 में, दिल्ली के मुख्यमंत्री के रूप में किसे चुना गया?"
+  },
+  "options": {
+   "en": [
+    "Manish Sisodia",
+    "Virender Jain",
+    "Atishi Marlena",
+    "Arvind Kejriwal"
+   ],
+   "hi": [
+    "मनीष सिसोदिया",
+    "वीरेंद्र जैन",
+    "आतिशी मार्लेना",
+    "अरविंद केजरीवाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Atishi Marlena' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'आतिशी मार्लेना' सही है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Which law or principle explains the connection between fluid velocity and pressure in a moving fluid?",
+   "hi": "कौन-सा नियम या सिद्धांत गतिशील तरल पदार्थ में तरल वेग और दाब के बीच संबंध को व्यक्त करता है?"
+  },
+  "options": {
+   "en": [
+    "Bernoulli's Principle",
+    "Pascal's Law",
+    "Boyle's Law",
+    "Archimedes' Principle"
+   ],
+   "hi": [
+    "बरनौली का सिद्धांत",
+    "पास्कल का नियम",
+    "बॉयल का नियम",
+    "आर्किमिडीज़ का सिद्धांत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'Bernoulli's Principle' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'बरनौली का सिद्धांत' सही है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Kanuma festival is celebrated on which day of Sankranti by Hindus in the south Indian states, especially in Andhra Pradesh and Telangana?",
+   "hi": "दक्षिण भारतीय राज्यों, विशेषकर आंध्र प्रदेश और तेलंगाना में हिंदुओं द्वारा संक्रांति के किस दिन कनुमा उत्सव (Kanuma festival) मनाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Seventh",
+    "Second",
+    "Fifth",
+    "Third"
+   ],
+   "hi": [
+    "सातवें",
+    "दूसरे",
+    "पांचवें",
+    "तीसरे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Third' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'तीसरे' सही है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "On which date did the Constituent Assembly give the third reading of the Constitution?",
+   "hi": "संविधान सभा ने संविधान का तीसरा वाचन किस तिथि को किया था?"
+  },
+  "options": {
+   "en": [
+    "29 August 1947",
+    "26 November 1949",
+    "17 October 1949",
+    "14 November 1949"
+   ],
+   "hi": [
+    "29 अगस्त, 1947",
+    "26 नवंबर, 1949",
+    "17 अक्टूबर, 1949",
+    "14 नवंबर, 1949"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, '26 November 1949' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः '26 नवंबर, 1949' सही है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "What was the primary strategy adopted by the Indian government in the 1950s for economic development?",
+   "hi": "1950 के दशक में आर्थिक विकास के लिए भारतीय सरकार द्वारा अपनाई गई प्राथमिक रणनीति क्या थी?"
+  },
+  "options": {
+   "en": [
+    "Encouraging private sector growth in basic and heavy industries",
+    "Rapid industrialisation through centrally prepared five-year plans",
+    "Focusing on agricultural expansion and crop yield improvement",
+    "Developing the agricultural sector as the foundation of the economy"
+   ],
+   "hi": [
+    "बुनियादी और भारी उद्योगों में निजी क्षेत्र के विकास को प्रोत्साहित करना",
+    "केन्द्र द्वारा तैयार पंचवर्षीय योजनाओंं के माध्यम से तीव्र औद्योगीकरण",
+    "कृषि विस्तार और फसल उपज सुधार पर ध्यान केंद्रित करना",
+    "अर्थव्यवस्था की नींव के रूप में कृषि क्षेत्र का विकास करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Rapid industrialisation through centrally prepared five-year plans' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'केन्द्र द्वारा तैयार पंचवर्षीय योजनाओंं के माध्यम से तीव्र औद्योगीकरण' सही है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The Indian Councils Act, 1861, initiated the process of decentralisation by restoring legislative powers to which provinces?",
+   "hi": "भारतीय परिषद अधिनियम, 1861 ने किन प्रांतों की विधायी शक्तियों को बहाल करके विकेंद्रीकरण की प्रक्रिया शुरू की?"
+  },
+  "options": {
+   "en": [
+    "Bombay and Madras",
+    "Bihar and Orissa",
+    "United Provinces and Assam",
+    "Punjab and Bengal"
+   ],
+   "hi": [
+    "बॉम्बे और मद्रास",
+    "बिहार और उड़ीसा",
+    "संयुक्त प्रांत और असम",
+    "पंजाब और बंगाल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Bombay and Madras' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'बॉम्बे और मद्रास' सही है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "SBI's loan loss provisions increased by how much percentage in Q3 FY24 year-over-year?",
+   "hi": "वित्तीय वर्ष 2024 की तीसरी तिमाही (Q3 FY24) में एसबीआई (SBI) के ऋण हानि प्रावधानों में वर्ष-दर-वर्ष आधार पर कितने प्रतिशत की वृद्धि हुई थी?"
+  },
+  "options": {
+   "en": [
+    "13.02%",
+    "36.05%",
+    "10.75%",
+    "35.5%"
+   ],
+   "hi": [
+    "13.02%",
+    "36.05%",
+    "10.75%",
+    "35.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, '10.75%' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः '10.75%' सही है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In which country was the 44^th session of the Codex Committee on Nutrition and Foods for Special Dietary Uses (CCNFSDU) held from 2 October to 6 October 2024?",
+   "hi": "2 अक्टूबर से 6 अक्टूबर 2024 तक कोडेक्स कमेटी ऑन न्यूट्रिशन एंड फूड्स फॉर स्पेशल डाइट्री यूसेज (CCNFSDU) का 44वां सत्र किस देश मे आयोजित किया गया?"
+  },
+  "options": {
+   "en": [
+    "Peru",
+    "Canada",
+    "Germany",
+    "New Zealand"
+   ],
+   "hi": [
+    "पेरू",
+    "कनाडा",
+    "जर्मनी",
+    "न्यूज़ीलैंड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Germany' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'जर्मनी' सही है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "What was the year-on-year (Y-o-Y) growth in HDFC Bank’s total deposits as of Q2 FY25?",
+   "hi": "वित्तीय वर्ष 2025 की दूसरी तिमाही (Q2 FY25) तक प्राप्त जानकारी के अनुसार, एचडीएफसी (HDFC) बैंक की कुल जमाराशियों में वर्ष-दर-वर्ष (Y-o-Y) वृद्धि कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "10%",
+    "5%",
+    "15%",
+    "20%"
+   ],
+   "hi": [
+    "10%",
+    "5%",
+    "15%",
+    "20%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, '15%' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः '15%' सही है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In October 2024, the Indian Army’s Sudarshan Chakra Corps conducted the ‘Swavlamban Shakti’ Exercise in which state?",
+   "hi": "अक्टूबर 2024 में, भारतीय सेना की सुदर्शन चक्र टुकड़ी ने किस राज्य मे 'स्वावलंबन शक्ति' युद्धाभ्यास आयोजित किया?"
+  },
+  "options": {
+   "en": [
+    "Madhya Pradesh",
+    "Bihar",
+    "Haryana",
+    "Uttar Pradesh"
+   ],
+   "hi": [
+    "मध्य प्रदेश",
+    "बिहार",
+    "हरियाणा",
+    "उत्तर प्रदेश"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Uttar Pradesh' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'उत्तर प्रदेश' सही है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following is a traditional hornpipe instrument of Assam made from buffalo horn?",
+   "hi": "निम्नलिखित में से कौन-सा भैंस के सींग से बना असम का पारंपरिक हॉर्नपाइप (hornpipe) वाद्ययंत्र है?"
+  },
+  "options": {
+   "en": [
+    "Khol",
+    "Pepa",
+    "Pongi",
+    "Chang"
+   ],
+   "hi": [
+    "खोल",
+    "पेपा",
+    "पोंगी",
+    "चंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Pepa' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'पेपा' सही है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which of the following banks appointed Amitava Chatterjee as its Managing Director and Chief Executive Officer, effective 30 December 2024?",
+   "hi": "निम्नलिखित में से किस बैंक ने 30 दिसंबर 2024 से प्रभावी, अमिताव चटर्जी को अपना प्रबंध निदेशक और मुख्य कार्यकारी अधिकारी नियुक्त किया था?"
+  },
+  "options": {
+   "en": [
+    "Jammu & Kashmir Bank",
+    "Punjab National Bank",
+    "State Bank of India",
+    "ICICI Bank"
+   ],
+   "hi": [
+    "जम्मू एंड कश्मीर बैंक",
+    "पंजाब नेशनल बैंक",
+    "भारतीय स्टेट बैंक",
+    "आईसीआईसीआई बैंक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Jammu & Kashmir Bank' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'जम्मू एंड कश्मीर बैंक' सही है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "When was the Appellate Tribunal for Electricity established in India?",
+   "hi": "भारत में विद्युत अपीलीय अधिकरण की स्थापना कब की गई?"
+  },
+  "options": {
+   "en": [
+    "2009",
+    "2003",
+    "2005",
+    "2002"
+   ],
+   "hi": [
+    "2009",
+    "2003",
+    "2005",
+    "2002"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, '2005' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः '2005' सही है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Padma Awards 2024 were conferred to how many women awardees by the President of India?",
+   "hi": "भारत के राष्ट्रपति द्वारा पद्म पुरस्कार 2024, कितनी महिला पुरस्कार विजेताओं को प्रदान किए गए?"
+  },
+  "options": {
+   "en": [
+    "36",
+    "30",
+    "20",
+    "28"
+   ],
+   "hi": [
+    "36",
+    "30",
+    "20",
+    "28"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, '30' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः '30' सही है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The famous ‘Sam Sand Dunes’ region is located in which state of India?",
+   "hi": "प्रसिद्ध 'सैम बालू टिब्बों (Sam Sand Dunes)' का क्षेत्र भारत के किस राज्य में स्थित है?"
+  },
+  "options": {
+   "en": [
+    "Gujarat",
+    "Punjab",
+    "Rajasthan",
+    "Haryana"
+   ],
+   "hi": [
+    "गुजरात",
+    "पंजाब",
+    "राजस्थान",
+    "हरियाणा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Rajasthan' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'राजस्थान' सही है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "SONAR technology utilises sound energy for navigation, particularly in underwater environments. What does the acronym 'SONAR' represent?",
+   "hi": "SONAR तकनीक में विशेष रूप से अंतर्जलीय परिवेश में, नेविगेशन के लिए ध्वनि ऊर्जा का उपयोग किया जाता है। संक्षिप्त नाम 'SONAR' का पूर्ण रूप क्या है?"
+  },
+  "options": {
+   "en": [
+    "Sound Organized Navigation And Ranging",
+    "Sound Oscillation Navigation And Ranging",
+    "SOund Navigation And Ranging",
+    "Sound Observational Navigation And Ranging"
+   ],
+   "hi": [
+    "Sound Organized Navigation And Ranging (साउंड आर्गनाइज्ड नेविगेशन एंड रेंजिंग)",
+    "Sound Oscillation Navigation And Ranging (साउंड ऑसिलेशन नेविगेशन एंड रेंजिंग)",
+    "SOund Navigation And Ranging (साउंड नेविगेशन एंड रेंजिंग)",
+    "Sound Observational Navigation And Ranging (साउंड ऑब्ज़र्वेशनल नेविगेशन एंड रेंजिंग)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'SOund Navigation And Ranging' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'SOund Navigation And Ranging (साउंड नेविगेशन एंड रेंजिंग)' सही है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "What is the projected fiscal deficit for the financial year 2024-25, as per the Union Budget?",
+   "hi": "केंद्रीय बजट के अनुसार, वित्तीय वर्ष 2024-25 के लिए अनुमानित राजकोषीय घाटा कितना है?"
+  },
+  "options": {
+   "en": [
+    "3.9%",
+    "4.5%",
+    "5.1%",
+    "4.9%"
+   ],
+   "hi": [
+    "3.9%",
+    "4.5%",
+    "5.1%",
+    "4.9%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, '5.1%' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः '5.1%' सही है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "What is rural development?",
+   "hi": "ग्रामीण विकास क्या है?"
+  },
+  "options": {
+   "en": [
+    "Improving the quality of life and economic well- being of people living in rural areas",
+    "Development of urban infrastructure",
+    "Shifting rural people to urban areas",
+    "Industrialisation of rural areas"
+   ],
+   "hi": [
+    "ग्रामीण क्षेत्रों में रहने वाली जनता के जीवन की गुणवत्ता एवं आर्थिक कल्याण में सुधार",
+    "शहरी अवसंरचना का विकास",
+    "ग्रामीण जनता का शहरी क्षेत्रों में विस्थापन",
+    "ग्रामीण क्षेत्रों का औद्योगीकरण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Improving the quality of life and economic well- being of people living in rural areas' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'ग्रामीण क्षेत्रों में रहने वाली जनता के जीवन की गुणवत्ता एवं आर्थिक कल्याण में सुधार' सही है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which of the following groups of states is part of the Great Indian Desert?",
+   "hi": "महान भारतीय मरुस्थल भारत के निम्नलिखित में से किन-किन राज्यों मे फैला हुआ है?"
+  },
+  "options": {
+   "en": [
+    "Gujarat, Punjab, Haryana and Maharashtra",
+    "Rajasthan, Gujarat, Madhya Pradesh and Uttar Pradesh",
+    "Punjab, Haryana, Rajasthan and Madhya Pradesh",
+    "Rajasthan, Gujarat, Punjab and Haryana"
+   ],
+   "hi": [
+    "गुजरात, पंजाब, हरियाणा और महाराष्ट्र",
+    "राजस्थान, गुजरात, मध्य प्रदेश और उत्तर प्रदेश",
+    "पंजाब, हरियाणा, राजस्थान और मध्य प्रदेश",
+    "राजस्थान, गुजरात, पंजाब और हरियाणा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Rajasthan, Gujarat, Punjab and Haryana' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'राजस्थान, गुजरात, पंजाब और हरियाणा' सही है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following does NOT come in the Ghan Vadya category?",
+   "hi": "निम्नलिखित में से कौन-सा, घन वाद्य श्रेणी में नहीं आता है?"
+  },
+  "options": {
+   "en": [
+    "Gurki",
+    "Gedi",
+    "Dandia",
+    "Harmonium"
+   ],
+   "hi": [
+    "गुरकी (Gurki)",
+    "गेड़ी (Gedi)",
+    "डांडिया (Dandia)",
+    "हारमोनियम (Harmonium)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Harmonium' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'हारमोनियम (Harmonium)' सही है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "What role does the Economic Survey 2024 attribute to the tripartite compact in achieving India’s development goals?",
+   "hi": "आर्थिक सर्वेक्षण 2024 भारत के विकास लक्ष्यों को प्राप्त करने में त्रिपक्षीय समझौते (tripartite compact) की किस भूमिका को वर्णित करता है?"
+  },
+  "options": {
+   "en": [
+    "Ensures cooperation between central, state governments and private sector",
+    "Reduces foreign influence",
+    "Increases government power",
+    "Focuses on self-reliance"
+   ],
+   "hi": [
+    "केंद्र, राज्य सरकार और निजी क्षेत्र के बीच सहयोग की सुनिश्चितता",
+    "विदेशी प्रभाव में कमी",
+    "सरकारी शक्ति में वृद्धि",
+    "आत्मनिर्भरता पर फोकस"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Ensures cooperation between central, state governments and private sector' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'केंद्र, राज्य सरकार और निजी क्षेत्र के बीच सहयोग की सुनिश्चितता' सही है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Who is the author of the biography ‘Manoj Bajpayee: The Definitive Biography’, published in March 2024?",
+   "hi": "मार्च 2024 में प्रकाशित जीवनी ‘मनोज बाजपेयी: द डेफिनिटिव बायोग्राफी’ के लेखक कौन हैं?"
+  },
+  "options": {
+   "en": [
+    "Mukesh Manjunath",
+    "Tanuja Chaturvedi",
+    "Anustup Basu",
+    "Piyush Pandey"
+   ],
+   "hi": [
+    "मुकेश मंजूनाथ",
+    "तनुजा चतुर्वेदी",
+    "अनुस्तुप बसु",
+    "पीयूष पांडे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Piyush Pandey' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'पीयूष पांडे' सही है।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 101,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In the context of inheritance of sex chromosomes in humans, which of the following statements is correct?",
+   "hi": "मनुष्यों में लिंग गुणसूत्रों (sex chromosomes) के वंशानुक्रम के संदर्भ में, निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "All children inherit an X chromosome from their father, and the sex is determined by the chromosome inherited from their mother.",
+    "All children inherit a Y chromosome from their father, and the sex is determined by the chromosome inherited from their mother.",
+    "All children inherit an X chromosome from their mother, and the sex is determined by the chromosome inherited from their father.",
+    "All children inherit a Y chromosome from their mother, and the sex is determined by the chromosome inherited from their father."
+   ],
+   "hi": [
+    "सभी बच्चों को अपने पिता से एक X गुणसूत्र वंशानुक्रम से प्राप्त होता है, और लिंग का निर्धारण उनकी माता से मिले वंशानुक्रम गुणसूत्र द्वारा होता है।",
+    "सभी बच्चों को अपने पिता से एक Y गुणसूत्र वंशानुक्रम से प्राप्त होता है, और लिंग का निर्धारण उनकी माता से मिले वंशानुक्रम गुणसूत्र द्वारा होता है।",
+    "सभी बच्चों को अपनी माता से एक X गुणसूत्र वंशानुक्रम से प्राप्त होता है, और लिंग का निर्धारण उनके पिता से मिले वंशानुक्रम गुणसूत्र द्वारा होता है।",
+    "सभी बच्चों को अपनी माता से एक Y गुणसूत्र वंशानुक्रम से प्राप्त होता है, और लिंग का निर्धारण उनके पिता से मिले वंशानुक्रम गुणसूत्र द्वारा होता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'All children inherit an X chromosome from their mother, and the sex is determined by the chromosome inherited from their father.' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'सभी बच्चों को अपनी माता से एक X गुणसूत्र वंशानुक्रम से प्राप्त होता है, और लिंग का निर्धारण उनके पिता से मिले वंशानुक्रम गुणसूत्र द्वारा होता है।' सही है।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 102,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "When was the National Green Tribunal established in India?",
+   "hi": "भारत में राष्ट्रीय हरित अधिकरण की स्थापना कब की गई?"
+  },
+  "options": {
+   "en": [
+    "2005",
+    "2003",
+    "2010",
+    "2014"
+   ],
+   "hi": [
+    "2005",
+    "2003",
+    "2010",
+    "2014"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, '2010' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः '2010' सही है।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 103,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "The Terai region is best known for:",
+   "hi": "तराई क्षेत्र निम्नलिखित में से किन कारणों से प्रसिद्ध है?"
+  },
+  "options": {
+   "en": [
+    "rich forest cover and marshy land",
+    "dry soil and sparse vegetation",
+    "salt pans",
+    "rocky terrain"
+   ],
+   "hi": [
+    "समृद्ध वन आवरण और दलदली भूमि",
+    "सूखी मिट्टी और विरल वनस्पति",
+    "साल्ट पैन्स",
+    "पथरीले इलाके"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'rich forest cover and marshy land' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'समृद्ध वन आवरण और दलदली भूमि' सही है।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 104,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following is India's longest national waterway?",
+   "hi": "भारत का सबसे लंबा राष्ट्रीय जलमार्गग निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "National Waterway 4 (NW 4)",
+    "National Waterway 2 (NW 2)",
+    "National Waterway 1 (NW 1)",
+    "National Waterway 3 (NW 3)"
+   ],
+   "hi": [
+    "राष्ट्रीय जलमार्गग 4 (NW 4)",
+    "राष्ट्रीय जलमार्गग 2 (NW 2)",
+    "राष्ट्रीय जलमार्गग 1 (NW 1)",
+    "राष्ट्रीय जलमार्गग 3 (NW 3)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'National Waterway 1 (NW 1)' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'राष्ट्रीय जलमार्गग 1 (NW 1)' सही है।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 105,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The Indian National Congress session of 1905 took place in _____.",
+   "hi": "1905 का भारतीय राष्ट्रीय कांग्रेस अधिवेशन _____ में संपन्न हुआ था।"
+  },
+  "options": {
+   "en": [
+    "Lucknow",
+    "Calcutta",
+    "Madras",
+    "Banaras"
+   ],
+   "hi": [
+    "लखनऊ",
+    "कलकत्ता",
+    "मद्रास",
+    "बनारस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Banaras' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'बनारस' सही है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 106,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Which of the following vector quantities has the same dimensions as of the scalar quantity 'work'?",
+   "hi": "निम्नलिखित में से किस सदिश राशि का आयाम अदिश राशि 'कार्य' के समान है?"
+  },
+  "options": {
+   "en": [
+    "Angular momentum",
+    "Gravitational constant",
+    "Torque",
+    "Force"
+   ],
+   "hi": [
+    "कोणीय संवेग",
+    "गुरुत्वाकर्षण स्थिरांक",
+    "बलाघूर्ण",
+    "बल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'Torque' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'बलाघूर्ण' सही है।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 107,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Who was the last ruler of the Sayyid dynasty?",
+   "hi": "सैय्यद वंश (Sayyid dynasty) का अंतिम शासक कौन था?"
+  },
+  "options": {
+   "en": [
+    "Khizr Khan",
+    "Alauddin Alam Shah",
+    "Mubarak Shah",
+    "Muhammad Shah"
+   ],
+   "hi": [
+    "ख़िज्र खान",
+    "अलाउद्दीन आलम शाह",
+    "मुबारक शाह",
+    "मुहम्मद शाह"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Alauddin Alam Shah' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'अलाउद्दीन आलम शाह' सही है।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 108,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "The Water (Prevention and Control of Pollution) Amendment Bill, 2024, will initially apply to how many states?",
+   "hi": "जल (प्रदूषण की रोकथाम और नियंत्रण) संशोधन विधेयक, 2024, प्रारंभ में कितने राज्यों में लागू होगा?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "2",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "2",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, '2' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः '2' सही है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 109,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Under which Article of the Indian Constitution can the President of India seek the advisory opinion of the Supreme Court?",
+   "hi": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत भारत के राष्ट्रपति, सर्वोच्च न्यायालय की सलाहकार राय मांग सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "Article 143",
+    "Article 129",
+    "Article 148",
+    "Article 141"
+   ],
+   "hi": [
+    "अनुच्छेद 143",
+    "अनुच्छेद 129",
+    "अनुच्छेद 148",
+    "अनुच्छेद 141"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Article 143' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'अनुच्छेद 143' सही है।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 110,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The element ___________ is commonly used in aircraft construction.",
+   "hi": "तत्व ___________ का उपयोग सामान्यतः विमान निर्माण में किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Titanium",
+    "Zirconium",
+    "Hafnium",
+    "Osmium"
+   ],
+   "hi": [
+    "टाइटेनियम (Titanium)",
+    "ज़िर्कोनियम (Zirconium)",
+    "हैफनियम (Hafnium)",
+    "ऑस्मियम (Osmium)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Titanium' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'टाइटेनियम (Titanium)' सही है।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 111,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "The National Rural Employment Programme (NREP) was launched during which of the following five year plans?",
+   "hi": "राष्ट्रीय ग्रामीण रोजगार कार्यक्रम (NREP) निम्नलिखित में से किस पंचवर्षीय योजना के दौरान शुरू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "1. 8^th Five Year Plan",
+    "2. 6^th Five Year Plan",
+    "3. 5^th Five Year Plan",
+    "4. 7^th Five Year Plan"
+   ],
+   "hi": [
+    "8वीं पंचवर्षीय योजना",
+    "6वीं पंचवर्षीय योजना",
+    "5वीं पंचवर्षीय योजना",
+    "7वीं पंचवर्षीय योजना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, '2. 6^th Five Year Plan' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः '6वीं पंचवर्षीय योजना' सही है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 112,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "The Simhastha Kumbh Mela festival at Ujjain is celebrated on the banks of river _____.",
+   "hi": "उज्जैन में सिंहस्थ कुंभ मेला उत्सव किस नदी के तट पर मनाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Shipra",
+    "Betwa",
+    "Narmada",
+    "Kuno"
+   ],
+   "hi": [
+    "शिप्रा",
+    "बेतवा",
+    "नर्मदा",
+    "कुनो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Shipra' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'शिप्रा' सही है।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 113,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "What ideology did the extremists strongly oppose within the Indian National Congress?",
+   "hi": "भारतीय राष्ट्रीय कांग्रेस के भीतर चरमपंथियों ने किस विचारधारा का कड़ा विरोध किया था?"
+  },
+  "options": {
+   "en": [
+    "Nationalism",
+    "Self-governance",
+    "Gradualism",
+    "Swadeshi"
+   ],
+   "hi": [
+    "राष्ट्रवाद (Nationalism)",
+    "स्व-शासन (Self-governance)",
+    "क्रमिकवाद या धीरे चलो (Gradualism)",
+    "स्वदेशी (Swadeshi)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Gradualism' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'क्रमिकवाद या धीरे चलो (Gradualism)' सही है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 114,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "When was the Battle of Kanauj fought?",
+   "hi": "कन्नौज का युद्ध कब लड़ा गया था?"
+  },
+  "options": {
+   "en": [
+    "1556",
+    "1540",
+    "1567",
+    "1526"
+   ],
+   "hi": [
+    "1556",
+    "1540",
+    "1567",
+    "1526"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, '1540' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः '1540' सही है।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 115,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "The British adopted which of the following policies with respect to landlords and zamindars after the Revolt of 1857?",
+   "hi": "1857 के विद्रोह के बाद, अंग्रेजों ने भूस्वामियों और जमींदारों के संबंध मे निम्नलिखित में से कौन-सी नीति अपनाई?"
+  },
+  "options": {
+   "en": [
+    "The policy of confiscation of property",
+    "The policy of land redistribution",
+    "The policy of land nationalisation",
+    "Policies that protected their rights and provided security over their lands"
+   ],
+   "hi": [
+    "संपत्ति जब्त करने की नीति",
+    "भूमि पुनर्वितरण की नीति",
+    "भूमि राष्ट्रीयकरण की नीति",
+    "वह नीतियाँ, जो उनके अधिकारों का संरक्षण करती हैं और उनकी भूमि पर सुरक्षा प्रदान करती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Policies that protected their rights and provided security over their lands' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'वह नीतियाँ, जो उनके अधिकारों का संरक्षण करती हैं और उनकी भूमि पर सुरक्षा प्रदान करती है' सही है।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 116,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which Indian state is the leader in solar power generation with its largest installed capacity?",
+   "hi": "कौन-सा भारतीय राज्य अपनी सबसे बड़ी स्थापित क्षमता के साथ सौर ऊर्जा उत्पादन में अग्रणी है?"
+  },
+  "options": {
+   "en": [
+    "Gujarat",
+    "Rajasthan",
+    "Karnataka",
+    "Tamil Nadu"
+   ],
+   "hi": [
+    "गुजरात",
+    "राजस्थान",
+    "कर्नाटक",
+    "तमिलनाडु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Rajasthan' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'राजस्थान' सही है।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 117,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which of the following promotes cross-border movement of resources?",
+   "hi": "निम्नलिखित में से किसके द्वारा, संसाधनों की सीमा पार आवाजाही को बढ़ावा मिलता है?"
+  },
+  "options": {
+   "en": [
+    "Tariffs",
+    "Import restrictions",
+    "Quotas",
+    "Foreign direct investment"
+   ],
+   "hi": [
+    "प्रशुल्क (Tariffs)",
+    "आयात प्रतिबंध (Import restrictions)",
+    "नियतांश (Quotas)",
+    "विदेशी प्रत्यक्ष निवेश (Foreign direct investment)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Foreign direct investment' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'विदेशी प्रत्यक्ष निवेश (Foreign direct investment)' सही है।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 118,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which desert is known as the Great Indian Desert?",
+   "hi": "किस मरुस्थल को महान भारतीय मरुस्थल के नाम से जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sahara Desert",
+    "Gobi Desert",
+    "Thar Desert",
+    "Arabian Desert"
+   ],
+   "hi": [
+    "सहारा मरुस्थल",
+    "गोबी मरुस्थल",
+    "थार मरुस्थल",
+    "अरब मरुस्थल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Thar Desert' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'थार मरुस्थल' सही है।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 119,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "How many medals and Medallions of Excellence were won by India at WorldSkills Lyon 2024 in France?",
+   "hi": "फ्रांस में आयोजित वर्ल्डस्किल्स ल्योन 2024 में भारत ने कितने पदक और उत्कृष्टता चित्र-फलक जीते थे?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "4",
+    "12",
+    "8"
+   ],
+   "hi": [
+    "16",
+    "4",
+    "12",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, '16' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः '16' सही है।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 120,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Which of the following is the name of the new high-quality malaria vaccine, developed by the Serum Institute of India and the University of Oxford, rolled out in Africa from July 2024?",
+   "hi": "जुलाई 2024 से अफ्रीका में प्रस्तुत किए जाने वाले, सीरम इंस्टीट्यूट ऑफ इंडिया और ऑक्सफोर्ड विश्वविद्यालय द्वारा विकसित किए गए, मलेरिया के उच्च गुणवत्ता वाले नए टीके का नाम निम्नलिखित में से क्या है?"
+  },
+  "options": {
+   "en": [
+    "R22",
+    "R20",
+    "R24",
+    "R21"
+   ],
+   "hi": [
+    "R22",
+    "R20",
+    "R24",
+    "R21"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'R21' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'R21' सही है।"
+  }
+ }
+]

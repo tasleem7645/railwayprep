@@ -1,0 +1,2046 @@
+[
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, A + B means ‘A is the mother of B’, A − B means ‘A is the brother of B’, A × B means ‘A is the wife of B’, and A ÷ B means ‘A is the father of B’. How is R related to P if ‘Q + R × S ÷ T × P’?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है कि ‘A, B की माता है’, A − B का अर्थ है कि ‘A, B का भाई है’, A × B का अर्थ है कि ‘A, B की पत्नी है’, और A ÷ B का अर्थ है कि ‘A, B का पिता है’। यदि ‘Q + R × S ÷ T × P’ है तो R का P से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's mother",
+    "Mother's mother",
+    "Wife's mother",
+    "Mother"
+   ],
+   "hi": [
+    "पिता की माता",
+    "माता की माता",
+    "पत्नी की माता",
+    "माता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Each letter/word follows a fixed shift or substitution pattern.",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter/word follows a fixed shift or substitution pattern. Hence, 'Wife's mother' is correct.",
+   "hi": "मुख्य अवधारणा: Coding-Decoding। अतः 'पत्नी की माता' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Each of E, M, P, L, O, Y and S has an exam on a different day of a week, starting from Monday and ending on Sunday of the same week. Only one person has exam after L. Only one person has exam between O and L. M has exam immediately before P. Y has exam on one of the days after S. E has exam immediately after P. How many people have exam between Y and E?",
+   "hi": "E, M, P, L, O, Y और S में से प्रत्येक की परीक्षा, सोमवार से प्रारंभ होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होती है। L के बाद केवल एक व्यक्ति की परीक्षा होती है। O और L के बीच केवल एक व्यक्ति की परीक्षा होती है। M की परीक्षा, P की परीक्षा से ठीक पहले वाले दिन होती है। Y की परीक्षा, S की परीक्षा के बाद किसी एक दिन होती है। E की परीक्षा, P की परीक्षा के ठीक बाद वाले दिन होती है। Y और E के बीच कितने व्यक्तियों की परीक्षा होती है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Two",
+    "Zero",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "दो",
+    "एक की भी नहीं",
+    "तीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "Seven boxes D, E, F, H, I, J and K are kept one over the other but not necessarily in the same order. Only two boxes are kept between E and J. Only I is kept above K. No box is kept below J. D is kept at some place below H but at some place above F. Which box is kept third above F?",
+   "hi": "सात बॉक्स D, E, F, H, I, J और K एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि वे इसी क्रम में हों। E और J के बीच में केवल दो बॉक्स रखे गए हैं। K के ऊपर केवल I को रखा गया है। J के नीचे कोई बॉक्स नहीं रखा गया है। D को H के नीचे किसी एक स्थान पर, लेकिन F के ऊपर किसी एक स्थान पर रखा गया है। कौन-सा बॉक्स F के ऊपर तीसरे स्थान पर रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "F",
+    "E",
+    "D",
+    "H"
+   ],
+   "hi": [
+    "F",
+    "E",
+    "D",
+    "H"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, 'H' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः 'H' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism",
+  "chapter": "Syllogism",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some bats are shoes. All shoes are gloves. Some gloves are helmets. Conclusions: (I) All helmets are shoes. (II) All gloves are bats.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ बैट, जूते हैं। सभी जूते, दस्ताने हैं। कुछ दस्ताने, हेलमेट हैं। निष्कर्ष: (I) सभी हेलमेट, जूते हैं। (II) सभी दस्ताने, बैट हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Only conclusions that follow in all cases are valid.",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusions that follow in all cases are valid. Hence, 'Neither conclusion (I) nor (II) follows.' is correct.",
+   "hi": "मुख्य अवधारणा: Syllogism। अतः 'न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 77 93 113 139 173 ?",
+   "hi": "दी गई शृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 77 93 113 139 173 ?"
+  },
+  "options": {
+   "en": [
+    "229",
+    "237",
+    "209",
+    "217"
+   ],
+   "hi": [
+    "229",
+    "237",
+    "209",
+    "217"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '217' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '217' सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "chapter": "General Reasoning",
+  "question": {
+   "en": "Select the triad that follows the same pattern as the one followed by the two triads given below. Both triads follow the same pattern. NT-PV-RU LR-NT-PS",
+   "hi": "उस त्रिक का चयन करें, जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक एक ही पैटर्न का अनुसरण करते हैं। NT-PV-RU LR-NT-PS"
+  },
+  "options": {
+   "en": [
+    "IP-LS-NO",
+    "IP-LR-NO",
+    "JP-LR-NO",
+    "JP-LR-NQ"
+   ],
+   "hi": [
+    "IP-LS-NO",
+    "IP-LR-NO",
+    "JP-LR-NO",
+    "JP-LR-NQ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the pattern/logic given in the question.",
+   "keyConcept": "General Reasoning",
+   "en": "Apply the pattern/logic given in the question. Hence, 'JP-LR-NQ' is correct.",
+   "hi": "मुख्य अवधारणा: General Reasoning। अतः 'JP-LR-NQ' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Select the term from among the given options that can replace the question mark (?) in the following series. LSF2, JPJ9, HMN18, FJR29, ?",
+   "hi": "दिए गए विकल्पों में से उस पद का चयन कीजिए, जो निम्नलिखित श्रृंखला में प्रश्न-चिह्न (?) को प्रतिस्थापित कर सकता है। LSF2, JPJ9, HMN18, FJR29, ?"
+  },
+  "options": {
+   "en": [
+    "DHW42",
+    "EGU40",
+    "DGV42",
+    "EHW40"
+   ],
+   "hi": [
+    "DHW42",
+    "EGU40",
+    "DGV42",
+    "EHW40"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'DGV42' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'DGV42' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार वे एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, अक्षर-समूहों में व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "GBF",
+    "NIM",
+    "KFI",
+    "FAE"
+   ],
+   "hi": [
+    "GBF",
+    "NIM",
+    "KFI",
+    "FAE"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Build the family tree step by step from the given relations.",
+   "keyConcept": "Blood Relations",
+   "en": "Build the family tree step by step from the given relations. Hence, 'KFI' is correct.",
+   "hi": "मुख्य अवधारणा: Blood Relations। अतः 'KFI' सही है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure and Mirror Image",
+  "chapter": "Figure and Mirror Image",
+  "question": {
+   "en": "Select the mirror image of the given subdivided triangle (with black shaded parts) when the mirror is placed vertically to its right on line MN.",
+   "hi": "जब दर्पण दी गई विभाजित त्रिभुज आकृति (काले छायांकित भागों सहित) के दाईं ओर रेखा MN पर ऊर्ध्वाधर रखा हो, तो उसका दर्पण प्रतिबिंब चुनिए।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mirror image flips left-right; figure series follows the element movement pattern.",
+   "keyConcept": "Figure and Mirror Image",
+   "en": "Mirror image flips left-right; figure series follows the element movement pattern. Hence, 'Upright subdivided triangle with left-right reversed shading (mirror image)' is correct.",
+   "hi": "मुख्य अवधारणा: Figure and Mirror Image। अतः 'बाएँ-दाएँ उलटे छायांकन वाली सीधी विभाजित त्रिभुज आकृति (दर्पण प्रतिबिंब)' सही है।"
+  },
+  "image": "/images/rpf2024/constable-set21-q69.svg",
+  "image_hi": "/images/rpf2024/constable-set21-q69.svg"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure and Mirror Image",
+  "chapter": "Figure and Mirror Image",
+  "question": {
+   "en": "Select the figure that will come next in the series. (letter J moves around the corners and dots on an asterisk decrease one by one)",
+   "hi": "श्रृंखला में आगे आने वाली आकृति चुनिए। (अक्षर J कोनों के चारों ओर घूमता है और तारांकन पर बिंदु एक-एक करके घटते हैं)"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mirror image flips left-right; figure series follows the element movement pattern.",
+   "keyConcept": "Figure and Mirror Image",
+   "en": "Mirror image flips left-right; figure series follows the element movement pattern. Hence, 'J at top-left, asterisk with 4 dots' is correct.",
+   "hi": "मुख्य अवधारणा: Figure and Mirror Image। अतः 'J ऊपर-बाएँ, 4 बिंदुओं वाला तारांकन' सही है।"
+  },
+  "image": "/images/rpf2024/constable-set21-q70.svg",
+  "image_hi": "/images/rpf2024/constable-set21-q70.svg"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "With respect to Directive Principles of State Policy under the Indian Constitution, the organiastion of village panchayat is a/an:",
+   "hi": "भारतीय संविधान के तहत राज्य के नीति निर्देशक सिद्धांतों के संबंध में, ग्राम पंचायत का संगठन एक ____________ है।"
+  },
+  "options": {
+   "en": [
+    "Gandhian Principle",
+    "Socialist Principle",
+    "Neo-liberal Principle",
+    "Intellectual Principle"
+   ],
+   "hi": [
+    "गांधीवादी सिद्धांत",
+    "समाजवादी सिद्धांत",
+    "नव-उदारवादी सिद्धांत",
+    "बौद्धिक सिद्धांत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Gandhian Principle' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'गांधीवादी सिद्धांत' सही है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "How many states in India had a bicameral legislature as of 2022?",
+   "hi": "2022 तक भारत में कितने राज्यों में द्विसदनीय विधायिका है?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "14",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "10",
+    "14",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, '6' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः '6' सही है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "In October 2024, Surinder Singh Choudhary was appointed Deputy Chief Minister of which State/UT?",
+   "hi": "अक्टूबर 2024 में, सुरिंदर सिंह चौधरी को किस राज्य/केंद्रशासित प्रदेश (UT) का उप मुख्यमंत्री नियुक्त किया गया?"
+  },
+  "options": {
+   "en": [
+    "Haryana",
+    "Lakshadweep",
+    "Jammu and Kashmir",
+    "Delhi"
+   ],
+   "hi": [
+    "हरियाणा",
+    "लक्षद्वीप",
+    "जम्मू और कश्मीर",
+    "दिल्ली"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Jammu and Kashmir' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'जम्मू और कश्मीर' सही है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which river forms an estuary before merging into the Arabian Sea?",
+   "hi": "कौन-सी नदी अरब सागर में गिरने से पहले एक मुहाने (estuary) का निर्माण करती है?"
+  },
+  "options": {
+   "en": [
+    "Mahanadi",
+    "Ganga",
+    "Narmada",
+    "Godavari"
+   ],
+   "hi": [
+    "महानदी",
+    "गंगा",
+    "नर्मदा",
+    "गोदावरी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Narmada' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'नर्मदा' सही है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Researchers of which of the following Indian Institutes of Technology (IIT) have developed a nano-sensor to swiftly detect Cytokines, crucial proteins in disease progression, in April 2024?",
+   "hi": "अप्रैल 2024 में, रोग प्रगति में महत्वपूर्ण प्रोटीन, साइटोकाइन्स (Cytokines) का शीघ्रता से पता लगाने के लिए निम्नलिखित में से किस भारतीय प्रौद्योगिकी संस्थान (IIT) के शोधकर्ताओं ने एक नैनो-सेंसर विकसित किया है?"
+  },
+  "options": {
+   "en": [
+    "IIT Hyderabad",
+    "IIT Kharagpur",
+    "IIT Madras",
+    "IIT Jodhpur"
+   ],
+   "hi": [
+    "आईआईटी हैदराबाद",
+    "आईआईटी खड़गपुर",
+    "आईआईटी मद्रास",
+    "आईआईटी जोधपुर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'IIT Jodhpur' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'आईआईटी जोधपुर' सही है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which of the following cities was NOT included in the July 2024 round of the Reserve Bank of India's Consumer Confidence Survey?",
+   "hi": "भारतीय रिजर्व के उपभोक्ता विश्वास सर्वेक्षण के जुलाई 2024 दौर मे निम्नलिखित में से कौन-सा शहर शामिल नहीं था?"
+  },
+  "options": {
+   "en": [
+    "Kochi",
+    "Mumbai",
+    "Lucknow",
+    "Ranchi"
+   ],
+   "hi": [
+    "कोच्चि",
+    "मुंबई",
+    "लखनऊ",
+    "रांची"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Kochi' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'कोच्चि' सही है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In which year was Radio broadcasting started in India by the Radio Club of Bombay?",
+   "hi": "बॉम्बे रेडियो क्लब (Radio Club of Bombay) द्वारा भारत में रेडियो प्रसारण किस वर्ष शुरू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "1929",
+    "1952",
+    "1947",
+    "1923"
+   ],
+   "hi": [
+    "1929",
+    "1952",
+    "1947",
+    "1923"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, '1923' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः '1923' सही है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Newborns receive the BCG vaccine at birth. BCG stands for ____.",
+   "hi": "नवजात शिशुओं को जन्म के समय BCG का टीका लगाया जाता है। BCG का पूर्णरूप, _______________ है।"
+  },
+  "options": {
+   "en": [
+    "Bacillus Calmette-Guerin",
+    "Basal Cell Carcinoma",
+    "Bacterial Capsular Genes",
+    "Bladder Cancer Gene"
+   ],
+   "hi": [
+    "Bacillus Calmette-Guerin (बैसिलस कैलमेट-गुएरिन)",
+    "Basal Cell Carcinoma (बेसल सेल कार्सिनोमा)",
+    "Bacterial Capsular Genes (बैक्टीरियल कैप्सुलर जीन्स)",
+    "Bladder Cancer Gene (ब्लैडर कैंसर जीन)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'Bacillus Calmette-Guerin' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'Bacillus Calmette-Guerin (बैसिलस कैलमेट-गुएरिन)' सही है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "India's first solar mission, Aditya-L1, completed its first halo orbit around the Sun-Earth L1 point on ______ .",
+   "hi": "भारत के प्रथम सौर मिशन, आदित्य-L1 ने ______ को सूर्य-पृथ्वी L1 बिंदु के चारों ओर अपनी प्रथम प्रभामंडल कक्षा (halo orbit) पूर्ण की।"
+  },
+  "options": {
+   "en": [
+    "22 July 2024",
+    "23 July 2024",
+    "12 July 2024",
+    "2 July 2024"
+   ],
+   "hi": [
+    "22 जुलाई 2024",
+    "23 जुलाई 2024",
+    "12 जुलाई 2024",
+    "2 जुलाई 2024"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, '2 July 2024' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः '2 जुलाई 2024' सही है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Military Exercise SHAKTI was conducted between India and ________ in 2024.",
+   "hi": "भारत और ________ के बीच 2024 में सैन्य अभ्यास शक्ति आयोजित किया गया था।"
+  },
+  "options": {
+   "en": [
+    "Germany",
+    "Kazakhstan",
+    "Japan",
+    "France"
+   ],
+   "hi": [
+    "जर्मनी",
+    "कजाकिस्तान",
+    "जापान",
+    "फ्रांस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'France' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'फ्रांस' सही है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In July 2024, Asia’s first health research-related 'Pre- clinical Network Facility' under the Coalition of Epidemic Preparedness Innovations (CEPI) was inaugurated in which city?",
+   "hi": "जुलाई 2024 में, महामारी तैयारी नवाचार गठबंधन (CEPI) के तहत एशिया की पहली स्वास्थ्य अनुसंधान-संबंधी 'प्री-क्लिनिकल नेटवर्क फ़ैसिलिटी (Pre-clinical Network Facility)' का उद्घाटन किस शहर में किया गया?"
+  },
+  "options": {
+   "en": [
+    "Faridabad",
+    "Patiala",
+    "Bengaluru",
+    "Pune"
+   ],
+   "hi": [
+    "फरीदाबाद",
+    "पटियाला",
+    "बेंगलुरु",
+    "पुणे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Faridabad' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'फरीदाबाद' सही है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The men's hockey team received a cash prize of what amount for each player from Hockey India after winning bronze medal in 2024 Olympics?",
+   "hi": "पुरुष हॉकी टीम को 2024 ओलंपिक में कांस्य पदक जीतने पर हॉकी इंडिया (Hockey India) से प्रत्येक खिलाड़ी को कितनी धनराशि का नकद पुरस्कार प्राप्त हुआ?"
+  },
+  "options": {
+   "en": [
+    "₹5 lakh",
+    "₹15 lakh",
+    "₹20 lakh",
+    "₹7.5 lakh"
+   ],
+   "hi": [
+    "₹5 लाख",
+    "₹15 लाख",
+    "₹20 लाख",
+    "₹7.5 लाख"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, '₹15 lakh' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः '₹15 लाख' सही है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "The British police attacked Lala Lajpat Rai during a peaceful demonstration against the _______ in 1928.",
+   "hi": "1928 में _______ के विरुद्ध शांतिपूर्ण प्रदर्शन के दौरान लाला लाजपत राय पर ब्रिटिश पुलिस ने हमला किया था।"
+  },
+  "options": {
+   "en": [
+    "Hindu casteism",
+    "Simon Commission",
+    "unjust taxes during famine",
+    "British salt monopoly"
+   ],
+   "hi": [
+    "हिंदू जातिवाद",
+    "साइमन कमीशन",
+    "अकाल के दौरान अन्यायपूर्ण कर",
+    "ब्रिटिश नमक एकाधिकार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Simon Commission' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'साइमन कमीशन' सही है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The book ‘Sutta Pitaka’ contains the words of which religious preacher?",
+   "hi": "'सुत्त पिटक’ (Sutta Pitak) पुस्तक में किस धार्मिक उपदेशक के प्रवचन हैं?"
+  },
+  "options": {
+   "en": [
+    "Buddha",
+    "Guru Nanak Dev",
+    "Mahavira",
+    "Surdas"
+   ],
+   "hi": [
+    "बुद्ध",
+    "गुरु नानक देव",
+    "महावीर",
+    "सूरदास"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Buddha' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'बुद्ध' सही है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Which of the following legislative acts led to the establishment of Fast Track Special Court (FTSCs) in India?",
+   "hi": "निम्नलिखित में से किस विधायी अधिनियम के परिणामस्वरूप भारत मे फास्ट ट्रैक विशेष न्यायालय (FTSCs) की स्थापना हुई?"
+  },
+  "options": {
+   "en": [
+    "The Protection of Children from Sexual Offences Act, 2012",
+    "Indian Penal Code (IPC) of 1860",
+    "Juvenile Justice (Care and Protection of Children) Act, 2015",
+    "The Criminal Law (Amendment) Act, 2018"
+   ],
+   "hi": [
+    "यौन अपराधों से बच्चों का संरक्षण अधिनियम, 2012",
+    "भारतीय दंड संहिता (IPC), 1860",
+    "किशोर न्याय (बच्चों की देखभाल और संरक्षण) अधिनियम, 2015",
+    "आपराधिक कानून (संशोधन) अधिनियम, 2018"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'The Criminal Law (Amendment) Act, 2018' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'आपराधिक कानून (संशोधन) अधिनियम, 2018' सही है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Which sector was most neglected during British rule in India?",
+   "hi": "भारत में ब्रिटिश शासन के दौरान कौन-सा क्षेत्र सबसे अधिक उपेक्षित था?"
+  },
+  "options": {
+   "en": [
+    "Primary sector",
+    "Infrastructure sector",
+    "Industrial sector",
+    "Secondary sector"
+   ],
+   "hi": [
+    "प्राथमिक क्षेत्र",
+    "अवसंरचना क्षेत्र",
+    "औद्योगिक क्षेत्र",
+    "द्वितीयक क्षेत्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Industrial sector' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'औद्योगिक क्षेत्र' सही है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Which of the following was the most significant development after the revolt of 1857?",
+   "hi": "1857 के विद्रोह के बाद निम्नलिखित में से कौन-सा एक महत्त्वपूर्ण बदलाव देखा गया?"
+  },
+  "options": {
+   "en": [
+    "Indians started reorganising themselves for another armed revolt.",
+    "Indian people dropped the idea of liberating themselves.",
+    "Indian people formed associations, societies, and organisations which led to the formation of Indian National Congress.",
+    "Indian people formed close relationship with the British empire."
+   ],
+   "hi": [
+    "भारतीयों ने एक और सशस्त्र विद्रोह के लिए खुद को पुनर्गठित करना आरंभ कर दिया था।",
+    "भारतीयों ने स्वयं को स्वतंत्र करने का विचार त्याग दिया था।",
+    "भारतीयों ने संघों, संस्थाओं और संगठनों का निर्माण किया, जिसके परिणामस्वरूप भारतीय राष्ट्रीय कांग्रेस का गठन हुआ था।",
+    "भारतीयों ने ब्रिटिश साम्राज्य के साथ घनिष्ठ संबंध स्थापित किए।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Indian people formed associations, societies, and organisations which led to the formation of Indian National Congress.' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'भारतीयों ने संघों, संस्थाओं और संगठनों का निर्माण किया, जिसके परिणामस्वरूप भारतीय राष्ट्रीय कांग्रेस का गठन हुआ था।' सही है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Actor-politician Pawan Kalyan, who was appointed as the Deputy Chief Minister of Andhra Pradesh in June 2024, belongs to which political party?",
+   "hi": "अभिनेता-राजनेता पवन कल्याण, जिन्हें जून 2024 में आंध्र प्रदेश के उपमुख्यमंत्री के रूप में नियुक्त किया गया था, किस राजनीतिक दल से संबंधित हैं?"
+  },
+  "options": {
+   "en": [
+    "Telugu Desam Party",
+    "Jana Sena Party",
+    "Communist Party of India (M)",
+    "YSR Congress Party"
+   ],
+   "hi": [
+    "तेलुगु देशम पार्",
+    "जन सेना पार्",
+    "कम्युनिस्ट पार्टी ऑफ इंडिया (M)",
+    "वाईएसआर कांग्रेस पार्"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Jana Sena Party' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'जन सेना पार्' सही है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Area under constant velocity – time curve equals __________ of the object over a given time interval.",
+   "hi": "स्थिर वेग-समय वक्र के अंतर्गत क्षेत्रफल किसी निश्चित समय अंतराल मे वस्तु के __________ के बराबर होता है।"
+  },
+  "options": {
+   "en": [
+    "final velocity",
+    "acceleration",
+    "displacement",
+    "momentum"
+   ],
+   "hi": [
+    "अंतिम वेग",
+    "त्वरण",
+    "विस्थापन",
+    "संवेग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'displacement' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'विस्थापन' सही है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "General Service Enlistment Act was passed in which of the following years?",
+   "hi": "जनरल सर्विस एनलिस्टमेंट एक्ट (General Service Enlistment Act), निम्नलिखित में से किस वर्ष पारित किया गया था?"
+  },
+  "options": {
+   "en": [
+    "1852 AD",
+    "1856 AD",
+    "1854 AD",
+    "1857 AD"
+   ],
+   "hi": [
+    "1852 ई.",
+    "1856 ई.",
+    "1854 ई.",
+    "1857 ई."
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, '1856 AD' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः '1856 ई.' सही है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "Which of the following Acts had changed the designation of Governor General to Viceroy?",
+   "hi": "निम्नलिखित में से किस अधिनियम द्वारा गवर्नर जनरल का पदनाम बदलकर वायसराय कर दिया गया था?"
+  },
+  "options": {
+   "en": [
+    "Government of India Act, 1858",
+    "India Regulating Act, 1773",
+    "Government of India Act, 1833",
+    "Indian Council Act, 1861"
+   ],
+   "hi": [
+    "भारत सरकार अधिनियम, 1858",
+    "भारत विनियमन अधिनियम, 1773",
+    "भारत सरकार अधिनियम, 1833",
+    "भारतीय परिषद अधिनियम, 1861"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Government of India Act, 1858' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'भारत सरकार अधिनियम, 1858' सही है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "In addition to Awadh, which of the following were the other territories annexed by the British under various pretexts?",
+   "hi": "अवध के अलावा, _____________ क्षेत्र अंग्रेजों द्वारा विभिन्न कपटपूर्ण तरीकों से हड़प लिए गए थे।"
+  },
+  "options": {
+   "en": [
+    "Bengal and Punjab",
+    "Assam and Nagaland",
+    "Mysore and Hyderabad",
+    "Jhansi and Satara"
+   ],
+   "hi": [
+    "बंगाल और पंजाब",
+    "असम और नागालैंड",
+    "मैसूर और हैदराबाद",
+    "झांसी और सतारा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Jhansi and Satara' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'झांसी और सतारा' सही है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "From which site of the Indus Valley Civilisation was a design on a pot which seems to tell the story of the thirsty crow, who finds a clever way to drink water at the bottom of the pot, found?",
+   "hi": "सिंधु घाटी सभ्यता के किस स्थल से एक बर्तन पर बनी डिजाइन मिली है जो एक ऐसे प्यासे कौए की कथा का वर्णन करती है, जो बर्तन के तल में एकत्र जल पीने के लिए एक चतुराईयुक्त तरीका अपनाता है?"
+  },
+  "options": {
+   "en": [
+    "Mohenjo-daro",
+    "Rakhigarhi",
+    "Harappa",
+    "Lothal"
+   ],
+   "hi": [
+    "मोहजोदड़ो",
+    "राखीगढ़ी",
+    "हड़प्पा",
+    "लोथल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Lothal' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'लोथल' सही है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "The National Commission for Scheduled Castes is constituted under which Article?",
+   "hi": "राष्ट्रीय अनुसूचित जाति आयोग का गठन किस अनुच्छेद के अंतर्गत किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Article 338",
+    "Article 348 A",
+    "Article 349",
+    "Article 338 B"
+   ],
+   "hi": [
+    "अनुच्छेद 338",
+    "अनुच्छेद 348 A",
+    "अनुच्छेद 349",
+    "अनुच्छेद 338 B"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'Article 338' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'अनुच्छेद 338' सही है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following cities emerged as the electronic capital of India?",
+   "hi": "निम्नलिखित में से कौन-सा शहर भारत की इलेक्ट्रॉनिक राजधानी के रूप मे उभरा है?"
+  },
+  "options": {
+   "en": [
+    "Tiruchirappalli",
+    "Goa",
+    "Gurugram",
+    "Bengaluru"
+   ],
+   "hi": [
+    "तिरुचिरापल्ली",
+    "गोवा",
+    "गुरुग्राम",
+    "बेंगलुरु"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Bengaluru' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'बेंगलुरु' सही है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which is the longest tributary of the river Ganga?",
+   "hi": "गंगा नदी की सबसे लंबी सहायक नदी कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Gandak",
+    "Kosi",
+    "Ghaghara",
+    "Yamuna"
+   ],
+   "hi": [
+    "गंडक",
+    "कोसी",
+    "घाघरा",
+    "यमुना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Yamuna' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'यमुना' सही है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which of the following are the Northernmost and Southernmost ranges of Himalayas, respectively?",
+   "hi": "निम्नलिखित में से कौन-सी हिमालय की क्रमशः सबसे उत्तरी और सबसे दक्षिणी श्रेणियाँ हैं?"
+  },
+  "options": {
+   "en": [
+    "Middle Himalaya and Shiwalik",
+    "Shiwalik and Great Himalaya",
+    "Himadri Himalaya and Middle Himalaya",
+    "Great Himalaya and Shiwalik"
+   ],
+   "hi": [
+    "मध्य हिमालय और शिवालिक",
+    "शिवालिक और महान हिमालय",
+    "हिमाद्रि हिमालय और मध्य हिमालय",
+    "महान हिमालय और शिवालिक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Physical and human geography of India and the world.",
+   "keyConcept": "Geography",
+   "en": "Physical and human geography of India and the world. Hence, 'Great Himalaya and Shiwalik' is correct.",
+   "hi": "मुख्य अवधारणा: Geography। अतः 'महान हिमालय और शिवालिक' सही है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Spawo is the folk dance of _____________________.",
+   "hi": "स्पावो (Spawo)________ का लोक नृत्य है।"
+  },
+  "options": {
+   "en": [
+    "Assam",
+    "Ladakh",
+    "Puducherry",
+    "Maharashtra"
+   ],
+   "hi": [
+    "असम",
+    "लद्दाख",
+    "पुडुचेरी",
+    "महाराष्ट्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Ladakh' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'लद्दाख' सही है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which pass is used to access Leh from Manali?",
+   "hi": "मनाली से लेह पहुँचने के लिए किस दर्रे का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Karakoram Pass",
+    "Zoji La",
+    "Baralacha La",
+    "Nathu La"
+   ],
+   "hi": [
+    "काराकोरम दर्रा (Karakoram Pass)",
+    "ज़ोजी ला (Zoji La)",
+    "बारालाचा ला (Baralacha La)",
+    "नाथू ला (Nathu La)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Baralacha La' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'बारालाचा ला (Baralacha La)' सही है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In June 2024, which country observed a series of anti- government and pro-democracy protests known as the quota reform movement?",
+   "hi": "जून 2024 में, किस देश में सरकार विरोधी और लोकतंत्र समर्थक प्रदर्शनों की एक श्रृंखला देखी गई, जिसे कोटा सुधार आंदोलन (quota reform movement) के रूप में जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sri Lanka",
+    "Nepal",
+    "Bangladesh",
+    "Pakistan"
+   ],
+   "hi": [
+    "श्रीलंका",
+    "नेपाल",
+    "बांग्लादेश",
+    "पार्किस्तान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Bangladesh' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'बांग्लादेश' सही है।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 101,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Under the British Colonial rule, what accounted for most of India’s exports by the 1850s?",
+   "hi": "ब्रिटिश औपनिवेशिक शासन के तहत, 1850 के दशक तक भारत से अधिकांशतः किन वस्तुओं का निर्यात होता था?"
+  },
+  "options": {
+   "en": [
+    "Raw materials like raw cotton, opium and indigo",
+    "Spices and tea",
+    "Processed goods like fine cotton and silk",
+    "Manufactured goods"
+   ],
+   "hi": [
+    "कच्चा माल जैसे अप्रसंस्कृत कपास, अफीम और नील",
+    "मसाले और चाय",
+    "प्रसंस्कृत माल जैसे प्रसंस्कृत कपास और रेशम",
+    "निर्मित माल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Raw materials like raw cotton, opium and indigo' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'कच्चा माल जैसे अप्रसंस्कृत कपास, अफीम और नील' सही है।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 102,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "With respect to the National Green Tribunal (NGT), which of the following statements is correct regarding the NGT’s jurisdiction and the role of high courts?",
+   "hi": "राष्ट्रीय हरित अधिकरण (NGT) के संदर्भ में, NGT के अधिकार क्षेत्र और उच्च न्यायालयों की भूमिका के संबंध में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "NGT is subordinate to the high courts in terms of territorial jurisdiction.",
+    "NGT decisions are not subject to judicial review.",
+    "NGT decisions can only be appealed to the Supreme Court, bypassing high courts entirely.",
+    "NGT has exclusive jurisdiction, and high courts cannot hear cases related to the environment."
+   ],
+   "hi": [
+    "प्रादेशिक अधिकारक्षेत्र के मामले में NGT, उच्च न्यायालयों के अधीनस्थ है।",
+    "NGT के निर्णय न्यायिक समीक्षा के अधीन नहीं हैं।",
+    "NGT के निर्णयों के विरुद्ध केवल सर्वोच्च न्यायालय में अपील की जा सकती है, तथा उच्च न्यायालयों में अपील पूरी तरह से रोक दी जाती है।",
+    "NGT के पास विशेष अधिकार क्षेत्र है और उच्च न्यायालय पर्यावरण से संबंधित मामलों की सुनवाई नहीं कर सकते।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'NGT is subordinate to the high courts in terms of territorial jurisdiction.' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'प्रादेशिक अधिकारक्षेत्र के मामले में NGT, उच्च न्यायालयों के अधीनस्थ है।' सही है।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 103,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which of the following factors primarily contributed to the increase in headline inflation in June 2024, in India?",
+   "hi": "भारत में जून 2024 में निम्नलिखित में से किस कारक ने मुख्य रूप से अशोधित मुद्रास्फीति (headline inflation) दर वृद्धि में योगदान दिया?"
+  },
+  "options": {
+   "en": [
+    "Increase in manufacturing costs",
+    "Sharp increase in prices of vegetables, pulses, and edible oils",
+    "Rise in service charges",
+    "Increase in fuel prices"
+   ],
+   "hi": [
+    "विनिर्माण लागत में वृद्धि",
+    "सब्जियों, दालों और खाद्य तेलों की कीमतों में तीव्र वृद्धि",
+    "सेवा शुल्क में वृद्धि",
+    "ईंधन की कीमतों में वृद्धि"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Sharp increase in prices of vegetables, pulses, and edible oils' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'सब्जियों, दालों और खाद्य तेलों की कीमतों में तीव्र वृद्धि' सही है।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 104,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Name the classical language in which the ancient grammar book Tolkappiyam was written.",
+   "hi": "प्राचीन व्याकरण पुस्तक, तोलकाप्पियम (Tolkappiyam) किस शास्त्रीय भाषा में लिखी गई थी।"
+  },
+  "options": {
+   "en": [
+    "Sanskrit",
+    "Tamil",
+    "Prakrit",
+    "Odia"
+   ],
+   "hi": [
+    "संस्कृत",
+    "तमिल",
+    "प्राकृत",
+    "उड़िया"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Tamil' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'तमिल' सही है।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 105,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Consider a copper cylinder at room temperature. What happens to the resistivity of a copper cylinder as its temperature increases?",
+   "hi": "सामान्य ताप (room temperature) पर रखे एक कॉपर सिलेंडर पर विचार कीजिए। कॉपर सिलेंडर का ताप बढ़ने पर उसकी प्रतिरोधकता पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "Remains constant",
+    "Increases",
+    "First decreases and then increases",
+    "Decreases"
+   ],
+   "hi": [
+    "स्थिर रहता है",
+    "बढ़ता है",
+    "पहले घटता है फिर बढ़ता है",
+    "घटता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'Increases' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'बढ़ता है' सही है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 106,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "What major operation did authorities conduct in May regarding India's gold reserves?",
+   "hi": "मई माह में भारत के स्वर्ण भंडार के संबंध में अधिकारियों ने कौन-सा प्रमुख अभियान चलाया?"
+  },
+  "options": {
+   "en": [
+    "Selling gold reserves on the London bullion market",
+    "Bringing gold reserves back from the Bank of England",
+    "Increasing gold deposit schemes domestically",
+    "Transferring gold to the Bank for International Settlements"
+   ],
+   "hi": [
+    "लंदन बुलियन बाजार में स्वर्ण भंडार बेचना",
+    "बैंक ऑफ इंग्लैंड से स्वर्ण भंडार वापस लाना",
+    "घरेलू स्तर पर स्वर्ण जमा योजनाओंं में वृद्धि",
+    "अंतर्राष्ट्रीय निपटान के लिए बैंक को स्वर्ण अंतरित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Bringing gold reserves back from the Bank of England' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'बैंक ऑफ इंग्लैंड से स्वर्ण भंडार वापस लाना' सही है।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 107,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "Which agricultural product(s) was India famous for exporting during the colonial period?",
+   "hi": "औपनिवेशिक काल के दौरान भारत किस कृषि उत्पाद के निर्यात के लिए प्रसिद्ध था?"
+  },
+  "options": {
+   "en": [
+    "Coffee",
+    "Wheat",
+    "Spices",
+    "Rice"
+   ],
+   "hi": [
+    "कॉफी",
+    "गेहूँँ",
+    "मसाले",
+    "चावल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, 'Spices' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः 'मसाले' सही है।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 108,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Avani Lekhara, who created history in August 2024 by becoming the first Indian woman to win two gold medals at the Paralympics, belongs to which of the following disciplines?",
+   "hi": "अगस्त 2024 में, पैरालिंपिक्स में दो स्वर्ण पदक जीतकर इतिहास रचने वाली पहली भारतीय महिला अवनि लेखरा निम्नलिखित में से किस खेल से संबंधित हैं?"
+  },
+  "options": {
+   "en": [
+    "Para powerlifting",
+    "Para canoeing",
+    "Para shooting",
+    "Para swimming"
+   ],
+   "hi": [
+    "पैरा भारोत्तोलन (Para powerlifting)",
+    "पैरा कैनोइंग (Para canoeing)",
+    "पैरा निशानेबाज़ी (Para shooting)",
+    "पैरा तैराकी (Para swimming)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Para shooting' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'पैरा निशानेबाज़ी (Para shooting)' सही है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 109,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "question": {
+   "en": "How many kilometres of National Highway length were planned for development under Phase-I of Bharatmala Pariyojana, as per the Ministry of Road Transport and Highways?",
+   "hi": "सड़क परिवहन और राजमार्गग मंत्रालय के अनुसार, भारतमाला परियोजना के फेज-I के तहत कितने किलोमीटर लंबाई के राष्ट्रीय राजमार्गग के विकास की योजना बनाई गई थी?"
+  },
+  "options": {
+   "en": [
+    "28,500 km",
+    "34,800 km",
+    "36,500 km",
+    "30,200 km"
+   ],
+   "hi": [
+    "28,500 km",
+    "34,800 km",
+    "36,500 km",
+    "30,200 km"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Indian economy, banking, trade and planning concepts.",
+   "keyConcept": "Economy",
+   "en": "Indian economy, banking, trade and planning concepts. Hence, '34,800 km' is correct.",
+   "hi": "मुख्य अवधारणा: Economy। अतः '34,800 km' सही है।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 110,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Indian Polity",
+  "question": {
+   "en": "With regards to the Constitutional Amendment Bill, which of the following is correct?",
+   "hi": "संविधान संशोधन विधेयक के संबंध में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "It is mandatory to be passed in both houses of Parliament to become an Act.",
+    "It is mandatory to be passed in Lok Sabha only to become an Act.",
+    "It is mandatory to be passed in Rajya Sabha only to become an Act.",
+    "It is mandatory to be passed in either house of Parliament to become an Act."
+   ],
+   "hi": [
+    "अधिनियम बनने के लिए इसे संसद के दोनों सदनों में पारित किया जाना अनिवार्य है।",
+    "अधिनियम बनने के लिए इसे केवल लोकसभा में पारित किया जाना अनिवार्य है।",
+    "अधिनियम बनने के लिए इसे केवल राज्यसभा में पारित किया जाना अनिवार्य है।",
+    "अधिनियम बनने के लिए इसे संसद के किसी भी सदन में पारित किया जाना अनिवार्य है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constitutional provisions, articles and institutions of India.",
+   "keyConcept": "Indian Polity",
+   "en": "Constitutional provisions, articles and institutions of India. Hence, 'It is mandatory to be passed in both houses of Parliament to become an Act.' is correct.",
+   "hi": "मुख्य अवधारणा: Indian Polity। अतः 'अधिनियम बनने के लिए इसे संसद के दोनों सदनों में पारित किया जाना अनिवार्य है।' सही है।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 111,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following is an antifertility drug synthesised from estrogen derivative that is used in combination with progesterone derivative?",
+   "hi": "निम्नलिखित में से कौन-सी एस्ट्रोजन व्युत्पन्न से संश्लेषित एक गर्भनिरोधी (antifertility) औषध है जिसका उपयोग प्रोजेस्टेरोन व्युत्पन्न के साथ संयोजन में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Novestrol",
+    "Soframicine",
+    "Chloroxylenol",
+    "Terpineol"
+   ],
+   "hi": [
+    "नोवेस्ट्रोल (Novestrol)",
+    "सोफ़्रामाइसिन (Soframicine)",
+    "क्लोरोजाइलिनॉल (Chloroxylenol)",
+    "टर्पिनिऑल (Terpineol)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Novestrol' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'नोवेस्ट्रोल (Novestrol)' सही है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 112,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science",
+  "chapter": "General Science",
+  "question": {
+   "en": "Within the nucleus of eukaryotic cells, which of the following structures contains the tightly coiled genetic material?",
+   "hi": "यूकेरियोटिक कोशिकाओं के केंद्रक के भीतर, निम्नलिखित में से किस संरचना में कसकर लिपटे हुए (tightly coiled) आनुवंशिक पदार्थ होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Chromosomes",
+    "Ribosomes",
+    "Mitochondria",
+    "Golgi Apparatus"
+   ],
+   "hi": [
+    "क्रोमोसोम (Chromosomes)",
+    "राइबोसोम (Ribosomes)",
+    "माइटोकॉन्ड्रिया (Mitochondria)",
+    "गॉल्जी उपकरण (Golgi Apparatus)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Basic physics, chemistry and biology concepts.",
+   "keyConcept": "General Science",
+   "en": "Basic physics, chemistry and biology concepts. Hence, 'Chromosomes' is correct.",
+   "hi": "मुख्य अवधारणा: General Science। अतः 'क्रोमोसोम (Chromosomes)' सही है।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 113,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In which of the following Indian states is the Sardar Sarovar Dam built?",
+   "hi": "सरदार सरोवर बांध निम्नलिखित में से किस भारतीय राज्य में बनाया गया है?"
+  },
+  "options": {
+   "en": [
+    "Gujarat",
+    "Assam",
+    "Rajasthan",
+    "Karnataka"
+   ],
+   "hi": [
+    "गुजरात",
+    "असम",
+    "राजस्थान",
+    "कर्नाटक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Gujarat' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'गुजरात' सही है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 114,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Which infrastructure project ongoing in 2024 aims to improve India’s highways and logistics sector?",
+   "hi": "2024 में चलाई गई कौन-सी अवसंरचना परियोजना का उद्देश्य, भारत के राजमार्गग और लॉजिस्टिक क्षेत्र में सुधार करना था?"
+  },
+  "options": {
+   "en": [
+    "Pradhan Mantri Awas Yojana",
+    "Smart Cities Mission",
+    "Bharatmala Pariyojana",
+    "Swachh Bharat Mission"
+   ],
+   "hi": [
+    "प्रधानमंत्री आवास योजना",
+    "स्मार्ट सिटी मिशन",
+    "भारतमाला परियोजना",
+    "स्वच्छ भारत मिशन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Bharatmala Pariyojana' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'भारतमाला परियोजना' सही है।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 115,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which country was India’s largest trading partner in 2023- 24?",
+   "hi": "2023-24 में, कौन-सा देश भारत का सबसे बड़ा व्यापारिक साझेदार था?"
+  },
+  "options": {
+   "en": [
+    "USA",
+    "Germany",
+    "China",
+    "Japan"
+   ],
+   "hi": [
+    "यूएसए",
+    "जर्मनी",
+    "चीन",
+    "जापान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'China' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'चीन' सही है।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 116,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "Which of the following statements accurately describes the land revenue systems implemented by the British in India and their impact on agriculture?",
+   "hi": "निम्नलिखित में से कौन-सा कथन भारत में अंग्रेजों द्वारा लागू की गई भू- राजस्व प्रणालियों और कृषि पर उनके प्रभाव का सटीक वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "In the Mahalwari system, land was held by individual cultivators who had autonomy over their land management.",
+    "The Ryotwari and Mahalwari systems covered 4% and 38% of the land, respectively, and provided some development for improving land fertility.",
+    "The Zamindari system, covering the majority of land, provided incentives for cultivators to invest in their farms.",
+    "The Zamindari system focused on high revenue collection by zamindars, leaving cultivators with little to reinvest in agriculture."
+   ],
+   "hi": [
+    "महालवाड़ी प्रथा में भूमि पर व्यक्तिगत किसानों का स्वामित्व होता था, जिन्हें भूमि प्रबंधन की स्वायत्तता होती थी।",
+    "रैयतवाड़ी और महालवारी प्रथाओं के अंतर्गत क्रमशः 4% और 38% भूमि कवर थी, और इन प्रथाओं ने भूमि की उर्वरता में सुधार भी किए।",
+    "जमींदारी प्रथा, जो अधिकांश भूमि पर लागू थी, किसानों को अपनी खेती में निवेश करने के लिए प्रोत्साहन प्रदान करती थी।",
+    "जमींदारी प्रथा का मुख्य उद्देश्य जमींदारों द्वारा अधिक राजस्व संग्रह करना था, जिससे किसानों के पास कृषि में पुनः निवेश करने के लिए बहुत कम धन बचता था।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'The Zamindari system focused on high revenue collection by zamindars, leaving cultivators with little to reinvest in agriculture.' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'जमींदारी प्रथा का मुख्य उद्देश्य जमींदारों द्वारा अधिक राजस्व संग्रह करना था, जिससे किसानों के पास कृषि में पुनः निवेश करने के लिए बहुत कम धन बचता था।' सही है।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 117,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Jawahar Gram Samridhi Yojana and Employment Assurance Scheme were merged into _________ in 2001.",
+   "hi": "2001 में, जवाहर ग्राम समृद्धि योजना और रोजगार आश्वासन योजना का विलय कर _________ नामक एक नई योजना शुरू की गई।"
+  },
+  "options": {
+   "en": [
+    "Sampoorna Grameen Rozgar Yojana",
+    "Swarna Jayanthi Swaraj Yojana",
+    "MNREGA",
+    "DWACRA"
+   ],
+   "hi": [
+    "सम्पूर्ण ग्रामीण रोजगार योजना",
+    "स्वर्ण जयंती स्वराज योजना",
+    "MNREGA",
+    "DWACRA"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recent schemes, awards and events.",
+   "keyConcept": "Current Affairs",
+   "en": "Recent schemes, awards and events. Hence, 'Sampoorna Grameen Rozgar Yojana' is correct.",
+   "hi": "मुख्य अवधारणा: Current Affairs। अतः 'सम्पूर्ण ग्रामीण रोजगार योजना' सही है।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 118,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In which of the following states is Gangaur festival celebrated by the women folk to please Goddess Parvati?",
+   "hi": "देवी पार्वती को प्रसन्न करने के लिए महिलाओंं द्वारा गणगौर (Gangaur) त्योहार निम्नलिखित में से किस राज्य में मनाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Jharkhand",
+    "Uttarakhand",
+    "Gujarat",
+    "Rajasthan"
+   ],
+   "hi": [
+    "झारखंड",
+    "उत्तराखंड",
+    "गुजरात",
+    "राजस्थान"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Rajasthan' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'राजस्थान' सही है।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 119,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History",
+  "chapter": "History",
+  "question": {
+   "en": "On hearing about which of the following on 4 February 1922, did Mahatma Gandhi go on a five-day fast and suspend the Non-cooperation Movement?",
+   "hi": "4 फरवरी 1922 को, निम्नलिखित में से किसके बारे में सुनकर महात्मा गांधी ने पांच दिवसीय उपवास किया था और असहयोग आंदोलन स्थगित कर दिया था?"
+  },
+  "options": {
+   "en": [
+    "Noakhali riots",
+    "Jallianwala Bagh massacre",
+    "Kakori conspiracy",
+    "Chauri Chaura Incident"
+   ],
+   "hi": [
+    "नोआखाली दंगे",
+    "जलियांवाला बाग जनसंहार",
+    "काकोरी षड्यंत्र",
+    "चौरी चौरा कांड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key events, rulers and movements of Indian history.",
+   "keyConcept": "History",
+   "en": "Key events, rulers and movements of Indian history. Hence, 'Chauri Chaura Incident' is correct.",
+   "hi": "मुख्य अवधारणा: History। अतः 'चौरी चौरा कांड' सही है।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 120,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following statements is/are correct in the context of Harappan religious practices? I. Harappans used to worship female goddesses associated with fertility. II. Harappans also worshipped male gods such as Pashupati.",
+   "hi": "हड़प्पा की धार्मिक प्रथाओं के संदर्भ में निम्नलिखित में से कौन-सा/से कथन सही है/हैं? I. हड़प्पावासी प्रजनन क्षमता से जुड़ी देवियों की पूजा करते थे। II. हड़प्पावासी पशुपति जैसे देवताओं की भी पूजा करते थे।"
+  },
+  "options": {
+   "en": [
+    "Only II",
+    "Both I and II",
+    "Only I",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल II",
+    "I और II दोनों",
+    "केवल I",
+    "न तो I और न ही II"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Standard general knowledge fact.",
+   "keyConcept": "General Awareness",
+   "en": "Standard general knowledge fact. Hence, 'Both I and II' is correct.",
+   "hi": "मुख्य अवधारणा: General Awareness। अतः 'I और II दोनों' सही है।"
+  }
+ }
+]
