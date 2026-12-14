@@ -7,6 +7,7 @@
 const questionModules = import.meta.glob([
   './alp*.json',
   './je*.json',
+  './rpf*.json',
   './groupd/*.json',
   // Group D 2024 pre-generated pooled chapter files (one lazy chunk each;
   // './groupd/*.json' alone does not match this subfolder).
