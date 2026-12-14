@@ -721,8 +721,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Engineering Drawing Views",
     "question": {
-      "en": "What type of view is represented of the given machine component? [Figure description: a flat, dimensioned two-dimensional drawing of an elongated link plate with semicircular ends and two circular holes; centre distance between holes = 35, plate width = 15, hole diameter = Ø8; centre lines and dashed lines are shown.]",
-      "hi": "दिए गए मशीन घटक का किस प्रकार का दृश्य निरूपित किया गया है? [चित्र विवरण: अर्धवृत्ताकार सिरों और दो वृत्ताकार छिद्रों वाली लंबी लिंक प्लेट का समतल, मापयुक्त द्विविमीय चित्र; छिद्रों के केंद्रों के बीच की दूरी = 35, प्लेट की चौड़ाई = 15, छिद्र का व्यास = Ø8; केंद्र रेखाएँ और डैश रेखाएँ दिखाई गई हैं।]"
+      "en": "What type of view is represented of the given machine component?",
+      "hi": "दिए गए मशीन घटक का किस प्रकार का दृश्य निरूपित किया गया है?"
     },
     "options": {
       "en": [
@@ -746,7 +746,16 @@
       "en": "The flat, dimensioned two-dimensional drawing with centre and hidden lines is an orthographic view.",
       "hi": "केंद्र रेखाओं और छिपी रेखाओं वाला समतल, मापयुक्त द्विविमीय चित्र लंबकोणीय दृश्य है।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "image": "/images/alp2024-cbt2/s4-q22-machine-component.svg",
+    "image_hi": "/images/alp2024-cbt2/s4-q22-machine-component.svg",
+    "visual": {
+      "type": "machine-drawing",
+      "alt": {
+        "en": "What type of view is represented of the given machine component?",
+        "hi": "दिए गए मशीन घटक का किस प्रकार का दृश्य निरूपित किया गया है?"
+      }
+    }
   },
   {
     "id": 23,
@@ -1129,8 +1138,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Data Interpretation — Table",
     "question": {
-      "en": "Study the given table carefully and answer the question that follows. Students appeared/passed — Class IX: 104/89; Class X: 63/47. What was the total number of students who failed the exam from classes IX and X?",
-      "hi": "दी गई तालिका का ध्यानपूर्वक अध्ययन कीजिए। उपस्थित/उत्तीर्ण विद्यार्थी — कक्षा IX: 104/89; कक्षा X: 63/47। कक्षा IX और X से अनुत्तीर्ण विद्यार्थियों की कुल संख्या कितनी थी?"
+      "en": "Study the given table carefully and answer the question that follows.\n\n| Class | Appeared for the exam | Passed the exam |\n|---|---:|---:|\n| Class IX | 104 | 89 |\n| Class X | 63 | 47 |\n\nWhat was the total number of students who failed the exam from classes IX and X?",
+      "hi": "दी गई तालिका का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए।\n\n| कक्षा | परीक्षा में उपस्थित | परीक्षा में उत्तीर्ण |\n|---|---:|---:|\n| कक्षा IX | 104 | 89 |\n| कक्षा X | 63 | 47 |\n\nकक्षा IX और X से अनुत्तीर्ण विद्यार्थियों की कुल संख्या कितनी थी?"
     },
     "options": {
       "en": [
@@ -1154,7 +1163,14 @@
       "en": "Failed students = (104 − 89) + (63 − 47) = 15 + 16 = 31.",
       "hi": "अनुत्तीर्ण विद्यार्थी = (104 − 89) + (63 − 47) = 15 + 16 = 31।"
     },
-    "chapter": "Mathematical Operations, Direction and DI"
+    "chapter": "Mathematical Operations, Direction and DI",
+    "visual": {
+      "type": "table",
+      "alt": {
+        "en": "Study the given table carefully and answer the question that follows.",
+        "hi": "दी गई तालिका का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए।"
+      }
+    }
   },
   {
     "id": 35,
@@ -2659,8 +2675,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Engineering Drawing Symbols",
     "question": {
-      "en": "Examine the symbolic representation of the hole and rivet described below. According to BIS SP 46-2003, what does this symbol represent? [Symbol description: on the left, a circle with cross centre lines and a diagonal leader ending in a bent tick; on the right, two overlapping horizontal plates with a vertical rivet line through them and short horizontal ticks above the top plate and below the bottom plate.]",
-      "hi": "नीचे वर्णित छिद्र और रिवेट के प्रतीकात्मक निरूपण की जाँच कीजिए। BIS SP 46-2003 के अनुसार, यह प्रतीक क्या दर्शाता है? [प्रतीक विवरण: बाईं ओर क्रॉस केंद्र रेखाओं वाला एक वृत्त और मुड़े हुए टिक पर समाप्त होने वाली विकर्ण लीडर रेखा है; दाईं ओर दो अतिव्यापी क्षैतिज प्लेटें हैं, जिनसे होकर एक ऊर्ध्वाधर रिवेट रेखा जाती है तथा ऊपरी प्लेट के ऊपर और निचली प्लेट के नीचे छोटे क्षैतिज टिक हैं।]"
+      "en": "Examine the symbolic representation of the hole and rivet provided below. According to BIS SP 46-2003, what does this symbol represent?",
+      "hi": "नीचे दिए गए छिद्र और रिवेट के प्रतीकात्मक निरूपण की जाँच कीजिए। BIS SP 46-2003 के अनुसार, यह प्रतीक क्या दर्शाता है?"
     },
     "options": {
       "en": [
@@ -2684,7 +2700,16 @@
       "en": "As per BIS SP 46-2003, the described hole-and-rivet symbol represents a rivet fitted in the workshop.",
       "hi": "BIS SP 46-2003 के अनुसार वर्णित छिद्र-रिवेट प्रतीक कार्यशाला में फिट किए गए रिवेट को दर्शाता है।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "image": "/images/alp2024-cbt2/s4-q79-hole-rivet.svg",
+    "image_hi": "/images/alp2024-cbt2/s4-q79-hole-rivet.svg",
+    "visual": {
+      "type": "hole-rivet-symbol",
+      "alt": {
+        "en": "Examine the symbolic representation of the hole and rivet provided below. According to BIS SP 46-2003, what does this symbol represent?",
+        "hi": "नीचे दिए गए छिद्र और रिवेट के प्रतीकात्मक निरूपण की जाँच कीजिए। BIS SP 46-2003 के अनुसार, यह प्रतीक क्या दर्शाता है?"
+      }
+    }
   },
   {
     "id": 80,
@@ -2829,8 +2854,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Pipe Fitting Symbols",
     "question": {
-      "en": "Identify the orthographic symbol of a pipe fitting described below. [Symbol description: horizontal and vertical pipe lines intersect at the centre, forming four arms; each of the four ends has a short perpendicular flange tick.]",
-      "hi": "नीचे वर्णित पाइप फिटिंग के ऑर्थोग्राफ़िक प्रतीक की पहचान कीजिए। [प्रतीक विवरण: क्षैतिज और ऊर्ध्वाधर पाइप रेखाएँ केंद्र पर प्रतिच्छेद करके चार भुजाएँ बनाती हैं; चारों सिरों में से प्रत्येक पर एक छोटा लंबवत फ्लैंज टिक है।]"
+      "en": "Identify the orthographic symbol of a pipe fitting shown in the figure.",
+      "hi": "चित्र में दर्शाए गए पाइप फिटिंग के ऑर्थोग्राफ़िक प्रतीक की पहचान कीजिए।"
     },
     "options": {
       "en": [
@@ -2854,7 +2879,16 @@
       "en": "A four-way intersection of pipe lines represents a cross fitting.",
       "hi": "पाइप रेखाओं का चार-दिशीय प्रतिच्छेदन क्रॉस फिटिंग को दर्शाता है।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "image": "/images/alp2024-cbt2/s4-q84-pipe-cross.svg",
+    "image_hi": "/images/alp2024-cbt2/s4-q84-pipe-cross.svg",
+    "visual": {
+      "type": "pipe-fitting-symbol",
+      "alt": {
+        "en": "Identify the orthographic symbol of a pipe fitting shown in the figure.",
+        "hi": "चित्र में दर्शाए गए पाइप फिटिंग के ऑर्थोग्राफ़िक प्रतीक की पहचान कीजिए।"
+      }
+    }
   },
   {
     "id": 85,
@@ -3135,8 +3169,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Data Interpretation — Graph",
     "question": {
-      "en": "Study the given graph and answer the question that follows. Profit percentage by year: 2012 = 30%, 2013 = 45%, 2014 = 25%, 2015 = 55%, 2016 = 50%, 2017 = 60%. What is the average profit percentage of the given years?",
-      "hi": "दिए गए ग्राफ का अध्ययन कीजिए। वर्ष अनुसार लाभ प्रतिशत: 2012 = 30%, 2013 = 45%, 2014 = 25%, 2015 = 55%, 2016 = 50%, 2017 = 60%। दिए गए वर्षों का औसत लाभ प्रतिशत कितना है?"
+      "en": "Study the given graph and answer the question that follows.\n\nWhat is the average profit percentage of the given years?",
+      "hi": "दिए गए ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए।\n\nदिए गए वर्षों का औसत लाभ प्रतिशत कितना है?"
     },
     "options": {
       "en": [
@@ -3160,7 +3194,16 @@
       "en": "Average = (30 + 45 + 25 + 55 + 50 + 60)/6 = 44.17% approx.; the given marked option is 44.1%.",
       "hi": "औसत = (30 + 45 + 25 + 55 + 50 + 60)/6 = लगभग 44.17%; दिया गया चिह्नित विकल्प 44.1% है।"
     },
-    "chapter": "Mathematical Operations, Direction and DI"
+    "chapter": "Mathematical Operations, Direction and DI",
+    "image": "/images/alp2024-cbt2/s4-q93-line-en.svg",
+    "image_hi": "/images/alp2024-cbt2/s4-q93-line-hi.svg",
+    "visual": {
+      "type": "line-graph",
+      "alt": {
+        "en": "Study the given graph and answer the question that follows.",
+        "hi": "दिए गए ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए।"
+      }
+    }
   },
   {
     "id": 94,

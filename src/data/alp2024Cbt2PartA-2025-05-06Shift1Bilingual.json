@@ -2456,8 +2456,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Engineering Drawing — Lettering",
     "question": {
-      "en": "Match the following, according to lettering and numbering (uppercase lettering) as per BIS SP: 46-2003. Width (W) Capital letters (A) 5 (I) W (B) 6 (II) A, M, Q, V, X, Y (C) 7 (III) B, D, G, H, K, N, O, P, R, S, T, U and Z (D) 9 (IV) C, E, F, L",
-      "hi": "BIS SP: 46-2003 के अनुसार, अक्षर लेखन और संख्यांकन (अपरकेस अक्षर लेखन) के अनुसार निम्नलिखित का मिलान करें। चौड़ाई (W) बड़े अक्षर (A) 5 (I) W (B) 6 (II) A, M, Q, V, X, Y (C) 7 (III) B, D, G, H, K, N, O, P, R, S, T, U और Z (D) 9 (IV) C, E, F, L"
+      "en": "Match the following, according to lettering and numbering (uppercase lettering) as per BIS SP: 46-2003.\n\n| Width (W) | Capital letters |\n|---|---|\n| (A) 5 | (I) W |\n| (B) 6 | (II) A, M, Q, V, X, Y |\n| (C) 7 | (III) B, D, G, H, K, N, O, P, R, S, T, U and Z |\n| (D) 9 | (IV) C, E, F, L |",
+      "hi": "BIS SP: 46-2003 के अनुसार, अक्षर लेखन और संख्यांकन (अपरकेस अक्षर लेखन) के अनुसार निम्नलिखित का मिलान करें।\n\n| चौड़ाई (W) | बड़े अक्षर |\n|---|---|\n| (A) 5 | (I) W |\n| (B) 6 | (II) A, M, Q, V, X, Y |\n| (C) 7 | (III) B, D, G, H, K, N, O, P, R, S, T, U और Z |\n| (D) 9 | (IV) C, E, F, L |"
     },
     "options": {
       "en": [
@@ -2481,7 +2481,14 @@
       "en": "As per BIS SP: 46-2003, the matching is A-(IV), B-(III), C-(II), D-(I).",
       "hi": "BIS SP: 46-2003 के अनुसार मिलान A-(IV), B-(III), C-(II), D-(I) है।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "visual": {
+      "type": "match-table",
+      "alt": {
+        "en": "Match the following, according to lettering and numbering (uppercase lettering) as per BIS SP: 46-2003.",
+        "hi": "BIS SP: 46-2003 के अनुसार, अक्षर लेखन और संख्यांकन (अपरकेस अक्षर लेखन) के अनुसार निम्नलिखित का मिलान करें।"
+      }
+    }
   },
   {
     "id": 74,
@@ -2694,8 +2701,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Engineering Drawing — Types of Lines",
     "question": {
-      "en": "Match the following. (A) Continuous thick lines (P) Projection lines (B) Hidden lines (Q) Principal lines (C) Outlines (R) Dotted lines (D) Extension lines (S) Object lines",
-      "hi": "निम्नलिखित का मिलान कीजिए। (A) सतत मोटी रेखाएँ (Continuous thick lines) (P) प्रक्षेपण रेखाएँ (Projection lines) (B) प्रच्छन्न रेखाएँ (Hidden lines) (Q) मुख्य रेखाएँ (Principal lines) (C) परिरेखाएँ (Outlines) (R) खंडित रेखाएँ (Dotted lines) (D) विस्तार रेखाएँ (Extension lines) (S) वस्तु रेखाएँ (Object lines)"
+      "en": "Match the following.\n\n| Column A | Column B |\n|---|---|\n| (A) Continuous thick lines | (P) Projection lines |\n| (B) Hidden lines | (Q) Principal lines |\n| (C) Outlines | (R) Dotted lines |\n| (D) Extension lines | (S) Object lines |",
+      "hi": "निम्नलिखित का मिलान कीजिए।\n\n| स्तंभ A | स्तंभ B |\n|---|---|\n| (A) सतत मोटी रेखाएँ (Continuous thick lines) | (P) प्रक्षेपण रेखाएँ (Projection lines) |\n| (B) प्रच्छन्न रेखाएँ (Hidden lines) | (Q) मुख्य रेखाएँ (Principal lines) |\n| (C) परिरेखाएँ (Outlines) | (R) खंडित रेखाएँ (Dotted lines) |\n| (D) विस्तार रेखाएँ (Extension lines) | (S) वस्तु रेखाएँ (Object lines) |"
     },
     "options": {
       "en": [
@@ -2719,7 +2726,14 @@
       "en": "Continuous thick lines are object lines, hidden lines are dotted, outlines are principal lines and extension lines are projection lines: A-S, B-R, C-Q, D-P.",
       "hi": "सतत मोटी रेखाएँ वस्तु रेखाएँ, प्रच्छन्न रेखाएँ खंडित, परिरेखाएँ मुख्य रेखाएँ और विस्तार रेखाएँ प्रक्षेपण रेखाएँ हैं: A-S, B-R, C-Q, D-P।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "visual": {
+      "type": "match-table",
+      "alt": {
+        "en": "Match the following.",
+        "hi": "निम्नलिखित का मिलान कीजिए।"
+      }
+    }
   },
   {
     "id": 81,
@@ -3034,8 +3048,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Data Interpretation — Pie Chart",
     "question": {
-      "en": "Study the given pie chart and answer the question that follows. The pie chart indicates the percentage-wise breakup of students in different subjects [Physics 16%, Chemistry 20%, Maths 18%, Zoology 16%, Botany 15%, Computer 15%]. The total number of students in the college is 5000. What is the ratio of the students studying Zoology to the students studying Botany?",
-      "hi": "दिए गए पाई चार्ट का अध्ययन कीजिए। चार्ट में विषयों के अनुसार विद्यार्थियों का प्रतिशत विभाजन है [Physics 16%, Chemistry 20%, Maths 18%, Zoology 16%, Botany 15%, Computer 15%]। कॉलेज में कुल विद्यार्थी 5000 हैं। प्राणिविज्ञान और वनस्पति-विज्ञान पढ़ने वाले विद्यार्थियों का अनुपात क्या है?"
+      "en": "Study the given pie chart and answer the question that follows. The pie chart indicates the percentage-wise breakup of students in different subjects. The total number of students in the college is 5000.\n\nWhat is the ratio of the students studying Zoology to the students studying Botany?",
+      "hi": "दिए गए पाई चार्ट का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। चार्ट में विषयों के अनुसार विद्यार्थियों का प्रतिशत विभाजन है। कॉलेज में कुल विद्यार्थी 5000 हैं।\n\nप्राणिविज्ञान और वनस्पति-विज्ञान पढ़ने वाले विद्यार्थियों का अनुपात क्या है?"
     },
     "options": {
       "en": [
@@ -3059,7 +3073,16 @@
       "en": "Zoology : Botany = 16% : 15% = 16 : 15.",
       "hi": "प्राणिविज्ञान : वनस्पति-विज्ञान = 16% : 15% = 16 : 15 है।"
     },
-    "chapter": "Mathematical Operations, Direction and DI"
+    "chapter": "Mathematical Operations, Direction and DI",
+    "image": "/images/alp2024-cbt2/s3-q90-pie-en.svg",
+    "image_hi": "/images/alp2024-cbt2/s3-q90-pie-hi.svg",
+    "visual": {
+      "type": "pie-chart",
+      "alt": {
+        "en": "Study the given pie chart and answer the question that follows. The pie chart indicates the percentage-wise breakup of students in different subjects. The total number of students in the college is 5000.",
+        "hi": "दिए गए पाई चार्ट का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। चार्ट में विषयों के अनुसार विद्यार्थियों का प्रतिशत विभाजन है। कॉलेज में कुल विद्यार्थी 5000 हैं।"
+      }
+    }
   },
   {
     "id": 91,

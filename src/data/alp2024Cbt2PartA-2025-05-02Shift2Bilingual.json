@@ -806,8 +806,8 @@
     "subject": "Mathematics",
     "topic": "Data Interpretation — Table",
     "question": {
-      "en": "Study the table given below and answer the following question. Number of mangoes sold — Shop X: Monday 58, Tuesday 19, Wednesday 25; Shop Y: Monday 42, Tuesday 34, Wednesday 30. If one mango was sold for ₹80 by shop Y on Tuesday, what was the amount received by shop Y on Tuesday?",
-      "hi": "निम्नांकित तालिका का अध्ययन कीजिए। बेचे गए आमों की संख्या — दुकान X: सोमवार 58, मंगलवार 19, बुधवार 25; दुकान Y: सोमवार 42, मंगलवार 34, बुधवार 30। यदि मंगलवार को दुकान Y द्वारा एक आम ₹80 में बेचा गया, तो दुकान Y को कितनी राशि प्राप्त हुई?"
+      "en": "Study the table given below and answer the following question.\n\n| Number of mangoes sold | Monday | Tuesday | Wednesday |\n|---|---:|---:|---:|\n| Shop X | 58 | 19 | 25 |\n| Shop Y | 42 | 34 | 30 |\n\nIf one mango was sold for ₹80 by shop Y on Tuesday, what was the amount received by shop Y on Tuesday?",
+      "hi": "निम्नांकित तालिका का अध्ययन कीजिए और दिए गए प्रश्न का उत्तर दीजिए।\n\n| बेचे गए आमों की संख्या | सोमवार | मंगलवार | बुधवार |\n|---|---:|---:|---:|\n| दुकान X | 58 | 19 | 25 |\n| दुकान Y | 42 | 34 | 30 |\n\nयदि मंगलवार को दुकान Y द्वारा एक आम ₹80 में बेचा गया, तो दुकान Y को कितनी राशि प्राप्त हुई?"
     },
     "options": {
       "en": [
@@ -829,7 +829,14 @@
       "en": "Shop Y sold 34 mangoes on Tuesday at ₹80 each: 34 × 80 = ₹2,720. Correct option: ₹2,720.",
       "hi": "दुकान Y ने मंगलवार को ₹80 प्रति आम की दर से 34 आम बेचे: 34 × 80 = ₹2,720। सही विकल्प: ₹2,720।"
     },
-    "chapter": "Number System and Simplification"
+    "chapter": "Number System and Simplification",
+    "visual": {
+      "type": "table",
+      "alt": {
+        "en": "Study the table given below and answer the following question.",
+        "hi": "निम्नांकित तालिका का अध्ययन कीजिए और दिए गए प्रश्न का उत्तर दीजिए।"
+      }
+    }
   },
   {
     "id": 27,

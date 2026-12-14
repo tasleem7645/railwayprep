@@ -584,8 +584,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Venn Diagram",
     "question": {
-      "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of children preferring different desserts. Chocolates only: 30; Pastries only: 40; Ice creams only: 25; Chocolates and Pastries only: 9; Chocolates and Ice creams only: 7; Pastries and Ice creams only: 8; all three desserts: 6. How many children prefer both pastries and ice creams but NOT chocolates?",
-      "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। विभिन्न वर्गों में संख्याएँ अलग-अलग डेज़र्ट पसंद करने वाले बच्चों की संख्या दर्शाती हैं। केवल चॉकलेट: 30; केवल पेस्ट्री: 40; केवल आइसक्रीम: 25; केवल चॉकलेट और पेस्ट्री: 9; केवल चॉकलेट और आइसक्रीम: 7; केवल पेस्ट्री और आइसक्रीम: 8; तीनों डेज़र्ट: 6। कितने बच्चों को पेस्ट्री और आइसक्रीम दोनों पसंद हैं, लेकिन चॉकलेट नहीं?"
+      "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of children preferring different desserts.\n\nHow many children prefer both pastries and ice creams but NOT chocolates?",
+      "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। विभिन्न वर्गों में संख्याएँ अलग-अलग डेज़र्ट पसंद करने वाले बच्चों की संख्या दर्शाती हैं।\n\nकितने बच्चों को पेस्ट्री और आइसक्रीम दोनों पसंद हैं, लेकिन चॉकलेट नहीं?"
     },
     "options": {
       "en": [
@@ -609,7 +609,16 @@
       "en": "Correct answer: 8. Answer key verified.",
       "hi": "सही उत्तर: 8। उत्तर कुंजी द्वारा सत्यापित।"
     },
-    "chapter": "Mathematical Operations, Direction and DI"
+    "chapter": "Mathematical Operations, Direction and DI",
+    "image": "/images/alp2024-cbt2/s1-q18-venn-en.svg",
+    "image_hi": "/images/alp2024-cbt2/s1-q18-venn-hi.svg",
+    "visual": {
+      "type": "venn-diagram",
+      "alt": {
+        "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of children preferring different desserts.",
+        "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। विभिन्न वर्गों में संख्याएँ अलग-अलग डेज़र्ट पसंद करने वाले बच्चों की संख्या दर्शाती हैं।"
+      }
+    }
   },
   {
     "id": 19,
@@ -2420,8 +2429,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Engineering Drawing — Types of Drawings",
     "question": {
-      "en": "Match the columns.\nEngineering Applications — Type of Engineering Drawings\nA) Plan, front elevation of homes to be built, foundation drawings — P) Mechanical Engineering Drawings\nB) Circuit diagrams and Electrical installation drawings — Q) Electronics Engineering drawings\nC) PCB tracks drawings — R) Electrical Engineering drawings\nD) Riveted joints and Welded joints — S) Civil Engineering drawings",
-      "hi": "स्तंभों का मिलान कीजिए।\nइंजीनियरिंग अनुप्रयोग — इंजीनियरिंग ड्राइंग के प्रकार\nA) योजना, बनाए जाने वाले घरों के अग्रभाग की ऊँचाई, नींव की ड्राइंग — P) मैकेनिकल इंजीनियरिंग ड्राइंग\nB) परिपथ आरेख और विद्युत संस्थापन ड्राइंग — Q) इलेक्ट्रॉनिक्स इंजीनियरिंग ड्राइंग\nC) PCB ट्रैक ड्राइंग — R) इलेक्ट्रिकल इंजीनियरिंग ड्राइंग\nD) कीलित जोड़ और वेल्डित जोड़ — S) सिविल इंजीनियरिंग ड्राइंग"
+      "en": "Match the columns.\n\n| Engineering Applications | Type of Engineering Drawings |\n|---|---|\n| A) Plan, front elevation of homes to be built, foundation drawings | P) Mechanical Engineering Drawings |\n| B) Circuit diagrams and Electrical installation drawings | Q) Electronics Engineering drawings |\n| C) PCB tracks drawings | R) Electrical Engineering drawings |\n| D) Riveted joints and Welded joints | S) Civil Engineering drawings |",
+      "hi": "स्तंभों का मिलान कीजिए।\n\n| इंजीनियरिंग अनुप्रयोग | इंजीनियरिंग ड्राइंग के प्रकार |\n|---|---|\n| A) योजना, बनाए जाने वाले घरों के अग्रभाग की ऊँचाई, नींव की ड्राइंग | P) मैकेनिकल इंजीनियरिंग ड्राइंग |\n| B) परिपथ आरेख और विद्युत संस्थापन ड्राइंग | Q) इलेक्ट्रॉनिक्स इंजीनियरिंग ड्राइंग |\n| C) PCB ट्रैक ड्राइंग | R) इलेक्ट्रिकल इंजीनियरिंग ड्राइंग |\n| D) कीलित जोड़ और वेल्डित जोड़ | S) सिविल इंजीनियरिंग ड्राइंग |"
     },
     "options": {
       "en": [
@@ -2445,7 +2454,14 @@
       "en": "Correct answer: A-S ; B-R ; C-Q ; D-P. Answer key verified.",
       "hi": "सही उत्तर: A-S ; B-R ; C-Q ; D-P। उत्तर कुंजी द्वारा सत्यापित।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "visual": {
+      "type": "match-table",
+      "alt": {
+        "en": "Match the columns.",
+        "hi": "स्तंभों का मिलान कीजिए।"
+      }
+    }
   },
   {
     "id": 73,
@@ -2488,8 +2504,8 @@
     "subject": "Basic Science & Engineering",
     "topic": "Circuit Symbols — Variable Resistor",
     "question": {
-      "en": "A circuit symbol shows a zigzag resistor line with a diagonal arrow through it. What does this symbol denote in a circuit diagram?",
-      "hi": "एक परिपथ प्रतीक में तिरछे तीर सहित ज़िग-ज़ैग प्रतिरोधक रेखा दिखाई गई है। परिपथ आरेख में यह प्रतीक क्या दर्शाता है?"
+      "en": "What does the symbol given below denote in a circuit diagram?",
+      "hi": "नीचे दिया गया प्रतीक परिपथ आरेख में क्या दर्शाता है?"
     },
     "options": {
       "en": [
@@ -2513,7 +2529,16 @@
       "en": "Correct answer: Variable resistor. Answer key verified.",
       "hi": "सही उत्तर: परिवर्ती प्रतिरोधक। उत्तर कुंजी द्वारा सत्यापित।"
     },
-    "chapter": "Engineering Drawing"
+    "chapter": "Engineering Drawing",
+    "image": "/images/alp2024-cbt2/s1-q74-variable-resistor.svg",
+    "image_hi": "/images/alp2024-cbt2/s1-q74-variable-resistor.svg",
+    "visual": {
+      "type": "circuit-symbol",
+      "alt": {
+        "en": "What does the symbol given below denote in a circuit diagram?",
+        "hi": "नीचे दिया गया प्रतीक परिपथ आरेख में क्या दर्शाता है?"
+      }
+    }
   },
   {
     "id": 75,
@@ -3101,8 +3126,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Data Interpretation — Bar Graph",
     "question": {
-      "en": "Study the given bar graph and answer the question that follows. The bar graph indicates the number of flats sold by a builder in five different cities in 2020 — Jaipur: 30,000; Delhi: 55,000; Kolkata: 18,000; Bengaluru: 36,000; Mumbai: 22,000. The number of flats sold in Delhi is what percentage more than the number of flats sold in Mumbai?",
-      "hi": "दिए गए बार-ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। ग्राफ में 2020 में पाँच शहरों में बेचे गए फ्लैटों की संख्या दर्शाई गई है — जयपुर: 30,000; दिल्ली: 55,000; कोलकाता: 18,000; बेंगलुरु: 36,000; मुंबई: 22,000। दिल्ली में बेचे गए फ्लैटों की संख्या मुंबई में बेचे गए फ्लैटों की संख्या से कितने प्रतिशत अधिक है?"
+      "en": "Study the given bar graph and answer the question that follows. The bar graph indicates the number of flats sold by a builder in five different cities in 2020.\n\nThe number of flats sold in Delhi is what percentage more than the number of flats sold in Mumbai?",
+      "hi": "दिए गए बार-ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। ग्राफ में 2020 में पाँच शहरों में बेचे गए फ्लैटों की संख्या दर्शाई गई है।\n\nदिल्ली में बेचे गए फ्लैटों की संख्या मुंबई में बेचे गए फ्लैटों की संख्या से कितने प्रतिशत अधिक है?"
     },
     "options": {
       "en": [
@@ -3126,7 +3151,16 @@
       "en": "Correct answer: 150%. Answer key verified.",
       "hi": "सही उत्तर: 150%। उत्तर कुंजी द्वारा सत्यापित।"
     },
-    "chapter": "Mathematical Operations, Direction and DI"
+    "chapter": "Mathematical Operations, Direction and DI",
+    "image": "/images/alp2024-cbt2/s1-q92-bar-en.svg",
+    "image_hi": "/images/alp2024-cbt2/s1-q92-bar-hi.svg",
+    "visual": {
+      "type": "bar-graph",
+      "alt": {
+        "en": "Study the given bar graph and answer the question that follows. The bar graph indicates the number of flats sold by a builder in five different cities in 2020.",
+        "hi": "दिए गए बार-ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। ग्राफ में 2020 में पाँच शहरों में बेचे गए फ्लैटों की संख्या दर्शाई गई है।"
+      }
+    }
   },
   {
     "id": 93,
