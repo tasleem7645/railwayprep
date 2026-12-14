@@ -1,0 +1,119 @@
+[
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest natural number which is divisible by 9, 6, 72 and 76 is:",
+   "hi": "वह सबसे छोटी प्राकृतिक संख्या ज्ञात करें जो 9, 6, 72 और 76 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "1327",
+    "1368",
+    "1338",
+    "1359"
+   ],
+   "hi": [
+    "1327",
+    "1368",
+    "1338",
+    "1359"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '1368' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '1368' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest 1-digit number to be added to the 6-digit number 623058 so that it is completely divisible by 11 is:",
+   "hi": "वह एक अंक की सबसे छोटी संख्या बताइए, जिसे 6 अंकों की संख्या 623058 में जोड़ने पर संख्या 11 से पूणतः विभाज्य हो जाए।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "6",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "6",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '4' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest 1-digit number to be added to the 6-digit number 726490 so that it is completely divisible by 11 is:",
+   "hi": "वह एक अंक की सबसे छोटी संख्या बताइए, जिसे 6 अंकों की संख्या 726490 में जोड़ने पर संख्या 11 से पूणतः विभाज्य हो जाए।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "5",
+    "4",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "5",
+    "4",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '5' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '5' सही है।"
+  }
+ }
+]

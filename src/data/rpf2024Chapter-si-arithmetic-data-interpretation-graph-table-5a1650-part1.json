@@ -1,0 +1,404 @@
+[
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "Time taken (in hrs) by two trains X and Y to travel the distance from Lucknow to Chandigarh via the same route on four different days is given in the following bar graph. Study the graph carefully and answer the question given below: If the distance between Lucknow and Chandigarh is 754 km, then what is the difference between the average speed (in km/hr) of the trains X and Y on Day 3?",
+   "hi": "दो ट्रेेनों X और Y द्वाारा चार अलग-अलग दिनों में एक ही माग से लखनऊ से चंडीगढ़ की दूरी तय करने में लिया गया समय (hrs में) निम्नलिखित बार ग्राफ में दिया गया है। ग्राफ का ध्यानपूवक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए: यदि लखनऊ और चंडीगढ़ के बीच की दूरी 754 km है, तो तीसरे दिन (Day 3) ट्रेेन X और Y की औसत चाल (km/hr में) के बीच कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "20.3",
+    "15.8",
+    "23.5",
+    "18.5"
+   ],
+   "hi": [
+    "20.3",
+    "15.8",
+    "23.5",
+    "18.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '20.3' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '20.3' सही है।"
+  },
+  "image": "/images/rpf2024/si-set1-q33-chart.svg",
+  "image_hi": "/images/rpf2024/si-set1-q33-chart.svg"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The following pie chart shows the percentage distribution of the expenditure incurred in publishing a book. Printing cost 25%, Promotion cost 14%, Binding 16%, Paper cost 20%, Transportation cost 10%, Royalty 15%. If, for a certain quantity of books, the publisher pays ₹20,400 as paper cost, then what is the difference between printing cost and royalty (in ₹) for these books?",
+   "hi": "निम्नलिखित वृत्त आरेख एक पुस्तक के प्रकाशन में हुए व्यय का प्रतिशत वितरण दर्शाता है। छपाई लागत 25%, प्रचार लागत 14%, जिल्द 16%, कागज़ लागत 20%, परिवहन लागत 10%, रॉयल्टी 15%। यदि पुस्तकों की एक निश्चित मात्रा के लिए प्रकाशक कागज़ लागत के रूप में ₹20,400 देता है, तो इन पुस्तकों के लिए छपाई लागत और रॉयल्टी के बीच अंतर (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "13600",
+    "10200",
+    "12400",
+    "11600"
+   ],
+   "hi": [
+    "13600",
+    "10200",
+    "12400",
+    "11600"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '10200' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '10200' सही है।"
+  },
+  "image": "/images/rpf2024/si-set4-q31-chart.svg",
+  "image_hi": "/images/rpf2024/si-set4-q31-chart.svg"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The pie-chart shows the sales of an item on different days of a week. Sales: Sunday 180, Monday 90, Tuesday 120, Wednesday 80, Thursday 60, Friday 50, Saturday 100. Study the given pie-chart and answer the question that follows. The angle made at the centre by the sales on Wednesday is (in degrees):",
+   "hi": "दिया गया पाई-चाट सप्ताह के अलग-अलग दिनों में किसी वस्तु की बिक्री को दशाता है। दिए गए पाई-चाट का अध्ययन करें और निम्नलिखित प्रश्न का उत्तर दें। Sales = बिक्री Sunday = रविवार Monday = सोमवार Tuesday = मंगलवार Wednessday = बुधवार Thursday = गुरुवार Friday = शुक्रवार Saturday = शनिवार बुधवार को बिक्री से केंद्र पर बना कोण (डिग्री में) है:"
+  },
+  "options": {
+   "en": [
+    "40",
+    "50",
+    "30",
+    "60"
+   ],
+   "hi": [
+    "40",
+    "50",
+    "30",
+    "60"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '40' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '40' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 6,
+  "heldOn": "03 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The given pie chart shows the breakup of the cost of construction of a house. Cement 25%, Steel 17%, Supervision 24%, Labour 18%, Bricks 16%. If the total cost of construction is ₹9,00,000, by how much does the amount spent on cement exceed the amount spent on labour?",
+   "hi": "दिया गया वृत्त आरेख एक घर के निर्माण की लागत का विभाजन दर्शाता है। सीमेंट 25%, स्टील 17%, पर्यवेक्षण 24%, मजदूरी 18%, ईंट 16%। यदि निर्माण की कुल लागत ₹9,00,000 है, तो सीमेंट पर खर्च की गई राशि मजदूरी पर खर्च की गई राशि से कितनी अधिक है?"
+  },
+  "options": {
+   "en": [
+    "₹63,000",
+    "₹55,000",
+    "₹45,000",
+    "₹54,000"
+   ],
+   "hi": [
+    "₹63,000",
+    "₹55,000",
+    "₹45,000",
+    "₹54,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '₹63,000' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '₹63,000' सही है।"
+  },
+  "image": "/images/rpf2024/si-set6-q34-chart.svg",
+  "image_hi": "/images/rpf2024/si-set6-q34-chart.svg"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 9,
+  "heldOn": "09 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The pie-chart shows the sales of an item on different days of a week. Sales: Sunday 180, Monday 90, Tuesday 120, Wednesday 80, Thursday 60, Friday 50, Saturday 100. Study the given pie-chart and answer the question that follows. The difference in angles made at the centre by the sales on Tuesday and Saturday is (in degrees):",
+   "hi": "दिया गया पाई-चाट सप्ताह के अलग-अलग दिनों में किसी वस्तु की बिक्री को दशाता है। दिए गए पाई-चाट का अध्ययन करें और निम्नलिखित प्रश्न का उत्तर दें। Sales = बिक्री Sunday = रविवार Monday = सोमवार Tuesday = मंगलवार Wednessday = बुधवार Thursday = गुरुवार Friday = शुक्रवार Saturday = शनिवार मंगलवार और शनिवार को बिक्री से केंद्र पर बने कोणों में कितना अंतर (डिग्री में) है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "20",
+    "10",
+    "0"
+   ],
+   "hi": [
+    "5",
+    "20",
+    "10",
+    "0"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '10' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '10' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 11,
+  "heldOn": "12 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The following bar graph represents the export of sugarcane (in lakh ₹) during five years. Export: 2015: 14.2, 2016: 14.9, 2017: 18.6, 2018: 20.5, 2019: 12.8. Study the bar graph carefully and answer the question given below: What is the approximate per cent decrement in export in 2019 in comparison to the average export during these five years?",
+   "hi": "निम्नलिखित बार ग्राफ पाँच वर्षों के दौरान गन्ने के नियात (लाख ₹ में) को दशाता है। बार ग्राफ का ध्यानपूवक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए: इन पाँच वर्षों के दौरान औसत नियात की तुलना में 2019 में हुए नियात में लगभग कितने प्रतिशत की कमी हुई है?"
+  },
+  "options": {
+   "en": [
+    "19%",
+    "20%",
+    "21%",
+    "22%"
+   ],
+   "hi": [
+    "19%",
+    "20%",
+    "21%",
+    "22%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '21%' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '21%' सही है।"
+  },
+  "image": "/images/rpf2024/si-set11-q26-chart.svg",
+  "image_hi": "/images/rpf2024/si-set11-q26-chart.svg"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 12,
+  "heldOn": "12 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The table below shows the profit earned by five friends in four different years. Study the table carefully to answer the question that follows. Friends/2020/2021/2022/2023: Alex 9310/7250/6523/3546; Balaji 8240/7500/6542/2563; Chand 7560/6540/5140/2580; Dinesh 3524/6000/6780/3870; Elena 4260/9170/5010/6520. Find the amount which when lent on compound interest at 15% interest being compounded annually for 2 years, gives total interest equal to profit earned by Chand in 2023.",
+   "hi": "नीचे दी गई तालिका में चार अलग-अलग वर्षों में पाँच दोस्तों द्वाारा अर्जित लाभ को दशाया गया है। निम्नलिखित प्रश्न का उत्तर देने के लिए तालिका का ध्यानपूवक अध्ययन कीजिए। वह राशि ज्ञात कीजिए, जो 15% वार्षिक चक्रवृद ब्याज की दर पर 2 वर्षों के लिए उधार देने पर वष 2023 में चाँद द्वाारा अर्जित लाभ के समतुल्य कुल ब्याज प्रदान करती है।"
+  },
+  "options": {
+   "en": [
+    "₹8,000",
+    "₹9,000",
+    "₹6,000",
+    "₹7,000"
+   ],
+   "hi": [
+    "₹8,000",
+    "₹9,000",
+    "₹6,000",
+    "₹7,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '₹8,000' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '₹8,000' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "Study the given graph and answer the question that follows. The given pie chart shows the number of members in Hyderabad Gymkhana Club of various age groups. Total Members = 62500. Age groups: 18-30: 14%, 31-40: 26%, 41-50: 25%, 51-60: 20%, 61 & above: 15%. If 24% of the total members in the age group 18-30 are aged 21 years or below, find the members in the age group 18-21.",
+   "hi": "दिए गए ग्राफ का अध्ययन करें और निम्नलिखित प्रश्न का उत्तर दें। दिए गए पाई चाट में हैदराबाद जिमखाना क्लब के विभिन्न आयु वग के सदस्यों की संख्या को दशाया गया है। यदि 18-30 आयु वग के कुल सदस्यों में से 24% सदस्य, 21 वष या उससे कम आयु के हैं, तो 18-21 आयु वग के सदस्यों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1980",
+    "2250",
+    "2300",
+    "2100"
+   ],
+   "hi": [
+    "1980",
+    "2250",
+    "2300",
+    "2100"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '2100' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '2100' सही है।"
+  },
+  "image": "/images/rpf2024/si-set13-q28-chart.svg",
+  "image_hi": "/images/rpf2024/si-set13-q28-chart.svg"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "Study the following graph carefully and answer the question given below. Marks scored by five students in subjects (Maths, English and Physics). A: Maths 30, English 40, Physics 50; B: 70, 60, 80; C: 80, 70, 90; D: 50, 30, 40; E: 60, 50, 70. What is the difference between the total marks obtained by C and the total marks obtained by E?",
+   "hi": "निम्नलिखित आरेख का ध्यानपूवक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। आरेख विद्यार्थियों द्वाारा विषयों (गणित, अंग्रेजी और भौतिकविज्ञान) म प्राप्त अंक दशाता है। C द्वाारा प्राप्त कुल अंक और E द्वाारा प्राप्त कुल अंक के बीच का अंतर कितना है? संदभ:- Maths- गणित English - अंग्रेजी Physics- भौतिकविज्ञान"
+  },
+  "options": {
+   "en": [
+    "60",
+    "20",
+    "80",
+    "40"
+   ],
+   "hi": [
+    "60",
+    "20",
+    "80",
+    "40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '60' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '60' सही है।"
+  },
+  "image": "/images/rpf2024/si-set14-q34-chart.svg",
+  "image_hi": "/images/rpf2024/si-set14-q34-chart.svg"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The pie-chart shows the data of sales (in percentage) of a company in four quarters. Sales: 1st Qtr 40%, 2nd Qtr 25%, 3rd Qtr 15%, 4th Qtr 30% (as printed; note percentages sum to 110). Study the given pie-chart and answer the question that follows. If the total production in a year is 4200 units, then the difference between the sales in the 2nd and 3rd quarters is:",
+   "hi": "दिया गया पाई-चाट चार तिमाहियों में एक कंपनी की बिक्री का डेटा (प्रतिशत में) दशाता है। दिए गए पाई-चाट का अध्ययन करें और निम्नलिखित प्रश्न का उत्तर दें। Sales = बिक्री 1st Qtr = पहली तिमाही 2nd Qtr = दूसरी तिमाही 3rd Qtr = तीसरी तिमाही 4th Qtr = चौथी तिमाही यदि एक वष में कुल उत्पादन 4200 इकाई है, तो दूसरी और चौथी तिमाही में बिक्री का अंतर (इकाई में) क्‍या है?"
+  },
+  "options": {
+   "en": [
+    "210",
+    "180",
+    "200",
+    "190"
+   ],
+   "hi": [
+    "210",
+    "180",
+    "200",
+    "190"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '210' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '210' सही है।"
+  }
+ }
+]

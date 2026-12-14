@@ -1,0 +1,1952 @@
+[
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹70 at 40% discount and a pen marked for ₹20 at 35% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹70 अंकित मूल्य की एक नोटबुक को 40% छूट पर और ₹20 अंकित मूल्य की एक पेन को 35% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "32",
+    "38",
+    "34"
+   ],
+   "hi": [
+    "35",
+    "32",
+    "38",
+    "34"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '35' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '35' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Ketan sold 171 chairs and had a gain equal to the selling price of 95 chairs. What is his profit percentage?",
+   "hi": "केतन ने 171 कुर्सियाँ बेचीं और उसे 95 कुर्सियों के विक्रय मूल्य के बराबर लाभ प्राप्त हुआ। उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "120%",
+    "130%",
+    "135%",
+    "125%"
+   ],
+   "hi": [
+    "120%",
+    "130%",
+    "135%",
+    "125%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '125%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '125%' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "What will be difference in population 3 years ago and 2 years ago of a town, whose current population is 180000 and which is increasing at a rate of 25% every year?",
+   "hi": "एक कस्बे की वतमान जनसंख्या 180000 है तथा प्रतिवष 25% की दर से बढ़ रही है, तथा 3 वष पूव तथा 2 वष पूव की जनसंख्या में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22490",
+    "22290",
+    "23040",
+    "23390"
+   ],
+   "hi": [
+    "22490",
+    "22290",
+    "23040",
+    "23390"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '23040' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '23040' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Manav's average earning per month in the first three months of a year was ₹76096. In April, his earning was 75% more than the average earning in the first three months. If his average earning per month for the whole year is ₹94660, then what will be Manav's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में मानव की प्रति माह औसत आय ₹76096 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 75% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹94660 है, तो मई से दिसंबर तक मानव की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "96804",
+    "96813",
+    "96803",
+    "96808"
+   ],
+   "hi": [
+    "96804",
+    "96813",
+    "96803",
+    "96808"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '96808' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '96808' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Lalit's average earning per month in the first three months of a year was ₹22272. In April, his earning was 75% more than the average earning in the first three months. If his average earning per month for the whole year is ₹84460, then what will be Lalit's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में ललित की प्रति माह औसत आय ₹22272 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 75% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹84460 है, तो मई से दिसंबर तक ललित की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "113470",
+    "113466",
+    "113471",
+    "113463"
+   ],
+   "hi": [
+    "113470",
+    "113466",
+    "113471",
+    "113463"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '113466' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '113466' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The difference between the simple interest and the compound interest, compounded annually, on a certain sum of money for 2 years at 6% per annum is ₹78. Find the sum. [Give your answer to integral number without rounded off.]",
+   "hi": "किसी निश्चित धनराशि पर 6% वार्षिक ब्याज दर से 2 वर्षों में प्राप्त साधारण ब्याज तथा वार्षिक रूप से संयोजित होने वाले चक्रवृद ब्याज के बीच का अंतर ₹78 है। धनराशि ज्ञात कीजिए। [पूर्णांकित किए बिना पूर्णांक में उत्तर दीजिए।]"
+  },
+  "options": {
+   "en": [
+    "₹21652",
+    "₹21682",
+    "₹21666",
+    "₹21672"
+   ],
+   "hi": [
+    "₹21652",
+    "₹21682",
+    "₹21666",
+    "₹21672"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹21666' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹21666' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹2400 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate in 2 year?",
+   "hi": "एक मूलधन, जब प्रति वष 20% साधारण ब्याज पर निवेश किया जाता है, तो 3 वर्षों के बाद उसका मिश्रधन ₹2400 हो जाता है। 2 वष में समान दर पर समान मूलधन पर साधारण ब्याज (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "300",
+    "1200",
+    "2400",
+    "600"
+   ],
+   "hi": [
+    "300",
+    "1200",
+    "2400",
+    "600"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '600' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '600' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A number when increased by 50 %', gives 3720. The number is:",
+   "hi": "एक संख्या को 50% बढ़ााने पर, 3720 प्राप्त होता है। यह संख्या __________ है।"
+  },
+  "options": {
+   "en": [
+    "7440",
+    "4960",
+    "1240",
+    "2480"
+   ],
+   "hi": [
+    "7440",
+    "4960",
+    "1240",
+    "2480"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2480' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2480' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The list price of a washing machine is ₹41000. It is sold to a retailer after two successive discounts of 12% and 30%. The retailer wants to earn a profit of 25% on it's cost price after allowing a 50% discount (on its new list price) to the customer. At what price should he list the washing machine?",
+   "hi": "किसी वॉशिंग मशीन का अंकित मूल्य ₹41000 है। इसे 12% और 30% की दो क्रमिक छूट पर एक खुदरा विक्रेता को बेचा जाता है। खुदरा विक्रेता ग्राहक को 50% की छूट (इसके नए अंकित मूल्य पर) देकर अपने क्रय मूल्य पर 25% का लाभ अर्जित करना चाहता है। उसे वॉशिंग मशीन का अंकित मूल्य कितना रखना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "₹62956",
+    "₹63076",
+    "₹63140",
+    "₹62967"
+   ],
+   "hi": [
+    "₹62956",
+    "₹63076",
+    "₹63140",
+    "₹62967"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹63140' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹63140' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price (per litre) of petrol increases by 75%. By what percent should its consumption be reduced such that the expenditure on it increases by 33% only?",
+   "hi": "पेट्रोल के मूल्य में (प्रति लीटर) 75% की वृद होती है। इसकी खपत में कितने प्रतिशत की कमी कर दी जाए कि इस पर होने वाले व्यय में केवल 33% की वृद हो?"
+  },
+  "options": {
+   "en": [
+    "70%",
+    "76%",
+    "82%",
+    "75%"
+   ],
+   "hi": [
+    "70%",
+    "76%",
+    "82%",
+    "75%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '76%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '76%' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The selling price of 16 books is equal to the cost price of 12 books. Find the loss or gain percentage.",
+   "hi": "16 पुस्तकों का विक्रय मूल्य 12 पुस्तकों के क्रय मूल्य के बराबर है। हानि या लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "100/3%",
+    "25% gain",
+    "100/7%",
+    "25% loss"
+   ],
+   "hi": [
+    "100/3%",
+    "25 % लाभ",
+    "100/7%",
+    "25 % हानि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '25% loss' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '25 % हानि' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Pranjal's average earning per month in the first three months of a year was ₹19008. In April, his earning was 50% more than the average earning in the first three months. If his average earning per month for the whole year is ₹99708, then what will be Pranjal's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में प्रांजल की प्रति माह औसत आय ₹19008 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 50% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹99708 है, तो मई से दिसंबर तक प्रांजल की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "138867",
+    "138869",
+    "138870",
+    "138871"
+   ],
+   "hi": [
+    "138867",
+    "138869",
+    "138870",
+    "138871"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '138870' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '138870' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A bank offers 8.8% compound interest per annum calculated on a half-yearly basis. A customer deposits ₹1924 each on 1 January and 1 July of a year. At the end of the year, the amount he would have gained by way of interest is ________. [Give your answer correct to 2 decimal places.]",
+   "hi": "एक बैंक अर्द्ध-वार्षिक आधार पर गणना करके, 8.8% वार्षिक चक्रवृद ब्याज प्रदान करता है। एक ग्राहक किसी वष की 1 जनवरी को ₹1924 और 1 जुलाई को ₹1924 जमा करता है। वष के अंत में, उसे ब्याज के रूप म मिलने वाली राशि ________ है। [उत्तर दशमलव के 2 स्थानों तक दीजिए।]"
+  },
+  "options": {
+   "en": [
+    "₹257.69",
+    "₹247.69",
+    "₹267.87",
+    "₹249.4"
+   ],
+   "hi": [
+    "₹257.69",
+    "₹247.69",
+    "₹267.87",
+    "₹249.4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹257.69' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹257.69' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The population of a village was 130000. It increased by 10% in the first year and increased by 30% in the second year. Its population after two years is _______.",
+   "hi": "एक गाँव की जनसंख्या 130000 थी। पहले वष में इसमें 10% की वृद हुई और दूसरे वष में 30% की वृद हुई। दो वष बाद इसकी जनसंख्या _______ है।"
+  },
+  "options": {
+   "en": [
+    "185900",
+    "182000",
+    "143000",
+    "169000"
+   ],
+   "hi": [
+    "185900",
+    "182000",
+    "143000",
+    "169000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '185900' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '185900' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A man sold an article for ₹630 by first giving a d% discount on its marked price, and then another discount having the same nominal value (in ₹). If the marked price of the article is ₹700, then what is the value of d?",
+   "hi": "एक व्‍यक्ति ने एक वस्तु को इसके अंकित मूल्य पर पहले d% की छूट और फिर उतने ही सममूल्य (₹ में) की एक और छूट देकर ₹630 में बेचा। यदि वस्तु का अंकित मूल्य ₹700 है, तो d का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "5",
+    "9",
+    "7"
+   ],
+   "hi": [
+    "8",
+    "5",
+    "9",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '5' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Atul sold 173 chairs and had a gain equal to the selling price of 73 chairs. What is his profit percentage?",
+   "hi": "अतुल ने 173 कुर्सियाँ बेचीं और उसे 73 कुर्सियों के विक्रय मूल्य के बराबर लाभ प्राप्त हुआ। उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "68%",
+    "83%",
+    "73%",
+    "78%"
+   ],
+   "hi": [
+    "68%",
+    "83%",
+    "73%",
+    "78%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '73%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '73%' सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "20% of a number is more than 20% of 530 by 180. The number is:",
+   "hi": "किसी संख्या का 20%, 530 के 20% से 180 अधिक है। संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1430",
+    "1280",
+    "1530",
+    "1480"
+   ],
+   "hi": [
+    "1430",
+    "1280",
+    "1530",
+    "1480"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '1430' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '1430' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2000 at 6.25% per annum rate of interest for the period from 14 February 2023 to 28 April 2023",
+   "hi": "₹2000 पर 6.25% वार्षिक ब्याज दर पर 14 फरवरी 2023 से 28 अप्रैल 2023 की अवधि के लिए साधारण ब्याज (₹ में) की गणना करें।"
+  },
+  "options": {
+   "en": [
+    "23",
+    "26",
+    "25",
+    "24"
+   ],
+   "hi": [
+    "23",
+    "26",
+    "25",
+    "24"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '25' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '25' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "How many kilogrammes of rice costing ₹70/kg must be mixed with 63 kg of rice costing ₹90/kg so that there may be a gain of 15% by selling the mixture at ₹96.60/kg?",
+   "hi": "₹70/kg कीमत वाले कितने kg चावल को ₹90/kg कीमत वाले 63 kg चावल के साथ मिलाया जाना चाहिए ताकि मिश्रण को ₹96.60/kg पर बेचने पर 15% का लाभ हो सके?"
+  },
+  "options": {
+   "en": [
+    "27",
+    "63",
+    "36",
+    "72"
+   ],
+   "hi": [
+    "27",
+    "63",
+    "36",
+    "72"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '27' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '27' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹50 at 78% discount and a pen marked for ₹100 at 8% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹50 अंकित मूल्य की एक नोटबुक को 78% छूट पर और ₹100 अंकित मूल्य की एक पेन को 8% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "50",
+    "44",
+    "47",
+    "45"
+   ],
+   "hi": [
+    "50",
+    "44",
+    "47",
+    "45"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '47' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '47' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Study the given table and answer the question that follows. The table shows loan disbursed (in ₹ crores) by four banks in different years. Banks/Years 1992, 1993, 1994, 1995, 1996: P 20, 25, 47, 31, 72; Q 28, 35, 20, 43, 39; R 31, 32, 24, 18, 15; S 33, 18, 29, 34, 44; Total 112, 110, 120, 126, 170. What was the percentage increase of disbursement of loans of all banks together from 1994 to 1995?",
+   "hi": "दी गई तालिका का अध्ययन कीजिए और प्रश्न का उत्तर दीजिए। तालिका विभिन्न वर्षों में चार बैंकों द्वारा वितरित ऋण (₹ करोड़ में) दर्शाती है। बैंक/वर्ष 1992, 1993, 1994, 1995, 1996: P 20, 25, 47, 31, 72; Q 28, 35, 20, 43, 39; R 31, 32, 24, 18, 15; S 33, 18, 29, 34, 44; कुल 112, 110, 120, 126, 170। 1994 से 1995 तक सभी बैंकों के कुल ऋण वितरण में प्रतिशत वृद्धि कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "5%",
+    "7%",
+    "10%",
+    "8%"
+   ],
+   "hi": [
+    "5%",
+    "7%",
+    "10%",
+    "8%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '5%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '5%' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 2,
+  "heldOn": "02 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "By selling an article at 3/8 of its actual selling price, Sharad incurs a loss of 19%. If he sells it at 60% of its actual selling price, then the profit percentage is:",
+   "hi": "किसी वस्तु को इसके मूल विक्रय मूल्य के 3/8 पर बेचने पर शरद को 19% की हानि होती है। यदि वह इसे मूल विक्रय मूल्य के 60% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30.6%",
+    "31.9%",
+    "29.6%",
+    "32.3%"
+   ],
+   "hi": [
+    "30.6%",
+    "31.9%",
+    "29.6%",
+    "32.3%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '29.6%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '29.6%' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A vendor claims to sell wheat at a loss of 25%. But he cheats by using weights that weigh 55% less than what is mentioned on them. What is his profit percentage (rounded off to 2 decimal places)?",
+   "hi": "एक विक्रेता 25% हानि पर गेहूँ बेचने का दावा करता है। लेकिन वह ऐसे बाटों का उपयोग करके धोखा देता है जिनका वजन उन पर अंकित वजन से 55% कम है। उसका लाभ प्रतिशत (दशमलव के दो स्थानों तक पूर्णांकित) कितना है?"
+  },
+  "options": {
+   "en": [
+    "66.78",
+    "66.79",
+    "66.66",
+    "66.89"
+   ],
+   "hi": [
+    "66.78",
+    "66.79",
+    "66.66",
+    "66.89"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '66.66' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '66.66' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Manish's average earning per month in the first three months of a year was ₹8784. In April, his earning was 25% more than the average earning in the first three months. If his average earning per month for the whole year is ₹99085, then what will be Manish's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में मनीष की प्रति माह औसत आय ₹8784 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 25% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹99085 है, तो मई से दिसंबर तक मनीष की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "143961",
+    "143958",
+    "143962",
+    "143960"
+   ],
+   "hi": [
+    "143961",
+    "143958",
+    "143962",
+    "143960"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '143961' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '143961' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Komal invested a sum of ₹5000 at 20% per annum compound interest, componded annually. If she received an amount of ₹7200 after n years, the value of n is:",
+   "hi": "कोमल ने वार्षिक रूप से चक्रवृद त, 20% वार्षिक चक्रवृद ब्याज पर ₹5000 की धनराशि का निवेश किया। यदि उसे n वर्षों के बाद ₹7200 की धनराशि प्राप्त हुई हो, तो n का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "1.4",
+    "2.5",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "1.4",
+    "2.5",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The population of a village was 130000. It increased by 10% in the first year and increased by 25% in the second year. Its population after two years is _______.",
+   "hi": "एक गाँव की जनसंख्या 130000 थी। पहले वष में इसमें 10% की वृद हुई और दूसरे वष में 25% की वृद हुई। दो वष बाद इसकी जनसंख्या _______ है।"
+  },
+  "options": {
+   "en": [
+    "162500",
+    "178750",
+    "175500",
+    "143000"
+   ],
+   "hi": [
+    "162500",
+    "178750",
+    "175500",
+    "143000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '178750' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '178750' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹2160 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate in 2 year?",
+   "hi": "एक मूलधन, जब प्रति वष 20% साधारण ब्याज पर निवेश किया जाता है, तो 3 वर्षों के बाद उसका मिश्रधन ₹2160 हो जाता है। 2 वष में समान दर पर समान मूलधन पर साधारण ब्याज (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "540",
+    "1080",
+    "2160",
+    "270"
+   ],
+   "hi": [
+    "540",
+    "1080",
+    "2160",
+    "270"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '540' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '540' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹44 at 25% discount and a pen marked for ₹15 at 80% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹44 अंकित मूल्य की एक नोटबुक को 25% छूट पर और ₹15 अंकित मूल्य की एक पेन को 80% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "23",
+    "25",
+    "21",
+    "20"
+   ],
+   "hi": [
+    "23",
+    "25",
+    "21",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '23' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '23' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Lalit's average earning per month in the first three months of a year was ₹4080. In April, his earning was 75% more than the average earning in the first three months. If his average earning per month for the whole year is ₹66405, then what will be Lalit's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में ललित की प्रति माह औसत आय ₹4080 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 75% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹66405 है, तो मई से दिसंबर तक ललित की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "97185",
+    "97180",
+    "97183",
+    "97184"
+   ],
+   "hi": [
+    "97185",
+    "97180",
+    "97183",
+    "97184"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '97185' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '97185' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shopkeeper sells an item for ₹940.8 after giving two successive discounts of 84% and 44% on its marked price. Had he not given any discount, he would have earned a profit of 25%. What is the cost price (in ₹) of the item?",
+   "hi": "एक दुकानदार किसी वस्तु को उसके अंकित मूल्य पर 84% और 44% की दो क्रमिक छूट देकर ₹940.8 में बेचता है। यदि उसके द्वाारा कोई छूट नहीं दी गई होती, तो वह 25% का लाभ अर्जित करता। वस्तु का क्रय मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8400",
+    "8363",
+    "8404",
+    "8441"
+   ],
+   "hi": [
+    "8400",
+    "8363",
+    "8404",
+    "8441"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '8400' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '8400' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price of fuel decreases by 60%, 30% and 20% in three successive months, but increases by 60% in the fourth month. What is the percentage increase/decrease in the price of fuel in the fourth month as compared to its original price?",
+   "hi": "ईंधन की कीमत क्रमागत तीन महीनों में 60%, 30% और 20% कम की गई है, लेकिन चौथे महीने में 60% वृद की गई है। चौथे महीने में ईंधन की कीमत में उसकी मूल कीमत की तुलना में कितने प्रतिशत की वृद /कमी हुई है?"
+  },
+  "options": {
+   "en": [
+    "Increases by 67.33%",
+    "Decreases by 67.12%",
+    "Decreases by 64.16%",
+    "Increases by 61.74%"
+   ],
+   "hi": [
+    "67.33% की वृद",
+    "67.12% की कमी",
+    "64.16% की कमी",
+    "61.74% की वृद"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, 'Decreases by 64.16%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '64.16% की कमी' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹2880 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate in 2 year?",
+   "hi": "एक मूलधन, जब प्रति वष 20% साधारण ब्याज पर निवेश किया जाता है, तो 3 वर्षों के बाद उसका मिश्रधन ₹2880 हो जाता है। 2 वष में समान दर पर समान मूलधन पर साधारण ब्याज (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "1440",
+    "360",
+    "2880",
+    "720"
+   ],
+   "hi": [
+    "1440",
+    "360",
+    "2880",
+    "720"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '720' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '720' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A number when increased by 50 %', gives 3630. The number is:",
+   "hi": "एक संख्या को 50% बढ़ााने पर, 3630 प्राप्त होता है। यह संख्या __________ है।"
+  },
+  "options": {
+   "en": [
+    "4840",
+    "7260",
+    "2420",
+    "1210"
+   ],
+   "hi": [
+    "4840",
+    "7260",
+    "2420",
+    "1210"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2420' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2420' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If the interest earned during the 2nd year on a certain sum is ₹6787, and the rate of interest is 10% per annum compounded annually, then the sum is:",
+   "hi": "किसी निश्चित धनराशि पर दूसरे वष के लिए अर्जित ब्याज ₹6787 है और ब्याज दर 10% वार्षिक है, जो वार्षिक रूप से चक्रवृद त होती है। धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹62530",
+    "₹62005",
+    "₹60805",
+    "₹61700"
+   ],
+   "hi": [
+    "₹62530",
+    "₹62005",
+    "₹60805",
+    "₹61700"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹61700' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹61700' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹60 at 25% discount and a pen marked for ₹80 at 25% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹60 अंकित मूल्य की एक नोटबुक को 25% छूट पर और ₹80 अंकित मूल्य की एक पेन को 25% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "36",
+    "38",
+    "35",
+    "33"
+   ],
+   "hi": [
+    "36",
+    "38",
+    "35",
+    "33"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '35' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '35' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shopkeeper marks an article at ₹x and offers a discount of 15% on it. He sells it for ₹408 after charging VAT of 25% on the discounted price. What is the value of ₹ x?",
+   "hi": "एक दुकानदार एक वस्तु का मूल्य ₹x अंकित करता है और उस पर 15% की छूट प्रदान करता है। वह छूट वाले मूल्य पर 25% वैट लगाने के बाद उसे ₹408 में बेचता है। ₹x का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹600",
+    "₹384",
+    "₹300",
+    "₹200"
+   ],
+   "hi": [
+    "₹600",
+    "₹384",
+    "₹300",
+    "₹200"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹384' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹384' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The expenditure of Sudha is 200% more than her savings. If her expenditure decreases by 4% and savings increase by 28%, then by what percent does her income increase?",
+   "hi": "सुधा का व्यय उसकी बचत से 200% अधिक है। यदि उसके व्यय में 4% की कमी होती है और बचत में 28% की वृद होती है, तो उसकी आय म कितने प्रतिशत की वृद होती है?"
+  },
+  "options": {
+   "en": [
+    "0.08",
+    "0.07",
+    "0.04",
+    "0.09"
+   ],
+   "hi": [
+    "0.08",
+    "0.07",
+    "0.04",
+    "0.09"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '0.04' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '0.04' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shopkeeper lists the price of a fan at 20% above its cost price and offers a 15% discount on its list price. If he earns a profit of ₹190, then what is the list price (in ₹) of the fan?",
+   "hi": "एक दुकानदार, किसी पंखे पर उसके क्रय मूल्य से 20% अधिक मूल्य अंकित करता है और उस पर 15% की छूट देता है। यदि वह ₹190 का लाभ अर्जित करता है, तो पंखे का अंकित मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11243",
+    "11549",
+    "11400",
+    "11528"
+   ],
+   "hi": [
+    "11243",
+    "11549",
+    "11400",
+    "11528"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '11400' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '11400' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 4,
+  "heldOn": "03 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A bank offers 8.1% compound interest per annum calculated on a half-yearly basis. A customer deposits ₹8445 each on 1 January and 1 July of a year. At the end of the year, the amount he would have gained by way of interest is ________. [Give your answer correct to 2 decimal places.]",
+   "hi": "एक बैंक अर्द्ध-वार्षिक आधार पर गणना करके, 8.1% वार्षिक चक्रवृद ब्याज प्रदान करता है। एक ग्राहक किसी वष की 1 जनवरी को ₹8445 और 1 जुलाई को ₹8445 जमा करता है। वष के अंत में, उसे ब्याज के रूप म मिलने वाली राशि ________ है। [उत्तर दशमलव के 2 स्थानों तक दीजिए।]"
+  },
+  "options": {
+   "en": [
+    "₹1048.4",
+    "₹1069.91",
+    "₹1039.91",
+    "₹1057.26"
+   ],
+   "hi": [
+    "₹1048.4",
+    "₹1069.91",
+    "₹1039.91",
+    "₹1057.26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹1039.91' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹1039.91' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The marked price of an article is ₹492. The shopkeeper offers a discount of 39% on the purchase of the article. Thereby, he makes a profit of 22%. The cost price of the article is:",
+   "hi": "एक वस्तु का अंकित मूल्य ₹492 है। दुकानदार वस्तु की खरीद पर 39% की छूट देता है। जिससे उसे 22% का लाभ होता है। वस्तु का क्रय मूल्य कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹220",
+    "₹247",
+    "₹259",
+    "₹246"
+   ],
+   "hi": [
+    "₹220",
+    "₹247",
+    "₹259",
+    "₹246"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹246' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹246' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A bank offers 9.4% compound interest per annum calculated on a half-yearly basis. A customer deposits ₹8716 each on 1 January and 1 July of a year. At the end of the year, the amount he would have gained by way of interest is ________. [Give your answer correct to 2 decimal places.]",
+   "hi": "एक बैंक अर्द्ध-वार्षिक आधार पर गणना करके, 9.4% वार्षिक चक्रवृद ब्याज प्रदान करता है। एक ग्राहक किसी वष की 1 जनवरी को ₹8716 और 1 जुलाई को ₹8716 जमा करता है। वष के अंत में, उसे ब्याज के रूप म मिलने वाली राशि ________ है। [उत्तर दशमलव के 2 स्थानों तक दीजिए।]"
+  },
+  "options": {
+   "en": [
+    "₹1256.82",
+    "₹1228.2",
+    "₹1238.89",
+    "₹1248.2"
+   ],
+   "hi": [
+    "₹1256.82",
+    "₹1228.2",
+    "₹1238.89",
+    "₹1248.2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹1248.2' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹1248.2' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The expenditure of Sudha is 200% more than her savings. If her expenditure decreases by 6% and savings increase by 26%, then by what percent does her income increase?",
+   "hi": "सुधा का व्यय उसकी बचत से 200% अधिक है। यदि उसके व्यय में 6% की कमी होती है और बचत में 26% की वृद होती है, तो उसकी आय म कितने प्रतिशत की वृद होती है?"
+  },
+  "options": {
+   "en": [
+    "0.07",
+    "0.02",
+    "0.05",
+    "0.06"
+   ],
+   "hi": [
+    "0.07",
+    "0.02",
+    "0.05",
+    "0.06"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '0.02' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '0.02' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹28 at 25% discount and a pen marked for ₹75 at 16% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹28 अंकित मूल्य की एक नोटबुक को 25% छूट पर और ₹75 अंकित मूल्य की एक पेन को 16% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "19",
+    "21",
+    "18",
+    "17"
+   ],
+   "hi": [
+    "19",
+    "21",
+    "18",
+    "17"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '19' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '19' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A dishonest vendor claims that he is selling goods at their cost price. But he is weighing 652 grams for 1000 grams. What is his profit percentage (rounded off to 2 decimal places)?",
+   "hi": "एक बेईमान विक्रेता का दावा है कि वह सामानों को उनके क्रय मूल्य पर बेच रहा है। लेकिन वह 1000 ग्राम की जगह 652 ग्राम वजन तौल रहा है। उसका लाभ प्रतिशत (दो दशमलव स्थानों तक पूर्णांकित) क्या है?"
+  },
+  "options": {
+   "en": [
+    "53.46",
+    "53.37",
+    "56.69",
+    "51.75"
+   ],
+   "hi": [
+    "53.46",
+    "53.37",
+    "56.69",
+    "51.75"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '53.37' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '53.37' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2000 at 6.25% per annum rate of interest for the period from 11 February 2023 to 25 April 2023",
+   "hi": "₹2000 पर 6.25% वार्षिक ब्याज दर पर 11 फरवरी 2023 से 25 अप्रैल 2023 की अवधि के लिए साधारण ब्याज (₹ में) की गणना करें।"
+  },
+  "options": {
+   "en": [
+    "26",
+    "25",
+    "24",
+    "23"
+   ],
+   "hi": [
+    "26",
+    "25",
+    "24",
+    "23"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '25' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '25' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A number when increased by 50 %', gives 3960. The number is:",
+   "hi": "एक संख्या को 50% बढ़ााने पर, 3960 प्राप्त होता है। यह संख्या __________ है।"
+  },
+  "options": {
+   "en": [
+    "2640",
+    "5280",
+    "7920",
+    "1320"
+   ],
+   "hi": [
+    "2640",
+    "5280",
+    "7920",
+    "1320"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2640' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2640' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Nidhi invested a sum of ₹9600 at 15% per annum compound interest, componded annually. If she received an amount of ₹12696 after n years, the value of n is:",
+   "hi": "निधि ने वार्षिक रूप से चक्रवृद त, 15% वार्षिक चक्रवृद ब्याज पर ₹9600 की धनराशि का निवेश किया। यदि उसे n वर्षों के बाद ₹12696 की धनराशि प्राप्त हुई हो, तो n का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "2",
+    "2.5"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "2",
+    "2.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The selling price of 50 books is equal to the cost price of 21 books. Find the loss or gain percentage.",
+   "hi": "50 पुस्तकों का विक्रय मूल्य 21 पुस्तकों के क्रय मूल्य के बराबर है। हानि या लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "100/29% gain",
+    "58% loss",
+    "100/29% loss",
+    "58% gain"
+   ],
+   "hi": [
+    "100/29% लाभ",
+    "58% हानि",
+    "100/29% हानि",
+    "58% लाभ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '58% loss' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '58% हानि' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 6,
+  "heldOn": "03 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹2160 after 4 years. What is the simple interest (in ₹) on the same sum at the same rate in 2 year?",
+   "hi": "एक मूलधन, जब प्रति वष 20% साधारण ब्याज पर निवेश किया जाता है, तो 4 वर्षों के बाद उसका मिश्रधन ₹2160 हो जाता है। 2 वष में समान दर पर समान मूलधन पर साधारण ब्याज (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "240",
+    "1920",
+    "960",
+    "480"
+   ],
+   "hi": [
+    "240",
+    "1920",
+    "960",
+    "480"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '480' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '480' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 6,
+  "heldOn": "03 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If 25% of a number is added to 72, then the result is the same number. 60% of the same number is:",
+   "hi": "यदि किसी संख्या के 25% को 72 में जोड़ाा जाता है, तो परिणामस्वरूप समान संख्या प्राप्त होती है। उस संख्या का 60% ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "77.6",
+    "57.6",
+    "27.6",
+    "87.6"
+   ],
+   "hi": [
+    "77.6",
+    "57.6",
+    "27.6",
+    "87.6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '57.6' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '57.6' सही है।"
+  }
+ }
+]
