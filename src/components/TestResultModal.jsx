@@ -1636,6 +1636,11 @@ export default function TestResultModal({
 
                     {/* Result Badge + Report Error Button */}
                     <div className="flex items-center gap-2">
+                      {activeReviewQ._replacement && (
+                        <span className="px-3 py-1 rounded-[8px] bg-[#FFF3EC] border border-[#F5C6A8] text-[#B34700] text-xs font-bold" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
+                          Practice Replacement
+                        </span>
+                      )}
                       {isCorrect ? (
                         <span className="px-3 py-1 rounded-[8px] bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-xs font-bold flex items-center gap-1.5">
                           <Check className="w-3.5 h-3.5 font-bold" />
@@ -1683,6 +1688,7 @@ export default function TestResultModal({
                     <QuestionContentRenderer
                       text={activeReviewQ.question[reviewLang] || activeReviewQ.question['en']}
                       image={getQuestionImage(activeReviewQ, reviewLang)}
+                      imageCaption={activeReviewQ._replacement ? 'Practice question figure — tap to zoom' : undefined}
                       className="text-[15px] sm:text-base text-[#1C2733] leading-relaxed"
                     />
                   </div>

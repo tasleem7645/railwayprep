@@ -1,0 +1,2558 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "RF coil parasitic capacitance",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "While winding an RF coil for high-frequency applications, what is an important consideration to minimise the effect of parasitic capacitance between turns?",
+   "hi": "उच्च आवृत्ति के अनुप्रयोग के लिए RF कुंडली को वाइंडिंग करते समय, फेरों के बीच पराश्रयी धारिता के प्रभाव को न्यूनतम करने के लिए क्या महत्वपूर्ण विचार है?"
+  },
+  "options": {
+   "en": [
+    "Increase the coil diameter to reduce turn-to-turn capacitance",
+    "Use wire with insulated coating to separate the turns",
+    "Use thick wire to reduce the surface area of the coil",
+    "Increase the number of turns to improve coil performance"
+   ],
+   "hi": [
+    "टर्न-टू-टर्न धारिता कम करने के लिए कुंडली का व्यास बढ़ाएँ",
+    "फेरों को अलग करने के लिए विद्युत-रोधी लेपन युक्त तार का उपयोग करें",
+    "कुंडली के पृष्ठीय क्षेत्रफल को कम करने के लिए मोटे तार का उपयोग करें",
+    "कुंडली के निष्पादन को बेहतर बनाने के लिए फेरों की संख्या बढ़ाएँ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "RF coil parasitic capacitance",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "Insulated-coated wire separates turns and minimises parasitic turn-to-turn capacitance in RF coils.",
+   "hi": "विद्युत-रोधी लेपन युक्त तार फेरों को अलग कर RF कुंडली में पराश्रयी टर्न-टू-टर्न धारिता न्यूनतम करता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Precision approach radar",
+  "chapter": "Antennas & Transmission",
+  "question": {
+   "en": "In a Precision Approach Radar (PAR) system, what is the significance of the azimuth and elevation channels?",
+   "hi": "प्रिसिजन अप्रोच रडार (PAR) प्रणाली में, दिगंश और उन्नयन चैनलों का क्या महत्व है?"
+  },
+  "options": {
+   "en": [
+    "The azimuth channel measures the aircraft's lateral position, and the elevation channel measures vertical position relative to the runway.",
+    "The azimuth channel provides data about aircraft airspeed, and the elevation channel measures descent rate.",
+    "The azimuth and elevation channels are used only for weather detection, not aircraft navigation.",
+    "The azimuth channel measures vertical position, and the elevation channel measures horizontal position relative to the runway."
+   ],
+   "hi": [
+    "दिगंश चैनल विमान की पार्श्व स्थिति को मापता है, और उन्नयन चैनल रनवे के सापेक्ष ऊर्ध्वाधर स्थिति को मापता है।",
+    "दिगंश चैनल विमान की वायुगति के बारे में डेटा प्रदान करता है, तथा उन्नयन चैनल अवरोहण दर को मापता है।",
+    "दिगंश और उन्नयन चैनलों का उपयोग केवल मौसम का पता लगाने के लिए किया जाता है, न कि विमान नेविगेशन के लिए।",
+    "दिगंश चैनल विमान की ऊर्ध्वाधर स्थिति को मापता है, और उन्नयन चैनल रनवे के सापेक्ष विमान की क्षैतिज स्थिति को मापता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Precision approach radar",
+   "keyConcept": "Antennas & Transmission • Mechanic Radio & TV",
+   "en": "In PAR, azimuth channel measures lateral position and elevation channel measures vertical position relative to runway.",
+   "hi": "PAR में दिगंश चैनल पार्श्व स्थिति और उन्नयन चैनल रनवे के सापेक्ष ऊर्ध्वाधर स्थिति मापता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Road test authorisation",
+  "chapter": "Safety",
+  "question": {
+   "en": "Who is authorised to conduct road tests on workshop vehicles?",
+   "hi": "कार्यशाला वाहनों पर सड़क परीक्षण कराने के लिए कौन अधिकृत होता है?"
+  },
+  "options": {
+   "en": [
+    "Only trained and certified personnel",
+    "Visitors to the workshop",
+    "Any employee",
+    "The company accountant"
+   ],
+   "hi": [
+    "केवल प्रशिक्षित एवं प्रमाणित कार्मिक",
+    "कार्यशाला में आए विजिटर",
+    "कोई भी कर्मचारी",
+    "कंपनी लेखाकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Road test authorisation",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Only trained and certified personnel are authorised for workshop vehicle road tests.",
+   "hi": "केवल प्रशिक्षित एवं प्रमाणित कार्मिक कार्यशाला वाहनों का सड़क परीक्षण कर सकते हैं।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Unknown voltage measurement",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Why should the highest voltage range be selected first when measuring an unknown voltage?",
+   "hi": "अज्ञात वोल्टता को मापते समय सबसे उच्चतम वोल्टता परास का चयन पहले क्यों किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "To save the battery power",
+    "To increase the measurement accuracy",
+    "To improve the response time of the display",
+    "To protect the multimeter from damage"
+   ],
+   "hi": [
+    "बैटरी पावर बचाने के लिए",
+    "माप की सटीकता बढ़ाने के लिए",
+    "डिस्प्ले के अनुक्रिया काल को बेहतर बनाने के लिए",
+    "मल्टीमीटर को क्षति से बचाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Unknown voltage measurement",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Selecting the highest range first protects the multimeter from damage.",
+   "hi": "सबसे उच्च परास पहले चुनने से मल्टीमीटर क्षति से बचता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "GPRS SGSN",
+  "chapter": "Antennas & Transmission",
+  "question": {
+   "en": "In the GPRS system, which component is responsible for routing data packets to the correct mobile station?",
+   "hi": "GPRS सिस्टम में, निम्नलिखित में से कौन-सा घटक डेटा पैकेट को सही मोबाइल स्टेशन पर रूट करने के लिए उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "Mobile Station (MS)",
+    "Base Station Subsystem (BSS)",
+    "Gateway GPRS Support Node (GGSN)",
+    "Serving GPRS Support Node (SGSN)"
+   ],
+   "hi": [
+    "मोबाइल स्टेशन (MS)",
+    "बेस स्टेशन सबसिस्टम (BSS)",
+    "गेटवे GPRS सपोर्ट नोड (GGSN)",
+    "सर्विंग GPRS सपोर्ट नोड (SGSN)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "GPRS SGSN",
+   "keyConcept": "Antennas & Transmission • Mechanic Radio & TV",
+   "en": "The Serving GPRS Support Node (SGSN) routes data packets to the correct mobile station.",
+   "hi": "सर्विंग GPRS सपोर्ट नोड (SGSN) डेटा पैकेट सही मोबाइल स्टेशन पर रूट करता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Measuring current",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What is the correct way to connect a multimeter when measuring current in a circuit?",
+   "hi": "परिपथ में धारा मापते समय मल्टीमीटर को जोड़ने का सही तरीका क्या है?"
+  },
+  "options": {
+   "en": [
+    "In series with the circuit",
+    "Across the power supply terminals",
+    "Across a resistor",
+    "In parallel with the circuit"
+   ],
+   "hi": [
+    "परिपथ के साथ श्रेणीक्रम में",
+    "विद्युत आपूर्ति टर्मिनलों में",
+    "प्रतिरोधक में",
+    "परिपथ के साथ समांतर क्रम में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measuring current",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "A multimeter measuring current is connected in series with the circuit.",
+   "hi": "धारा मापता मल्टीमीटर परिपथ के साथ श्रेणीक्रम में जोड़ा जाता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "OR gate property",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which of the following is the main property of the OR gate?",
+   "hi": "निम्नलिखित में से कौन-सा, OR गेट का मुख्य गुणधर्म है?"
+  },
+  "options": {
+   "en": [
+    "It produces a high output only when all inputs are low.",
+    "It produces a low output only when all inputs are high.",
+    "It produces a high output when at least one input is high.",
+    "It produces a low output when at least one input is low."
+   ],
+   "hi": [
+    "यह उच्च आउटपुट तभी उत्पन्न करता है, जब सभी इनपुट निम्न होते हैं।",
+    "यह निम्न आउटपुट केवल तभी उत्पन्न करता है, जब सभी इनपुट उच्च होते हैं।",
+    "यह उच्च आउटपुट तभी उत्पन्न करता है, जब कम से कम एक इनपुट उच्च होता है।",
+    "यह निम्न आउटपुट तभी उत्पन्न करता है, जब कम से कम एक इनपुट निम्न होता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "OR gate property",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "OR gate output is high when at least one input is high.",
+   "hi": "कम से कम एक इनपुट उच्च होने पर OR गेट आउटपुट उच्च होता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transistor switch advantage",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What is the advantage of using a transistor as a switch in a digital circuit?",
+   "hi": "डिजिटल सर्किट में ट्रांजिस्टर को स्विच के रूप में उपयोग करने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "High voltage gain",
+    "High current gain",
+    "Low sensitivity",
+    "High switching speed"
+   ],
+   "hi": [
+    "उच्च वोल्टता लब्धि",
+    "उच्च धारा लब्धि",
+    "निम्न सुग्राहिता",
+    "उच्च स्विचिंग चाल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor switch advantage",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Transistor switches give high switching speed in digital circuits.",
+   "hi": "ट्रांजिस्टर स्विच डिजिटल परिपथों में उच्च स्विचिंग चाल देता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Calibration method",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following is a common calibration method for electrical measuring instruments?",
+   "hi": "विद्युत माप उपकरणों के लिए निम्नलिखित में से कौन-सी एक सामान्य अंशांकन विधि है?"
+  },
+  "options": {
+   "en": [
+    "Approximation method",
+    "Estimation method",
+    "Null method",
+    "Guesswork method"
+   ],
+   "hi": [
+    "सन्निकटन विधि",
+    "प्राक्कलन विधि",
+    "शून्य विधि",
+    "अनुमान विधि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calibration method",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "The null method is a common calibration method for electrical instruments.",
+   "hi": "शून्य विधि विद्युत माप उपकरणों की सामान्य अंशांकन विधि है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "JK flip-flop toggle",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What happens when both the J and K inputs of a JK Flip- Flop are HIGH (1)?",
+   "hi": "जब JK फ्लिप-फ्लॉप के J और K, दोनों इनपुट HIGH (1) होते हैं, तब क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "The output toggles.",
+    "The output is set to 1.",
+    "The output is reset to 0.",
+    "The output remains the same."
+   ],
+   "hi": [
+    "आउटपुट टॉगल करता है।",
+    "आउटपुट 1 पर सेट हो जाता है।",
+    "आउटपुट 0 पर रीसेट हो जाता है।",
+    "आउटपुट समान बना रहता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "JK flip-flop toggle",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "With J = K = 1, the JK flip-flop output toggles.",
+   "hi": "J = K = 1 पर JK फ्लिप-फ्लॉप आउटपुट टॉगल करता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Types of lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the descriptions with the types of lines. A. A line neither parallel nor perpendicular to a horizontal plane. B. A line perpendicular to horizontal lines. C. A line that changes direction continuously. D. A line parallel to a horizontal plane. Types: 1. Horizontal line, 2. Vertical line, 3. Inclined line, 4. Curved line.",
+   "hi": "विवरणों का रेखा प्रकारों से मिलान कीजिए। A. वह रेखा जो न क्षैतिज तल के समानांतर है न लंबवत। B. वह रेखा जो क्षैतिज रेखाओं के लंबवत है। C. वह रेखा जो निरंतर दिशा बदलती है। D. वह रेखा जो क्षैतिज तल के समानांतर है। प्रकार: 1. क्षैतिज रेखा, 2. ऊर्ध्वाधर रेखा, 3. आनत रेखा, 4. वक्रित रेखा।"
+  },
+  "options": {
+   "en": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ],
+   "hi": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Types of lines",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "Inclined line is neither parallel nor perpendicular; vertical is perpendicular to horizontal; curved changes direction; horizontal is parallel to horizontal plane.",
+   "hi": "आनत रेखा न समानांतर न लंबवत होती है; ऊर्ध्वाधर क्षैतिज के लंबवत; वक्रित दिशा बदलती है; क्षैतिज तल के समानांतर होती है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "TV sound power amplifier",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "In power amplifiers used in the sound system of a television receiver, _____ and _____ are its important parameters.",
+   "hi": "टेलीविज़न रिसीवर के साउंड सिस्टम में उपयोग किए जाने वाले पावर एम्पलीफायरों में _____ और _____ इसके महत्वपूर्ण पैरामीटर हैं।"
+  },
+  "options": {
+   "en": [
+    "Voltage gain; leakage current",
+    "DC clamping; DC current gain",
+    "Power efficiency; figure of merit",
+    "Heat transfer; DC gain"
+   ],
+   "hi": [
+    "वोल्टता लब्धि ; क्षरण धारा",
+    "DC क्लैम्पिंग; DC धारा लब्धि",
+    "पावर दक्षता; दक्षतांक",
+    "ऊष्मा अंतरण; DC लब्धि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "TV sound power amplifier",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "Power efficiency and figure of merit are important parameters of TV sound power amplifiers.",
+   "hi": "पावर दक्षता और दक्षतांक TV ध्वनि पावर एम्पलीफायर के महत्वपूर्ण पैरामीटर हैं।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Caution sign colour",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following colours is commonly used for caution signs?",
+   "hi": "निम्नलिखित में से कौन-सा रंग, सामान्यतः सावधानी संकेतों के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Blue",
+    "Yellow",
+    "Red",
+    "Green"
+   ],
+   "hi": [
+    "नीला",
+    "पीला",
+    "लाल",
+    "हरा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Caution sign colour",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Yellow is commonly used for caution signs.",
+   "hi": "सावधानी संकेतों हेतु सामान्यतः पीला रंग उपयोग होता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Receiver blocks",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "Identify the block that is NOT a part of the radio receiver.",
+   "hi": "उस ब्लॉक की पहचान कीजिए जो रेडियो रिसीवर का भाग नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Local oscillator",
+    "RF amplifier",
+    "All-pass filter",
+    "AGC"
+   ],
+   "hi": [
+    "स्थानीय दोलित्र",
+    "RF एम्पलीफायर",
+    "ऑल-पास फ़िल्टर",
+    "AGC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Receiver blocks",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "Local oscillator, RF amplifier and AGC are receiver blocks; all-pass filter is not.",
+   "hi": "स्थानीय दोलित्र, RF एम्पलीफायर और AGC रिसीवर ब्लॉक हैं; ऑल-पास फ़िल्टर नहीं है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transistor amplifier maintenance",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "Which of the following is an important factor to consider while doing periodic maintenance on a transistor amplifier circuit?",
+   "hi": "ट्रांजिस्टर प्रवर्धक परिपथ पर आवधिक अनुरक्षण करते समय निम्नलिखित में से कौन-सा एक महत्वपूर्ण कारक विचारणीय है?"
+  },
+  "options": {
+   "en": [
+    "Stability of the biasing network",
+    "Physical appearance of the circuit board",
+    "Power rating of the transistor",
+    "Colour of the transistor casing"
+   ],
+   "hi": [
+    "अभिनतीकरण नेटवर्क का स्थायित्व",
+    "परिपथ पट्ट का भौतिक स्वरूप",
+    "ट्रांजिस्टर का शक्ति सीमांक",
+    "ट्रांजिस्टर आवरण का रंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transistor amplifier maintenance",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "Biasing network stability is an important factor in periodic maintenance of transistor amplifiers.",
+   "hi": "ट्रांजिस्टर प्रवर्धक अनुरक्षण में अभिनतीकरण नेटवर्क का स्थायित्व महत्वपूर्ण कारक है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "SI unit of temperature",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of temperature is/are _____.",
+   "hi": "ताप का SI मात्रक _____ है/हैं।"
+  },
+  "options": {
+   "en": [
+    "both kelvin and celsius",
+    "celsius",
+    "kelvin",
+    "fahrenheit"
+   ],
+   "hi": [
+    "केल्विन और सेल्सियस दोनों",
+    "सेल्सियस",
+    "केल्विन",
+    "फारेनहाइट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of temperature",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "The SI unit of temperature is kelvin.",
+   "hi": "ताप का SI मात्रक केल्विन है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Boolean implementation",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which of the following is the correct implementation of the Boolean equation F = (A⋅B) + (C⋅D) using only AND and OR gates?",
+   "hi": "निम्नलिखित में से कौन-सा, बूलीय समीकरण F = (A⋅B) + (C⋅D) का सही क्रियान्वयन है, जिसमें केवल AND और OR गेट का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "One AND gate and two OR gates",
+    "Two OR gates followed by one AND gate",
+    "Two AND gates followed by one OR gate",
+    "One AND gate followed by one OR gate"
+   ],
+   "hi": [
+    "एक AND गेट और दो OR गेट",
+    "दो OR गेट के बाद एक AND गेट",
+    "दो AND गेट के बाद एक OR गेट",
+    "एक AND गेट के बाद एक OR गेट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Boolean implementation",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "F = AB + CD needs two AND gates followed by one OR gate.",
+   "hi": "F = AB + CD हेतु दो AND गेट के बाद एक OR गेट चाहिए।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Relay driver transistor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What is the purpose of using a transistor in a relay driver circuit?",
+   "hi": "रिले ड्राइवर सर्किट में ट्रांजिस्टर का उपयोग करने का उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To filter out noise",
+    "To amplify the input signal",
+    "To switch on the relay coil",
+    "To provide high input impedance in ON state"
+   ],
+   "hi": [
+    "रव को फ़िल्टर करना",
+    "इनपुट सिग्नल को बढ़ाना",
+    "रिले कॉइल को चालू करना",
+    "ON अवस्था में उच्च इनपुट प्रतिबाधा प्रदान करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Relay driver transistor",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "The transistor switches on the relay coil in a relay driver circuit.",
+   "hi": "रिले ड्राइवर परिपथ में ट्रांजिस्टर रिले कॉइल को चालू करता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "GSM band Europe",
+  "chapter": "Antennas & Transmission",
+  "question": {
+   "en": "Which frequency band is commonly used for GSM mobile communication in Europe?",
+   "hi": "GSM मोबाइल संचार के लिए यूरोप में आमतौर पर किस आवृत्ति बैंड का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "900 MHz",
+    "800 MHz",
+    "3600 MHz",
+    "2100 MHz"
+   ],
+   "hi": [
+    "900 MHz",
+    "800 MHz",
+    "3600 MHz",
+    "2100 MHz"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "GSM band Europe",
+   "keyConcept": "Antennas & Transmission • Mechanic Radio & TV",
+   "en": "GSM in Europe commonly uses the 900 MHz band.",
+   "hi": "यूरोप में GSM सामान्यतः 900 MHz बैंड उपयोग करता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Frequency counter limitation",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What is the primary disadvantage of using a digital frequency counter in high-frequency measurements?",
+   "hi": "उच्च आवृत्ति माप में डिजिटल आवृत्ति गणित्र के उपयोग करने का प्राथमिक नुकसान क्या है?"
+  },
+  "options": {
+   "en": [
+    "Increased power consumption",
+    "Inability to measure AC voltages",
+    "Limited resolution at very high frequencies due to counting limitations",
+    "High sensitivity to temperature variations"
+   ],
+   "hi": [
+    "विद्युत खपत में वृद्धि",
+    "AC वोल्टता मापने में असमर्थता",
+    "गणन प्रतिबंधों के कारण अत्यधिक उच्च आवृत्तियों पर सीमित रिज़ॉल्यूशन",
+    "तापमान परिवर्तन के प्रति उच्च सुग्राहिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Frequency counter limitation",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Counting limitations give limited resolution at very high frequencies.",
+   "hi": "गणन प्रतिबंधों से अत्यधिक उच्च आवृत्तियों पर रिज़ॉल्यूशन सीमित रहता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "NAND logic",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "In a logic circuit, two inputs A and B are applied to an AND gate, and the output of the AND gate is connected to the input of a NOT gate. If the inputs A and B are both at logic 0, what will be the output of the entire circuit?",
+   "hi": "एक तर्क परिपथ में, दो इनपुट A और B AND गेट पर लगाए जाते हैं और AND गेट का आउटपुट NOT गेट के इनपुट से जोड़ा जाता है। यदि A और B दोनों तर्क 0 पर हैं, तो पूरे परिपथ का आउटपुट कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "NAND logic",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "AND of 0,0 is 0; NOT of 0 is 1.",
+   "hi": "0,0 का AND 0 होता है; 0 का NOT 1 होता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Web chisel",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following types of chisels is used for separating metals after chain drilling?",
+   "hi": "चेन ड्रिलिंग के बाद धातुओं को अलग करने के लिए, निम्नलिखित में से किस प्रकार की छेनी का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Cross-cut chisel",
+    "Flat chisel",
+    "Web chisel",
+    "Diamond point chisel"
+   ],
+   "hi": [
+    "क्रॉस-कट छेनी",
+    "चपटी छेनी",
+    "वेब छेनी",
+    "हीरक अणि छेनी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Web chisel",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "A web chisel separates metals after chain drilling.",
+   "hi": "वेब छेनी चेन ड्रिलिंग के बाद धातुओं को अलग करती है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Cube lateral area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the lateral surface area of a cube with side length 5 cm.",
+   "hi": "5 cm भुजा लंबाई वाले घन का पार्श्व पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ],
+   "hi": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cube lateral area",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Lateral surface area = 4a² = 4×25 = 100 cm².",
+   "hi": "पार्श्व पृष्ठीय क्षेत्रफल = 4a² = 4×25 = 100 cm² होता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Pulse compression",
+  "chapter": "Antennas & Transmission",
+  "question": {
+   "en": "In radar systems, which method is mainly used to improve detection range by reducing noise interference?",
+   "hi": "रेडार प्रणालियों में, रव व्यतिकरण को कम करके डिटेक्शन रेंज में सुधार करने के लिए निम्नलिखित में से कौन-सी विधि मुख्य रूप से उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Amplitude Modulation",
+    "Frequency Modulation",
+    "Time Division Multiplexing",
+    "Pulse Compression"
+   ],
+   "hi": [
+    "आयाम मॉडुलन",
+    "आवृत्ति मॉडुलन",
+    "काल विभाजन बहुसंकेतन",
+    "स्पंद संपीडन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pulse compression",
+   "keyConcept": "Antennas & Transmission • Mechanic Radio & TV",
+   "en": "Pulse compression improves radar detection range by reducing noise interference effect.",
+   "hi": "स्पंद संपीडन रव व्यतिकरण घटाकर रडार डिटेक्शन रेंज सुधारता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Road safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "When passing stationary vehicles, keep a watch on ___________ who may come out suddenly from the front of the stationary vehicle. While overtaking, it should be done on the __________ side. Always keep a good _________________ between your vehicle and others.",
+   "hi": "खड़े वाहनों को पार (पास) करते समय, __________ नज़र रखें जो खड़े वाहन के सामने से अचानक निकल सकते हैं। ओवरटेक करते समय, इसे सदैव _________ ओर से करना चाहिए। अपने वाहन और अन्यों के बीच सदैव उचित (पर्याप्त) _________ बनाए रखें।"
+  },
+  "options": {
+   "en": [
+    "cyclists; left; interval",
+    "vehicles; right; gap",
+    "drivers; left; space",
+    "pedestrians; right; distance"
+   ],
+   "hi": [
+    "साइकिल चालक; बाईं; अंतराल",
+    "वाहन; दाईं; अंतर",
+    "चालक; बाईं; स्थान",
+    "पैदल यात्रियों; दाईं; दूरी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Road safety",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Watch for pedestrians near stationary vehicles, overtake from the right and keep good distance.",
+   "hi": "खड़े वाहनों के पास पैदल यात्रियों पर नज़र रखें, दाईं ओर से ओवरटेक करें और उचित दूरी बनाए रखें।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "RF coil turns",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "What is the effect of using too many turns while winding an RF coil for a specific frequency?",
+   "hi": "किसी विशिष्ट आवृत्ति के लिए RF कॉइल को वाइंडिंग करते समय बहुत अधिक टर्न का उपयोग करने का क्या प्रभाव होता है?"
+  },
+  "options": {
+   "en": [
+    "Increase in Q factor and bandwidth",
+    "Better matching between coil and circuit",
+    "Decrease in inductance and frequency response",
+    "Increase in inductance and possible detuning of the circuit"
+   ],
+   "hi": [
+    "Q फैक्टर और बैंडविड्थ में वृद्धि",
+    "कुंडली और परिपथ के बीच बेहतर मिलान",
+    "प्रेरकत्व और आवृत्ति अनुक्रिया में कमी",
+    "प्रेरकत्व में वृद्धि और परिपथ का संभावित विस्वरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "RF coil turns",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "Too many turns increase inductance and may detune the circuit from the desired frequency.",
+   "hi": "बहुत अधिक टर्न प्रेरकत्व बढ़ाकर परिपथ को वांछित आवृत्ति से विस्वरित कर सकते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Half adder outputs",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What are the two main outputs of a half adder?",
+   "hi": "हाफ एडर के दो मुख्य आउटपुट क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "Sum and Carry",
+    "Carry and Borrow",
+    "Sum and Difference",
+    "Sum and Quotient"
+   ],
+   "hi": [
+    "योग और कैरी",
+    "कैरी और बॉरो",
+    "योग और अंतर",
+    "योग और भागफल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Half adder outputs",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "Half adder outputs are Sum and Carry.",
+   "hi": "हाफ एडर के आउटपुट योग और कैरी होते हैं।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Scriber use",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following statements is NOT correct for using scribers?",
+   "hi": "स्क्राइबर के उपयोग के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Scriber points are very sharp, so they are to be handled very carefully.",
+    "While scribing lines, the scriber is used like a pencil.",
+    "Do not put the scriber in your pocket.",
+    "Place a cork on the point when in use to prevent accidents."
+   ],
+   "hi": [
+    "स्क्राइबर की नोक बहुत तेज़ होती हैं, इसलिए उन्हें बहुत सावधानी से हैंडल करना चाहिए।",
+    "रेखाएँ खींचते (कुरेदते) समय, स्क्राइबर का उपयोग पेंसिल की तरह किया जाता है।",
+    "स्क्राइबर को अपनी जेब में न रखें।",
+    "दुर्घटनाओं को रोकने के लिए उपयोग करते समय नोक पर कॉर्क लगाएँ।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Scriber use",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Cork is placed on the scriber point when not in use, not when in use.",
+   "hi": "कॉर्क स्क्राइबर नोक पर उपयोग न होने पर लगाया जाता है, उपयोग के समय नहीं।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Rectangle construction",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following information is necessary to construct a rectangle?",
+   "hi": "आयत की रचना करने के लिए निम्नलिखित में से कौन-सी जानकारी आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Length of two adjacent sides",
+    "Length of one side and the area of the rectangle",
+    "Only the length of one side",
+    "Only the length of the diagonal"
+   ],
+   "hi": [
+    "दो आसन्न भुजाओं की लंबाई",
+    "एक भुजा की लंबाई और आयत का क्षेत्रफल",
+    "केवल एक भुजा की लंबाई",
+    "केवल विकर्ण की लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Rectangle construction",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "Length of two adjacent sides is necessary to construct a rectangle.",
+   "hi": "आयत रचना हेतु दो आसन्न भुजाओं की लंबाई आवश्यक है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "P-type semiconductor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which type of semiconductor has an excess of holes?",
+   "hi": "किस प्रकार के अर्धचालक में होल की अधिकता होती है?"
+  },
+  "options": {
+   "en": [
+    "p-type semiconductor",
+    "n-type semiconductor",
+    "Intrinsic semiconductor",
+    "Pure conductor"
+   ],
+   "hi": [
+    "p-प्रकार अर्धचालक",
+    "n-प्रकार अर्धचालक",
+    "नैज अर्धचालक",
+    "शुद्ध चालक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "P-type semiconductor",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "P-type semiconductor has an excess of holes.",
+   "hi": "p-प्रकार अर्धचालक में होल की अधिकता होती है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Hybrid TV receiver IC",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "The IC used in a hybrid television receiver ___________________.",
+   "hi": "हाइब्रिड टेलीविजन रिसीवर में प्रयुक्त आईसी (IC) ___________________।"
+  },
+  "options": {
+   "en": [
+    "is capable of performing all functions, i.e. sound IF limiter-amplifier, FM detector and audio pre-amplifier",
+    "is capable of performing only the FM detector function",
+    "is capable of performing only the sound IF limiter-amplifier function",
+    "is capable of performing only the audio pre-amplifier function"
+   ],
+   "hi": [
+    "सभी कार्य, अर्थात ध्वनि IF सीमक-एम्पलीफायर, FM संसूचक और ऑडियो पूर्व-एम्पलीफायर के कार्य, करने में सक्षम है",
+    "केवल FM संसूचक का कार्य करने में सक्षम है",
+    "केवल ध्वनि IF सीमक-एम्पलीफायर का कार्य करने में सक्षम है",
+    "केवल ऑडियो पूर्व-एम्पलीफायर का कार्य करने में सक्षम है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Hybrid TV receiver IC",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "The IC can perform sound IF limiter-amplifier, FM detector and audio pre-amplifier functions.",
+   "hi": "IC ध्वनि IF सीमक-एम्पलीफायर, FM संसूचक और ऑडियो पूर्व-एम्पलीफायर कार्य कर सकती है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Base current effect",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "What is the effect of increasing the base current on the collector current in a transistor amplifier?",
+   "hi": "ट्रांजिस्टर एम्पलीफायर में बेस धारा बढ़ाने से संग्राही धारा पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "The collector current increases.",
+    "The collector current becomes zero.",
+    "The collector current decreases.",
+    "The collector current remains constant."
+   ],
+   "hi": [
+    "संग्राही धारा बढ़ती है।",
+    "संग्राही धारा शून्य हो जाती है।",
+    "संग्राही धारा घटती है।",
+    "संग्राही धारा नियत बनी रहती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Base current effect",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "Increasing base current increases collector current (Ic = βIb).",
+   "hi": "बेस धारा बढ़ने से संग्राही धारा बढ़ती है (Ic = βIb)।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Differential amplifier",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "What is the advantage of using a differential amplifier in a voltage amplifier circuit?",
+   "hi": "वोल्टेज एम्पलीफायर सर्किट में डिफरेंशियल एम्पलीफायर का उपयोग करने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "It decreases the power consumption of the amplifier.",
+    "It increases the common-mode rejection ratio (CMRR) of the amplifier.",
+    "It increases the gain of the amplifier.",
+    "It increases the noise sensitivity of the amplifier."
+   ],
+   "hi": [
+    "यह एम्पलीफायर की विद्युत खपत को कम करता है।",
+    "यह एम्पलीफायर के कॉमन-मोड रिजेक्शन अनुपात (CMRR) को बढ़ाता है।",
+    "यह एम्पलीफायर की लब्धि को बढ़ाता है।",
+    "यह एम्पलीफायर की रव सुग्राहिता को बढ़ाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Differential amplifier",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "A differential amplifier increases CMRR.",
+   "hi": "डिफरेंशियल एम्पलीफायर CMRR बढ़ाता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "DTH communication technology",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "Identify the communication technology used to provide reliable, high-quality signals for long-distance transmission of television services directly to consumers using DTH.",
+   "hi": "DTH का उपयोग करने वाले उपभोक्ताओं को सीधे टेलीविजन सेवाओं के लिए लंबी दूरी के प्रसारण हेतु विश्वसनीय और उच्च गुणवत्ता वाले संकेत प्रदान करने के लिए उपयोग की जाने वाली संचार प्रौद्योगिकी की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Satellite communication",
+    "Line-of-sight communication",
+    "Radar communication",
+    "Bluetooth communication"
+   ],
+   "hi": [
+    "उपग्रह संचार",
+    "दृष्टि रेखा संचार",
+    "रडार संचार",
+    "ब्लूटूथ संचार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "DTH communication technology",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "Satellite communication provides reliable long-distance DTH television signals.",
+   "hi": "उपग्रह संचार विश्वसनीय लंबी दूरी के DTH टेलीविजन संकेत देता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Percentage to decimal",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Convert 8.5% into a decimal.",
+   "hi": "8.5% को दशमलव में बदलिए।"
+  },
+  "options": {
+   "en": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ],
+   "hi": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage to decimal",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "8.5% = 8.5/100 = 0.085.",
+   "hi": "8.5% = 8.5/100 = 0.085 होता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "End standard",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about end standard?",
+   "hi": "अंत मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "It measures the distance between two parallel flat surfaces.",
+    "Faces are subject to wear.",
+    "It is slower but more accurate.",
+    "It is used to measure the distance between two engraved lines."
+   ],
+   "hi": [
+    "यह दो समानांतर समतल पृष्ठों के बीच की दूरी को मापता है।",
+    "फलक, निघर्षण के अधीन होते हैं।",
+    "यह धीमा लेकिन अधिक यथाथ होता है।",
+    "यह दो उत्कीर्ण रेखाओं के बीच की दूरी मापने के लिए प्रयुक्त किया जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "End standard",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "End standard measures between parallel flat surfaces, not engraved lines (that is line standard).",
+   "hi": "अंत मानक समानांतर समतल पृष्ठों के बीच मापता है, उत्कीर्ण रेखाओं के बीच नहीं।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Signal injector",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "A _____ is very convenient for finding shorts and broken wires in switches, plugs, sockets and especially headphone leads.",
+   "hi": "स्विच, प्लग, सॉकेट और विशेष रूप से हेडफ़ोन के लीड में शॉर्ट और टूटे हुए तारों को खोजने के लिए _____ बहुत सुविधाजनक है।"
+  },
+  "options": {
+   "en": [
+    "Signal injector",
+    "Coaxial cable",
+    "Oscillator",
+    "CRO"
+   ],
+   "hi": [
+    "सिग्नल अंतःक्षेपित्र",
+    "समाक्ष केबल",
+    "दोलित्र",
+    "CRO"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Signal injector",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "A signal injector is convenient for finding shorts and broken wires in leads.",
+   "hi": "सिग्नल अंतःक्षेपित्र लीड में शॉर्ट और टूटे तार खोजने हेतु सुविधाजनक है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Insulation tester",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "An insulation tester is generally used to test and measure the ______ of a material using ______ voltage.",
+   "hi": "विद्युत-रोधी परीक्षक सामान्यतः सामग्री की ______ का परीक्षण और मापन करने के लिए ______ वोल्टता का उपयोग करता है।"
+  },
+  "options": {
+   "en": [
+    "Concentration; very low",
+    "Resistance; very high",
+    "Concentration; very high",
+    "Resistance; very low"
+   ],
+   "hi": [
+    "सांद्रता ; अति निम्न",
+    "प्रतिरोध ; अति उच्च",
+    "सांद्रता ; अति उच्च",
+    "प्रतिरोध ; अति निम्न"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Insulation tester",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "An insulation tester uses very high voltage to test and measure material resistance.",
+   "hi": "विद्युत-रोधी परीक्षक सामग्री का प्रतिरोध मापने हेतु अति उच्च वोल्टता उपयोग करता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Series resistors",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "In a series circuit, three resistors of 10 ohms, 20 ohms, and R ohms are connected in series with a 12 V battery. What is the value of resistance R if current flowing in the circuit is 0.2 A?",
+   "hi": "एक श्रेणी परिपथ में, 10 ओम, 20 ओम और R ओम के तीन प्रतिरोधक 12 V बैटरी के साथ श्रेणीक्रम में जुड़े हुए हैं। यदि परिपथ में प्रवाहित धारा 0.2 A है, तो प्रतिरोध R का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "10 ohms",
+    "20 ohms",
+    "30 ohms",
+    "40 ohms"
+   ],
+   "hi": [
+    "10 ओम",
+    "20 ओम",
+    "30 ओम",
+    "40 ओम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series resistors",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Total resistance = 12/0.2 = 60 Ω, so R = 60 − 30 = 30 Ω.",
+   "hi": "कुल प्रतिरोध = 12/0.2 = 60 Ω, अतः R = 60 − 30 = 30 Ω।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Semiconductor heating",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What happens to the conductivity of a semiconductor when it is heated?",
+   "hi": "अर्धचालक को गम करने पर उसकी चालकता पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "Conductivity decreases",
+    "Conductivity becomes zero",
+    "Conductivity remains constant",
+    "Conductivity increases"
+   ],
+   "hi": [
+    "चालकता घटती है",
+    "चालकता शून्य हो जाती है",
+    "चालकता स्थिर रहती है",
+    "चालकता बढ़ती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Semiconductor heating",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Heating a semiconductor increases its conductivity.",
+   "hi": "अर्धचालक गर्म करने से उसकी चालकता बढ़ती है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Voltage measurement probes",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Where should the probes be connected when measuring voltage in a circuit?",
+   "hi": "परिपथ में वोल्टता मापते समय परीक्षक को कहां संयोजित किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "In series with the circuit",
+    "Across the circuit breaker only",
+    "In parallel with the circuit",
+    "Across the fuse only"
+   ],
+   "hi": [
+    "परिपथ के साथ श्रेणीक्रम में",
+    "केवल परिपथ विच्छेदक में",
+    "परिपथ के साथ समांतर क्रम में",
+    "केवल फ़्यूज़ में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Voltage measurement probes",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Voltage probes are connected in parallel with the circuit.",
+   "hi": "वोल्टता प्रोब परिपथ के समांतर जोड़े जाते हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Potential transformer ratio",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "If a potential transformer has a turns ratio of 100 : 1 and the primary voltage is 11 kV, what will be the secondary voltage?",
+   "hi": "यदि किसी विभव ट्रांसफार्मर का फेरा अनुपात 100 : 1 है तथा प्राथमिक वोल्टता 11 kV है, तो द्वितीयक वोल्टता ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "110 V",
+    "11 V",
+    "1.1 V",
+    "1,100 V"
+   ],
+   "hi": [
+    "110 V",
+    "11 V",
+    "1.1 V",
+    "1,100 V"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Potential transformer ratio",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Secondary voltage = 11 kV/100 = 110 V.",
+   "hi": "द्वितीयक वोल्टता = 11 kV/100 = 110 V होती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Crystal oscillator testing",
+  "chapter": "Radio & Television Systems",
+  "question": {
+   "en": "Which of the following parameters is not related to crystal testing in an oscillator?",
+   "hi": "निम्नलिखित में से कौन-सा पैरामीटर दोलित्र में क्रिस्टल परीक्षण से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Resonance",
+    "Reynolds number",
+    "Bandwidth",
+    "Harmonic frequency"
+   ],
+   "hi": [
+    "अनुनाद",
+    "रेनॉल्ड संख्या",
+    "बैंड चौड़ाई",
+    "हार्मोनिक आवृत्ति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Crystal oscillator testing",
+   "keyConcept": "Radio & Television Systems • Mechanic Radio & TV",
+   "en": "Reynolds number is unrelated to crystal oscillator testing.",
+   "hi": "रेनॉल्ड संख्या क्रिस्टल दोलित्र परीक्षण से संबंधित नहीं है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Electrodynamometer PF meter",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Why is an electrodynamometer-type power factor meter preferred in AC circuits?",
+   "hi": "AC परिपथों में विद्युत डाइनमोमीटर-प्ररूपी शक्ति गुणक मापी को क्यों प्राथमिकता दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "It can measure both single-phase and three- phase power factors.",
+    "It does not require voltage connections.",
+    "It can measure DC power factor accurately.",
+    "It has a faster response time."
+   ],
+   "hi": [
+    "यह 1-फेज और 3-फेज शक्ति गुणक दोनों को माप सकता है।",
+    "इसमें वोल्टता संयोजन की आवश्यकता नहीं होती है।",
+    "यह DC शक्ति गुणक को यथाथ रूप से माप सकता है।",
+    "इसका अनुक्रिया काल तेज़ होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electrodynamometer PF meter",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "It can measure both single-phase and three-phase power factors.",
+   "hi": "यह 1-फेज और 3-फेज दोनों शक्ति गुणक माप सकता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "NOT gate function",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What is the primary function of a NOT gate in a digital circuit?",
+   "hi": "डिजिटल सर्किट में NOT गेट का प्राथमिक कार्य क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To combine multiple input signals",
+    "To amplify the input signal",
+    "To invert the input signal",
+    "To delay the input signal"
+   ],
+   "hi": [
+    "एकाधिक इनपुट सिग्नल को संयोजित करना",
+    "इनपुट सिग्नल को प्रवर्धित करना",
+    "इनपुट सिग्नल का प्रतिलोमन करना",
+    "इनपुट सिग्नल को विलंबित करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "NOT gate function",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "A NOT gate inverts the input signal.",
+   "hi": "NOT गेट इनपुट सिग्नल का प्रतिलोमन करता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Voltmeter current",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "A voltmeter with a resistance of 10,000 ohms is connected across a circuit that has a voltage of 50 V. What is the current flowing through the voltmeter?",
+   "hi": "10,000 ओम प्रतिरोध वाला एक वोल्टमीटर 50 V वोल्टेज वाले एक परिपथ से जुड़ा हुआ है। वोल्टमीटर से प्रवाहित धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ],
+   "hi": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Voltmeter current",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "I = V/R = 50/10000 = 5 mA.",
+   "hi": "I = V/R = 50/10000 = 5 mA होती है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Clinical thermometer range",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the typical temperature range of a mercury-based clinical thermometer?",
+   "hi": "पारा-आधारित क्लिनिकल थर्मामीटर का सामान्य ताप परिसर क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "0°C to 100°C",
+    "35°C to 42°C",
+    "0°C to 50°C",
+    "−10°C to 110°C"
+   ],
+   "hi": [
+    "0°C से 100°C",
+    "35°C से 42°C",
+    "0°C से 50°C",
+    "−10°C से 110°C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clinical thermometer range",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "A mercury clinical thermometer typically ranges 35°C to 42°C.",
+   "hi": "पारा क्लिनिकल थर्मामीटर का सामान्य परिसर 35°C से 42°C होता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Title block",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements about title block is/are true? Statement 1: The title block is situated in the bottom right- hand corner of the drawing sheet. Statement 2: The contents of the title block are standardised and cannot be modified to suit individual company needs.",
+   "hi": "टाइटल ब्लॉक के संबंध में निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं? कथन 1: टाइटल ब्लॉक ड्राइंग शीट के निचले दाएं कोने में स्थित होता है। कथन 2: टाइटल ब्लॉक के कंटेंट मानकीकृत है और इसे व्यक्तिगत कंपनी की आवश्यकताओं के अनुरूप संशोधित नहीं किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Both statements are false",
+    "Statement 1 is false, but statement 2 is true",
+    "Statement 1 is true, but statement 2 is false",
+    "Both statements are true"
+   ],
+   "hi": [
+    "दोनों कथन असत्य हैं",
+    "कथन 1 असत्य है, लेकिन कथन 2 सत्य है",
+    "कथन 1 सत्य है, लेकिन कथन 2 असत्य है",
+    "दोनों कथन सत्य हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Title block",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "Title block is at bottom right; its contents can be modified for company needs.",
+   "hi": "टाइटल ब्लॉक निचले दाएं कोने में होता है; इसकी सामग्री कंपनी आवश्यकता अनुसार बदली जा सकती है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "NOT using NOR",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "How can a NOT gate be implemented using a 2-input NOR gate?",
+   "hi": "2-इनपुट NOR गेट का उपयोग करके NOT गेट को कैसे क्रियान्वित किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "By connecting both inputs of the NOR gate to the same input signal",
+    "By connecting two NOR gates in parallel",
+    "It is not possible to create a NOT gate using a NOR gate.",
+    "By connecting two NOR gates in series"
+   ],
+   "hi": [
+    "NOR गेट के दोनों इनपुट को एक ही इनपुट सिग्नल से जोड़कर",
+    "दो NOR गेट को समांतर क्रम में जोड़कर",
+    "NOR गेट का उपयोग करके NOT गेट बनाना संभव नहीं है।",
+    "दो NOR गेट को श्रेणीक्रम में जोड़कर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "NOT using NOR",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "Connecting both NOR inputs to the same signal makes a NOT gate.",
+   "hi": "NOR के दोनों इनपुट एक ही सिग्नल से जोड़ने से NOT गेट बनता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Lowest melting point metal",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following metals has the lowest melting point?",
+   "hi": "निम्नलिखित में से किस धातु का गलनांक सबसे कम होता है?"
+  },
+  "options": {
+   "en": [
+    "Mercury",
+    "Iron",
+    "Lead",
+    "Gold"
+   ],
+   "hi": [
+    "पारा",
+    "लोहा",
+    "सीसा",
+    "सोना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Lowest melting point metal",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Mercury has the lowest melting point among the given metals.",
+   "hi": "दिए गए धातुओं में पारे का गलनांक सबसे कम है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Voltage amplifier calculation",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "A voltage amplifier has a gain of 20 and an input resistance of 1 kΩ. If the input signal is 0.1 V, what is the output voltage and the current drawn from the input signal source?",
+   "hi": "एक वोल्टेज एम्पलीफायर की लब्धि 20 है और इनपुट प्रतिरोध 1 kΩ है। यदि इनपुट सिग्नल 0.1 V है, तो आउटपुट वोल्टेज कितना होगा और इनपुट सिग्नल स्रोत से कर्षित धारा कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "Output voltage = 2 V, Input current = 3 mA",
+    "Output voltage = 2 V, Input current = 1 mA",
+    "Output voltage = 5 V, Input current = 0.1 mA",
+    "Output voltage = 2 V, Input current = 0.1 mA"
+   ],
+   "hi": [
+    "आउटपुट वोल्टेज = 2 V, इनपुट धारा = 3 mA",
+    "आउटपुट वोल्टेज = 2 V, इनपुट धारा = 1 mA",
+    "आउटपुट वोल्टेज = 5 V, इनपुट धारा = 0.1 mA",
+    "आउटपुट वोल्टेज = 2 V, इनपुट धारा = 0.1 mA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Voltage amplifier calculation",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "Output = 20×0.1 = 2 V; input current = 0.1/1kΩ = 0.1 mA.",
+   "hi": "आउटपुट = 20×0.1 = 2 V; इनपुट धारा = 0.1/1kΩ = 0.1 mA।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "5S sustain",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following terms in the 5S concept refers to making a habit of maintaining the established procedures?",
+   "hi": "5S अवधारणा में निम्नलिखित में से कौन-सा शब्द स्थापित प्रक्रियाओं को मेंटेन रखने की आदत बनाने को संदर्भित करता है?"
+  },
+  "options": {
+   "en": [
+    "Shine",
+    "Set",
+    "Sort",
+    "Sustain"
+   ],
+   "hi": [
+    "शाइन",
+    "सेट",
+    "सॉर्ट",
+    "सस्टेन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "5S sustain",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Sustain means making a habit of maintaining established procedures.",
+   "hi": "सस्टेन का अर्थ स्थापित प्रक्रियाओं को बनाए रखने की आदत बनाना है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Prick punch angle",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A 100-mm prick punch with a 7-mm diameter body could have a 2.5-mm diameter point ground to an angle of __________.",
+   "hi": "7-mm व्यास निकार्य के 100-mm प्रिक पंच में ग्राउंड से __________ के कोण पर 2.5-mm व्यास बिंदु हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ],
+   "hi": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Prick punch angle",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "A prick punch point is ground to 30°.",
+   "hi": "प्रिक पंच का बिंदु 30° कोण पर ग्राउंड होता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "AND gate expression",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which of the following Boolean expressions represents the behaviour of a 3-input AND gate?",
+   "hi": "निम्नलिखित में से कौन-सा, बूलीय व्यंजक 3-इनपुट AND गेट के व्यवहार को निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "A + B + C",
+    "A * B * C",
+    "(A * B) + C",
+    "(A + B) * C"
+   ],
+   "hi": [
+    "A + B + C",
+    "A * B * C",
+    "(A * B) + C",
+    "(A + B) * C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "AND gate expression",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "3-input AND output is A * B * C.",
+   "hi": "3-इनपुट AND आउटपुट A * B * C होता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Leg and point calipers",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following calipers are used for marking lines, parallel to inside and outside edges and for locating the centre of round bars?",
+   "hi": "निम्नलिखित में से किस कैलिपर का उपयोग आंतरिक और बाह्य कोरों की समांतर रेखाओं के अंकन करने और गोल बार के केंद्र का पता लगाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Leg and point calipers",
+    "Simple calipers",
+    "Firm joint calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जॉइंट कैलिपर",
+    "लेग एंड पॉइंट कैलिपर",
+    "सिंपल कैलिपर",
+    "फर्म जॉइंट कैलिपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Leg and point calipers",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Leg and point calipers mark parallel lines and locate centres of round bars.",
+   "hi": "लेग एंड पॉइंट कैलिपर समांतर रेखाएँ अंकित करता है और गोल बार का केंद्र खोजता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Test jig statements",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Identify whether the statements related to a test jig are correct. I. For tests taking more than a few seconds, adding a clamp to the tester design can greatly speed the process by freeing your hands for other work during board testing. II. A piezo buzzer and LED light can be used in a test jig.",
+   "hi": "पहचानें कि परीक्षण जिग से संबंधित दिए गए कथन सही हैं या नहीं। कथन I: कुछ सेकंड से अधिक समय लेने वाले परीक्षणों के लिए, परीक्षक डिज़ाइन में क्लैंप जोड़ने से बोर्ड परीक्षण के दौरान हाथ फ्री करके प्रक्रिया काफी तेज हो सकती है। कथन II: परीक्षण जिग में पीज़ो बज़र और LED लाइट का उपयोग किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Only statement II is correct",
+    "Both statements I and II are incorrect",
+    "Only statement I is correct",
+    "Both statements I and II are correct"
+   ],
+   "hi": [
+    "केवल कथन II सही है",
+    "कथन I और II दोनों गलत हैं",
+    "केवल कथन I सही है",
+    "कथन I और II दोनों सही हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Test jig statements",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "A clamp speeds testing and piezo buzzer/LED can be used in a test jig; both statements are correct.",
+   "hi": "क्लैंप परीक्षण तेज करता है और परीक्षण जिग में पीज़ो बज़र/LED उपयोग हो सकते हैं; दोनों कथन सही हैं।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Calibration traceability",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What does 'traceability' in calibration mean?",
+   "hi": "अंशांकन में 'अनुरेखनीयता' का क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "The calibration process is linked to an internationally recognised standard",
+    "The ability to track past measurements",
+    "The instrument's accuracy depends on user experience",
+    "The ability to repeat measurements consistently"
+   ],
+   "hi": [
+    "अंशांकन प्रक्रिया अंतरराष्ट्रीय स्तर पर मान्यता प्राप्त मानक से जुड़ी हुई है",
+    "पिछले मापनों को ट्रैक करने की क्षमता",
+    "उपकरण की सटीकता उपयोगकर्ता के अनुभव पर निर्भर करती है",
+    "मापन को लगातार दोहराने की क्षमता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calibration traceability",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Traceability links calibration to an internationally recognised standard.",
+   "hi": "अनुरेखनीयता अंशांकन को अंतरराष्ट्रीय मान्यता प्राप्त मानक से जोड़ती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Negative feedback",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "What is the purpose of negative feedback in a voltage amplifier?",
+   "hi": "वोल्टेज एम्पलीफायर में ऋणात्मक पुनर्निवेश का उद्देश्य क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase the gain of the amplifier",
+    "To increase the noise sensitivity of the amplifier",
+    "To decrease the gain of the amplifier",
+    "To decrease the bandwidth of the amplifier"
+   ],
+   "hi": [
+    "एम्पलीफायर की लब्धि बढ़ाना",
+    "एम्पलीफायर की रव सुग्राहिता बढ़ाना",
+    "एम्पलीफायर की लब्धि कम करना",
+    "एम्पलीफायर की बैंडविड्थ कम करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Negative feedback",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "Negative feedback decreases (stabilises) amplifier gain.",
+   "hi": "ऋणात्मक पुनर्निवेश एम्पलीफायर लब्धि कम (स्थिर) करता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "RS flip-flop hold",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What happens when both the Set (S) and Reset (R) inputs of an RS Flip-Flop are 0?",
+   "hi": "जब RS फ्लिप-फ्लॉप के सेट (S) और रीसेट (R) दोनों इनपुट 0 होते हैं, तब क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "The output remains unchanged.",
+    "The output is reset to 0.",
+    "The flip-flop is in an invalid state.",
+    "The output is set to 1."
+   ],
+   "hi": [
+    "आउटपुट अपरिवर्तित रहता है।",
+    "आउटपुट 0 पर रीसेट हो जाता है।",
+    "फ्लिप-फ्लॉप अमान्य स्थिति में है।",
+    "आउटपुट 1 पर सेट है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "RS flip-flop hold",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "With S = R = 0, RS flip-flop output remains unchanged.",
+   "hi": "S = R = 0 पर RS फ्लिप-फ्लॉप आउटपुट अपरिवर्तित रहता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "V-block type",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following ‘V’ blocks will have one ‘V’ groove and two grooves (slots) on either side for clamping in two positions?",
+   "hi": "निम्नलिखित में से किस ‘V’ ब्लॉक में दो स्थितियों में क्लैम्पिंग के लिए दोनों ओर एक ‘V’ खांचा और दो खांचे (स्लॉट) होंगे?"
+  },
+  "options": {
+   "en": [
+    "Double level single groove ‘V’ block",
+    "Matched pair ‘V’ block",
+    "Single level double groove ‘V’ block",
+    "Single level single groove ‘V’ block"
+   ],
+   "hi": [
+    "डबल लेवल सिंगल खांचा ‘V’ ब्लॉक",
+    "सुमेलित युग्म ‘V’ ब्लॉक",
+    "सिंगल लेवल डबल खांचा ‘V’ ब्लॉक",
+    "सिंगल लेवल सिंगल खांचा ‘V’ ब्लॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "V-block type",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Single level double groove V-block has one V groove and two clamping slots.",
+   "hi": "सिंगल लेवल डबल खांचा V-ब्लॉक में एक V खांचा और दो क्लैम्पिंग स्लॉट होते हैं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Capacitor discharge precaution",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What precaution should be taken when measuring resistance in a circuit with capacitors?",
+   "hi": "संधारित्र वाले परिपथ में प्रतिरोध मापते समय क्या सावधानी बरतनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Reverse the test leads multiple times.",
+    "Use the highest resistance range.",
+    "Measure resistance in AC mode.",
+    "Discharge the capacitors before testing."
+   ],
+   "hi": [
+    "टेस्ट लीड को कई बार व्युत्क्रमित करें।",
+    "उच्चतम प्रतिरोध रेंज का उपयोग करें।",
+    "AC मोड में प्रतिरोध मापें।",
+    "परीक्षण से पहले संधारित्र को डिस्चार्ज करें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Capacitor discharge precaution",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Discharge capacitors before measuring resistance.",
+   "hi": "प्रतिरोध मापने से पहले संधारित्र डिस्चार्ज करें।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Copper conductor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which of the following is the primary reason why copper is widely used as a conductor in electrical wiring?",
+   "hi": "निम्नलिखित में से कौन-सा प्राथमिक कारण है कि तांबे का उपयोग विद्युत तारों में चालक के रूप में व्यापक रूप से किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper has low resistance and high conductivity.",
+    "Copper has a low melting point.",
+    "Copper is abundant and inexpensive.",
+    "Copper has high resistance to electricity."
+   ],
+   "hi": [
+    "तांबे में निम्न प्रतिरोध और उच्च चालकता होती है।",
+    "तांबे का गलनांक निम्न होता है।",
+    "तांबा प्रचुर मात्रा में उपलब्ध है और सस्ता भी है।",
+    "तांबे में विद्युत के प्रति उच्च प्रतिरोध होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Copper conductor",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Copper is widely used due to low resistance and high conductivity.",
+   "hi": "तांबा निम्न प्रतिरोध और उच्च चालकता के कारण व्यापक रूप से उपयोग होता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "SI unit of volume",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the SI unit of 'volume'?",
+   "hi": "'आयतन' का SI मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Litres",
+    "Cubic centimetre",
+    "Cubic metre",
+    "Millilitres"
+   ],
+   "hi": [
+    "लीटर",
+    "घन सेंटीमीटर",
+    "घन मीटर",
+    "मिलीलीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of volume",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "SI unit of volume is cubic metre.",
+   "hi": "आयतन का SI मात्रक घन मीटर है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Resistance and length",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "If the length of a resistor is doubled, what happens to its resistance, assuming all other factors remain constant?",
+   "hi": "यदि किसी प्रतिरोधक की लम्बाई दोगुनी कर दी जाए, तो उसके प्रतिरोध पर क्या प्रभाव पड़ेगा, यह मानते हुए कि अन्य सभी कारक नियत रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "The resistance is doubled.",
+    "The resistance remains the same.",
+    "The resistance is halved.",
+    "The resistance quadruples."
+   ],
+   "hi": [
+    "प्रतिरोध दोगुना हो जाएगा।",
+    "प्रतिरोध नियत बना रहेगा।",
+    "प्रतिरोध आधा हो जाएगा।",
+    "प्रतिरोध चौगुना हो जाएगा।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistance and length",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Resistance is proportional to length, so doubling length doubles resistance.",
+   "hi": "प्रतिरोध लंबाई के अनुक्रमानुपाती है, इसलिए लंबाई दोगुनी करने से प्रतिरोध दोगुना होता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Letter height",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When creating 10 mm single-stroke capital letters in vertical style, what does the 10 mm distance between horizontal parallel lines represent?",
+   "hi": "ऊर्ध्वाधर शैली में 10 mm सिंगल-स्ट्रोक कैपिटल अक्षर बनाते समय, क्षैतिज समानांतर रेखाओं के बीच 10 mm की दूरी क्या दशाती है?"
+  },
+  "options": {
+   "en": [
+    "Letter width",
+    "Letter height",
+    "Stroke thickness",
+    "Interline spacing"
+   ],
+   "hi": [
+    "अक्षर की चौड़ाई",
+    "अक्षर की ऊँचाई",
+    "स्ट्रोक की मोटाई",
+    "इंटरलाइन स्पेसिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Letter height",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "10 mm between parallel lines represents letter height.",
+   "hi": "समानांतर रेखाओं के बीच 10 mm अक्षर की ऊँचाई दर्शाता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Darlington configuration",
+  "chapter": "Amplifiers & Power Supplies",
+  "question": {
+   "en": "Which of the following configurations is commonly used in Darlington amplifier circuits due to its high current gain and high input impedance?",
+   "hi": "डार्लिंगटन एम्पलीफायर सर्किट में आमतौर पर अपनी उच्च धारा लब्धि और उच्च इनपुट प्रतिबाधा के कारण निम्नलिखित में से किस विन्यास का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Common Emitter with a Common Base stage (CE-CB)",
+    "Common Base (CB)",
+    "Common Collector (CC)",
+    "Common Emitter (CE)"
+   ],
+   "hi": [
+    "कॉमन बेस स्टेज वाला कॉमन एमिटर (CE-CB)",
+    "कॉमन बेस (CB)",
+    "कॉमन कलेक्टर (CC)",
+    "कॉमन एमिटर (CE)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Darlington configuration",
+   "keyConcept": "Amplifiers & Power Supplies • Mechanic Radio & TV",
+   "en": "A Darlington pair is a common-collector (emitter-follower) connection of two transistors, giving very high current gain (β₁ × β₂) and high input impedance; CE-CB is a cascode, not a Darlington pair.",
+   "hi": "डार्लिंगटन युग्म दो ट्रांजिस्टरों का कॉमन-कलेक्टर (एमिटर-फॉलोअर) संयोजन है, जो बहुत उच्च धारा लब्धि (β₁ × β₂) और उच्च इनपुट प्रतिबाधा देता है; CE-CB कैस्कोड है, डार्लिंगटन युग्म नहीं।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "AND gate enable",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "An AND gate is used in a digital circuit to enable a certain function. Under what condition will the function be enabled?",
+   "hi": "डिजिटल सर्किट में एक निश्चित फंक्शन को इनेबल करने के लिए AND गेट का उपयोग किया जाता है। फंक्शन किस स्थिति में इनेबल किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "When all the inputs are low",
+    "When any one of the inputs is high",
+    "When all the inputs are high",
+    "When any one of the inputs is low"
+   ],
+   "hi": [
+    "जब सभी इनपुट निम्न हों",
+    "जब कोई एक इनपुट उच्च हो",
+    "जब सभी इनपुट उच्च हों",
+    "जब कोई एक इनपुट निम्न हो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "AND gate enable",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "AND-enabled function activates when all inputs are high.",
+   "hi": "सभी इनपुट उच्च होने पर AND-सक्षम फंक्शन सक्रिय होता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Hidden edge line",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which type of line is used to represent hidden edges or surfaces in a technical drawing, as per BIS SP 46-2003?",
+   "hi": "BIS SP 46-2003 के अनुसार, तकनीकी आरेख में छिपी हुई कोरों या पृष्ठों को निरूपित करने के लिए किस प्रकार की रेखा का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Continuous thin line",
+    "Continuous thick line",
+    "Dashed thin line",
+    "Chain thin line"
+   ],
+   "hi": [
+    "सतत पतली रेखा",
+    "सतत मोटी रेखा",
+    "असतत पतली रेखा",
+    "पतली चेन रेखा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hidden edge line",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "Dashed thin line represents hidden edges as per BIS SP 46-2003.",
+   "hi": "BIS SP 46-2003 अनुसार असतत पतली रेखा छिपी कोर दर्शाती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Workplace safety requirements",
+  "chapter": "Safety",
+  "question": {
+   "en": "For your safety at work, which of the following should be ensured? 1. All the required protective clothing and equipment are used. 2. Training and instruction necessary for performing tasks safely have been received.",
+   "hi": "कार्यस्थल पर आपकी सुरक्षा के लिए, निम्नलिखित में से क्या सुनिश्चित किया जाना चाहिए? 1. सभी आवश्यक सुरक्षात्मक कपड़ों और उपकरणों का उपयोग किया गया है। 2. कार्यों को सुरक्षित रूप से निष्पादित करने के लिए आवश्यक प्रशिक्षण और निर्देश प्राप्त किए गए हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 1",
+    "Neither statement 1 nor 2",
+    "Only statement 2",
+    "Both statements 1 and 2"
+   ],
+   "hi": [
+    "केवल कथन 1",
+    "न तो कथन 1 और न ही 2",
+    "केवल कथन 2",
+    "कथन 1 और 2, दोनों"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Workplace safety requirements",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Both protective equipment use and safety training must be ensured.",
+   "hi": "सुरक्षात्मक उपकरण उपयोग और सुरक्षा प्रशिक्षण दोनों सुनिश्चित करने चाहिए।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Calibration error",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following types of errors can be minimised by proper instrument calibration?",
+   "hi": "निम्नलिखित में से किस प्रकार की त्रुटि को उचित उपकरण अंशांकन द्वारा न्यूनीकृत किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Random error",
+    "Gross error",
+    "Systematic error",
+    "Observational error"
+   ],
+   "hi": [
+    "यादृच्छिक त्रुटि",
+    "कुल त्रुटि",
+    "क्रमबद्ध त्रुटि",
+    "प्रेक्षण त्रुटि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calibration error",
+   "keyConcept": "Measuring Instruments • Mechanic Radio & TV",
+   "en": "Proper calibration minimises systematic error.",
+   "hi": "उचित अंशांकन क्रमबद्ध त्रुटि न्यूनतम करता है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Hacksaw wave set pitch",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The wave set of hacksaw teeth set has a pitch of ________________.",
+   "hi": "हैक्सॉ दांते सेट के वेव सेट में ________________ का अंतराल होता है।"
+  },
+  "options": {
+   "en": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ],
+   "hi": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hacksaw wave set pitch",
+   "keyConcept": "Workshop Calculation • Mechanic Radio & TV",
+   "en": "Wave set of hacksaw teeth has 0.8 mm pitch.",
+   "hi": "हैक्सॉ दांतों के वेव सेट का अंतराल 0.8 mm होता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transistor cut-off region",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What is the significance of the cut-off region in the output characteristic of a transistor?",
+   "hi": "ट्रांजिस्टर की आउटपुट विशेषता में कट-ऑफ क्षेत्र का क्या महत्व होता है?"
+  },
+  "options": {
+   "en": [
+    "It indicates the region where the transistor is fully turned off.",
+    "It indicates the minimum collector-emitter voltage.",
+    "It indicates the maximum collector current.",
+    "It indicates the region where the transistor is fully turned on."
+   ],
+   "hi": [
+    "यह उस क्षेत्र को इंगित करता है जहाँ ट्रांजिस्टर पूरी तरह से बंद होता है।",
+    "यह न्यूनतम संग्राही-उत्सर्जक वोल्टता को इंगित करता है।",
+    "यह अधिकतम संग्राही धारा को इंगित करता है।",
+    "यह उस क्षेत्र को इंगित करता है जहाँ ट्रांजिस्टर पूरी तरह से चालू होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transistor cut-off region",
+   "keyConcept": "Electronic Components • Mechanic Radio & TV",
+   "en": "Cut-off region indicates the transistor is fully turned off.",
+   "hi": "कट-ऑफ क्षेत्र दर्शाता है कि ट्रांजिस्टर पूरी तरह बंद है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Article 24 minimum age",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the minimum age for employment in factories or mines or other hazardous employment, according to Article 24 of the Indian Constitution?",
+   "hi": "भारतीय संविधान के अनुच्छेद 24 के अनुसार, कारखानों या खदानों या अन्य खतरनाक रोजगार में नियोजन के लिए न्यूनतम आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "12 years",
+    "16 years",
+    "18 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "12 वर्ष",
+    "16 वर्ष",
+    "18 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Article 24 minimum age",
+   "keyConcept": "Safety • Mechanic Radio & TV",
+   "en": "Article 24 prohibits employment below 14 years in factories/mines/hazardous work.",
+   "hi": "अनुच्छेद 24 कारखानों/खदानों/खतरनाक कार्य में 14 वर्ष से कम आयु के नियोजन को रोकता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Angle bisection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In the process of bisecting angle BAC in the given figure, why do we draw arcs from points D and E?",
+   "hi": "दी गई आकृति में कोण BAC को समद्विभाजित करने की प्रक्रिया में, हम बिंदु D और E से चाप क्यों खींचते हैं?"
+  },
+  "options": {
+   "en": [
+    "To find midpoint AB",
+    "To mark equal lengths",
+    "To intersect line AC",
+    "To intersect above A"
+   ],
+   "hi": [
+    "मध्य-बिंदु AB ज्ञात करने के लिए",
+    "बराबर लंबाई अंकित करने के लिए",
+    "रेखा AC को प्रतिच्छेदित करने के लिए",
+    "A के ऊपर प्रतिच्छेदित करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Angle bisection",
+   "keyConcept": "Engineering Drawing • Mechanic Radio & TV",
+   "en": "Arcs from D and E intersect at a point on the bisector of angle BAC (above A in figure options).",
+   "hi": "D और E से चाप कोण BAC के समद्विभाजक पर स्थित बिंदु पर प्रतिच्छेद करते हैं।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-radio-tv_20250506_s2_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-radio-tv_20250506_s2_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-radio-tv_20250506_s2_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Boolean function implementation",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which logic gate configuration can be used to implement the Boolean function F = NOT[A·(B + C)]?",
+   "hi": "बूलीय फलन F = NOT[A·(B + C)] को क्रियान्वित करने के लिए किस लॉजिक गेट संरूपण का उपयोग किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "NOT gate, followed by one AND gate and one OR gate",
+    "One AND gate, followed by a NOT gate",
+    "One AND gate, followed by a NOT gate and one OR gate",
+    "One OR gate, followed by one AND gate and one NOT gate"
+   ],
+   "hi": [
+    "NOT गेट के बाद एक AND गेट और एक OR गेट",
+    "एक AND गेट के बाद एक NOT गेट",
+    "एक AND गेट के बाद एक NOT गेट और एक OR गेट",
+    "एक OR गेट के बाद एक AND गेट और एक NOT गेट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Boolean function implementation",
+   "keyConcept": "Digital Electronics • Mechanic Radio & TV",
+   "en": "F = NOT[A·(B+C)] needs OR gate, then AND gate, then NOT gate.",
+   "hi": "F = NOT[A·(B+C)] हेतु OR गेट, फिर AND गेट, फिर NOT गेट चाहिए।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-radio-tv_20250506_s2_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-radio-tv_20250506_s2_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-radio-tv_20250506_s2_q75.svg"
+ }
+]

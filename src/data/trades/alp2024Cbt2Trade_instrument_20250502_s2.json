@@ -1,0 +1,2585 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Fundamental units",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following is a fundamental unit?",
+   "hi": "निम्नलिखित में से कौन-सा एक मूल मात्रक है?"
+  },
+  "options": {
+   "en": [
+    "newton",
+    "metre",
+    "pascal",
+    "watt"
+   ],
+   "hi": [
+    "न्यूटन",
+    "मीटर",
+    "पास्कल",
+    "वॉट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fundamental units",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "Metre is a fundamental (base) unit; newton, pascal and watt are derived.",
+   "hi": "मीटर मूल मात्रक है; न्यूटन, पास्कल और वॉट व्युत्पन्न मात्रक हैं।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC motor maintenance",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which of the following maintenance practices helps prevent overheating in a DC motor?",
+   "hi": "निम्नलिखित में से कौन-सी अनुरक्षण पद्धति DC मोटर में अति तापन को रोकने में सहायता करती है?"
+  },
+  "options": {
+   "en": [
+    "Regular lubrication of bearings",
+    "Reducing field current",
+    "Disconnecting the load frequently",
+    "Increasing armature resistance"
+   ],
+   "hi": [
+    "बेयरिंगों का नियमित स्नेहन",
+    "क्षेत्र धारा को कम करना",
+    "बार-बार लोड को डिस्कनेक्ट करना",
+    "आर्मेचर प्रतिरोध में वृद्धि करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "DC motor maintenance",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Regular bearing lubrication reduces friction and prevents overheating.",
+   "hi": "बेयरिंगों का नियमित स्नेहन घर्षण कम करता है और अति तापन रोकता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Grounding vs earthing",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Select the correct statement regarding grounding and earthing in electrical system.",
+   "hi": "विद्युत प्रणाली में ग्राउंडिंग और अर्थिंग के संबंध में सही कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Grounding is used to protect humans from electric shocks, while earthing is used to reduce power consumption.",
+    "The grounding and earthing are related to single phase system.",
+    "Grounding and earthing are the same process with no distinction.",
+    "Grounding involves connecting the earth to a system’s neutral or other conductors, while earthing connects the system’s frame or body to the earth."
+   ],
+   "hi": [
+    "ग्राउंडिंग का उपयोग मनुष्यों को विद्युत आघात से बचाने के लिए किया जाता है, जबकि अर्थिंग का उपयोग विद्युत खपत को कम करने के लिए किया जाता है।",
+    "ग्राउंडिंग और अर्थिंग एकल फेज प्रणाली से संबंधित हैं।",
+    "ग्राउंडिंग और अर्थिंग एक ही प्रक्रिया है, इनमें कोई अंतर नहीं है।",
+    "ग्राउंडिंग में पृथ्वी को प्रणाली के न्यूट्रल या अन्य चालकों से जोड़ा जाता है, जबकि अर्थिंग में प्रणाली के फ्रेम या बॉडी को पृथ्वी से जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Grounding vs earthing",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Grounding connects neutral/conductors to earth; earthing connects frame/body to earth.",
+   "hi": "ग्राउंडिंग न्यूट्रल/चालकों को भूमि से जोड़ती है; अर्थिंग फ्रेम/बॉडी को भूमि से जोड़ती है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "PVC channel installation",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What is the maximum allowable distance of the screw from the end point of a joint during installation of PVC channel?",
+   "hi": "PVC चैनल के स्थापन के दौरान जोड़ के अंतिम बिंदु से स्क्रू की अधिकतम अनुमेय दूरी क्या है?"
+  },
+  "options": {
+   "en": [
+    "15 cm",
+    "10 cm",
+    "5 cm",
+    "20 cm"
+   ],
+   "hi": [
+    "15 cm",
+    "10 cm",
+    "5 cm",
+    "20 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "PVC channel installation",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Maximum screw distance from joint end point is 15 cm.",
+   "hi": "जोड़ के अंतिम बिंदु से स्क्रू की अधिकतम दूरी 15 cm है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "RC charging time",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "A capacitor with a capacitance of 10 μF is connected in series with a 1 MΩ resistor. How much time will it take for the capacitor to reach 90% of its final charge?",
+   "hi": "10 μF धारिता वाला एक संधारित्र 1 MΩ प्रतिरोधक के साथ श्रेणीक्रम में संयोजित है। संधारित्र को अपने अंतिम आवेश के 90% तक पहुंचने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "10.5 seconds",
+    "50.2 seconds",
+    "35.7 seconds",
+    "23.03 seconds"
+   ],
+   "hi": [
+    "10.5 सेकंड",
+    "50.2 सेकंड",
+    "35.7 सेकंड",
+    "23.03 सेकंड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "RC charging time",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "τ = RC = 10 s; time to 90% = 2.303τ ≈ 23.03 s.",
+   "hi": "τ = RC = 10 s; 90% तक समय = 2.303τ ≈ 23.03 s।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC shunt generator",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which type of DC generator has its field winding connected in parallel with the armature?",
+   "hi": "निम्नलिखित में से किस प्रकार के DC जनित्र की क्षेत्र कुंडली आर्मेचर के समानांतर क्रम में संयोजित होती है?"
+  },
+  "options": {
+   "en": [
+    "Series DC generator",
+    "Shunt DC generator",
+    "Separately excited DC generator",
+    "Compound DC generator"
+   ],
+   "hi": [
+    "श्रेणी DC जनित्र",
+    "शंट DC जनित्र",
+    "पृथक् उत्तेजित DC जनित्र",
+    "संयुक्त DC जनित्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "DC shunt generator",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "In a shunt generator the field winding is in parallel with the armature.",
+   "hi": "शंट जनित्र में क्षेत्र कुंडली आर्मेचर के समांतर होती है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Open-circuit test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Which power loss is assessed by open-circuit test on transformer?",
+   "hi": "ट्रांसफॉर्मर पर खुला-परिपथ परीक्षण द्वारा किस शक्ति ह्रास का आकलन किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Winding loss",
+    "Copper loss",
+    "Core loss",
+    "Friction loss"
+   ],
+   "hi": [
+    "कुंडली हानि",
+    "ताम्र हानि",
+    "कोर हानि",
+    "घर्षण हानि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Open-circuit test",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Open-circuit test measures core (iron) loss of a transformer.",
+   "hi": "खुला-परिपथ परीक्षण ट्रांसफॉर्मर की कोर (लोह) हानि मापता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "IEEE 80",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following IEEE standards focuses on the grounding of electrical systems and equipment?",
+   "hi": "निम्नलिखित में से कौन-सा IEEE मानक, विद्युत प्रणालियों और उपकरणों की ग्राउंडिंग पर केंद्रित है?"
+  },
+  "options": {
+   "en": [
+    "IEEE 80",
+    "IEEE 519",
+    "IEEE 1547",
+    "IEEE 1100"
+   ],
+   "hi": [
+    "IEEE 80",
+    "IEEE 519",
+    "IEEE 1547",
+    "IEEE 1100"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "IEEE 80",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "IEEE 80 covers grounding of electrical systems and equipment (substation grounding).",
+   "hi": "IEEE 80 विद्युत प्रणालियों और उपकरणों की ग्राउंडिंग से संबंधित है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Wire gauge",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following uses of wire gauge is INCORRECT?",
+   "hi": "तार गेज के उपयोग के संबंध में निम्नलिखित में से कौन- सा ​विकल्प गलत है?"
+  },
+  "options": {
+   "en": [
+    "It measures the diameter of a wire.",
+    "It does not help determine how much current a wire can carry.",
+    "Using the wrong wire gauge can damage appliances and electronic devices.",
+    "It is used in electrical installations, welding and other applications."
+   ],
+   "hi": [
+    "यह तार के व्यास को मापता है।",
+    "यह तार की धारा वहन क्षमता को निर्धारित करने में मदद नहीं करता है।",
+    "गलत तार गेज का उपयोग करने से उपकरण एवं इलेक्ट्रॉनिक युक्तियां क्षतिग्रस्त हो सकती हैं।",
+    "इसका उपयोग विद्युत स्थापनों, वेल्डिंग और अन्य अनुप्रयोगों में किया जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Wire gauge",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Wire gauge does help determine current-carrying capacity, so saying it does not is incorrect.",
+   "hi": "तार गेज धारा वहन क्षमता निर्धारित करने में मदद करता है, इसलिए 'मदद नहीं करता' गलत है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Transformer losses",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Which of the following losses remains variable during normal operation of transformer?",
+   "hi": "ट्रांसफॉर्मर के सामान्य प्रचालन के दौरान निम्नलिखित में से कौन-सी हानि परिवर्तनशील रहती है?"
+  },
+  "options": {
+   "en": [
+    "Copper loss",
+    "Hysteresis loss",
+    "Eddy current loss",
+    "Stray loss"
+   ],
+   "hi": [
+    "ताम्र हानि",
+    "हिस्टेरिसिस हानि",
+    "भंवर धारा हानि",
+    "अवांछित हानि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transformer losses",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Copper loss varies with load current during operation.",
+   "hi": "ताम्र हानि प्रचालन के दौरान लोड धारा के साथ बदलती है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Winding insulation material",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Which type of material is used to protect the transformer winding from the core?",
+   "hi": "ट्रांसफॉर्मर कुंडलन को कोर से सुरक्षित रखने के लिए किस प्रकार की सामग्री का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Steel",
+    "Mica",
+    "Water",
+    "Iron"
+   ],
+   "hi": [
+    "स्टील",
+    "अभ्रक",
+    "जल",
+    "लोहा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Winding insulation material",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Mica insulates/protects transformer winding from the core.",
+   "hi": "अभ्रक ट्रांसफॉर्मर कुंडलन को कोर से रोधित/सुरक्षित रखता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Inductance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What does inductance (L) oppose in a circuit?",
+   "hi": "किसी परिपथ में प्रेरकत्व (L) किसका विरोध करता है?"
+  },
+  "options": {
+   "en": [
+    "Change in voltage",
+    "Change in current magnitude",
+    "Change in frequency",
+    "Change in resistance"
+   ],
+   "hi": [
+    "वोल्टेज में परिवर्तन का",
+    "धारा परिमाण में परिवर्तन का",
+    "आवृत्ति में परिवर्तन का",
+    "प्रतिरोध में परिवर्तन का"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Inductance",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "Inductance opposes change in current.",
+   "hi": "प्रेरकत्व धारा में परिवर्तन का विरोध करता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Waste definition",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is waste?",
+   "hi": "अपशिष्ट क्या है?"
+  },
+  "options": {
+   "en": [
+    "Natural resources for living organisms",
+    "Valuable substances for agriculture",
+    "Useful materials for industries",
+    "Unwanted or unusable materials"
+   ],
+   "hi": [
+    "जीवधारियों के लिए प्राकृतिक संसाधन",
+    "कृषि के लिए बहुमूल्य पदार्थ",
+    "उद्योगों के लिए उपयोगी पदार्थ",
+    "अवांछित या अनुपयोगी पदार्थ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Waste definition",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Waste is unwanted or unusable material.",
+   "hi": "अपशिष्ट अवांछित या अनुपयोगी पदार्थ है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Prick punch marks",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following punch marks is used for the correct location and seating of the divider point?",
+   "hi": "निम्नलिखित में से कौन-सा पंच मार्क, डिवाइडर बिंदु की सही स्थिति और बैठान के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Centre punch marks of 30°",
+    "Centre punch marks of 60°",
+    "Prick punch marks of 120°",
+    "Prick punch marks of 30°"
+   ],
+   "hi": [
+    "30° के सेंटर पंच मार्क",
+    "60° के सेंटर पंच मार्क",
+    "120° के प्रिक पंच मार्क",
+    "30° के प्रिक पंच मार्क"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Prick punch marks",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "30° prick punch marks locate and seat the divider point accurately.",
+   "hi": "30° प्रिक पंच मार्क डिवाइडर बिंदु को सही स्थिति में बैठाते हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Power and current",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A device operates at 240 V and consumes 480 W of power. What is the current flowing through the device?",
+   "hi": "एक उपकरण 240 V पर प्रचालित होता है और 480 W विद्युत की खपत करता है। उपकरण से प्रवाहित होने वाली धारा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "2 A",
+    "1 A",
+    "1.5 A",
+    "2.5 A"
+   ],
+   "hi": [
+    "2 A",
+    "1 A",
+    "1.5 A",
+    "2.5 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Power and current",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "I = P/V = 480/240 = 2 A.",
+   "hi": "I = P/V = 480/240 = 2 A।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Thick film resistors",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which of the following processes is used to manufacture thick film resistors?",
+   "hi": "मोटी फिल्म प्रतिरोधकों के विनिर्माण के लिए निम्नलिखित में से कौन-सी प्रक्रिया उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Pasting metal compound and powdered glass on a ceramic base",
+    "Embedding metal wire in ceramic",
+    "Spraying metal powder on a ceramic base",
+    "Coating a metal rod with ceramic"
+   ],
+   "hi": [
+    "सिरेमिक बेस पर धातु यौगिक और चूर्णित काँच को पेस्ट करना",
+    "सिरेमिक में धातु तार का अंत:स्थापन करना",
+    "सिरेमिक बेस पर धातु चूण का फुहारन",
+    "सिरेमिक से धातु छड़ को लेपित करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Thick film resistors",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Thick film resistors are made by pasting metal compound and powdered glass on ceramic.",
+   "hi": "मोटी फिल्म प्रतिरोधक सिरेमिक पर धातु यौगिक और चूर्णित काँच पेस्ट करके बनाए जाते हैं।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Force and motion",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What force (effort) will be required to push a load, initially at rest, of mass 500 g, so that at a distance of 20 m, its final velocity is 20 m/sec [Assume that there is no friction and ‘g’ = 10 m/s²].",
+   "hi": "विराम अवस्था में स्थित 500 g द्रव्यमान के एक भार को, धकेलने के लिए कितने बल (प्रयास) की आवश्यकता होगी, ताकि 20 m की दूरी पर उसका अंतिम वेग 20 m/s हो जाए [मान लें कि कोई घर्षण नहीं है और ‘g’ = 10 m/s²]"
+  },
+  "options": {
+   "en": [
+    "5 J",
+    "10 N",
+    "5 N",
+    "10 J"
+   ],
+   "hi": [
+    "5 J",
+    "10 N",
+    "5 N",
+    "10 J"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Force and motion",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "v²=u²+2as gives a=10 m/s²; F=ma=0.5×10=5 N.",
+   "hi": "v²=u²+2as से a=10 m/s²; F=ma=0.5×10=5 N।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Drawing pencils",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Pencils are rated in engineering drawings based on the _________________.",
+   "hi": "इंजीनियरी ड्राइंग में पेंसिलों को _________________ के आधार पर रेटिंग दी जाती है।"
+  },
+  "options": {
+   "en": [
+    "hardness or softness of the lead",
+    "colour of the lead",
+    "durability of the lead",
+    "shape of the lead"
+   ],
+   "hi": [
+    "लीड की कठोरता या मृदुता",
+    "लीड के रंग",
+    "लीड के टिकाऊपन",
+    "लीड के आकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing pencils",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "Pencils are rated by hardness or softness of lead.",
+   "hi": "पेंसिलें लीड की कठोरता या मृदुता के आधार पर रेट की जाती हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Annealing and quenching",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements is/are correct? Statement I - The annealing process uses heat to reduce the hardness and increase the ductility and toughness of various steels, cast iron, and alloys. Statement II - Quenching is a rapid cooling process that alters specific properties of materials by manipulating the cooling rate.",
+   "hi": "निम्नलिखित में से कौन से कथन सही हैं? कथन I — अनीलन प्रक्रम, कठोरता को कम करने और विभिन्न स्टील्स, ढलवाँ लोहा और मिश्र धातुओं की तन्यता और चीमड़पन को बढ़ाने के लिए ऊष्मा का उपयोग करती है। कथन II — शमन एक तीव्र शीतलन प्रक्रिया है जो शीतलन दर में बदलाव करके पदार्थों के विशिष्ट गुणों को बदल देती है।"
+  },
+  "options": {
+   "en": [
+    "Statement (I) is correct but Statement (II) is incorrect.",
+    "Statement (I) and (II) both are correct.",
+    "Statement (I) is incorrect but Statement (II) is correct.",
+    "Statement (I) and (II) both are incorrect."
+   ],
+   "hi": [
+    "कथन (I) सही है जबकि कथन (II) गलत है।",
+    "कथन (I) और (II) दोनों सही हैं।",
+    "कथन (I) गलत है जबकि कथन (II) सही है।",
+    "कथन (I) और (II) दोनों गलत हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Annealing and quenching",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Both statements are correct: annealing softens/increases ductility; quenching is rapid cooling.",
+   "hi": "दोनों कथन सही हैं: अनीलन नरम करता है/तन्यता बढ़ाता है; शमन तीव्र शीतलन है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "MS clips for PVC channel",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What should be the minimum thickness of the MS clips used for fixing PVC channels under steel joints?",
+   "hi": "स्टील जोड़ों के नीचे PVC चैनल लगाने के लिए उपयोग किए जाने वाले MS क्लिप की न्यूनतम मोटाई कितनी होनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "1.2 mm",
+    "1.7 mm",
+    "0.5 mm",
+    "2.2 mm"
+   ],
+   "hi": [
+    "1.2 mm",
+    "1.7 mm",
+    "0.5 mm",
+    "2.2 mm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS clips for PVC channel",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Minimum MS clip thickness under steel joints is 1.2 mm.",
+   "hi": "स्टील जोड़ों के नीचे MS क्लिप की न्यूनतम मोटाई 1.2 mm है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Grounding vs earthing",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is the main difference between grounding and earthing in a three-phase system?",
+   "hi": "3-फेज प्रणाली में ग्राउंडिंग और अर्थिंग के बीच मुख्य अंतर क्या है?"
+  },
+  "options": {
+   "en": [
+    "Grounding provides a return path for current, while earthing provides a safe path for fault current.",
+    "Grounding and earthing are used interchangeably, with no major difference.",
+    "Grounding is used to protect electrical appliances from surge voltages, while earthing is used to prevent system overloads.",
+    "Grounding connects only the body of the electrical equipment to the earth, whereas earthing is associated with the neutral conductor."
+   ],
+   "hi": [
+    "ग्राउंडिंग धारा के लिए वापसी पथ प्रदान करती है, जबकि अर्थिंग, दोष धारा के लिए सुरक्षित पथ प्रदान करती है।",
+    "ग्राउंडिंग और अर्थिंग का उपयोग एक-दूसरे के स्थान पर किया जाता है, और इनमें कोई बड़ा अंतर नहीं है।",
+    "ग्राउंडिंग का उपयोग विद्युत उपकरणों को वोल्टेज प्रोत्कष से बचाने के लिए किया जाता है, जबकि अर्थिंग का उपयोग प्रणाली अतिलोड को रोकने के लिए किया जाता है।",
+    "ग्राउंडिंग, केवल विद्युत उपकरण की बॉडी को पृथ्वी से जोड़ती है, जबकि अर्थिंग, न्यूट्रल चालक से संबंधित है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Grounding vs earthing",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Grounding gives return path for current; earthing gives safe path for fault current.",
+   "hi": "ग्राउंडिंग धारा को वापसी पथ देती है; अर्थिंग दोष धारा को सुरक्षित पथ देती है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Hammer pein",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following parts of a hammer-head is used for shaping and forming work like riveting and bending?",
+   "hi": "निम्नलिखित में से हैमर-हेड का कौन-सा भाग, रिवेटन और बंकन जैसे कार्यों के लिए रूपण और संभवन के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Face",
+    "Eyehole",
+    "Pein",
+    "Cheek"
+   ],
+   "hi": [
+    "फ़ेस",
+    "आइहोल",
+    "पीन",
+    "चीक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hammer pein",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "The pein is used for shaping/forming such as riveting and bending.",
+   "hi": "पीन रिवेटन और बंकन जैसे रूपण कार्यों के लिए प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Single stroke lettering",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In engineering drawing (lettering and numbering), a single stroke means that the _______________.",
+   "hi": "इंजीनियरिंग ड्राइंग (अक्षर लेखन और संख्यांकन) में, एकल स्ट्रोक का अर्थ है कि _______________।"
+  },
+  "options": {
+   "en": [
+    "thickness of the line of the letter or number is obtained in one stroke of the pencil",
+    "thickness of the line of the letter or number is obtained in three strokes of the pencil",
+    "thickness of the line of the letter or number is obtained in no strokes of the pencil",
+    "thickness of the line of the letter or number is obtained in two strokes of the pencil"
+   ],
+   "hi": [
+    "अक्षर या संख्या की रेखा की मोटाई पेंसिल के एक स्ट्रोक में प्राप्त की जाती है",
+    "अक्षर या संख्या की रेखा की मोटाई पेंसिल के तीन स्ट्रोक में प्राप्त की जाती है",
+    "अक्षर या संख्या की रेखा की मोटाई पेंसिल के किसी भी स्ट्रोक में प्राप्त नहीं होती है",
+    "अक्षर या संख्या की रेखा की मोटाई पेंसिल के दो स्ट्रोक में प्राप्त की जाती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Single stroke lettering",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "Single stroke means line thickness is obtained in one pencil stroke.",
+   "hi": "एकल स्ट्रोक का अर्थ है रेखा की मोटाई पेंसिल के एक स्ट्रोक में प्राप्त होती है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "T-square blade length",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "What is the blade length of the T1 'T' square, as per IS:1360-1989?",
+   "hi": "IS:1360-1989 के अनुसार T1 'T' स्क्वायर की ब्लीड की लंबाई कितनी होती है?"
+  },
+  "options": {
+   "en": [
+    "500 mm",
+    "1500 mm",
+    "700 mm",
+    "1000 mm"
+   ],
+   "hi": [
+    "500 mm",
+    "1500 mm",
+    "700 mm",
+    "1000 mm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "T-square blade length",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "T1 T-square blade length per IS:1360-1989 is 1000 mm.",
+   "hi": "IS:1360-1989 के अनुसार T1 T-स्क्वायर ब्लेड लंबाई 1000 mm है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Bossing mallet",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of wooden mallets are used for hollowing panel beatings?",
+   "hi": "निम्नलिखित में से किस प्रकार के वुडन मैलेट का उपयोग पैनल बीटिंग को खोखला करने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Standard wooden mallets",
+    "End-faked mallets",
+    "Side-faked mallets",
+    "Bossing mallets"
+   ],
+   "hi": [
+    "स्टैंडर्ड वुडन मैलेट",
+    "एंड-फेक्ड मैलेट",
+    "साइड-फेक्ड मैलेट",
+    "बॉसिंग मैलेट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bossing mallet",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Bossing mallets are used for hollowing panel beating.",
+   "hi": "बॉसिंग मैलेट पैनल बीटिंग को खोखला करने के लिए प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "P-type semiconductor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which of the following is an example of a p-type semiconductor?",
+   "hi": "निम्नलिखित में से कौन-सा p-प्रकार के अर्धचालक का उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "Silicon doped with phosphorus",
+    "Silicon doped with arsenic",
+    "Silicon doped with boron",
+    "Germanium doped with phosphorus"
+   ],
+   "hi": [
+    "फॉस्फोरस से अपमिश्रित किया गया सिलिकॉन",
+    "आर्सेनिक से अपमिश्रित किया गया सिलिकॉन",
+    "बोरॉन से अपमिश्रित किया गया सिलिकॉन",
+    "फॉस्फोरस से अपमिश्रित किया गया जर्मेनियम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "P-type semiconductor",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Silicon doped with boron (trivalent) is p-type.",
+   "hi": "बोरॉन (त्रिसंयोजी) से अपमिश्रित सिलिकॉन p-प्रकार है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Transformer turns",
+  "chapter": "Transformers",
+  "question": {
+   "en": "The EMF per turn of a single phase 10 kVA, 2200/220 V, 50 Hz transformer is 10 V. Calculate the number of primary and secondary turns, respectively.",
+   "hi": "एकल फेज 10 kVA, 2200/220 V, 50 Hz ट्रांसफॉर्मर के प्रति फेरे EMF का मान 10 V है। क्रमशः प्राथमिक और द्वितीयक फेरों की संख्या की गणना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "110 and 10",
+    "220 and 22",
+    "10 and 110",
+    "22 and 220"
+   ],
+   "hi": [
+    "110 और 10",
+    "220 और 22",
+    "10 और 110",
+    "22 और 220"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transformer turns",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Primary turns = 2200/10 = 220; secondary = 220/10 = 22.",
+   "hi": "प्राथमिक फेरे = 2200/10 = 220; द्वितीयक = 220/10 = 22।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Protractor",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements is correct about a protractor? Statements: 1. A protractor can be used to measure angles from both sides. 2. A protractor is typically made of a rigid metal material.",
+   "hi": "प्रोट्रैक्टर के संबंध में निम्नलिखित में से कौन-सा कथन सही है? कथन: 1. प्रोट्रैक्टर का उपयोग दोनों तरफ के कोण मापने के लिए किया जा सकता है। 2. प्रोट्रैक्टर सामान्यतः दृढ़ धातु सामग्री से बना होता है।"
+  },
+  "options": {
+   "en": [
+    "Neither statement is true",
+    "Only statement 2 is true",
+    "Only statement 1 is true",
+    "Both statements are true"
+   ],
+   "hi": [
+    "कोई भी कथन सत्य नहीं है",
+    "केवल कथन 2 सत्य है",
+    "केवल कथन 1 सत्य है",
+    "दोनों कथन सत्य हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Protractor",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "A protractor measures angles from both sides; it is not typically rigid metal.",
+   "hi": "प्रोट्रैक्टर दोनों ओर से कोण मापता है; यह सामान्यतः दृढ़ धातु का नहीं होता।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Resistor colour code",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "A resistor has these colour bands: Brown, Black, Red and Gold. What is its resistance value?",
+   "hi": "एक प्रतिरोधक में निम्नलिखित रंग बैंड हैं: भूरा, काला, लाल और स्वर्ण। इसका प्रतिरोध मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "10 Ω ± 5%",
+    "100 Ω ± 5%",
+    "10,000 Ω (10 kΩ) ± 5%",
+    "1,000 Ω (1 kΩ) ± 5%"
+   ],
+   "hi": [
+    "10 Ω ± 5%",
+    "100 Ω ± 5%",
+    "10,000 Ω (10 kΩ) ± 5%",
+    "1,000 Ω (1 kΩ) ± 5%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Resistor colour code",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Brown-Black-Red = 10×100 = 1000 Ω, gold = ±5%.",
+   "hi": "भूरा-काला-लाल = 10×100 = 1000 Ω, स्वर्ण = ±5%।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Centre punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following punches is used to make deeper witness marks on scribed lines and make it easier for the drill to start correctly?",
+   "hi": "अंकित रेखाओं पर गंभीर विटनेस मार्क बनाने तथा ड्रिल को सही तरीके से शुरू करना आसान बनाने के लिए निम्नलिखित में से किस पंच का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Solid punch",
+    "Centre punch",
+    "Pin punch",
+    "Prick punch"
+   ],
+   "hi": [
+    "सॉलिड पंच",
+    "सेंटर पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Centre punch",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Centre punch makes deeper witness marks and helps drill start correctly.",
+   "hi": "सेंटर पंच गहरे विटनेस मार्क बनाता है और ड्रिल सही शुरू करने में मदद करता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Reducing earth resistance",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following methods is used to reduce earth resistance in an earthing system?",
+   "hi": "भू-संपर्कन प्रणाली में भू-प्रतिरोध को कम करने के लिए निम्न में से किस विधि का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Increasing the depth of the ground electrode",
+    "Using larger conductors for grounding",
+    "Reducing the distance between the earth and the neutral",
+    "Using insulated grounding cables"
+   ],
+   "hi": [
+    "भू-संपर्कन-इलेक्ट्रोड की गहराई बढ़ाना",
+    "भू-संपर्कन के लिए बड़े चालक का उपयोग करना",
+    "अर्थ और न्यूट्रल के बीच की दूरी को कम करना",
+    "विद्युतरोधित भू-संपर्कन केबल का उपयोग करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Reducing earth resistance",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Increasing electrode depth reduces earth resistance.",
+   "hi": "इलेक्ट्रोड गहराई बढ़ाने से भू-प्रतिरोध कम होता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Orientation marks",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements correctly describes the placement and purpose of orientation marks on a drawing sheet? 1. Orientation marks are placed at two opposite corners of the drawing sheet to indicate the correct orientation on the drawing board. 2. Orientation marks consist of arrow heads placed across the frame, with one at the shorter side and one at the longer side, coinciding with the centering marks. 3. One of the orientation marks always points towards the draughtsman, indicating the direction in which the drawing sheet should be placed. 4. Orientation marks are used to mark the midpoint of each side of the drawing sheet for accurate centering.",
+   "hi": "निम्नलिखित में से कौन-से कथन ड्राइंग शीट पर अभिविन्यास चिह्नों के स्थानन और उद्देश्य का सही वर्णन करते हैं? 1. ड्राइंग बोर्ड पर सही अभिविन्यास दर्शाने के लिए ड्राइंग शीट के दो विपरीत कोनों पर अभिविन्यास चिह्न लगाए जाते हैं। 2. अभिविन्यास चिह्नों में फ्रेम के आर-पार रखे गए तीर के सिरे होते हैं, जिनमें से एक छोटे पक्ष और दूसरा लंबे पक्ष पर होता है, जो केंद्र चिह्नों के साथ संपाती होता है। 3. अभिविन्यास चिह्नों में से एक सदैव ड्राफ्ट्समैन की ओर इंगित करता है, जो उस दिशा को दर्शाता है जिसमें ड्राइंग शीट लगाई जानी चाहिए। 4. सटीक केंद्रीकरण के लिए ड्राइंग शीट के प्रत्येक पक्ष के मध्य बिंदु को चिह्नित करने के लिए अभिविन्यास चिह्नों का उपयोग किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "1, 2, and 3 only",
+    "1 and 4 only",
+    "2 and 3 only",
+    "1, 2, and 4 only"
+   ],
+   "hi": [
+    "केवल 1, 2 और 3",
+    "केवल 1 और 4",
+    "केवल 2 और 3",
+    "केवल 1, 2 और 4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Orientation marks",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "Statements 2 and 3 correctly describe orientation marks.",
+   "hi": "कथन 2 और 3 अभिविन्यास चिह्नों का सही वर्णन करते हैं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Piezoelectric effect",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What is the primary principle behind the generation of electrical energy in a piezoelectric device?",
+   "hi": "पीजोइलेक्ट्रिक डिवाइस में विद्युत ऊर्जा के उत्पादन के लिए प्राथमिक सिद्धांत क्या है?"
+  },
+  "options": {
+   "en": [
+    "Conversion of thermal energy into electrical energy",
+    "Conversion of chemical energy into electrical energy",
+    "Conversion of light energy into electrical energy",
+    "Conversion of mechanical stress into electrical energy"
+   ],
+   "hi": [
+    "तापीय ऊर्जा का विद्युत ऊर्जा में रूपांतरण",
+    "रासायनिक ऊर्जा का विद्युत ऊर्जा में रूपांतरण",
+    "प्रकाश ऊर्जा का विद्युत ऊर्जा में रूपांतरण",
+    "यांत्रिक प्रतिबल का विद्युत ऊर्जा में रूपांतरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Piezoelectric effect",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Piezoelectric devices convert mechanical stress into electrical energy.",
+   "hi": "पीजोइलेक्ट्रिक युक्तियाँ यांत्रिक प्रतिबल को विद्युत ऊर्जा में बदलती हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Brush sparking",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the recommended action if a DC motor produces excessive sparking at the brushes?",
+   "hi": "यदि DC मोटर के ब्रशों पर अत्यधिक स्पार्किंग उत्पन्न हो, तो किस कार्रवाई की अनुशंसा की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Reduce the motor speed",
+    "Increase the supply voltage",
+    "Replace worn-out brushes and clean the commutator",
+    "Add resistance to the armature circuit"
+   ],
+   "hi": [
+    "मोटर की चाल को कम करें",
+    "आपूर्ति वोल्टता बढ़ाएँ",
+    "घिसे हुए ब्रश बदलें और दिक्परिवर्तक को साफ करें",
+    "आर्मेचर परिपथ में प्रतिरोध जोड़ें"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Brush sparking",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Excessive brush sparking is cured by replacing worn brushes and cleaning commutator.",
+   "hi": "अत्यधिक ब्रश स्पार्किंग घिसे ब्रश बदलकर और दिक्परिवर्तक साफ करके दूर होती है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Fuse vs circuit breaker",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which of the following is the key difference between a fuse and a circuit breaker?",
+   "hi": "फ्यूज और परिपथ विच्छेदक के बीच मुख्य अंतर, निम्नलिखित में से कौन- सा है?"
+  },
+  "options": {
+   "en": [
+    "A fuse can be reset after tripping, while a circuit breaker must be replaced.",
+    "A fuse is used for high-voltage circuits, while a circuit breaker is used for low-voltage circuits.",
+    "A fuse is a mechanical device, while a circuit breaker is an electronic device.",
+    "A fuse is a one-time-use device, while a circuit breaker can be reset and reused."
+   ],
+   "hi": [
+    "ट्रिपिंग के बाद फ्यूज को रीसेट किया जा सकता है, जबकि परिपथ विच्छेदक को बदलना पड़ता है।",
+    "फ्यूज का उपयोग उच्च-वोल्टेज परिपथ के लिए किया जाता है, जबकि परिपथ विच्छेदक का उपयोग निम्न-वोल्टेज परिपथ के लिए किया जाता है।",
+    "फ्यूज एक यांत्रिक उपकरण है, जबकि परिपथ विच्छेदक एक इलेक्ट्रॉनिक उपकरण है।",
+    "फ्यूज एक बार उपयोग होने वाला उपकरण है, जबकि परिपथ विच्छेदक को रीसेट करके पुनः उपयोग किया जा सकता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Fuse vs circuit breaker",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "A fuse is one-time use; a circuit breaker can be reset and reused.",
+   "hi": "फ्यूज एक बार उपयोग होता है; परिपथ विच्छेदक रीसेट करके पुनः उपयोग होता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Linear expansion coefficient",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If the coefficient of linear expansion of a material is 2 × 10⁻⁵ °C⁻¹, what does it mean?",
+   "hi": "यदि किसी पदार्थ का रैखिक प्रसार गुणांक 2 × 10⁻⁵ °C⁻¹ है, तो इसका क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "10⁻⁵ The material expands by 2 × times its original area per degree Celsius",
+    "The material expands by 2 × 10⁻⁵ times its original volume per degree Celsius",
+    "The material expands by 2 × 10⁻⁵ times its original length per degree Celsius",
+    "10⁻⁵ The material always increases by 2 × kg when temperature is increased by 1°C"
+   ],
+   "hi": [
+    "पदार्थ प्रति डिग्री सेल्सियस अपने मूल क्षेत्रफल से 2 × 10⁻⁵ गुना फैलता है।",
+    "10⁻⁵ पदार्थ प्रति डिग्री सेल्सियस अपने मूल आयतन से 2 × गुना फैलता है।",
+    "पदार्थ प्रति डिग्री सेल्सियस अपनी मूल लंबाई से 2 × 10⁻⁵ गुना फैलता है।",
+    "ताप में 1°C की वृद्धि होने पर पदार्थ हमेशा 2 × 10⁻⁵ kg बढ़ता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Linear expansion coefficient",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "α = 2×10⁻⁵ °C⁻¹ means length increases by that fraction per °C.",
+   "hi": "α = 2×10⁻⁵ °C⁻¹ का अर्थ है प्रति °C लंबाई में उतनी भिन्नात्मक वृद्धि।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Eddy current loss",
+  "chapter": "Transformers",
+  "question": {
+   "en": "What will be the eddy current loss if the supply frequency of a transformer becomes double?",
+   "hi": "यदि किसी ट्रांसफॉर्मर की प्रदाय आवृत्ति दोगुनी हो जाए तो भंवर धारा हानि क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "Four times",
+    "No change",
+    "Double",
+    "Half"
+   ],
+   "hi": [
+    "चार गुना",
+    "कोई परिवर्तन नहीं",
+    "दोगुना",
+    "आधा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Eddy current loss",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Eddy current loss ∝ f², so doubling frequency makes it four times.",
+   "hi": "भंवर धारा हानि ∝ f², इसलिए आवृत्ति दोगुनी करने से चार गुना होती है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Motor rotation direction",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the most likely cause if a DC motor runs in the wrong direction?",
+   "hi": "यदि DC मोटर गलत दिशा में चलती है, तो इसका सबसे संभावित कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Faulty bearings",
+    "Incorrect field or armature wiring connections",
+    "High armature resistance",
+    "Worn-out brushes"
+   ],
+   "hi": [
+    "दोषपूर्ण बियरिंग",
+    "गलत क्षेत्र या आर्मेचर वायरिंग कनेक्शन",
+    "उच्च आर्मेचर प्रतिरोध",
+    "ब्रश का घिसना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Motor rotation direction",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Wrong direction is usually due to incorrect field or armature connections.",
+   "hi": "गलत दिशा सामान्यतः गलत क्षेत्र या आर्मेचर कनेक्शन के कारण होती है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Lead-acid charging",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What is the chemical effect that occurs in a battery during the charging process of a Lead Acid battery?",
+   "hi": "लेड एसिड बैटरी की चार्जिंग प्रक्रिया के दौरान बैटरी में होने वाला रासायनिक प्रभाव क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Lead reacts with sulphur to form lead sulphate",
+    "Water dissociation into hydrogen and oxygen",
+    "Lead sulphate decomposes into lead and sulphuric acid",
+    "Sulphuric acid dissociates into hydrogen and sulphate ions"
+   ],
+   "hi": [
+    "लेड, सल्फर के साथ अभिक्रिया करके लेड सल्फेट बनाता है",
+    "जल का हाइड्रोजन और ऑक्सीजन में वियोजन होता है",
+    "लेड सल्फेट लेड और सल्फ्यूरिक अम्ल में विघटित हो जाता है",
+    "सल्फ्यूरिक अम्ल हाइड्रोजन और सल्फेट आयनों में वियोजित हो जाता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid charging",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "On charging, lead sulphate decomposes back to lead and sulphuric acid.",
+   "hi": "चार्जिंग पर लेड सल्फेट पुनः लेड और सल्फ्यूरिक अम्ल में विघटित होता है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Thyristor advantage",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which of the following is a key advantage of using Thyristors in power control applications?",
+   "hi": "निम्नलिखित में से कौन-सा, शक्ति नियंत्रण अनुप्रयोगों में थाइरिस्टर का उपयोग करने का प्रमुख लाभ है?"
+  },
+  "options": {
+   "en": [
+    "High frequency switching",
+    "High efficiency and low power loss",
+    "Small size and low cost",
+    "Low voltage handling capabilities"
+   ],
+   "hi": [
+    "उच्च आवृत्ति स्विचिंग",
+    "उच्च दक्षता और निम्न शक्ति ह्रास",
+    "छोटा आकार और निम्न लागत",
+    "निम्न वोल्टेज हैंडलिंग क्षमताएँ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Thyristor advantage",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Thyristors give high efficiency and low power loss in power control; they are not high-frequency switches.",
+   "hi": "थाइरिस्टर शक्ति नियंत्रण में उच्च दक्षता और निम्न शक्ति हानि देते हैं; ये उच्च-आवृत्ति स्विच नहीं हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Machine efficiency",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If a machine has an efficiency of 80%, it means:",
+   "hi": "यदि किसी मशीन की दक्षता 80% है, तो इसका क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "the machine produces more output than input",
+    "the machine has a velocity ratio and mechanical advantage both equal to 80",
+    "the machine does not have any loss in input energy",
+    "the machine loses 20% of the input"
+   ],
+   "hi": [
+    "मशीन इनपुट से ज़्यादा आउटपुट देती है।",
+    "मशीन का वेग अनुपात और यांत्रिक लाभ दोनों 80 के बराबर होते है।",
+    "मशीन को इनपुट ऊर्जा में कोई हानि नहीं होती है।",
+    "मशीन में इनपुट की 20% हानि होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Machine efficiency",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "80% efficiency means 20% of input energy is lost.",
+   "hi": "80% दक्षता का अर्थ है इनपुट ऊर्जा की 20% हानि।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Capacitors in parallel",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "In parallel grouping of capacitors, what happens to the total capacitance?",
+   "hi": "संधारित्रों के समांतर समूहन में, कुल धारिता पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It increases.",
+    "It becomes zero.",
+    "It decreases."
+   ],
+   "hi": [
+    "यह उतनी ही रहती है।",
+    "यह बढ़ जाती है।",
+    "यह शून्य हो जाती है।",
+    "यह कम हो जाती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Capacitors in parallel",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Capacitances add in parallel, so total capacitance increases.",
+   "hi": "समांतर में धारिताएँ जुड़ती हैं, इसलिए कुल धारिता बढ़ती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Drawing sheet sizes",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the correct length and breadth of the Trimmed sizes of sheets. Designation Trimmed size A0 P. 297 × 420 A1 Q. 420× 594 A2 R. 594 × 841 A3 S. 841 × 1189",
+   "hi": "शीट के समार्कर्तित आकारों की सही लंबाई और चौड़ाई का मिलान कीजिए। पद समार्कर्तित आकार A0 P. 297 × 420 A1 Q. 420× 594 A2 R. 594 × 841 A3 S. 841 × 1189"
+  },
+  "options": {
+   "en": [
+    "A - R, B - S, C - Q, D - P",
+    "A - P, B - R, C - Q, D - S",
+    "A - S, B - R, C - P, D - Q",
+    "A - S, B - R, C - Q, D - P"
+   ],
+   "hi": [
+    "A - R, B - S, C - Q, D - P",
+    "A - P, B - R, C - Q, D - S",
+    "A - S, B - R, C - P, D - Q",
+    "A - S, B - R, C - Q, D - P"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Drawing sheet sizes",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "A0=841×1189, A1=594×841, A2=420×594, A3=297×420.",
+   "hi": "A0=841×1189, A1=594×841, A2=420×594, A3=297×420।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Fuse rating",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What determines the appropriate current rating of a fuse in a circuit?",
+   "hi": "किसी परिपथ में फ्यूज की उपयुक्त धारा रेटिंग का निर्धारण किसके द्वारा किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "The smallest cable rating in the circuit",
+    "The number of electrical devices connected",
+    "The length of the circuit wires",
+    "The voltage supplied to the circuit"
+   ],
+   "hi": [
+    "परिपथ में सबसे छोटी केबल रेटिंग",
+    "कनेक्ट किए गए विद्युत उपकरणों की संख्या",
+    "परिपथ तारों की लंबाई",
+    "परिपथ में दी जाने वाली वोल्टता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuse rating",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Fuse rating is determined by the smallest cable rating in the circuit.",
+   "hi": "फ्यूज रेटिंग परिपथ की सबसे छोटी केबल रेटिंग से निर्धारित होती है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Standard wooden mallet",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of wooden mallets are used for general purpose work such as flattening and bending?",
+   "hi": "निम्नलिखित में से किस प्रकार के वुडन मैलेट का उपयोग, सामान्य प्रयोजन के कार्य जैसे कि चिपटा करने और बंकन के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Bossing mallets",
+    "Side-faked mallets",
+    "Standard wooden mallets",
+    "End-faked mallets"
+   ],
+   "hi": [
+    "बॉसिंग मैलेट",
+    "साइड-फेक्ड मैलेट",
+    "स्टैंडर्ड वुडन मैलेट",
+    "एंड-फेक्ड मैलेट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Standard wooden mallet",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Standard wooden mallets are for general flattening and bending.",
+   "hi": "स्टैंडर्ड वुडन मैलेट सामान्य चिपटा करने और बंकन के लिए होते हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Hazardous waste rules",
+  "chapter": "Safety",
+  "question": {
+   "en": "When did India implement the Hazardous Wastes (Management and Handling) Rules to regulate the disposal and handling of hazardous waste?",
+   "hi": "भारत द्वारा खतरनाक अपशिष्ट के निपटान और हैंडलिंग को विनियमित करने के लिए खतरनाक अपशिष्ट (प्रबंधन तथा हैंडलिंग) नियमावली कब लागू किया गया?"
+  },
+  "options": {
+   "en": [
+    "1987",
+    "2000",
+    "1989",
+    "1982"
+   ],
+   "hi": [
+    "1987",
+    "2000",
+    "1989",
+    "1982"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hazardous waste rules",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Hazardous Wastes (Management and Handling) Rules were implemented in India in 1989.",
+   "hi": "भारत में खतरनाक अपशिष्ट (प्रबंधन तथा हैंडलिंग) नियम 1989 में लागू हुए।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Cleat wiring",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which type of wiring is used only for temporary installations?",
+   "hi": "किस प्रकार की वायरिंग का उपयोग केवल अस्थायी स्थापनाओं के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Casing and capping wiring",
+    "Conduit wiring",
+    "CTS wiring",
+    "Cleat wiring"
+   ],
+   "hi": [
+    "केसिंग और कैपिंग वायरिंग",
+    "कंड्यूट वायरिंग",
+    "CTS वायरिंग",
+    "क्लीट वायरिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cleat wiring",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Cleat wiring is used only for temporary installations.",
+   "hi": "क्लीट वायरिंग केवल अस्थायी स्थापनाओं के लिए प्रयुक्त होती है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Armature resistance",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "A DC generator delivers a load current of 25 A at 200 V. If the generated EMF is 205 V, what is the armature resistance?",
+   "hi": "एक DC जनित्र 200 V पर 25 A लोड धारा वहन करता है। यदि उत्पन्न EMF 205 V है, तो आर्मेचर प्रतिरोध ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.2 Ω",
+    "0.4 Ω",
+    "0.3 Ω",
+    "0.1 Ω"
+   ],
+   "hi": [
+    "0.2 Ω",
+    "0.4 Ω",
+    "0.3 Ω",
+    "0.1 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Armature resistance",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Ra = (205−200)/25 = 0.2 Ω.",
+   "hi": "Ra = (205−200)/25 = 0.2 Ω।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "CTS wiring",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What is another name for CTS wiring?",
+   "hi": "CTS वायरिंग का अन्य नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Conduit wiring",
+    "Batten wiring",
+    "Casing and capping wiring",
+    "Cleat wiring"
+   ],
+   "hi": [
+    "कंड्यूट वायरिंग",
+    "बैटन वायरिंग",
+    "केसिंग और कैपिंग वायरिंग",
+    "क्लीट वायरिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CTS wiring",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "CTS wiring is also called batten wiring.",
+   "hi": "CTS वायरिंग को बैटन वायरिंग भी कहते हैं।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Inductive reactance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What happens to inductive reactance, when frequency increases?",
+   "hi": "जब आवृत्ति बढ़ती है, तो प्रेरणिक प्रतिघात पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "It becomes zero.",
+    "It increases.",
+    "It decreases.",
+    "It remains the same."
+   ],
+   "hi": [
+    "यह शून्य हो जाता है।",
+    "यह बढ़ जाता है।",
+    "यह कम हो जाता है।",
+    "यह उतना ही रहता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Inductive reactance",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "XL = 2πfL increases with frequency.",
+   "hi": "XL = 2πfL आवृत्ति के साथ बढ़ता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Earth resistance tester",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following instruments is used to measure the resistance of an earthing electrode?",
+   "hi": "अर्थिंग इलेक्ट्रोड के प्रतिरोध को मापने के लिए, निम्नलिखित में से किस उपकरण का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Clamp meter",
+    "Tachometer",
+    "Earth resistance tester",
+    "Power analyser"
+   ],
+   "hi": [
+    "क्लैम्प मीटर",
+    "टैकोमीटर",
+    "भू-प्रतिरोध परीक्षक",
+    "शक्ति विश्लेषक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Earth resistance tester",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Earth electrode resistance is measured with an earth resistance tester.",
+   "hi": "अर्थिंग इलेक्ट्रोड प्रतिरोध भू-प्रतिरोध परीक्षक से मापा जाता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "MCCB shunt release",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "A shunt release in an MCCB is commonly used for:",
+   "hi": "MCCB में शंट रिलीज का उपयोग सामान्यतः निम्नलिखित में से किस के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "overcurrent protection",
+    "improving power factor",
+    "remote tripping of the MCCB",
+    "voltage stabilisation"
+   ],
+   "hi": [
+    "अधिभार सुरक्षा",
+    "शक्ति गुणक में सुधार",
+    "MCCB की रिमोट ट्रिपिंग",
+    "वोल्टता स्थिरीकरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "MCCB shunt release",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "A shunt release is used for remote tripping of the MCCB.",
+   "hi": "शंट रिलीज MCCB की रिमोट ट्रिपिंग के लिए प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Industrial waste disposal",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important to follow proper disposal procedures for industrial waste?",
+   "hi": "औद्योगिक अपशिष्ट के लिए उचित निपटान प्रक्रियाओं का पालन करना क्यों महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "To allow waste to decompose anywhere",
+    "To reduce the number of trash bins needed",
+    "To save time and effort in sorting waste",
+    "To comply with environmental regulations and reduce pollution"
+   ],
+   "hi": [
+    "अपशिष्ट को कहीं भी विघटित होने देने के लिए",
+    "आवश्यक कचरा डिब्बों की संख्या को कम करने के लिए",
+    "कचरे के वर्गीकरण में लगने वाले समय और प्रयास को बचाने के लिए",
+    "पर्यावरण नियमों का पालन करने के लिए तथा प्रदूषण को कम करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Industrial waste disposal",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Proper disposal ensures environmental compliance and reduces pollution.",
+   "hi": "उचित निपटान पर्यावरण नियमों का पालन और प्रदूषण में कमी सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Optical pyrometer",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What does an optical pyrometer measure?",
+   "hi": "प्रकाशिक उत्तापमापी क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "The relative density of liquids",
+    "The temperature of the surface",
+    "The volume of liquids",
+    "The pressure of gases"
+   ],
+   "hi": [
+    "द्रवों का आपेक्षिक घनत्व",
+    "पृष्ठ का तापमान",
+    "द्रवों का आयतन",
+    "गैसों का दाब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Optical pyrometer",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "An optical pyrometer measures surface temperature without contact.",
+   "hi": "प्रकाशिक उत्तापमापी बिना संपर्क पृष्ठ तापमान मापता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "French curve",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When drawing a curved line of a specific length in an engineering drawing, which tool is most appropriate for ensuring accuracy?",
+   "hi": "इंजीनियरी ड्राइंग में किसी विशिष्ट लंबाई की वक्रित रेखा खींचते समय, सटीकता सुनिश्चित करने के लिए कौन-सा उपकरण सबसे उपयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Protractor",
+    "Straightedge",
+    "French Curve",
+    "Compass"
+   ],
+   "hi": [
+    "चांदा",
+    "स्ट्रेटएज",
+    "फ्रेंच वक्र",
+    "परकार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "French curve",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "A French curve draws curved lines accurately.",
+   "hi": "फ्रेंच वक्र वक्रित रेखाएँ सटीकता से खींचता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Continuity test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "In a single-phase transformer, which instrument is used to check continuity between the primary and secondary windings when they are not energised?",
+   "hi": "एकल-फेज ट्रांसफॉर्मर में, जब वे ऊर्जान्वित नहीं होते हैं, तो प्राथमिक और द्वितीयक वाइंडिंग के बीच सातत्य की जांच करने के लिए किस उपकरण का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Use a multimeter set to ohms",
+    "Use a multimeter set to voltage",
+    "Use a multimeter set to current",
+    "Use an energy meter"
+   ],
+   "hi": [
+    "ओम पर सेट मल्टीमीटर का उपयोग करें",
+    "वोल्टेज पर सेट मल्टीमीटर का उपयोग करें",
+    "धारा पर सेट मल्टीमीटर का उपयोग करें",
+    "ऊर्जा मीटर का उपयोग करें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Continuity test",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Continuity is checked with a multimeter set to ohms on a de-energised transformer.",
+   "hi": "ऊर्जाहीन ट्रांसफॉर्मर पर सातत्य ओम पर सेट मल्टीमीटर से जाँचा जाता है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Line definition",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In engineering drawing, what is defined as the path of a moving point with no thickness?",
+   "hi": "इंजीनियरी ड्राइंग में, बिना किसी मोटाई वाले गतिमान बिंदु के पथ रूप में किसे परिभाषित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Angle",
+    "Curve",
+    "Point",
+    "Line"
+   ],
+   "hi": [
+    "कोण",
+    "वक्र",
+    "बिंदु",
+    "रेखा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Line definition",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "A line is the path of a moving point with no thickness.",
+   "hi": "रेखा बिना मोटाई वाले गतिमान बिंदु का पथ है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Lockout/Tagout",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary purpose of implementing Lockout/Tagout (LOTO) procedures when working on a DC motor?",
+   "hi": "DC मोटर पर कार्य करते समय लॉकआउट/टैगआउट (LOTO) प्रक्रियाओं को क्रियान्वित करने का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To improve motor cooling",
+    "To prevent accidental startup during maintenance",
+    "To measure motor speed",
+    "To increase motor efficiency"
+   ],
+   "hi": [
+    "मोटर कूलिंग में सुधार करना",
+    "अनुरक्षण के दौरान आकस्मिक स्टार्टअप को रोकना",
+    "मोटर की चाल को मापना",
+    "मोटर की दक्षता को बढ़ाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Lockout/Tagout",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "LOTO prevents accidental startup during maintenance.",
+   "hi": "LOTO अनुरक्षण के दौरान आकस्मिक स्टार्टअप रोकता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Equipotential bonding",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is the significance of the term 'equipotential bonding' in the context of IEEE regulations for earthing?",
+   "hi": "भू-संपर्कन के लिए IEEE विनियमों के संदर्भ में 'समविभव बंधन' शब्द का क्या महत्व है?"
+  },
+  "options": {
+   "en": [
+    "It ensures that electrical systems operate at different voltage levels.",
+    "It is a method to increase the resistance of the grounding system.",
+    "It refers to the insulation of electrical cables.",
+    "It refers to ensuring that all metallic parts of electrical systems are connected together to maintain the same electrical potential."
+   ],
+   "hi": [
+    "यह सुनिश्चित करता है कि विद्युत प्रणालियाँ विभिन्न वोल्टेज स्तरों पर प्रचालित हों।",
+    "यह ग्राउंडिंग प्रणाली के प्रतिरोध को बढ़ाने की एक विधि है।",
+    "यह विद्युत केबलों के रोधन को संदर्भित करता है।",
+    "इसका तात्पर्य यह सुनिश्चित करना है कि विद्युत प्रणालियों के सभी धात्विक भाग एक साथ जुड़े रहें ताकि समान विद्युत विभव बना रहे।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Equipotential bonding",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Equipotential bonding connects metallic parts together to maintain same potential.",
+   "hi": "समविभव बंधन धात्विक भागों को जोड़कर समान विभव बनाए रखता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Brazed lap joint",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Identify the type of brazed joint shown below.",
+   "hi": "नीचे दर्शाए गए ब्रेज़ित संधि के प्रकार की पहचान करें।"
+  },
+  "options": {
+   "en": [
+    "Joggle Lap",
+    "Simple Lap",
+    "Strapped Lap",
+    "Butted Flange"
+   ],
+   "hi": [
+    "जॉगल लैप",
+    "सरल लैप",
+    "स्ट्रैप्ड लैप",
+    "बटेड फ्लैंज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Brazed lap joint",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "The figure shows two overlapping plates brazed as a simple lap joint.",
+   "hi": "आकृति में दो अतिव्यापी प्लेटों का सरल लैप ब्रेजित जोड़ दिखाया गया है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250502_s2_q60.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/instrument-mechanic_20250502_s2_q60.svg",
+  "image": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250502_s2_q60.svg"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Vernier caliper least count",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A vernier caliper has a main scale division of 1 mm and 20 vernier divisions. What is its least count?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) एक वर्नियर कैलिपर का मुख्य स्केल विभाजन 1 mm और वर्नियर विभाजन 20 हैं। इसका अल्पतमांक क्या है?"
+  },
+  "options": {
+   "en": [
+    "0.01 mm",
+    "0.02 mm",
+    "0.10 mm",
+    "0.05 mm"
+   ],
+   "hi": [
+    "0.01 mm",
+    "0.02 mm",
+    "0.10 mm",
+    "0.05 mm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vernier caliper least count",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "Least count = main scale division ÷ number of vernier divisions = 1 ÷ 20 = 0.05 mm.",
+   "hi": "अल्पतमांक = मुख्य स्केल विभाजन ÷ वर्नियर विभाजनों की संख्या = 1 ÷ 20 = 0.05 mm।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "RTD Pt100",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) A Pt100 resistance temperature detector (RTD) has a resistance of 100 Ω at 0 °C. As temperature rises, its resistance:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) Pt100 प्रतिरोध तापमान संसूचक (RTD) का प्रतिरोध 0 °C पर 100 Ω है। तापमान बढ़ने पर इसका प्रतिरोध:"
+  },
+  "options": {
+   "en": [
+    "Decreases",
+    "Increases",
+    "Remains exactly 100 Ω",
+    "Becomes zero"
+   ],
+   "hi": [
+    "घटता है",
+    "बढ़ता है",
+    "ठीक 100 Ω रहता है",
+    "शून्य हो जाता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "RTD Pt100",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Platinum has a positive temperature coefficient, so RTD resistance rises predictably with temperature.",
+   "hi": "प्लैटिनम का तापमान गुणांक धनात्मक है, इसलिए RTD प्रतिरोध तापमान के साथ अनुमानित रूप से बढ़ता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Negative feedback",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) In a control system, negative feedback is mainly used to:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) नियंत्रण तंत्र में ऋणात्मक पुनर्भरण मुख्यतः किसलिए प्रयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Increase the error continuously",
+    "Remove the need for a sensor",
+    "Reduce error and improve stability and accuracy",
+    "Make the output independent of the input"
+   ],
+   "hi": [
+    "त्रुटि लगातार बढ़ाने के लिए",
+    "सेंसर की आवश्यकता समाप्त करने के लिए",
+    "त्रुटि घटाने और स्थिरता व यथार्थता सुधारने के लिए",
+    "निर्गत को आगत से स्वतंत्र बनाने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Negative feedback",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Feeding back a portion of the output in opposition to the input reduces error and improves stability.",
+   "hi": "निर्गत का एक भाग आगत के विपरीत पुनर्भरण करने से त्रुटि घटती है और स्थिरता सुधरती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Clamp meter",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) What is the main advantage of a clamp meter for measuring AC current?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) AC धारा मापने के लिए क्लैंप मीटर का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "It measures current without breaking the circuit",
+    "It measures resistance directly",
+    "It works only on DC",
+    "It needs the conductor to be cut"
+   ],
+   "hi": [
+    "यह परिपथ तोड़े बिना धारा मापता है",
+    "यह प्रतिरोध सीधे मापता है",
+    "यह केवल DC पर कार्य करता है",
+    "इसके लिए चालक काटना पड़ता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Clamp meter",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "The clamp senses the magnetic field around the conductor, so current is measured without opening the circuit.",
+   "hi": "क्लैंप चालक के चारों ओर चुंबकीय क्षेत्र महसूस करता है, इसलिए परिपथ खोले बिना धारा मापी जाती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Zener diode",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "(Practice replacement) A zener diode is mainly used as a voltage regulator because it:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ज़ेनर डायोड मुख्यतः वोल्टेज नियामक के रूप में प्रयुक्त होता है क्योंकि यह:"
+  },
+  "options": {
+   "en": [
+    "Maintains an almost constant voltage in reverse breakdown",
+    "Conducts only in forward bias",
+    "Acts as a capacitor",
+    "Amplifies audio signals"
+   ],
+   "hi": [
+    "पश्च भंजन में लगभग स्थिर वोल्टेज बनाए रखता है",
+    "केवल अग्र अभिनति में चालित होता है",
+    "संधारित्र की तरह कार्य करता है",
+    "श्रव्य संकेतों का प्रवर्धन करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Zener diode",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "In reverse breakdown the zener voltage stays nearly constant over a range of current, regulating the output.",
+   "hi": "पश्च भंजन में धारा की एक परास में ज़ेनर वोल्टेज लगभग स्थिर रहता है, जिससे निर्गत नियंत्रित रहता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Drawing scale",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "(Practice replacement) A drawing scale of 1:2 means that the drawing size is:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ड्राइंग स्केल 1:2 का अर्थ है कि ड्राइंग का आकार है:"
+  },
+  "options": {
+   "en": [
+    "Twice the actual size",
+    "Equal to the actual size",
+    "Half the actual size",
+    "Ten times the actual size"
+   ],
+   "hi": [
+    "वास्तविक आकार का दोगुना",
+    "वास्तविक आकार के बराबर",
+    "वास्तविक आकार का आधा",
+    "वास्तविक आकार का दस गुना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Drawing scale",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "In 1:2, one unit on the drawing represents two units on the object, so it is a reducing scale.",
+   "hi": "1:2 में ड्राइंग की एक इकाई वस्तु की दो इकाइयाँ दर्शाती है, इसलिए यह लघुकरण स्केल है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Capacitor discharge",
+  "chapter": "Safety",
+  "question": {
+   "en": "(Practice replacement) Before working on a circuit containing a charged capacitor, the safe practice is to:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) आवेशित संधारित्र वाले परिपथ पर कार्य करने से पहले सुरक्षित पद्धति है:"
+  },
+  "options": {
+   "en": [
+    "Touch both terminals with bare hands",
+    "Discharge the capacitor safely through a suitable resistor",
+    "Short it with a screwdriver near the face",
+    "Ignore it if the supply is off"
+   ],
+   "hi": [
+    "दोनों टर्मिनलों को नंगे हाथों से छूना",
+    "उपयुक्त प्रतिरोधक से संधारित्र को सुरक्षित रूप से निरावेशित करना",
+    "चेहरे के पास पेचकस से इसे शॉर्ट करना",
+    "आपूर्ति बंद हो तो इसे अनदेखा करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Capacitor discharge",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "A capacitor can retain charge after switch-off; discharging through a resistor removes the stored energy safely.",
+   "hi": "बंद करने के बाद भी संधारित्र आवेश रख सकता है; प्रतिरोधक से निरावेशन संचित ऊर्जा सुरक्षित रूप से हटाता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Percentage error",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "(Practice replacement) An instrument reads 102 units when the true value is 100 units. What is the percentage error?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) एक उपकरण 102 इकाई पढ़ता है जबकि वास्तविक मान 100 इकाई है। प्रतिशत त्रुटि क्या है?"
+  },
+  "options": {
+   "en": [
+    "0.2%",
+    "102%",
+    "20%",
+    "2%"
+   ],
+   "hi": [
+    "0.2%",
+    "102%",
+    "20%",
+    "2%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percentage error",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "Percentage error = (102 − 100)/100 × 100 = 2%.",
+   "hi": "प्रतिशत त्रुटि = (102 − 100)/100 × 100 = 2%।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Bourdon tube gauge",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) In a Bourdon tube pressure gauge, increasing pressure causes the flattened curved tube to:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) बॉर्डन ट्यूब दाब गेज में दाब बढ़ने से चपटी वक्र नली:"
+  },
+  "options": {
+   "en": [
+    "Collapse completely",
+    "Tend to straighten, moving the pointer through a linkage",
+    "Rotate at high speed",
+    "Change its colour"
+   ],
+   "hi": [
+    "पूरी तरह दब जाती है",
+    "सीधी होने की प्रवृत्ति रखती है, जिससे लिंकेज द्वारा सूचक चलता है",
+    "उच्च गति से घूमती है",
+    "अपना रंग बदलती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Bourdon tube gauge",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "Pressure tends to straighten the Bourdon tube; the free-end movement is amplified to the pointer.",
+   "hi": "दाब बॉर्डन ट्यूब को सीधा करने की प्रवृत्ति रखता है; मुक्त सिरे की गति सूचक तक प्रवर्धित होती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Thermocouple",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) A thermocouple produces a voltage when its two junctions of dissimilar metals are at different temperatures. This is based on the:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) थर्मोकपल तब वोल्टेज उत्पन्न करता है जब असमान धातुओं से बनी उसकी दो संधियाँ भिन्न तापमानों पर होती हैं। यह किस पर आधारित है?"
+  },
+  "options": {
+   "en": [
+    "Electromagnetic induction only",
+    "Hall effect",
+    "Photoelectric effect",
+    "Seebeck effect"
+   ],
+   "hi": [
+    "केवल विद्युत-चुंबकीय प्रेरण",
+    "हॉल प्रभाव",
+    "प्रकाश-विद्युत प्रभाव",
+    "सीबेक प्रभाव"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Thermocouple",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "The Seebeck effect generates an EMF proportional to the temperature difference between the junctions.",
+   "hi": "सीबेक प्रभाव संधियों के तापमान अंतर के समानुपाती EMF उत्पन्न करता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "PID derivative action",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) In a PID controller, derivative action responds mainly to:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) PID नियंत्रक में अवकलज क्रिया मुख्यतः किस पर प्रतिक्रिया करती है?"
+  },
+  "options": {
+   "en": [
+    "The rate of change of error",
+    "The steady-state error only",
+    "The supply voltage",
+    "The colour of the process fluid"
+   ],
+   "hi": [
+    "त्रुटि के परिवर्तन की दर पर",
+    "केवल स्थायी-अवस्था त्रुटि पर",
+    "आपूर्ति वोल्टेज पर",
+    "प्रक्रम द्रव के रंग पर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "PID derivative action",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Derivative action is proportional to how fast the error is changing, helping anticipate overshoot.",
+   "hi": "अवकलज क्रिया त्रुटि के बदलने की गति के समानुपाती होती है और अतिक्रमण का पूर्वानुमान लगाने में सहायता करती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Megger",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A megger (insulation tester) is used to measure:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) मेगर (रोधन परीक्षक) किसे मापने के लिए प्रयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Very low resistance of a fuse",
+    "AC frequency",
+    "Insulation resistance using a high DC test voltage",
+    "Capacitance of a motor"
+   ],
+   "hi": [
+    "फ़्यूज़ का अत्यंत निम्न प्रतिरोध",
+    "AC आवृत्ति",
+    "उच्च DC परीक्षण वोल्टेज से रोधन प्रतिरोध",
+    "मोटर की धारिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Megger",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "A megger applies a high DC voltage and measures the very high resistance of insulation, usually in megohms.",
+   "hi": "मेगर उच्च DC वोल्टेज लगाकर रोधन का अत्यंत उच्च प्रतिरोध मापता है, सामान्यतः मेगाओम में।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Op-amp inverting gain",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "(Practice replacement) An inverting op-amp amplifier has Rf = 100 kΩ and Rin = 10 kΩ. What is its voltage gain?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) एक प्रतिलोमक op-amp प्रवर्धक में Rf = 100 kΩ और Rin = 10 kΩ है। इसकी वोल्टेज लब्धि क्या है?"
+  },
+  "options": {
+   "en": [
+    "-0.1",
+    "10",
+    "-10",
+    "100"
+   ],
+   "hi": [
+    "-0.1",
+    "10",
+    "-10",
+    "100"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Op-amp inverting gain",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Gain = −Rf/Rin = −100/10 = −10; the negative sign shows phase inversion.",
+   "hi": "लब्धि = −Rf/Rin = −100/10 = −10; ऋणात्मक चिह्न कला प्रतिलोमन दर्शाता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Dead weight tester",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A dead weight tester is used for:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) डेड वेट परीक्षक किसके लिए प्रयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Calibrating pressure gauges accurately",
+    "Measuring temperature",
+    "Testing insulation",
+    "Measuring shaft speed"
+   ],
+   "hi": [
+    "दाब गेजों का यथार्थ अंशांकन",
+    "तापमान मापना",
+    "रोधन परीक्षण",
+    "शाफ़्ट गति मापना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Dead weight tester",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "Known weights on a piston of known area generate a precise pressure for calibrating pressure gauges.",
+   "hi": "ज्ञात क्षेत्रफल वाले पिस्टन पर ज्ञात भार यथार्थ दाब उत्पन्न करते हैं, जिससे दाब गेज अंशांकित होते हैं।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Strain gauge",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) A bonded strain gauge measures strain because, when stretched, its:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) बंधित विकृति गेज विकृति मापता है क्योंकि खिंचने पर इसका:"
+  },
+  "options": {
+   "en": [
+    "Colour changes",
+    "Magnetic field reverses",
+    "Weight becomes zero",
+    "Electrical resistance changes"
+   ],
+   "hi": [
+    "रंग बदलता है",
+    "चुंबकीय क्षेत्र उलट जाता है",
+    "भार शून्य हो जाता है",
+    "विद्युत प्रतिरोध बदलता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Strain gauge",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Stretching the gauge grid changes its length and cross-section, changing resistance in proportion to strain.",
+   "hi": "गेज ग्रिड के खिंचने से उसकी लंबाई और अनुप्रस्थ काट बदलते हैं, जिससे प्रतिरोध विकृति के समानुपात में बदलता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ }
+]

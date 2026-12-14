@@ -1,0 +1,2558 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Lettering height",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When creating 10 mm single-stroke capital letters in vertical style, what does the 10 mm distance between horizontal parallel lines represent?",
+   "hi": "ऊर्ध्वाधर शैली में 10 mm एकल-स्ट्रोक बड़े अक्षर बनाते समय, क्षैतिज समांतर रेखाओं के बीच 10 mm दूरी क्या दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Letter width",
+    "Letter height",
+    "Stroke thickness",
+    "Interline spacing"
+   ],
+   "hi": [
+    "अक्षर की चौड़ाई",
+    "अक्षर की ऊँचाई",
+    "स्ट्रोक की मोटाई",
+    "अंतर-रेखा अंतराल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Lettering height",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "The distance between the horizontal guide lines equals the capital letter height.",
+   "hi": "क्षैतिज मार्गदर्शक रेखाओं के बीच की दूरी बड़े अक्षर की ऊँचाई के बराबर होती है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Caution sign colour",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following colours is commonly used for caution signs?",
+   "hi": "सावधानी चिह्नों के लिए सामान्यतः निम्नलिखित में से कौन-सा रंग उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Blue",
+    "Yellow",
+    "Red",
+    "Green"
+   ],
+   "hi": [
+    "नीला",
+    "पीला",
+    "लाल",
+    "हरा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Caution sign colour",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Yellow is the standard colour for caution/warning signs.",
+   "hi": "पीला सावधानी/चेतावनी चिह्नों का मानक रंग है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Copper conductor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following is the primary reason why copper is widely used as a conductor in electrical wiring?",
+   "hi": "विद्युत वायरिंग में चालक के रूप में ताँबा व्यापक रूप से उपयोग होने का प्राथमिक कारण निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Copper has low resistance and high conductivity.",
+    "Copper has a low melting point.",
+    "Copper is abundant and inexpensive.",
+    "Copper has high resistance to electricity."
+   ],
+   "hi": [
+    "ताँबे का प्रतिरोध कम और चालकता अधिक होती है।",
+    "ताँबे का गलनांक कम होता है।",
+    "ताँबा प्रचुर और सस्ता है।",
+    "ताँबे का विद्युत प्रतिरोध अधिक होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Copper conductor",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "Copper's low resistivity/high conductivity gives low losses in wiring.",
+   "hi": "ताँबे की कम प्रतिरोधकता/अधिक चालकता से वायरिंग में हानि कम होती है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Walk-in cooler condensing unit",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "Which of the following components of a walk-in cooler is used to mount condensing unit assembly?",
+   "hi": "वॉक-इन कूलर का निम्नलिखित में से कौन-सा घटक संघनक इकाई असेंबली को माउंट करने के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Condensate water evaporator",
+    "Condenser unit rack",
+    "Drain line heater",
+    "Heat exchanger"
+   ],
+   "hi": [
+    "संघनित जल वाष्पित्र",
+    "संघनित्र इकाई रैक",
+    "ड्रेन लाइन हीटर",
+    "ऊष्मा विनिमयित्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Walk-in cooler condensing unit",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "The condenser unit rack supports/mounts the condensing unit assembly.",
+   "hi": "संघनित्र इकाई रैक संघनक इकाई असेंबली को सहारा/माउंट करता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Automatic expansion valve",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "Which of the following expansion valves functions to maintain a constant pressure in the evaporator?",
+   "hi": "निम्नलिखित में से कौन-सा प्रसार वाल्व वाष्पित्र में स्थिर दाब बनाए रखने का कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Electronic expansion valve",
+    "Level master control",
+    "Automatic expansion valve",
+    "Thermostatic expansion valve"
+   ],
+   "hi": [
+    "इलेक्ट्रॉनिक प्रसार वाल्व",
+    "लेवल मास्टर कंट्रोल",
+    "स्वचालित प्रसार वाल्व",
+    "तापस्थैतिक प्रसार वाल्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Automatic expansion valve",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "An automatic expansion valve maintains constant evaporator pressure.",
+   "hi": "स्वचालित प्रसार वाल्व वाष्पित्र दाब स्थिर बनाए रखता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Car AC maintenance",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following care and maintenance of car air-conditioning is INCORRECT?",
+   "hi": "कार वातानुकूलन की देखभाल और अनुरक्षण के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Do not replace the evaporator coil to prevent ice formation.",
+    "Vacuum the filter if it is dirty from driving in dusty or polluted areas.",
+    "Replace the cabin air filter regularly to prevent dust and pollen from clogging the system.",
+    "Perform electrical repairs to resolve issues with the electrical components of the AC unit."
+   ],
+   "hi": [
+    "बर्फ जमना रोकने के लिए वाष्पित्र कुंडली न बदलें।",
+    "धूल या प्रदूषित क्षेत्र में चलने से फ़िल्टर गंदा हो तो उसे वैक्यूम करें।",
+    "धूल और पराग से प्रणाली बंद होना रोकने के लिए केबिन वायु फ़िल्टर नियमित बदलें।",
+    "AC इकाई के विद्युत घटकों की समस्याएँ दूर करने के लिए विद्युत मरम्मत करें।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Car AC maintenance",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Not replacing/servicing a faulty evaporator coil is incorrect maintenance; filters and electrical repairs are proper care.",
+   "hi": "दोषपूर्ण वाष्पित्र कुंडली न बदलना/ठीक न करना गलत अनुरक्षण है; फ़िल्टर और विद्युत मरम्मत उचित देखभाल है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Prick punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A 100-mm prick punch with a 7-mm diameter body could have a 2.5-mm diameter point ground to an angle of __________.",
+   "hi": "7 mm व्यास बॉडी वाले 100 mm प्रिक पंच की नोक का व्यास 2.5 mm हो सकता है, जिसे __________ के कोण पर ग्राइंड किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ],
+   "hi": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Prick punch",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "A prick punch point is ground to about 30° for light, accurate marking.",
+   "hi": "हल्के, यथार्थ चिह्नांकन के लिए प्रिक पंच नोक लगभग 30° पर ग्राइंड की जाती है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Tube ice generator",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "In which of the following components of ice cube machine, is the water frozen in tubes, extended vertically within a surrounding casing?",
+   "hi": "आइस क्यूब मशीन के निम्नलिखित में से किस घटक में जल ऊर्ध्वाधर नलियों में, चारों ओर के आवरण के भीतर, जमाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Compressor",
+    "Condenser",
+    "Tube ice generator",
+    "Capillary tube"
+   ],
+   "hi": [
+    "संपीडित्र",
+    "संघनित्र",
+    "ट्यूब आइस जनरेटर",
+    "केशिका नली"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tube ice generator",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "In a tube ice generator, water freezes inside vertical tubes within the casing.",
+   "hi": "ट्यूब आइस जनरेटर में जल आवरण के भीतर ऊर्ध्वाधर नलियों में जमता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "SI unit of heat",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "The SI Unit of heat is _____.",
+   "hi": "ऊष्मा का SI मात्रक _____ है।"
+  },
+  "options": {
+   "en": [
+    "kilogram",
+    "Ohm",
+    "Watt",
+    "Joule"
+   ],
+   "hi": [
+    "किलोग्राम",
+    "ओम",
+    "वाट",
+    "जूल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "SI unit of heat",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "Heat is energy, whose SI unit is the joule.",
+   "hi": "ऊष्मा ऊर्जा है, जिसका SI मात्रक जूल है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Percentage to decimal",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Convert 8.5% into a decimal.",
+   "hi": "8.5% को दशमलव में बदलिए।"
+  },
+  "options": {
+   "en": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ],
+   "hi": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage to decimal",
+   "keyConcept": "Workshop Calculation • Refrigeration & AC Mechanic",
+   "en": "8.5% = 8.5 ÷ 100 = 0.085.",
+   "hi": "8.5% = 8.5 ÷ 100 = 0.085 होता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Dehumidification",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "Removal of moisture from the air, without change in its dry bulb temperature (DBT), is called ______.",
+   "hi": "शुष्क-बल्ब तापमान (DBT) में परिवर्तन किए बिना वायु से नमी निकालना ______ कहलाता है।"
+  },
+  "options": {
+   "en": [
+    "latent heat",
+    "humidification",
+    "dehumidification",
+    "sensible heat"
+   ],
+   "hi": [
+    "गुप्त ऊष्मा",
+    "आर्द्रीकरण",
+    "निरार्द्रीकरण",
+    "संवेद्य ऊष्मा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Dehumidification",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "Removing moisture from air is dehumidification.",
+   "hi": "वायु से नमी निकालना निरार्द्रीकरण है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Carnot refrigerator COP",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "A machine working on a Carnot cycle operates between 305 K and 260 K. What will be the COP when it is operated as a refrigerating machine?",
+   "hi": "कार्नो चक्र पर कार्य करने वाली मशीन 305 K और 260 K के बीच चलती है। प्रशीतन मशीन के रूप में चलाने पर COP कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "3.84",
+    "5.78",
+    "4.25",
+    "2.67"
+   ],
+   "hi": [
+    "3.84",
+    "5.78",
+    "4.25",
+    "2.67"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Carnot refrigerator COP",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "COP = 260/(305−260) = 260/45 ≈ 5.78.",
+   "hi": "COP = 260/(305−260) = 260/45 ≈ 5.78 होता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "HVAC system selection",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "HVAC system selection does NOT depend on the ________.",
+   "hi": "HVAC प्रणाली का चयन ________ पर निर्भर नहीं करता है।"
+  },
+  "options": {
+   "en": [
+    "owner's desire",
+    "building configuration",
+    "number of tubes",
+    "climate condition"
+   ],
+   "hi": [
+    "स्वामी की इच्छा",
+    "भवन संरचना",
+    "नलियों की संख्या",
+    "जलवायु दशा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "HVAC system selection",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Selection depends on owner needs, building configuration and climate, not number of tubes.",
+   "hi": "चयन स्वामी आवश्यकता, भवन संरचना और जलवायु पर निर्भर करता है, नलियों की संख्या पर नहीं।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Subcooling effect",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "For a given subcooling in °C, the increase in refrigeration effect is ____________.",
+   "hi": "दिए गए °C अवशीतलन के लिए प्रशीतन प्रभाव में वृद्धि ____________ होती है।"
+  },
+  "options": {
+   "en": [
+    "proportional to the specific heat of the liquid",
+    "proportional to the entropy of the liquid",
+    "inversely proportional to the specific heat of the liquid",
+    "proportional to the irreversibility of the liquid"
+   ],
+   "hi": [
+    "द्रव की विशिष्ट ऊष्मा के समानुपाती",
+    "द्रव की एन्ट्रॉपी के समानुपाती",
+    "द्रव की विशिष्ट ऊष्मा के व्युत्क्रमानुपाती",
+    "द्रव की अनुक्रमणीयता के समानुपाती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Subcooling effect",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "Extra refrigerating effect from subcooling ≈ liquid specific heat × degrees of subcooling.",
+   "hi": "अवशीतलन से अतिरिक्त प्रशीतन प्रभाव ≈ द्रव विशिष्ट ऊष्मा × अवशीतलन डिग्री होता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Series resistance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a series circuit, three resistors of 10 ohms, 20 ohms, and R ohms are connected in series with a 12 V battery. What is the value of resistance R if current flowing in the circuit is 0.2 A?",
+   "hi": "श्रेणी परिपथ में 10 ओम, 20 ओम और R ओम के तीन प्रतिरोधक 12 V बैटरी से श्रेणी में जुड़े हैं। यदि परिपथ धारा 0.2 A है तो R का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "10 ohms",
+    "20 ohms",
+    "30 ohms",
+    "40 ohms"
+   ],
+   "hi": [
+    "10 ओम",
+    "20 ओम",
+    "30 ओम",
+    "40 ओम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series resistance",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "Total resistance = 12 ÷ 0.2 = 60 Ω, so R = 60 − 10 − 20 = 30 Ω.",
+   "hi": "कुल प्रतिरोध = 12 ÷ 0.2 = 60 Ω, अतः R = 60 − 10 − 20 = 30 Ω होता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "SI unit of temperature",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of temperature is/are _____.",
+   "hi": "तापमान का SI मात्रक _____ है।"
+  },
+  "options": {
+   "en": [
+    "both kelvin and celsius",
+    "celsius",
+    "kelvin",
+    "fahrenheit"
+   ],
+   "hi": [
+    "केल्विन और सेल्सियस दोनों",
+    "सेल्सियस",
+    "केल्विन",
+    "फारेनहाइट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of temperature",
+   "keyConcept": "Workshop Calculation • Refrigeration & AC Mechanic",
+   "en": "The SI unit of thermodynamic temperature is the kelvin.",
+   "hi": "ऊष्मागतिक तापमान का SI मात्रक केल्विन है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Pneumatic controllers",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "________________ controllers uses compressed air to control Central Industrial Air Conditioning Systems.",
+   "hi": "________________ नियंत्रक केंद्रीय औद्योगिक वातानुकूलन प्रणालियों को नियंत्रित करने के लिए संपीडित वायु का उपयोग करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Robotic",
+    "Automated",
+    "Pneumatic",
+    "Hydraulic"
+   ],
+   "hi": [
+    "रोबोटिक",
+    "स्वचालित",
+    "वायवीय",
+    "जलचालित"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pneumatic controllers",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Pneumatic controllers use compressed air as the control medium.",
+   "hi": "वायवीय नियंत्रक नियंत्रण माध्यम के रूप में संपीडित वायु उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Refrigeration controls",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "Refrigeration controls are the refrigeration tools used to control the _______.",
+   "hi": "प्रशीतन नियंत्रक वे प्रशीतन उपकरण हैं जिनका उपयोग _______ को नियंत्रित करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "flow of refrigerant at various points throughout the refrigeration cycle",
+    "pressure of refrigerant at various points throughout the refrigeration cycle",
+    "heat of refrigerant at various points throughout the refrigeration cycle",
+    "temperature of refrigerant at various points throughout the refrigeration cycle"
+   ],
+   "hi": [
+    "प्रशीतन चक्र के विभिन्न बिंदुओं पर प्रशीतक का प्रवाह",
+    "प्रशीतन चक्र के विभिन्न बिंदुओं पर प्रशीतक का दाब",
+    "प्रशीतन चक्र के विभिन्न बिंदुओं पर प्रशीतक की ऊष्मा",
+    "प्रशीतन चक्र के विभिन्न बिंदुओं पर प्रशीतक का तापमान"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Refrigeration controls",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "Refrigeration controls regulate refrigerant flow at various points of the cycle.",
+   "hi": "प्रशीतन नियंत्रक चक्र के विभिन्न बिंदुओं पर प्रशीतक प्रवाह नियंत्रित करते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Hidden lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which type of line is used to represent hidden edges or surfaces in a technical drawing, as per BIS SP 46-2003?",
+   "hi": "BIS SP 46-2003 के अनुसार तकनीकी ड्राइंग में छिपे किनारों या पृष्ठों को दर्शाने के लिए किस प्रकार की रेखा उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Continuous thin line",
+    "Continuous thick line",
+    "Dashed thin line",
+    "Chain thin line"
+   ],
+   "hi": [
+    "सतत पतली रेखा",
+    "सतत मोटी रेखा",
+    "डैश वाली पतली रेखा",
+    "चेन पतली रेखा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hidden lines",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "Hidden edges are shown by dashed thin lines.",
+   "hi": "छिपे किनारे डैश वाली पतली रेखाओं से दर्शाए जाते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Leg and point calipers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following calipers are used for marking lines, parallel to inside and outside edges and for locating the centre of round bars?",
+   "hi": "निम्नलिखित में से कौन-से कैलिपर आंतरिक और बाहरी किनारों के समांतर रेखाएँ चिह्नित करने तथा गोल छड़ों का केंद्र ज्ञात करने के लिए उपयोग किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Leg and point calipers",
+    "Simple calipers",
+    "Firm joint calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जोड़ कैलिपर",
+    "पाद और बिंदु कैलिपर",
+    "सरल कैलिपर",
+    "दृढ़ जोड़ कैलिपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Leg and point calipers",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Leg-and-point (odd-leg) calipers mark parallel lines and locate round-bar centres.",
+   "hi": "पाद और बिंदु कैलिपर समांतर रेखाएँ चिह्नित करते हैं और गोल छड़ केंद्र ज्ञात करते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Road test authorisation",
+  "chapter": "Safety",
+  "question": {
+   "en": "Who is authorised to conduct road tests on workshop vehicles?",
+   "hi": "कार्यशाला वाहनों का सड़क परीक्षण करने के लिए कौन अधिकृत है?"
+  },
+  "options": {
+   "en": [
+    "Only trained and certified personnel",
+    "Visitors to the workshop",
+    "Any employee",
+    "The company accountant"
+   ],
+   "hi": [
+    "केवल प्रशिक्षित और प्रमाणित कर्मचारी",
+    "कार्यशाला के आगंतुक",
+    "कोई भी कर्मचारी",
+    "कंपनी का लेखाकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Road test authorisation",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Only trained and certified personnel may road-test workshop vehicles.",
+   "hi": "केवल प्रशिक्षित और प्रमाणित कर्मचारी कार्यशाला वाहनों का सड़क परीक्षण कर सकते हैं।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "End standard",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about end standard?",
+   "hi": "अंत मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "It measures the distance between two parallel flat surfaces.",
+    "Faces are subject to wear.",
+    "It is slower but more accurate.",
+    "It is used to measure the distance between two engraved lines."
+   ],
+   "hi": [
+    "यह दो समांतर समतल पृष्ठों के बीच दूरी मापता है।",
+    "इसके फलक घिसाव के अधीन होते हैं।",
+    "यह धीमा परंतु अधिक परिशुद्ध होता है।",
+    "यह दो उत्कीर्ण रेखाओं के बीच दूरी मापने के लिए उपयोग किया जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "End standard",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Measuring between engraved lines is a line standard; end standards measure between flat faces.",
+   "hi": "उत्कीर्ण रेखाओं के बीच माप रेखा मानक है; अंत मानक समतल फलकों के बीच मापता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Condenser scaling",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "What is the effect of scaling in a water cooled condenser?",
+   "hi": "जल-शीतित संघनित्र में स्केलिंग (पपड़ी जमने) का क्या प्रभाव होता है?"
+  },
+  "options": {
+   "en": [
+    "Scale coating prevents the heat transfer from the hot gas to the water.",
+    "Scale coating acts as a reservoir for excess liquid refrigeration.",
+    "Scale coating provides necessary pumping action to the refrigerant.",
+    "Scale coating increases the heat transfer from the hot gas to the water."
+   ],
+   "hi": [
+    "स्केल परत गर्म गैस से जल तक ऊष्मा अंतरण रोकती है।",
+    "स्केल परत अतिरिक्त द्रव प्रशीतक के भंडार का कार्य करती है।",
+    "स्केल परत प्रशीतक को आवश्यक पंपन क्रिया देती है।",
+    "स्केल परत गर्म गैस से जल तक ऊष्मा अंतरण बढ़ाती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Condenser scaling",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "Scale insulates the tube surface and reduces heat transfer to water.",
+   "hi": "स्केल नली पृष्ठ को रोधित कर जल तक ऊष्मा अंतरण घटाता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Bus AC evaporation",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "During which of the following processes of the working of a bus AC system does the cool liquid through the expansion valve become gas and the gaseous refrigerant absorb a lot of heat energy?",
+   "hi": "बस AC प्रणाली के कार्य की निम्नलिखित में से किस प्रक्रिया में प्रसार वाल्व से आया ठंडा द्रव गैस बनता है और गैसीय प्रशीतक बहुत ऊष्मा ऊर्जा अवशोषित करता है?"
+  },
+  "options": {
+   "en": [
+    "Evaporation",
+    "Throttling",
+    "Condensation",
+    "Compression"
+   ],
+   "hi": [
+    "वाष्पन",
+    "उपरोधन",
+    "संघनन",
+    "संपीडन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Bus AC evaporation",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "In the evaporator the cold liquid boils (evaporates), absorbing heat.",
+   "hi": "वाष्पित्र में ठंडा द्रव उबलता (वाष्पित होता) है और ऊष्मा अवशोषित करता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Latent heat of fusion of ice",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "The latent heat of fusion of ice is _____ kJ/kg.",
+   "hi": "बर्फ के गलन की गुप्त ऊष्मा _____ kJ/kg होती है।"
+  },
+  "options": {
+   "en": [
+    "536",
+    "436",
+    "336",
+    "236"
+   ],
+   "hi": [
+    "536",
+    "436",
+    "336",
+    "236"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Latent heat of fusion of ice",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "Latent heat of fusion of ice is about 336 kJ/kg.",
+   "hi": "बर्फ के गलन की गुप्त ऊष्मा लगभग 336 kJ/kg होती है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Duct function",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "What is the function of ducts in Central Industrial Air Conditioning System?",
+   "hi": "केंद्रीय औद्योगिक वातानुकूलन प्रणाली में डक्ट का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "Used to carry air from one place to another place",
+    "Located in the liquid line to prevent moisture and dust particles in Air Conditioning System",
+    "Reducing the pressure and amount of liquid refrigerant into the evaporator",
+    "Collect liquid refrigerant coming from condenser and supply to the expansion valve"
+   ],
+   "hi": [
+    "वायु को एक स्थान से दूसरे स्थान तक ले जाना",
+    "वातानुकूलन प्रणाली में नमी और धूल कण रोकने के लिए द्रव लाइन में स्थित होना",
+    "वाष्पित्र में द्रव प्रशीतक का दाब और मात्रा घटाना",
+    "संघनित्र से आने वाला द्रव प्रशीतक इकट्ठा कर प्रसार वाल्व को देना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Duct function",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Ducts carry conditioned air from one place to another.",
+   "hi": "डक्ट वातानुकूलित वायु एक स्थान से दूसरे स्थान तक ले जाते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Clinical thermometer range",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the typical temperature range of a mercury-based clinical thermometer?",
+   "hi": "पारा-आधारित नैदानिक थर्मामीटर का सामान्य तापमान परास क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "0°C to 100°C",
+    "35°C to 42°C",
+    "0°C to 50°C",
+    "−10°C to 110°C"
+   ],
+   "hi": [
+    "0°C से 100°C",
+    "35°C से 42°C",
+    "0°C से 50°C",
+    "−10°C से 110°C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clinical thermometer range",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Clinical thermometers cover roughly 35°C to 42°C body temperature.",
+   "hi": "नैदानिक थर्मामीटर लगभग 35°C से 42°C शरीर ताप कवर करते हैं।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "R-600a retrofitting",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "Isobutane (R-600a) is never used for ______________ of existing CFC-12 or HFC-134 a systems.",
+   "hi": "आइसोब्यूटेन (R-600a) का उपयोग मौजूदा CFC-12 या HFC-134a प्रणालियों के ______________ के लिए कभी नहीं किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "heating",
+    "conversion/retrofitting",
+    "cooling",
+    "expansion"
+   ],
+   "hi": [
+    "तापन",
+    "रूपांतरण/रेट्रोफिटिंग",
+    "शीतलन",
+    "प्रसार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "R-600a retrofitting",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "Flammable R-600a must not be retrofitted into CFC-12/HFC-134a systems not designed for it.",
+   "hi": "ज्वलनशील R-600a उन CFC-12/HFC-134a प्रणालियों में रेट्रोफिट नहीं करना चाहिए जो इसके लिए डिज़ाइन नहीं हैं।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Voltmeter current",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A voltmeter with a resistance of 10,000 ohms is connected across a circuit that has a voltage of 50 V. What is the current flowing through the voltmeter?",
+   "hi": "10,000 ओम प्रतिरोध वाला वोल्टमीटर 50 V वोल्टता वाले परिपथ के समानांतर जुड़ा है। वोल्टमीटर से प्रवाहित धारा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ],
+   "hi": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Voltmeter current",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "I = V/R = 50 ÷ 10,000 = 0.005 A = 5 mA.",
+   "hi": "I = V/R = 50 ÷ 10,000 = 0.005 A = 5 mA होती है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Three-way valves",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Identify the correct statement(s) regarding the Industrial Air Conditioning System. Statement 1: Three-way valves are traditionally used in constant-flow pumping systems. Statement 2: In three-way valves, unused water is bypassed at the coil.",
+   "hi": "औद्योगिक वातानुकूलन प्रणाली के संबंध में सही कथन पहचानिए। कथन 1: त्रि-मार्ग वाल्व परंपरागत रूप से स्थिर-प्रवाह पंपन प्रणालियों में उपयोग किए जाते हैं। कथन 2: त्रि-मार्ग वाल्वों में अप्रयुक्त जल कुंडली पर बाइपास किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Only Statement 2 is correct.",
+    "Both Statement 1 and Statement 2 are correct.",
+    "Both Statement 1 and Statement 2 are incorrect.",
+    "Only Statement 1 is correct."
+   ],
+   "hi": [
+    "केवल कथन 2 सही है।",
+    "कथन 1 और कथन 2 दोनों सही हैं।",
+    "कथन 1 और कथन 2 दोनों गलत हैं।",
+    "केवल कथन 1 सही है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Three-way valves",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Three-way valves suit constant-flow pumping and bypass unused water at the coil.",
+   "hi": "त्रि-मार्ग वाल्व स्थिर-प्रवाह पंपन के उपयुक्त हैं और अप्रयुक्त जल कुंडली पर बाइपास करते हैं।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Manual valves",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "In refrigeration and air conditioning systems, manual valves regulate the flow of ______ throughout the piping system.",
+   "hi": "प्रशीतन और वातानुकूलन प्रणालियों में हस्तचालित वाल्व संपूर्ण पाइपिंग प्रणाली में ______ के प्रवाह को नियंत्रित करते हैं।"
+  },
+  "options": {
+   "en": [
+    "air",
+    "milk",
+    "refrigerant",
+    "nitrogen"
+   ],
+   "hi": [
+    "वायु",
+    "दूध",
+    "प्रशीतक",
+    "नाइट्रोजन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Manual valves",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "Manual service valves regulate refrigerant flow in the piping.",
+   "hi": "हस्तचालित सर्विस वाल्व पाइपिंग में प्रशीतक प्रवाह नियंत्रित करते हैं।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Screw chiller rotors",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "In air conditioning systems, screw chiller uses _____ compression process.",
+   "hi": "वातानुकूलन प्रणालियों में स्क्रू चिलर _____ संपीडन प्रक्रिया का उपयोग करता है।"
+  },
+  "options": {
+   "en": [
+    "zigzag rotors",
+    "spiral rotors",
+    "rotating impeller",
+    "helical rotors"
+   ],
+   "hi": [
+    "ज़िगज़ैग रोटर",
+    "सर्पिल रोटर",
+    "घूर्णी इम्पेलर",
+    "कुंडलिनी रोटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Screw chiller rotors",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "Screw chillers compress with helical (screw) rotors.",
+   "hi": "स्क्रू चिलर कुंडलिनी (स्क्रू) रोटरों से संपीडन करते हैं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Train AC gauge board",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following units of a train AC consists of pressure gauges and pressure cutouts to protect the compressor against high pressure?",
+   "hi": "ट्रेन AC की निम्नलिखित में से किस इकाई में संपीडित्र को उच्च दाब से बचाने के लिए दाब प्रमापी और दाब कटआउट होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Gauge board",
+    "Condenser",
+    "Evaporator unit",
+    "Compressor"
+   ],
+   "hi": [
+    "गेज बोर्ड",
+    "संघनित्र",
+    "वाष्पित्र इकाई",
+    "संपीडित्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Train AC gauge board",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "The gauge board carries pressure gauges and high-pressure cutouts.",
+   "hi": "गेज बोर्ड पर दाब प्रमापी और उच्च-दाब कटआउट होते हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Filter drier material",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "The pencil type double mouth filter drier, used in the refrigerator is made of _________.",
+   "hi": "रेफ्रिजरेटर में उपयोग किया जाने वाला पेंसिल प्रकार का द्वि-मुख फ़िल्टर ड्रायर _________ से बना होता है।"
+  },
+  "options": {
+   "en": [
+    "titanium",
+    "silicon",
+    "brass",
+    "copper"
+   ],
+   "hi": [
+    "टाइटेनियम",
+    "सिलिकॉन",
+    "पीतल",
+    "ताँबा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Filter drier material",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "Pencil-type double-mouth filter driers for refrigerators are made of copper.",
+   "hi": "रेफ्रिजरेटर के पेंसिल प्रकार द्वि-मुख फ़िल्टर ड्रायर ताँबे से बने होते हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Resistance and length",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If the length of a resistor is doubled, what happens to its resistance, assuming all other factors remain constant?",
+   "hi": "यदि प्रतिरोधक की लंबाई दोगुनी कर दी जाए और अन्य सभी कारक नियत रहें, तो उसके प्रतिरोध पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The resistance is doubled.",
+    "The resistance remains the same.",
+    "The resistance is halved.",
+    "The resistance quadruples."
+   ],
+   "hi": [
+    "प्रतिरोध दोगुना हो जाता है।",
+    "प्रतिरोध समान रहता है।",
+    "प्रतिरोध आधा हो जाता है।",
+    "प्रतिरोध चार गुना हो जाता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistance and length",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "Resistance is directly proportional to conductor length.",
+   "hi": "प्रतिरोध चालक लंबाई के सीधे समानुपाती होता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Cube lateral surface area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the lateral surface area of a cube with side length 5 cm.",
+   "hi": "5 cm भुजा वाले घन का पार्श्व पृष्ठ क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ],
+   "hi": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cube lateral surface area",
+   "keyConcept": "Workshop Calculation • Refrigeration & AC Mechanic",
+   "en": "Lateral surface area = 4a² = 4 × 25 = 100 cm².",
+   "hi": "पार्श्व पृष्ठ क्षेत्रफल = 4a² = 4 × 25 = 100 cm² होता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Expansion valve function",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "Which of the following parts of a vapour compression system allows the liquid refrigerant under high pressure and temperature to pass at a controlled rate after reducing its pressure and temperature?",
+   "hi": "वाष्प संपीडन प्रणाली का निम्नलिखित में से कौन-सा भाग उच्च दाब और ताप वाले द्रव प्रशीतक को दाब और ताप घटाकर नियंत्रित दर से गुजरने देता है?"
+  },
+  "options": {
+   "en": [
+    "Evaporator",
+    "Condenser",
+    "Receiver",
+    "Expansion valve"
+   ],
+   "hi": [
+    "वाष्पित्र",
+    "संघनित्र",
+    "रिसीवर",
+    "प्रसार वाल्व"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Expansion valve function",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "The expansion valve drops pressure/temperature and meters refrigerant flow.",
+   "hi": "प्रसार वाल्व दाब/ताप घटाकर प्रशीतक प्रवाह मापता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "5S Sustain",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following terms in the 5S concept refers to making a habit of maintaining the established procedures?",
+   "hi": "5S संकल्पना में निम्नलिखित में से कौन-सा पद स्थापित प्रक्रियाओं को बनाए रखने की आदत बनाने को दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Shine",
+    "Set",
+    "Sort",
+    "Sustain"
+   ],
+   "hi": [
+    "शाइन (Shine)",
+    "सेट (Set)",
+    "सॉर्ट (Sort)",
+    "सस्टेन (Sustain)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "5S Sustain",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Sustain means maintaining established 5S procedures as a habit.",
+   "hi": "सस्टेन (Sustain) का अर्थ स्थापित 5S प्रक्रियाओं को आदत के रूप में बनाए रखना है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Lowest melting point metal",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following metals has the lowest melting point?",
+   "hi": "निम्नलिखित में से किस धातु का गलनांक सबसे कम होता है?"
+  },
+  "options": {
+   "en": [
+    "Mercury",
+    "Iron",
+    "Lead",
+    "Gold"
+   ],
+   "hi": [
+    "पारा",
+    "लोहा",
+    "सीसा",
+    "सोना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Lowest melting point metal",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Mercury is liquid at room temperature, with the lowest melting point here.",
+   "hi": "पारा कमरे के ताप पर द्रव है, यहाँ उसका गलनांक सबसे कम है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Squirrel cage induction motor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Squirrel cage induction motor is __________ phase induction motor.",
+   "hi": "स्क्विरल केज प्रेरण मोटर कितनी कला (phase) की प्रेरण मोटर होती है?"
+  },
+  "options": {
+   "en": [
+    "not a",
+    "a two",
+    "a single",
+    "a three"
+   ],
+   "hi": [
+    "कला-रहित",
+    "दो-कला",
+    "एक-कला",
+    "तीन-कला"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Squirrel cage induction motor",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "The squirrel-cage induction motor in this context is a three-phase induction motor.",
+   "hi": "इस संदर्भ में स्क्विरल केज प्रेरण मोटर तीन-कला प्रेरण मोटर है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Halocarbon refrigerant numbers",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "Match the given halocarbon refrigerants with their correct refrigerant numbers. A. Methyl chloride, B. Dichlorodifluoromethane, C. Monochlorotrifluoromethane, D. Carbon tetrafluoride; P. R-14, Q. R-13, R. R-12, S. R-40.",
+   "hi": "हैलोकार्बन प्रशीतकों को उनके सही प्रशीतक नंबरों से सुमेलित कीजिए। A. मेथिल क्लोराइड, B. डाइक्लोरोडाइफ्लोरोमेथेन, C. मोनोक्लोरोट्राइफ्लोरोमेथेन, D. कार्बन टेट्राफ्लोराइड; P. R-14, Q. R-13, R. R-12, S. R-40।"
+  },
+  "options": {
+   "en": [
+    "A-S, B-Q, C-R, D-P",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-R, B-S, C-Q, D-P"
+   ],
+   "hi": [
+    "A-S, B-Q, C-R, D-P",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-R, B-S, C-Q, D-P"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Halocarbon refrigerant numbers",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "Methyl chloride is R-40, dichlorodifluoromethane R-12, monochlorotrifluoromethane R-13, carbon tetrafluoride R-14.",
+   "hi": "मेथिल क्लोराइड R-40, डाइक्लोरोडाइफ्लोरोमेथेन R-12, मोनोक्लोरोट्राइफ्लोरोमेथेन R-13, कार्बन टेट्राफ्लोराइड R-14 है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Hacksaw wave set pitch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "The wave set of hacksaw teeth set has a pitch of ________________.",
+   "hi": "हैक्सॉ दाँतों के वेव सेट की पिच ________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ],
+   "hi": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hacksaw wave set pitch",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Wave-set hacksaw teeth have a pitch of about 0.8 mm.",
+   "hi": "वेव-सेट हैक्सॉ दाँतों की पिच लगभग 0.8 mm होती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Dew point temperature",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "The temperature at which air becomes saturated with water vapour is called:",
+   "hi": "वह तापमान जिस पर वायु जलवाष्प से संतृप्त हो जाती है, कहलाता है:"
+  },
+  "options": {
+   "en": [
+    "dry bulb temperature",
+    "wet bulb depression",
+    "dew point temperature",
+    "wet bulb temperature"
+   ],
+   "hi": [
+    "शुष्क-बल्ब तापमान",
+    "आर्द्र-बल्ब अवनमन",
+    "ओसांक तापमान",
+    "आर्द्र-बल्ब तापमान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Dew point temperature",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "Air becomes saturated at its dew point temperature.",
+   "hi": "वायु अपने ओसांक तापमान पर संतृप्त होती है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Web chisel",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of chisels is used for separating metals after chain drilling?",
+   "hi": "चेन ड्रिलिंग के बाद धातुओं को अलग करने के लिए निम्नलिखित में से किस प्रकार की छेनी उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Cross-cut chisel",
+    "Flat chisel",
+    "Web chisel",
+    "Diamond point chisel"
+   ],
+   "hi": [
+    "क्रॉस-कट छेनी",
+    "समतल छेनी",
+    "वेब छेनी",
+    "हीरक बिंदु छेनी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Web chisel",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "A web chisel cuts the webs left between chain-drilled holes.",
+   "hi": "वेब छेनी चेन-ड्रिल किए छिद्रों के बीच बची वेब काटती है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Frost-free refrigerator compressor",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "The _____________ part in a frost-free refrigerator provides pumping action to the refrigerant.",
+   "hi": "फ्रॉस्ट-फ्री रेफ्रिजरेटर में _____________ भाग प्रशीतक को पंपन क्रिया देता है।"
+  },
+  "options": {
+   "en": [
+    "compressor",
+    "capillary tube",
+    "receiver",
+    "condenser"
+   ],
+   "hi": [
+    "संपीडित्र",
+    "केशिका नली",
+    "रिसीवर",
+    "संघनित्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Frost-free refrigerator compressor",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "The compressor pumps refrigerant around the circuit.",
+   "hi": "संपीडित्र प्रशीतक को परिपथ में पंप करता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Article 24 minimum age",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the minimum age for employment in factories or mines or other hazardous employment, according to Article 24 of the Indian Constitution?",
+   "hi": "भारतीय संविधान के अनुच्छेद 24 के अनुसार कारखानों, खानों या अन्य खतरनाक नियोजन में न्यूनतम आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "12 years",
+    "16 years",
+    "18 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "12 वर्ष",
+    "16 वर्ष",
+    "18 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Article 24 minimum age",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Article 24 prohibits employment of children below 14 years in hazardous work.",
+   "hi": "अनुच्छेद 24, 14 वर्ष से कम आयु के बच्चों के खतरनाक कार्य में नियोजन को रोकता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Split AC powerful operation",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following remote controllers in split AC quickly maximises the cooling effect in any operation mode?",
+   "hi": "स्प्लिट AC के रिमोट नियंत्रक का निम्नलिखित में से कौन-सा कार्य किसी भी प्रचालन मोड में शीतलन प्रभाव शीघ्र अधिकतम करता है?"
+  },
+  "options": {
+   "en": [
+    "Powerful operation",
+    "Swing",
+    "Mode selector button",
+    "Timer cancel"
+   ],
+   "hi": [
+    "पावरफुल ऑपरेशन",
+    "स्विंग",
+    "मोड चयन बटन",
+    "टाइमर निरस्त करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Split AC powerful operation",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Powerful operation quickly maximises cooling effect.",
+   "hi": "पावरफुल ऑपरेशन शीतलन प्रभाव शीघ्र अधिकतम करता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Ammonia wet compression",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "In the case of ammonia, the power consumption per ton refrigeration with wet compression as compared with that of dry compression is _____.",
+   "hi": "अमोनिया के मामले में, शुष्क संपीडन की तुलना में आर्द्र संपीडन में प्रति टन प्रशीतन शक्ति खपत _____ होती है।"
+  },
+  "options": {
+   "en": [
+    "20% more",
+    "10% less",
+    "20% less",
+    "10% more"
+   ],
+   "hi": [
+    "20% अधिक",
+    "10% कम",
+    "20% कम",
+    "10% अधिक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ammonia wet compression",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "With ammonia, wet compression uses about 10% less power per ton than dry compression.",
+   "hi": "अमोनिया में आर्द्र संपीडन शुष्क संपीडन की तुलना में प्रति टन लगभग 10% कम शक्ति लेता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Overtaking safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "When passing stationary vehicles, keep a watch on ___________ who may come out suddenly from the front of the stationary vehicle. While overtaking, it should be done on the __________ side. Always keep a good _________________ between your vehicle and others.",
+   "hi": "स्थिर वाहनों के पास से गुजरते समय _________ पर ध्यान रखें जो स्थिर वाहन के सामने से अचानक आ सकते हैं। ओवरटेक करते समय यह __________ ओर से करना चाहिए। अपने वाहन और अन्य वाहनों के बीच सदैव अच्छी _________________ रखें।"
+  },
+  "options": {
+   "en": [
+    "cyclists; left; interval",
+    "vehicles; right; gap",
+    "drivers; left; space",
+    "pedestrians; right; distance"
+   ],
+   "hi": [
+    "साइकिल चालक; बाईं; अंतराल",
+    "वाहन; दाईं; अंतर",
+    "चालक; बाईं; स्थान",
+    "पैदल यात्री; दाईं; दूरी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Overtaking safety",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Watch for pedestrians, overtake on the right, and keep a good distance.",
+   "hi": "पैदल यात्रियों पर ध्यान दें, दाईं ओर से ओवरटेक करें और अच्छी दूरी रखें।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "SI unit of volume",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the SI unit of 'volume'?",
+   "hi": "'आयतन' का SI मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Litres",
+    "Cubic centimetre",
+    "Cubic metre",
+    "Millilitres"
+   ],
+   "hi": [
+    "लीटर",
+    "घन सेंटीमीटर",
+    "घन मीटर",
+    "मिलीलीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of volume",
+   "keyConcept": "Workshop Calculation • Refrigeration & AC Mechanic",
+   "en": "The SI unit of volume is the cubic metre.",
+   "hi": "आयतन का SI मात्रक घन मीटर है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Title block",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements about title block is/are true? Statement 1: The title block is situated in the bottom right- hand corner of the drawing sheet. Statement 2: The contents of the title block are standardised and cannot be modified to suit individual company needs.",
+   "hi": "शीर्षक खंड (टाइटल ब्लॉक) के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है? कथन 1: शीर्षक खंड ड्राइंग शीट के निचले दाएँ कोने में होता है। कथन 2: शीर्षक खंड की विषय-वस्तु मानकीकृत होती है और व्यक्तिगत कंपनी आवश्यकताओं के अनुसार बदली नहीं जा सकती।"
+  },
+  "options": {
+   "en": [
+    "Both statements are false",
+    "Statement 1 is false, but statement 2 is true",
+    "Statement 1 is true, but statement 2 is false",
+    "Both statements are true"
+   ],
+   "hi": [
+    "दोनों कथन असत्य हैं",
+    "कथन 1 असत्य है, परंतु कथन 2 सत्य है",
+    "कथन 1 सत्य है, परंतु कथन 2 असत्य है",
+    "दोनों कथन सत्य हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Title block",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "The title block sits at bottom right, but its contents can be adapted to company needs within the standard format.",
+   "hi": "शीर्षक खंड निचले दाएँ कोने में होता है, परंतु उसकी विषय-वस्तु मानक प्रारूप में कंपनी आवश्यकता अनुसार बदली जा सकती है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Visible cooler",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "Which of the following applications of a vapour compression system is a type of refrigerated cabinet that displays merchandise as well as cools it?",
+   "hi": "वाष्प संपीडन प्रणाली का निम्नलिखित में से कौन-सा अनुप्रयोग प्रशीतित कैबिनेट का प्रकार है जो सामान प्रदर्शित भी करता है और ठंडा भी करता है?"
+  },
+  "options": {
+   "en": [
+    "Bottle cooler",
+    "Visible cooler",
+    "Deep freezer",
+    "Water cooler"
+   ],
+   "hi": [
+    "बॉटल कूलर",
+    "विज़िबल कूलर",
+    "डीप फ्रीज़र",
+    "वाटर कूलर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Visible cooler",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "A visible (display) cooler both displays and cools merchandise.",
+   "hi": "विज़िबल (प्रदर्शन) कूलर सामान प्रदर्शित भी करता है और ठंडा भी।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Lubricant dielectric strength",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "Which of the following properties of lubricant oils is a measure of the resistance that the oil offers to the flow of electric current?",
+   "hi": "स्नेहक तेलों का निम्नलिखित में से कौन-सा गुण विद्युत धारा प्रवाह के प्रति तेल के प्रतिरोध की माप है?"
+  },
+  "options": {
+   "en": [
+    "Cloud point",
+    "Viscosity",
+    "Dielectric strength",
+    "Chemical stability"
+   ],
+   "hi": [
+    "मेघ बिंदु",
+    "श्यानता",
+    "परावैद्युत सामर्थ्य",
+    "रासायनिक स्थिरता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lubricant dielectric strength",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "Dielectric strength measures oil's resistance to electric current/breakdown.",
+   "hi": "परावैद्युत सामर्थ्य तेल के विद्युत धारा/भंजन प्रतिरोध की माप है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Air flapper or louver",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "What is the function of Air flapper or Louver in refrigeration systems?",
+   "hi": "प्रशीतन प्रणालियों में वायु फ्लैपर या लूवर का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "Increasing the pressure and temperature of the refrigerant gas",
+    "Controlling the influx of cold air into a refrigerating chamber",
+    "Lowering the pressure of the refrigerant from high to low",
+    "Cooling the refrigerant gas, changing it to a liquid"
+   ],
+   "hi": [
+    "प्रशीतक गैस का दाब और ताप बढ़ाना",
+    "प्रशीतन कक्ष में ठंडी वायु का प्रवेश नियंत्रित करना",
+    "प्रशीतक का दाब उच्च से निम्न करना",
+    "प्रशीतक गैस ठंडा कर द्रव बनाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Air flapper or louver",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "A louver/flapper controls cold-air influx into the refrigerating chamber.",
+   "hi": "लूवर/फ्लैपर प्रशीतन कक्ष में ठंडी वायु प्रवेश नियंत्रित करता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Vertical bottle cooler convection",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "Vertical type bottle coolers employ _________ convection of air inside storage cooling compartment.",
+   "hi": "ऊर्ध्वाधर प्रकार बोतल कूलर भंडारण शीतलन कक्ष के अंदर वायु का _________ संवहन उपयोग करते हैं।"
+  },
+  "options": {
+   "en": [
+    "gravitational",
+    "forced",
+    "natural",
+    "buoyant"
+   ],
+   "hi": [
+    "गुरुत्वीय",
+    "बलात्",
+    "प्राकृतिक",
+    "उत्प्लावक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vertical bottle cooler convection",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "Vertical bottle coolers use forced air circulation for uniform cooling.",
+   "hi": "ऊर्ध्वाधर बोतल कूलर समान शीतलन के लिए बलात् वायु परिसंचरण उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Types of lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the following types of lines with their correct descriptions. A. A line that is neither parallel to a horizontal plane nor perpendicular to it, B. A line that is perpendicular to horizontal lines, C. A line that changes its direction continuously, D. A line that is parallel to a horizontal plane; 1. Horizontal line, 2. Vertical line, 3. Inclined line, 4. Curved line.",
+   "hi": "रेखाओं के प्रकारों को उनके सही विवरण से सुमेलित कीजिए। A. वह रेखा जो न क्षैतिज तल के समांतर है न उसके लंबवत, B. क्षैतिज रेखाओं के लंबवत रेखा, C. निरंतर दिशा बदलने वाली रेखा, D. क्षैतिज तल के समांतर रेखा; 1. क्षैतिज रेखा, 2. ऊर्ध्वाधर रेखा, 3. झुकी रेखा, 4. वक्र रेखा।"
+  },
+  "options": {
+   "en": [
+    "A-1, B-2, C-3, D-4",
+    "A-2, B-3, C-4, D-1",
+    "A-3, B-2, C-4, D-1",
+    "A-2, B-1, C-4, D-3"
+   ],
+   "hi": [
+    "A-1, B-2, C-3, D-4",
+    "A-2, B-3, C-4, D-1",
+    "A-3, B-2, C-4, D-1",
+    "A-2, B-1, C-4, D-3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Types of lines",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "Inclined line is neither parallel nor perpendicular to horizontal plane, vertical is perpendicular, curved changes direction, horizontal is parallel.",
+   "hi": "झुकी रेखा क्षैतिज तल के न समांतर न लंबवत होती है, ऊर्ध्वाधर लंबवत, वक्र दिशा बदलती है, क्षैतिज समांतर होती है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Split AC turbo button",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following remote controllers in split AC is used to start or stop the fast cooling?",
+   "hi": "स्प्लिट AC के रिमोट नियंत्रक का निम्नलिखित में से कौन-सा बटन तीव्र शीतलन प्रारंभ या बंद करने के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Timer off button",
+    "Timer on button",
+    "Power saver button",
+    "Turbo button"
+   ],
+   "hi": [
+    "टाइमर बंद बटन",
+    "टाइमर चालू बटन",
+    "शक्ति बचत बटन",
+    "टर्बो बटन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Split AC turbo button",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "The turbo button starts/stops fast cooling.",
+   "hi": "टर्बो बटन तीव्र शीतलन प्रारंभ/बंद करता है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Unitary air conditioners",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "In which of the following unitary air conditioners, are all components in one unit, like a rooftop package unit?",
+   "hi": "निम्नलिखित में से किस एकात्मक वातानुकूलक में सभी घटक एक ही इकाई में होते हैं, जैसे छत पर लगी पैकेज इकाई में?"
+  },
+  "options": {
+   "en": [
+    "Window air conditioners",
+    "Ducted split systems",
+    "Ductless systems",
+    "Central air conditioners"
+   ],
+   "hi": [
+    "विंडो वातानुकूलक",
+    "डक्टेड स्प्लिट प्रणालियाँ",
+    "डक्टलेस प्रणालियाँ",
+    "केंद्रीय वातानुकूलक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Unitary air conditioners",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "A window air conditioner houses compressor, condenser and evaporator in one unit, like a rooftop package unit.",
+   "hi": "विंडो वातानुकूलक में संपीडित्र, संघनित्र और वाष्पित्र एक ही इकाई में होते हैं, छत पैकेज इकाई की तरह।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "VRF oil return",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following parts of VRF or VRV system is used to return oil from the oil separator to the compressor?",
+   "hi": "VRF या VRV प्रणाली का निम्नलिखित में से कौन-सा भाग तेल विभाजक से संपीडित्र तक तेल वापस लाने के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Solenoid valve",
+    "Electronic expansion valve",
+    "High pressure sensor",
+    "Four-way valve"
+   ],
+   "hi": [
+    "सोलेनॉइड वाल्व",
+    "इलेक्ट्रॉनिक प्रसार वाल्व",
+    "उच्च-दाब संवेदक",
+    "चार-मार्ग वाल्व"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "VRF oil return",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "A solenoid valve controls oil return from separator to compressor.",
+   "hi": "सोलेनॉइड वाल्व विभाजक से संपीडित्र तक तेल वापसी नियंत्रित करता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Brine solution chemicals",
+  "chapter": "Compressors & Refrigerants",
+  "question": {
+   "en": "Which of the following chemicals is NOT added to ordinary water for making brine solution?",
+   "hi": "लवण जल (ब्राइन) विलयन बनाने के लिए साधारण जल में निम्नलिखित में से कौन-सा रसायन नहीं मिलाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sodium chloride",
+    "Ethylene glycol",
+    "Propylene glycol",
+    "Hydrochloric acid"
+   ],
+   "hi": [
+    "सोडियम क्लोराइड",
+    "एथिलीन ग्लाइकॉल",
+    "प्रोपिलीन ग्लाइकॉल",
+    "हाइड्रोक्लोरिक अम्ल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Brine solution chemicals",
+   "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+   "en": "Brine uses salts/glycols such as NaCl, ethylene or propylene glycol, not hydrochloric acid.",
+   "hi": "ब्राइन में NaCl, एथिलीन या प्रोपिलीन ग्लाइकॉल जैसे लवण/ग्लाइकॉल होते हैं, हाइड्रोक्लोरिक अम्ल नहीं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Ventilation inspection",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following regarding ventilation inspection and commissioning is INCORRECT?",
+   "hi": "संवातन निरीक्षण और कमीशनिंग के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Proper ventilation is crucial for maintaining good indoor air quality",
+    "A well-balanced ventilation system cannot help optimise energy usage by preventing unnecessary over-ventilation",
+    "Testing the functionality of automated controls that regulate the ventilation system, such as sensors and actuators",
+    "Many building codes and standards require regular ventilation system checks to ensure compliance"
+   ],
+   "hi": [
+    "उचित संवातन अच्छे आंतरिक वायु गुणवत्ता के लिए अत्यंत महत्वपूर्ण है",
+    "संतुलित संवातन प्रणाली अनावश्यक अति-संवातन रोककर ऊर्जा उपयोग अनुकूलित करने में सहायता नहीं कर सकती",
+    "संवेदक और एक्चुएटर जैसे स्वचालित नियंत्रणों की कार्यक्षमता का परीक्षण करना",
+    "कई भवन कोड और मानक अनुपालन हेतु नियमित संवातन प्रणाली जाँच आवश्यक करते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ventilation inspection",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "A balanced system does optimise energy by preventing over-ventilation, so that statement is incorrect.",
+   "hi": "संतुलित प्रणाली अति-संवातन रोककर ऊर्जा अनुकूलित करती है, इसलिए वह कथन गलत है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Automatic expansion valve",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "The automatic expansion valve is a _____ reducing device in a refrigeration system.",
+   "hi": "स्वचालित प्रसार वाल्व प्रशीतन प्रणाली में _____ घटाने वाली युक्ति है।"
+  },
+  "options": {
+   "en": [
+    "temperature",
+    "density",
+    "pressure",
+    "volume"
+   ],
+   "hi": [
+    "तापमान",
+    "घनत्व",
+    "दाब",
+    "आयतन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Automatic expansion valve",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "An expansion valve is a pressure-reducing device.",
+   "hi": "प्रसार वाल्व दाब घटाने वाली युक्ति है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "AC control types",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "Which of the following types of control is NOT used in air-conditioning system?",
+   "hi": "वातानुकूलन प्रणाली में निम्नलिखित में से किस प्रकार का नियंत्रण उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Electric",
+    "Electronics",
+    "Pneumatic",
+    "Hydraulic"
+   ],
+   "hi": [
+    "विद्युत",
+    "इलेक्ट्रॉनिक",
+    "वायवीय",
+    "जलचालित"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "AC control types",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "AC controls are electric, electronic or pneumatic, not hydraulic.",
+   "hi": "AC नियंत्रण विद्युत, इलेक्ट्रॉनिक या वायवीय होते हैं, जलचालित नहीं।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Subcooling before expansion",
+  "chapter": "Condensers, Evaporators & Expansion Devices",
+  "question": {
+   "en": "It is always desirable to sub cool the liquid refrigerant before the ________.",
+   "hi": "द्रव प्रशीतक को ________ से पहले अवशीतित करना सदैव वांछनीय होता है।"
+  },
+  "options": {
+   "en": [
+    "expansion valve",
+    "condenser",
+    "evaporator",
+    "compressor"
+   ],
+   "hi": [
+    "प्रसार वाल्व",
+    "संघनित्र",
+    "वाष्पित्र",
+    "संपीडित्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Subcooling before expansion",
+   "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+   "en": "Subcooling before the expansion valve prevents flash gas and increases refrigerating effect.",
+   "hi": "प्रसार वाल्व से पहले अवशीतलन फ्लैश गैस रोकता है और प्रशीतन प्रभाव बढ़ाता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Constructing a rectangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following information is necessary to construct a rectangle?",
+   "hi": "आयत बनाने के लिए निम्नलिखित में से कौन-सी जानकारी आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Length of two adjacent sides",
+    "Length of one side and the area of the rectangle",
+    "Only the length of one side",
+    "Only the length of the diagonal"
+   ],
+   "hi": [
+    "दो आसन्न भुजाओं की लंबाई",
+    "एक भुजा की लंबाई और आयत का क्षेत्रफल",
+    "केवल एक भुजा की लंबाई",
+    "केवल विकर्ण की लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constructing a rectangle",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "Length and breadth (two adjacent sides) define a rectangle.",
+   "hi": "लंबाई और चौड़ाई (दो आसन्न भुजाएँ) आयत परिभाषित करती हैं।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "AND-NOT logic gate",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a logic circuit, two inputs A and B are applied to an AND gate, and the output of the AND gate is connected to the input of a NOT gate. If the inputs A and B are both at logic 0, what will be the output of the entire circuit?",
+   "hi": "तर्क परिपथ में AND गेट पर दो निवेश A और B दिए गए हैं और AND गेट का आउटपुट NOT गेट के निवेश से जुड़ा है। यदि A और B दोनों तर्क 0 पर हैं, तो संपूर्ण परिपथ का आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "AND-NOT logic gate",
+   "keyConcept": "Basic Electricity • Refrigeration & AC Mechanic",
+   "en": "AND of 0,0 is 0; NOT of 0 is 1.",
+   "hi": "0,0 का AND 0 होता है; 0 का NOT 1 होता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Electronic controllers",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "_____ type of controllers have semiconductor sensors in Air conditioning system.",
+   "hi": "वातानुकूलन प्रणाली में _____ प्रकार के नियंत्रकों में अर्धचालक संवेदक होते हैं।"
+  },
+  "options": {
+   "en": [
+    "Electronic",
+    "Electric",
+    "Pneumatic",
+    "Hydraulic"
+   ],
+   "hi": [
+    "इलेक्ट्रॉनिक",
+    "विद्युत",
+    "वायवीय",
+    "जलचालित"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electronic controllers",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Electronic controllers use semiconductor sensors.",
+   "hi": "इलेक्ट्रॉनिक नियंत्रक अर्धचालक संवेदक उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Safety at work",
+  "chapter": "Safety",
+  "question": {
+   "en": "For your safety at work, which of the following should be ensured? 1. All the required protective clothing and equipment are used. 2. Training and instruction necessary for performing tasks safely have been received.",
+   "hi": "कार्य पर आपकी सुरक्षा के लिए निम्नलिखित में से क्या सुनिश्चित किया जाना चाहिए? 1. सभी आवश्यक सुरक्षात्मक वस्त्र और उपकरण उपयोग किए जाएँ। 2. कार्य सुरक्षित ढंग से करने हेतु आवश्यक प्रशिक्षण और निर्देश प्राप्त किए गए हों।"
+  },
+  "options": {
+   "en": [
+    "Only statement 1",
+    "Neither statement 1 nor 2",
+    "Only statement 2",
+    "Both statements 1 and 2"
+   ],
+   "hi": [
+    "केवल कथन 1",
+    "न कथन 1 न कथन 2",
+    "केवल कथन 2",
+    "कथन 1 और 2 दोनों"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Safety at work",
+   "keyConcept": "Safety • Refrigeration & AC Mechanic",
+   "en": "Both protective equipment and safety training/instruction are required.",
+   "hi": "सुरक्षात्मक उपकरण और सुरक्षा प्रशिक्षण/निर्देश दोनों आवश्यक हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "AC control systems",
+  "chapter": "Air Conditioning Systems",
+  "question": {
+   "en": "In an air-conditioning system, control systems are used to ______.",
+   "hi": "वातानुकूलन प्रणाली में नियंत्रण प्रणालियों का उपयोग ______ के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "clean air, either fresh, recirculated or both",
+    "regulate automatically the amount of cooling or warming",
+    "connect to heat exchange surfaces",
+    "direct the air to the room through the outlets"
+   ],
+   "hi": [
+    "ताज़ी, पुनःपरिसंचरित या दोनों वायु साफ़ करना",
+    "शीतलन या तापन की मात्रा स्वतः नियंत्रित करना",
+    "ऊष्मा विनिमय पृष्ठों से जोड़ना",
+    "आउटलेट द्वारा वायु कमरे तक निर्देशित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "AC control systems",
+   "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+   "en": "Control systems automatically regulate the amount of cooling or warming.",
+   "hi": "नियंत्रण प्रणालियाँ शीतलन या तापन की मात्रा स्वतः नियंत्रित करती हैं।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Hydrocarbon appliance electrics",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "Which of the following electrical components is NOT used by hydrocarbon appliances?",
+   "hi": "हाइड्रोकार्बन उपकरणों द्वारा निम्नलिखित में से कौन-सा विद्युत घटक उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "The overload protector is sealed bimetal.",
+    "The compressor relay is in solid state.",
+    "ON/OFF and door switches should be of non-sealed type.",
+    "The thermostat is either located in a sealed electrical box or is solid state."
+   ],
+   "hi": [
+    "ओवरलोड प्रोटेक्टर सीलबंद द्विधातु होता है।",
+    "संपीडित्र रिले ठोस-अवस्था का होता है।",
+    "चालू/बंद और दरवाज़ा स्विच गैर-सीलबंद प्रकार के होने चाहिए।",
+    "थर्मोस्टेट या तो सीलबंद विद्युत बॉक्स में होता है या ठोस-अवस्था का होता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hydrocarbon appliance electrics",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "With flammable hydrocarbon refrigerant, switches must be sealed/solid-state, not non-sealed.",
+   "hi": "ज्वलनशील हाइड्रोकार्बन प्रशीतक के साथ स्विच सीलबंद/ठोस-अवस्था होने चाहिए, गैर-सीलबंद नहीं।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Psychrometer",
+  "chapter": "Refrigeration Fundamentals",
+  "question": {
+   "en": "In a refrigeration system, _____ equipment is used for measuring the dry bulb and wet bulb temperature simultaneously.",
+   "hi": "प्रशीतन प्रणाली में शुष्क-बल्ब और आर्द्र-बल्ब तापमान एक साथ मापने के लिए _____ उपकरण उपयोग किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "orificemeter",
+    "psychrometer",
+    "barometer",
+    "manometer"
+   ],
+   "hi": [
+    "ऑरिफिसमीटर",
+    "साइक्रोमीटर",
+    "बैरोमीटर",
+    "मैनोमीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Psychrometer",
+   "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+   "en": "A psychrometer measures dry- and wet-bulb temperatures simultaneously.",
+   "hi": "साइक्रोमीटर शुष्क और आर्द्र-बल्ब तापमान एक साथ मापता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "V-block types",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following ‘V’ blocks will have one ‘V’ groove and two grooves (slots) on either side for clamping in two positions?",
+   "hi": "निम्नलिखित में से किस 'V' ब्लॉक में एक 'V' खाँचा और दो स्थितियों में क्लैंप करने के लिए दोनों ओर दो खाँचे (स्लॉट) होंगे?"
+  },
+  "options": {
+   "en": [
+    "Double level single groove ‘V’ block",
+    "Matched pair ‘V’ block",
+    "Single level double groove ‘V’ block",
+    "Single level single groove ‘V’ block"
+   ],
+   "hi": [
+    "द्वि-स्तर एकल खाँचा 'V' ब्लॉक",
+    "सुमेलित युग्म 'V' ब्लॉक",
+    "एकल स्तर द्वि-खाँचा 'V' ब्लॉक",
+    "एकल स्तर एकल खाँचा 'V' ब्लॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "V-block types",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "A single-level double-groove V-block has one V groove with clamping slots on either side.",
+   "hi": "एकल स्तर द्वि-खाँचा V-ब्लॉक में एक V खाँचा और दोनों ओर क्लैंप स्लॉट होते हैं।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Scriber safety",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements is NOT correct for using scribers?",
+   "hi": "स्क्राइबर उपयोग के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Scriber points are very sharp, so they are to be handled very carefully.",
+    "While scribing lines, the scriber is used like a pencil.",
+    "Do not put the scriber in your pocket.",
+    "Place a cork on the point when in use to prevent accidents."
+   ],
+   "hi": [
+    "स्क्राइबर नोक बहुत तीखी होती है, इसलिए सावधानी से संभालनी चाहिए।",
+    "रेखाएँ खींचते समय स्क्राइबर पेंसिल की तरह उपयोग किया जाता है।",
+    "स्क्राइबर जेब में न रखें।",
+    "दुर्घटना रोकने के लिए उपयोग के समय नोक पर कॉर्क लगाएँ।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Scriber safety",
+   "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+   "en": "Cork is placed on the point when not in use, not while scribing.",
+   "hi": "कॉर्क उपयोग न होने पर नोक पर लगाया जाता है, खींचते समय नहीं।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Bisecting an angle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In the process of bisecting angle BAC in the given figure, why do we draw arcs from points D and E?",
+   "hi": "दिए गए चित्र में कोण BAC को समद्विभाजित करने की प्रक्रिया में हम बिंदुओं D और E से चाप क्यों खींचते हैं?"
+  },
+  "options": {
+   "en": [
+    "To find midpoint AB",
+    "To mark equal lengths",
+    "To intersect line AC",
+    "To intersect above A"
+   ],
+   "hi": [
+    "AB का मध्यबिंदु ज्ञात करने के लिए",
+    "समान लंबाइयाँ चिह्नित करने के लिए",
+    "रेखा AC को काटने के लिए",
+    "A के ऊपर प्रतिच्छेद करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bisecting an angle",
+   "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+   "en": "Equal arcs from D and E intersect at a point on the angle bisector; joining it to A bisects angle BAC.",
+   "hi": "D और E से समान चाप कोण समद्विभाजक पर एक बिंदु पर काटते हैं; उसे A से जोड़ने से कोण BAC समद्विभाजित होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/refrigeration-ac-mechanic_20250506_s2_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/refrigeration-ac-mechanic_20250506_s2_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/refrigeration-ac-mechanic_20250506_s2_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Refrigeration & AC Mechanic",
+  "subject": "Refrigeration & AC Mechanic",
+  "topic": "Household refrigerator skeleton",
+  "chapter": "Refrigeration Applications",
+  "question": {
+   "en": "Identify the part labelled with a question mark (?) from the skeleton of conventional household refrigerator.",
+   "hi": "पारंपरिक घरेलू रेफ्रिजरेटर के ढाँचे में प्रश्नचिह्न (?) से चिह्नित भाग की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Heating coil",
+    "Cooling coil",
+    "Steam engine",
+    "Turbine"
+   ],
+   "hi": [
+    "तापन कुंडली",
+    "शीतलन कुंडली",
+    "भाप इंजन",
+    "टर्बाइन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Household refrigerator skeleton",
+   "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+   "en": "The marked box inside the cabinet, fed by capillary and suction lines, is the cooling coil (evaporator).",
+   "hi": "कैबिनेट के भीतर चिह्नित बॉक्स, जिसमें केशिका और सक्शन लाइनें जाती हैं, शीतलन कुंडली (वाष्पित्र) है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/refrigeration-ac-mechanic_20250506_s2_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/refrigeration-ac-mechanic_20250506_s2_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/refrigeration-ac-mechanic_20250506_s2_q75.svg"
+ }
+]

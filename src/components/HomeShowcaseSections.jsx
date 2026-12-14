@@ -201,8 +201,8 @@ export default function HomeShowcaseSections({
       image: '/images/track-tech.webp',
       tag: '15 TRADES • QUALIFYING',
       title: 'ALP CBT-2 Part B Technical Trades',
-      totalTests: packCount('cbt2-part-b', (t) => t.stage === 'CBT-2 Part B' || t.examYear === 'cbt2-part-b'),
-      bullets: ['Electrician, Fitter, Mech & 12 More', '75 Technical Qs • 35% Qualifying Gauge', 'Official ITI Syllabus Match'],
+      totalTests: packCount('cbt2-part-b', (t) => t.category === 'cbt2-part-b'),
+      bullets: ['Electrician, Fitter, Mech & 12 More', '75 Technical Qs • 35% Qualifying Gauge', '2024 & 2025 Cycles • Chapter-wise Sets'],
     },
     {
       key: 'pyq-explorer',

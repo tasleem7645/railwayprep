@@ -185,7 +185,7 @@ export default function PYQExplorerView({
     () => (isAllYears ? yearOptions : [activeYear]),
     [isAllYears, yearOptions, activeYear]
   );
-  const includesTradeStage = scopeYears.some((y) => y.key === 'alp-cbt2-b');
+  const includesTradeStage = scopeYears.some((y) => y.key === 'alp-cbt2-b' || y.key === 'alp-cbt2-b-2024');
 
   const tradeOptions = useMemo(() => {
     const tradeTests = railwayTests.filter((t) => t.stage === 'CBT-2 Part B');
@@ -734,7 +734,7 @@ export default function PYQExplorerView({
   const chooseYearStep = (yearKey) => {
     handleSelectYear(yearKey);
     const withTrade =
-      yearKey === 'alp-cbt2-b' ||
+      yearKey === 'alp-cbt2-b' || yearKey === 'alp-cbt2-b-2024' ||
       (yearKey === 'all' && (isAllExams || selectedExamKey === 'alp'));
     setStep(withTrade ? 'trade' : 'subject');
   };
@@ -1004,11 +1004,11 @@ export default function PYQExplorerView({
   const openPaperTile = (exam, yr) => {
     setSelectedExamKey(exam.key);
     setSelectedYearKey(yr.key);
-    if (yr.key === 'alp-cbt2-b') setSelectedTradeKey('all');
+    if (yr.key === 'alp-cbt2-b' || yr.key === 'alp-cbt2-b-2024') setSelectedTradeKey('all');
     setLoadAllShifts(false);
     setSearchQuery('');
     userRestartedRef.current = false;
-    setStep(yr.key === 'alp-cbt2-b' ? 'trade' : 'subject');
+    setStep(yr.key === 'alp-cbt2-b' || yr.key === 'alp-cbt2-b-2024' ? 'trade' : 'subject');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const goToHub = () => {

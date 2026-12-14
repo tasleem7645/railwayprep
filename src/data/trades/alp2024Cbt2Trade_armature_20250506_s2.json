@@ -1,0 +1,2561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Hacksaw wave set pitch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "The wave set of hacksaw teeth set has a pitch of ________________.",
+   "hi": "हैक्सॉ दाँत सेट के वेव सेट में ________________ का अंतराल होता है।"
+  },
+  "options": {
+   "en": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ],
+   "hi": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hacksaw wave set pitch",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "Wave-set hacksaw teeth have a pitch of 0.8 mm.",
+   "hi": "वेव-सेट हैक्सॉ दाँतों का पिच 0.8 mm होता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Cumulative compound motor",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which DC motor is preferred in steel rolling mills and elevators?",
+   "hi": "स्टील रोलिंग मिलों और एलिवेटरों में किस DC मोटर को प्राथमिकता दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Permanent Magnet DC Motor",
+    "DC Series Motor",
+    "Cumulative Compound Motor",
+    "DC Shunt Motor"
+   ],
+   "hi": [
+    "स्थायी चुंबक DC मोटर",
+    "DC सीरीज मोटर",
+    "संचयी यौगिक मोटर",
+    "DC शंट मोटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cumulative compound motor",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "A cumulative compound motor gives high starting torque with fairly stable speed, suiting rolling mills and elevators.",
+   "hi": "संचयी यौगिक मोटर उच्च प्रारंभिक बलाघूर्ण और काफी स्थिर गति देती है, इसलिए रोलिंग मिलों व एलिवेटरों के लिए उपयुक्त है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Caution sign colour",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following colours is commonly used for caution signs?",
+   "hi": "निम्नलिखित में से कौन-सा रंग, सामान्यतः सावधानी संकेतों के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Blue",
+    "Yellow",
+    "Red",
+    "Green"
+   ],
+   "hi": [
+    "नीला",
+    "पीला",
+    "लाल",
+    "हरा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Caution sign colour",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Yellow is the standard colour for caution/warning signs.",
+   "hi": "पीला रंग सावधानी/चेतावनी संकेतों का मानक रंग है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Static device",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Transformer is a _______.",
+   "hi": "ट्रांसफार्मर एक _______ है।"
+  },
+  "options": {
+   "en": [
+    "moving device",
+    "static device",
+    "synchronous motor as a rotating transformer",
+    "rotating device"
+   ],
+   "hi": [
+    "गतिशील युक्ति",
+    "स्थैतिक युक्ति",
+    "घूर्णी ट्रांसफार्मर के रूप में एक तुल्यकालिक मोटर",
+    "घूर्णी युक्ति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Static device",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "A transformer transfers energy by mutual induction with no moving parts, so it is a static device.",
+   "hi": "ट्रांसफार्मर बिना किसी गतिशील भाग के पारस्परिक प्रेरण से ऊर्जा स्थानांतरित करता है, अतः यह स्थैतिक युक्ति है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "ELCB application",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following is the most common application of an Earth Leakage Circuit Breaker (ELCB)?",
+   "hi": "निम्नलिखित में से कौन-सा भू-क्षरण परिपथ-वियोजक (ELCB) का सबसे सामान्य अनुप्रयोग है?"
+  },
+  "options": {
+   "en": [
+    "Preventing electrical fires in buildings",
+    "Protecting high-voltage transmission lines",
+    "Detecting voltage fluctuations in the system",
+    "Protecting electrical appliances from overload"
+   ],
+   "hi": [
+    "इमारतों में विद्युत आग को रोकना",
+    "उच्च-वोल्टेज पारेषण लाइनों की सुरक्षा करना",
+    "प्रणाली में वोल्टेज के उतार-चढ़ाव का पता लगाना",
+    "विद्युत उपकरणों को अतिभार से बचाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "ELCB application",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "An ELCB detects earth leakage and trips, preventing shock and electrical fires in buildings.",
+   "hi": "ELCB भू-क्षरण का पता लगाकर ट्रिप करता है और इमारतों में झटके व विद्युत आग से बचाता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Electrode resistance measurement",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "When should the measurement of electrode resistance be conducted during the installation of an earthing system?",
+   "hi": "भू-संपर्कन प्रणाली के संस्थापन के दौरान इलेक्ट्रोड प्रतिरोध का मापन कब किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "After backfilling the earth electrode",
+    "At the time of initial design",
+    "Only when the earthing system shows signs of malfunction",
+    "Before backfilling the earth electrode"
+   ],
+   "hi": [
+    "भू-इलेक्ट्रोड के पश्च-भरण करने के बाद",
+    "प्रारंभिक डिजाइन के समय",
+    "केवल तभी जब भू-संपर्कन प्रणाली में खराबी के लक्षण दिखाई दें",
+    "भू-इलेक्ट्रोड के पश्च-भरण करने से पहले"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrode resistance measurement",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "Electrode resistance is measured before backfilling so the electrode can be corrected if needed.",
+   "hi": "इलेक्ट्रोड प्रतिरोध पश्च-भरण से पहले मापा जाता है ताकि आवश्यकता हो तो इलेक्ट्रोड सुधारा जा सके।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Letter height",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When creating 10 mm single-stroke capital letters in vertical style, what does the 10 mm distance between horizontal parallel lines represent?",
+   "hi": "ऊर्ध्वाधर शैली में 10 mm सिंगल-स्ट्रोक कैपिटल अक्षर बनाते समय, क्षैतिज समानांतर रेखाओं के बीच 10 mm की दूरी क्या दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Letter width",
+    "Letter height",
+    "Stroke thickness",
+    "Interline spacing"
+   ],
+   "hi": [
+    "अक्षर की चौड़ाई",
+    "अक्षर की ऊँचाई",
+    "स्ट्रोक की मोटाई",
+    "इंटरलाइन स्पेसिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Letter height",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "The distance between the horizontal guide lines equals the capital letter height, here 10 mm.",
+   "hi": "क्षैतिज मार्गदर्शक रेखाओं के बीच की दूरी कैपिटल अक्षर की ऊँचाई के बराबर होती है, यहाँ 10 mm।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "End standard",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about end standard?",
+   "hi": "अंत मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "It measures the distance between two parallel flat surfaces.",
+    "Faces are subject to wear.",
+    "It is slower but more accurate.",
+    "It is used to measure the distance between two engraved lines."
+   ],
+   "hi": [
+    "यह दो समानांतर समतल पृष्ठों के बीच की दूरी को मापता है।",
+    "फलक, घर्षण के अधीन होते हैं।",
+    "यह धीमा लेकिन अधिक यथार्थ होता है।",
+    "यह दो उत्कीर्ण रेखाओं के बीच की दूरी मापने के लिए प्रयुक्त किया जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "End standard",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "An end standard measures between two flat faces; measuring between engraved lines is a line standard.",
+   "hi": "अंत मानक दो समतल फलकों के बीच मापता है; उत्कीर्ण रेखाओं के बीच मापना रेखा मानक है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Field winding purpose",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the main purpose of the field winding in a DC generator?",
+   "hi": "DC जनित्र में क्षेत्र कुंडली का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To conduct load current",
+    "To produce the required magnetic field",
+    "To reduce armature reaction",
+    "To convert AC to DC"
+   ],
+   "hi": [
+    "लोड धारा का संचालन करना",
+    "आवश्यक चुंबकीय क्षेत्र उत्पन्न करना",
+    "आर्मेचर प्रतिक्रिया को कम करना",
+    "AC को DC में परिवर्तित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Field winding purpose",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "The field winding carries field current to produce the main magnetic flux of the generator.",
+   "hi": "क्षेत्र कुंडली क्षेत्र धारा लेकर जनित्र का मुख्य चुंबकीय अभिवाह उत्पन्न करती है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Insulation resistance",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "The insulation resistance of any wiring installation should NOT be less than _____ for operating voltage 1000 volt.",
+   "hi": "प्रचालन वोल्टता 1000 वोल्ट के लिए, किसी भी वायरिंग संस्थापन का विद्युत रोधन प्रतिरोध _____________ से कम नहीं होना चाहिए।"
+  },
+  "options": {
+   "en": [
+    "100 ohm",
+    "1 mega ohm",
+    "1 kilo ohm",
+    "10 ohm"
+   ],
+   "hi": [
+    "100 ओम",
+    "1 मेगा ओम",
+    "1 किलो ओम",
+    "10 ओम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Insulation resistance",
+   "keyConcept": "Wiring & Installation • Armature & Coil Winder",
+   "en": "Wiring insulation resistance should not be less than 1 mega-ohm for a 1000 V operating voltage.",
+   "hi": "1000 V प्रचालन वोल्टता के लिए वायरिंग का विद्युत-रोधन प्रतिरोध 1 मेगा-ओम से कम नहीं होना चाहिए।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Motor overheating",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What should be done if a DC motor overheats during normal operation?",
+   "hi": "यदि सामान्य प्रचालन के दौरान DC मोटर अतितप्त हो जाए तो क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Increase the motor speed",
+    "Disconnect the field winding",
+    "Reduce the load and check ventilation",
+    "Increase brush pressure"
+   ],
+   "hi": [
+    "मोटर की गति बढ़ाएँ",
+    "क्षेत्र कुंडली को अलग करें",
+    "लोड कम करें और वेंटिलेशन की जाँच करें",
+    "ब्रश दाब बढ़ाएँ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Motor overheating",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "On overheating, reduce the load and check ventilation/cooling before running further.",
+   "hi": "अतितप्त होने पर लोड कम करें और आगे चलाने से पहले वेंटिलेशन/शीतलन की जाँच करें।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Voltmeter current",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A voltmeter with a resistance of 10,000 ohms is connected across a circuit that has a voltage of 50 V. What is the current flowing through the voltmeter?",
+   "hi": "10,000 ओम प्रतिरोध वाला एक वोल्टमीटर 50 V वोल्टेज वाले एक परिपथ से जुड़ाा हुआ है। वोल्टमीटर से प्रवाहित धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ],
+   "hi": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Voltmeter current",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "I = V/R = 50/10000 = 0.005 A = 5 mA.",
+   "hi": "I = V/R = 50/10000 = 0.005 A = 5 mA।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Solenoid inductance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Increasing which of the following will decrease the inductance of a solenoid?",
+   "hi": "निम्नलिखित में से किसको बढ़ाने से परिनलिका का प्रेरकत्व कम हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "Core permeability",
+    "Length of the coil",
+    "Cross-sectional area",
+    "Number of turns"
+   ],
+   "hi": [
+    "क्रोड चुंबकशीलता",
+    "कुंडली की लंबाई",
+    "अनुप्रस्थ-काट क्षेत्रफल",
+    "फेरों की संख्या"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solenoid inductance",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "Inductance L = μN²A/l, so increasing coil length l decreases inductance.",
+   "hi": "प्रेरकत्व L = μN²A/l होता है, अतः कुंडली की लंबाई l बढ़ाने से प्रेरकत्व घटता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Hidden lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which type of line is used to represent hidden edges or surfaces in a technical drawing, as per BIS SP 46-2003?",
+   "hi": "BIS SP 46-2003 के अनुसार, तकनीकी आरेख में छिपी हुई कोरों या पृष्ठों को निरूपित करने के लिए किस प्रकार की रेखा का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Continuous thin line",
+    "Continuous thick line",
+    "Dashed thin line",
+    "Chain thin line"
+   ],
+   "hi": [
+    "सतत पतली रेखा",
+    "सतत मोटी रेखा",
+    "असतत पतली रेखा",
+    "पतली चेन रेखा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hidden lines",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "Hidden edges are shown by dashed (medium/thin) lines as per BIS SP 46-2003.",
+   "hi": "BIS SP 46-2003 के अनुसार छिपी कोरें असतत पतली रेखाओं से दिखाई जाती हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Road safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "When passing stationary vehicles, keep a watch on ___________ who may come out suddenly from the front of the stationary vehicle. While overtaking, it should be done on the __________ side. Always keep a good _________________ between your vehicle and others.",
+   "hi": "खड़े वाहनों को पार (पास) करते समय, __________ नज़र रखें जो खड़े वाहन के सामने से अचानक निकल सकते हैं। ओवरटेक करते समय, इसे सदैव _________ ओर से करना चाहिए। अपने वाहन और अन्यों के बीच सदैव उचित (पर्याप्त) _________ बनाए रखें।"
+  },
+  "options": {
+   "en": [
+    "cyclists; left; interval",
+    "vehicles; right; gap",
+    "drivers; left; space",
+    "pedestrians; right; distance"
+   ],
+   "hi": [
+    "साइकिल चालक; बाईं; अंतराल",
+    "वाहन; दाईं; अंतर",
+    "चालक; बाईं; स्थान",
+    "पैदल यात्रियों; दाईं; दूरी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Road safety",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Watch for pedestrians near stationary vehicles, overtake from the right and keep a safe distance.",
+   "hi": "खड़े वाहनों के पास पैदल यात्रियों पर नज़र रखें, दाईं ओर से ओवरटेक करें और सुरक्षित दूरी बनाए रखें।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Layer insulation cutter",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "A layer insulation cutter is widely utilised in AC motor winding to:",
+   "hi": "AC मोटर वाइंडिंग में परत विद्युत-रोधन कटर का व्यापक उपयोग किस लिए होता है?"
+  },
+  "options": {
+   "en": [
+    "sever the insulation material between the wire layers",
+    "insert the coil into the stator slots",
+    "shorten the surplus wire post-winding",
+    "measure the resistance of each coil winding"
+   ],
+   "hi": [
+    "तार की परतों के बीच विद्युत-रोधन पदार्थ को काटने के लिए",
+    "कुंडली को स्टेटर स्लॉटों में डालने के लिए",
+    "वाइंडिंग के बाद अतिरिक्त तार छोटा करने के लिए",
+    "प्रत्येक कुंडली वाइंडिंग का प्रतिरोध मापने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Layer insulation cutter",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "A layer insulation cutter cuts/separates insulation material between winding wire layers.",
+   "hi": "परत विद्युत-रोधन कटर वाइंडिंग तार की परतों के बीच के विद्युत-रोधन पदार्थ को काटता/अलग करता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Magnetising current",
+  "chapter": "Transformers",
+  "question": {
+   "en": "A transformer having a voltage ratio of 1000/100 V draws a primary current of 0.8 A at a power factor of 0.6 under open-circuit condition. Calculate the magnetising current of the transformer.",
+   "hi": "1000/100 V वोल्टता अनुपात वाला ट्रांसफार्मर विवृत-परिपथ अवस्था में 0.6 शक्ति गुणक पर प्राथमिक से 0.8 A धारा लेता है। ट्रांसफार्मर की चुंबकन धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.64 A",
+    "0.48 A",
+    "1 A",
+    "0.36 A"
+   ],
+   "hi": [
+    "0.64 A",
+    "0.48 A",
+    "1 A",
+    "0.36 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Magnetising current",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "No-load current 0.8 A at pf 0.6; magnetising component = 0.8×sinφ = 0.8×0.8 = 0.64 A.",
+   "hi": "शून्य-लोड धारा 0.8 A, pf 0.6; चुंबकन घटक = 0.8×sinφ = 0.8×0.8 = 0.64 A।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Percentage to decimal",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Convert 8.5% into a decimal.",
+   "hi": "8.5% को दशमलव में बदलिए।"
+  },
+  "options": {
+   "en": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ],
+   "hi": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage to decimal",
+   "keyConcept": "Workshop Calculation • Armature & Coil Winder",
+   "en": "8.5% = 8.5/100 = 0.085.",
+   "hi": "8.5% = 8.5/100 = 0.085।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Intermediate switch",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which of the following switch types is required along with an intermediate switch to control a lamp from three or more positions?",
+   "hi": "किसी लैंप को तीन या तीन से अधिक स्थानों से नियंत्रित करने के लिए मध्यवर्ती स्विच के साथ निम्नलिखित में से किस स्विच प्रकार की आवश्यकता होती है?"
+  },
+  "options": {
+   "en": [
+    "Two-way switches",
+    "One-way switches",
+    "Dimmer switches",
+    "Push-button switches"
+   ],
+   "hi": [
+    "द्वि-पथी स्विच",
+    "एक-पथी स्विच",
+    "डिमर स्विच",
+    "पुश-बटन स्विच"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Intermediate switch",
+   "keyConcept": "Wiring & Installation • Armature & Coil Winder",
+   "en": "A lamp controlled from three or more points uses two two-way switches with intermediate switch(es) between them.",
+   "hi": "तीन या अधिक स्थानों से लैंप नियंत्रण में दो द्वि-पथी स्विचों के बीच मध्यवर्ती स्विच लगाए जाते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Prick punch angle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A 100-mm prick punch with a 7-mm diameter body could have a 2.5-mm diameter point ground to an angle of __________.",
+   "hi": "7-mm व्यास निकार्य के 100-mm प्रिक पंच में ग्राउंड से __________ के कोण पर 2.5-mm व्यास बिंदु हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ],
+   "hi": [
+    "90°",
+    "30°",
+    "45°",
+    "120°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Prick punch angle",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "A prick punch point is ground to a 30° angle for marking centres.",
+   "hi": "केंद्र अंकन के लिए प्रिक पंच की नोक 30° कोण पर घिसी जाती है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Clinical thermometer range",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the typical temperature range of a mercury-based clinical thermometer?",
+   "hi": "पारा-आधारित क्लिनिकल थर्मामीटर का सामान्य ताप परिसर क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "0°C to 100°C",
+    "35°C to 42°C",
+    "0°C to 50°C",
+    "−10°C to 110°C"
+   ],
+   "hi": [
+    "0°C से 100°C",
+    "35°C से 42°C",
+    "0°C से 50°C",
+    "−10°C से 110°C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clinical thermometer range",
+   "keyConcept": "Workshop Calculation • Armature & Coil Winder",
+   "en": "A mercury clinical thermometer normally ranges from 35°C to 42°C.",
+   "hi": "पारा क्लिनिकल थर्मामीटर का सामान्य परिसर 35°C से 42°C होता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Series resistance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a series circuit, three resistors of 10 ohms, 20 ohms, and R ohms are connected in series with a 12 V battery. What is the value of resistance R if current flowing in the circuit is 0.2 A?",
+   "hi": "एक श्रेणी परिपथ में, 10 ओम, 20 ओम और R ओम के तीन प्रतिरोधक 12 V बैटरी के साथ श्रेणीक्रम में जुड़े हुए हैं। यदि परिपथ में प्रवाहित धारा 0.2 A है, तो प्रतिरोध R का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "10 ohms",
+    "20 ohms",
+    "30 ohms",
+    "40 ohms"
+   ],
+   "hi": [
+    "10 ओम",
+    "20 ओम",
+    "30 ओम",
+    "40 ओम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series resistance",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "Total R = 12/0.2 = 60 Ω, so R = 60 − 10 − 20 = 30 Ω.",
+   "hi": "कुल R = 12/0.2 = 60 Ω, अतः R = 60 − 10 − 20 = 30 Ω।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Frequency transfer",
+  "chapter": "Transformers",
+  "question": {
+   "en": "If the supply frequency (f) of a transformer doubles, then the frequency on the transformer's secondary output voltage side will also:",
+   "hi": "यदि ट्रांसफार्मर की आपूर्ति आवृत्ति (f) दोगुनी हो जाए, तो ट्रांसफार्मर की द्वितीयक निर्गत वोल्टता की आवृत्ति भी:"
+  },
+  "options": {
+   "en": [
+    "become three times",
+    "become half",
+    "become four times",
+    "become double"
+   ],
+   "hi": [
+    "तीन गुनी हो जाएगी",
+    "आधी हो जाएगी",
+    "चार गुनी हो जाएगी",
+    "दोगुनी हो जाएगी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Frequency transfer",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "A transformer does not change frequency; doubling supply frequency doubles secondary frequency.",
+   "hi": "ट्रांसफार्मर आवृत्ति नहीं बदलता; आपूर्ति आवृत्ति दोगुनी होने पर द्वितीयक आवृत्ति भी दोगुनी हो जाती है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Copper conductor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following is the primary reason why copper is widely used as a conductor in electrical wiring?",
+   "hi": "निम्नलिखित में से कौन-सा प्राथमिक कारण है कि व्यापक रूप से तांबे का उपयोग विद्युत तारों में चालक के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper has low resistance and high conductivity.",
+    "Copper has a low melting point.",
+    "Copper is abundant and inexpensive.",
+    "Copper has high resistance to electricity."
+   ],
+   "hi": [
+    "तांबे में निम्न प्रतिरोध और उच्च चालकता होती है।",
+    "तांबे का गलनांक निम्न होता है।",
+    "तांबा प्रचुर मात्रा में उपलब्ध है और सस्ता भी है।",
+    "तांबे में विद्युत के प्रति उच्च प्रतिरोध होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Copper conductor",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "Copper is used for wiring because of its low resistance and high conductivity.",
+   "hi": "ताँबा निम्न प्रतिरोध और उच्च चालकता के कारण वायरिंग में उपयोग होता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Web chisel",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of chisels is used for separating metals after chain drilling?",
+   "hi": "चेन ड्रिलिंग के बाद धातुओं को अलग करने के लिए, निम्नलिखित में से किस प्रकार की छेनी का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Cross-cut chisel",
+    "Flat chisel",
+    "Web chisel",
+    "Diamond point chisel"
+   ],
+   "hi": [
+    "क्रॉस-कट छेनी",
+    "चपटी छेनी",
+    "वेब छेनी",
+    "डायमंड पॉइंट छेनी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Web chisel",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "A web chisel separates metal left between chain-drilled holes.",
+   "hi": "वेब छेनी चेन-ड्रिल किए छिद्रों के बीच बची धातु को अलग करती है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Faraday's law",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "According to Faraday’s law, the magnitude of induced EMF in a DC generator depends on the _______.",
+   "hi": "फैराडे के नियम के अनुसार, DC जनित्र में प्रेरित EMF का परिमाण _______ पर निर्भर करता है।"
+  },
+  "options": {
+   "en": [
+    "length of the conductor only",
+    "resistance of the conductor",
+    "material of the conductor",
+    "rate of change of magnetic flux"
+   ],
+   "hi": [
+    "केवल चालक की लंबाई",
+    "चालक के प्रतिरोध",
+    "चालक के पदार्थ",
+    "चुंबकीय अभिवाह के परिवर्तन की दर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Faraday's law",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "Induced EMF magnitude is proportional to the rate of change of magnetic flux linkage.",
+   "hi": "प्रेरित EMF का परिमाण चुंबकीय अभिवाह बंधन के परिवर्तन की दर के समानुपाती होता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "V-block types",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following ‘V’ blocks will have one ‘V’ groove and two grooves (slots) on either side for clamping in two positions?",
+   "hi": "निम्नलिखित में से किस ‘V’ ब्लॉक में दो स्थितियों में क्लैंपिंग के लिए दोनों ओर एक ‘V’ खांचा और दो खांचे (स्लॉट) होंगे?"
+  },
+  "options": {
+   "en": [
+    "Double level single groove ‘V’ block",
+    "Matched pair ‘V’ block",
+    "Single level double groove ‘V’ block",
+    "Single level single groove ‘V’ block"
+   ],
+   "hi": [
+    "डबल लेवल सिंगल खांचा ‘V’ ब्लॉक",
+    "मैच्ड युग्म ‘V’ ब्लॉक",
+    "सिंगल लेवल डबल खांचा ‘V’ ब्लॉक",
+    "सिंगल लेवल सिंगल खांचा ‘V’ ब्लॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "V-block types",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "A single-level double-groove V-block has one V groove and clamping slots on both sides.",
+   "hi": "सिंगल-लेवल डबल-खांचा V-ब्लॉक में एक V खांचा और दोनों ओर क्लैंपिंग स्लॉट होते हैं।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "SI unit of temperature",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of temperature is/are _____.",
+   "hi": "ताप का SI मात्रक _____ है/हैं।"
+  },
+  "options": {
+   "en": [
+    "both kelvin and celsius",
+    "celsius",
+    "kelvin",
+    "fahrenheit"
+   ],
+   "hi": [
+    "केल्विन और सेल्सियस दोनों",
+    "सेल्सियस",
+    "केल्विन",
+    "फारेनहाइट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of temperature",
+   "keyConcept": "Workshop Calculation • Armature & Coil Winder",
+   "en": "The SI unit of thermodynamic temperature is the kelvin.",
+   "hi": "ऊष्मागतिक ताप का SI मात्रक केल्विन है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "NAND logic",
+  "chapter": "Electronics & Relays",
+  "question": {
+   "en": "In a logic circuit, two inputs A and B are applied to an AND gate, and the output of the AND gate is connected to the input of a NOT gate. If the inputs A and B are both at logic 0, what will be the output of the entire circuit?",
+   "hi": "एक तर्क परिपथ में दो इनपुट A और B AND गेट पर लगाए जाते हैं और AND गेट का आउटपुट NOT गेट के इनपुट से जोड़ा जाता है। यदि इनपुट A और B दोनों तर्क 0 पर हैं, तो पूरे परिपथ का आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "NAND logic",
+   "keyConcept": "Electronics & Relays • Armature & Coil Winder",
+   "en": "AND of 0 and 0 is 0; NOT of 0 gives output 1.",
+   "hi": "0 और 0 का AND 0 होता है; 0 का NOT आउटपुट 1 देता है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Insulation resistance test",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "Which of the following tests is most important for confirming the windings' insulation resistance, following a rewinding of an AC motor before motor starting?",
+   "hi": "AC मोटर की रीवाइंडिंग के बाद, मोटर चालू करने से पहले वाइंडिंग के विद्युत-रोधन प्रतिरोध की पुष्टि के लिए कौन-सा परीक्षण सबसे महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "No-load test",
+    "Insulation resistance test",
+    "Speed test",
+    "Earth fault test"
+   ],
+   "hi": [
+    "शून्य-लोड परीक्षण",
+    "विद्युत-रोधन प्रतिरोध परीक्षण",
+    "गति परीक्षण",
+    "भू-दोष परीक्षण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Insulation resistance test",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "After rewinding, an insulation resistance (megger) test must confirm winding insulation before starting.",
+   "hi": "रीवाइंडिंग के बाद चालू करने से पहले विद्युत-रोधन प्रतिरोध (मेगर) परीक्षण से वाइंडिंग रोधन की पुष्टि आवश्यक है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Coil slot space",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "What should be checked after calculating the cross-section of the coil?",
+   "hi": "कुंडली के अनुप्रस्थ-काट की गणना के बाद क्या जाँचना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Electrical resistance",
+    "Magnetic flux",
+    "Wire temperature",
+    "Available space in the coil slot"
+   ],
+   "hi": [
+    "विद्युत प्रतिरोध",
+    "चुंबकीय अभिवाह",
+    "तार का ताप",
+    "कुंडली स्लॉट में उपलब्ध स्थान"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coil slot space",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "After coil cross-section calculation, check that the coil fits the available slot space.",
+   "hi": "कुंडली अनुप्रस्थ-काट गणना के बाद जाँचें कि कुंडली उपलब्ध स्लॉट स्थान में समा जाए।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Ground resistance",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "According to IEEE 80, the resistance of the ground system should be _______.",
+   "hi": "IEEE 80 के अनुसार, ग्राउंड प्रणाली का प्रतिरोध _____________________।"
+  },
+  "options": {
+   "en": [
+    "equal to the system’s total load current",
+    "moderate to prevent excessive current flow",
+    "as high as possible to ensure efficient operation",
+    "low enough to allow fault currents to safely dissipate into the earth"
+   ],
+   "hi": [
+    "प्रणाली की कुल लोड धारा के बराबर होना चाहिए",
+    "अत्यधिक विद्युत प्रवाह को रोकने के लिए मध्यम होना चाहिए",
+    "दक्ष प्रचालन सुनिश्चित करने हेतु यथासंभव उच्च होना चाहिए",
+    "इतना कम होना चाहिए कि दोष धाराएं, सुरक्षित रूप से पृथ्वी में क्षयित हो सकें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ground resistance",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "Ground resistance should be low enough for fault current to dissipate safely into earth.",
+   "hi": "भू-प्रतिरोध इतना कम होना चाहिए कि दोष धारा सुरक्षित रूप से पृथ्वी में क्षयित हो सके।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Earth resistance",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following statements about earth resistance in context of earthing is true?",
+   "hi": "अर्थिंग के संदर्भ में भू-प्रतिरोध के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Earth resistance does not affect electrical safety.",
+    "Higher earth resistance increases the effectiveness of grounding.",
+    "Lower earth resistance improves the performance of an electrical system.",
+    "Earth resistance only affects power transmission efficiency."
+   ],
+   "hi": [
+    "भू-प्रतिरोध विद्युत सुरक्षा को प्रभावित नहीं करता है।",
+    "उच्चतर भू-प्रतिरोध ग्राउंडिंग की प्रभावशीलता को बढ़ाता है।",
+    "निम्नतर भू-प्रतिरोध विद्युत प्रणाली के निष्पादन में सुधार करता है।",
+    "भू-प्रतिरोध केवल पावर ट्रांांसमिशन दक्षता को प्रभावित करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Earth resistance",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "Lower earth resistance improves grounding effectiveness and electrical system performance.",
+   "hi": "निम्न भू-प्रतिरोध ग्राउंडिंग की प्रभावशीलता और विद्युत प्रणाली का निष्पादन सुधारता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Explosion-proof standard",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "For a DC motor installation with explosion-proof certification, which standard must be followed for enclosure and wiring compliance?",
+   "hi": "विस्फोट-रोधी प्रमाणीकरण वाली DC मोटर के संस्थापन हेतु, आवेष्टन और वायरिंग अनुपालन के लिए किस मानक का पालन किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "ANSI C84.1",
+    "ISO 9001",
+    "IEC 60034-1",
+    "NFPA 70"
+   ],
+   "hi": [
+    "ANSI C84.1",
+    "ISO 9001",
+    "IEC 60034-1",
+    "NFPA 70"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Explosion-proof standard",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "NFPA 70 (NEC) covers enclosure and wiring requirements for hazardous (explosion-proof) locations.",
+   "hi": "NFPA 70 (NEC) खतरनाक (विस्फोट-रोधी) स्थानों के लिए आवेष्टन और वायरिंग आवश्यकताओं को कवर करता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Amorphous core",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Data centre transformers commonly utilise laminated core materials, typically made of:",
+   "hi": "डेटा-सेंटर ट्रांसफार्मरों में सामान्यतः पटलित क्रोड पदार्थ उपयोग होता है, जो प्रायः बना होता है:"
+  },
+  "options": {
+   "en": [
+    "Paper",
+    "Amorphous metal",
+    "Plastic",
+    "Rubber"
+   ],
+   "hi": [
+    "कागज़",
+    "अक्रिस्टलीय धातु",
+    "प्लास्टिक",
+    "रबर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Amorphous core",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "Amorphous metal laminated cores have very low core loss and are used in efficient/data-centre transformers.",
+   "hi": "अक्रिस्टलीय धातु के पटलित क्रोड में क्रोड हानि बहुत कम होती है और ये दक्ष/डेटा-सेंटर ट्रांसफार्मरों में उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Back-to-back test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Which parameters of two identical transformers are determined using Back-to-back test?",
+   "hi": "बैक-टू-बैक परीक्षण का उपयोग करके दो समरूप ट्रांसफार्मर के कौन-से पैरामीटर निर्धारित किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Friction loss and resistance",
+    "Mechanical loss and inductance",
+    "Efficiency and voltage regulation",
+    "Friction loss and inductance"
+   ],
+   "hi": [
+    "घर्षण हानि और प्रतिरोध",
+    "यांत्रिक हानि और प्रेरकत्व",
+    "दक्षता और वोल्टता नियंत्रण",
+    "घर्षण हानि और प्रेरकत्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Back-to-back test",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "The back-to-back (Sumpner) test on two identical transformers determines efficiency and voltage regulation.",
+   "hi": "दो समरूप ट्रांसफार्मरों पर बैक-टू-बैक (सम्पनर) परीक्षण दक्षता और वोल्टता नियंत्रण निर्धारित करता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Article 24 minimum age",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the minimum age for employment in factories or mines or other hazardous employment, according to Article 24 of the Indian Constitution?",
+   "hi": "भारतीय संविधान के अनुच्छेद 24 के अनुसार, कारखानों या खदानों या अन्य खतरनाक रोजगार में नियोजन के लिए न्यूनतम आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "12 years",
+    "16 years",
+    "18 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "12 वर्ष",
+    "16 वर्ष",
+    "18 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Article 24 minimum age",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Article 24 prohibits employment of children below 14 years in factories, mines and hazardous work.",
+   "hi": "अनुच्छेद 24 कारखानों, खदानों और खतरनाक कार्य में 14 वर्ष से कम आयु के बच्चों के नियोजन को रोकता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Thermal relay",
+  "chapter": "Electronics & Relays",
+  "question": {
+   "en": "Which component in a thermal relay is responsible for detecting temperature changes?",
+   "hi": "थर्मल रिले में कौन-सा घटक ताप परिवर्तन का पता लगाने के लिए उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "Bimetallic element",
+    "Transformer",
+    "Electromagnet",
+    "Resistor"
+   ],
+   "hi": [
+    "द्विधात्विक अवयव",
+    "ट्रांसफार्मर",
+    "विद्युत चुम्बक",
+    "प्रतिरोधक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Thermal relay",
+   "keyConcept": "Electronics & Relays • Armature & Coil Winder",
+   "en": "A bimetallic element bends with temperature rise and operates the thermal relay.",
+   "hi": "द्विधात्विक अवयव ताप वृद्धि से मुड़ता है और थर्मल रिले को प्रचालित करता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Types of lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the types of lines with their descriptions. A. Line neither parallel to a horizontal plane nor perpendicular to it; B. Line perpendicular to horizontal lines; C. Line changing direction continuously; D. Line parallel to a horizontal plane. Types: 1. Horizontal, 2. Vertical, 3. Inclined, 4. Curved.",
+   "hi": "रेखाओं के प्रकारों का उनके विवरण से मिलान कीजिए। A. वह रेखा जो न क्षैतिज तल के समानांतर है न लंबवत; B. क्षैतिज रेखाओं के लंबवत रेखा; C. निरंतर दिशा बदलती रेखा; D. क्षैतिज तल के समानांतर रेखा। प्रकार: 1. क्षैतिज, 2. ऊर्ध्वाधर, 3. आनत, 4. वक्रित।"
+  },
+  "options": {
+   "en": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ],
+   "hi": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Types of lines",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "Inclined line is neither parallel nor perpendicular, vertical is perpendicular, curved changes direction, horizontal is parallel: A-3, B-2, C-4, D-1.",
+   "hi": "आनत रेखा न समानांतर न लंबवत, ऊर्ध्वाधर लंबवत, वक्रित दिशा बदलती और क्षैतिज समानांतर होती है: A-3, B-2, C-4, D-1।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "DC series motor speed",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What happens to the speed of a DC series motor when load decreases significantly?",
+   "hi": "लोड में भारी कमी आने पर DC सीरीज मोटर की गति का क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Speed remains constant",
+    "Speed increases dangerously high",
+    "Speed decreases slightly",
+    "Speed reduces to zero"
+   ],
+   "hi": [
+    "गति नियत रहती है",
+    "गति खतरनाक रूप से बढ़ जाती है",
+    "गति थोड़ी घट जाती है",
+    "गति शून्य हो जाती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "DC series motor speed",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "In a DC series motor flux falls with load, so speed rises dangerously at light/no load.",
+   "hi": "DC सीरीज मोटर में लोड घटने पर अभिवाह घटता है, इसलिए हल्के/शून्य लोड पर गति खतरनाक रूप से बढ़ जाती है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Toroidal inductor",
+  "chapter": "Electronics & Relays",
+  "question": {
+   "en": "Toroidal inductors are shaped like a:",
+   "hi": "टोरॉइडी प्रेरित्र की आकृति _____________ के जैसी होती है।"
+  },
+  "options": {
+   "en": [
+    "cone",
+    "ring",
+    "cube",
+    "cylinder"
+   ],
+   "hi": [
+    "शंकु",
+    "वलय",
+    "घन",
+    "बेलन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Toroidal inductor",
+   "keyConcept": "Electronics & Relays • Armature & Coil Winder",
+   "en": "A toroidal inductor is wound on a ring-shaped (doughnut) core.",
+   "hi": "टोरॉइडी प्रेरित्र वलय-आकार के क्रोड पर लिपटा होता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Dry-type transformer",
+  "chapter": "Transformers",
+  "question": {
+   "en": "The dry-type transformer uses:",
+   "hi": "शुष्क-प्रकार ट्रांसफार्मर उपयोग करता है:"
+  },
+  "options": {
+   "en": [
+    "air as a coolant",
+    "moisture as a coolant",
+    "oil as a coolant",
+    "water as a coolant"
+   ],
+   "hi": [
+    "शीतलक के रूप में वायु",
+    "शीतलक के रूप में नमी",
+    "शीतलक के रूप में तेल",
+    "शीतलक के रूप में जल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Dry-type transformer",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "A dry-type transformer is cooled by air, not oil.",
+   "hi": "शुष्क-प्रकार ट्रांसफार्मर तेल से नहीं, वायु से शीतल होता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Long-shunt generator",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "In a long-shunt compound DC generator, the shunt field winding is connected _______.",
+   "hi": "एक लंबे शंट मिश्रित DC जनित्र में, शंट क्षेत्र कुंडली _______ जुड़ी होती है।"
+  },
+  "options": {
+   "en": [
+    "in series with the armature",
+    "in parallel with both armature and series field winding",
+    "between the series field and load",
+    "only to the load"
+   ],
+   "hi": [
+    "आर्मेचर के साथ श्रेणी में",
+    "आर्मेचर और श्रेणी क्षेत्र कुंडली दोनों के समानांतर",
+    "श्रेणी क्षेत्र और लोड के बीच",
+    "केवल लोड से"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Long-shunt generator",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "In long-shunt compound generator, shunt field is in parallel with armature plus series field together.",
+   "hi": "लंबे-शंट मिश्रित जनित्र में शंट क्षेत्र आर्मेचर और श्रेणी क्षेत्र दोनों के संयोजन के समानांतर होता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Cube lateral surface area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the lateral surface area of a cube with side length 5 cm.",
+   "hi": "5 cm भुजा लंबाई वाले घन का पार्श्व पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ],
+   "hi": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cube lateral surface area",
+   "keyConcept": "Workshop Calculation • Armature & Coil Winder",
+   "en": "Lateral surface area = 4a² = 4×5² = 100 cm².",
+   "hi": "पार्श्व पृष्ठीय क्षेत्रफल = 4a² = 4×5² = 100 cm²।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Leg and point caliper",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following calipers are used for marking lines, parallel to inside and outside edges and for locating the centre of round bars?",
+   "hi": "निम्नलिखित में से किस कैलिपर का उपयोग आंतरिक और बाह्य कोरों की समांतर रेखाओं के अंकन करने और गोल बार के केंद्र का पता लगाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Leg and point calipers",
+    "Simple calipers",
+    "Firm joint calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जॉइंट कैलिपर",
+    "लेग एंड पॉइंट कैलिपर",
+    "सिंपल कैलिपर",
+    "फर्म जॉइंट कैलिपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Leg and point caliper",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "Leg-and-point (hermaphrodite) calipers mark parallel lines and locate round-bar centres.",
+   "hi": "लेग-एंड-पॉइंट कैलिपर समांतर रेखाएँ अंकित करता है और गोल बार का केंद्र खोजता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Resistance and length",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If the length of a resistor is doubled, what happens to its resistance, assuming all other factors remain constant?",
+   "hi": "यदि किसी प्रतिरोधक की लम्बाई दोगुनी कर दी जाए, तो उसके प्रतिरोध पर क्या प्रभाव पड़ेगा, यह मानते हुए कि अन्य सभी कारक नियत रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "The resistance is doubled.",
+    "The resistance remains the same.",
+    "The resistance is halved.",
+    "The resistance quadruples."
+   ],
+   "hi": [
+    "प्रतिरोध दोगुना हो जाएगा।",
+    "प्रतिरोध नियत बना रहेगा।",
+    "प्रतिरोध आधा हो जाएगा।",
+    "प्रतिरोध चौगुना हो जाएगा।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistance and length",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "R = ρl/A, so doubling length doubles resistance.",
+   "hi": "R = ρl/A, अतः लंबाई दोगुनी करने से प्रतिरोध दोगुना हो जाता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Lowest melting point",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following metals has the lowest melting point?",
+   "hi": "निम्नलिखित में से किस धातु का गलनांक सबसे कम होता है?"
+  },
+  "options": {
+   "en": [
+    "Mercury",
+    "Iron",
+    "Lead",
+    "Gold"
+   ],
+   "hi": [
+    "पारा",
+    "लोहा",
+    "सीसा",
+    "सोना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Lowest melting point",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "Mercury is liquid at room temperature and has the lowest melting point among the options.",
+   "hi": "पारा कमरे के ताप पर द्रव होता है और विकल्पों में इसका गलनांक सबसे कम है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Ferreed relay",
+  "chapter": "Electronics & Relays",
+  "question": {
+   "en": "What does the term 'Ferreed' in Ferreed relay stand for?",
+   "hi": "फेर्रीड रिले में 'Ferreed' शब्द का क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "A type of current sensing relay",
+    "A combination of ferrite and reed switch",
+    "A voltage stabiliser component",
+    "A thermally operated relay"
+   ],
+   "hi": [
+    "धारा सेंसिंग रिले का एक प्रकार",
+    "फेराइट और रीड स्विच का संयोजन",
+    "वोल्टेज स्टेबलाइजर घटक",
+    "ऊष्मीयत: प्रचालित रिले"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ferreed relay",
+   "keyConcept": "Electronics & Relays • Armature & Coil Winder",
+   "en": "Ferreed combines a ferrite core with a reed switch.",
+   "hi": "फेर्रीड में फेराइट क्रोड और रीड स्विच का संयोजन होता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Voltage sensing relay",
+  "chapter": "Electronics & Relays",
+  "question": {
+   "en": "Which component(s) is/are required to obtain a proportional DC voltage for a voltage sensing relay?",
+   "hi": "वोल्टेज सेंसिंग रिले के लिए समानुपाती DC वोल्टेज प्राप्त करने के लिए कौन-से घटक आवश्यक हैं?"
+  },
+  "options": {
+   "en": [
+    "Transformer and rectifier",
+    "Motor and generator",
+    "Resistor and inductor",
+    "Capacitor and diode"
+   ],
+   "hi": [
+    "ट्रांसफार्मर और दिष्टकारी",
+    "मोटर और जनरेटर",
+    "प्रतिरोधक और प्रेरित्र",
+    "संधारित्र और डायोड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Voltage sensing relay",
+   "keyConcept": "Electronics & Relays • Armature & Coil Winder",
+   "en": "A transformer with rectifier gives a proportional DC voltage for voltage sensing.",
+   "hi": "दिष्टकारी सहित ट्रांसफार्मर वोल्टेज सेंसिंग के लिए समानुपाती DC वोल्टेज देता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Scriber safety",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following statements is NOT correct for using scribers?",
+   "hi": "स्क्राइबर के उपयोग के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Scriber points are very sharp, so they are to be handled very carefully.",
+    "While scribing lines, the scriber is used like a pencil.",
+    "Do not put the scriber in your pocket.",
+    "Place a cork on the point when in use to prevent accidents."
+   ],
+   "hi": [
+    "स्क्राइबर की नोंक बहुत तेज़ होती हैं, इसलिए उन्हें बहुत सावधानी से हैंडल करना चाहिए।",
+    "रेखाएँ खींचते (कुरेदते) समय, स्क्राइबर का उपयोग पेंसिल की तरह किया जाता है।",
+    "स्क्राइबर को अपनी जेब में न रखें।",
+    "दुर्घटनाओं को रोकने के लिए उपयोग करते समय नोक पर कॉर्क लगाएँ।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Scriber safety",
+   "keyConcept": "Workshop Tools & Practice • Armature & Coil Winder",
+   "en": "A cork is placed on the scriber point when not in use, not while scribing.",
+   "hi": "कॉर्क स्क्राइबर की नोक पर उपयोग न होने पर लगाया जाता है, अंकन के समय नहीं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Transformer oil",
+  "chapter": "Transformers",
+  "question": {
+   "en": "For which purpose is mineral oil provided in an oil-filled transformer?",
+   "hi": "तेल पूरित ट्रांसफार्मर में खनिज तेल किस प्रयोजन के लिए उपलब्ध कराया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Prevent moisture",
+    "Insulation purpose only",
+    "Both cooling and insulation purpose",
+    "Cooling purpose only"
+   ],
+   "hi": [
+    "नमी रोकना",
+    "केवल इन्सुलेशन प्रयोजन",
+    "शीतलन और इन्सुलेशन दोनों प्रयोजन",
+    "केवल शीतलन प्रयोजन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Transformer oil",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "Mineral oil in a transformer provides both cooling and insulation.",
+   "hi": "ट्रांसफार्मर में खनिज तेल शीतलन और विद्युत-रोधन दोनों प्रदान करता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Step-up transformer",
+  "chapter": "Transformers",
+  "question": {
+   "en": "In step-up transformer:",
+   "hi": "स्टेप-अप ट्रांसफार्मर में:"
+  },
+  "options": {
+   "en": [
+    "primary turns are more than secondary turns",
+    "primary turns are less than secondary turns",
+    "primary induced emf is more than secondary induced emf",
+    "primary turns are equal to secondary turns"
+   ],
+   "hi": [
+    "प्राथमिक फेरे द्वितीयक फेरों से अधिक होते हैं",
+    "प्राथमिक फेरे द्वितीयक फेरों से कम होते हैं",
+    "प्राथमिक प्रेरित EMF द्वितीयक प्रेरित EMF से अधिक होता है",
+    "प्राथमिक और द्वितीयक फेरे बराबर होते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Step-up transformer",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "In a step-up transformer secondary turns exceed primary turns, raising voltage.",
+   "hi": "स्टेप-अप ट्रांसफार्मर में द्वितीयक फेरे प्राथमिक फेरों से अधिक होते हैं, जिससे वोल्टता बढ़ती है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "ELCB working",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "How does an Earth Leakage Circuit Breaker (ELCB) work in an electrical system?",
+   "hi": "किसी विद्युत प्रणाली में भू-क्षरण परिपथ-वियोजक (ELCB) कैसे कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "It compares the incoming and outgoing currents to detect imbalance, indicating leakage to earth.",
+    "It regulates the current flowing to the earth electrode.",
+    "It detects high current flow and trips to prevent overloads.",
+    "It monitors the voltage drop in the system."
+   ],
+   "hi": [
+    "यह असंतुलन का पता लगाने के लिए आगामी और बहिर्गामी धाराओं की तुलना करता है, जो भूमि पर रिसाव का संकेत देता है।",
+    "यह भू-इलेक्ट्रोड में प्रवाहित होने वाली धारा को नियंत्रित करता है।",
+    "यह अतिभार को रोकने के लिए उच्च धारा प्रवाह और विमोचन का पता लगाता है।",
+    "यह प्रणाली में वोल्टता-पात को मॉनिटर करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "ELCB working",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "An ELCB compares incoming and outgoing current; imbalance indicates leakage to earth and trips it.",
+   "hi": "ELCB आगामी और बहिर्गामी धारा की तुलना करता है; असंतुलन भू-क्षरण दर्शाता है और यह ट्रिप करता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Insulation class Y",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "Which class of insulation has the lowest temperature rating?",
+   "hi": "किस वर्ग के विद्युत-रोधन का ताप रेटिंग सबसे कम है?"
+  },
+  "options": {
+   "en": [
+    "Class E",
+    "Class B",
+    "Class Y",
+    "Class A"
+   ],
+   "hi": [
+    "वर्ग E",
+    "वर्ग B",
+    "वर्ग Y",
+    "वर्ग A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Insulation class Y",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "Class Y has the lowest temperature rating (90°C) among the listed insulation classes.",
+   "hi": "सूचीबद्ध रोधन वर्गों में वर्ग Y का ताप रेटिंग सबसे कम (90°C) है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Ideal transformer",
+  "chapter": "Transformers",
+  "question": {
+   "en": "In an ideal transformer, the primary and secondary windings resistance is:",
+   "hi": "एक आदर्श ट्रांसफार्मर में, प्राथमिक और द्वितीयक वाइंडिंग का प्रतिरोध कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "1000 ohm",
+    "0 ohm",
+    "100 ohm",
+    "1000000 ohm"
+   ],
+   "hi": [
+    "1000 ओम",
+    "0 ओम",
+    "100 ओम",
+    "1000000 ओम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ideal transformer",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "An ideal transformer is assumed to have zero winding resistance and no losses.",
+   "hi": "आदर्श ट्रांसफार्मर में वाइंडिंग प्रतिरोध शून्य और हानियाँ नगण्य मानी जाती हैं।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Plate earthing",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is NOT an advantage of using plate earthing over other types of earthing?",
+   "hi": "निम्नलिखित में से कौन-सा, अन्य प्रकार की अर्थिंग की तुलना में प्लेट अर्थिंग का उपयोग करने का लाभ नहीं है?"
+  },
+  "options": {
+   "en": [
+    "More suitable for high-voltage systems",
+    "Low installation cost",
+    "Requires less maintenance",
+    "Provides low resistance in high-resistivity soil"
+   ],
+   "hi": [
+    "उच्च वोल्टता प्रणाली के लिए अधिक उपयुक्त है",
+    "कम संस्थापन लागत",
+    "कम अनुरक्षण की आवश्यकता होती है",
+    "उच्च प्रतिरोधकता वाली मृदा में निम्न प्रतिरोध प्रदान करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Plate earthing",
+   "keyConcept": "Earthing & Protection • Armature & Coil Winder",
+   "en": "Plate earthing is not specially more suitable for high-voltage systems; its merits are cost/maintenance/low resistance.",
+   "hi": "प्लेट अर्थिंग उच्च-वोल्टता प्रणालियों के लिए विशेष रूप से अधिक उपयुक्त नहीं है; इसके लाभ लागत/अनुरक्षण/निम्न प्रतिरोध हैं।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "High-voltage withstand test",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "What is the primary purpose of conducting a high-voltage withstand test on an AC motor after rewinding?",
+   "hi": "रीवाइंडिंग के बाद AC मोटर पर उच्च-वोल्टता सहन परीक्षण करने का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To measure the power factor",
+    "To check the motor's thermal efficiency",
+    "To evaluate the balance of the motor's phases",
+    "To ensure the motor's insulation can withstand the rated voltage and prevent electrical breakdown"
+   ],
+   "hi": [
+    "शक्ति गुणक मापना",
+    "मोटर की ऊष्मीय दक्षता जाँचना",
+    "मोटर के फेज़ों का संतुलन मूल्यांकित करना",
+    "यह सुनिश्चित करना कि मोटर का विद्युत-रोधन निर्धारित वोल्टता सह सके और विद्युत भंजन न हो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "High-voltage withstand test",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "The HV withstand test proves rewound insulation can withstand rated voltage without breakdown.",
+   "hi": "HV सहन परीक्षण सिद्ध करता है कि रीवाउंड रोधन बिना भंजन के निर्धारित वोल्टता सह सकता है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Resistor colour code",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a four-band resistor, what does the third band represent?",
+   "hi": "चार बैंड वाले प्रतिरोधक में तीसरा बैंड क्या दशाता है?"
+  },
+  "options": {
+   "en": [
+    "Multiplier",
+    "First significant digit",
+    "Tolerance",
+    "Second significant digit"
+   ],
+   "hi": [
+    "गुणक",
+    "प्रथम सार्थक अंक",
+    "सहिष्णुता",
+    "द्वितीय सार्थक अंक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistor colour code",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "In a four-band resistor, bands are digit, digit, multiplier and tolerance.",
+   "hi": "चार-बैंड प्रतिरोधक में बैंड अंक, अंक, गुणक और सहिष्णुता होते हैं।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Inductive reactance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If inductance (L) is doubled, what happens to inductive reactance?",
+   "hi": "यदि प्रेरकत्व (L) को दोगुना कर दिया जाए, तो प्रेरणिक प्रतिघात पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It doubles.",
+    "It becomes zero.",
+    "It becomes half."
+   ],
+   "hi": [
+    "समान रहेगा",
+    "दोगुना हो जाएगा",
+    "शून्य हो जाएगा",
+    "आधा हो जाएगा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Inductive reactance",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "X_L = 2πfL, so doubling L doubles inductive reactance.",
+   "hi": "X_L = 2πfL, अतः L दोगुना करने से प्रेरणिक प्रतिघात दोगुना हो जाता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Constructing a rectangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following information is necessary to construct a rectangle?",
+   "hi": "आयत की रचना करने के लिए निम्नलिखित में से कौन-सी जानकारी आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Length of two adjacent sides",
+    "Length of one side and the area of the rectangle",
+    "Only the length of one side",
+    "Only the length of the diagonal"
+   ],
+   "hi": [
+    "दो आसन्न भुजाओं की लंबाई",
+    "एक भुजा की लंबाई और आयत का क्षेत्रफल",
+    "केवल एक भुजा की लंबाई",
+    "केवल विकर्ण की लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constructing a rectangle",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "A rectangle is fixed by the lengths of two adjacent sides.",
+   "hi": "आयत दो आसन्न भुजाओं की लंबाइयों से निश्चित होता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Ideal transformer power",
+  "chapter": "Transformers",
+  "question": {
+   "en": "If 50 W of power is applied to the primary of an ideal transformer with a turns ratio of 10, the power delivered to the secondary load is:",
+   "hi": "यदि फेरा अनुपात 10 वाले एक आदर्श ट्रांसफार्मर के प्राथमिक लोड पर 50 W शक्ति प्रयुक्त की जाती है, तो द्वितीयक लोड पर वितरित शक्ति ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "500 W",
+    "100 W",
+    "50 W",
+    "5 W"
+   ],
+   "hi": [
+    "500 W",
+    "100 W",
+    "50 W",
+    "5 W"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ideal transformer power",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "An ideal transformer has no loss, so secondary power equals primary power, 50 W.",
+   "hi": "आदर्श ट्रांसफार्मर में हानि नहीं होती, अतः द्वितीयक शक्ति प्राथमिक शक्ति के बराबर 50 W होती है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "SI unit of volume",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the SI unit of 'volume'?",
+   "hi": "'आयतन' का SI मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Litres",
+    "Cubic centimetre",
+    "Cubic metre",
+    "Millilitres"
+   ],
+   "hi": [
+    "लीटर",
+    "घन सेंटीमीटर",
+    "घन मीटर",
+    "मिलीलीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of volume",
+   "keyConcept": "Workshop Calculation • Armature & Coil Winder",
+   "en": "The SI unit of volume is the cubic metre (m³).",
+   "hi": "आयतन का SI मात्रक घन मीटर (m³) है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Title block",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements about title block is/are true? Statement 1: The title block is situated in the bottom right- hand corner of the drawing sheet. Statement 2: The contents of the title block are standardised and cannot be modified to suit individual company needs.",
+   "hi": "टाइटल ब्लॉक के संबंध में निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं? कथन 1: टाइटल ब्लॉक ड्राइंग शीट के निचले दाएं कोने में स्थित होता है। कथन 2: टाइटल ब्लॉक के कंटेंट मानकीकृत है और इसे व्यक्तिगत कंपनी की आवश्यकताओं के अनुरूप संशोधित नहीं किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Both statements are false",
+    "Statement 1 is false, but statement 2 is true",
+    "Statement 1 is true, but statement 2 is false",
+    "Both statements are true"
+   ],
+   "hi": [
+    "दोनों कथन असत्य हैं",
+    "कथन 1 असत्य है, लेकिन कथन 2 सत्य है",
+    "कथन 1 सत्य है, लेकिन कथन 2 असत्य है",
+    "दोनों कथन सत्य हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Title block",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "The title block is at the bottom-right corner, but its contents can be adapted to company needs.",
+   "hi": "टाइटल ब्लॉक निचले दाएँ कोने में होता है, परंतु इसकी विषय-वस्तु कंपनी की आवश्यकता अनुसार बदली जा सकती है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Dismantling burned winding",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "In the procedure of dismantling the burned winding wire from an AC motor stator, start with:",
+   "hi": "AC मोटर स्टेटर से जली वाइंडिंग तार निकालने की प्रक्रिया में प्रारंभ करें:"
+  },
+  "options": {
+   "en": [
+    "cutting the power supply to the motor and taking the rotor off the stator",
+    "removing the burned wire from the stator slots using a winding extractor",
+    "removing the stator slot winding",
+    "heating the stator core to soften the insulating, before cutting the winding wire"
+   ],
+   "hi": [
+    "मोटर की विद्युत आपूर्ति काटकर स्टेटर से रोटर निकालने से",
+    "वाइंडिंग एक्सट्रैक्टर से स्टेटर स्लॉटों से जला तार निकालने से",
+    "स्टेटर स्लॉट वाइंडिंग निकालने से",
+    "वाइंडिंग तार काटने से पहले विद्युत-रोधन नरम करने हेतु स्टेटर क्रोड गर्म करने से"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Dismantling burned winding",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "First isolate power supply and remove the rotor from the stator before removing burned winding.",
+   "hi": "जली वाइंडिंग निकालने से पहले विद्युत आपूर्ति अलग करें और स्टेटर से रोटर निकालें।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Short-circuit test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Short circuit test is carried out in transformers to determine which of the following?",
+   "hi": "ट्रांसफार्मरों में लघु-परिपथ परीक्षण निम्नलिखित में से क्या निर्धारित करने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Hysteresis loss",
+    "Eddy current loss",
+    "Equivalent impedance of the transformer",
+    "Iron loss"
+   ],
+   "hi": [
+    "शैथिल्य हानि",
+    "भँवर धारा हानि",
+    "ट्रांसफार्मर की तुल्य प्रतिबाधा",
+    "लौह हानि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Short-circuit test",
+   "keyConcept": "Transformers • Armature & Coil Winder",
+   "en": "The short-circuit test determines equivalent impedance (and copper loss) of a transformer.",
+   "hi": "लघु-परिपथ परीक्षण ट्रांसफार्मर की तुल्य प्रतिबाधा (और ताम्र हानि) निर्धारित करता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Cord grip use",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Apart from lamp holders, where else is a cord grip or underwriter’s knot used?",
+   "hi": "लैंप होल्डर से पृथक, कॉर्ड ग्रिप अथवा अंडरराइटर नॉट का उपयोग अन्य कहाँ किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pull switches",
+    "Earthing systems",
+    "High-voltage substations",
+    "Circuit breaker panels"
+   ],
+   "hi": [
+    "पुल स्विच",
+    "भू-संपर्कन प्रणाली",
+    "उच्च-वोल्टेज सबस्टेशन",
+    "परिपथ वियोजक पैनल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Cord grip use",
+   "keyConcept": "Wiring & Installation • Armature & Coil Winder",
+   "en": "Cord grip/underwriter's knot is also used in pull switches to relieve strain on terminals.",
+   "hi": "कॉर्ड ग्रिप/अंडरराइटर नॉट पुल स्विचों में भी टर्मिनलों पर तनाव कम करने के लिए उपयोग होता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Rewinding sign",
+  "chapter": "AC Motors & Winding",
+  "question": {
+   "en": "A typical sign that the stator winding of an AC motor might need rewinding is:",
+   "hi": "AC मोटर की स्टेटर वाइंडिंग को रीवाइंडिंग की आवश्यकता होने का सामान्य संकेत है:"
+  },
+  "options": {
+   "en": [
+    "reduced motor efficiency under load",
+    "appropriate current consumption under load",
+    "excessive vibration",
+    "elevated insulating resistance"
+   ],
+   "hi": [
+    "लोड पर मोटर दक्षता में कमी",
+    "लोड पर उचित धारा उपभोग",
+    "अत्यधिक कंपन",
+    "विद्युत-रोधन प्रतिरोध में वृद्धि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Rewinding sign",
+   "keyConcept": "AC Motors & Winding • Armature & Coil Winder",
+   "en": "Reduced efficiency under load indicates deteriorated stator winding possibly needing rewinding.",
+   "hi": "लोड पर घटी दक्षता बिगड़ी स्टेटर वाइंडिंग दर्शाती है जिसे रीवाइंडिंग की आवश्यकता हो सकती है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Workplace safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "For your safety at work, which of the following should be ensured? 1. All the required protective clothing and equipment are used. 2. Training and instruction necessary for performing tasks safely have been received.",
+   "hi": "कार्यस्थल पर आपकी सुरक्षा के लिए, निम्नलिखित में से क्या सुनिश्चित किया जाना चाहिए? 1. सभी आवश्यक सुरक्षात्मक कपड़ों और उपकरणों का उपयोग किया गया है। 2. कार्यों को सुरक्षित रूप से निष्पादित करने के लिए आवश्यक प्रशिक्षण और निर्देश प्राप्त किए गए हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 1",
+    "Neither statement 1 nor 2",
+    "Only statement 2",
+    "Both statements 1 and 2"
+   ],
+   "hi": [
+    "केवल कथन 1",
+    "न तो कथन 1 और न ही 2",
+    "केवल कथन 2",
+    "कथन 1 और 2, दोनों"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Workplace safety",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Both PPE use and safety training/instruction are required for safety at work.",
+   "hi": "कार्यस्थल सुरक्षा के लिए PPE का उपयोग और सुरक्षा प्रशिक्षण/निर्देश दोनों आवश्यक हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Motor fails to start",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "If a DC motor fails to start, what should be checked first?",
+   "hi": "यदि कोई DC मोटर चालू नहीं हो पाती है, तो सबसे पहले क्या जांचना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Motor shaft alignment",
+    "Field winding resistance",
+    "Commutator polishing",
+    "Power supply connections and voltage"
+   ],
+   "hi": [
+    "मोटर शाफ्ट संरेखण",
+    "क्षेत्र वाइंडिंग प्रतिरोध",
+    "दिक्परिवर्तक पॉलिशिंग",
+    "विद्युत आपूर्ति कनेक्शन और वोल्टता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Motor fails to start",
+   "keyConcept": "DC Machines • Armature & Coil Winder",
+   "en": "First check power supply connections and voltage when a DC motor fails to start.",
+   "hi": "DC मोटर चालू न हो तो सबसे पहले विद्युत आपूर्ति कनेक्शन और वोल्टता जाँचें।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "5S Sustain",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following terms in the 5S concept refers to making a habit of maintaining the established procedures?",
+   "hi": "5S अवधारणा में निम्नलिखित में से कौन-सा शब्द स्थापित प्रक्रियाओं को बनाए रखने की आदत बनाने को संदर्भित करता है?"
+  },
+  "options": {
+   "en": [
+    "Shine",
+    "Set",
+    "Sort",
+    "Sustain"
+   ],
+   "hi": [
+    "शाइन",
+    "सेट",
+    "सॉर्ट",
+    "सस्टेन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "5S Sustain",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Sustain (Shitsuke) means making a habit of maintaining established 5S procedures.",
+   "hi": "सस्टेन (शित्सुके) का अर्थ स्थापित 5S प्रक्रियाओं को बनाए रखने की आदत बनाना है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Road test authorisation",
+  "chapter": "Safety",
+  "question": {
+   "en": "Who is authorised to conduct road tests on workshop vehicles?",
+   "hi": "कार्यशाला वाहनों पर सड़क परीक्षण कराने के लिए कौन अधिकृत होता है?"
+  },
+  "options": {
+   "en": [
+    "Only trained and certified personnel",
+    "Visitors to the workshop",
+    "Any employee",
+    "The company accountant"
+   ],
+   "hi": [
+    "केवल प्रशिक्षित एवं प्रमाणित कार्मिक",
+    "कार्यशाला में आए विजिटर",
+    "कोई भी कर्मचारी",
+    "कंपनी लेखाकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Road test authorisation",
+   "keyConcept": "Safety • Armature & Coil Winder",
+   "en": "Only trained and certified personnel are authorised for workshop vehicle road tests.",
+   "hi": "कार्यशाला वाहनों के सड़क परीक्षण के लिए केवल प्रशिक्षित एवं प्रमाणित कार्मिक अधिकृत हैं।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Cord grip importance",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What may happen if a flexible cable in a pendant lamp is not secured with a cord grip or underwriter’s knot?",
+   "hi": "पेंडेंट लैंप में लचीली केबल को कॉर्ड ग्रिप अथवा अंडरराइटर नॉट से सुरक्षित न किए जाने पर क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "The lamp will consume more power.",
+    "The lamp will emit dim light.",
+    "The cable connection may come out, leading to a shock hazard.",
+    "The ceiling will overheat."
+   ],
+   "hi": [
+    "लैंप अधिक बिजली की खपत करेगा।",
+    "लैंप से मंद प्रकाश उत्सर्जित होगा।",
+    "केबल कनेक्शन टूट सकता है, जिससे आघात लगने का खतरा हो सकता है।",
+    "छत अतितप्त हो जाएगी।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cord grip importance",
+   "keyConcept": "Wiring & Installation • Armature & Coil Winder",
+   "en": "Without a cord grip, cable pull can disconnect terminals and create a shock hazard.",
+   "hi": "कॉर्ड ग्रिप के बिना केबल खिंचाव टर्मिनल अलग कर सकता है और झटके का खतरा बन सकता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Equivalent resistance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "After solving the series and parallel combinations, what is the final equivalent resistance between A and B?",
+   "hi": "श्रेणीक्रम और समान्तर क्रम संयोजनों को हल करने के बाद, A और B के बीच अंतिम तुल्य प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "6 Ω",
+    "4 Ω",
+    "8 Ω",
+    "10 Ω"
+   ],
+   "hi": [
+    "6 Ω",
+    "4 Ω",
+    "8 Ω",
+    "10 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equivalent resistance",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "6 Ω ∥ 6 Ω = 3 Ω, +3 Ω = 6 Ω; 6 Ω ∥ (4+8) Ω = 4 Ω; +2 Ω = 6 Ω between A and B.",
+   "hi": "6 Ω ∥ 6 Ω = 3 Ω, +3 Ω = 6 Ω; 6 Ω ∥ (4+8) Ω = 4 Ω; +2 Ω = A-B के बीच 6 Ω।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/armature-coil-winder_20250506_s2_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Angle bisection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In the process of bisecting angle BAC in the given figure, why do we draw arcs from points D and E?",
+   "hi": "दी गई आकृति में कोण BAC को समद्विभाजित करने की प्रक्रिया में, हम बिंदु D और E से चाप क्यों खींचते हैं?"
+  },
+  "options": {
+   "en": [
+    "To find midpoint AB",
+    "To mark equal lengths",
+    "To intersect line AC",
+    "To intersect above A"
+   ],
+   "hi": [
+    "मध्य-बिंदु AB ज्ञात करने के लिए",
+    "बराबर लंबाई अंकित करने के लिए",
+    "रेखा AC को प्रतिच्छेदित करने के लिए",
+    "A के ऊपर प्रतिच्छेदित करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Angle bisection",
+   "keyConcept": "Engineering Drawing • Armature & Coil Winder",
+   "en": "Equal-radius arcs from D and E intersect at a point on the angle bisector.",
+   "hi": "D और E से समान त्रिज्या के चाप कोण समद्विभाजक पर स्थित बिंदु पर प्रतिच्छेद करते हैं।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/armature-coil-winder_20250506_s2_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Parallel capacitors",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What is the formula for the total capacitance of capacitors connected in parallel?",
+   "hi": "समांतर क्रम में जुड़े संधारित्रों की कुल धारिता का सूत्र क्या है?"
+  },
+  "options": {
+   "en": [
+    "C_total = C1 + C2 + C3 + …",
+    "1/C_total = 1/C1 + 1/C2 + 1/C3 + …",
+    "C_total = (C1 × C2)/(C1 + C2)",
+    "C_total = (C1 + C2)²"
+   ],
+   "hi": [
+    "C_total = C1 + C2 + C3 + …",
+    "1/C_total = 1/C1 + 1/C2 + 1/C3 + …",
+    "C_total = (C1 × C2)/(C1 + C2)",
+    "C_total = (C1 + C2)²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Parallel capacitors",
+   "keyConcept": "Basic Electricity • Armature & Coil Winder",
+   "en": "Capacitances in parallel add directly: C_total = C1 + C2 + C3 + …",
+   "hi": "समांतर क्रम में धारिताएँ सीधे जुड़ती हैं: C_total = C1 + C2 + C3 + …।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/armature-coil-winder_20250506_s2_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/armature-coil-winder_20250506_s2_q75.svg"
+ }
+]

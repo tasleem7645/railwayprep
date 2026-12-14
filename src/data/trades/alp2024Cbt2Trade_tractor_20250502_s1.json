@@ -1,0 +1,2591 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Equilateral triangle construction",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Arrange the following steps in the correct order to draw an equilateral triangle with each side of 35 mm. 1. Join CA and CB. 2. Draw a line and mark AB 35 mm as the side of the triangle. 3. With radius AB and center A and B, draw arcs cutting at 4. ABC is the required triangle.",
+   "hi": "35 mm की प्रत्येक भुजा वाला एक समबाहु त्रिभुज बनाने के लिए निम्नलिखित चरणों को सही क्रम में व्यवस्थित कीजिए। 1. CA और CB को मिलाइए। 2. एक रेखा खींचिए और त्रिभुज की भुजा के रूप में AB को 35 mm चिह्नित कीजिए। 3. त्रिज्या AB तथा A और B केंद्र मानकर, C पर काटते हुए चाप बनाइए। 4. ABC अभीष्ट त्रिभुज है।"
+  },
+  "options": {
+   "en": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ],
+   "hi": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equilateral triangle construction",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Mark AB first, draw arcs of radius AB from A and B meeting at C, then join CA and CB.",
+   "hi": "पहले AB अंकित करें, A और B से AB त्रिज्या के चाप C पर मिलाएँ, फिर CA और CB जोड़ें।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Non-functional dimensions are _______________.",
+   "hi": "गैर-कार्यात्मक विमाएं _______________ होती हैं।"
+  },
+  "options": {
+   "en": [
+    "not essential for the function of the space or component",
+    "essential for the function of the space or component",
+    "derived from the values of the related features of a drawing",
+    "directly derived from the values given on a drawing"
+   ],
+   "hi": [
+    "स्थान या घटक के कार्य के लिए आवश्यक नहीं",
+    "स्थान या घटक के कार्य के लिए आवश्यक",
+    "ड्राइंग की संबंधित विशेषताओं के मानों से व्युत्पन्न",
+    "सीधे ड्राइंग पर दिए गए मानों से व्युत्पन्न"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Non-functional dimensions are not essential for the function of the component or space.",
+   "hi": "गैर-कार्यात्मक विमाएँ घटक या स्थान के कार्य के लिए आवश्यक नहीं होती हैं।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Power failure safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is an important safety measure during a power failure?",
+   "hi": "विद्युत भंग होने के दौरान एक महत्वपूर्ण सुरक्षा उपाय निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Using candles for lighting",
+    "Continuing to use equipment without verifying power status",
+    "Ensuring all machines and electrical equipment are turned off",
+    "Ignoring alarm systems"
+   ],
+   "hi": [
+    "रोशनी के लिए मोमबत्तियों का उपयोग करना।",
+    "विद्युत की स्थिति की पुष्टि किए बिना उपकरणों का उपयोग जारी रखना।",
+    "सुनिश्चित करना कि सभी मशीनें और विद्युत उपकरण बंद हों।",
+    "अलार्म सिस्टम की उपेक्षा करना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Power failure safety",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "On power failure all machines and electrical equipment should be switched off to avoid sudden restart hazards.",
+   "hi": "बिजली जाने पर अचानक पुनः चालू होने के खतरे से बचने के लिए सभी मशीनें और विद्युत उपकरण बंद कर देने चाहिए।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Hollow punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Gaskets, seals and spacers are made using:",
+   "hi": "गैस्केट, सील और स्पेसर _________________ का उपयोग करके बनाए जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "centre punch",
+    "hollow punch",
+    "pin punch",
+    "prick punch"
+   ],
+   "hi": [
+    "सेंटर पंच",
+    "खोखला पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hollow punch",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "A hollow punch cuts out gaskets, seals and spacers from sheet material.",
+   "hi": "खोखला पंच शीट सामग्री से गैस्केट, सील और स्पेसर काटकर बनाता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Anti-wear additives",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following elements is used in lubrication oil as an anti-wear additive?",
+   "hi": "निम्नलिखित में से कौन-सा तत्व स्नेहन तेल में घर्षण-रोधी योजक के रूप में प्रयुक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper (Cu)",
+    "Barium (Ba)",
+    "Boron (B)",
+    "Calcium (Ca)"
+   ],
+   "hi": [
+    "कॉपर (Cu)",
+    "बेरियम (Ba)",
+    "बोरोन (B)",
+    "कैल्शियम (Ca)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Anti-wear additives",
+   "keyConcept": "Cooling & Lubrication • Mechanic Tractor",
+   "en": "Copper compounds are used in lubricating oil as anti-wear additives.",
+   "hi": "स्नेहन तेल में कॉपर यौगिक घर्षण-रोधी योजक के रूप में प्रयुक्त होते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Series-parallel resistance",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "A circuit consists of three resistors; 15 ohms, 10 ohms, and 20 ohms. The 15-ohm resistor is in series with the parallel combination of the 10-ohm and 20-ohm resistors. If a 24 V battery is applied across the circuit, what is the total current flowing through the circuit?",
+   "hi": "किसी परिपथ में तीन प्रतिरोधक हैं, जो 15 ओम, 10 ओम और 20 ओम के हैं। 10-ओम और 20-ओम के प्रतिरोधकों के समांतर क्रम संयोजन के साथ 15-ओम का प्रतिरोधक श्रेणीक्रम में है। यदि परिपथ में 24 V की बैटरी लगाई जाती है, तो परिपथ से प्रवाहित होने वाली कुल धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ],
+   "hi": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series-parallel resistance",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "Parallel part = (10×20)/30 = 6.67 Ω; total ≈ 21.67 Ω, so I = 24/21.67 ≈ 1.1 A.",
+   "hi": "समांतर भाग = (10×20)/30 = 6.67 Ω; कुल ≈ 21.67 Ω, अतः I = 24/21.67 ≈ 1.1 A।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Round nose pliers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of pliers is used to shape loops in wires and to form curves in light metal strips?",
+   "hi": "निम्नलिखित में से किस प्रकार के प्लायर का उपयोग तारों में लूप का आकार देने और हल्की धातु की पट्टियों में वक्र बनाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flat nose pliers",
+    "Round nose pliers",
+    "Slip-joint pliers",
+    "End cutting pliers"
+   ],
+   "hi": [
+    "चपटे-मुख प्लायर",
+    "गोल-मुख प्लायर",
+    "सर्पण जोड़ प्लायर",
+    "एंड-कटिंग प्लायर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Round nose pliers",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "Round nose pliers form loops in wire and curves in light metal strips.",
+   "hi": "गोल-मुख प्लायर तार में लूप और हल्की धातु पट्टी में वक्र बनाता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Piston ring gap",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "A type of internal spring force expands a piston ring based on the design and properties of the material used. It is determined by ______.",
+   "hi": "एक प्रकार का आंतरिक स्प्रिंग बल, जो प्रयुक्त सामग्री के डिजाइन और गुणों पर आधारित पिस्टन वलय को विस्तारित करता है, ______ द्वारा निर्धारित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "forced piston ring gap",
+    "compressed spring ring gap",
+    "compressed ring gap",
+    "free piston ring gap"
+   ],
+   "hi": [
+    "प्रेरित पिस्टन वलय अंतराल",
+    "संपीडित स्प्रिंग वलय अंतराल",
+    "संपीडित वलय अंतराल",
+    "मुक्त पिस्टन वलय अंतराल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Piston ring gap",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "The free piston ring gap determines the ring's internal spring force and expansion.",
+   "hi": "मुक्त पिस्टन रिंग अंतराल रिंग के आंतरिक स्प्रिंग बल और विस्तार को निर्धारित करता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Dial test indicator",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following instruments works on the principle of the magnification of the small movement of the plunger or stylus that is converted into a rotary motion of the pointer on a circular scale?",
+   "hi": "निम्नलिखित में से कौन-सा मापयंत्र, प्लंजर या स्टाइलस के छोटे संचलन के आवर्धन के सिद्धांत पर कार्य करता है, जिसे वृत्ताकार पैमाने पर संकेतक की घूर्णी गति में परिवर्तित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pressure gauge",
+    "Micrometer",
+    "Vernier caliper",
+    "Dial test indicator"
+   ],
+   "hi": [
+    "दाब प्रमापी",
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल टेस्ट इंडिकेटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Dial test indicator",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "A dial test indicator magnifies small plunger movement into rotary pointer motion on a circular scale.",
+   "hi": "डायल टेस्ट इंडिकेटर प्लंजर की छोटी गति को वृत्ताकार पैमाने पर संकेतक की घूर्णी गति में आवर्धित करता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Drawing pins and clips",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "For what purpose are pins and clips used in engineering drawings?",
+   "hi": "इंजीनियरी ड्राइंग में पिन और क्लिप का उपयोग किस उद्देश्य के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To transfer dimensions and dividing lines into a number of equal parts",
+    "To draw horizontal lines, parallel lines and to guide/hold the set squares",
+    "To fasten the drawing sheet on to the drawing board firmly so that it does not shake",
+    "To support the drawing paper/tracing paper for making drawings"
+   ],
+   "hi": [
+    "विमाओं को स्थानांतरित करना और रेखाओं को बराबर भागों में बांटना",
+    "क्षैतिज रेखाएँ, समानांतर रेखाएँ खींचना और सेट स्क्वेयर का संचालन करना/पकड़ना",
+    "ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखना ताकि वह हिले-डुले नहीं",
+    "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Drawing pins and clips",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Pins and clips fasten the drawing sheet firmly to the drawing board.",
+   "hi": "पिन और क्लिप ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखते हैं।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Emergency evacuation plan",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the purpose of an emergency evacuation plan?",
+   "hi": "आपातकालीन निकासी योजना का क्या उद्देश्य है?"
+  },
+  "options": {
+   "en": [
+    "To ensure safe and orderly evacuation during emergencies",
+    "To avoid safety drills",
+    "To increase productivity",
+    "To allow workers to leave early"
+   ],
+   "hi": [
+    "आपातकालीन स्थिति के दौरान सुरक्षित और व्यवस्थित निकासी सुनिश्चित करना",
+    "सुरक्षा अभ्यासों की उपेक्षा करना",
+    "उत्पादकता में वृद्धि करना",
+    "श्रमिकों को जल्दी जाने की सुविधा प्रदान करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Emergency evacuation plan",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "An evacuation plan ensures safe and orderly evacuation during emergencies.",
+   "hi": "निकासी योजना आपातकाल में सुरक्षित और व्यवस्थित निकासी सुनिश्चित करती है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Heat treatment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the advantage of giving heat treatment to a material?",
+   "hi": "किसी पदार्थ को ऊष्मा उपचार देने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "To decrease the melting point of the material",
+    "To increase the weight of the material",
+    "To change it from one element to another element",
+    "To make surgical knives of sharp edges"
+   ],
+   "hi": [
+    "पदार्थ के गलनांक को कम करने के लिए",
+    "पदार्थ का वजन बढ़ाने के लिए",
+    "इसे एक तत्व से दूसरे तत्व में बदलने के लिए",
+    "तीक्ष्ण किनारों वाले सर्जिकल चाकू बनाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Heat treatment",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "Heat treatment hardens steel enough to make sharp-edged surgical knives.",
+   "hi": "ऊष्मा उपचार स्टील को इतना कठोर बनाता है कि तीक्ष्ण धार वाले सर्जिकल चाकू बनाए जा सकें।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Lever",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the name of the tool used for force amplification?",
+   "hi": "बल प्रवर्धन के लिए प्रयुक्त औजार का क्या नाम है?"
+  },
+  "options": {
+   "en": [
+    "Wheel",
+    "Allen key",
+    "Screw driver",
+    "Lever"
+   ],
+   "hi": [
+    "व्हील",
+    "ऐलेन की",
+    "स्क्रू ड्राइवर",
+    "लीवर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Lever",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "A lever amplifies force by mechanical advantage about a fulcrum.",
+   "hi": "लीवर आलंब के परितः यांत्रिक लाभ द्वारा बल का प्रवर्धन करता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "File handle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following parts of a file is the part fitted to the tang for holding the file?",
+   "hi": "निम्नलिखित में से रेती का कौन-सा भाग रेती को पकड़ने के लिए टैंग पर फिट किया गया भाग है?"
+  },
+  "options": {
+   "en": [
+    "Tip or Point",
+    "Handle",
+    "Edge",
+    "Tang"
+   ],
+   "hi": [
+    "टिप या पॉइंट",
+    "हैंडल",
+    "एज",
+    "टैंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "File handle",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "The handle is fitted on the tang of the file for holding it.",
+   "hi": "रेती को पकड़ने के लिए हैंडल उसके टैंग पर फिट किया जाता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Piston bearing metals",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "Which of the following metals is NOT used for manufacturing of piston bearing?",
+   "hi": "पिस्टन बेयरिंग के निर्माण के लिए निम्नलिखित में से किस धातु का उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper",
+    "Lead",
+    "Cast iron",
+    "Silicon"
+   ],
+   "hi": [
+    "तांबा",
+    "सीसा",
+    "ढलवाँ लोहा",
+    "सिलिकॉन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Piston bearing metals",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "Piston bearings use copper, lead and silicon alloys, not cast iron.",
+   "hi": "पिस्टन बेयरिंग में तांबा, सीसा और सिलिकॉन मिश्रधातु प्रयुक्त होते हैं, ढलवाँ लोहा नहीं।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Multimeter current measurement",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "When using a multimeter to measure current, which of the following is correct?",
+   "hi": "धारा को मापने के लिए मल्टीमीटर का उपयोग करते समय, निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "The multimeter is connected directly to the power source.",
+    "The multimeter is connected in series with the load.",
+    "The multimeter is connected only across resistive components.",
+    "The multimeter is connected in parallel with the load."
+   ],
+   "hi": [
+    "मल्टीमीटर को सीधे विद्युत स्रोत से जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।",
+    "मल्टीमीटर को केवल प्रतिरोधी घटकों के बीच जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ समांतर क्रम में जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Multimeter current measurement",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "Current is measured by connecting the multimeter (ammeter) in series with the load.",
+   "hi": "धारा मापने के लिए मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Valve tip",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "What is the correct name of the top portion of the valve that interacts with the camshaft during operation of the engine?",
+   "hi": "इंजन के प्रचालन के दौरान कैमशैफ्ट के साथ अन्योन्यक्रिया करने वाले वाल्व के शीर्ष भाग का सही नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Tip",
+    "Puppet",
+    "Mushroom",
+    "Butterfly"
+   ],
+   "hi": [
+    "टिप (Tip)",
+    "पपेट",
+    "मशरूम",
+    "बटरफ्लाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Valve tip",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "The top end of the valve stem that meets the camshaft mechanism is the tip.",
+   "hi": "वाल्व स्टेम का ऊपरी सिरा, जो कैमशाफ्ट तंत्र से मिलता है, टिप कहलाता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Pin vice",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following vices consists of a handle and a small collet chuck at one end?",
+   "hi": "निम्नलिखित में से किस वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है?"
+  },
+  "options": {
+   "en": [
+    "Hand vice",
+    "Pin vice",
+    "Pipe vice",
+    "Toolmaker’s vice"
+   ],
+   "hi": [
+    "हैंड वाइस",
+    "पिन वाइस",
+    "पाइप वाइस",
+    "टूलमेकर का वाइस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pin vice",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "A pin vice has a handle and a small collet chuck for holding pins and small work.",
+   "hi": "पिन वाइस में हैंडल और छोटा कॉलेट चक होता है जिससे पिन व छोटे कार्य पकड़े जाते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Transmission system",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "Which of the following systems is used to transmit engine torque to the driving wheels to drive a vehicle on the road?",
+   "hi": "सड़क पर वाहन चलाने के लिए इंजन टॉर्क को ड्राइविंग पहियों तक प्रेषित करने के लिए निम्नलिखित में से कौन-सी प्रणाली प्रयुक्त की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Transmission system",
+    "Steering system",
+    "Differential gear mechanism",
+    "Four bar chain mechanism"
+   ],
+   "hi": [
+    "पारेषण प्रणाली",
+    "स्टीयरिंग प्रणाली",
+    "डिफरेंशियल गियर यंत्रावली",
+    "चतुर्दंड श्रृंखला यंत्रावली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transmission system",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "The transmission system transmits engine torque to the driving wheels.",
+   "hi": "पारेषण प्रणाली इंजन टॉर्क को ड्राइविंग पहियों तक पहुँचाती है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Safety procedures",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important for every person to follow safety procedures in the workplace?",
+   "hi": "कार्यस्थल में सुरक्षा प्रक्रियाओं का पालन करना प्रत्येक व्यक्ति के लिए क्यों महत्वपूर्ण होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase overall production efficiency",
+    "To minimise risks and avoid accidents",
+    "To reduce operational costs significantly",
+    "To limit the need for frequent supervision"
+   ],
+   "hi": [
+    "समग्र उत्पादन दक्षता वृद्धि के लिए",
+    "जोखिमों को कम करने और दुर्घटनाओं से बचने के लिए",
+    "परिचालन लागत को सार्थक रूप से कम करने के लिए",
+    "लगातार पर्यवेक्षण की आवश्यकता को सीमित करने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Safety procedures",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "Following safety procedures minimises risks and prevents accidents.",
+   "hi": "सुरक्षा प्रक्रियाओं का पालन जोखिम कम करता है और दुर्घटनाओं से बचाता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Master cylinder",
+  "chapter": "Brakes, Steering & Wheels",
+  "question": {
+   "en": "What is the main function of a master cylinder in a braking system?",
+   "hi": "ब्रेकिंग सिस्टम में मास्टर सिलेंडर का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To build up hydraulic pressure to operate the brakes",
+    "To measure the brake fluid level",
+    "To control the engine speed",
+    "To absorb vibrations from the road"
+   ],
+   "hi": [
+    "ब्रेक संचालित करने के लिए हाइड्रोलिक दाब का निर्माण करना",
+    "ब्रेक के द्रव स्तर को मापना",
+    "इंजन की चाल को नियंत्रित करना",
+    "सड़क से कंपन को अवशोषित करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Master cylinder",
+   "keyConcept": "Brakes, Steering & Wheels • Mechanic Tractor",
+   "en": "The master cylinder builds hydraulic pressure to operate the brakes.",
+   "hi": "मास्टर सिलेंडर ब्रेक संचालित करने के लिए हाइड्रोलिक दाब बनाता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Clutch release bearing",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "A vital component of a car's clutch system positioned on the clutch housing, which slides along a hollow shaft and moves through the clutch fork aided by hydraulic or cable pressure, is known as:",
+   "hi": "कार की क्लच प्रणाली का महत्वपूर्ण घटक क्लच हाउसिंग पर स्थित होता है, जो एक खोखली शाफ्ट के अनुदिश स्लाइड करता है और द्रवचालित या केबल दाब की सहायता से क्लच फोर्क के माध्यम से गति करता है, उसे _____________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "cushion spring",
+    "clutch release bearing",
+    "lever",
+    "fork arm"
+   ],
+   "hi": [
+    "कुशन कमानी",
+    "क्लच रिलीज बियरिंग",
+    "लीवर",
+    "फोर्क आर्म"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clutch release bearing",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "The clutch release bearing slides on a hollow shaft and is moved by the clutch fork.",
+   "hi": "क्लच रिलीज बेयरिंग खोखली शाफ्ट पर स्लाइड करता है और क्लच फोर्क द्वारा चलाया जाता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Area of sheet with hole",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A circular hole of radius 3 cm is cut from a rectangular sheet of dimensions 12 cm × 10 cm. Find the remaining area. (Take π = 3.14)",
+   "hi": "12 cm × 10 cm विमाओं वाली एक आयताकार शीट में से 3 cm त्रिज्या का एक वृत्तीय छिद्र काटा जाता है। शेष क्षेत्रफल ज्ञात कीजिए। (π = 3.14 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ],
+   "hi": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Area of sheet with hole",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "Remaining area = 12×10 − 3.14×3² = 120 − 28.26 = 91.74 cm².",
+   "hi": "शेष क्षेत्रफल = 12×10 − 3.14×3² = 120 − 28.26 = 91.74 cm²।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Electrical injuries",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for electrical injuries when a person comes in contact with electrical equipment?",
+   "hi": "जब कोई व्यक्ति विद्युत उपकरणों के संपर्क में आता है तो विद्युत अभिघात का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Electrical equipment is not properly grounded.",
+    "Current flows through the body causing harm.",
+    "Devices are used for too long.",
+    "Electrical devices are too powerful."
+   ],
+   "hi": [
+    "विद्युत उपकरण उचित रूप से भू-सम्पर्कित नहीं होते हैं।",
+    "धारा, शरीर से प्रवाहित होती है जिससे क्षति होती है।",
+    "उपकरणों का उपयोग बहुत लंबे समय तक किया जाता है।",
+    "विद्युत उपकरण बहुत शक्तिशाली होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electrical injuries",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "Electric injury occurs because current flows through the body.",
+   "hi": "विद्युत अभिघात इसलिए होता है क्योंकि धारा शरीर से प्रवाहित होती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Engine valves",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "Which of the following statements is correct about engine valves?",
+   "hi": "इंजन वाल्व के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The camshaft and its associated parts control the flame of sparks during ignition of the engine.",
+    "The valve’s head is perfectly positioned at a 30- 45 degree angle that ideally fits with the valve seat, creating a firm seal.",
+    "Valves with their conical shapes control the flow of the entry of gasses into an engine.",
+    "Poppet or mushroom valves are commonly found in two stroke engines for their remarkable features."
+   ],
+   "hi": [
+    "कैमशाफ्ट और उसके संबंधित भाग इंजन के प्रज्वलन के दौरान चिंगारी की ज्वाला को नियंत्रित करते हैं।",
+    "वाल्व का सिर 30-45 डिग्री के कोण पर पूरी तरह से स्थित होता है जो वाल्व सीट के साथ आदर्श रूप से फिट बैठता है, जिससे एक मजबूत सील बनती है।",
+    "शंक्वाकार आकार वाले वाल्व इंजन में गैसों के प्रवेश के प्रवाह को नियंत्रित करते हैं।",
+    "पॉपेट या मशरूम वाल्व सामान्यतः अपनी उल्लेखनीय विशेषताओं के कारण दो स्ट्रोक इंजन में पाए जाते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Engine valves",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "The valve head face at 30–45° seats firmly on the valve seat to seal.",
+   "hi": "वाल्व हेड का 30–45° फलक वाल्व सीट पर मजबूती से बैठकर सील बनाता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "CI engine compression",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "The temperature of the air after compression stroke in a CI engine is:",
+   "hi": "CI इंजन में संपीडन स्ट्रोक के बाद वायु का तापमान _____________।"
+  },
+  "options": {
+   "en": [
+    "less than ambient temperature",
+    "ambient temperature only",
+    "high but not enough to ignite the fuel as spark plug is used to ignite the fuel",
+    "high enough to auto-ignite the fuel without any external ignition source"
+   ],
+   "hi": [
+    "परिवेश तापमान से कम होता है",
+    "केवल परिवेश तापमान होता है",
+    "उच्च होता है, लेकिन ईंधन को प्रज्वलित करने के लिए पर्याप्त नहीं होता, इसलिए ईंधन को प्रज्वलित करने के लिए स्पार्क प्लग का उपयोग किया जाता है",
+    "इतना अधिक होता है कि वह किसी बाह्य प्रज्वलन स्रोत के बिना भी ईंधन को स्वतः प्रज्वलित कर सकता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CI engine compression",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "In a CI engine compression raises air temperature enough to auto-ignite injected fuel.",
+   "hi": "CI इंजन में संपीडन वायु का तापमान इतना बढ़ा देता है कि अंतःक्षेपित ईंधन स्वतः प्रज्वलित हो जाता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Neutral gear",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "Which type of gear applies in a car when the engine is running and the clutch is engaged, and the clutch shaft gear drives the drive gear of the lay shaft and thus lay shaft also rotates and the main shaft remains stationary as no gears in main shaft are engaged with lay shaft gears?",
+   "hi": "जब इंजन चल रहा हो और क्लच इंगेज हो, और क्लच शैफ्ट, गियर ले शैफ्ट के ड्राइव गियर को चलाता है और इस प्रकार ले शैफ्ट भी घूमता है और मुख्य शैफ्ट स्थिर रहता है क्योंकि मुख्य शैफ्ट में कोई भी गियर ले शैफ्ट गियर के साथ इंगेज नहीं होता है, तो कार में किस प्रकार का गियर लगाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Top gear",
+    "First gear",
+    "Neutral gear",
+    "Reverse gear"
+   ],
+   "hi": [
+    "टॉप गियर",
+    "पहला गियर",
+    "न्यूट्रल गियर",
+    "रिवर्स गियर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Neutral gear",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "In neutral the lay shaft rotates but no main-shaft gear is engaged, so the main shaft stays stationary.",
+   "hi": "न्यूट्रल में ले शाफ्ट घूमता है पर मुख्य शाफ्ट का कोई गियर संलग्न नहीं होता, इसलिए मुख्य शाफ्ट स्थिर रहता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "DGFASLI",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following organisations is responsible for enforcing workplace safety regulations in India?",
+   "hi": "भारत में कार्यस्थल सुरक्षा विनियमों को लागू करने के लिए निम्नलिखित में से कौन-सा संगठन उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "World Health Organization (WHO)",
+    "Food and Drug Administration (FDA)",
+    "Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "hi": [
+    "(WHO) विश्व स्वास्थ्य संगठन",
+    "खाद्य एवं औषधि प्रशासन (FDA)",
+    "महानिदेशालय, फैक्टरी सलाह सेवा और श्रम संस्थान (DGFASLI)",
+    "पर्यावरण संरक्षण एजेंसी (EPA)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DGFASLI",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "DGFASLI is the Indian body for factory safety advice and labour institutes.",
+   "hi": "DGFASLI भारत में फैक्टरी सुरक्षा सलाह और श्रम संस्थानों का निकाय है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Drawing instrument box",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A drawing instrument box is used to carry all ______________ instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स का उपयोग सभी ______________ उपकरणों को ले जाने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "drawing",
+    "screening",
+    "drilling",
+    "casting"
+   ],
+   "hi": [
+    "ड्राइंग",
+    "स्क्रीनिंग",
+    "ड्रिलिंग",
+    "कास्टिंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing instrument box",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "A drawing instrument box carries drawing instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स में ड्राइंग उपकरण रखे जाते हैं।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Solid lubricants",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following type of lubricants are used as solid particles?",
+   "hi": "निम्नलिखित में से किस प्रकार के स्नेहक का उपयोग ठोस कणों के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Solid wax",
+    "Grease",
+    "Graphite",
+    "Silica"
+   ],
+   "hi": [
+    "ठोस मोम",
+    "ग्रीस",
+    "ग्रेफाइट",
+    "सिलिका"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solid lubricants",
+   "keyConcept": "Cooling & Lubrication • Mechanic Tractor",
+   "en": "Graphite is used as a solid lubricant in particle form.",
+   "hi": "ग्रेफाइट ठोस कणों के रूप में ठोस स्नेहक के रूप में प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Sheet size selection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When selecting a sheet size for an original drawing, what should be the primary consideration?",
+   "hi": "किसी मूल ड्राइंग के लिए शीट का आकार चुनते समय, मुख्य रूप से किस पर विचार किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "The standard size of the drawing office.",
+    "The clarity and resolution required.",
+    "The orientation of the drawing (horizontal or vertical).",
+    "The size of the reproduction."
+   ],
+   "hi": [
+    "ड्राइंग ऑफिस का मानक आकार।",
+    "आवश्यक स्पष्टता और रिज़ॉॉल्यूशन।",
+    "ड्राइंग का अभिविन्यास (क्षैतिज या ऊर्ध्वाधर)।",
+    "पुनरुत्पादन का आकार।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sheet size selection",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Sheet size is chosen mainly for the clarity and resolution required.",
+   "hi": "शीट का आकार मुख्यतः आवश्यक स्पष्टता और रिज़ॉल्यूशन के अनुसार चुना जाता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Specific gravity",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The unit for specific gravity is _____.",
+   "hi": "विशिष्ट गुरुत्व का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "m/s²",
+    "g/cm³",
+    "kg/m3",
+    "no unit (dimensionless)"
+   ],
+   "hi": [
+    "m/s²",
+    "g/cm³",
+    "kg/m3",
+    "कोई मात्रक नहीं है (विमाहीन)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Specific gravity",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "Specific gravity is a ratio of densities, so it is dimensionless.",
+   "hi": "विशिष्ट गुरुत्व घनत्वों का अनुपात है, इसलिए यह विमाहीन होता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Sleeve valve",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "A tube-like structure lies between a piston and cylinder wall that regulates the flow of air and fuel inside the cylinder. This valve has a small hole in the side that promptly lines up with the hole of a cylinder. This valve is known as:",
+   "hi": "पिस्टन और सिलिंडर की दीवार के बीच एक ट्यूब जैसी संरचना होती है जो सिलिंडर के अंदर वायु और ईंधन के प्रवाह को नियंत्रित करती है। इस वाल्व के किनारे एक छोटा सा छेद होता है जो सिलिंडर के छेद के साथ तुरंत जुड़ जाता है। इस वाल्व को __________ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "butterfly valve",
+    "sleeve valve",
+    "valve in form of port",
+    "poppet valve"
+   ],
+   "hi": [
+    "बट्टरफ़््लाई वाल्व",
+    "स्लीव वाल्व",
+    "पोट के रूप में वाल्व",
+    "पॉपेट वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sleeve valve",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "A sleeve valve is the tube between piston and cylinder wall whose ports align with cylinder ports.",
+   "hi": "स्लीव वाल्व पिस्टन और सिलेंडर दीवार के बीच की नली है जिसके पोर्ट सिलेंडर पोर्ट से मिलते हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Ohm's law",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "If the current flowing through a conductor is 5 A and the resistance of the conductor is 10 ohms, what will be the voltage across the conductor, according to Ohm's Law?",
+   "hi": "यदि किसी चालक में प्रवाहित धारा 5 A है तथा चालक का प्रतिरोध 10 ओम है, तो ओम के नियम के अनुसार चालक में वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ],
+   "hi": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "V = IR = 5 × 10 = 50 V.",
+   "hi": "V = IR = 5 × 10 = 50 V।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "F-head combustion chamber",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "In an F-shaped combustion chamber, which of the following parts is generally NOT located on the extended side of the combustion chamber in a petrol engine?",
+   "hi": "F-आकार के दहन कक्ष में, पेट्रोल इंजन में निम्नलिखित में से कौन-सा भाग सामान्यतः दहन कक्ष के विस्तारित भाग/पार्श्व पर स्थित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Inlet valve",
+    "Spark plug",
+    "Outlet valve",
+    "Camshaft"
+   ],
+   "hi": [
+    "अंतर्गम वाल्व",
+    "स्फुलिंग प्लग",
+    "निर्गम वाल्व",
+    "कैमशाफ्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "F-head combustion chamber",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "In an F-head chamber the camshaft is not on the extended side; valves and spark plug are.",
+   "hi": "F-हेड कक्ष में कैमशाफ्ट विस्तारित पार्श्व पर नहीं होता; वाल्व और स्पार्क प्लग होते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Personal protective equipment",
+  "chapter": "Safety",
+  "question": {
+   "en": "What should you do to ensure your personal safety at work?",
+   "hi": "कार्यस्थल पर अपनी व्यक्तिगत सुरक्षा सुनिश्चित करने के लिए आपको क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Wear personal protective equipment.",
+    "Work in a hurry without checking equipment.",
+    "Ignore warning signs and instructions.",
+    "Take risks to finish tasks quickly."
+   ],
+   "hi": [
+    "व्यक्तिगत सुरक्षा उपकरण पहनें।",
+    "उपकरणों की जांच किए बिना जल्दबाजी में काम करें।",
+    "चेतावनी के संकेतों और निर्देशों की उपेक्षा करें।",
+    "कार्यों को शीघ्रता से पूरा करने के लिए जोखिम उठाएं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Personal protective equipment",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "Wearing PPE is essential for personal safety at work.",
+   "hi": "कार्यस्थल पर व्यक्तिगत सुरक्षा के लिए PPE पहनना आवश्यक है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Micrometer adjustment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following steps is INCORRECT for micrometer adjustment?",
+   "hi": "माइक्रोमीटर समायोजन के लिए निम्नलिखित में से कौन-सा चरण गलत है?"
+  },
+  "options": {
+   "en": [
+    "Insert the large end of wrench in the hole on the external cylinder.",
+    "Use the wrench to rotate the cylinder until zero is aligned.",
+    "Find set screw and loosen it.",
+    "Open the micrometer using friction stop."
+   ],
+   "hi": [
+    "बाहरी सिलेंडर के छेद में रिंच का बड़ा सिरा डालें।",
+    "सिलेंडर को घुमाने के लिए रिंच का उपयोग जब तक करें जब तक कि शून्य संरेखित न हो जाए।",
+    "सेट स्क्रू ढूंढें और उसे ढीला करें।",
+    "फ्रिक्शन स्टॉप का उपयोग करके माइक्रोमीटर खोलें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Micrometer adjustment",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "Zero adjustment uses the wrench on the sleeve; opening with a friction stop is not an adjustment step.",
+   "hi": "शून्य समायोजन में स्लीव पर रिंच प्रयोग होता है; फ्रिक्शन स्टॉप से खोलना समायोजन चरण नहीं है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Feeler gauge",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following instruments is used for the measurement of piston ring end gap in the cylinder?",
+   "hi": "सिलेंडर में पिस्टन वलय अंतिम अंतराल की माप के लिए निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Micrometer",
+    "Vernier caliper",
+    "Dial gauge",
+    "Feeler gauge"
+   ],
+   "hi": [
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल गेज",
+    "फीलर गेज"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Feeler gauge",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "Piston ring end gap in the cylinder is measured with a feeler gauge.",
+   "hi": "सिलेंडर में पिस्टन रिंग एंड गैप फीलर गेज से मापा जाता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Synthetic lubricants",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following types of lube oils are used in airline industries?",
+   "hi": "एयरलाइन उद्योगों में निम्नलिखित में से किस प्रकार के स्नेहक तेलों का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Grease and bee wax lubricants",
+    "Natural petroleum lubricants",
+    "Synthetic lubricants",
+    "Biodiesel lubricants"
+   ],
+   "hi": [
+    "ग्रीस और मधुमोम स्नेहक",
+    "प्राकृतिक पेट्रोलियम स्नेहक",
+    "सिंथेटिक स्नेहक",
+    "बायोडीजल स्नेहक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Synthetic lubricants",
+   "keyConcept": "Cooling & Lubrication • Mechanic Tractor",
+   "en": "Airline industries use synthetic lubricants for extreme temperature performance.",
+   "hi": "एयरलाइन उद्योग अत्यधिक तापमान प्रदर्शन के लिए सिंथेटिक स्नेहक प्रयोग करते हैं।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Clutch open position",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "Which of the following options is correct when the pressure plate position is such that the cushion spring of clutch is NOT compressed?",
+   "hi": "जब दाब प्लेट की स्थिति इस प्रकार होती है कि क्लच की कुशन कमानी संपीड़ित नहीं होती है, तो निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "It is in the engagement phase.",
+    "It is in the partial engagement phase.",
+    "The clutch is closed.",
+    "The clutch is open."
+   ],
+   "hi": [
+    "यह संलग्नता प्रावस्था में होता है।",
+    "यह आंशिक संलग्नता प्रावस्था में होता है।",
+    "क्लच बंद हो जाता है।",
+    "क्लच खुल जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Clutch open position",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "When the cushion spring is not compressed the pressure plate is released and the clutch is open.",
+   "hi": "जब कुशन स्प्रिंग संपीड़ित नहीं होती तो प्रेशर प्लेट मुक्त होती है और क्लच खुला होता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Bevel gear hand drill",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following hand-operated drilling machines is used for drilling small diameter holes up to 6 mm?",
+   "hi": "निम्नलिखित में से कौन-सी हस्त-चालित ड्रिलिंग मशीन 6 mm तक के छोटे व्यास के छेदों को ड्रिल करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Electric hand drill",
+    "Ratchet drilling machine",
+    "Breast drilling machine",
+    "Bevel gear type drilling machine"
+   ],
+   "hi": [
+    "इलेक्ट्रिक हैंड ड्रिल",
+    "रैचेट ड्रिलिंग मशीन",
+    "ब्रेस्ट ड्रिलिंग मशीन",
+    "बेवल गियर टाइप ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bevel gear hand drill",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "The bevel gear type hand drilling machine drills small holes up to 6 mm.",
+   "hi": "बेवल गियर प्रकार की हस्त ड्रिलिंग मशीन 6 mm तक के छोटे छेद करती है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Diesel cycle",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "In a diesel engine, heat is supplied at which of the following thermodynamic processes?",
+   "hi": "डीजल इंजन में, ऊष्मा की आपूर्ति निम्नलिखित में से किस ऊष्मागतिक प्रक्रम में की जाती है?"
+  },
+  "options": {
+   "en": [
+    "At constant pressure process",
+    "At constant volume process",
+    "At constant temperature process",
+    "At adiabatic compression process"
+   ],
+   "hi": [
+    "स्थिर दाब प्रक्रम में",
+    "स्थिर आयतन प्रक्रम में",
+    "स्थिर ताप प्रक्रम में",
+    "रुद्धोष्म संपीडन प्रक्रम में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Diesel cycle",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "In the diesel cycle heat is supplied at constant pressure.",
+   "hi": "डीजल चक्र में ऊष्मा स्थिर दाब पर दी जाती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "MOSFET advantage",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "What is a key advantage of using MOSFETs in electronic circuits compared to other types of transistors?",
+   "hi": "इलेक्ट्रॉनिक परिपथों में, अन्य प्रकार के ट्रांजिस्टरों की तुलना में MOSFETs के उपयोग का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "High frequency response",
+    "High input impedance and low power consumption",
+    "Ability to handle higher voltages and currents than BJTs",
+    "Ability to amplify both AC and DC signals"
+   ],
+   "hi": [
+    "उच्च आवृत्ति अनुक्रिया।",
+    "उच्च इनपुट प्रतिबाधा और निम्न शक्ति-उपभोग।",
+    "BJT की तुलना में उच्च वोल्टता और धाराओं को संभालने की क्षमता।",
+    "AC और DC दोनों सिग्नल के प्रवर्धन की क्षमता।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MOSFET advantage",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "MOSFETs have very high input impedance and low power consumption.",
+   "hi": "MOSFET की इनपुट प्रतिबाधा बहुत उच्च और शक्ति-उपभोग निम्न होता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Petrol engine compression ratio",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "What is the limiting value of compression ratio on which usually a petrol engine works?",
+   "hi": "संपीडन अनुपात का वह सीमांत मान क्या है जिस पर सामान्यतः पेट्रोल इंजन कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Compression ratio = 6",
+    "Compression ratio = 8",
+    "Compression ratio = 22",
+    "Compression ratio = 14"
+   ],
+   "hi": [
+    "संपीडन अनुपात = 6",
+    "संपीडन अनुपात = 8",
+    "संपीडन अनुपात = 22",
+    "संपीडन अनुपात = 14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Petrol engine compression ratio",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "Petrol engines normally work up to a compression ratio of about 8 (limited by knocking).",
+   "hi": "पेट्रोल इंजन सामान्यतः लगभग 8 के संपीडन अनुपात तक कार्य करते हैं (नॉकिंग से सीमित)।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Velocity-time graph",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a velocity-time graph, the negative slope represents _____.",
+   "hi": "वेग-समय ग्राफ में, ऋणात्मक प्रवणता ______ को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "retardation",
+    "displacement",
+    "acceleration",
+    "distance"
+   ],
+   "hi": [
+    "मंदन",
+    "विस्थापन",
+    "त्वरण",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Velocity-time graph",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "Negative slope of a velocity-time graph means retardation.",
+   "hi": "वेग-समय ग्राफ की ऋणात्मक प्रवणता मंदन दर्शाती है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Connecting rod cap design",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "Which of the following designs have the advantage of effectively preventing contact slippage and axial misplacement of the connecting rod cover and connecting rod body?",
+   "hi": "निम्नलिखित में से कौन-सा डिजाइन, कनेक्टिंग रॉड कवर और कनेक्टिंग रॉड बॉडी के संपर्क सर्पण और अक्षीय मिसप्लेसमेंट को प्रभावी रूप से रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Straight cut design",
+    "Oval cut design",
+    "Obliquely cut design",
+    "Curvilinear cut design"
+   ],
+   "hi": [
+    "सीधा कट डिजाइन",
+    "अंडाकार कट डिजाइन",
+    "तिर्यक कट डिजाइन",
+    "वक्ररेखी कट डिजाइन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Connecting rod cap design",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "Obliquely cut connecting rod caps prevent contact slippage and axial misplacement.",
+   "hi": "तिर्यक कट कनेक्टिंग रॉड कैप संपर्क सर्पण और अक्षीय विस्थापन रोकते हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Knife-edge file",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following files is used for filing narrow grooves and angles above 10°?",
+   "hi": "निम्न में से कौन-सी रेती, संकीर्ण खांचे और 10° से अधिक के कोण को रेतने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Knife-edge file",
+    "Half round file",
+    "Square file",
+    "Triangular file"
+   ],
+   "hi": [
+    "नाइफ-एज रेती",
+    "अर्धगोल रेती",
+    "वर्गाकार रेती",
+    "त्रिकोणीय रेती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Knife-edge file",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Tractor",
+   "en": "A knife-edge file files narrow grooves and angles above 10°.",
+   "hi": "नाइफ-एज रेती संकीर्ण खांचे और 10° से अधिक कोण रेतती है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Hysteresis in rubber",
+  "chapter": "Brakes, Steering & Wheels",
+  "question": {
+   "en": "The percentage of energy loss per unit deformation from friction happening inside the rubber, which creates heat build-up in the rubber, and is measured as in terms of the temperature, is known as _____.",
+   "hi": "रबर के अंदर होने वाले घर्षण से प्रति इकाई विरूपण में ऊर्जा हानि का प्रतिशत, जो रबर में ऊष्मा उत्पादित करता है, और तापमान के संदर्भ में मापा जाता है, उसे _____ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "creep",
+    "resilience",
+    "stress-strain test",
+    "hysteresis"
+   ],
+   "hi": [
+    "क्रीप",
+    "प्रत्यास्थता",
+    "प्रतिबल-विकृति परीक्षण",
+    "हिस्टैरिसिस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hysteresis in rubber",
+   "keyConcept": "Brakes, Steering & Wheels • Mechanic Tractor",
+   "en": "Energy loss per deformation due to internal friction in rubber is hysteresis.",
+   "hi": "रबर में आंतरिक घर्षण से प्रति विरूपण ऊर्जा हानि हिस्टैरिसिस कहलाती है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Differential unit",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "A mechanism that can split the power of a propeller shaft to the rear axle and produce variation in the speed of rear wheels when the vehicle takes a turn is called a/an:",
+   "hi": "वह तंत्र जो प्रोपेलर शैफ्ट के पावर को पश्च धुरी में विभक्त कर सकता है और वाहन के मुड़ने पर पीछे के पहियों की चाल में परिवर्तन उत्पन्न कर सकता है, क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "integral unit",
+    "automatic clutch unit",
+    "torque convertor",
+    "differential unit"
+   ],
+   "hi": [
+    "इंटीग्रल यूनिट",
+    "ऑटोमैटिक क्लच यूनिट",
+    "टॉर्क कन्वटर",
+    "डिफरेंशियल यूनिट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Differential unit",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "The differential splits propeller shaft power to the rear axle and allows different wheel speeds in turns.",
+   "hi": "डिफरेंशियल प्रोपेलर शाफ्ट शक्ति को पश्च धुरी में बाँटता है और मोड़ पर पहियों की अलग चाल देता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Cylinder liners",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "In which part of the IC engine are the cylinder liners fitted?",
+   "hi": "IC इंजन के किस भाग में सिलेंडर लाइनर लगे होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Piston",
+    "Cylinder head",
+    "Cylinder block",
+    "Crankcase"
+   ],
+   "hi": [
+    "पिस्टन",
+    "सिलेंडर हेड",
+    "सिलेंडर ब्लॉक",
+    "क्रैंककेस"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cylinder liners",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "Cylinder liners are fitted in the cylinder block.",
+   "hi": "सिलेंडर लाइनर सिलेंडर ब्लॉक में लगे होते हैं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Oblique big-end split",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "Which of the following methods helps the easier assembly and disassembly by providing a more efficient way to fit the connecting rod around the crankshaft journal, particularly in tight engine compartment, in an internal combustion engine?",
+   "hi": "निम्नलिखित में से कौन-सी विधि, आंतरिक दहन इंजन में, विशेष रूप से संवृष्ट इंजन कोष्ठ में, क्रैंकशैफ्ट जर्नल के चारों ओर कनेक्टिंग रॉड को फिट करने के लिए अधिक कुशल तरीका प्रदान करके आसान समायोजन और विसमायोजन में मदद करती है?"
+  },
+  "options": {
+   "en": [
+    "Small end trimming linearly on a connecting rod",
+    "Big end split orthogonally on a connecting rod",
+    "Big end split obliquely on a connecting rod",
+    "Small end union linearly on a connecting rod"
+   ],
+   "hi": [
+    "कनेक्टिंग रॉड पर रैखिक स्मॉल-एंड ट्रिमिंग",
+    "कनेक्टिंग रॉड पर लंबकोणीय बिग-एंड स्प्लिट",
+    "कनेक्टिंग रॉड पर तिर्यक बिग-एंड स्प्लिट",
+    "कनेक्टिंग रॉड पर रैखिक स्मॉल-एंड यूनियन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Oblique big-end split",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "An oblique big-end split eases fitting the connecting rod around the crankshaft journal in tight space.",
+   "hi": "तिर्यक बिग-एंड स्प्लिट संकुचित स्थान में क्रैंकशाफ्ट जर्नल के चारों ओर कनेक्टिंग रॉड लगाना आसान बनाता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Lead-acid battery positive plate",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "In a charged lead-acid battery, what is the chemical composition of the active material of the positive plate, which converts to lead sulfate (PbSO₄) during discharge?",
+   "hi": "चार्ज की गई लेड-एसिड बैटरी में धनात्मक पट्टिका के सक्रिय पदार्थ का रासायनिक संघटन क्या है, जो विसर्जन के दौरान लेड सल्फेट (PbSO₄) में बदल जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphuric acid (H₂SO₄)",
+    "Lead (Pb)",
+    "Lead dioxide (PbO₂)",
+    "Lead sulfate (PbSO₄)"
+   ],
+   "hi": [
+    "सल्फ्यूरिक अम्ल (H₂SO₄)",
+    "लेड (Pb)",
+    "लेड डाइऑक्साइड (PbO₂)",
+    "लेड सल्फेट (PbSO₄)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid battery positive plate",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "The positive plate's active material in the charged state is lead dioxide (PbO₂); during discharge it converts to lead sulfate (PbSO₄).",
+   "hi": "चार्ज अवस्था में धनात्मक पट्टिका का सक्रिय पदार्थ लेड डाइऑक्साइड (PbO₂) होता है; विसर्जन के दौरान यह लेड सल्फेट (PbSO₄) में बदल जाता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Chain-thin line",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "According to BIS SP 46-2003, which of the following applications is correctly represented by a chain-thin line in engineering drawings?",
+   "hi": "BIS SP 46-2003 के अनुसार, इंजीनियरी ड्राइंग में निम्नलिखित में से कौन-सा अनुप्रयोग चेन-पतली रेखा द्वारा सही ढंग से दर्शाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Center lines",
+    "Hidden edges",
+    "Dimension lines",
+    "Visible edges"
+   ],
+   "hi": [
+    "केंद्र रेखाएँ",
+    "छिपे हुए कोर",
+    "विमा रेखाएँ",
+    "दृश्यमान कोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Chain-thin line",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Per BIS SP 46-2003, chain-thin lines are used for centre lines.",
+   "hi": "BIS SP 46-2003 के अनुसार चेन-पतली रेखा केंद्र रेखाओं के लिए प्रयुक्त होती है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Ohmmeter zero reading",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "When measuring the resistance of a resistor using an ohmmeter, what does a reading of zero resistance indicate?",
+   "hi": "ओममीटर का उपयोग करके किसी प्रतिरोधक का प्रतिरोध मापते समय शून्य प्रतिरोध का पाठ्यांक क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The resistor is functioning normally.",
+    "The resistor is open-circuited.",
+    "The resistor is short-circuited.",
+    "The ohmmeter is malfunctioning."
+   ],
+   "hi": [
+    "प्रतिरोधक सामान्य रूप से कार्य कर रहा है।",
+    "प्रतिरोधक खुला परिपथ है।",
+    "प्रतिरोधक, लघुपथित है।",
+    "ओममीटर ख़राब है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ohmmeter zero reading",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "Zero resistance on an ohmmeter indicates a short-circuited resistor.",
+   "hi": "ओममीटर पर शून्य प्रतिरोध लघुपथित प्रतिरोधक दर्शाता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Four-stroke diesel engine",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about the four-stroke diesel engine?",
+   "hi": "चतुः स्ट्रोक डीजल इंजन के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Cycles in both petrol and diesel engines consist of suction, compression, ignition, expansion and exhaust.",
+    "In C.I. engines, air-fuel mixture is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "In C.I. engines, only air is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "The operation of C.I. engines (or diesel engines) is practically the same as those of S.I. engines."
+   ],
+   "hi": [
+    "पेट्रोल और डीजल दोनों इंजनों में चक्रों में चूषण, संपीडन, प्रज्वलन, प्रसरण और रेचन सम्मिलित होते हैं।",
+    "C.I. इंजन में, स्ट्रोक के दौरान वायु-ईंधन मिश्रण का चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन में, स्ट्रोक के दौरान केवल वायु को चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन (या डीजल इंजन) का प्रचालन व्यावहारिक रूप से S.I. इंजन के समान ही होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Four-stroke diesel engine",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "In CI engines only air is sucked in; fuel is injected near the end of compression, so the air-fuel mixture statement is incorrect.",
+   "hi": "CI इंजन में केवल वायु चूषित होती है; ईंधन संपीडन के अंत के निकट अंतःक्षेपित होता है, इसलिए वायु-ईंधन मिश्रण वाला कथन गलत है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "I-head combustion chamber",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "Which of the following is NOT the correct characteristic of an I-head combustion chamber used in a petrol engine?",
+   "hi": "पेट्रोल इंजन में उपयोग किए जाने वाले I-शीर्ष दहन कक्ष की निम्नलिखित में से कौन-सी विशेषता सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "I-head has higher surface to volume ratio and therefore there is a high amount of heat loss.",
+    "I-head is superior to an L-head engine at high compression ratios.",
+    "I-head has a higher volumetric efficiency from larger valves or valve lifts.",
+    "I-head has less flame travel length and hence there is a greater freedom from knock."
+   ],
+   "hi": [
+    "I-शीर्ष में सतह से आयतन अनुपात अधिक होता है और इसलिए ऊष्मा का नुकसान अधिक होता है।",
+    "I-शीर्ष उच्च संपीडन अनुपात पर L-शीर्ष इंजन से बेहतर है।",
+    "I-शीर्ष में बड़े वाल्व या वाल्व उत्थान से उच्च आयतनिक दक्षता होती है।",
+    "I-शीर्ष में ज्वाला प्रसरण की लंबाई कम होती है और इसलिए आघात से अधिक स्वतंत्रता होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "I-head combustion chamber",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "I-head has a lower surface-to-volume ratio, so high heat loss is not its characteristic.",
+   "hi": "I-हेड का सतह-आयतन अनुपात कम होता है, इसलिए अधिक ऊष्मा हानि इसकी विशेषता नहीं है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Vacuum booster",
+  "chapter": "Brakes, Steering & Wheels",
+  "question": {
+   "en": "When does a vacuum booster create a vacuum?",
+   "hi": "वैक्यूम बूस्टर वैक्यूम कब बनाता है?"
+  },
+  "options": {
+   "en": [
+    "When the engine is off, and brake is applied",
+    "When the engine is running, and the brake is not applied",
+    "When the fuel level is low",
+    "When the brake is applied"
+   ],
+   "hi": [
+    "जब इंजन बंद हो और ब्रेक लगाया जाए",
+    "जब इंजन चल रहा हो और ब्रेक न लगाया जाए",
+    "जब ईंधन का स्तर निम्न हो",
+    "जब ब्रेक लगाया जाए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vacuum booster",
+   "keyConcept": "Brakes, Steering & Wheels • Mechanic Tractor",
+   "en": "Vacuum is created when the engine runs and the brake is not applied.",
+   "hi": "जब इंजन चल रहा हो और ब्रेक न लगाया गया हो तब निर्वात बनता है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Trigonometry",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If sinθ = 3/5, what is the value of cosθ?",
+   "hi": "यदि sinθ = 3/5 है, तो cosθ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ],
+   "hi": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "If sinθ = 3/5 then cosθ = √(1−9/25) = 4/5.",
+   "hi": "यदि sinθ = 3/5 तो cosθ = √(1−9/25) = 4/5।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q58.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-tractor_20250502_s1_q58.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q58.svg"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Fraction addition",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the value of (3/8) + (5/12)?",
+   "hi": "(3/8) + (5/12) का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ],
+   "hi": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fraction addition",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "3/8 + 5/12 = 9/24 + 10/24 = 19/24.",
+   "hi": "3/8 + 5/12 = 9/24 + 10/24 = 19/24।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q59.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-tractor_20250502_s1_q59.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q59.svg"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Mechanical efficiency",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "Which of the following is the correct expression for power developed at the crankshaft in terms of mechanical efficiency? Consider BP - brake power, IP - Indicated power",
+   "hi": "यांत्रिक दक्षता के संदर्भ में क्रैंकशाफ्ट पर विकसित शक्ति के लिए निम्नलिखित में से कौन-सा व्यंजक सही है? मान लीजिए BP - ब्रेक शक्ति, IP - संकेतित शक्ति है।"
+  },
+  "options": {
+   "en": [
+    "BP = IP × Mechanical efficiency",
+    "IP = Mechanical efficiency × BP",
+    "BP = (Mechanical efficiency + IP) / 100",
+    "BP = Mechanical efficiency / IP"
+   ],
+   "hi": [
+    "BP = IP × यांत्रिक दक्षता",
+    "IP = यांत्रिक दक्षता × BP",
+    "BP = (यांत्रिक दक्षता + IP) / 100",
+    "BP = यांत्रिक दक्षता / IP"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mechanical efficiency",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "Mechanical efficiency = BP/IP, so BP = IP × mechanical efficiency.",
+   "hi": "यांत्रिक दक्षता = BP/IP, अतः BP = IP × यांत्रिक दक्षता।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q60.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-tractor_20250502_s1_q60.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-tractor_20250502_s1_q60.svg"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Firing order",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "(Practice replacement) What is the commonly used firing order of a four-cylinder four-stroke tractor diesel engine?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) चार-सिलिंडर चार-स्ट्रोक ट्रैक्टर डीज़ल इंजन का सामान्यतः प्रयुक्त फायरिंग क्रम क्या है?"
+  },
+  "options": {
+   "en": [
+    "1-2-3-4",
+    "1-3-4-2",
+    "1-4-2-3",
+    "4-3-2-1"
+   ],
+   "hi": [
+    "1-2-3-4",
+    "1-3-4-2",
+    "1-4-2-3",
+    "4-3-2-1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Firing order",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "In most four-cylinder engines the firing order 1-3-4-2 spreads the power strokes evenly and reduces vibration.",
+   "hi": "अधिकांश चार-सिलिंडर इंजनों में 1-3-4-2 फायरिंग क्रम पावर स्ट्रोकों को समान रूप से बाँटता है और कंपन घटाता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Fuel bleeding",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "(Practice replacement) Why is bleeding carried out in a tractor diesel fuel system after changing the fuel filter?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ईंधन फ़िल्टर बदलने के बाद ट्रैक्टर के डीज़ल ईंधन तंत्र में ब्लीडिंग क्यों की जाती है?"
+  },
+  "options": {
+   "en": [
+    "To increase fuel pressure permanently",
+    "To raise the cetane number of diesel",
+    "To clean the injector nozzle",
+    "To remove trapped air from the fuel lines"
+   ],
+   "hi": [
+    "ईंधन दाब स्थायी रूप से बढ़ाने के लिए",
+    "डीज़ल का सीटेन नंबर बढ़ाने के लिए",
+    "इंजेक्टर नॉज़ल साफ़ करने के लिए",
+    "ईंधन लाइनों में फँसी हवा निकालने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Fuel bleeding",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "Air trapped in the lines is compressible and stops proper fuel delivery, so it is bled out until bubble-free fuel flows.",
+   "hi": "लाइनों में फँसी हवा संपीड्य होती है और ईंधन की सही आपूर्ति रोकती है, इसलिए बुलबुले-रहित ईंधन आने तक उसे निकाला जाता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Thermostat",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "(Practice replacement) What happens when the thermostat valve of a tractor engine opens at its rated temperature?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर इंजन का थर्मोस्टैट वाल्व अपने निर्धारित तापमान पर खुलने पर क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Coolant starts circulating through the radiator",
+    "Coolant circulation stops completely",
+    "Engine oil starts flowing to the radiator",
+    "The water pump stops rotating"
+   ],
+   "hi": [
+    "शीतलक रेडिएटर से होकर परिसंचरित होने लगता है",
+    "शीतलक का परिसंचरण पूरी तरह रुक जाता है",
+    "इंजन तेल रेडिएटर की ओर बहने लगता है",
+    "जल पंप घूमना बंद कर देता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Thermostat",
+   "keyConcept": "Cooling & Lubrication • Mechanic Tractor",
+   "en": "The thermostat stays closed during warm-up and opens at its rated temperature to send coolant through the radiator.",
+   "hi": "थर्मोस्टैट वार्म-अप के दौरान बंद रहता है और निर्धारित तापमान पर खुलकर शीतलक को रेडिएटर से भेजता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "PTO speed",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "(Practice replacement) What is the standard rated speed of a tractor PTO shaft commonly used for implements such as a rotavator?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) रोटावेटर जैसे उपकरणों के लिए सामान्यतः प्रयुक्त ट्रैक्टर PTO शाफ़्ट की मानक निर्धारित गति क्या है?"
+  },
+  "options": {
+   "en": [
+    "240 rpm",
+    "1500 rpm",
+    "540 rpm",
+    "3000 rpm"
+   ],
+   "hi": [
+    "240 rpm",
+    "1500 rpm",
+    "540 rpm",
+    "3000 rpm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "PTO speed",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "The common standard PTO speed is 540 rpm (1000 rpm is the other standard), matched to implement design.",
+   "hi": "सामान्य मानक PTO गति 540 rpm है (1000 rpm दूसरा मानक है), जो उपकरण की डिज़ाइन से मेल खाती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Draft control",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "(Practice replacement) In a tractor three-point linkage, what does draft control mainly sense and respond to?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर के थ्री-पॉइंट लिंकेज में ड्राफ़्ट नियंत्रण मुख्यतः किसे महसूस करके प्रतिक्रिया करता है?"
+  },
+  "options": {
+   "en": [
+    "Engine coolant temperature",
+    "Battery voltage",
+    "Implement pulling load (soil resistance)",
+    "Tyre air pressure"
+   ],
+   "hi": [
+    "इंजन शीतलक का तापमान",
+    "बैटरी वोल्टेज",
+    "उपकरण का खिंचाव भार (मिट्टी का प्रतिरोध)",
+    "टायर का वायु दाब"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Draft control",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "Draft control senses the pulling load through the top link and raises or lowers the implement to keep draft nearly constant.",
+   "hi": "ड्राफ़्ट नियंत्रण टॉप लिंक से खिंचाव भार महसूस करता है और ड्राफ़्ट लगभग स्थिर रखने के लिए उपकरण को उठाता या नीचे करता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Steering free play",
+  "chapter": "Brakes, Steering & Wheels",
+  "question": {
+   "en": "(Practice replacement) Excessive free play at a tractor steering wheel most commonly indicates what?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर के स्टीयरिंग व्हील में अत्यधिक फ्री प्ले सामान्यतः किसका संकेत है?"
+  },
+  "options": {
+   "en": [
+    "Worn or loose steering linkage joints",
+    "Over-inflated front tyres",
+    "A fully charged battery",
+    "Correct toe-in adjustment"
+   ],
+   "hi": [
+    "घिसे या ढीले स्टीयरिंग लिंकेज जोड़",
+    "अधिक हवा भरे आगे के टायर",
+    "पूरी तरह चार्ज बैटरी",
+    "सही टो-इन समायोजन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Steering free play",
+   "keyConcept": "Brakes, Steering & Wheels • Mechanic Tractor",
+   "en": "Wear or looseness in tie-rod ends and steering joints lets the wheel move before the road wheels respond.",
+   "hi": "टाई-रॉड सिरों और स्टीयरिंग जोड़ों में घिसाव या ढीलापन होने से पहिए प्रतिक्रिया करने से पहले स्टीयरिंग व्हील घूमता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Charging warning lamp",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "(Practice replacement) If the charging warning lamp remains ON while the tractor engine is running at normal speed, it indicates:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) यदि सामान्य गति पर ट्रैक्टर इंजन चलने के दौरान चार्जिंग चेतावनी लैंप चालू रहता है, तो यह दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "The battery is overcharged",
+    "The fuel tank is full",
+    "The headlamps are switched on",
+    "A fault in the charging system, such as a loose alternator belt"
+   ],
+   "hi": [
+    "बैटरी अधिक चार्ज है",
+    "ईंधन टंकी भरी है",
+    "हेडलैंप चालू हैं",
+    "चार्जिंग तंत्र में दोष, जैसे ढीली अल्टरनेटर बेल्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Charging warning lamp",
+   "keyConcept": "Electrical & Electronics • Mechanic Tractor",
+   "en": "The lamp should go out once the alternator charges; staying on points to a charging fault such as a loose belt or faulty alternator.",
+   "hi": "अल्टरनेटर के चार्ज शुरू करते ही लैंप बुझ जाना चाहिए; चालू रहना ढीली बेल्ट या खराब अल्टरनेटर जैसे चार्जिंग दोष का संकेत है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Sectional view",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "(Practice replacement) In a sectional view of a machine part, the hatched area represents:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) किसी मशीन भाग के अनुभागीय दृश्य में हैच किया गया क्षेत्र दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "The outer painted surface",
+    "Material cut by the cutting plane",
+    "A hidden edge",
+    "The centre line of the part"
+   ],
+   "hi": [
+    "बाहरी रंगी हुई सतह",
+    "कटिंग प्लेन द्वारा काटा गया पदार्थ",
+    "एक छिपा हुआ किनारा",
+    "भाग की केंद्र रेखा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sectional view",
+   "keyConcept": "Engineering Drawing • Mechanic Tractor",
+   "en": "Hatching marks the solid material that the cutting plane passes through in a sectional view.",
+   "hi": "हैचिंग उस ठोस पदार्थ को दर्शाती है जिससे होकर कटिंग प्लेन अनुभागीय दृश्य में गुजरता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "PTO guard",
+  "chapter": "Safety",
+  "question": {
+   "en": "(Practice replacement) Before operating a PTO-driven implement, which safety check is essential?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) PTO-चालित उपकरण चलाने से पहले कौन-सी सुरक्षा जाँच आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "The seat cushion is removed",
+    "The implement is painted",
+    "The tractor radio is working",
+    "The PTO shaft guard is fitted and secure"
+   ],
+   "hi": [
+    "सीट का गद्दा हटाया गया है",
+    "उपकरण पर रंग किया गया है",
+    "ट्रैक्टर का रेडियो चल रहा है",
+    "PTO शाफ़्ट गार्ड लगा और सुरक्षित है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "PTO guard",
+   "keyConcept": "Safety • Mechanic Tractor",
+   "en": "A rotating PTO shaft can entangle clothing, so its guard must be fitted and secure before work begins.",
+   "hi": "घूमती PTO शाफ़्ट कपड़े फँसा सकती है, इसलिए काम शुरू करने से पहले उसका गार्ड लगा और सुरक्षित होना चाहिए।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Gear ratio",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "(Practice replacement) A driving gear with 20 teeth rotating at 900 rpm meshes with a driven gear of 60 teeth. What is the speed of the driven gear?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) 900 rpm पर घूमता 20 दाँतों वाला चालक गियर 60 दाँतों वाले चालित गियर से जुड़ा है। चालित गियर की गति क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "2700 rpm",
+    "300 rpm",
+    "900 rpm",
+    "60 rpm"
+   ],
+   "hi": [
+    "2700 rpm",
+    "300 rpm",
+    "900 rpm",
+    "60 rpm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Gear ratio",
+   "keyConcept": "Workshop Calculation • Mechanic Tractor",
+   "en": "Driven speed = 900 × 20/60 = 300 rpm; the larger driven gear rotates slower.",
+   "hi": "चालित गति = 900 × 20/60 = 300 rpm; बड़ा चालित गियर धीरे घूमता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Valve clearance",
+  "chapter": "Engine Components",
+  "question": {
+   "en": "(Practice replacement) If the valve clearance (tappet clearance) of a tractor engine is set too small, what is the likely result?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) यदि ट्रैक्टर इंजन की वाल्व क्लीयरेंस (टैपेट क्लीयरेंस) बहुत कम रखी जाए, तो संभावित परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Fuel consumption becomes zero",
+    "Engine power increases permanently",
+    "The valve may not seat fully, causing compression loss",
+    "The valve opens wider than designed"
+   ],
+   "hi": [
+    "ईंधन खपत शून्य हो जाएगी",
+    "इंजन शक्ति स्थायी रूप से बढ़ जाएगी",
+    "वाल्व पूरी तरह बैठ नहीं पाएगा, जिससे संपीडन हानि होगी",
+    "वाल्व डिज़ाइन से अधिक खुलेगा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Valve clearance",
+   "keyConcept": "Engine Components • Mechanic Tractor",
+   "en": "Too little clearance can hold the valve off its seat when hot, leaking compression and burning the valve face.",
+   "hi": "बहुत कम क्लीयरेंस गर्म होने पर वाल्व को सीट से उठा सकती है, जिससे संपीडन रिसता है और वाल्व फलक जलता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Primary fuel filter",
+  "chapter": "Engine & Fuel System",
+  "question": {
+   "en": "(Practice replacement) What is the main function of the primary (pre-) fuel filter with a water separator in a tractor?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर में जल विभाजक सहित प्राथमिक (प्री-) ईंधन फ़िल्टर का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To remove coarse dirt and separated water before the main filter",
+    "To atomise the fuel",
+    "To increase injection pressure",
+    "To cool the fuel tank"
+   ],
+   "hi": [
+    "मुख्य फ़िल्टर से पहले मोटी गंदगी और अलग हुआ पानी हटाना",
+    "ईंधन का परमाणुकरण करना",
+    "इंजेक्शन दाब बढ़ाना",
+    "ईंधन टंकी ठंडी करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Primary fuel filter",
+   "keyConcept": "Engine & Fuel System • Mechanic Tractor",
+   "en": "The primary filter traps coarse impurities and water first, protecting the finer main filter and injection equipment.",
+   "hi": "प्राथमिक फ़िल्टर पहले मोटी अशुद्धियाँ और पानी रोकता है, जिससे महीन मुख्य फ़िल्टर और इंजेक्शन उपकरण सुरक्षित रहते हैं।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Differential lock",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "(Practice replacement) When should the differential lock of a tractor be engaged?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर का डिफ़रेंशियल लॉक कब लगाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "When one driving wheel slips in the field",
+    "While turning on a hard road",
+    "At high road speed",
+    "While parking on a slope"
+   ],
+   "hi": [
+    "जब खेत में एक चालक पहिया फिसलता हो",
+    "कठोर सड़क पर मुड़ते समय",
+    "उच्च सड़क गति पर",
+    "ढलान पर पार्क करते समय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Differential lock",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "Locking the differential makes both wheels drive together to escape wheel slip; it must be released for turns on hard ground.",
+   "hi": "डिफ़रेंशियल लॉक करने से दोनों पहिए साथ चलते हैं और फिसलन से निकलते हैं; कठोर भूमि पर मोड़ के लिए इसे छोड़ना चाहिए।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Hydraulic oil condition",
+  "chapter": "Transmission, PTO & Hydraulics",
+  "question": {
+   "en": "(Practice replacement) Milky-white appearance of tractor hydraulic oil most likely indicates:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर हाइड्रोलिक तेल का दूधिया-सफ़ेद दिखना सबसे अधिक किसका संकेत है?"
+  },
+  "options": {
+   "en": [
+    "New oil",
+    "Correct oil level",
+    "Water contamination in the oil",
+    "Excessive oil pressure"
+   ],
+   "hi": [
+    "नया तेल",
+    "सही तेल स्तर",
+    "तेल में पानी का संदूषण",
+    "अत्यधिक तेल दाब"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hydraulic oil condition",
+   "keyConcept": "Transmission, PTO & Hydraulics • Mechanic Tractor",
+   "en": "Water mixed into hydraulic oil forms a milky emulsion and must be drained and the entry source rectified.",
+   "hi": "हाइड्रोलिक तेल में मिला पानी दूधिया इमल्शन बनाता है; तेल निकालकर पानी आने का कारण ठीक करना चाहिए।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Tractor",
+  "subject": "Mechanic Tractor",
+  "topic": "Spongy brake pedal",
+  "chapter": "Brakes, Steering & Wheels",
+  "question": {
+   "en": "(Practice replacement) A spongy feel of the hydraulic brake pedal in a tractor is mainly caused by:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) ट्रैक्टर में हाइड्रोलिक ब्रेक पेडल का स्पंजी महसूस होना मुख्यतः किसके कारण होता है?"
+  },
+  "options": {
+   "en": [
+    "New brake linings",
+    "Air trapped in the brake hydraulic lines",
+    "Correct brake fluid level",
+    "A fully charged battery"
+   ],
+   "hi": [
+    "नई ब्रेक लाइनिंग",
+    "ब्रेक हाइड्रोलिक लाइनों में फँसी हवा",
+    "सही ब्रेक फ़्लुइड स्तर",
+    "पूरी तरह चार्ज बैटरी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Spongy brake pedal",
+   "keyConcept": "Brakes, Steering & Wheels • Mechanic Tractor",
+   "en": "Air is compressible, unlike brake fluid, so trapped air makes the pedal feel spongy; bleeding removes it.",
+   "hi": "ब्रेक फ़्लुइड के विपरीत हवा संपीड्य है, इसलिए फँसी हवा पेडल को स्पंजी बनाती है; ब्लीडिंग से वह निकलती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ }
+]

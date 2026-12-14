@@ -1,0 +1,2555 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Brake lining binder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "Which of the following materials is used as a binding agent in organic brake linings?",
+   "hi": "निम्नलिखित में से किस सामग्री का उपयोग ऑर्गेनिक ब्रेक लाइनिंग में बाइंडिंग एजेंट के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Metal powder",
+    "Rubber",
+    "Cotton",
+    "Resin"
+   ],
+   "hi": [
+    "धातु चूर्ण",
+    "रबड़",
+    "कपास",
+    "रेजिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Brake lining binder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Resin binds the fibres and fillers in an organic brake lining.",
+   "hi": "रेजिन ऑर्गेनिक ब्रेक लाइनिंग में रेशों और पूरकों को बांधता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Temperature conversion",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which option shows the correct answer when 27°C is converted to the kelvin scale?",
+   "hi": "27°C को केल्विन पैमाने में परिवर्तित करने पर कौन-सा विकल्प सही होगा?"
+  },
+  "options": {
+   "en": [
+    "– 300 K",
+    "246 K",
+    "300 K",
+    "– 246 K"
+   ],
+   "hi": [
+    "– 300 K",
+    "246 K",
+    "300 K",
+    "– 246 K"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Temperature conversion",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Kelvin = °C + 273, so 27°C = 300 K.",
+   "hi": "केल्विन = °C + 273, इसलिए 27°C = 300 K।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Brazing flux",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "The primary function of the flux during brazing is to _________.",
+   "hi": "ब्रेजिंग के दौरान फ्लक्स का प्राथमिक कार्य _________ है।"
+  },
+  "options": {
+   "en": [
+    "make the joint more aesthetically pleasing",
+    "remove rust and prevent atmospheric effects",
+    "increase the melting point of the spelter",
+    "strengthen the joint"
+   ],
+   "hi": [
+    "जोड़ को अधिक आकर्षक बनाना",
+    "जंग हटाना और वायुमंडलीय प्रभावों को रोकना",
+    "स्पेल्टर के गलनांक को बढ़ाना",
+    "जोड़ को मजबूत करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Brazing flux",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "Flux cleans oxides and shields the joint from the atmosphere during brazing.",
+   "hi": "फ्लक्स ऑक्साइड हटाता है और ब्रेजिंग के दौरान जोड़ को वातावरण से बचाता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Vulcanisation of rubber",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Natural rubber is soft at high temperatures and brittle at low temperatures; hence raw rubber is heated with sulphur and other additives at a temperature range between 373 – 415 K to make it strong. This process is called ______ of rubber.",
+   "hi": "प्राकृतिक रबर उच्च ताप पर नरम और निम्न ताप पर भंगुर होता है; इसलिए कच्चे रबर को प्रबल बनाने के लिए इसे 373 - 415 K के बीच के तापमान पर सल्फर और अन्य योजकों के साथ गर्म किया जाता है। इस प्रक्रिया को रबर का ________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "vulcanisation",
+    "molding",
+    "latex",
+    "extrusion"
+   ],
+   "hi": [
+    "वल्कनीकरण",
+    "मोल्डिंग",
+    "लेटेक्स",
+    "उत्सारण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Vulcanisation of rubber",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "Heating raw rubber with sulphur (vulcanisation) makes it strong and elastic.",
+   "hi": "कच्चे रबर को सल्फर के साथ गर्म करना (वल्कनीकरण) उसे मजबूत और लचीला बनाता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Volume units",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following conversions are correct?",
+   "hi": "निम्नलिखित में से कौन-से रूपांतरण, सही हैं?"
+  },
+  "options": {
+   "en": [
+    "1 L = 1000 dm³ and 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ and 1000 mL = 1 cm³",
+    "1 L = 1 dm³ and 1 mL = 1 cm³",
+    "1000 L = 1 dm³ and 1 mL = 1000 cm³"
+   ],
+   "hi": [
+    "1 L = 1000 dm³ और 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ और 1000 mL = 1 cm³",
+    "1 L = 1 dm³ और 1 mL = 1 cm³",
+    "1000 L = 1 dm³ और 1 mL = 1000 cm³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Volume units",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "1 litre = 1 dm³ and 1 mL = 1 cm³.",
+   "hi": "1 लीटर = 1 dm³ और 1 mL = 1 cm³ होता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Marking table care",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following care and maintenance of a marking table is INCORRECT?",
+   "hi": "मार्किंग टेबल के देखभाल और अनुरक्षण के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "The marking table should be protected from damage.",
+    "The marking table should be protected from rust.",
+    "After use, the marking table should be cleaned with a soft cloth.",
+    "The surface of the marking table should not be given a thin layer of oil."
+   ],
+   "hi": [
+    "मार्किंग टेबल को क्षतिग्रस्त होने से बचाना चाहिए।",
+    "मार्किंग टेबल को जंग लगने से बचाना चाहिए।",
+    "उपयोग के बाद, मार्किंग टेबल को मुलायम कपड़े से साफ करना चाहिए।",
+    "मार्किंग टेबल के पृष्ठ पर तेल की पतली परत नहीं लगानी चाहिए।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Marking table care",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A thin oil film protects the marking table from rust, so omitting it is incorrect.",
+   "hi": "तेल की पतली परत मार्किंग टेबल को जंग से बचाती है, इसलिए इसे न लगाना गलत है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Try square accuracy",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "The accuracy of measurement by a try square is about:",
+   "hi": "ट्राई स्क्वायर द्वारा मापन की यथार्थता लगभग ____________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "0.02 mm per 10 mm length",
+    "0.001 mm per 10 mm length",
+    "0.004 mm per 10 mm length",
+    "0.002 mm per 10 mm length"
+   ],
+   "hi": [
+    "0.02 mm प्रति 10 mm लंबाई",
+    "0.001 mm प्रति 10 mm लंबाई",
+    "0.004 mm प्रति 10 mm लंबाई",
+    "0.002 mm प्रति 10 mm लंबाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Try square accuracy",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A try square is accurate to about 0.002 mm per 10 mm length.",
+   "hi": "ट्राई स्क्वायर की यथार्थता लगभग 0.002 mm प्रति 10 mm लंबाई होती है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Vehicle road test",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for conducting a vehicle road test?",
+   "hi": "वाहन सड़क परीक्षण कराने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To test how fast the vehicle can go",
+    "To avoid the need for inspections",
+    "To increase fuel efficiency",
+    "To ensure the vehicle is functioning safely and correctly"
+   ],
+   "hi": [
+    "यह जांचने के लिए कि वाहन कितनी तेजी से चल सकता है",
+    "निरीक्षणों की आवश्यकता से बचने के लिए",
+    "ईंधन दक्षता बढ़ाने के लिए",
+    "यह सुनिश्चित करने के लिए कि वाहन सुरक्षित और उचित प्रकार से कार्य कर रहा है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vehicle road test",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "A road test confirms the vehicle runs safely and correctly under real conditions.",
+   "hi": "सड़क परीक्षण यह सुनिश्चित करता है कि वाहन वास्तविक परिस्थितियों में सुरक्षित और सही चलता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Tandem master cylinder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "How many check-valves are in a tandem master cylinder?",
+   "hi": "किसी टेंडम मास्टर सिलेंडर में कितने चेक-वाल्व होते हैं?"
+  },
+  "options": {
+   "en": [
+    "None; it uses a pump only.",
+    "Three for each wheel",
+    "One for all brakes",
+    "Two, one for front and one for rear brakes"
+   ],
+   "hi": [
+    "कोई नहीं; यह केवल पंप का उपयोग करता है",
+    "प्रत्येक पहिये के लिए तीन",
+    "सभी ब्रेक के लिए एक",
+    "दो, एक आगे के ब्रेक के लिए और एक पीछे के ब्रेक के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Tandem master cylinder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "A tandem master cylinder has two check valves, one for front and one for rear brakes.",
+   "hi": "टेंडम मास्टर सिलेंडर में दो चेक-वाल्व होते हैं, एक आगे और एक पीछे के ब्रेक के लिए।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Two-stroke cycle",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "In a two stroke petrol engine, during the upward stroke of the piston, the gases are compressed in the piston, and at the same time, which of the following is also performed during the operation?",
+   "hi": "द्वि-स्ट्रोक पेट्रोल इंजन में, पिस्टन के ऊपर की ओर स्ट्रोक के दौरान, पिस्टन में गैसें संपीडित होती हैं और साथ ही, प्रचालन के दौरान निम्नलिखित में से कौन-सा कार्य भी किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Fresh fuel enters in the cylinder from the crank chamber through the valve.",
+    "Fresh air for petrol engine enters the cylinder from the chamber through the valve exhaust port.",
+    "Fresh air and fuel (petrol) mixture enters the crank chamber through the valve.",
+    "Exhaust gases enter the crank chamber through the valve."
+   ],
+   "hi": [
+    "ताजा ईंधन वाल्व के माध्यम से क्रैंककेस से सिलेंडर में प्रवेश करता है।",
+    "पेट्रोल इंजन के लिए ताजी वायु वाल्व निष्कास द्वार के माध्यम से क्रैंककेस से सिलेंडर में प्रवेश करती है।",
+    "ताजी वायु और ईंधन (पेट्रोल) मिश्रण वाल्व के माध्यम से क्रैंककेस में प्रवेश करता है।",
+    "निष्कास गैसें वाल्व के माध्यम से क्रैंककेस में प्रवेश करती हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Two-stroke cycle",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "On the upward stroke the charge is compressed above the piston while fresh mixture enters the crankcase.",
+   "hi": "ऊपर की ओर स्ट्रोक में पिस्टन के ऊपर चार्ज संपीडित होता है और ताजा मिश्रण क्रैंककेस में प्रवेश करता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "CI engine characteristics",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the statements is correct about a compression ignition engine?",
+   "hi": "संपीडन प्रज्वलन इंजन के संबंध में कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Diesel engine produces less noise compared to petrol engine.",
+    "Operating speed range is less compared to petrol engine.",
+    "Starting is easy for diesel engine since less cranking effort is required compared to petrol engine.",
+    "Initial and maintenance costs of diesel engine is less compared to petrol engine."
+   ],
+   "hi": [
+    "पेट्रोल इंजन की तुलना में डीजल इंजन कम शोर उत्पन्न करता है।",
+    "पेट्रोल इंजन की तुलना में प्रचालन चाल परिसर कम होता है।",
+    "डीजल इंजन को स्टार्ट करना आसान है क्योंकि पेट्रोल इंजन की तुलना में कम क्रैंकिंग प्रयास की आवश्यकता होती है।",
+    "डीजल इंजन की प्रारंभिक और अनुरक्षण लागत पेट्रोल इंजन की तुलना में कम होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CI engine characteristics",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "A diesel (CI) engine runs at a lower speed range than a petrol engine.",
+   "hi": "डीजल (CI) इंजन पेट्रोल इंजन की तुलना में कम चाल परिसर में चलता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Shaft balancing",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "The process of aligning a principal inertia axis with the geometric axis of rotation of the shaft through the addition or removal of material in a shaft is known as:",
+   "hi": "शाफ्ट में सामग्री को जोड़ने या हटाने के माध्यम से शाफ्ट के घूर्णन के ज्यामितीय अक्ष के साथ मुख्य जड़त्व अक्ष को संरेखित करने के प्रक्रम को किस रूप में जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "balancing",
+    "parallel alignment",
+    "equilibrium",
+    "angular alignment"
+   ],
+   "hi": [
+    "संतुलन",
+    "समांतर संरेखण",
+    "साम्यावस्था",
+    "कोणीय संरेखण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Shaft balancing",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Balancing aligns the principal inertia axis with the rotation axis by adding or removing material.",
+   "hi": "संतुलन में सामग्री जोड़कर या हटाकर मुख्य जड़त्व अक्ष को घूर्णन अक्ष से संरेखित किया जाता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Clutch slave cylinder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "The clutch slave cylinder disengages the clutch from the engine by moving the:",
+   "hi": "क्लच स्लेव सिलेंडर ______________ को गति कराके क्लच को इंजन से अलग कर देता है।"
+  },
+  "options": {
+   "en": [
+    "spline shaft",
+    "pressure plate",
+    "cushion spring",
+    "leaf spring"
+   ],
+   "hi": [
+    "स्पलाइन शाफ्ट",
+    "दाब प्लेट",
+    "कुशन स्प्रिंग",
+    "पत्ती स्प्रिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clutch slave cylinder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The slave cylinder moves the release mechanism against the pressure plate to disengage the clutch.",
+   "hi": "स्लेव सिलेंडर दाब प्लेट के विरुद्ध रिलीज़ यंत्रावली को चलाकर क्लच को अलग करता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Unit of stress",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of 'ultimate stress' is ________.",
+   "hi": "'चरम प्रतिबल' की SI मात्रक ________ है।"
+  },
+  "options": {
+   "en": [
+    "pascal (Pa)",
+    "newton (N)",
+    "newton per meter (N/m)",
+    "(J/m²) joule per square meter"
+   ],
+   "hi": [
+    "पास्कल (Pa)",
+    "न्यूटन (N)",
+    "न्यूटन प्रति मीटर (N/m)",
+    "जूल प्रति वर्ग मीटर (J/m²)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Unit of stress",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Stress is force per unit area, measured in pascal (Pa).",
+   "hi": "प्रतिबल बल प्रति इकाई क्षेत्रफल है, जिसे पास्कल (Pa) में मापा जाता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cross-recess screwdriver",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following screwdrivers has cross-shaped tips that are unlikely to slip from the cruciform slots in Philips recessed head screws?",
+   "hi": "निम्नलिखित में से किस स्क्रूड्राइवर में क्रॉस-आकृति की युक्तियाँ होती हैं जिनके फिलिप्स रिसेस्ड हेड स्क्रू में क्रूसिफॉर्म खांचे से स्लिप होने की संभावना नहीं होती है?"
+  },
+  "options": {
+   "en": [
+    "Stumpy screwdriver",
+    "Offset screwdriver",
+    "Cross-recess screwdriver",
+    "Ratchet screwdriver"
+   ],
+   "hi": [
+    "स्टम्पी स्क्रूड्राइवर",
+    "ऑफसेट स्क्रूड्राइवर",
+    "क्रॉस-रिसेस स्क्रूड्राइवर",
+    "रैचेट स्क्रूड्राइवर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cross-recess screwdriver",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A cross-recess (Phillips) screwdriver fits cruciform slots and resists slipping.",
+   "hi": "क्रॉस-रिसेस (फिलिप्स) स्क्रूड्राइवर क्रूसिफॉर्म खांचे में बैठता है और फिसलता नहीं है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Dial bore gauge",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "The accuracy of the dial bore gauge instrument depends on which of the following parts?",
+   "hi": "डायल बोर गेज मापयंत्र की यथार्थता निम्नलिखित में से किस भाग पर निर्भर करती है?"
+  },
+  "options": {
+   "en": [
+    "A dot indicator on a linear scale",
+    "An arrow on a semi-circular scale",
+    "A pointer on a graduated dial",
+    "A marking on a logarithmic dial"
+   ],
+   "hi": [
+    "रैखिक पैमाने पर एक बिंदु सूचक",
+    "अर्धवृत्ताकार पैमाने पर एक तीर",
+    "अंशांकित डायल पर एक संकेतक",
+    "लघुगणकीय डायल पर एक मार्किंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Dial bore gauge",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Its reading accuracy depends on the pointer moving over a graduated dial.",
+   "hi": "इसकी पठन यथार्थता अंशांकित डायल पर घूमने वाले संकेतक पर निर्भर करती है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Solder melting point",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Compared to the metals being joined, the melting point of solder is ______.",
+   "hi": "सोल्डर से जोड़ी जाने वाली धातुओं की तुलना में सोल्डर का गलनांक ______ होता है।"
+  },
+  "options": {
+   "en": [
+    "equal (the same)",
+    "unpredictable",
+    "higher",
+    "lower"
+   ],
+   "hi": [
+    "बराबर (समान)",
+    "अप्रत्याशित",
+    "उच्चतर",
+    "निम्नतर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Solder melting point",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "Solder melts at a lower temperature than the metals it joins.",
+   "hi": "सोल्डर उन धातुओं से कम तापमान पर पिघलता है जिन्हें वह जोड़ता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Area and tiles",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A rectangular floor measuring 10 m × 8 m is to be tiled. If each tile covers 0.25 m², how many tiles are needed?",
+   "hi": "10 m × 8 m माप वाले एक आयताकार फर्श पर टाइलें लगाई जानी हैं। यदि प्रत्येक टाइल 0.25 m² को ढकती है, तो कितनी टाइलों की आवश्यकता होगी?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ],
+   "hi": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Area and tiles",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Floor area = 10 × 8 = 80 m²; tiles needed = 80 / 0.25 = 320.",
+   "hi": "फर्श का क्षेत्रफल = 10 × 8 = 80 m²; आवश्यक टाइलें = 80 / 0.25 = 320।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Line standard",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following is INCORRECT about line standard?",
+   "hi": "रेखा मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "More accurate due to line thickness",
+    "Subject to parallax error",
+    "Quick measurements over a wide range",
+    "Used to measure the distance between two engraved lines"
+   ],
+   "hi": [
+    "रेखा की मोटाई के कारण अधिक परिशुद्ध होता है",
+    "लंबन त्रुटि के अधीन होता है",
+    "विस्तृत परिसर में त्वरित माप देता है",
+    "दो उत्कीर्ण रेखाओं के बीच की दूरी मापने के लिए उपयोग किया जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Line standard",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Line thickness limits accuracy and causes parallax, so it is not more accurate.",
+   "hi": "रेखा की मोटाई यथार्थता घटाती है और लंबन त्रुटि देती है, इसलिए यह अधिक परिशुद्ध नहीं होता।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Diaphragm spring",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "_______ is a type of single thin sheet of metal that yields when pressure is applied and is widely used in most modern cars. When pressure is removed, the metal springs back to its original shape.",
+   "hi": "_____________ धातु की एकल पतली शीट है जो दाब लगाने पर दब जाती है और अधिकांश आधुनिक कारों में इसका व्यापक रूप से उपयोग किया जाता है। जब दाब हटा दिया जाता है, तो धातु अपनी मूल आकृति में वापस आ जाती है।"
+  },
+  "options": {
+   "en": [
+    "Spiral spring",
+    "Diaphragm spring",
+    "Leaf spring",
+    "Cushion spring"
+   ],
+   "hi": [
+    "सर्पिल स्प्रिंग",
+    "डायाफ्राम स्प्रिंग",
+    "पत्ती स्प्रिंग",
+    "कुशन स्प्रिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Diaphragm spring",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "A diaphragm spring is a single thin dished steel sheet used in modern clutches.",
+   "hi": "डायाफ्राम स्प्रिंग आधुनिक क्लच में प्रयुक्त एकल पतली तश्तरीनुमा इस्पात शीट है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Crankshaft balancing",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following statements is NOT correct about the procedure of calculating balancing of crankshaft of an engine?",
+   "hi": "इंजन के क्रैंकशाफ्ट के संतुलन की गणना की प्रक्रिया के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "To balance a crankshaft, metal can be added by welding material deposition on the 'heavy' side until balance is achieved.",
+    "To balance a crankshaft, metal can be removed by drilling holes on the 'heavy' side until balance is achieved.",
+    "Crankshaft balancing involves calculating the rotating and reciprocating masses of a crankshaft.",
+    "It involves determining the balancing couple and counterweight mass required to balance the crankshaft."
+   ],
+   "hi": [
+    "क्रैंकशाफ्ट को संतुलित करने के लिए, 'भारी' छोर पर वेल्डिंग सामग्री जमा करके धातु को तब तक जोड़ा जा सकता है जब तक संतुलन प्राप्त न हो जाए।",
+    "क्रैंकशाफ्ट को संतुलित करने के लिए, 'भारी' छोर पर छिद्र करके धातु को तब तक हटाया जा सकता है जब तक संतुलन प्राप्त न हो जाए।",
+    "क्रैंकशाफ्ट संतुलन में क्रैंकशाफ्ट के घूर्णी और प्रत्यागामी द्रव्यमानों की गणना शामिल होती है।",
+    "इसमें क्रैंकशाफ्ट को संतुलित करने के लिए आवश्यक संतुलन युग्म और प्रतिभार द्रव्यमान का निर्धारण करना शामिल होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Crankshaft balancing",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Metal is removed from, not added to, the heavy side to balance a crankshaft.",
+   "hi": "क्रैंकशाफ्ट संतुलन के लिए भारी पक्ष से धातु हटाई जाती है, जोड़ी नहीं जाती।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Centre punch angle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A 100-mm centre-punch could have a 10-mm diameter body and a 6-mm diameter point ground to an angle of _________.",
+   "hi": "100 mm के सेंटर पंच में 10 mm व्यास का बॉडी तथा __________ के कोण पर 6 mm व्यास का नोक ग्राउंड हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ],
+   "hi": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Centre punch angle",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A centre punch point is ground to about 90°.",
+   "hi": "सेंटर पंच की नोक लगभग 90° पर ग्राउंड की जाती है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Air lock in fuel system",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "What can happen if air gets locked in the fuel system?",
+   "hi": "यदि ईंधन प्रणाली में वायु लॉक हो जाए, तो क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Reduced exhaust emissions",
+    "Increased fuel efficiency",
+    "Erratic running of the engine",
+    "Improved engine performance"
+   ],
+   "hi": [
+    "निष्कास उत्सर्जन में कमी",
+    "ईंधन दक्षता में वृद्धि",
+    "इंजन का अनियमित रूप से चलना",
+    "बेहतर इंजन कार्यप्रदर्शन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Air lock in fuel system",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "Trapped air interrupts fuel supply, causing erratic engine running.",
+   "hi": "फंसी हुई वायु ईंधन आपूर्ति रोकती है, जिससे इंजन अनियमित चलता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cable shielding",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "What is the primary purpose of shielding in electrical cables?",
+   "hi": "विद्युत केबलों में परिरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the voltage capacity of the cable",
+    "To increase the current-carrying capacity of the cable",
+    "To protect the cable from external electromagnetic interference",
+    "To prevent heat loss from the cable"
+   ],
+   "hi": [
+    "केबल की वोल्टेज क्षमता को बढ़ाना",
+    "केबल की धारावाही क्षमता को बढ़ाना",
+    "केबल को बाह्य वैद्युतचुंबकीय व्यतिकरण से बचाना",
+    "केबल से होने वाली ऊष्मा हानि को रोकना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cable shielding",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Shielding protects a cable from external electromagnetic interference.",
+   "hi": "परिरक्षण केबल को बाहरी विद्युतचुंबकीय व्यतिकरण से बचाता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Series switches logic",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "In a logic circuit, three SPST (Single Pole Single Throw) switches are used to implement a logic gate. The switches are connected in series. What is the output of the circuit if all switches are closed?",
+   "hi": "एक तर्क परिपथ में, तर्क गेट को क्रियान्वित करने के लिए तीन SPST (एक ध्रुवी एकक्षेपी) स्विच का उपयोग किया जाता है। स्विच श्रेणीक्रम में जुड़े होते हैं। यदि सभी स्विच बंद हैं तो परिपथ का आउटपुट कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "1",
+    "The output will depend on the type of gate used",
+    "0"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "1",
+    "आउटपुट प्रयुक्त गेट के प्रकार पर निर्भर करेगा",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Series switches logic",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Series switches form AND logic; with all closed the output is 1.",
+   "hi": "श्रेणी स्विच AND तर्क बनाते हैं; सभी बंद होने पर आउटपुट 1 होता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Diesel fuel use",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "Diesel fuel is generally used in which of the following types of vehicles?",
+   "hi": "डीजल ईंधन का उपयोग सामान्यतः निम्नलिखित में से किस प्रकार के वाहनों/यानों में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Aerospace vehicles",
+    "Scooters",
+    "Cars",
+    "Heavy trucks and buses"
+   ],
+   "hi": [
+    "एयरोस्पेस यान",
+    "स्कूटर",
+    "कार",
+    "भारी ट्रक और बसें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Diesel fuel use",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "Diesel is generally used in heavy trucks and buses.",
+   "hi": "डीजल सामान्यतः भारी ट्रकों और बसों में उपयोग होता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Oil filter strainer",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following types of materials is NOT used in an oil filter as a strainer?",
+   "hi": "तेल फ़िल्टर में छन्ना के रूप में निम्नलिखित में से किस प्रकार के पदार्थ का उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Thin aluminum foil",
+    "Felt",
+    "Cloth",
+    "Wire screen"
+   ],
+   "hi": [
+    "पतली एल्युमिनियम पन्नी",
+    "नमदा",
+    "कपड़ा",
+    "तार स्क्रीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Oil filter strainer",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "Felt, cloth and wire screen strain oil; thin aluminium foil is not used.",
+   "hi": "नमदा, कपड़ा और तार स्क्रीन तेल छानते हैं; पतली एल्युमिनियम पन्नी उपयोग नहीं होती।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Electrical safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a key electrical safety tip in a workshop?",
+   "hi": "निम्नलिखित में से कौन-सा, कार्यशाला में प्रमुख विद्युत सुरक्षा सुझाव है?"
+  },
+  "options": {
+   "en": [
+    "Operate machines with wet hands",
+    "Ignore frayed wires if the device is still working",
+    "Use water to clean electrical panels",
+    "Ensure electrical equipment is properly grounded"
+   ],
+   "hi": [
+    "गीले हाथों से मशीनों को प्रचालित करें",
+    "यदि डिवाइस अभी भी कार्य कर रहा है तो घिसे हुए तारों की उपेक्षा करें",
+    "विद्युत पैनलों को साफ करने के लिए जल का उपयोग करें",
+    "सुनिश्चित करें कि विद्युत उपकरण ठीक से ग्राउंडेड है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrical safety",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Electrical equipment must be properly grounded to prevent shock.",
+   "hi": "झटके से बचने के लिए विद्युत उपकरण ठीक से ग्राउंडेड होना चाहिए।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Lube oil pump",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following statements is NOT correct about the functions of a lube oil pump?",
+   "hi": "ल्यूब ऑयल पंप के कार्यों के संबंध में, निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Maintains consistent oil circulation throughout the engine.",
+    "Provides direction for the oil’s passage through the galleries and to various areas.",
+    "The movement of engine lubricant around the engine is made difficult",
+    "Oil is transferred to the engine’s key components under high pressure,."
+   ],
+   "hi": [
+    "पूरे इंजन में तेल का निरंतर परिसंचरण बनाए रखता है।",
+    "यह गैलरी से होकर विभिन्न क्षेत्रों तक तेल के मार्ग के लिए दिशा प्रदान करता है।",
+    "इंजन के चारों ओर इंजन स्नेहक का संचलन कठिन हो जाता है।",
+    "तेल को उच्च दाब के अधीन इंजन के प्रमुख घटकों में स्थानांतरित किया जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lube oil pump",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "The pump circulates oil under pressure; it does not make lubricant movement difficult.",
+   "hi": "पंप दाब के साथ तेल परिसंचरित करता है; यह स्नेहक संचलन को कठिन नहीं बनाता।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Spring joint caliper",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "For which of the following calipers, a screw and nut are provided for opening and closing the caliper legs?",
+   "hi": "निम्नलिखित में से किस कैलिपर के लिए, कैलिपर पाद को खोलने और बंद करने के लिए एक स्क्रू और नट प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Firm joint calipers",
+    "Simple calipers",
+    "Leg and point calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जोड़ कैलिपर",
+    "दृढ़ संधि कैलिपर",
+    "सरल कैलिपर",
+    "पाद और बिंदु कैलिपर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Spring joint caliper",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Spring joint calipers use a screw and nut to open and close the legs.",
+   "hi": "स्प्रिंग जॉइंट कैलिपर में पाद खोलने-बंद करने के लिए स्क्रू और नट होता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Over-inflated tyre",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "What is a major disadvantage of an over-inflated tyre?",
+   "hi": "टायर में हवा अधिक भरने का सबसे बड़ा नुकसान क्या है?"
+  },
+  "options": {
+   "en": [
+    "Increases road grip",
+    "Reduces rolling resistance",
+    "Improves shock absorption",
+    "Wears out faster at the centre"
+   ],
+   "hi": [
+    "सड़क पर पकड़ बढ़ जाती है",
+    "रोलिंग प्रतिरोध कम हो जाता है",
+    "झटका सहन करने की क्षमता बढ़ जाती है",
+    "बीच में टायर जल्दी घिस जाता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Over-inflated tyre",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Over-inflation bulges the centre of the tread, so it wears faster there.",
+   "hi": "अधिक हवा से ट्रेड का बीच का भाग उभरता है, इसलिए वहाँ घिसाव तेज होता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Automatic transmission Park",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "Which of the following stages of an automatic transmission system locks the transmission, restricting a vehicle from moving?",
+   "hi": "ऑटोमैटिक ट्रांसमिशन प्रणाली की निम्नलिखित में से कौन-सी अवस्था ट्रांसमिशन को लॉक कर देती है, जिससे वाहन की गति प्रतिबंधित हो जाती है?"
+  },
+  "options": {
+   "en": [
+    "Park (P) stage",
+    "Drive (D) stage",
+    "Low (L) stage",
+    "Neutral (N) stage"
+   ],
+   "hi": [
+    "पार्क (P) अवस्था",
+    "ड्राइव (D) अवस्था",
+    "लो (L) अवस्था",
+    "न्यूट्रल (N) अवस्था"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Automatic transmission Park",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Park (P) locks the transmission output so the vehicle cannot move.",
+   "hi": "पार्क (P) ट्रांसमिशन आउटपुट को लॉक करता है जिससे वाहन नहीं चल सकता।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Wheel cylinder seal",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "What is the role of the rubber seal in the wheel cylinder?",
+   "hi": "व्हील सिलेंडर में रबर सील की क्या भूमिका होती है?"
+  },
+  "options": {
+   "en": [
+    "To increase hydraulic pressure",
+    "To prevent brake fluid leakage",
+    "To retract the brake shoes",
+    "To connect the piston to the brake shoe"
+   ],
+   "hi": [
+    "हाइड्रोलिक दाब में वृद्धि करना",
+    "ब्रेक तरल क्षरण को रोकना",
+    "ब्रेक शू को वापस खींचना",
+    "पिस्टन को ब्रेक शू से जोड़ना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Wheel cylinder seal",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The rubber seal prevents brake fluid leaking past the wheel-cylinder piston.",
+   "hi": "रबर सील व्हील सिलेंडर पिस्टन के पास से ब्रेक तरल का रिसाव रोकती है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ignition coil",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "What is the main purpose of an ignition coil in a gasoline engine?",
+   "hi": "गैसोलीन इंजन में प्रज्वलन कॉइल का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To step up low voltage to high voltage",
+    "To regulate engine temperature",
+    "To control the engine's timing",
+    "To supply fuel to the engine"
+   ],
+   "hi": [
+    "निम्न वोल्टता को उच्च वोल्टता में परिवर्तित करना",
+    "इंजन के ताप को विनियमित करना",
+    "इंजन की टाइमिंग को नियंत्रित करना",
+    "इंजन को ईंधन की आपूर्ति करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ignition coil",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "The ignition coil steps battery voltage up to the high voltage needed for a spark.",
+   "hi": "प्रज्वलन कॉइल बैटरी वोल्टता को चिंगारी के लिए आवश्यक उच्च वोल्टता तक बढ़ाती है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements is/are true about Non- Functional Dimensions (NF) in engineering drawing? Statement 1: Non-functional Dimensions are shown without limits, as they do not affect the functionality of the component or space. Statement 2: Non-Functional Dimensions are typically used for reference purposes only, and do not impact the assembly or performance of the component or space.",
+   "hi": "इंजीनियरिंग ड्राइंग में गैर-कार्यात्मक विमाओं (NF) के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है? कथन 1: गैर-कार्यात्मक विमाओं को बिना किसी सीमा के दिखाया जाता है, क्योंकि वे घटक या स्थान की कार्यक्षमता को प्रभावित नहीं करती हैं। कथन 2: गैर-कार्यात्मक विमाओं का उपयोग विशिष्ट रूप से केवल संदर्भ उद्देश्यों के लिए किया जाता है और यह घटक या स्थान की असेंबली या प्रदर्शन को प्रभावित नहीं करती हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 2 is true",
+    "Only statement 1 is true",
+    "Both statements are true",
+    "Neither statement is true"
+   ],
+   "hi": [
+    "केवल कथन 2 सत्य है",
+    "केवल कथन 1 सत्य है",
+    "दोनों कथन सत्य हैं",
+    "कोई भी कथन सत्य नहीं है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "Statement 1 is false: non-functional dimensions still carry limits/general tolerances (only auxiliary/reference dimensions are shown without limits). Statement 2 is true: they are for reference and do not affect assembly or performance.",
+   "hi": "कथन 1 असत्य है: गैर-कार्यात्मक विमाओं पर भी सीमा/सामान्य सहनशीलता लागू होती है (केवल सहायक/संदर्भ विमाएं बिना सीमा के दिखाई जाती हैं)। कथन 2 सत्य है: ये संदर्भ के लिए होती हैं और असेंबली या प्रदर्शन को प्रभावित नहीं करतीं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Oxy-acetylene welding",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Which of the following gases is primarily liberated during oxidation of the weld pool in oxy-acetylene welding?",
+   "hi": "ऑक्सी-ऐसीटिलीन वेल्डिंग में वेल्ड कुंड के ऑक्सीकरण के दौरान प्राथमिक रूप से कौन-सी गैस विमुक्त होती है?"
+  },
+  "options": {
+   "en": [
+    "Carbon dioxide",
+    "Hydrogen",
+    "Carbon monoxide",
+    "Nitrogen"
+   ],
+   "hi": [
+    "कार्बन डाइऑक्साइड",
+    "हाइड्रोजन",
+    "कार्बन मोनोऑक्साइड",
+    "नाइट्रोजन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Oxy-acetylene welding",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "Oxidation of the weld pool mainly liberates carbon dioxide.",
+   "hi": "वेल्ड कुंड के ऑक्सीकरण से मुख्यतः कार्बन डाइऑक्साइड निकलती है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Heating effect of current",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "What is the primary reason for the heating effect in a conductor when an electric current passes through it?",
+   "hi": "जब किसी चालक से विद्युत धारा प्रवाहित होती है, तो उसमें ऊष्मीय प्रभाव उत्पन्न होने का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "The electric field in the conductor causes heat generation.",
+    "The movement of electrons causes heat generation.",
+    "The conductor absorbs heat from the surrounding environment.",
+    "The movement of protons causes heat generation."
+   ],
+   "hi": [
+    "चालक में विद्युत क्षेत्र के कारण ऊष्मा उत्पन्न होती है।",
+    "इलेक्ट्रॉनों की गति के कारण ऊष्मा उत्पन्न होती है।",
+    "चालक आस-पास के वातावरण से ऊष्मा को अवशोषित करता है।",
+    "प्रोटॉन की गति के कारण ऊष्मा उत्पन्न होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Heating effect of current",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Moving electrons collide with atoms in the conductor, generating heat.",
+   "hi": "गतिमान इलेक्ट्रॉन चालक के परमाणुओं से टकराते हैं, जिससे ऊष्मा उत्पन्न होती है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Piston rings sealing",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "The piston rings are placed in the ring groove and provide sealing between which of the following two parts to prevents leakage of high-pressure gases?",
+   "hi": "पिस्टन वलयों को वलय खांचों में लगाया जाता है तथा उच्च-दाब गैसों के रिसाव को रोकने के लिए निम्नलिखित में से किन दो भागों के बीच सीलिंग प्रदान की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Piston and the cylinder liner",
+    "Piston and the cylinder block",
+    "Piston and the cylinder head",
+    "Piston and the cylinder fins"
+   ],
+   "hi": [
+    "पिस्टन और सिलेंडर लाइनर",
+    "पिस्टन और सिलेंडर ब्लॉक",
+    "पिस्टन और सिलेंडर हेड",
+    "पिस्टन और सिलेंडर फिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Piston rings sealing",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Piston rings seal between the piston and the cylinder liner.",
+   "hi": "पिस्टन वलय पिस्टन और सिलेंडर लाइनर के बीच सीलिंग करते हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Reflex angle",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "An angle greater than 180 degrees is referred to as ________________.",
+   "hi": "180 डिग्री से अधिक के कोण को _______________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "a right angle",
+    "an acute angle",
+    "an obtuse angle",
+    "a reflex angle"
+   ],
+   "hi": [
+    "समकोण",
+    "न्यून कोण",
+    "अधिक कोण",
+    "प्रतिवर्त कोण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Reflex angle",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "An angle greater than 180° (and less than 360°) is a reflex angle.",
+   "hi": "180° से अधिक (और 360° से कम) कोण प्रतिवर्त कोण होता है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Pictorial drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A statement and conclusion for pictorial drawing are given below. Determine the logical relationship between them. Statement: Pictorial drawings are three-dimensional and provide a visual representation of an object. Conclusion: Therefore, pictorial drawings are useful for describing the shape of a piece part or component.",
+   "hi": "चित्रीय ड्राइंग के लिए एक कथन और निष्कर्ष नीचे दिया गया है। उनके बीच तार्किक संबंध निर्धारित कीजिए। कथन: चित्रीय ड्राइंग त्रि-विमीय होती हैं और किसी वस्तु का दृश्य निरूपण प्रदान करती हैं। निष्कर्ष: इसलिए, चित्रीय ड्राइंग किसी पीस पार्ट या घटक की आकृति का वर्णन करने के लिए उपयोगी होती हैं।"
+  },
+  "options": {
+   "en": [
+    "The conclusion does not logically follow from the statement.",
+    "The conclusion is partially supported by the statement.",
+    "The conclusion is unrelated to the statement.",
+    "The conclusion logically follows from the statement."
+   ],
+   "hi": [
+    "निष्कर्ष, कथन का तार्किक रूप से अनुसरण नहीं करता है।",
+    "निष्कर्ष आंशिक रूप से कथन द्वारा समर्थित है।",
+    "निष्कर्ष, कथन से असंबंधित है।",
+    "निष्कर्ष, कथन का तार्किक रूप से अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pictorial drawing",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "A 3-D pictorial view shows shape clearly, so the conclusion follows.",
+   "hi": "त्रि-विमीय चित्रीय दृश्य आकृति स्पष्ट दिखाता है, इसलिए निष्कर्ष अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Preventive maintenance",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary purpose of preventive maintenance?",
+   "hi": "निवारक अनुरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the workload of employees",
+    "To reduce unexpected equipment failures",
+    "To delay repairs until breakdowns occur",
+    "To eliminate the need for regular inspections"
+   ],
+   "hi": [
+    "कर्मचारियों के कार्यभार को बढ़ाना",
+    "अप्रत्याशित उपकरण विफलताओं को कम करना",
+    "ब्रेकडाउन होने पर मरम्मत में देरी करना",
+    "नियमित निरीक्षण की आवश्यकता को समाप्त करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Preventive maintenance",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Preventive maintenance reduces unexpected equipment failures.",
+   "hi": "निवारक अनुरक्षण अप्रत्याशित उपकरण विफलताओं को कम करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Drawing sheet margins",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "_________________ recommend(s) 20 mm wide margins for sheet sizes A0 and A1 in engineering drawings.",
+   "hi": "_________________ इंजीनियरिंग ड्राइंग में शीट आकार A0 और A1 के लिए 20 mm चौड़े मार्जिन का सुझाव देता है।"
+  },
+  "options": {
+   "en": [
+    "Borders and frames: SP: 46 (2003)",
+    "Geographic coordinate systems",
+    "Custom grids",
+    "Grid reference system"
+   ],
+   "hi": [
+    "बॉर्डर और फ्रेम: SP: 46 (2003)",
+    "भौगोलिक निर्देशांक पद्धति",
+    "कस्टम ग्रिड",
+    "ग्रिड संदर्भ पद्धति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet margins",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "SP: 46 (2003) recommends 20 mm margins for A0 and A1 sheets.",
+   "hi": "SP: 46 (2003) A0 और A1 शीटों के लिए 20 mm मार्जिन की सिफारिश करता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cylinder head parts",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following statements is NOT correct about the parts associated with the cylinder head?",
+   "hi": "सिलेंडर शीर्ष से जुड़े भागों के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Space enclosed between the cylinder head and piston top during combustion is the combustion chamber.",
+    "Through the metal screw the spark plug is fitted in the cylinder head plug.",
+    "The fuel injector is used to spray fuel into the engine cylinder. It is fixed to the cylinder head.",
+    "The combustion of fuel and the consequent release of thermal energy results in the building up of pressure in the casing."
+   ],
+   "hi": [
+    "दहन के दौरान सिलेंडर शीर्ष और पिस्टन टॉप के बीच का स्थान दहन कक्ष कहलाता है।",
+    "धातु के स्क्रू के माध्यम से स्पार्क प्लग को सिलेंडर शीर्ष में फिट किया जाता है।",
+    "ईंधन इंजेक्टर का उपयोग इंजन सिलेंडर में ईंधन स्प्रे करने के लिए किया जाता है। इसे सिलेंडर शीर्ष पर लगाया जाता है।",
+    "ईंधन के दहन और उसके परिणामस्वरूप ऊष्मीय ऊर्जा के निकलने से आवरण में दबाव बनता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cylinder head parts",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Pressure builds in the combustion chamber/cylinder, not in a casing.",
+   "hi": "दाब दहन कक्ष/सिलेंडर में बनता है, किसी आवरण में नहीं।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Vacuum brake",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "A type of brake has a diaphragm operating in a cylinder. For application of brakes on one side, a diaphragm is subjected to atmospheric pressure while the other is applied negative pressure by exhausting air known as _____ brake.",
+   "hi": "एक प्रकार के ब्रेक में एक डायाफ्राम होता है जो सिलेंडर में प्रचालित होता है। एक तरफ ब्रेक लगाने के लिए, डायाफ्राम, वातावरणीय दाब के अधीन होता है जबकि दूसरी तरफ वायु को निष्कासित करके ऋणात्मक दाब लगाया जाता है, इसे ________ ब्रेक के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "air",
+    "electric",
+    "vacuum",
+    "hydraulic"
+   ],
+   "hi": [
+    "वायु",
+    "विद्युत",
+    "निर्वात",
+    "द्रवचालित"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Vacuum brake",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "A vacuum (servo) brake uses atmospheric pressure against a partial vacuum on a diaphragm.",
+   "hi": "निर्वात (सर्वो) ब्रेक डायाफ्राम पर आंशिक निर्वात के विरुद्ध वायुमंडलीय दाब का उपयोग करता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Case-sensitive programs",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "What is the term used to describe programs that distinguish between uppercase and lowercase letters, treating \"yes\" and \"YES\" as different inputs?",
+   "hi": "ऐसे प्रोग्राम का वर्णन करने के लिए किस शब्द का उपयोग किया जाता है जो अपरकेस और लोअरकेस अक्षरों के बीच भेद करते हैं, उदाहरण के लिए, \"yes\" और \"YES\" को अलग-अलग इनपुट मानते हैं?"
+  },
+  "options": {
+   "en": [
+    "Case-insensitive",
+    "Numerical",
+    "Case-sensitive",
+    "Alphabetical"
+   ],
+   "hi": [
+    "केस-इनसेंसिटिव",
+    "संख्यात्मक",
+    "केस सेंसिटिव",
+    "वर्णमाला"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Case-sensitive programs",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Case-sensitive programs treat 'yes' and 'YES' as different inputs.",
+   "hi": "केस-सेंसिटिव प्रोग्राम 'yes' और 'YES' को अलग इनपुट मानते हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Emergency response",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following actions is a part of the emergency response team's responsibilities during an active emergency?",
+   "hi": "सक्रिय आपातकाल के दौरान आपातकालीन सहायता दल के उत्तरदायित्वों में निम्नलिखित में से कौन-सी कार्यवाही शामिल है?"
+  },
+  "options": {
+   "en": [
+    "Preparing reports on emergency incidents",
+    "Rescuing persons in immediate danger",
+    "Conducting routine safety checks",
+    "Scheduling regular evacuation drills"
+   ],
+   "hi": [
+    "आपातकालीन घटनाओं पर रिपोर्ट तैयार करना",
+    "तत्काल खतरे में फंसे व्यक्तियों को बचाना",
+    "नियमित सुरक्षा जांच आयोजित करना",
+    "नियमित निकासी अभ्यास का समय निर्धारित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Emergency response",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "During an active emergency the team first rescues persons in immediate danger.",
+   "hi": "सक्रिय आपातकाल में दल पहले तत्काल खतरे में फंसे व्यक्तियों को बचाता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Primary and secondary cells",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "Which of the following is a primary difference between a primary and a secondary electrochemical cell?",
+   "hi": "प्राथमिक और द्वितीयक वैद्युतरासायनिक सेल के बीच मुख्य अंतर निम्नलिखित में क्या है?"
+  },
+  "options": {
+   "en": [
+    "A secondary cell produces more energy than a primary cell.",
+    "A primary cell can be recharged, while a secondary cell cannot be recharged.",
+    "A primary cell cannot be recharged, while a secondary cell can be recharged.",
+    "There is no difference between primary and secondary cells."
+   ],
+   "hi": [
+    "द्वितीयक सेल प्राथमिक सेल की तुलना में अधिक ऊर्जा उत्पन्न करता है।",
+    "प्राथमिक सेल को पुनः आवेशित किया जा सकता है, जबकि द्वितीयक सेल को पुनः आवेशित नहीं किया जा सकता।",
+    "प्राथमिक सेल को पुनः आवेशित नहीं किया जा सकता, जबकि द्वितीयक सेल को पुनः आवेशित किया जा सकता है।",
+    "प्राथमिक और द्वितीयक सेल में कोई अंतर नहीं है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Primary and secondary cells",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "A primary cell cannot be recharged; a secondary cell can.",
+   "hi": "प्राथमिक सेल पुनः आवेशित नहीं हो सकता; द्वितीयक सेल हो सकता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Sine bar accuracy",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Sine bars are used when a high degree of accuracy less than _________ is needed for measuring angles.",
+   "hi": "साइन बार का उपयोग तब किया जाता है जब कोणों को मापने के लिए _________ से कम उच्च कोटि की यथार्थता की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "1 degree",
+    "30 degrees",
+    "1 minute",
+    "30 minutes"
+   ],
+   "hi": [
+    "1 डिग्री",
+    "30 डिग्री",
+    "1 मिनट",
+    "30 मिनट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Sine bar accuracy",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Sine bars measure angles to an accuracy finer than 1 minute.",
+   "hi": "साइन बार कोणों को 1 मिनट से भी सूक्ष्म यथार्थता से मापते हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Compression ring position",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following types of piston ring is placed at the top of the piston in an IC engine?",
+   "hi": "IC इंजन में निम्नलिखित में से किस प्रकार के पिस्टन वलय को पिस्टन के शीर्ष पर रखा जाता है?"
+  },
+  "options": {
+   "en": [
+    "Oil ring",
+    "Compression ring",
+    "Wiper ring",
+    "Pressure ring"
+   ],
+   "hi": [
+    "ऑयल वलय",
+    "संपीडन वलय",
+    "वाइपर वलय",
+    "दाब वलय"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compression ring position",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The compression ring sits at the top of the piston.",
+   "hi": "संपीडन वलय पिस्टन के शीर्ष पर स्थित होता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Axle joint failure",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "Which of the following components in the axle is the most likely to fail if there is an unusual loud clanking or clunking as you put your vehicle into gear, or if a vehicle seems to struggle to get power as it starts to move?",
+   "hi": "यदि वाहन को गियर में डालते समय असामान्य रूप से उच्च आवाज या खनक सुनाई दे, या वाहन चलाते समय पावर प्राप्त करने में कठिनाई महसूस करे, तो धुरा में निम्नलिखित में से किस घटक के खराब होने की सर्वाधिक संभावना होती है?"
+  },
+  "options": {
+   "en": [
+    "Bearing at the wheel is damaged",
+    "Bending in the shaft induced",
+    "There is a crack initiated in the axle at cross sectional area perpendicular to axis",
+    "Axle-joint damage"
+   ],
+   "hi": [
+    "पहिये की बेयरिंग क्षतिग्रस्त है",
+    "प्रेरित शाफ्ट में बंकन",
+    "अक्ष के लंबवत अनुप्रस्थ-काट क्षेत्रफल पर धुरा में दरार आ गई है",
+    "धुरा-संयुक्त क्षति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Axle joint failure",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Clanking on engaging gear and poor power take-up point to axle-joint damage.",
+   "hi": "गियर लगाते समय खनक और शक्ति संचरण में कठिनाई धुरा-जोड़ क्षति दर्शाती है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Blowpipe function",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "The primary function of a blowpipe in Oxy acetylene welding is to:",
+   "hi": "ऑक्सी-एसिटिलीन वेल्डिंग में ब्लोपाइप का प्राथमिक कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "protect against flashback",
+    "carry gas from the regulator",
+    "control and mix oxygen and acetylene gases",
+    "regulate gas pressure"
+   ],
+   "hi": [
+    "फ्लैशबैक से सुरक्षा करना",
+    "रेगुलेटर से गैस ले जाना",
+    "ऑक्सीजन और एसीटिलीन गैसों को नियंत्रित करना और मिलाना",
+    "गैस के दबाव को नियंत्रित करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blowpipe function",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "The blowpipe controls and mixes oxygen and acetylene gases.",
+   "hi": "ब्लोपाइप ऑक्सीजन और एसिटिलीन गैसों को नियंत्रित करके मिलाता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Fitting piston rings",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following is NOT the correct statement when fitting rings in an internal combustion (IC) engine?",
+   "hi": "आंतरिक दहन (IC) इंजन में वलय फिट करते समय के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Cleaning the piston head sealing surface area thoroughly is not required.",
+    "This is vital for maintaining proper combustion pressure and preventing oil consumption issues.",
+    "Use of specialised tools to install the rings without twisting or damaging them is essential.",
+    "The most crucial precaution is to ensure proper ring gap and alignment by carefully checking the end gap of each ring."
+   ],
+   "hi": [
+    "पिस्टन हेड संवरण पृष्ठ क्षेत्र को पूरी तरह से साफ करना आवश्यक नहीं है।",
+    "यह उचित दहन दाब बनाए रखने और तेल खपत संबंधी समस्याओं को रोकने के लिए महत्वपूर्ण है।",
+    "वलय को मरोड़े बिना अथवा क्षति पहुंचाए बिना उन्हें संस्थापित करने के लिए विशेष औजारों का उपयोग आवश्यक है।",
+    "सबसे महत्वपूर्ण सावधानी यह है कि प्रत्येक वलय के अंतिम अंतराल की सावधानीपूर्वक जांच करके उचित वलय अंतराल और संरेखण सुनिश्चित किया जाए।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fitting piston rings",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Cleaning the piston head sealing surface thoroughly IS required, so statement A is the incorrect (NOT correct) statement; proper ring gap/alignment, cleanliness and specialised tools are all essential.",
+   "hi": "पिस्टन हेड की सीलिंग सतह को अच्छी तरह साफ करना आवश्यक है, इसलिए कथन A गलत (सही नहीं) है; उचित रिंग गैप/संरेखण, स्वच्छता और विशेष औजार सभी आवश्यक हैं।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Fuel spillage risk",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a major risk associated with fuel spillage?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प ईंधन रिसाव से संबंधित प्रमुख जोखिम है?"
+  },
+  "options": {
+   "en": [
+    "Fire hazards and environmental contamination",
+    "Better lubrication for workshop floors",
+    "Increased productivity",
+    "Reduced need for ventilation"
+   ],
+   "hi": [
+    "अग्नि का संकट और पर्यावरण प्रदूषण",
+    "कार्यशाला के फर्श के लिए उचित स्नेहन",
+    "उत्पादकता में वृद्धि",
+    "वेंटिलेशन की कम आवश्यकता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuel spillage risk",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Spilt fuel creates fire hazards and environmental contamination.",
+   "hi": "गिरा ईंधन आग का खतरा और पर्यावरण प्रदूषण पैदा करता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Connecting rod cap location",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following processes is carried out on connecting rods to locate the two halves relative to one another?",
+   "hi": "कनेक्टिंग रॉड्स पर दो हिस्सों को एक दूसरे के सापेक्ष स्थापित करने के लिए निम्नलिखित में से कौन-सी प्रक्रिया अपनाई जाती है?"
+  },
+  "options": {
+   "en": [
+    "Dimples are created on the surface",
+    "Taper threads are used",
+    "Mirror finishing is done by diamond turning machine",
+    "Serrations are used"
+   ],
+   "hi": [
+    "पृष्ठ पर डिम्पल बनाए जाते हैं",
+    "टैपर थ्रेड का उपयोग किया जाता है",
+    "डायमंड टर्निंग मशीन द्वारा मिरर फिनिशिंग की जाती है",
+    "सिरेशन का उपयोग किया जाता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Connecting rod cap location",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Serrations locate the two halves of a connecting rod relative to each other.",
+   "hi": "सिरेशन कनेक्टिंग रॉड के दो हिस्सों को एक-दूसरे के सापेक्ष स्थापित करते हैं।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Crank at dead centre",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "When the crank is at the dead centre, what will be the magnitude of bending moment and twisting moment at the crankshaft?",
+   "hi": "यदि क्रैंक निश्चाल्य स्थिति पर है, तो क्रैंकशाफ्ट पर बंकन आघूर्ण और व्यावर्ती आघूर्ण का परिमाण क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Bending moment on the shaft is maximum and the twisting moment is zero.",
+    "Both bending moment and the twisting moment are zero in the shaft",
+    "Bending moment on the shaft is minimum and the twisting moment is maximum.",
+    "Both bending moment and twisting moment on the shaft are maximum"
+   ],
+   "hi": [
+    "शाफ्ट पर बंकन आघूर्ण अधिकतम और व्यावर्ती आघूर्ण शून्य होता है।",
+    "शाफ्ट में बंकन आघूर्ण और व्यावर्ती आघूर्ण दोनों शून्य होते हैं।",
+    "शाफ्ट पर बंकन आघूर्ण न्यूनतम और व्यावर्ती आघूर्ण अधिकतम होता है।",
+    "शाफ्ट पर बंकन आघूर्ण और व्यावर्ती आघूर्ण दोनों अधिकतम होते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Crank at dead centre",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "At dead centre bending moment is maximum and twisting moment is zero.",
+   "hi": "निश्चाल्य स्थिति पर बंकन आघूर्ण अधिकतम और व्यावर्ती आघूर्ण शून्य होता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cam shape and timing",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following terms is associated with the cams that control the valves and directly influence the breathing process of the engine?",
+   "hi": "निम्नलिखित में से कौन-सा शब्द उन कैमों से जुड़ा है जो वाल्वों को नियंत्रित करते हैं और इंजन की श्वास प्रक्रिया को सीधे प्रभावित करते हैं?"
+  },
+  "options": {
+   "en": [
+    "Shape and timing of the cams",
+    "Speed of the cams",
+    "Material of construction of the cams",
+    "Location and length of the cams"
+   ],
+   "hi": [
+    "कैम का आकार और समय",
+    "कैम की चाल",
+    "कैम के निर्माण की सामग्री",
+    "कैम का स्थान और लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Cam shape and timing",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Cam shape and timing control valve opening and engine breathing.",
+   "hi": "कैम का आकार और टाइमिंग वाल्व खुलना और इंजन श्वास नियंत्रित करते हैं।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Oil filter location",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following locations is correct for installing the oil filter in the engine?",
+   "hi": "इंजन में तेल फ़िल्टर लगाने के लिए निम्नलिखित में से कौन-सा स्थान सही है?"
+  },
+  "options": {
+   "en": [
+    "After lines going to supply the oil to the bearing after coolers",
+    "In between coolers and the oil lines coming from sump",
+    "Downstream of coolers in order to filter if any solid part from coolers enters the oil lines",
+    "Up stream of coolers in order to filter if any solid part from coolers lives the oil lines"
+   ],
+   "hi": [
+    "कूलर के बाद बियरिंग को तेल की आपूर्ति करने वाली लाइनों के बाद",
+    "कूलर और संप से आने वाली तेल लाइनों के बीच",
+    "कूलर के डाउनस्ट्रीम में, जिससे कूलर से कोई ठोस हिस्सा तेल लाइनों में प्रवेश करता है तो उसे फ़िल्टर किया जा सके",
+    "कूलर के अपस्ट्रीम में, जिससे कूलर से कोई ठोस हिस्सा तेल लाइनों में प्रवेश करता है तो उसे फ़िल्टर किया जा सके"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Oil filter location",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "The filter is placed downstream of the cooler so cooler debris is filtered out.",
+   "hi": "फ़िल्टर कूलर के डाउनस्ट्रीम में लगाया जाता है ताकि कूलर का मलबा छन जाए।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "5S concept",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary goal of the 5S concept?",
+   "hi": "5S संकल्पना का प्राथमिक लक्ष्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To replace traditional safety measures",
+    "To increase the number of safety regulations",
+    "To improve workplace organisation and efficiency",
+    "To eliminate the need for maintenance"
+   ],
+   "hi": [
+    "पारंपरिक सुरक्षा उपायों को प्रतिस्थापित करना।",
+    "सुरक्षा विनियमों की संख्या बढ़ाना।",
+    "कार्यस्थल व्यवस्थापन और दक्षता में सुधार करना।",
+    "अनुरक्षण की आवश्यकता को समाप्त करना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "5S concept",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "5S improves workplace organisation and efficiency.",
+   "hi": "5S कार्यस्थल व्यवस्था और दक्षता में सुधार करता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Drawing sheet sizes",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the following designations of sheets with their respective trimmed sizes in length and breadth. Designation Trimmed Size A) A0 P) 297 × 420 B) A1 Q) 420 × 594 C) A2 R) 594 × 841 D) A3 S) 841 × 1189",
+   "hi": "चादरों के निम्नलिखित पदों का मिलान, उनके लम्बाई और चौड़ाई में समाकर्तित आकारों से कीजिए। पद समाकर्तित आकार A) A0 P) 297 × 420 B) A1 Q) 420 × 594 C) A2 R) 594 × 841 D) A3 S) 841 × 1189"
+  },
+  "options": {
+   "en": [
+    "A-S ; B-R ; C-Q ; D-P",
+    "A-Q ; B-R ; C-S ; D-P",
+    "A-S ; B-P ; C-Q ; D-R",
+    "A-P ; B-R ; C-Q ; D-S"
+   ],
+   "hi": [
+    "A-S ; B-R ; C-Q ; D-P",
+    "A-Q ; B-R ; C-S ; D-P",
+    "A-S ; B-P ; C-Q ; D-R",
+    "A-P ; B-R ; C-Q ; D-S"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet sizes",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "A0 = 841×1189, A1 = 594×841, A2 = 420×594, A3 = 297×420 mm.",
+   "hi": "A0 = 841×1189, A1 = 594×841, A2 = 420×594, A3 = 297×420 mm।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "O-ring seal damage",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "What happens if the O-ring seal is damaged?",
+   "hi": "यदि O-रिंग सील क्षतिग्रस्त हो जाए, तो क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "The wheel bearings may stop rotating.",
+    "The vehicle's suspension may fail.",
+    "The brake pedal may become harder to press.",
+    "Oil may seep into the brake drum, reducing braking efficiency."
+   ],
+   "hi": [
+    "व्हील बेयरिंग घूर्णन रोक सकते हैं।",
+    "वाहन का सस्पेंशन फेल हो सकता है।",
+    "ब्रेक पेडल को दबाना मुश्किल हो सकता है।",
+    "ब्रेक ड्रम में तेल रिस सकता है, जिससे ब्रेकन दक्षता कम हो सकती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "O-ring seal damage",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "A damaged O-ring lets oil seep into the brake drum, reducing braking efficiency.",
+   "hi": "क्षतिग्रस्त O-रिंग से तेल ब्रेक ड्रम में रिसता है, जिससे ब्रेक दक्षता घटती है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Combustion chamber",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "The space enclosed in the upper part of a cylinder, by the cylinder head and the piston top, during the combustion process is called:",
+   "hi": "दहन प्रक्रिया के दौरान सिलेंडर के ऊपरी हिस्से में सिलेंडर शीर्ष और पिस्टन टॉप द्वारा घेरे गए स्थान को __________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "combustion chamber",
+    "fuel digestion chamber",
+    "air suction zone",
+    "compression ratio"
+   ],
+   "hi": [
+    "दहन कक्ष",
+    "ईंधन पाचन कक्ष",
+    "वायु चूषण ज़ोन",
+    "संपीडन अनुपात"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Combustion chamber",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The space between cylinder head and piston top during combustion is the combustion chamber.",
+   "hi": "दहन के दौरान सिलेंडर शीर्ष और पिस्टन टॉप के बीच का स्थान दहन कक्ष है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Tyre tread",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "Why do cars have treaded tyres?",
+   "hi": "कारों में ट्रेडेड टायर क्यों होते हैं?"
+  },
+  "options": {
+   "en": [
+    "To increase friction and grip on the road",
+    "To reduce weight",
+    "To decrease friction",
+    "To increase speed"
+   ],
+   "hi": [
+    "सड़क पर घर्षण और पकड़ में वृद्धि के लिए",
+    "भार कम करने के लिए",
+    "घर्षण कम करने के लिए",
+    "चाल बढ़ाने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Tyre tread",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Tread increases friction and grip between tyre and road.",
+   "hi": "ट्रेड टायर और सड़क के बीच घर्षण और पकड़ बढ़ाता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Diesel engine component",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "Which of the following components is a part of a diesel engine only?",
+   "hi": "निम्नलिखित में से कौन-सा घटक केवल डीजल इंजन का हिस्सा है?"
+  },
+  "options": {
+   "en": [
+    "Spray nozzle",
+    "Fuel tank",
+    "Carburetor",
+    "Spark plug"
+   ],
+   "hi": [
+    "स्प्रे नोजल",
+    "ईंधन टैंक",
+    "कार्बुरेटर",
+    "स्पार्क प्लग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Diesel engine component",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "A spray nozzle (injector) belongs only to a diesel engine.",
+   "hi": "स्प्रे नोजल (इंजेक्टर) केवल डीजल इंजन का घटक है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Air brakes",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "Which of the following types of brakes can be used with drum, disc or a combination, with air pressure providing the power instead of hydraulic fluid?",
+   "hi": "निम्नलिखित में से किस प्रकार के ब्रेक का उपयोग ड्रम, डिस्क या संयोजन के साथ किया जा सकता है, जिसमें द्रवचालित तरल के स्थान पर वायु दाब, पावर प्रदान करता है?"
+  },
+  "options": {
+   "en": [
+    "Air brakes",
+    "Electric brakes",
+    "Pneumatic brakes",
+    "Magnetic brakes"
+   ],
+   "hi": [
+    "वायु ब्रेक",
+    "विद्युत ब्रेक",
+    "वातीय ब्रेक",
+    "चुंबकीय ब्रेक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Air brakes",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Air brakes use compressed air instead of hydraulic fluid and suit drum or disc brakes.",
+   "hi": "वायु ब्रेक द्रवचालित तरल के स्थान पर संपीडित वायु उपयोग करते हैं और ड्रम या डिस्क ब्रेक के साथ चलते हैं।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Bleeding fuel system",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "Which of the following indicates that the fuel system is free of air during bleeding?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प यह इंगित करता है कि ब्लीडिंग के दौरान ईंधन प्रणाली वायु मुक्त होती है?"
+  },
+  "options": {
+   "en": [
+    "Air bubbles stop escaping with fuel",
+    "Fuel stops flowing",
+    "Bleeding screw tightens automatically",
+    "Engine runs smoothly"
+   ],
+   "hi": [
+    "वायु के बुलबुले ईंधन के साथ निकलना बंद कर देते हैं",
+    "ईंधन का प्रवाह रुक जाता है",
+    "ब्लीडिंग स्क्रू स्वतः कस जाता है",
+    "इंजन सुचारू रूप से चलता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Bleeding fuel system",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "Bleeding is complete when air bubbles stop escaping with the fuel.",
+   "hi": "जब ईंधन के साथ वायु बुलबुले निकलना बंद हो जाएँ तो ब्लीडिंग पूर्ण होती है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Insert valve seats",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following types of seats is made of hardened alloys and pressed or shrunk into the cylinder head, often used in aluminium engines for better durability?",
+   "hi": "निम्नलिखित में से किस प्रकार की सीट कठोर मिश्र धातुओं से बनी होती है और सिलेंडर शीर्ष में दबाई या सिकोड़ी जाती है, जिसका उपयोग अक्सर बेहतर चिरस्थायित्व के लिए ऐलुमिनियम इंजन में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Integral valve seats",
+    "Ring valve seats",
+    "Butterfly valve seats",
+    "Insert valve seats"
+   ],
+   "hi": [
+    "इंटीग्रल वाल्व सीट",
+    "रिंग वाल्व सीट",
+    "बटरफ्लाई वाल्व सीट",
+    "इंसर्ट वाल्व सीट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Insert valve seats",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Insert valve seats are hardened alloy rings pressed or shrunk into the head.",
+   "hi": "इंसर्ट वाल्व सीट कठोर मिश्रधातु वलय हैं जो शीर्ष में दबाकर या सिकोड़कर लगाए जाते हैं।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ignition coil core",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "The core of the ignition coil of a spark ignition engine is made from which material?",
+   "hi": "स्फुलिंग प्रज्वलन इंजन के प्रज्वलन कॉइल का कोर किस पदार्थ से बना होता है?"
+  },
+  "options": {
+   "en": [
+    "Aluminium",
+    "Copper",
+    "Steel",
+    "Soft iron"
+   ],
+   "hi": [
+    "एल्युमिनियम",
+    "तांबा",
+    "इस्पात",
+    "मृदु लोहा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ignition coil core",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "The ignition coil core is made of soft iron.",
+   "hi": "प्रज्वलन कॉइल का कोर मृदु लोहे का बना होता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Bearing press fit",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following processes is used to fit a bearing into the connecting rod, allowing the gudgeon pin to provide the oscillating movement at the small end of the connecting rod?",
+   "hi": "संयोजी छड़ में बेयरिंग फिट करने के लिए निम्नलिखित में से कौन-सी प्रक्रिया प्रयुक्त की जाती है जिससे गजन पिन, संयोजी छड़ के लघु सिरे पर दोलायमान संचलन प्रदान कर सके?"
+  },
+  "options": {
+   "en": [
+    "Interference fit",
+    "Press fit",
+    "Autofrettage fit",
+    "Loose fit"
+   ],
+   "hi": [
+    "व्यतिकरण फिट",
+    "प्रेस फिट",
+    "ऑटोफ्रेटेज फिट",
+    "ढीला फिट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Bearing press fit",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The small-end bearing bush is press-fitted into the connecting rod.",
+   "hi": "छोटे सिरे की बेयरिंग बुश कनेक्टिंग रॉड में प्रेस-फिट की जाती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cushion spring",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "In contexts such as automotive clutches, the spring is used to absorb shock during engagement. It is often referred to as a:",
+   "hi": "ऑटोमोटिव क्लच जैसे संदर्भों में, स्प्रिंग का उपयोग संलग्नता के दौरान प्रघात को अवशोषित करने के लिए किया जाता है। इसे अधिकांशतः ________________ के रूप में संदर्भित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "leaf spring of circular shape",
+    "tensile spring in helical shape",
+    "cushion spring in flat shape",
+    "spiral spring of rectangular shape"
+   ],
+   "hi": [
+    "वृत्तीय आकृति की पत्ती स्प्रिंग",
+    "कुंडलिनी आकृति में तनन स्प्रिंग",
+    "सपाट आकृति में कुशन स्प्रिंग",
+    "आयताकार आकृति की सर्पिल स्प्रिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cushion spring",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Flat cushion springs in the clutch disc absorb engagement shock.",
+   "hi": "क्लच डिस्क में सपाट कुशन स्प्रिंग संलग्नता का झटका अवशोषित करते हैं।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Root gap",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "The distance between the parts to be joined in a weld is known as ______.",
+   "hi": "वेल्ड में जोड़े जाने वाले भागों के बीच की दूरी को क्या कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "reinforcement",
+    "root gap",
+    "leg length",
+    "fusion penetration"
+   ],
+   "hi": [
+    "प्रबलन",
+    "रूट गैप",
+    "भुजा की लंबाई",
+    "संगलन वेधन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Root gap",
+   "keyConcept": "Welding & Joining • Heat Engine",
+   "en": "The distance between parts to be welded is the root gap.",
+   "hi": "वेल्ड किए जाने वाले भागों के बीच की दूरी रूट गैप है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Positive castor",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "The angle formed by the backward tilt of the steering axis from vertical, when viewed from the side of the wheel is known as __________.",
+   "hi": "जब पहिये की साइड से देखा जाता है, तो ऊर्ध्वाधर से स्टीयरिंग अक्ष की पश्च नति द्वारा निर्मित कोण को ________________ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "positive castor",
+    "zero castor",
+    "positive camber",
+    "negative castor"
+   ],
+   "hi": [
+    "धनात्मक कैस्टर",
+    "शून्य कैस्टर",
+    "धनात्मक कैम्बर",
+    "ऋणात्मक कैस्टर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Positive castor",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Backward tilt of the steering axis from vertical, seen from the side, is positive castor.",
+   "hi": "पार्श्व से देखने पर ऊर्ध्वाधर से स्टीयरिंग अक्ष का पश्च झुकाव धनात्मक कैस्टर है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Steering system function",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "The function of a steering system is to convert the rotary movement of the steering wheel into:",
+   "hi": "स्टीयरिंग प्रणाली का कार्य, स्टीयरिंग चक्र की घूर्णी गति को _____________ में परिवर्तित करना है।"
+  },
+  "options": {
+   "en": [
+    "angular velocity of the front wheels",
+    "angular turn of the front wheels",
+    "linear motion of the front wheels",
+    "angular turns of the rear wheels"
+   ],
+   "hi": [
+    "आगे के पहियों की कोणीय वेग",
+    "आगे के पहियों की कोणीय मोड़",
+    "आगे के पहियों की रैखिक गति",
+    "पिछले पहियों की कोणीय मोड़"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Steering system function",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Steering converts steering-wheel rotation into angular turn of the front wheels.",
+   "hi": "स्टीयरिंग, स्टीयरिंग चक्र के घूर्णन को आगे के पहियों के कोणीय मोड़ में बदलता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Vernier caliper divisions",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "How many divisions are there on a vernier scale as used in a modern vernier caliper for metric measurement?",
+   "hi": "मीटरी मापन के लिए आधुनिक वर्नियर कैलिपर में प्रयुक्त वर्नियर स्केल पर कितने डिवीजन होते हैं?"
+  },
+  "options": {
+   "en": [
+    "50",
+    "25",
+    "75",
+    "100"
+   ],
+   "hi": [
+    "50",
+    "25",
+    "75",
+    "100"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Vernier caliper divisions",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A metric vernier caliper commonly has 50 divisions on the vernier scale.",
+   "hi": "मीटरी वर्नियर कैलिपर के वर्नियर स्केल पर सामान्यतः 50 डिवीजन होते हैं।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "NTC thermistor circuit",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "In a circuit with an NTC thermistor and a fixed resistor connected in series to a DC power supply, the output voltage is taken across the fixed resistor. What will happen to the output voltage if there is a rise in temperature?",
+   "hi": "DC विद्युत प्रदाय से श्रेणी क्रम में जुड़े NTC थर्मिस्टर और एक अपरिवर्ती प्रतिरोधक वाले परिपथ में आउटपुट वोल्टता अपरिवर्ती प्रतिरोधक के सिरों पर ली जाती है। ताप में वृद्धि होने पर आउटपुट वोल्टता पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The output voltage will increase.",
+    "The output voltage will remain constant.",
+    "The output voltage will fluctuate depending on the resistor value.",
+    "The output voltage will decrease."
+   ],
+   "hi": [
+    "आउटपुट वोल्टता बढ़ जाएगी।",
+    "आउटपुट वोल्टता नियत बनी रहेगी।",
+    "प्रतिरोधक मान के आधार पर आउटपुट वोल्टता में उतार-चढ़ाव होगा।",
+    "आउटपुट वोल्टता कम हो जाएगी।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "NTC thermistor circuit",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "On heating, the NTC resistance falls, circuit current rises, so the voltage across the fixed resistor (I × R) increases.",
+   "hi": "ताप बढ़ने पर NTC का प्रतिरोध घटता है, परिपथ धारा बढ़ती है, इसलिए अपरिवर्ती प्रतिरोधक के सिरों पर वोल्टता (I × R) बढ़ जाती है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Adjustable jack stand",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "In the given diagram of an adjustable jack stand, what is the name of the part marked as ‘X’?",
+   "hi": "एडजस्टेबल जैक स्टैंड के दिए गए आरेख में, ‘X’ के रूप में चिह्नित भाग का नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Ratchet teeth",
+    "Ratchet handle",
+    "Outlet valve",
+    "Saddle"
+   ],
+   "hi": [
+    "रैचेट दांत",
+    "रैचेट हैंडल",
+    "आउटलेट वाल्व",
+    "सैडल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Adjustable jack stand",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "The marked part X in the jack-stand diagram is the ratchet teeth.",
+   "hi": "जैक स्टैंड आरेख में चिह्नित भाग X रैचेट दांत है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/heat-engine_20250506_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/heat-engine_20250506_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/heat-engine_20250506_s1_q75.svg"
+ }
+]

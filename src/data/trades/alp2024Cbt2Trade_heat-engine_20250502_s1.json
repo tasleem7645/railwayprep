@@ -1,0 +1,2564 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Heat treatment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the advantage of giving heat treatment to a material?",
+   "hi": "किसी पदार्थ को ऊष्मा उपचार देने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "To decrease the melting point of the material",
+    "To increase the weight of the material",
+    "To change it from one element to another element",
+    "To make surgical knives of sharp edges"
+   ],
+   "hi": [
+    "पदार्थ के गलनांक को कम करने के लिए",
+    "पदार्थ का वजन बढ़ाने के लिए",
+    "इसे एक तत्व से दूसरे तत्व में बदलने के लिए",
+    "तीक्ष्ण किनारों वाले सर्जिकल चाकू बनाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Heat treatment",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Heat treatment hardens and toughens steel, so sharp-edged surgical knives can be made.",
+   "hi": "ऊष्मा उपचार से इस्पात कठोर और चीमड़ बनता है, जिससे तीक्ष्ण धार वाले सर्जिकल चाकू बनाए जा सकते हैं।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Drawing pins and clips",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "For what purpose are pins and clips used in engineering drawings?",
+   "hi": "इंजीनियरी ड्राइंग में पिन और क्लिप का उपयोग किस उद्देश्य के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To transfer dimensions and dividing lines into a number of equal parts",
+    "To draw horizontal lines, parallel lines and to guide/hold the set squares",
+    "To fasten the drawing sheet on to the drawing board firmly so that it does not shake",
+    "To support the drawing paper/tracing paper for making drawings"
+   ],
+   "hi": [
+    "विमाओं को स्थानांतरित करना और रेखाओं को बराबर भागों में बांटना",
+    "रेखाएँ, क्षैतिज समानांतर रेखाएँ खींचना और सेट स्क्वेयर का संचालन करना/पकड़ना",
+    "ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखना ताकि वह हिले-डुले नहीं",
+    "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Drawing pins and clips",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "Pins and clips hold the drawing sheet firmly on the board so it does not move.",
+   "hi": "पिन और क्लिप ड्राइंग शीट को बोर्ड पर मजबूती से स्थिर रखते हैं ताकि वह हिले नहीं।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Knife-edge file",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following files is used for filing narrow grooves and angles above 10°?",
+   "hi": "निम्न में से कौन-सी रेती, संकीर्ण खांचे और 10° से अधिक के कोण को रेतन करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Knife-edge file",
+    "Half round file",
+    "Square file",
+    "Triangular file"
+   ],
+   "hi": [
+    "क्षुर-धार रेती",
+    "अर्धगोल रेती",
+    "चौरस रेती",
+    "त्रिकोण-रेती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Knife-edge file",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A knife-edge file is used for narrow grooves and angles above 10°.",
+   "hi": "क्षुर-धार रेती संकीर्ण खाँचों और 10° से अधिक कोणों के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ackermann steering",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "How are the steering arms set to achieve the Ackerman angle?",
+   "hi": "एकरमैन कोण प्राप्त करने के लिए स्टीयरिंग आर्म्स को किस प्रकार सेट किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "At right angle to spindle body",
+    "Slanted away from vehicle centre",
+    "Slanted towards vehicle centre",
+    "Parallel to spindle body"
+   ],
+   "hi": [
+    "स्पिंडल बॉडी के समकोण पर",
+    "वाहन के केंद्र से दूर तिर्यक",
+    "वाहन के केंद्र की ओर तिर्यक",
+    "स्पिंडल बॉडी के समानांतर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ackermann steering",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Steering arms are slanted towards the vehicle centre to obtain the Ackermann angle.",
+   "hi": "एकरमैन कोण के लिए स्टीयरिंग आर्म वाहन के केंद्र की ओर तिर्यक रखे जाते हैं।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Lead-acid battery",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "In a charged lead-acid battery, what is the chemical composition of the active material of the positive plate, which converts to lead sulfate (PbSO₄) during discharge?",
+   "hi": "चार्ज की गई लेड-एसिड बैटरी में धनात्मक पट्टिका के सक्रिय पदार्थ का रासायनिक संघटन क्या है, जो विसर्जन के दौरान लेड सल्फेट (PbSO₄) में बदल जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphuric acid (H₂SO₄)",
+    "Lead (Pb)",
+    "Lead dioxide (PbO₂)",
+    "Lead sulfate (PbSO₄)"
+   ],
+   "hi": [
+    "सल्फ्यूरिक अम्ल (H₂SO₄)",
+    "लेड (Pb)",
+    "लेड डाइऑक्साइड (PbO₂)",
+    "लेड सल्फेट (PbSO₄)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid battery",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "The positive plate's active material in the charged state is lead dioxide (PbO₂); during discharge it converts to lead sulfate (PbSO₄).",
+   "hi": "चार्ज अवस्था में धनात्मक पट्टिका का सक्रिय पदार्थ लेड डाइऑक्साइड (PbO₂) होता है; विसर्जन के दौरान यह लेड सल्फेट (PbSO₄) में बदल जाता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Rivet material",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Rivets are typically made from what type of material?",
+   "hi": "रिवेट सामान्यतः किस प्रकार के पदार्थ से बनाए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Elastic materials",
+    "Brittle materials",
+    "Rigid materials",
+    "Ductile materials"
+   ],
+   "hi": [
+    "प्रत्यास्थ पदार्थ",
+    "भंगुर पदार्थ",
+    "दृढ़ पदार्थ",
+    "तन्य पदार्थ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Rivet material",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Rivets are made of ductile material so the head can be formed without cracking.",
+   "hi": "रिवेट तन्य पदार्थ से बनते हैं ताकि बिना दरार के उनका सिरा बनाया जा सके।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Jack",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "What is the use of a jack?",
+   "hi": "जैक का क्या उपयोग है?"
+  },
+  "options": {
+   "en": [
+    "To lift and support a vehicle during repairs",
+    "To provide additional braking power",
+    "To increase the vehicle's speed",
+    "To start the vehicle's engine"
+   ],
+   "hi": [
+    "मरम्मत के दौरान वाहन को उठाना और आलंब प्रदान करना",
+    "अतिरिक्त ब्रेक शक्ति प्रदान करना",
+    "वाहन की चाल बढ़ाना",
+    "वाहन का इंजन चालू करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Jack",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "A jack lifts and supports a vehicle during repair work.",
+   "hi": "जैक मरम्मत के दौरान वाहन को उठाता और सहारा देता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Hand drilling machine",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following hand-operated drilling machines is used for drilling small diameter holes up to 6 mm?",
+   "hi": "निम्नलिखित में से कौन-सी हस्त-चालित ड्रिलिंग मशीन 6 mm तक के छोटे व्यास के छिद्र ड्रिल करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Electric hand drill",
+    "Ratchet drilling machine",
+    "Breast drilling machine",
+    "Bevel gear type drilling machine"
+   ],
+   "hi": [
+    "इलेक्ट्रिक हैंड ड्रिल",
+    "रैचेट ड्रिलिंग मशीन",
+    "ब्रेस्ट ड्रिलिंग मशीन",
+    "बेवल गियर टाइप ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hand drilling machine",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "The bevel-gear hand drilling machine is used for small holes up to 6 mm.",
+   "hi": "बेवल गियर हस्त ड्रिलिंग मशीन 6 mm तक के छोटे छिद्रों के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Power failure",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is an important safety measure during a power failure?",
+   "hi": "विद्युत भंग होने के दौरान एक महत्वपूर्ण सुरक्षा उपाय निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Using candles for lighting",
+    "Continuing to use equipment without verifying power status",
+    "Ensuring all machines and electrical equipment are turned off",
+    "Ignoring alarm systems"
+   ],
+   "hi": [
+    "रोशनी के लिए मोमबत्तियों का उपयोग करना।",
+    "विद्युत की स्थिति की पुष्टि किए बिना उपकरणों का उपयोग जारी रखना।",
+    "सुनिश्चित करना कि सभी मशीनें और विद्युत उपकरण बंद हों।",
+    "अलार्म सिस्टम की उपेक्षा करना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Power failure",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "During power failure all machines and electrical equipment should be switched off.",
+   "hi": "विद्युत विफलता के दौरान सभी मशीनें और विद्युत उपकरण बंद कर देने चाहिए।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ohm's law",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "If the current flowing through a conductor is 5 A and the resistance of the conductor is 10 ohms, what will be the voltage across the conductor, according to Ohm's Law?",
+   "hi": "यदि किसी चालक में प्रवाहित धारा 5 A है तथा चालक का प्रतिरोध 10 ओम है, तो ओम के नियम के अनुसार चालक में वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ],
+   "hi": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "V = IR = 5 × 10 = 50 V.",
+   "hi": "V = IR = 5 × 10 = 50 V होता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "F-head combustion chamber",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "In an F-shaped combustion chamber, which of the following parts is generally NOT located on the extended side of the combustion chamber in a petrol engine?",
+   "hi": "F-आकार के दहन कक्ष में, पेट्रोल इंजन में निम्नलिखित में से कौन-सा भाग सामान्यतः दहन कक्ष के विस्तारित भाग/पार्श्व पर स्थित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Inlet valve",
+    "Spark plug",
+    "Outlet valve",
+    "Camshaft"
+   ],
+   "hi": [
+    "अंतर्गम वाल्व",
+    "स्फुलिंग प्लग",
+    "निर्गम वाल्व",
+    "कैमशाफ्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "F-head combustion chamber",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "In an F-head chamber the camshaft is not on the extended side of the chamber.",
+   "hi": "F-शीर्ष कक्ष में कैमशाफ्ट कक्ष के विस्तारित पार्श्व पर नहीं होता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "CO₂ welding",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following materials CANNOT be welded using the CO₂ welding process?",
+   "hi": "निम्नलिखित में से किसे, CO₂ वेल्डिंग प्रक्रिया का उपयोग करके वेल्ड नहीं किया जा सकता?"
+  },
+  "options": {
+   "en": [
+    "Aluminium",
+    "Carbon steel",
+    "Magnesium",
+    "Stainless steel"
+   ],
+   "hi": [
+    "एल्यूमीनियम",
+    "कार्बन स्टील",
+    "मैग्नीशियम",
+    "स्टेनलेस स्टील"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "CO₂ welding",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Magnesium cannot be welded by the CO₂ welding process.",
+   "hi": "मैग्नीशियम को CO₂ वेल्डिंग प्रक्रिया से वेल्ड नहीं किया जा सकता।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "I-head combustion chamber",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following is NOT the correct characteristic of an I-head combustion chamber used in a petrol engine?",
+   "hi": "पेट्रोल इंजन में उपयोग किए जाने वाले I-शीर्ष दहन कक्ष की निम्नलिखित में से कौन-सी विशेषता सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "I-head has higher surface to volume ratio and therefore there is a high amount of heat loss.",
+    "I-head is superior to an L-head engine at high compression ratios.",
+    "I-head has a higher volumetric efficiency from larger valves or valve lifts.",
+    "I-head has less flame travel length and hence there is a greater freedom from knock."
+   ],
+   "hi": [
+    "I-शीर्ष में सतह से आयतन अनुपात अधिक होता है और इसलिए ऊष्मा का नुकसान अधिक होता है।",
+    "I-शीर्ष उच्च संपीडन अनुपात पर L-शीर्ष इंजन से बेहतर है।",
+    "I-शीर्ष में बड़े वाल्व या वाल्व उत्थान से उच्च आयतनिक दक्षता होती है।",
+    "I-शीर्ष में ज्वाला प्रसरण की लंबाई कम होती है और इसलिए आघात से अधिक स्वतंत्रता होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "I-head combustion chamber",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "An I-head has a compact chamber with a low surface-to-volume ratio, so high heat loss is not its characteristic.",
+   "hi": "I-शीर्ष का कक्ष संहत होता है और सतह-आयतन अनुपात कम होता है, इसलिए अधिक ऊष्मा हानि इसकी विशेषता नहीं है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Neutral gear",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "When the engine is running and the clutch is engaged, the clutch shaft gear drives the lay shaft drive gear so the lay shaft rotates, but the main shaft remains stationary as no main-shaft gear is engaged with the lay shaft gears. Which gear condition is this?",
+   "hi": "जब इंजन चल रहा हो और क्लच संलग्न हो, क्लच शाफ्ट गियर ले शाफ्ट के ड्राइव गियर को चलाता है जिससे ले शाफ्ट घूमता है, परंतु मुख्य शाफ्ट स्थिर रहता है क्योंकि मुख्य शाफ्ट का कोई गियर ले शाफ्ट गियरों से संलग्न नहीं होता। यह किस गियर स्थिति को दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Top gear",
+    "First gear",
+    "Neutral gear",
+    "Reverse gear"
+   ],
+   "hi": [
+    "टॉप गियर",
+    "पहला गियर",
+    "न्यूट्रल गियर",
+    "रिवर्स गियर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Neutral gear",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "In neutral the lay shaft rotates but no main-shaft gear is engaged, so the main shaft stays stationary.",
+   "hi": "न्यूट्रल में ले शाफ्ट घूमता है परंतु मुख्य शाफ्ट का कोई गियर संलग्न नहीं होता, इसलिए मुख्य शाफ्ट स्थिर रहता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Oxy-acetylene welding",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Oxidation in oxy-acetylene welding can lead to _____.",
+   "hi": "ऑक्सी-ऐसीटिलीन वेल्डिंग में ऑक्सीकरण के कारण, निम्नलिखित में से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "improved ductility",
+    "better weld appearance",
+    "porosity and oxide defects",
+    "increased strength"
+   ],
+   "hi": [
+    "तन्यता में सुधार",
+    "वेल्ड की बेहतर दिखावट",
+    "सरंध्रता और ऑक्साइड संबंधी दोष",
+    "सामर्थ्य में वृद्धि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Oxy-acetylene welding",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Oxidation in oxy-acetylene welding causes porosity and oxide defects.",
+   "hi": "ऑक्सी-ऐसीटिलीन वेल्डिंग में ऑक्सीकरण से सरंध्रता और ऑक्साइड दोष उत्पन्न होते हैं।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Tandem master cylinder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "The tandem master cylinder is also known as _______________.",
+   "hi": "अनुबद्ध मास्टर सिलिंडर को _______________ के नाम से भी जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "a dual-line brake",
+    "an electric brake",
+    "a manual brake",
+    "a single-line brake"
+   ],
+   "hi": [
+    "द्वि-लाइन ब्रेक",
+    "विद्युत ब्रेक",
+    "मैनुअल ब्रेक",
+    "एकल-लाइन ब्रेक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Tandem master cylinder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "A tandem master cylinder feeds two separate circuits, hence it is a dual-line brake.",
+   "hi": "अनुबद्ध मास्टर सिलिंडर दो अलग परिपथों को आपूर्ति करता है, इसलिए यह द्वि-लाइन ब्रेक है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "MOSFET",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "What is a key advantage of using MOSFETs in electronic circuits compared to other types of transistors?",
+   "hi": "इलेक्ट्रॉनिक परिपथों में, अन्य प्रकार के ट्रांजिस्टरों की तुलना में MOSFETs के उपयोग का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "High frequency response",
+    "High input impedance and low power consumption",
+    "Ability to handle higher voltages and currents than BJTs",
+    "Ability to amplify both AC and DC signals"
+   ],
+   "hi": [
+    "उच्च आवृत्ति अनुक्रिया।",
+    "उच्च इनपुट प्रतिबाधा और निम्न शक्ति-उपभोग।",
+    "BJT की तुलना में उच्च वोल्टता और धाराओं को संभालने की क्षमता।",
+    "AC और DC दोनों सिग्नल के प्रवर्धन की क्षमता।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MOSFET",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "MOSFETs have very high input impedance and low power consumption.",
+   "hi": "MOSFET की इनपुट प्रतिबाधा बहुत अधिक और शक्ति उपभोग कम होता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A circular hole of radius 3 cm is cut from a rectangular sheet of dimensions 12 cm × 10 cm. Find the remaining area. (Take π = 3.14)",
+   "hi": "12 cm × 10 cm विमाओं वाली एक आयताकार शीट में से 3 cm त्रिज्या का एक वृत्तीय छिद्र काटा जाता है। शेष क्षेत्रफल ज्ञात कीजिए। (π = 3.14 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ],
+   "hi": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Area",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Remaining area = 120 − 3.14 × 3² = 120 − 28.26 = 91.74 cm².",
+   "hi": "शेष क्षेत्रफल = 120 − 3.14 × 3² = 120 − 28.26 = 91.74 cm² है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Valve tip",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "What is the correct name of the top portion of the valve that interacts with the camshaft during operation of the engine?",
+   "hi": "इंजन के प्रचालन के दौरान कैमशाफ्ट के साथ अन्योन्यक्रिया करने वाले वाल्व के शीर्ष भाग का सही नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Tip",
+    "Puppet",
+    "Mushroom",
+    "Butterfly"
+   ],
+   "hi": [
+    "टिप",
+    "पॉपेट",
+    "मशरूम",
+    "बटरफ्लाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Valve tip",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The top end of the valve stem that meets the cam mechanism is called the tip.",
+   "hi": "वाल्व स्टेम का ऊपरी सिरा, जो कैम तंत्र से मिलता है, टिप कहलाता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Electrical injury",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for electrical injuries when a person comes in contact with electrical equipment?",
+   "hi": "जब कोई व्यक्ति विद्युत उपकरणों के संपर्क में आता है तो विद्युत अभिघात का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Electrical equipment is not properly grounded.",
+    "Current flows through the body causing harm.",
+    "Devices are used for too long.",
+    "Electrical devices are too powerful."
+   ],
+   "hi": [
+    "विद्युत उपकरण उचित रूप से भू-सम्पर्कित नहीं होते हैं।",
+    "धारा, शरीर से प्रवाहित होती है जिससे क्षति होती है।",
+    "उपकरणों का उपयोग बहुत लंबे समय तक किया जाता है।",
+    "विद्युत उपकरण बहुत शक्तिशाली होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electrical injury",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Electric current flowing through the body is the direct cause of electrical injury.",
+   "hi": "शरीर से प्रवाहित विद्युत धारा ही विद्युत अभिघात का प्रत्यक्ष कारण है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Vacuum booster",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "When does a vacuum booster create a vacuum?",
+   "hi": "निर्वात अभिवर्धक, निर्वात कब बनाता है?"
+  },
+  "options": {
+   "en": [
+    "When the engine is off, and brake is applied",
+    "When the engine is running, and the brake is not applied",
+    "When the fuel level is low",
+    "When the brake is applied"
+   ],
+   "hi": [
+    "जब इंजन बंद हो और ब्रेक लगाया जाए",
+    "जब इंजन चल रहा हो और ब्रेक न लगाया जाए",
+    "जब ईंधन का स्तर निम्न हो",
+    "जब ब्रेक लगाया जाए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vacuum booster",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Vacuum is created when the engine runs and the brake is not applied.",
+   "hi": "जब इंजन चल रहा हो और ब्रेक न लगाया गया हो, तब निर्वात बनता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Carburetor",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "What is the main purpose of a carburetor in a gasoline engine?",
+   "hi": "गैसोलीन इंजन में कार्बुरेटर का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Storing fuel for the engine",
+    "Atomising and vaporising",
+    "Igniting the fuel-air mixture",
+    "Cooling the engine"
+   ],
+   "hi": [
+    "इंजन के लिए ईंधन का भंडारण करना",
+    "कणन और वाष्पीकरण करना",
+    "ईंधन-वायु मिश्रण को प्रज्वलित करना",
+    "इंजन को शीतलित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Carburetor",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "A carburetor atomises and vaporises fuel and mixes it with air.",
+   "hi": "कार्बुरेटर ईंधन का कणन और वाष्पीकरण करके उसे वायु में मिलाता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Piston ring",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "A type of internal spring force expands a piston ring based on the design and properties of the material used. It is determined by ______.",
+   "hi": "एक प्रकार का आंतरिक स्प्रिंग बल, जो प्रयुक्त सामग्री के डिजाइन और गुणों पर आधारित पिस्टन वलय को विस्तारित करता है, ______ द्वारा निर्धारित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "forced piston ring gap",
+    "compressed spring ring gap",
+    "compressed ring gap",
+    "free piston ring gap"
+   ],
+   "hi": [
+    "प्रणोदित पिस्टन वलय अंतराल",
+    "संपीडित स्प्रिंग वलय अंतराल",
+    "संपीडित वलय अंतराल",
+    "मुक्त पिस्टन वलय अंतराल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Piston ring",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The free piston ring gap determines the ring's internal spring force.",
+   "hi": "मुक्त पिस्टन वलय अंतराल वलय के आंतरिक स्प्रिंग बल को निर्धारित करता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Evacuation plan",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the purpose of an emergency evacuation plan?",
+   "hi": "आपातकालीन निकासी योजना का क्या उद्देश्य है?"
+  },
+  "options": {
+   "en": [
+    "To ensure safe and orderly evacuation during emergencies",
+    "To avoid safety drills",
+    "To increase productivity",
+    "To allow workers to leave early"
+   ],
+   "hi": [
+    "आपातकालीन स्थिति के दौरान सुरक्षित और व्यवस्थित निकासी सुनिश्चित करना",
+    "सुरक्षा अभ्यासों की उपेक्षा करना",
+    "उत्पादकता में वृद्धि करना",
+    "श्रमिकों को जल्दी जाने की सुविधा प्रदान करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Evacuation plan",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "An evacuation plan ensures safe and orderly exit during emergencies.",
+   "hi": "निकासी योजना आपात स्थिति में सुरक्षित और व्यवस्थित निकासी सुनिश्चित करती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Cylinder liner",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "In which part of the IC engine are the cylinder liners fitted?",
+   "hi": "IC इंजन के किस भाग में सिलेंडर आस्तरक लगे होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Piston",
+    "Cylinder head",
+    "Cylinder block",
+    "Crankcase"
+   ],
+   "hi": [
+    "पिस्टन",
+    "सिलेंडर हेड",
+    "सिलेंडर ब्लॉक",
+    "क्रैंककेस"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cylinder liner",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Cylinder liners are fitted in the cylinder block.",
+   "hi": "सिलिंडर आस्तरक सिलिंडर ब्लॉक में लगे होते हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Non-functional dimensions are _______________.",
+   "hi": "गैर-कार्यात्मक विमाएं _______________ होती हैं।"
+  },
+  "options": {
+   "en": [
+    "not essential for the function of the space or component",
+    "essential for the function of the space or component",
+    "derived from the values of the related features of a drawing",
+    "directly derived from the values given on a drawing"
+   ],
+   "hi": [
+    "स्थान या घटक के कार्य के लिए आवश्यक नहीं",
+    "स्थान या घटक के कार्य के लिए आवश्यक",
+    "ड्राइंग की संबंधित विशेषताओं के मानों से व्युत्पन्न",
+    "सीधे ड्राइंग पर दिए गए मानों से व्युत्पन्न"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "Non-functional dimensions are not essential for the function of the component.",
+   "hi": "गैर-कार्यात्मक विमाएँ घटक के कार्य के लिए आवश्यक नहीं होती हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Compression ratio",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "What is the limiting value of compression ratio on which usually a petrol engine works?",
+   "hi": "संपीडन अनुपात का वह सीमांत मान क्या है जिस पर सामान्यतः पेट्रोल इंजन कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Compression ratio = 6",
+    "Compression ratio = 8",
+    "Compression ratio = 22",
+    "Compression ratio = 14"
+   ],
+   "hi": [
+    "संपीडन अनुपात = 6",
+    "संपीडन अनुपात = 8",
+    "संपीडन अनुपात = 22",
+    "संपीडन अनुपात = 14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compression ratio",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "A petrol engine normally works up to a limiting compression ratio of about 8 in this classification.",
+   "hi": "इस वर्गीकरण में पेट्रोल इंजन सामान्यतः लगभग 8 के सीमांत संपीडन अनुपात तक कार्य करता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Workplace safety body",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following organisations is responsible for enforcing workplace safety regulations in India?",
+   "hi": "भारत में कार्यस्थल सुरक्षा विनियमों को लागू करने के लिए निम्नलिखित में से कौन-सा संगठन उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "World Health Organization (WHO)",
+    "Food and Drug Administration (FDA)",
+    "Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "hi": [
+    "विश्व स्वास्थ्य संगठन (WHO)",
+    "खाद्य एवं औषधि प्रशासन (FDA)",
+    "महानिदेशालय, फैक्टरी सलाह सेवा और श्रम संस्थान (DGFASLI)",
+    "पर्यावरण संरक्षण एजेंसी (EPA)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Workplace safety body",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "DGFASLI is responsible for factory safety advice and enforcement support in India.",
+   "hi": "भारत में DGFASLI फैक्टरी सुरक्षा सलाह और प्रवर्तन सहायता के लिए उत्तरदायी है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Safety procedures",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important for every person to follow safety procedures in the workplace?",
+   "hi": "कार्यस्थल में सुरक्षा प्रक्रियाओं का पालन करना प्रत्येक व्यक्ति के लिए क्यों महत्वपूर्ण होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase overall production efficiency",
+    "To minimise risks and avoid accidents",
+    "To reduce operational costs significantly",
+    "To limit the need for frequent supervision"
+   ],
+   "hi": [
+    "समग्र उत्पादन दक्षता वृद्धि के लिए",
+    "जोखिमों को कम करने और दुर्घटनाओं से बचने के लिए",
+    "परिचालन लागत को सार्थक रूप से कम करने के लिए",
+    "लगातार पर्यवेक्षण की आवश्यकता को सीमित करने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Safety procedures",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Following safety procedures minimises risks and prevents accidents.",
+   "hi": "सुरक्षा प्रक्रियाओं के पालन से जोखिम कम होते हैं और दुर्घटनाएँ टलती हैं।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Specific gravity",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The unit for specific gravity is _____.",
+   "hi": "विशिष्ट गुरुत्व का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "no unit (dimensionless)"
+   ],
+   "hi": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "कोई मात्रक नहीं है (विमाहीन)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Specific gravity",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Specific gravity is a ratio of densities, so it has no unit.",
+   "hi": "विशिष्ट गुरुत्व घनत्वों का अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Equilateral triangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Arrange the following steps in the correct order to draw an equilateral triangle with each side of 35 mm. 1. Join CA and CB. 2. Draw a line and mark AB = 35 mm as the side of the triangle. 3. With radius AB and centres A and B, draw arcs cutting at C. 4. ABC is the required triangle.",
+   "hi": "35 mm की प्रत्येक भुजा वाला समबाहु त्रिभुज बनाने के लिए चरणों को सही क्रम में व्यवस्थित कीजिए। 1. CA और CB को मिलाइए। 2. एक रेखा खींचिए और त्रिभुज की भुजा के रूप में AB = 35 mm चिह्नित कीजिए। 3. AB त्रिज्या तथा A और B केंद्रों से चाप बनाइए जो C पर काटें। 4. ABC अभीष्ट त्रिभुज है।"
+  },
+  "options": {
+   "en": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ],
+   "hi": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equilateral triangle",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "Draw AB, strike arcs from A and B to meet at C, then join CA and CB.",
+   "hi": "AB खींचकर A और B से चाप लगाकर C प्राप्त करें, फिर CA और CB मिलाएँ।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Oil filter change",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "What will happen if the new oil filter is not soaked in oil before installing it when changing the engine oil?",
+   "hi": "इंजन तेल बदलते समय यदि नए तेल फिल्टर को लगाने से पहले तेल में न भिगोया जाए तो क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Filter clogs",
+    "Engine overheats",
+    "Engine noise increases",
+    "Oil level drops"
+   ],
+   "hi": [
+    "फ़िल्टर अवरोधित हो जाएगा",
+    "इंजन अतितप्त हो जाएगा",
+    "इंजन का शोर बढ़ जाएगा",
+    "ऑयल का स्तर गिर जाएगा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Oil filter change",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "If the new filter is not pre-filled with oil, the oil level drops after starting.",
+   "hi": "यदि नए फिल्टर में पहले तेल न भरा जाए तो चालू करने के बाद तेल स्तर गिर जाता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Piston ring end gap",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following instruments is used for the measurement of piston ring end gap in the cylinder?",
+   "hi": "सिलेंडर में पिस्टन वलय अंतिम अंतराल की माप के लिए निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Micrometer",
+    "Vernier caliper",
+    "Dial gauge",
+    "Feeler gauge"
+   ],
+   "hi": [
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल गेज",
+    "फीलर गेज"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Piston ring end gap",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "A feeler gauge measures the piston ring end gap in the cylinder.",
+   "hi": "फीलर गेज सिलिंडर में पिस्टन वलय का अंतिम अंतराल मापता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Brazing",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "After brazing, hammering the joint serves to _________.",
+   "hi": "ब्रेजन के बाद, जोड़ पर घन ताड़न से _________।"
+  },
+  "options": {
+   "en": [
+    "reduce the melting point",
+    "increase the strength",
+    "check for leakages and remove flux",
+    "improve the appearance"
+   ],
+   "hi": [
+    "गलनांक में कमी होती है",
+    "सामर्थ्य में वृद्धि होती है",
+    "रिसाव की जाँच होती है और फ्लक्स को हटाया जाता है",
+    "दिखावट में सुधार होता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Brazing",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Hammering after brazing helps check leakage and remove flux.",
+   "hi": "ब्रेजन के बाद घन ताड़न से रिसाव की जाँच और फ्लक्स हटाने में सहायता मिलती है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Pin vice",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following vices consists of a handle and a small collet chuck at one end?",
+   "hi": "निम्नलिखित में से किस वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है?"
+  },
+  "options": {
+   "en": [
+    "Hand vice",
+    "Pin vice",
+    "Pipe vice",
+    "Toolmaker's vice"
+   ],
+   "hi": [
+    "हैंड वाइस",
+    "पिन वाइस",
+    "पाइप वाइस",
+    "टूलमेकर का वाइस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pin vice",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A pin vice has a handle and a small collet chuck at one end.",
+   "hi": "पिन वाइस में हैंडल और एक सिरे पर छोटा कॉलेट चक होता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Engine valves",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following statements is correct about engine valves?",
+   "hi": "इंजन वाल्व के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The camshaft and its associated parts control the flame of sparks during ignition of the engine.",
+    "The valve's head is perfectly positioned at a 30–45 degree angle that ideally fits with the valve seat, creating a firm seal.",
+    "Valves with their conical shapes control the flow of the entry of gases into an engine.",
+    "Poppet or mushroom valves are commonly found in two stroke engines for their remarkable features."
+   ],
+   "hi": [
+    "कैमशाफ्ट और उसके संबंधित भाग इंजन के प्रज्वलन के दौरान चिंगारी की ज्वाला को नियंत्रित करते हैं।",
+    "वाल्व का सिर 30-45 डिग्री के कोण पर पूरी तरह से स्थित होता है जो वाल्व सीट के साथ आदर्श रूप से फिट बैठता है, जिससे एक मजबूत सील बनती है।",
+    "शंक्वाकार आकार वाले वाल्व इंजन में गैसों के प्रवेश के प्रवाह को नियंत्रित करते हैं।",
+    "पॉपेट या मशरूम वाल्व सामान्यतः अपनी उल्लेखनीय विशेषताओं के कारण दो स्ट्रोक इंजन में पाए जाते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Engine valves",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The valve head face at 30–45° seats firmly on the valve seat to form a seal.",
+   "hi": "30–45° कोण वाला वाल्व सिर वाल्व सीट पर मजबूती से बैठकर सील बनाता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Instrument box",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A drawing instrument box is used to carry all ______________ instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स का उपयोग सभी ______________ उपकरणों को ले जाने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "drawing",
+    "screening",
+    "drilling",
+    "casting"
+   ],
+   "hi": [
+    "ड्राइंग",
+    "स्क्रीनिंग",
+    "ड्रिलिंग",
+    "कास्टिंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Instrument box",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "A drawing instrument box carries drawing instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स में ड्राइंग उपकरण रखे जाते हैं।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Wheel cylinder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "What is the main difference between a double piston with step bore and a double piston with straight bore wheel cylinder?",
+   "hi": "स्टेप बोर वाले डबल पिस्टन और स्ट्रेट बोर व्हील सिलिंडर वाले डबल पिस्टन के बीच मुख्य अंतर क्या है?"
+  },
+  "options": {
+   "en": [
+    "The step bore has pistons with different diameters.",
+    "The step bore operates without hydraulic pressure.",
+    "The step bore does not use brake shoes.",
+    "The step bore uses a single piston."
+   ],
+   "hi": [
+    "स्टेप बोर में पिस्टनों के व्यास अलग-अलग होते हैं।",
+    "स्टेप बोर हाइड्रोलिक दाब के बिना प्रचालित होता है।",
+    "स्टेप बोर में ब्रेक शू का उपयोग नहीं किया जाता है।",
+    "स्टेप बोर में एकल पिस्टन का उपयोग किया जाता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Wheel cylinder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "In a step-bore wheel cylinder the two pistons have different diameters.",
+   "hi": "स्टेप बोर व्हील सिलिंडर में दोनों पिस्टनों के व्यास अलग-अलग होते हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Dial test indicator",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following instruments works on the principle of the magnification of the small movement of the plunger or stylus that is converted into a rotary motion of the pointer on a circular scale?",
+   "hi": "निम्नलिखित में से कौन-सा मापयंत्र, प्लंजर या कंटिका के छोटे संचलन के आवर्धन के सिद्धांत पर कार्य करता है, जिसे वृत्ताकार पैमाने पर संकेतक की घूर्णी गति में परिवर्तित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pressure gauge",
+    "Micrometer",
+    "Vernier caliper",
+    "Dial test indicator"
+   ],
+   "hi": [
+    "दाब प्रमापी",
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल टेस्ट इंडिकेटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Dial test indicator",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A dial test indicator magnifies small plunger movement into pointer rotation.",
+   "hi": "डायल टेस्ट इंडिकेटर प्लंजर की छोटी गति को आवर्धित करके संकेतक को घुमाता है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Resistance welding",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "In what kind of applications are spot, seam, and projection welding frequently used?",
+   "hi": "बिंदु, सीवन और उभार वेल्डिंग का उपयोग प्रायः किस प्रकार के अनुप्रयोगों में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Joining thick steel plates",
+    "Welding dissimilar metals",
+    "Joining thin sheets in the manufacturing of vehicles and machinery",
+    "Creating intricate metal sculptures"
+   ],
+   "hi": [
+    "मोटी स्टील प्लेटों को जोड़ना",
+    "असमरूप धातुओं को वेल्डिंग करना",
+    "वाहनों और मशीनरी के विनिर्माण में पतली शीटों को जोड़ना",
+    "धातु की जटिल मूर्तियाँ बनाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Resistance welding",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Spot, seam and projection welding join thin sheets in vehicle and machinery manufacture.",
+   "hi": "बिंदु, सीवन और उभार वेल्डिंग वाहनों व मशीनरी में पतली शीटें जोड़ती हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Series-parallel resistors",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "A circuit consists of three resistors; 15 ohms, 10 ohms, and 20 ohms. The 15-ohm resistor is in series with the parallel combination of the 10-ohm and 20-ohm resistors. If a 24 V battery is applied across the circuit, what is the total current flowing through the circuit?",
+   "hi": "किसी परिपथ में तीन प्रतिरोधक हैं, जो 15 ओम, 10 ओम और 20 ओम के हैं। 10-ओम और 20-ओम के प्रतिरोधकों के समांतर क्रम संयोजन के साथ 15-ओम का प्रतिरोधक श्रेणीक्रम में है। यदि परिपथ में 24 V की बैटरी लगाई जाती है, तो परिपथ से प्रवाहित होने वाली कुल धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ],
+   "hi": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series-parallel resistors",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Parallel resistance = (10×20)/30 = 6.67 Ω; total ≈ 21.67 Ω, so I = 24/21.67 ≈ 1.1 A.",
+   "hi": "समांतर प्रतिरोध = (10×20)/30 = 6.67 Ω; कुल ≈ 21.67 Ω, अतः I = 24/21.67 ≈ 1.1 A है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Clutch release bearing",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "A vital component of a car's clutch system positioned on the clutch housing, which slides along a hollow shaft and moves through the clutch fork aided by hydraulic or cable pressure, is known as:",
+   "hi": "कार की क्लच प्रणाली का महत्वपूर्ण घटक क्लच हाउसिंग पर स्थित होता है, जो एक खोखली शाफ्ट के अनुदिश स्लाइड करता है और द्रवचालित या केबल दाब की सहायता से क्लच फोर्क के माध्यम से गति करता है, उसे _____________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "cushion spring",
+    "clutch release bearing",
+    "lever",
+    "fork arm"
+   ],
+   "hi": [
+    "कुशन स्प्रिंग",
+    "क्लच रिलीज बियरिंग",
+    "लीवर",
+    "फोर्क आर्म"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clutch release bearing",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The clutch release bearing slides on the hollow shaft and is moved by the clutch fork.",
+   "hi": "क्लच रिलीज बियरिंग खोखले शाफ्ट पर स्लाइड करता है और क्लच फोर्क से गति करता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Solid lubricant",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following type of lubricants are used as solid particles?",
+   "hi": "निम्नलिखित में से किस प्रकार के स्नेहक का उपयोग ठोस कणों के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Solid wax",
+    "Grease",
+    "Graphite",
+    "Silica"
+   ],
+   "hi": [
+    "ठोस मोम",
+    "ग्रीस",
+    "ग्रेफाइट",
+    "सिलिका"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solid lubricant",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "Graphite is used as a solid-particle lubricant.",
+   "hi": "ग्रेफाइट ठोस कण स्नेहक के रूप में उपयोग होता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Micrometer adjustment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following steps is INCORRECT for micrometer adjustment?",
+   "hi": "माइक्रोमीटर समायोजन के लिए निम्नलिखित में से कौन-सा चरण गलत है?"
+  },
+  "options": {
+   "en": [
+    "Insert the large end of wrench in the hole on the external cylinder.",
+    "Use the wrench to rotate the cylinder until zero is aligned.",
+    "Find set screw and loosen it.",
+    "Open the micrometer using friction stop."
+   ],
+   "hi": [
+    "बाहरी सिलेंडर के छेद में रिंच का बड़ा सिरा डालें।",
+    "सिलेंडर को घुमाने के लिए रिंच का उपयोग जब तक करें जब तक कि शून्य संरेखित न हो जाए।",
+    "सेट स्क्रू ढूंढें और उसे ढीला करें।",
+    "फ्रिक्शन स्टॉप का उपयोग करके माइक्रोमीटर खोलें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Micrometer adjustment",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Opening the micrometer using the friction stop is not a correct adjustment step.",
+   "hi": "फ्रिक्शन स्टॉप से माइक्रोमीटर खोलना समायोजन का सही चरण नहीं है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Diesel cycle",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "In a diesel engine, heat is supplied at which of the following thermodynamic processes?",
+   "hi": "डीजल इंजन में, ऊष्मा की आपूर्ति निम्नलिखित में से किस ऊष्मागतिक प्रक्रम में की जाती है?"
+  },
+  "options": {
+   "en": [
+    "At constant pressure process",
+    "At constant volume process",
+    "At constant temperature process",
+    "At adiabatic compression process"
+   ],
+   "hi": [
+    "स्थिर दाब प्रक्रम में",
+    "स्थिर आयतन प्रक्रम में",
+    "स्थिर ताप प्रक्रम में",
+    "रुद्धोष्म संपीडन प्रक्रम में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Diesel cycle",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "In the Diesel cycle heat is supplied at constant pressure.",
+   "hi": "डीजल चक्र में ऊष्मा स्थिर दाब पर दी जाती है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Sheet size selection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When selecting a sheet size for an original drawing, what should be the primary consideration?",
+   "hi": "किसी मूल ड्राइंग के लिए शीट का आकार चुनते समय, मुख्य रूप से किस पर विचार किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "The standard size of the drawing office.",
+    "The clarity and resolution required.",
+    "The orientation of the drawing (horizontal or vertical).",
+    "The size of the reproduction."
+   ],
+   "hi": [
+    "ड्राइंग ऑफिस का मानक आकार।",
+    "आवश्यक स्पष्टता और रिज़ॉल्यूशन।",
+    "ड्राइंग का अभिविन्यास (क्षैतिज या ऊर्ध्वाधर)।",
+    "पुनरुत्पादन का आकार।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sheet size selection",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "Sheet size is chosen mainly for the clarity and resolution required.",
+   "hi": "शीट आकार मुख्यतः आवश्यक स्पष्टता और रिज़ॉल्यूशन के अनुसार चुना जाता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Clutch open",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "Which of the following options is correct when the pressure plate position is such that the cushion spring of clutch is NOT compressed?",
+   "hi": "जब दाब प्लेट की स्थिति इस प्रकार होती है कि क्लच की कुशन स्प्रिंग संपीड़ित नहीं होती है, तो निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "It is in the engagement phase.",
+    "It is in the partial engagement phase.",
+    "The clutch is closed.",
+    "The clutch is open."
+   ],
+   "hi": [
+    "यह संलग्नता प्रावस्था में होता है।",
+    "यह आंशिक संलग्नता प्रावस्था में होता है।",
+    "क्लच बंद हो जाता है।",
+    "क्लच खुल जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Clutch open",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "When the cushion spring is not compressed, the clutch is open.",
+   "hi": "जब कुशन स्प्रिंग संपीड़ित न हो तो क्लच खुला होता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Hollow punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Gaskets, seals and spacers are made using:",
+   "hi": "गास्केट, सील और अंतरक _________________ का उपयोग करके बनाए जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "centre punch",
+    "hollow punch",
+    "pin punch",
+    "prick punch"
+   ],
+   "hi": [
+    "सेंटर पंच",
+    "खोखले पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hollow punch",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Gaskets, seals and spacers are cut with a hollow punch.",
+   "hi": "गास्केट, सील और अंतरक खोखले पंच से काटे जाते हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Multimeter",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "When using a multimeter to measure current, which of the following is correct?",
+   "hi": "धारा को मापने के लिए मल्टीमीटर का उपयोग करते समय, निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "The multimeter is connected directly to the power source.",
+    "The multimeter is connected in series with the load.",
+    "The multimeter is connected only across resistive components.",
+    "The multimeter is connected in parallel with the load."
+   ],
+   "hi": [
+    "मल्टीमीटर को सीधे विद्युत स्रोत से जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।",
+    "मल्टीमीटर को केवल प्रतिरोधी घटकों के बीच जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ समांतर क्रम में जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Multimeter",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "To measure current, the multimeter is connected in series with the load.",
+   "hi": "धारा मापने के लिए मल्टीमीटर लोड के श्रेणी क्रम में जोड़ा जाता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ohmmeter",
+  "chapter": "Electrical & Ignition System",
+  "question": {
+   "en": "When measuring the resistance of a resistor using an ohmmeter, what does a reading of zero resistance indicate?",
+   "hi": "ओममीटर का उपयोग करके किसी प्रतिरोधक का प्रतिरोध मापते समय शून्य प्रतिरोध का पाठ्यांक क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The resistor is functioning normally.",
+    "The resistor is open-circuited.",
+    "The resistor is short-circuited.",
+    "The ohmmeter is malfunctioning."
+   ],
+   "hi": [
+    "प्रतिरोधक सामान्य रूप से कार्य कर रहा है।",
+    "प्रतिरोधक विवृत परिपथित है।",
+    "प्रतिरोधक, लघु परिपथित है।",
+    "ओममीटर ख़राब है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ohmmeter",
+   "keyConcept": "Electrical & Ignition System • Heat Engine",
+   "en": "Zero resistance indicates the resistor is short-circuited.",
+   "hi": "शून्य प्रतिरोध दर्शाता है कि प्रतिरोधक लघु परिपथित है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Transmission system",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "Which of the following systems is used to transmit engine torque to the driving wheels to drive a vehicle on the road?",
+   "hi": "सड़क पर वाहन चलाने के लिए इंजन टॉर्क को ड्राइविंग पहियों तक पारेषित करने के लिए निम्नलिखित में से कौन-सी प्रणाली प्रयुक्त की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Transmission system",
+    "Steering system",
+    "Differential gear mechanism",
+    "Four bar chain mechanism"
+   ],
+   "hi": [
+    "पारेषण प्रणाली",
+    "स्टीयरिंग प्रणाली",
+    "विभेदक गियर यंत्रावली",
+    "चतुर्दंड श्रृंखला यंत्रावली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transmission system",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The transmission system transmits engine torque to the driving wheels.",
+   "hi": "पारेषण प्रणाली इंजन टॉर्क को ड्राइविंग पहियों तक पहुँचाती है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "File handle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following parts of a file is the part fitted to the tang for holding the file?",
+   "hi": "निम्नलिखित में से रेती का कौन-सा भाग रेती को पकड़ने के लिए टैंग पर फिट किया गया भाग है?"
+  },
+  "options": {
+   "en": [
+    "Tip or Point",
+    "Handle",
+    "Edge",
+    "Tang"
+   ],
+   "hi": [
+    "टिप या पॉइंट",
+    "हैंडल",
+    "एज",
+    "टैंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "File handle",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "The handle is fitted on the tang for holding the file.",
+   "hi": "रेती पकड़ने के लिए हैंडल टैंग पर फिट किया जाता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Synthetic lubricant",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following types of lube oils are used in airline industries?",
+   "hi": "एयरलाइन उद्योगों में निम्नलिखित में से किस प्रकार के स्नेहक तेलों का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Grease and bee wax lubricants",
+    "Natural petroleum lubricants",
+    "Synthetic lubricants",
+    "Biodiesel lubricants"
+   ],
+   "hi": [
+    "ग्रीस और मधुमोम स्नेहक",
+    "प्राकृतिक पेट्रोलियम स्नेहक",
+    "सिंथेटिक स्नेहक",
+    "बायोडीजल स्नेहक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Synthetic lubricant",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "Synthetic lubricants are used in the airline industry.",
+   "hi": "एयरलाइन उद्योग में सिंथेटिक स्नेहक उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Piston bearing material",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following metals is NOT used for manufacturing of piston bearing?",
+   "hi": "पिस्टन बेयरिंग के निर्माण के लिए निम्नलिखित में से किस धातु का उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper",
+    "Lead",
+    "Cast iron",
+    "Silicon"
+   ],
+   "hi": [
+    "तांबा",
+    "सीसा",
+    "ढलवाँ लोहा",
+    "सिलिकॉन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Piston bearing material",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Cast iron is not used for manufacturing piston bearings.",
+   "hi": "ढलवाँ लोहा पिस्टन बियरिंग बनाने में उपयोग नहीं होता।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "PPE",
+  "chapter": "Safety",
+  "question": {
+   "en": "What should you do to ensure your personal safety at work?",
+   "hi": "कार्यस्थल पर अपनी व्यक्तिगत सुरक्षा सुनिश्चित करने के लिए आपको क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Wear personal protective equipment.",
+    "Work in a hurry without checking equipment.",
+    "Ignore warning signs and instructions.",
+    "Take risks to finish tasks quickly."
+   ],
+   "hi": [
+    "व्यक्तिगत सुरक्षा उपकरण पहनें।",
+    "उपकरणों की जांच किए बिना जल्दबाजी में काम करें।",
+    "चेतावनी के संकेतों और निर्देशों की उपेक्षा करें।",
+    "कार्यों को शीघ्रता से पूरा करने के लिए जोखिम उठाएं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "PPE",
+   "keyConcept": "Safety • Heat Engine",
+   "en": "Wearing personal protective equipment ensures personal safety at work.",
+   "hi": "व्यक्तिगत सुरक्षा उपकरण पहनने से कार्यस्थल पर सुरक्षा सुनिश्चित होती है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Velocity-time graph",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a velocity-time graph, the negative slope represents _____.",
+   "hi": "वेग-समय ग्राफ में, ऋणात्मक प्रवणता ______ को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "retardation",
+    "displacement",
+    "acceleration",
+    "distance"
+   ],
+   "hi": [
+    "मंदन",
+    "विस्थापन",
+    "त्वरण",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Velocity-time graph",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "Negative slope of a velocity-time graph represents retardation.",
+   "hi": "वेग-समय ग्राफ की ऋणात्मक प्रवणता मंदन दर्शाती है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Clutch lining",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "What should be done if oil or grease is found on the clutch lining?",
+   "hi": "यदि क्लच लाइनिंग पर तेल या ग्रीस पाया जाता है, तो क्या किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Clean with petrol",
+    "Tighten the pressure spring",
+    "Replace new lining",
+    "Apply more grease"
+   ],
+   "hi": [
+    "पेट्रोल से साफ करें",
+    "प्रेशर स्प्रिंग को कसें",
+    "नई लाइनिंग बदलें",
+    "अधिक ग्रीस लगाएं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Clutch lining",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "Oil-soaked clutch lining should be replaced with new lining.",
+   "hi": "तेल लगी क्लच लाइनिंग नई लाइनिंग से बदल देनी चाहिए।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Connecting rod",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following methods helps the easier assembly and disassembly by providing a more efficient way to fit the connecting rod around the crankshaft journal, particularly in tight engine compartment, in an internal combustion engine?",
+   "hi": "आंतरिक दहन इंजन में, विशेषकर संकरे इंजन कोष्ठ में, क्रैंकशाफ्ट जर्नल के चारों ओर संयोजी छड़ को आसानी से लगाने और निकालने के लिए कौन-सी विधि सहायक है?"
+  },
+  "options": {
+   "en": [
+    "Small end trimming linearly on a connecting rod",
+    "Big end split orthogonally on a connecting rod",
+    "Big end split obliquely on a connecting rod",
+    "Small end union linearly on a connecting rod"
+   ],
+   "hi": [
+    "संयोजी दंड पर रैखिक रूप से स्मॉल एंड ट्रिमिंग",
+    "संयोजी दंड पर लंबकोणीय रूप से बिग एंड स्प्लिट",
+    "संयोजी दंड पर तिर्यक रूप से बिग एंड स्प्लिट",
+    "संयोजी दंड पर रैखिक रूप से स्मॉल एंड यूनियन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Connecting rod",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "An obliquely split big end eases assembly around the crankshaft journal in tight space.",
+   "hi": "तिर्यक विभाजित बिग एंड संकरे स्थान में क्रैंकशाफ्ट जर्नल पर संयोजन आसान बनाता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Hysteresis",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "The percentage of energy loss per unit deformation from friction happening inside the rubber, which creates heat build-up in the rubber, and is measured as in terms of the temperature, is known as _____.",
+   "hi": "रबर के अंदर होने वाले घर्षण से प्रति इकाई विरूपण में ऊर्जा हानि का प्रतिशत, जो रबर में ऊष्मा उत्पादित करता है, और तापमान के संदर्भ में मापा जाता है, उसे _____ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "creep",
+    "resilience",
+    "stress-strain test",
+    "hysteresis"
+   ],
+   "hi": [
+    "क्रीप",
+    "प्रतिस्थितित्व",
+    "प्रतिबल-विकृति परीक्षण",
+    "शैथिल्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hysteresis",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "Energy loss in rubber due to internal friction and heat build-up is hysteresis.",
+   "hi": "रबर में आंतरिक घर्षण और ऊष्मा वृद्धि से ऊर्जा हानि शैथिल्य कहलाती है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Round nose pliers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of pliers is used to shape loops in wires and to form curves in light metal strips?",
+   "hi": "निम्नलिखित में से किस प्रकार के प्लायर का उपयोग तारों में लूप का आकार देने और हल्की धातु की पट्टियों में वक्र बनाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flat nose pliers",
+    "Round nose pliers",
+    "Slip-joint pliers",
+    "End cutting pliers"
+   ],
+   "hi": [
+    "चपटे मुख वाला प्लायर",
+    "गोलमुख प्लायर",
+    "सर्पण जोड़ प्लायर",
+    "अंत कर्तन प्लायर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Round nose pliers",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "Round nose pliers form loops in wires and curves in light metal strips.",
+   "hi": "गोलमुख प्लायर तारों में लूप और हल्की धातु पट्टियों में वक्र बनाता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Ignition timing",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "What is the result of not providing adequate ignition timing advance when using weak mixtures?",
+   "hi": "क्षीण मिश्रण का उपयोग करते समय पर्याप्त इग्निशन टाइमिंग एडवांस प्रदान न करने का क्या परिणाम होता है?"
+  },
+  "options": {
+   "en": [
+    "Better fuel vaporisation",
+    "Increased power output",
+    "Lower fuel consumption",
+    "Engine overheating and misfiring"
+   ],
+   "hi": [
+    "बेहतर ईंधन वाष्पन",
+    "शक्ति निर्गत में वृद्धि",
+    "निम्नतर ईंधन खपत",
+    "इंजन का अतितापन और अपज्वलन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ignition timing",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "Weak mixtures without enough ignition advance cause overheating and misfiring.",
+   "hi": "पर्याप्त इग्निशन एडवांस के बिना क्षीण मिश्रण से अतितापन और अपज्वलन होता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Sleeve valve",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "A tube-like structure lies between a piston and cylinder wall that regulates the flow of air and fuel inside the cylinder. This valve has a small hole in the side that promptly lines up with the hole of a cylinder. This valve is known as:",
+   "hi": "पिस्टन और सिलिंडर की दीवार के बीच एक ट्यूब जैसी संरचना होती है जो सिलिंडर के अंदर वायु और ईंधन के प्रवाह को नियंत्रित करती है। इस वाल्व के किनारे एक छोटा सा छेद होता है जो सिलिंडर के छेद के साथ तुरंत जुड़ जाता है। इस वाल्व को __________ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "butterfly valve",
+    "sleeve valve",
+    "valve in form of port",
+    "poppet valve"
+   ],
+   "hi": [
+    "बटरफ्लाई वाल्व",
+    "स्लीव वाल्व",
+    "पोर्ट के रूप में वाल्व",
+    "पॉपेट वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sleeve valve",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "The tube-like valve between piston and cylinder wall is a sleeve valve.",
+   "hi": "पिस्टन और सिलिंडर दीवार के बीच ट्यूब जैसी संरचना स्लीव वाल्व है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Differential",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "A mechanism that can split the power of a propeller shaft to the rear axle and produce variation in the speed of rear wheels when the vehicle takes a turn is called a/an:",
+   "hi": "वह तंत्र जो नोदक शाफ्ट के पावर को पश्च धुरी में विभक्त कर सकता है और वाहन के मुड़ने पर पीछे के पहियों की चाल में परिवर्तन उत्पन्न कर सकता है, क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "integral unit",
+    "automatic clutch unit",
+    "torque converter",
+    "differential unit"
+   ],
+   "hi": [
+    "इंटीग्रल यूनिट",
+    "ऑटोमैटिक क्लच यूनिट",
+    "टॉर्क कन्वर्टर",
+    "डिफरेंशियल यूनिट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Differential",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The differential splits propeller-shaft power and allows different rear-wheel speeds in a turn.",
+   "hi": "डिफरेंशियल प्रोपेलर शाफ्ट शक्ति को विभाजित करता है और मोड़ पर पिछले पहियों की चाल अलग रखता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Anti-wear additive",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following elements is used in lubrication oil as an anti-wear additive?",
+   "hi": "निम्नलिखित में से कौन-सा तत्व स्नेहन तेल में प्रति-निर्घर्षण योजक के रूप में प्रयुक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper (Cu)",
+    "Barium (Ba)",
+    "Boron (B)",
+    "Calcium (Ca)"
+   ],
+   "hi": [
+    "कॉपर (Cu)",
+    "बेरियम (Ba)",
+    "बोरॉन (B)",
+    "कैल्शियम (Ca)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Anti-wear additive",
+   "keyConcept": "Cooling & Lubrication • Heat Engine",
+   "en": "Boron compounds are used as anti-wear additives in lubricating oil; calcium/barium compounds are detergents and copper compounds are mainly antioxidants.",
+   "hi": "बोरॉन यौगिक स्नेहक तेल में प्रति-घर्षण योजक के रूप में प्रयुक्त होते हैं; कैल्शियम/बेरियम यौगिक डिटर्जेंट और ताँबा यौगिक मुख्यतः एंटीऑक्सीडेंट होते हैं।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Connecting rod design",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following designs have the advantage of effectively preventing contact slippage and axial misplacement of the connecting rod cover and connecting rod body?",
+   "hi": "निम्नलिखित में से कौन-सा डिजाइन, कनेक्टिंग रॉड कवर और कनेक्टिंग रॉड बॉडी के संपर्क सर्पण और अक्षीय मिसप्लेसमेंट को प्रभावी रूप से रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Straight cut design",
+    "Oval cut design",
+    "Obliquely cut design",
+    "Curvilinear cut design"
+   ],
+   "hi": [
+    "ऋजु कट डिजाइन",
+    "अंडाकार कट डिजाइन",
+    "तिर्यक कट डिजाइन",
+    "वक्ररेखी कट डिजाइन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Connecting rod design",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "An obliquely cut design prevents contact slippage and axial misplacement of rod and cap.",
+   "hi": "तिर्यक कट डिज़ाइन रॉड और कवर के संपर्क सर्पण तथा अक्षीय विस्थापन को रोकता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Master cylinder",
+  "chapter": "Transmission, Clutch & Brakes",
+  "question": {
+   "en": "What is the main function of a master cylinder in a braking system?",
+   "hi": "ब्रेकिंग सिस्टम में मास्टर सिलेंडर का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To build up hydraulic pressure to operate the brakes",
+    "To measure the brake fluid level",
+    "To control the engine speed",
+    "To absorb vibrations from the road"
+   ],
+   "hi": [
+    "ब्रेक संचालित करने के लिए हाइड्रोलिक दाब का निर्माण करना",
+    "ब्रेक के द्रव स्तर को मापना",
+    "इंजन की चाल को नियंत्रित करना",
+    "सड़क से कंपन को अवशोषित करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Master cylinder",
+   "keyConcept": "Transmission, Clutch & Brakes • Heat Engine",
+   "en": "The master cylinder builds hydraulic pressure to operate the brakes.",
+   "hi": "मास्टर सिलिंडर ब्रेक संचालन के लिए हाइड्रोलिक दाब बनाता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Lever",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the name of the tool used for force amplification?",
+   "hi": "बल प्रवर्धन के लिए प्रयुक्त औजार का क्या नाम है?"
+  },
+  "options": {
+   "en": [
+    "Wheel",
+    "Allen key",
+    "Screw driver",
+    "Lever"
+   ],
+   "hi": [
+    "व्हील",
+    "ऐलेन की",
+    "स्क्रू ड्राइवर",
+    "लीवर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Lever",
+   "keyConcept": "Workshop Tools & Practice • Heat Engine",
+   "en": "A lever is used for force amplification.",
+   "hi": "लीवर बल प्रवर्धन के लिए उपयोग होता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Chain-thin line",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "According to BIS SP 46-2003, which of the following applications is correctly represented by a chain-thin line in engineering drawings?",
+   "hi": "BIS SP 46-2003 के अनुसार, इंजीनियरी ड्राइंग में निम्नलिखित में से कौन-सा अनुप्रयोग चेन-पतली रेखा द्वारा सही ढंग से दर्शाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Center lines",
+    "Hidden edges",
+    "Dimension lines",
+    "Visible edges"
+   ],
+   "hi": [
+    "केंद्र रेखाएँ",
+    "छिपे हुए कोर",
+    "विमा रेखाएँ",
+    "दृश्यमान कोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Chain-thin line",
+   "keyConcept": "Engineering Drawing • Heat Engine",
+   "en": "As per BIS SP 46-2003, chain-thin lines represent centre lines.",
+   "hi": "BIS SP 46-2003 के अनुसार चेन-पतली रेखा केंद्र रेखाएँ दर्शाती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "CI engine compression",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "The temperature of the air after compression stroke in a CI engine is:",
+   "hi": "CI इंजन में संपीडन स्ट्रोक के बाद वायु का तापमान _____________।"
+  },
+  "options": {
+   "en": [
+    "less than ambient temperature",
+    "ambient temperature only",
+    "high but not enough to ignite the fuel as spark plug is used to ignite the fuel",
+    "high enough to auto-ignite the fuel without any external ignition source"
+   ],
+   "hi": [
+    "परिवेश तापमान से कम होता है",
+    "केवल परिवेश तापमान होता है",
+    "उच्च होता है, लेकिन ईंधन को प्रज्वलित करने के लिए पर्याप्त नहीं होता, इसलिए ईंधन को प्रज्वलित करने के लिए स्पार्क प्लग का उपयोग किया जाता है",
+    "इतना अधिक होता है कि वह किसी बाह्य प्रज्वलन स्रोत के बिना भी ईंधन को स्वतः प्रज्वलित कर सकता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CI engine compression",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Compressed air in a CI engine becomes hot enough to auto-ignite fuel.",
+   "hi": "CI इंजन में संपीड़ित वायु इतनी गर्म हो जाती है कि ईंधन स्वतः प्रज्वलित हो जाता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Four-stroke diesel",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about the four-stroke diesel engine?",
+   "hi": "चतुः स्ट्रोक डीजल इंजन के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Cycles in both petrol and diesel engines consist of suction, compression, ignition, expansion and exhaust.",
+    "In C.I. engines, air-fuel mixture is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "In C.I. engines, only air is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "The operation of C.I. engines (or diesel engines) is practically the same as those of S.I. engines."
+   ],
+   "hi": [
+    "पेट्रोल और डीजल दोनों इंजनों में चक्रों में चूषण, संपीडन, प्रज्वलन, प्रसरण और रेचन सम्मिलित होते हैं।",
+    "C.I. इंजन में, स्ट्रोक के दौरान वायु-ईंधन मिश्रण का चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन में, स्ट्रोक के दौरान केवल वायु का चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन (या डीजल इंजन) का प्रचालन व्यावहारिक रूप से S.I. इंजन के समान ही होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Four-stroke diesel",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "In a CI engine only air is sucked in; fuel is injected near the end of compression, so the air-fuel suction statement is incorrect.",
+   "hi": "CI इंजन में केवल वायु का चूषण होता है; ईंधन संपीडन के अंत में अंतःक्षेपित होता है, इसलिए वायु-ईंधन चूषण वाला कथन गलत है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Air cleaner",
+  "chapter": "Fuel System",
+  "question": {
+   "en": "What should be done if the air filter element of the dry-type air cleaner is clogged?",
+   "hi": "यदि शुष्क-प्ररूपी वायु शोधक का वायु फिल्टर अवयव अवरुद्ध हो जाए, तो क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Clean it with compressed air",
+    "Wash it with detergent",
+    "Inspect it visually",
+    "Replace it"
+   ],
+   "hi": [
+    "इसे संपीडित वायु से साफ करें",
+    "इसे अपमार्जक से धोएँ",
+    "इसका दृष्टिगत निरीक्षण करें",
+    "इसे बदलें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Air cleaner",
+   "keyConcept": "Fuel System • Heat Engine",
+   "en": "A clogged dry-type air filter element should be replaced.",
+   "hi": "अवरुद्ध शुष्क-प्ररूपी वायु फिल्टर अवयव बदल देना चाहिए।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Screw jack",
+  "chapter": "Steering, Suspension & Wheels",
+  "question": {
+   "en": "Based on the given diagram, identify the type of jack depicted.",
+   "hi": "दिए गए चित्र के आधार पर, दर्शाए गए जैक के प्रकार की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Heavy duty bottle type hydraulic jack",
+    "Trolley type hydraulic jack",
+    "Light weight screw jack (manual type lifting jack)",
+    "Axle stand"
+   ],
+   "hi": [
+    "हैवी ड्यूटी बॉटल टाइप हाइड्रोलिक जैक",
+    "ट्रॉली टाइप हाइड्रोलिक जैक",
+    "लाइट वेट स्क्रू जैक - मैनुअल टाइप लिफ्टिंग जैक",
+    "एक्सल स्टैंड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Screw jack",
+   "keyConcept": "Steering, Suspension & Wheels • Heat Engine",
+   "en": "The diagram shows a light-weight manual screw jack.",
+   "hi": "चित्र में हल्का मैनुअल स्क्रू जैक दर्शाया गया है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q72.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/heat-engine_20250502_s1_q72.svg",
+  "image": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q72.svg"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Trigonometry",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If sin θ = 3/5, what is cos θ?",
+   "hi": "यदि sin θ = 3/5 है, तो cos θ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ],
+   "hi": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "If sin θ = 3/5, then cos θ = 4/5 by the 3-4-5 triangle.",
+   "hi": "यदि sin θ = 3/5 है तो 3-4-5 त्रिभुज से cos θ = 4/5 होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/heat-engine_20250502_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Mechanical efficiency",
+  "chapter": "IC Engines & Components",
+  "question": {
+   "en": "Which of the following is the correct expression for power developed at the crankshaft in terms of mechanical efficiency? Consider BP - brake power, IP - Indicated power",
+   "hi": "यांत्रिक दक्षता के संदर्भ में क्रैंकशाफ्ट पर विकसित शक्ति के लिए निम्नलिखित में से कौन-सा व्यंजक सही है? मान लीजिए BP - ब्रेक शक्ति, IP - संकेतित शक्ति है।"
+  },
+  "options": {
+   "en": [
+    "BP = IP × Mechanical efficiency",
+    "IP = Mechanical efficiency × PB",
+    "BP = (Mechanical efficiency + IP) / 100",
+    "BP = Mechanical efficiency / IP"
+   ],
+   "hi": [
+    "BP = IP × यांत्रिक दक्षता",
+    "IP = यांत्रिक दक्षता × PB",
+    "BP = (यांत्रिक दक्षता + IP) / 100",
+    "BP = यांत्रिक दक्षता / IP"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mechanical efficiency",
+   "keyConcept": "IC Engines & Components • Heat Engine",
+   "en": "Mechanical efficiency = BP/IP, hence BP = IP × mechanical efficiency.",
+   "hi": "यांत्रिक दक्षता = BP/IP है, अतः BP = IP × यांत्रिक दक्षता होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/heat-engine_20250502_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Heat Engine",
+  "subject": "Heat Engine",
+  "topic": "Fractions",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the value of (3/8) + (5/12)?",
+   "hi": "(3/8) + (5/12) का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ],
+   "hi": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fractions",
+   "keyConcept": "Workshop Calculation • Heat Engine",
+   "en": "3/8 + 5/12 = 9/24 + 10/24 = 19/24.",
+   "hi": "3/8 + 5/12 = 9/24 + 10/24 = 19/24 होता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/heat-engine_20250502_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/heat-engine_20250502_s1_q75.svg"
+ }
+]

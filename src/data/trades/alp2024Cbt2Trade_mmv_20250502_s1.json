@@ -1,0 +1,2561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "I-head combustion chamber",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following is NOT the correct characteristic of an I-head combustion chamber used in a petrol engine?",
+   "hi": "पेट्रोल इंजन में उपयोग किए जाने वाले I-शीर्ष दहन कक्ष की निम्नलिखित में से कौन-सी विशेषता सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "I-head has higher surface to volume ratio and therefore there is a high amount of heat loss.",
+    "I-head is superior to an L-head engine at high compression ratios.",
+    "I-head has a higher volumetric efficiency from larger valves or valve lifts.",
+    "I-head has less flame travel length and hence there is a greater freedom from knock."
+   ],
+   "hi": [
+    "I-शीर्ष में सतह से आयतन अनुपात अधिक होता है और इसलिए ऊष्मा का नुकसान अधिक होता है।",
+    "I-शीर्ष उच्च संपीडन अनुपात पर L-शीर्ष इंजन से बेहतर है।",
+    "I-शीर्ष में बड़े वाल्व या वाल्व उत्थान से उच्च आयतनिक दक्षता होती है।",
+    "I-शीर्ष में ज्वाला प्रसरण की लंबाई कम होती है और इसलिए आघात से अधिक स्वतंत्रता होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "I-head combustion chamber",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "An I-head has a lower surface-to-volume ratio, reducing heat loss; the higher-ratio statement is incorrect.",
+   "hi": "I-हेड में सतह-आयतन अनुपात कम होता है, जिससे ऊष्मा हानि घटती है; अधिक अनुपात वाला कथन गलत है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Lever",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the name of the tool used for force amplification?",
+   "hi": "बल प्रवर्धन के लिए प्रयुक्त औजार का क्या नाम है?"
+  },
+  "options": {
+   "en": [
+    "Wheel",
+    "Allen key",
+    "Screw driver",
+    "Lever"
+   ],
+   "hi": [
+    "व्हील",
+    "ऐलेन की",
+    "स्क्रू ड्राइवर",
+    "लीवर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Lever",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "A lever multiplies force through mechanical advantage.",
+   "hi": "लीवर यांत्रिक लाभ द्वारा बल को बढ़ाता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Drawing instruments",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A drawing instrument box is used to carry all ______________ instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स का उपयोग सभी ______________ उपकरणों को ले जाने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "drawing",
+    "screening",
+    "drilling",
+    "casting"
+   ],
+   "hi": [
+    "ड्राइंग",
+    "स्क्रीनिंग",
+    "ड्रिलिंग",
+    "कास्टिंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing instruments",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "A drawing instrument box carries drawing instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स में ड्राइंग उपकरण रखे जाते हैं।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A circular hole of radius 3 cm is cut from a rectangular sheet of dimensions 12 cm × 10 cm. Find the remaining area. (Take π = 3.14)",
+   "hi": "12 cm × 10 cm विमाओं वाली एक आयताकार शीट में से 3 cm त्रिज्या का एक वृत्तीय छिद्र काटा जाता है। शेष क्षेत्रफल ज्ञात कीजिए। (π = 3.14 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ],
+   "hi": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Area",
+   "keyConcept": "Workshop Calculation • Mechanic Motor Vehicle",
+   "en": "Remaining area = 120 − 3.14×3² = 120 − 28.26 = 91.74 cm².",
+   "hi": "शेष क्षेत्रफल = 120 − 3.14×3² = 120 − 28.26 = 91.74 cm²।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Cylinder liner",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "In which part of the IC engine are the cylinder liners fitted?",
+   "hi": "IC इंजन के किस भाग में सिलेंडर लाइनर लगे होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Piston",
+    "Cylinder head",
+    "Cylinder block",
+    "Crankcase"
+   ],
+   "hi": [
+    "पिस्टन",
+    "सिलेंडर हेड",
+    "सिलेंडर ब्लॉक",
+    "क्रैंककेस"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cylinder liner",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Cylinder liners are fitted in the cylinder block.",
+   "hi": "सिलेंडर लाइनर सिलेंडर ब्लॉक में लगाए जाते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Safety procedures",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important for every person to follow safety procedures in the workplace?",
+   "hi": "कार्यस्थल में सुरक्षा प्रक्रियाओं का पालन करना प्रत्येक व्यक्ति के लिए क्यों महत्वपूर्ण होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase overall production efficiency",
+    "To minimise risks and avoid accidents",
+    "To reduce operational costs significantly",
+    "To limit the need for frequent supervision"
+   ],
+   "hi": [
+    "समग्र उत्पादन दक्षता वृद्धि के लिए",
+    "जोखिमों को कम करने और दुर्घटनाओं से बचने के लिए",
+    "परिचालन लागत को सार्थक रूप से कम करने के लिए",
+    "लगातार पर्यवेक्षण की आवश्यकता को सीमित करने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Safety procedures",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "Safety procedures minimise risk and prevent accidents.",
+   "hi": "सुरक्षा प्रक्रियाएँ जोखिम कम करती हैं और दुर्घटनाएँ रोकती हैं।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Piston bearing material",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following metals is NOT used for manufacturing of piston bearing?",
+   "hi": "पिस्टन बेयरिंग के निर्माण के लिए निम्नलिखित में से किस धातु का उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper",
+    "Lead",
+    "Cast iron",
+    "Silicon"
+   ],
+   "hi": [
+    "तांबा",
+    "सीसा",
+    "ढलवाँ लोहा",
+    "सिलिकॉन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Piston bearing material",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Cast iron is not used for piston bearing manufacture among the given metals.",
+   "hi": "दिए गए धातुओं में ढलवाँ लोहा पिस्टन बेयरिंग बनाने में प्रयुक्त नहीं होता।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Ohmmeter reading",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "When measuring the resistance of a resistor using an ohmmeter, what does a reading of zero resistance indicate?",
+   "hi": "ओममीटर का उपयोग करके किसी प्रतिरोधक का प्रतिरोध मापते समय शून्य प्रतिरोध का पाठ्यांक क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The resistor is functioning normally.",
+    "The resistor is open-circuited.",
+    "The resistor is short-circuited.",
+    "The ohmmeter is malfunctioning."
+   ],
+   "hi": [
+    "प्रतिरोधक सामान्य रूप से कार्य कर रहा है।",
+    "प्रतिरोधक खुला परिपथ है।",
+    "प्रतिरोधक लघु परिपथित है।",
+    "ओममीटर खराब है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ohmmeter reading",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "Zero resistance indicates a short circuit.",
+   "hi": "शून्य प्रतिरोध लघु परिपथ को दर्शाता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Equilateral triangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Arrange the following steps in the correct order to draw an equilateral triangle with each side of 35 mm. 1. Join CA and CB. 2. Draw a line and mark AB 35 mm as the side of the triangle. 3. With radius AB and center A and B, draw arcs cutting at 4. ABC is the required triangle.",
+   "hi": "35 mm की प्रत्येक भुजा वाला समबाहु त्रिभुज बनाने के चरणों को सही क्रम में व्यवस्थित कीजिए। 1. CA और CB को मिलाइए। 2. एक रेखा खींचिए और त्रिभुज की भुजा के रूप में AB को 35 mm चिह्नित कीजिए। 3. AB त्रिज्या तथा A और B केंद्र मानकर C पर काटते हुए चाप बनाइए। 4. ABC अभीष्ट त्रिभुज है।"
+  },
+  "options": {
+   "en": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ],
+   "hi": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equilateral triangle",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "Draw AB, strike arcs from A and B to locate C, then join CA and CB.",
+   "hi": "AB खींचकर A और B से चाप लगाकर C ज्ञात करें, फिर CA और CB मिलाएँ।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Sheet size selection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When selecting a sheet size for an original drawing, what should be the primary consideration?",
+   "hi": "मूल ड्राइंग के लिए शीट का आकार चुनते समय मुख्य रूप से किस पर विचार किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "The standard size of the drawing office.",
+    "The clarity and resolution required.",
+    "The orientation of the drawing (horizontal or vertical).",
+    "The size of the reproduction."
+   ],
+   "hi": [
+    "ड्राइंग ऑफिस का मानक आकार।",
+    "आवश्यक स्पष्टता और रिज़ॉल्यूशन।",
+    "ड्राइंग का अभिविन्यास (क्षैतिज या ऊर्ध्वाधर)।",
+    "पुनरुत्पादन का आकार।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sheet size selection",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "Sheet size is chosen mainly for required clarity and resolution.",
+   "hi": "शीट का आकार मुख्यतः आवश्यक स्पष्टता और रिज़ॉल्यूशन के लिए चुना जाता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Ohm's law",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "If the current flowing through a conductor is 5 A and the resistance of the conductor is 10 ohms, what will be the voltage across the conductor, according to Ohm's Law?",
+   "hi": "यदि किसी चालक में प्रवाहित धारा 5 A है तथा चालक का प्रतिरोध 10 ओम है, तो ओम के नियम के अनुसार चालक में वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ],
+   "hi": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "V = IR = 5 × 10 = 50 V.",
+   "hi": "V = IR = 5 × 10 = 50 V।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Personal safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "What should you do to ensure your personal safety at work?",
+   "hi": "कार्यस्थल पर अपनी व्यक्तिगत सुरक्षा सुनिश्चित करने के लिए आपको क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Wear personal protective equipment.",
+    "Work in a hurry without checking equipment.",
+    "Ignore warning signs and instructions.",
+    "Take risks to finish tasks quickly."
+   ],
+   "hi": [
+    "व्यक्तिगत सुरक्षा उपकरण पहनें।",
+    "उपकरणों की जांच किए बिना जल्दबाजी में काम करें।",
+    "चेतावनी के संकेतों और निर्देशों की उपेक्षा करें।",
+    "कार्यों को शीघ्रता से पूरा करने के लिए जोखिम उठाएं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Personal safety",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "Wearing personal protective equipment ensures personal safety.",
+   "hi": "व्यक्तिगत सुरक्षा उपकरण पहनने से व्यक्तिगत सुरक्षा सुनिश्चित होती है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Fuel feed pipe",
+  "chapter": "Fuel & Intake System",
+  "question": {
+   "en": "Which component connects the fuel tank to the feed pump?",
+   "hi": "कौन-सा घटक, ईंधन टैंक को फीड पंप से जोड़ता है?"
+  },
+  "options": {
+   "en": [
+    "Vent pipe",
+    "High-pressure pipe",
+    "Suction pipe",
+    "Overflow pipe"
+   ],
+   "hi": [
+    "वेंट पाइप",
+    "उच्च-दाब पाइप",
+    "चूषण पाइप",
+    "अतिप्रवाह पाइप"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Fuel feed pipe",
+   "keyConcept": "Fuel & Intake System • Mechanic Motor Vehicle",
+   "en": "The suction pipe connects the fuel tank to the feed pump.",
+   "hi": "चूषण पाइप ईंधन टैंक को फीड पंप से जोड़ता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Intercooler",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "The intercooler is an additional component that looks like a:",
+   "hi": "इंटरकूलर एक अतिरिक्त घटक है जो _________ जैसा दिखता है।"
+  },
+  "options": {
+   "en": [
+    "air filter",
+    "turbocharger",
+    "fuel pump",
+    "radiator"
+   ],
+   "hi": [
+    "वायु फ़िल्टर",
+    "टर्बोचार्जर",
+    "ईंधन पंप",
+    "रेडिएटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Intercooler",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "An intercooler resembles a radiator in construction.",
+   "hi": "इंटरकूलर बनावट में रेडिएटर जैसा दिखता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Solid lubricant",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following type of lubricants are used as solid particles?",
+   "hi": "निम्नलिखित में से किस प्रकार के स्नेहक का उपयोग ठोस कणों के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Solid wax",
+    "Grease",
+    "Graphite",
+    "Silica"
+   ],
+   "hi": [
+    "ठोस मोम",
+    "ग्रीस",
+    "ग्रेफाइट",
+    "सिलिका"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solid lubricant",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "Graphite is used as a solid lubricant.",
+   "hi": "ग्रेफाइट ठोस स्नेहक के रूप में प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "File handle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following parts of a file is the part fitted to the tang for holding the file?",
+   "hi": "निम्नलिखित में से रेती का कौन-सा भाग रेती को पकड़ने के लिए टैंग पर फिट किया गया भाग है?"
+  },
+  "options": {
+   "en": [
+    "Tip or Point",
+    "Handle",
+    "Edge",
+    "Tang"
+   ],
+   "hi": [
+    "टिप या पॉइंट",
+    "हैंडल",
+    "एज",
+    "टैंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "File handle",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "The handle is fitted on the tang for holding the file.",
+   "hi": "रेती पकड़ने के लिए हैंडल टैंग पर लगाया जाता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Power failure safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is an important safety measure during a power failure?",
+   "hi": "विद्युत भंग होने के दौरान एक महत्वपूर्ण सुरक्षा उपाय निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Using candles for lighting",
+    "Continuing to use equipment without verifying power status",
+    "Ensuring all machines and electrical equipment are turned off",
+    "Ignoring alarm systems"
+   ],
+   "hi": [
+    "रोशनी के लिए मोमबत्तियों का उपयोग करना।",
+    "विद्युत की स्थिति की पुष्टि किए बिना उपकरणों का उपयोग जारी रखना।",
+    "सुनिश्चित करना कि सभी मशीनें और विद्युत उपकरण बंद हों।",
+    "अलार्म सिस्टम की उपेक्षा करना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Power failure safety",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "Switch off all machines and electrical equipment during power failure.",
+   "hi": "बिजली जाने पर सभी मशीनें और विद्युत उपकरण बंद कर दें।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "MOSFET",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "What is a key advantage of using MOSFETs in electronic circuits compared to other types of transistors?",
+   "hi": "इलेक्ट्रॉनिक परिपथों में, अन्य प्रकार के ट्रांजिस्टरों की तुलना में MOSFETs के उपयोग का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "High frequency response",
+    "High input impedance and low power consumption",
+    "Ability to handle higher voltages and currents than BJTs",
+    "Ability to amplify both AC and DC signals"
+   ],
+   "hi": [
+    "उच्च आवृत्ति अनुक्रिया।",
+    "उच्च इनपुट प्रतिबाधा और निम्न शक्ति-उपभोग।",
+    "BJT की तुलना में उच्च वोल्टता और धाराओं को संभालने की क्षमता।",
+    "AC और DC दोनों सिग्नल के प्रवर्धन की क्षमता।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MOSFET",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "MOSFETs have high input impedance and low power consumption.",
+   "hi": "MOSFET में उच्च इनपुट प्रतिबाधा और कम शक्ति खपत होती है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Master cylinder",
+  "chapter": "Brakes, Steering & Suspension",
+  "question": {
+   "en": "What is the main function of a master cylinder in a braking system?",
+   "hi": "ब्रेकिंग सिस्टम में मास्टर सिलेंडर का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To build up hydraulic pressure to operate the brakes",
+    "To measure the brake fluid level",
+    "To control the engine speed",
+    "To absorb vibrations from the road"
+   ],
+   "hi": [
+    "ब्रेक संचालित करने के लिए हाइड्रोलिक दाब का निर्माण करना",
+    "ब्रेक के द्रव स्तर को मापना",
+    "इंजन की चाल को नियंत्रित करना",
+    "सड़क से कंपन को अवशोषित करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Master cylinder",
+   "keyConcept": "Brakes, Steering & Suspension • Mechanic Motor Vehicle",
+   "en": "The master cylinder builds hydraulic pressure to operate brakes.",
+   "hi": "मास्टर सिलेंडर ब्रेक चलाने के लिए हाइड्रोलिक दाब बनाता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Workplace safety body",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following organisations is responsible for enforcing workplace safety regulations in India?",
+   "hi": "भारत में कार्यस्थल सुरक्षा विनियमों को लागू करने के लिए निम्नलिखित में से कौन-सा संगठन उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "World Health Organization (WHO)",
+    "Food and Drug Administration (FDA)",
+    "Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "hi": [
+    "विश्व स्वास्थ्य संगठन (WHO)",
+    "खाद्य एवं औषधि प्रशासन (FDA)",
+    "महानिदेशालय, फैक्टरी सलाह सेवा और श्रम संस्थान (DGFASLI)",
+    "पर्यावरण संरक्षण एजेंसी (EPA)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Workplace safety body",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "DGFASLI enforces workplace safety regulations in India.",
+   "hi": "DGFASLI भारत में कार्यस्थल सुरक्षा नियम लागू करता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Battery",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "Which component stores electrical energy in a vehicle?",
+   "hi": "वाहन में विद्युत ऊर्जा का भंडारण कौन-सा घटक करता है?"
+  },
+  "options": {
+   "en": [
+    "DC Generator/Dynamo",
+    "Battery",
+    "Alternator",
+    "Starter motor"
+   ],
+   "hi": [
+    "DC जनित्र/डायनेमो",
+    "बैटरी",
+    "प्रत्यावर्तित्र",
+    "स्टार्टर मोटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Battery",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "The battery stores electrical energy in a vehicle.",
+   "hi": "बैटरी वाहन में विद्युत ऊर्जा संग्रहित करती है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Combustion chamber requirements",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Read the statements carefully and select the correct option. The basic requirements of a good combustion chamber is to provide: I) low power output II) high thermal efficiency and low specific fuel consumption III) smooth engine operation IV) reduced exhaust pollutants",
+   "hi": "कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए। एक उत्तम दहन कक्ष की मूल अपेक्षाएँ क्या होती हैं? I) निम्न शक्ति निर्गत II) उच्च ऊष्मीय दक्षता और निम्न विशिष्ट ईंधन खपत III) सुचारू इंजन प्रचालन IV) निम्नतर निकास प्रदूषक"
+  },
+  "options": {
+   "en": [
+    "II, III and IV",
+    "I and II",
+    "I and IV",
+    "Only I"
+   ],
+   "hi": [
+    "II, III और IV",
+    "I और II",
+    "I और IV",
+    "केवल I"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Combustion chamber requirements",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "A good chamber gives high efficiency, smooth operation and low pollutants.",
+   "hi": "अच्छा दहन कक्ष उच्च दक्षता, सुचारू प्रचालन और कम प्रदूषक देता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Resistor network",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "A circuit consists of three resistors; 15 ohms, 10 ohms, and 20 ohms. The 15-ohm resistor is in series with the parallel combination of the 10-ohm and 20-ohm resistors. If a 24 V battery is applied across the circuit, what is the total current flowing through the circuit?",
+   "hi": "किसी परिपथ में 15 ओम, 10 ओम और 20 ओम के तीन प्रतिरोधक हैं। 15-ओम प्रतिरोधक, 10-ओम और 20-ओम प्रतिरोधकों के समांतर संयोजन के साथ श्रेणी क्रम में है। यदि परिपथ में 24 V की बैटरी लगाई जाती है, तो कुल धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ],
+   "hi": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Resistor network",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "Parallel part = 6.67 Ω; total = 21.67 Ω; I = 24/21.67 ≈ 1.1 A.",
+   "hi": "समांतर भाग = 6.67 Ω; कुल = 21.67 Ω; I = 24/21.67 ≈ 1.1 A।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "CI engine suction",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about the four-stroke diesel engine?",
+   "hi": "चार-स्ट्रोक डीजल इंजन के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Cycles in both petrol and diesel engines consist of suction, compression, ignition, expansion and exhaust.",
+    "In C.I. engines, air-fuel mixture is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "In C.I. engines, only air is sucked during the stroke and the fuel is injected in the cylinder near the end of the compression stroke.",
+    "The operation of C.I. engines (or diesel engines) is practically the same as those of S.I. engines."
+   ],
+   "hi": [
+    "पेट्रोल और डीजल दोनों इंजनों में चक्रों में चूषण, संपीडन, प्रज्वलन, प्रसरण और रेचन सम्मिलित होते हैं।",
+    "C.I. इंजन में, स्ट्रोक के दौरान वायु-ईंधन मिश्रण का चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन में, स्ट्रोक के दौरान केवल वायु का चूषण होता है और ईंधन को संपीडन स्ट्रोक के अंत के निकट सिलेंडर में अंतःक्षेपित किया जाता है।",
+    "C.I. इंजन (या डीजल इंजन) का प्रचालन व्यावहारिक रूप से S.I. इंजन के समान ही होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CI engine suction",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "A CI engine sucks only air; fuel is injected near the end of compression.",
+   "hi": "CI इंजन केवल वायु चूसता है; ईंधन संपीडन के अंत के पास इंजेक्ट होता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Feeler gauge",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following instruments is used for the measurement of piston ring end gap in the cylinder?",
+   "hi": "सिलेंडर में पिस्टन रिंग अंतिम अंतराल की माप के लिए निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Micrometer",
+    "Vernier caliper",
+    "Dial gauge",
+    "Feeler gauge"
+   ],
+   "hi": [
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल गेज",
+    "फीलर गेज"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Feeler gauge",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Piston ring end gap is measured with a feeler gauge.",
+   "hi": "पिस्टन रिंग एंड गैप फीलर गेज से मापा जाता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Lead-acid battery plates",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "In a charged lead-acid battery, what is the chemical composition of the active material of the positive plate, which converts to lead sulfate (PbSO₄) during discharge?",
+   "hi": "चार्ज की गई लेड-एसिड बैटरी में धनात्मक पट्टिका के सक्रिय पदार्थ का रासायनिक संघटन क्या है, जो विसर्जन के दौरान लेड सल्फेट (PbSO₄) में बदल जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphuric acid (H₂SO₄)",
+    "Lead (Pb)",
+    "Lead dioxide (PbO₂)",
+    "Lead sulfate (PbSO₄)"
+   ],
+   "hi": [
+    "सल्फ्यूरिक अम्ल (H₂SO₄)",
+    "लेड (Pb)",
+    "लेड डाइऑक्साइड (PbO₂)",
+    "लेड सल्फेट (PbSO₄)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid battery plates",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "The positive plate's active material in the charged state is lead dioxide (PbO₂); during discharge it converts to lead sulfate (PbSO₄).",
+   "hi": "चार्ज अवस्था में धनात्मक पट्टिका का सक्रिय पदार्थ लेड डाइऑक्साइड (PbO₂) होता है; विसर्जन के दौरान यह लेड सल्फेट (PbSO₄) में बदल जाता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Pins and clips",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "For what purpose are pins and clips used in engineering drawings?",
+   "hi": "इंजीनियरी ड्राइंग में पिन और क्लिप का उपयोग किस उद्देश्य के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To transfer dimensions and dividing lines into a number of equal parts",
+    "To draw horizontal lines, parallel lines and to guide/hold the set squares",
+    "To fasten the drawing sheet on to the drawing board firmly so that it does not shake",
+    "To support the drawing paper/tracing paper for making drawings"
+   ],
+   "hi": [
+    "विमाओं को स्थानांतरित करना और रेखाओं को बराबर भागों में बांटना",
+    "क्षैतिज रेखाएँ, समानांतर रेखाएँ खींचना और सेट स्क्वेयर का संचालन करना/पकड़ना",
+    "ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखना ताकि वह हिले-डुले नहीं",
+    "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pins and clips",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "Pins and clips fasten the sheet firmly to the drawing board.",
+   "hi": "पिन और क्लिप शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखते हैं।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Transmission system",
+  "chapter": "Transmission & Clutch",
+  "question": {
+   "en": "Which of the following systems is used to transmit engine torque to the driving wheels to drive a vehicle on the road?",
+   "hi": "सड़क पर वाहन चलाने के लिए इंजन टॉर्क को ड्राइविंग पहियों तक प्रेषित करने के लिए निम्नलिखित में से कौन-सी प्रणाली प्रयुक्त की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Transmission system",
+    "Steering system",
+    "Differential gear mechanism",
+    "Four bar chain mechanism"
+   ],
+   "hi": [
+    "पारेषण प्रणाली",
+    "स्टीयरिंग प्रणाली",
+    "विभेदी गियर यंत्रावली",
+    "चतुदंड श्रृंखला यंत्रावली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Transmission system",
+   "keyConcept": "Transmission & Clutch • Mechanic Motor Vehicle",
+   "en": "The transmission system transmits engine torque to driving wheels.",
+   "hi": "पारेषण प्रणाली इंजन टॉर्क को ड्राइविंग पहियों तक पहुँचाती है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Compression ratio",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "What is the limiting value of compression ratio on which usually a petrol engine works?",
+   "hi": "संपीडन अनुपात का वह सीमांत मान क्या है जिस पर सामान्यतः पेट्रोल इंजन कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Compression ratio = 6",
+    "Compression ratio = 8",
+    "Compression ratio = 22",
+    "Compression ratio = 14"
+   ],
+   "hi": [
+    "संपीडन अनुपात = 6",
+    "संपीडन अनुपात = 8",
+    "संपीडन अनुपात = 22",
+    "संपीडन अनुपात = 14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compression ratio",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "The usual limiting compression ratio for a petrol engine is about 8.",
+   "hi": "पेट्रोल इंजन का सामान्य सीमांत संपीडन अनुपात लगभग 8 है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Alternator parts",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "Which of the following is NOT a component of an alternator?",
+   "hi": "निम्नलिखित में से कौन-सा प्रत्यावर्तित्र का घटक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Carburetor",
+    "Voltage regulator",
+    "Rotor",
+    "Stator"
+   ],
+   "hi": [
+    "कार्बुरेटर",
+    "वोल्टेज रेगुलेटर",
+    "रोटर",
+    "स्टेटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Alternator parts",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "A carburetor is not a component of an alternator.",
+   "hi": "कार्बुरेटर प्रत्यावर्तित्र का घटक नहीं है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Velocity-time graph",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a velocity-time graph, the negative slope represents _____.",
+   "hi": "वेग-समय ग्राफ में, ऋणात्मक प्रवणता ______ को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "retardation",
+    "displacement",
+    "acceleration",
+    "distance"
+   ],
+   "hi": [
+    "मंदन",
+    "विस्थापन",
+    "त्वरण",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Velocity-time graph",
+   "keyConcept": "Workshop Calculation • Mechanic Motor Vehicle",
+   "en": "Negative slope of a velocity-time graph represents retardation.",
+   "hi": "वेग-समय ग्राफ की ऋणात्मक प्रवणता मंदन दर्शाती है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Rubber hysteresis",
+  "chapter": "Brakes, Steering & Suspension",
+  "question": {
+   "en": "The percentage of energy loss per unit deformation from friction happening inside the rubber, which creates heat build-up in the rubber, and is measured as in terms of the temperature, is known as _____.",
+   "hi": "रबर के अंदर होने वाले घर्षण से प्रति इकाई विरूपण में ऊर्जा हानि का प्रतिशत, जो रबर में ऊष्मा उत्पादित करता है, और तापमान के संदर्भ में मापा जाता है, उसे _____ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "creep",
+    "resilience",
+    "stress-strain test",
+    "hysteresis"
+   ],
+   "hi": [
+    "क्रीप",
+    "प्रतिस्कंदन",
+    "प्रतिबल-विकृति परीक्षण",
+    "शैथिल्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Rubber hysteresis",
+   "keyConcept": "Brakes, Steering & Suspension • Mechanic Motor Vehicle",
+   "en": "Energy loss with heat build-up in rubber is hysteresis.",
+   "hi": "रबर में ऊष्मा उत्पन्न करने वाली ऊर्जा हानि शैथिल्य है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Fuel water separator",
+  "chapter": "Fuel & Intake System",
+  "question": {
+   "en": "A fuel water separator is used to:",
+   "hi": "निम्नलिखित में से किसके लिए ईंधन जल पृथक्कारक का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "remove water from diesel fuel",
+    "remove lubricant from diesel fuel",
+    "reduce engine noise",
+    "control fuel flow rate"
+   ],
+   "hi": [
+    "डीजल ईंधन से जल को हटाने के लिए",
+    "डीजल ईंधन से स्नेहक को हटाने के लिए",
+    "इंजन शोर को कम करने के लिए",
+    "ईंधन प्रवाह दर को नियंत्रित करने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuel water separator",
+   "keyConcept": "Fuel & Intake System • Mechanic Motor Vehicle",
+   "en": "It removes water from diesel fuel.",
+   "hi": "यह डीजल ईंधन से जल हटाता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Intercooler airflow",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "In intercooler, cooler air from outside is blown across the intercooler's fins by:",
+   "hi": "इंटरकूलर में, बाहर से आने वाली शीतल वायु __________ द्वारा इंटरकूलर के पंखों में प्रवाहित की जाती है।"
+  },
+  "options": {
+   "en": [
+    "the vehicle's motion",
+    "the turbocharger",
+    "a separate, dedicated fan",
+    "the engine cooling fan"
+   ],
+   "hi": [
+    "वाहन की गति",
+    "टर्बो चार्जर",
+    "एक पृथक, डेडिकेटेड पंखे",
+    "इंजन कूलिंग पंखे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Intercooler airflow",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "Outside air is blown across intercooler fins by the engine cooling fan.",
+   "hi": "बाहरी वायु इंजन कूलिंग पंखे द्वारा इंटरकूलर फिनों पर प्रवाहित होती है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Anti-wear additive",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following elements is used in lubrication oil as an anti-wear additive?",
+   "hi": "निम्नलिखित में से कौन-सा तत्व स्नेहन तेल में प्रति-घर्षण योजक के रूप में प्रयुक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper (Cu)",
+    "Barium (Ba)",
+    "Boron (B)",
+    "Calcium (Ca)"
+   ],
+   "hi": [
+    "कॉपर (Cu)",
+    "बेरियम (Ba)",
+    "बोरोन (B)",
+    "कैल्शियम (Ca)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Anti-wear additive",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "Boron compounds are used as anti-wear additives in lubricating oil; calcium/barium compounds are detergents and copper compounds are mainly antioxidants.",
+   "hi": "बोरॉन यौगिक स्नेहक तेल में प्रति-घर्षण योजक के रूप में प्रयुक्त होते हैं; कैल्शियम/बेरियम यौगिक डिटर्जेंट और ताँबा यौगिक मुख्यतः एंटीऑक्सीडेंट होते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Three-way catalytic converter",
+  "chapter": "Emission & Environment",
+  "question": {
+   "en": "Read the given statements carefully and select the most appropriate option. In three-way catalytic converters (TWC), where the term 'three-way' is in relation to the three regulated emissions, the converter is designed to reduce: 1. unburnt hydrocarbons are oxidised into water/steam 2. oxides are converted into nitrogen and oxygen 3. carbon monoxide is oxidised into carbon dioxide",
+   "hi": "दिए गए कथनों को ध्यानपूर्वक पढ़िए और सबसे उपयुक्त विकल्प चुनिए। थ्री-वे कैटेलिटिक कन्वर्टर में 'थ्री-वे' तीन विनियमित उत्सर्जनों से संबंधित है; कन्वर्टर निम्न को कम करने के लिए बनाया गया है: 1. अदग्ध हाइड्रोकार्बन जल/वाष्प में ऑक्सीकृत होते हैं 2. नाइट्रोजन ऑक्साइड नाइट्रोजन और ऑक्सीजन में परिवर्तित होते हैं 3. कार्बन मोनोऑक्साइड कार्बन डाइऑक्साइड में ऑक्सीकृत होती है"
+  },
+  "options": {
+   "en": [
+    "Only I and III",
+    "I, II and III",
+    "Only I and II",
+    "Only II and III"
+   ],
+   "hi": [
+    "केवल I और III",
+    "I, II और III",
+    "केवल I और II",
+    "केवल II और III"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Three-way catalytic converter",
+   "keyConcept": "Emission & Environment • Mechanic Motor Vehicle",
+   "en": "A TWC oxidises HC and CO and reduces nitrogen oxides.",
+   "hi": "TWC हाइड्रोकार्बन और CO का ऑक्सीकरण तथा नाइट्रोजन ऑक्साइड का अपचयन करता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Float chamber",
+  "chapter": "Fuel & Intake System",
+  "question": {
+   "en": "The primary function of the float in the float chamber is to:",
+   "hi": "फ्लोट चैंबर में फ्लोट का प्राथमिक कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "regulate air intake",
+    "mix air and fuel",
+    "increase the fuel pressure",
+    "maintain a constant fuel level"
+   ],
+   "hi": [
+    "वायु इनटेक को नियमित करना",
+    "वायु और ईंधन को मिश्रित करना",
+    "ईंधन दाब को बढ़ाना",
+    "नियत ईंधन स्तर बनाए रखना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Float chamber",
+   "keyConcept": "Fuel & Intake System • Mechanic Motor Vehicle",
+   "en": "The float maintains a constant fuel level in the float chamber.",
+   "hi": "फ्लोट फ्लोट चैंबर में नियत ईंधन स्तर बनाए रखता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Specific gravity",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The unit for specific gravity is _____.",
+   "hi": "विशिष्ट गुरुत्व का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "no unit (dimensionless)"
+   ],
+   "hi": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "कोई मात्रक नहीं है (विमाहीन)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Specific gravity",
+   "keyConcept": "Workshop Calculation • Mechanic Motor Vehicle",
+   "en": "Specific gravity is a ratio, so it has no unit.",
+   "hi": "विशिष्ट गुरुत्व एक अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "F-head combustion chamber",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "In an F-shaped combustion chamber, which of the following parts is generally NOT located on the extended side of the combustion chamber in a petrol engine?",
+   "hi": "F-आकार के दहन कक्ष में, पेट्रोल इंजन में निम्नलिखित में से कौन-सा भाग सामान्यतः दहन कक्ष के विस्तारित पार्श्व पर स्थित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Inlet valve",
+    "Spark plug",
+    "Outlet valve",
+    "Camshaft"
+   ],
+   "hi": [
+    "इनटेक वाल्व",
+    "स्पार्क प्लग",
+    "निकास वाल्व",
+    "कैमशाफ्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "F-head combustion chamber",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "The camshaft is generally not on the extended side of an F-head chamber.",
+   "hi": "कैमशाफ्ट सामान्यतः F-हेड कक्ष के विस्तारित पार्श्व पर नहीं होता।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Heat treatment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the advantage of giving heat treatment to a material?",
+   "hi": "किसी पदार्थ को ऊष्मा उपचार देने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "To decrease the melting point of the material",
+    "To increase the weight of the material",
+    "To change it from one element to another element",
+    "To make surgical knives of sharp edges"
+   ],
+   "hi": [
+    "पदार्थ के गलनांक को कम करने के लिए",
+    "पदार्थ का वजन बढ़ाने के लिए",
+    "इसे एक तत्व से दूसरे तत्व में बदलने के लिए",
+    "तीक्ष्ण किनारों वाले सर्जिकल चाकू बनाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Heat treatment",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Heat treatment hardens edges, e.g. for sharp surgical knives.",
+   "hi": "ऊष्मा उपचार किनारों को कठोर करता है, जैसे तीक्ष्ण सर्जिकल चाकुओं के लिए।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Clutch release bearing",
+  "chapter": "Transmission & Clutch",
+  "question": {
+   "en": "A vital component of a car's clutch system positioned on the clutch housing, which slides along a hollow shaft and moves through the clutch fork aided by hydraulic or cable pressure, is known as:",
+   "hi": "कार की क्लच प्रणाली का महत्वपूर्ण घटक क्लच हाउसिंग पर स्थित होता है, जो एक खोखली शाफ्ट के अनुदिश स्लाइड करता है और द्रवचालित या केबल दाब की सहायता से क्लच फोर्क के माध्यम से गति करता है, उसे _____________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "cushion spring",
+    "clutch release bearing",
+    "lever",
+    "fork arm"
+   ],
+   "hi": [
+    "कुशन कमानी",
+    "क्लच रिलीज बियरिंग",
+    "लीवर",
+    "फोर्क आर्म"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clutch release bearing",
+   "keyConcept": "Transmission & Clutch • Mechanic Motor Vehicle",
+   "en": "The clutch release bearing slides on a hollow shaft via the clutch fork.",
+   "hi": "क्लच रिलीज़ बेयरिंग क्लच फोर्क द्वारा खोखली शाफ्ट पर स्लाइड करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Synthetic lubricants",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "Which of the following types of lube oils are used in airline industries?",
+   "hi": "एयरलाइन उद्योगों में निम्नलिखित में से किस प्रकार के स्नेहक तेलों का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Grease and bee wax lubricants",
+    "Natural petroleum lubricants",
+    "Synthetic lubricants",
+    "Biodiesel lubricants"
+   ],
+   "hi": [
+    "ग्रीस और मधुमोम स्नेहक",
+    "प्राकृतिक पेट्रोलियम स्नेहक",
+    "सिंथेटिक स्नेहक",
+    "बायोडीजल स्नेहक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Synthetic lubricants",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "Synthetic lubricants are used in airline industries.",
+   "hi": "एयरलाइन उद्योगों में सिंथेटिक स्नेहक प्रयुक्त होते हैं।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Sleeve valve",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "A tube-like structure lies between a piston and cylinder wall that regulates the flow of air and fuel inside the cylinder. This valve has a small hole in the side that promptly lines up with the hole of a cylinder. This valve is known as:",
+   "hi": "पिस्टन और सिलेंडर की दीवार के बीच एक ट्यूब जैसी संरचना होती है जो सिलेंडर के अंदर वायु और ईंधन के प्रवाह को नियंत्रित करती है। इस वाल्व के किनारे एक छोटा सा छेद होता है जो सिलेंडर के छेद के साथ तुरंत जुड़ जाता है। इस वाल्व को __________ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "butterfly valve",
+    "sleeve valve",
+    "valve in form of port",
+    "poppet valve"
+   ],
+   "hi": [
+    "बटरफ्लाई वाल्व",
+    "स्लीव वाल्व",
+    "पोर्ट के रूप में वाल्व",
+    "पॉपेट वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sleeve valve",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "The tube-like valve between piston and cylinder wall is a sleeve valve.",
+   "hi": "पिस्टन और सिलेंडर दीवार के बीच नली जैसा वाल्व स्लीव वाल्व है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Nitrogen oxides",
+  "chapter": "Emission & Environment",
+  "question": {
+   "en": "Nitrogen oxides are formed during combustion primarily due to:",
+   "hi": "दहन के दौरान मुख्यतः किस कारण से नाइट्रोजन ऑक्साइड बनते हैं?"
+  },
+  "options": {
+   "en": [
+    "the absence of oxygen",
+    "the presence of water vapour",
+    "low temperatures and pressure",
+    "high temperatures and pressure"
+   ],
+   "hi": [
+    "ऑक्सीजन की अनुपस्थिति",
+    "जल वाष्प की उपस्थिति",
+    "निम्न ताप और दाब",
+    "उच्च ताप और दाब"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Nitrogen oxides",
+   "keyConcept": "Emission & Environment • Mechanic Motor Vehicle",
+   "en": "NOx forms at high combustion temperature and pressure.",
+   "hi": "NOx उच्च दहन ताप और दाब पर बनता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Differential",
+  "chapter": "Transmission & Clutch",
+  "question": {
+   "en": "A mechanism that can split the power of a propeller shaft to the rear axle and produce variation in the speed of rear wheels when the vehicle takes a turn is called a/an:",
+   "hi": "वह तंत्र जो प्रोपेलर शाफ्ट के पावर को पश्च धुरी में विभक्त कर सकता है और वाहन के मुड़ने पर पीछे के पहियों की चाल में परिवर्तन उत्पन्न कर सकता है, क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "integral unit",
+    "automatic clutch unit",
+    "torque convertor",
+    "differential unit"
+   ],
+   "hi": [
+    "इंटीग्रल यूनिट",
+    "ऑटोमैटिक क्लच यूनिट",
+    "टॉर्क कन्वर्टर",
+    "डिफरेंशियल यूनिट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Differential",
+   "keyConcept": "Transmission & Clutch • Mechanic Motor Vehicle",
+   "en": "The differential splits drive and allows rear wheels different speeds in turns.",
+   "hi": "डिफरेंशियल ड्राइव बाँटता है और मोड़ पर पिछले पहियों की चाल भिन्न रखता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Connecting rod big end",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following methods helps the easier assembly and disassembly by providing a more efficient way to fit the connecting rod around the crankshaft journal, particularly in tight engine compartment, in an internal combustion engine?",
+   "hi": "निम्नलिखित में से कौन-सी विधि आंतरिक दहन इंजन में, विशेष रूप से संकीर्ण इंजन कक्ष में, क्रैंकशाफ्ट जर्नल के चारों ओर संयोजी छड़ को फिट करने का कुशल तरीका देकर आसान जोड़ना और खोलना संभव बनाती है?"
+  },
+  "options": {
+   "en": [
+    "Small end trimming linearly on a connecting rod",
+    "Big end split orthogonally on a connecting rod",
+    "Big end split obliquely on a connecting rod",
+    "Small end union linearly on a connecting rod"
+   ],
+   "hi": [
+    "संयोजी छड़ पर रैखिक रूप से स्मॉल एंड ट्रिमिंग",
+    "संयोजी छड़ पर लंबकोणीय रूप से बिग एंड स्प्लिट",
+    "संयोजी छड़ पर तिर्यक रूप से बिग एंड स्प्लिट",
+    "संयोजी छड़ पर रैखिक रूप से स्मॉल एंड यूनियन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Connecting rod big end",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "An obliquely split big end eases assembly around the crank journal.",
+   "hi": "तिर्यक विभाजित बिग एंड क्रैंक जर्नल के चारों ओर जोड़ना आसान करता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Chain-thin line",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "According to BIS SP 46-2003, which of the following applications is correctly represented by a chain-thin line in engineering drawings?",
+   "hi": "BIS SP 46-2003 के अनुसार, इंजीनियरी ड्राइंग में निम्नलिखित में से कौन-सा अनुप्रयोग चेन-पतली रेखा द्वारा सही ढंग से दर्शाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Center lines",
+    "Hidden edges",
+    "Dimension lines",
+    "Visible edges"
+   ],
+   "hi": [
+    "केंद्र रेखाएँ",
+    "छिपे हुए कोर",
+    "विमा रेखाएँ",
+    "दृश्यमान कोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Chain-thin line",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "Chain-thin lines represent centre lines.",
+   "hi": "चेन-पतली रेखाएँ केंद्र रेखाएँ दर्शाती हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Diesel cycle",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "In a diesel engine, heat is supplied at which of the following thermodynamic processes?",
+   "hi": "डीजल इंजन में, ऊष्मा की आपूर्ति निम्नलिखित में से किस ऊष्मागतिक प्रक्रम में की जाती है?"
+  },
+  "options": {
+   "en": [
+    "At constant pressure process",
+    "At constant volume process",
+    "At constant temperature process",
+    "At adiabatic compression process"
+   ],
+   "hi": [
+    "स्थिर दाब प्रक्रम में",
+    "स्थिर आयतन प्रक्रम में",
+    "स्थिर ताप प्रक्रम में",
+    "रुद्धोष्म संपीडन प्रक्रम में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Diesel cycle",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "In the diesel cycle heat is supplied at constant pressure.",
+   "hi": "डीजल चक्र में ऊष्मा स्थिर दाब पर दी जाती है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Emergency evacuation",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the purpose of an emergency evacuation plan?",
+   "hi": "आपातकालीन निकासी योजना का क्या उद्देश्य है?"
+  },
+  "options": {
+   "en": [
+    "To ensure safe and orderly evacuation during emergencies",
+    "To avoid safety drills",
+    "To increase productivity",
+    "To allow workers to leave early"
+   ],
+   "hi": [
+    "आपातकालीन स्थिति के दौरान सुरक्षित और व्यवस्थित निकासी सुनिश्चित करना",
+    "सुरक्षा अभ्यासों की उपेक्षा करना",
+    "उत्पादकता में वृद्धि करना",
+    "श्रमिकों को जल्दी जाने की सुविधा प्रदान करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Emergency evacuation",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "The plan ensures safe, orderly evacuation in emergencies.",
+   "hi": "योजना आपात स्थिति में सुरक्षित, व्यवस्थित निकासी सुनिश्चित करती है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Electrical injury",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for electrical injuries when a person comes in contact with electrical equipment?",
+   "hi": "जब कोई व्यक्ति विद्युत उपकरणों के संपर्क में आता है तो विद्युत अभिघात का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Electrical equipment is not properly grounded.",
+    "Current flows through the body causing harm.",
+    "Devices are used for too long.",
+    "Electrical devices are too powerful."
+   ],
+   "hi": [
+    "विद्युत उपकरण उचित रूप से अर्थ किए गए नहीं होते हैं।",
+    "धारा, शरीर से प्रवाहित होती है जिससे क्षति होती है।",
+    "उपकरणों का उपयोग बहुत लंबे समय तक किया जाता है।",
+    "विद्युत उपकरण बहुत शक्तिशाली होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electrical injury",
+   "keyConcept": "Safety • Mechanic Motor Vehicle",
+   "en": "Injury occurs when current flows through the body.",
+   "hi": "धारा शरीर से प्रवाहित होने पर विद्युत चोट लगती है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Piston ring gap",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "A type of internal spring force expands a piston ring based on the design and properties of the material used. It is determined by ______.",
+   "hi": "एक प्रकार का आंतरिक स्प्रिंग बल, जो प्रयुक्त सामग्री के डिज़ाइन और गुणों पर आधारित पिस्टन रिंग को विस्तारित करता है, ______ द्वारा निर्धारित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "forced piston ring gap",
+    "compressed spring ring gap",
+    "compressed ring gap",
+    "free piston ring gap"
+   ],
+   "hi": [
+    "बलपूर्वक पिस्टन रिंग गैप",
+    "संपीडित स्प्रिंग रिंग गैप",
+    "संपीडित रिंग गैप",
+    "मुक्त पिस्टन रिंग अंतराल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Piston ring gap",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Ring expansion force is determined by the free piston ring gap.",
+   "hi": "रिंग विस्तार बल मुक्त पिस्टन रिंग गैप से निर्धारित होता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Quiet diesel technology",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "What is the goal of quiet diesel technology?",
+   "hi": "क्वाइट डीजल प्रौद्योगिकी का क्या लक्ष्य है?"
+  },
+  "options": {
+   "en": [
+    "To reduce the noise, vibration and harshness (NVH) to the level of petrol engines",
+    "To eliminate the need for fuel injection systems",
+    "To make diesel engines larger in size",
+    "To increase the combustion pressure in diesel engines"
+   ],
+   "hi": [
+    "पेट्रोल इंजन के स्तर तक शोर, कंपन और कर्कशता (NVH) को कम करना",
+    "ईंधन अंतःक्षेपण प्रणाली की आवश्यकता को समाप्त करना",
+    "डीजल इंजन को आकार में बड़ा बनाना",
+    "डीजल इंजन में दहन दाब को बढ़ाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Quiet diesel technology",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "It aims to reduce NVH to petrol-engine levels.",
+   "hi": "इसका लक्ष्य NVH को पेट्रोल इंजन स्तर तक कम करना है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Clutch cushion spring",
+  "chapter": "Transmission & Clutch",
+  "question": {
+   "en": "Which of the following options is correct when the pressure plate position is such that the cushion spring of clutch is NOT compressed?",
+   "hi": "जब दाब प्लेट की स्थिति इस प्रकार होती है कि क्लच की कुशन कमानी संपीड़ित नहीं होती है, तो निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "It is in the engagement phase.",
+    "It is in the partial engagement phase.",
+    "The clutch is closed.",
+    "The clutch is open."
+   ],
+   "hi": [
+    "यह संलग्नता प्रावस्था में होता है।",
+    "यह आंशिक संलग्नता प्रावस्था में होता है।",
+    "क्लच बंद हो जाता है।",
+    "क्लच खुल जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Clutch cushion spring",
+   "keyConcept": "Transmission & Clutch • Mechanic Motor Vehicle",
+   "en": "If the cushion spring is not compressed, the clutch is open.",
+   "hi": "कुशन स्प्रिंग संपीड़ित न हो तो क्लच खुला होता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Connecting rod cut design",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following designs have the advantage of effectively preventing contact slippage and axial misplacement of the connecting rod cover and connecting rod body?",
+   "hi": "निम्नलिखित में से कौन-सा डिज़ाइन, कनेक्टिंग रॉड कवर और कनेक्टिंग रॉड बॉडी के संपर्क सर्पण और अक्षीय विस्थापन को प्रभावी रूप से रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Straight cut design",
+    "Oval cut design",
+    "Obliquely cut design",
+    "Curvilinear cut design"
+   ],
+   "hi": [
+    "ऋजु कट डिज़ाइन",
+    "अंडाकार कट डिज़ाइन",
+    "तिर्यक कट डिज़ाइन",
+    "वक्ररेखी कट डिज़ाइन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Connecting rod cut design",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Obliquely cut design prevents contact slippage and axial misplacement.",
+   "hi": "तिर्यक कट डिज़ाइन संपर्क सर्पण और अक्षीय विस्थापन रोकता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Vacuum booster",
+  "chapter": "Brakes, Steering & Suspension",
+  "question": {
+   "en": "When does a vacuum booster create a vacuum?",
+   "hi": "वैक्यूम बूस्टर, वैक्यूम कब बनाता है?"
+  },
+  "options": {
+   "en": [
+    "When the engine is off, and brake is applied",
+    "When the engine is running, and the brake is not applied",
+    "When the fuel level is low",
+    "When the brake is applied"
+   ],
+   "hi": [
+    "जब इंजन बंद हो और ब्रेक लगाया जाए",
+    "जब इंजन चल रहा हो और ब्रेक न लगाया जाए",
+    "जब ईंधन का स्तर निम्न हो",
+    "जब ब्रेक लगाया जाए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vacuum booster",
+   "keyConcept": "Brakes, Steering & Suspension • Mechanic Motor Vehicle",
+   "en": "Vacuum is created while the engine runs and brake is not applied.",
+   "hi": "इंजन चलने और ब्रेक न लगने पर वैक्यूम बनता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Multimeter current measurement",
+  "chapter": "Electrical & Electronics",
+  "question": {
+   "en": "When using a multimeter to measure current, which of the following is correct?",
+   "hi": "धारा को मापने के लिए मल्टीमीटर का उपयोग करते समय, निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "The multimeter is connected directly to the power source.",
+    "The multimeter is connected in series with the load.",
+    "The multimeter is connected only across resistive components.",
+    "The multimeter is connected in parallel with the load."
+   ],
+   "hi": [
+    "मल्टीमीटर को सीधे विद्युत स्रोत से जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।",
+    "मल्टीमीटर को केवल प्रतिरोधी घटकों के बीच जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ समांतर क्रम में जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Multimeter current measurement",
+   "keyConcept": "Electrical & Electronics • Mechanic Motor Vehicle",
+   "en": "For current, connect the multimeter in series with the load.",
+   "hi": "धारा के लिए मल्टीमीटर को लोड के श्रेणी क्रम में जोड़ें।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "CI compression temperature",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "The temperature of the air after compression stroke in a CI engine is:",
+   "hi": "CI इंजन में संपीडन स्ट्रोक के बाद वायु का तापमान _____________।"
+  },
+  "options": {
+   "en": [
+    "less than ambient temperature",
+    "ambient temperature only",
+    "high but not enough to ignite the fuel as spark plug is used to ignite the fuel",
+    "high enough to auto-ignite the fuel without any external ignition source"
+   ],
+   "hi": [
+    "परिवेश तापमान से कम होता है",
+    "केवल परिवेश तापमान होता है",
+    "उच्च होता है, लेकिन ईंधन को प्रज्वलित करने के लिए पर्याप्त नहीं होता, इसलिए ईंधन को प्रज्वलित करने के लिए स्पार्क प्लग का उपयोग किया जाता है",
+    "इतना अधिक होता है कि वह किसी बाह्य प्रज्वलन स्रोत के बिना भी ईंधन को स्वतः प्रज्वलित कर सकता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CI compression temperature",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Compressed air becomes hot enough to auto-ignite fuel.",
+   "hi": "संपीड़ित वायु ईंधन को स्वतः प्रज्वलित करने जितनी गर्म हो जाती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Neutral gear",
+  "chapter": "Transmission & Clutch",
+  "question": {
+   "en": "Which type of gear applies in a car when the engine is running and the clutch is engaged, and the clutch shaft gear drives the drive gear of the lay shaft and thus lay shaft also rotates and the main shaft remains stationary as no gears in main shaft are engaged with lay shaft gears?",
+   "hi": "जब इंजन चल रहा हो और क्लच इंगेज हो, और क्लच शाफ्ट गियर, ले शाफ्ट के ड्राइव गियर को चलाता है और इस प्रकार ले शाफ्ट भी घूमता है और मुख्य शाफ्ट स्थिर रहता है क्योंकि मुख्य शाफ्ट में कोई भी गियर ले शाफ्ट गियर के साथ इंगेज नहीं होता है, तो कार में किस प्रकार का गियर लगाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Top gear",
+    "First gear",
+    "Neutral gear",
+    "Reverse gear"
+   ],
+   "hi": [
+    "टॉप गियर",
+    "पहला गियर",
+    "न्यूट्रल गियर",
+    "रिवर्स गियर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Neutral gear",
+   "keyConcept": "Transmission & Clutch • Mechanic Motor Vehicle",
+   "en": "In neutral, lay shaft rotates but main shaft remains stationary.",
+   "hi": "न्यूट्रल में ले शाफ्ट घूमती है परंतु मुख्य शाफ्ट स्थिर रहती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Micrometer adjustment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following steps is INCORRECT for micrometer adjustment?",
+   "hi": "माइक्रोमीटर समायोजन के लिए निम्नलिखित में से कौन-सा चरण गलत है?"
+  },
+  "options": {
+   "en": [
+    "Insert the large end of wrench in the hole on the external cylinder.",
+    "Use the wrench to rotate the cylinder until zero is aligned.",
+    "Find set screw and loosen it.",
+    "Open the micrometer using friction stop."
+   ],
+   "hi": [
+    "बाहरी सिलेंडर के छेद में रिंच का बड़ा सिरा डालें।",
+    "सिलेंडर को घुमाने के लिए रिंच का उपयोग जब तक करें जब तक कि शून्य संरेखित न हो जाए।",
+    "सेट स्क्रू ढूंढें और उसे ढीला करें।",
+    "फ्रिक्शन स्टॉप का उपयोग करके माइक्रोमीटर खोलें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Micrometer adjustment",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Opening the micrometer using the friction stop is the incorrect step.",
+   "hi": "फ्रिक्शन स्टॉप से माइक्रोमीटर खोलना गलत चरण है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Cylinder block crack detection",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following methods are commonly used for detecting cracks in a cylinder block?",
+   "hi": "सिलेंडर ब्लॉक में दरारों का पता लगाने के लिए सामान्यतः निम्नलिखित में से किस विधि का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Ultrasonic testing and magnetic particle inspection",
+    "Compression gauge",
+    "Feeler gauge",
+    "Valve seat grinding machine"
+   ],
+   "hi": [
+    "अल्ट्रासोनिक परीक्षण और चुंबकीय कण निरीक्षण",
+    "संपीडन प्रमापी",
+    "फीलर गेज",
+    "वाल्व सीट पेषण मशीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Cylinder block crack detection",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Ultrasonic testing and magnetic particle inspection detect cracks.",
+   "hi": "अल्ट्रासोनिक परीक्षण और चुंबकीय कण निरीक्षण दरारें ज्ञात करते हैं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Engine valves",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following statements is correct about engine valves?",
+   "hi": "इंजन वाल्व के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The camshaft and its associated parts control the flame of sparks during ignition of the engine.",
+    "The valve’s head is perfectly positioned at a 30–45 degree angle that ideally fits with the valve seat, creating a firm seal.",
+    "Valves with their conical shapes control the flow of the entry of gases into an engine.",
+    "Poppet or mushroom valves are commonly found in two stroke engines for their remarkable features."
+   ],
+   "hi": [
+    "कैमशाफ्ट और उसके संबंधित भाग इंजन के प्रज्वलन के दौरान चिंगारी की ज्वाला को नियंत्रित करते हैं।",
+    "वाल्व का सिर 30–45 डिग्री के कोण पर स्थित होता है, जो वाल्व सीट के साथ आदर्श रूप से फिट बैठकर मजबूत सील बनाता है।",
+    "शंक्वाकार आकार वाले वाल्व इंजन में गैसों के प्रवेश के प्रवाह को नियंत्रित करते हैं।",
+    "पॉपेट या मशरूम वाल्व सामान्यतः अपनी उल्लेखनीय विशेषताओं के कारण दो-स्ट्रोक इंजन में पाए जाते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Engine valves",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "The valve head seats at 30–45° against the valve seat, forming a seal.",
+   "hi": "वाल्व हेड 30–45° पर वाल्व सीट से मिलकर सील बनाता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Hollow punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Gaskets, seals and spacers are made using:",
+   "hi": "गैस्केट, सील और स्पेसर _________________ का उपयोग करके बनाए जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "centre punch",
+    "hollow punch",
+    "pin punch",
+    "prick punch"
+   ],
+   "hi": [
+    "सेंटर पंच",
+    "होलो पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hollow punch",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Gaskets, seals and spacers are made with a hollow punch.",
+   "hi": "गैस्केट, सील और स्पेसर होलो पंच से बनाए जाते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Knife-edge file",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following files is used for filing narrow grooves and angles above 10°?",
+   "hi": "निम्न में से कौन-सी रेती, संकीर्ण खांचे और 10° से अधिक के कोण को रेतन करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Knife-edge file",
+    "Half round file",
+    "Square file",
+    "Triangular file"
+   ],
+   "hi": [
+    "नाइफ-एज रेती",
+    "अर्धगोल रेती",
+    "वर्गाकार रेती",
+    "त्रिकोण-रेती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Knife-edge file",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "A knife-edge file files narrow grooves and angles above 10°.",
+   "hi": "नाइफ-एज रेती संकीर्ण खाँचों और 10° से अधिक कोणों के लिए है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Bevel gear drilling machine",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following hand-operated drilling machines is used for drilling small diameter holes up to 6 mm?",
+   "hi": "निम्नलिखित में से कौन-सी हस्त-चालित ड्रिलिंग मशीन 6 mm तक के छोटे व्यास के छेदों को ड्रिल करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Electric hand drill",
+    "Ratchet drilling machine",
+    "Breast drilling machine",
+    "Bevel gear type drilling machine"
+   ],
+   "hi": [
+    "इलेक्ट्रिक हैंड ड्रिल",
+    "रैचेट ड्रिलिंग मशीन",
+    "ब्रेस्ट ड्रिलिंग मशीन",
+    "बेवल गियर टाइप ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bevel gear drilling machine",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Bevel gear type hand drilling machine drills holes up to 6 mm.",
+   "hi": "बेवल गियर हस्त ड्रिलिंग मशीन 6 mm तक छेद करती है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Non-functional dimensions are _______________.",
+   "hi": "गैर-कार्यात्मक विमाएं _______________ होती हैं।"
+  },
+  "options": {
+   "en": [
+    "not essential for the function of the space or component",
+    "essential for the function of the space or component",
+    "derived from the values of the related features of a drawing",
+    "directly derived from the values given on a drawing"
+   ],
+   "hi": [
+    "स्थान या घटक के कार्य के लिए आवश्यक नहीं",
+    "स्थान या घटक के कार्य के लिए आवश्यक",
+    "ड्राइंग की संबंधित विशेषताओं के मानों से व्युत्पन्न",
+    "सीधे ड्राइंग पर दिए गए मानों से व्युत्पन्न"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Mechanic Motor Vehicle",
+   "en": "Non-functional dimensions are not essential for component function.",
+   "hi": "गैर-कार्यात्मक विमाएँ घटक के कार्य के लिए आवश्यक नहीं होतीं।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Hydraulic press",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A hydraulic press is a designated special tool for:",
+   "hi": "हाइड्रोलिक प्रेस, _____________ के लिए निर्दिष्ट एक विशेष उपकरण है।"
+  },
+  "options": {
+   "en": [
+    "crankshaft checking",
+    "piston clearance",
+    "bearing oil-clearance check",
+    "refitting of liner"
+   ],
+   "hi": [
+    "क्रैंकशाफ्ट जांच",
+    "पिस्टन क्लीयरेंस",
+    "बेयरिंग ऑयल-क्लीयरेंस जांच",
+    "लाइनर की रीफिटिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hydraulic press",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "A hydraulic press is used for refitting liners.",
+   "hi": "हाइड्रोलिक प्रेस लाइनर रीफिटिंग के लिए प्रयुक्त होता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Round nose pliers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of pliers is used to shape loops in wires and to form curves in light metal strips?",
+   "hi": "निम्नलिखित में से किस प्रकार के प्लायर का उपयोग तारों में लूप का आकार देने और हल्की धातु की पट्टियों में वक्र बनाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flat nose pliers",
+    "Round nose pliers",
+    "Slip-joint pliers",
+    "End cutting pliers"
+   ],
+   "hi": [
+    "फ्लैट नोज प्लायर",
+    "राउंड नोज प्लायर",
+    "स्लिप-जॉइंट प्लायर",
+    "एंड कटिंग प्लायर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Round nose pliers",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "Round nose pliers form loops in wire and curves in light strips.",
+   "hi": "राउंड नोज प्लायर तार में लूप और हल्की पट्टियों में वक्र बनाता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Thermostat",
+  "chapter": "Cooling & Lubrication",
+  "question": {
+   "en": "When the thermostat is closed, it prevents water from entering the:",
+   "hi": "जब थर्मोस्टेट बंद होता है, तो यह जल को ___________ में प्रवेश करने से रोकता है।"
+  },
+  "options": {
+   "en": [
+    "engine block",
+    "water pump",
+    "radiator",
+    "cylinder head"
+   ],
+   "hi": [
+    "इंजन ब्लॉक",
+    "जल पंप",
+    "रेडिएटर",
+    "सिलेंडर हेड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Thermostat",
+   "keyConcept": "Cooling & Lubrication • Mechanic Motor Vehicle",
+   "en": "A closed thermostat prevents water entering the radiator.",
+   "hi": "बंद थर्मोस्टेट जल को रेडिएटर में जाने से रोकता है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Valve tip",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "What is the correct name of the top portion of the valve that interacts with the camshaft during operation of the engine?",
+   "hi": "इंजन के प्रचालन के दौरान कैमशाफ्ट के साथ परस्पर क्रिया करने वाले वाल्व के शीर्ष भाग का सही नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Tip",
+    "Puppet",
+    "Mushroom",
+    "Butterfly"
+   ],
+   "hi": [
+    "टिप",
+    "पॉपेट",
+    "मशरूम",
+    "बटरफ्लाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Valve tip",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "The top portion interacting with the camshaft is the valve tip.",
+   "hi": "कैमशाफ्ट से संपर्क करने वाला शीर्ष भाग वाल्व टिप है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Fuel cell vehicle",
+  "chapter": "Emission & Environment",
+  "question": {
+   "en": "In Fuel Cell Electric Vehicles (FCEV), energy is stored as:",
+   "hi": "फ्यूल सेल इलेक्ट्रिक व्हीकलों (FCEV) में, ऊर्जा किस प्रकार संग्रहित की जाती है?"
+  },
+  "options": {
+   "en": [
+    "gasoline in a fuel tank",
+    "hydrogen in a gas tank",
+    "electricity in a battery",
+    "kinetic energy in a flywheel"
+   ],
+   "hi": [
+    "ईंधन टैंक में गैसोलीन के रूप में",
+    "गैस टैंक में हाइड्रोजन के रूप में",
+    "बैटरी में विद्युत् के रूप में",
+    "फ्लाईव्हील में गतिज ऊर्जा के रूप में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fuel cell vehicle",
+   "keyConcept": "Emission & Environment • Mechanic Motor Vehicle",
+   "en": "In an FCEV energy is stored as hydrogen in a gas tank.",
+   "hi": "FCEV में ऊर्जा गैस टैंक में हाइड्रोजन के रूप में संग्रहित होती है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Dial test indicator",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following instruments works on the principle of the magnification of the small movement of the plunger or stylus that is converted into a rotary motion of the pointer on a circular scale?",
+   "hi": "निम्नलिखित में से कौन-सा मापयंत्र, प्लंजर या स्टाइलस के छोटे संचलन के आवर्धन के सिद्धांत पर कार्य करता है, जिसे वृत्ताकार पैमाने पर संकेतक की घूर्णी गति में परिवर्तित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pressure gauge",
+    "Micrometer",
+    "Vernier caliper",
+    "Dial test indicator"
+   ],
+   "hi": [
+    "प्रेशर गेज",
+    "माइक्रोमीटर",
+    "वर्नियर कैलिपर",
+    "डायल टेस्ट इंडिकेटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Dial test indicator",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "It magnifies plunger movement into pointer rotation on a circular scale.",
+   "hi": "यह प्लंजर गति को वृत्ताकार पैमाने पर संकेतक घूर्णन में बदलता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Pin vice",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following vices consists of a handle and a small collet chuck at one end?",
+   "hi": "निम्नलिखित में से किस वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है?"
+  },
+  "options": {
+   "en": [
+    "Hand vice",
+    "Pin vice",
+    "Pipe vice",
+    "Toolmaker’s vice"
+   ],
+   "hi": [
+    "हैंड वाइस",
+    "पिन वाइस",
+    "पाइप वाइस",
+    "टूलमेकर का वाइस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pin vice",
+   "keyConcept": "Workshop Tools & Practice • Mechanic Motor Vehicle",
+   "en": "A pin vice has a handle and small collet chuck at one end.",
+   "hi": "पिन वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Fractions",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Evaluate (3/8) + (5/12).",
+   "hi": "(3/8) + (5/12) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ],
+   "hi": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fractions",
+   "keyConcept": "Workshop Calculation • Mechanic Motor Vehicle",
+   "en": "3/8 + 5/12 = 9/24 + 10/24 = 19/24.",
+   "hi": "3/8 + 5/12 = 9/24 + 10/24 = 19/24।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-motor-vehicle_20250502_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanical efficiency",
+  "chapter": "Engine Fundamentals & Components",
+  "question": {
+   "en": "Which of the following is the correct expression for power developed at the crankshaft in terms of mechanical efficiency? Consider BP - brake power, IP - Indicated power",
+   "hi": "यांत्रिक दक्षता के संदर्भ में क्रैंकशाफ्ट पर विकसित शक्ति के लिए निम्नलिखित में से कौन-सा व्यंजक सही है? मान लीजिए BP - ब्रेक शक्ति, IP - संकेतित शक्ति है।"
+  },
+  "options": {
+   "en": [
+    "BP = IP × Mechanical efficiency",
+    "IP = Mechanical efficiency × PB",
+    "BP = (Mechanical efficiency + IP) / 100",
+    "BP = Mechanical Efficiency / IP"
+   ],
+   "hi": [
+    "BP = IP × यांत्रिक दक्षता",
+    "IP = यांत्रिक दक्षता × PB",
+    "BP = (यांत्रिक दक्षता + IP) / 100",
+    "BP = यांत्रिक दक्षता / IP"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mechanical efficiency",
+   "keyConcept": "Engine Fundamentals & Components • Mechanic Motor Vehicle",
+   "en": "Mechanical efficiency = BP/IP, so BP = IP × mechanical efficiency.",
+   "hi": "यांत्रिक दक्षता = BP/IP, इसलिए BP = IP × यांत्रिक दक्षता।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-motor-vehicle_20250502_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Trigonometry",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If sinθ = 3/5, find cosθ.",
+   "hi": "यदि sinθ = 3/5 है, तो cosθ ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ],
+   "hi": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Workshop Calculation • Mechanic Motor Vehicle",
+   "en": "If sinθ = 3/5, then cosθ = 4/5 by Pythagoras.",
+   "hi": "यदि sinθ = 3/5, तो पाइथागोरस से cosθ = 4/5।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/mechanic-motor-vehicle_20250502_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/mechanic-motor-vehicle_20250502_s1_q75.svg"
+ }
+]

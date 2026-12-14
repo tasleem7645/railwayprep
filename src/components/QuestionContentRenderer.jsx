@@ -182,7 +182,7 @@ export function OptionContentRenderer({ value = '' }) {
 /**
  * Renders question text, KaTeX formulas, markdown tables, inline math/figure PNGs, and standalone diagrams with click-to-zoom.
  */
-export default function QuestionContentRenderer({ text = '', image = null, className = '' }) {
+export default function QuestionContentRenderer({ text = '', image = null, className = '', imageCaption = 'Question figure — tap to zoom' }) {
   const [zoomSrc, setZoomSrc] = useState(null);
 
   if (!text && !image) return null;
@@ -230,7 +230,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
                 alt={p.alt}
                 loading="lazy"
                 style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-                className={`${p.alt === 'Question' ? 'max-h-64 sm:max-h-72' : 'max-h-40'} max-w-full bg-white object-contain`}
+                className={`${p.alt === 'Question' ? 'max-h-52 sm:max-h-64' : 'max-h-40'} max-w-full bg-white object-contain`}
               />
             </button>
           )
@@ -323,7 +323,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
               src={image}
               alt="Question Figure / Diagram"
               style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-              className="max-h-64 sm:max-h-72 max-w-full rounded-lg bg-white object-contain"
+              className="max-h-52 sm:max-h-64 max-w-full rounded-lg bg-white object-contain"
               loading="lazy"
             />
           </button>
@@ -333,7 +333,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-teal-300 italic cursor-zoom-in"
           >
             <ZoomIn className="w-3 h-3" />
-            <span>Official railway question figure — tap to zoom</span>
+            <span>{imageCaption}</span>
           </button>
         </div>
       )}

@@ -1,0 +1,2588 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC compound generator",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Why is a DC compound generator preferred for industrial loads?",
+   "hi": "औद्योगिक लोड्स के लिए DC यौगिक जनित्र को प्राथमिकता क्यों दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "It has no losses.",
+    "It is easier to manufacture.",
+    "It provides better efficiency.",
+    "It has constant voltage characteristics."
+   ],
+   "hi": [
+    "इसमें किसी प्रकार की हानि नहीं होती है।",
+    "इसका निर्माण आसान है।",
+    "यह बेहतर दक्षता प्रदान करता है।",
+    "इसमें स्थिर वोल्टता अभिलक्षण होते हैं।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "DC compound generator",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "A compound generator has nearly constant voltage characteristics, suited to industrial loads.",
+   "hi": "यौगिक जनित्र की वोल्टता अभिलक्षण लगभग स्थिर होती है, जो औद्योगिक लोड के लिए उपयुक्त है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "MCB short-circuit detection",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which component in an MCB is responsible for detecting a short circuit?",
+   "hi": "MCB में कौन-सा घटक, लघुपथ का पता लगाने के लिए उत्तरदायी होता है?"
+  },
+  "options": {
+   "en": [
+    "Bimetallic strip",
+    "Solenoid",
+    "Arc chute",
+    "Handle"
+   ],
+   "hi": [
+    "द्वि-धात् विक पट्टी",
+    "परिनालिका",
+    "चाप प्रवणिका",
+    "हत्था"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MCB short-circuit detection",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "The solenoid (magnetic trip) in an MCB detects short circuit; bimetallic strip detects overload.",
+   "hi": "MCB में परिनालिका (चुंबकीय ट्रिप) लघुपथ पहचानती है; द्विधात्विक पट्टी अतिभार पहचानती है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Pipe earthing connection",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "In pipe earthing, what is used to connect the earthing conductor to the pipe?",
+   "hi": "पाइप भू-संपर्कन में, भू-संपर्कन चालक को पाइप से जोड़ने के लिए किसका उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Welding",
+    "Soldering",
+    "Bolts and nuts",
+    "Tape"
+   ],
+   "hi": [
+    "वेल्डिंग",
+    "सोल्डरन",
+    "बोल्ट और नट",
+    "टेप"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Pipe earthing connection",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "The earthing conductor is welded to the pipe in pipe earthing for a permanent low-resistance joint.",
+   "hi": "पाइप भू-संपर्कन में स्थायी निम्न-प्रतिरोध जोड़ के लिए भू-संपर्कन चालक पाइप से वेल्ड किया जाता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Tiles calculation",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A rectangular floor measuring 10 m × 8 m is to be tiled. If each tile covers 0.25 m², how many tiles are needed?",
+   "hi": "10 m × 8 m माप वाले एक आयताकार फर्श पर टाइल लगाई जानी है। यदि प्रत्येक टाइल 0.25 m2 को कवर करती है, तो कितनी टाइलों की आवश्यकता होगी?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ],
+   "hi": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tiles calculation",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "Floor area = 80 m²; tiles = 80/0.25 = 320.",
+   "hi": "फर्श क्षेत्रफल = 80 m²; टाइलें = 80/0.25 = 320।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Unit of stress",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of 'ultimate stress' is ________.",
+   "hi": "'चरम प्रतिबल' की SI मात्रक ________ है।"
+  },
+  "options": {
+   "en": [
+    "pascal (Pa)",
+    "newton (N)",
+    "newton per meter (N/m)",
+    "joule per square meter (J/m²)"
+   ],
+   "hi": [
+    "पास्कल (Pa)",
+    "न्यूटन (N)",
+    "न्यूटन प्रति मीटर (N/m)",
+    "(J/m²) जूल प्रति वग मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Unit of stress",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "Stress is force/area, SI unit pascal (Pa).",
+   "hi": "प्रतिबल बल/क्षेत्रफल है, SI मात्रक पास्कल (Pa) है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "VT and CT connection",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Connection of voltage transformer and current transformer across line are _______, respectively.",
+   "hi": "लाइन पर वोल्टेज ट्रांसफॉर्मर और करंट ट्रांसफॉर्मर का कनेक्शन क्रमशः _______ में होता है।"
+  },
+  "options": {
+   "en": [
+    "series and parallel",
+    "series and series",
+    "parallel and series",
+    "parallel and parallel"
+   ],
+   "hi": [
+    "श्रेणी क्रम और समांतर क्रम",
+    "श्रेणी क्रम और श्रेणी क्रम",
+    "समांतर क्रम और श्रेणी क्रम",
+    "समांतर क्रम और समांतर क्रम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "VT and CT connection",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Voltage transformer connects in parallel and current transformer in series with the line.",
+   "hi": "वोल्टेज ट्रांसफॉर्मर लाइन के समांतर और करंट ट्रांसफॉर्मर श्रेणी में जुड़ता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Series switches logic",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "In a logic circuit, three SPST (Single Pole Single Throw) switches are used to implement a logic gate. The switches are connected in series. What is the output of the circuit if all switches are closed?",
+   "hi": "एक तर्क परिपथ में, तर्क गेट को क्रियान्वित करने के लिए तीन SPST (एक एकल-ध्रुव) ध्रुवी स्विच का उपयोग किया जाता है। स्विच श्रेणीक्रम में जुड़े होते हैं। यदि सभी स्विच बंद हैं तो परिपथ का आउटपुट कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "1",
+    "The output will depend on the type of gate used",
+    "0"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "1",
+    "आउटपुट प्रयुक्त गेट के प्रकार पर निर्भर करेगा",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Series switches logic",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Three series switches all closed complete the circuit, output = 1 (AND logic).",
+   "hi": "श्रेणी के तीनों स्विच बंद होने से परिपथ पूर्ण होता है, आउटपुट = 1 (AND तर्क)।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Parallel earth electrodes",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "How should the electrode resistance be measured if multiple earthing electrodes are used in parallel?",
+   "hi": "यदि एकाधिक भू-संपर्कन इलेक्ट्रोड समांतर क्रम में उपयोग किए जाते हैं, तो इलेक्ट्रोड प्रतिरोध कैसे मापा जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Measure electrode resistance individually and then add it",
+    "Use a clamp meter to measure the resistance of parallel electrodes",
+    "Measure electrode resistance individually and then average the values",
+    "Measure the total resistance of the combined electrodes in parallel"
+   ],
+   "hi": [
+    "इलेक्ट्रोड प्रतिरोध को अलग-अलग मापें और फिर इसे जोड़ें",
+    "समानांतर इलेक्ट्रोड के प्रतिरोध को मापने के लिए क्लैम्प मीटर का उपयोग करें",
+    "इलेक्ट्रोड प्रतिरोध को अलग-अलग मापें और फिर मानों का औसत निकालें",
+    "समानांतर क्रम में संयुक्त इलेक्ट्रोड के कुल प्रतिरोध को मापें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Parallel earth electrodes",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Measure total resistance of the combined parallel electrodes.",
+   "hi": "संयुक्त समांतर इलेक्ट्रोडों का कुल प्रतिरोध मापें।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Tantalum capacitor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which type of electrolytic capacitor is generally more stable and has better performance in small sizes?",
+   "hi": "निम्नलिखित में से किस प्रकार का विद्युत् अपघटनी संधारित्र सामान्यतः अधिक स्थायी होता है और छोटे आकार में बेहतर निष्पादन करता है?"
+  },
+  "options": {
+   "en": [
+    "Tantalum capacitor",
+    "Mica capacitor",
+    "Aluminium capacitor",
+    "Ceramic capacitor"
+   ],
+   "hi": [
+    "टेंटेलम संधारित्र",
+    "अभ्रक संधारित्र",
+    "ऐलुमिनियम संधारित्र",
+    "सिरेमिक संधारित्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Tantalum capacitor",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Tantalum electrolytic capacitors are more stable and perform better in small sizes than aluminium types.",
+   "hi": "टेंटेलम विद्युत-अपघटनी संधारित्र ऐलुमिनियम प्रकार से अधिक स्थायी होते हैं और छोटे आकार में बेहतर कार्य करते हैं।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Earth resistance",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Read the Assertion (A) and Reason (R) carefully, and select the correct option. Assertion (A): The earth resistance must be kept as low as possible to ensure that the earthing system is effective during fault conditions. Reason (R): A low resistance allows fault current to flow easily into the ground, ensuring safety by preventing electrical hazards.",
+   "hi": "अभिकथन (A) और कारण (R) को ध्यानपूर्वक पढ़िए और सही विकल्प चुनिए। अभिकथन (A): दोष की स्थिति में अर्थिंग प्रणाली प्रभावी रहे, इसके लिए भू-प्रतिरोध यथासंभव निम्न रखा जाना चाहिए। कारण (R): निम्न प्रतिरोध दोष धारा को आसानी से भूमि में प्रवाहित होने देता है, जिससे विद्युत खतरों को रोककर सुरक्षा सुनिश्चित होती है।"
+  },
+  "options": {
+   "en": [
+    "Both Assertion (A) and Reason (R) are correct, and the reason correctly explains the assertion.",
+    "Assertion (A) is incorrect, but Reason (R) is correct.",
+    "Both Assertion (A) and Reason (R) are correct, but the reason does not correctly explain the assertion.",
+    "Assertion (A) is correct, but Reason (R) is incorrect."
+   ],
+   "hi": [
+    "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण, अभिकथन की सही व्याख्या करता है।",
+    "अभिकथन (A) गलत है, लेकिन कारण (R) सही है।",
+    "अभिकथन (A) और कारण (R) दोनों सही हैं, लेकिन कारण, अभिकथन की सही व्याख्या नहीं करता है।",
+    "अभिकथन (A) सही है, लेकिन कारण (R) गलत है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Earth resistance",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Low earth resistance lets fault current flow easily to ground; both A and R are correct and R explains A.",
+   "hi": "निम्न भू-प्रतिरोध दोष धारा को आसानी से भूमि में जाने देता है; A और R दोनों सही हैं और R, A की व्याख्या करता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Short-circuit test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "While performing short circuit test on a transformer to determine its parameter, instruments are placed on the:",
+   "hi": "ट्रांसफॉर्मर पर लघु परिपथ परीक्षण करते समय उसका पैरामीटर निर्धारित करने के लिए उपकरण कहाँ लगाए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "low voltage side, while the high voltage side is short circuit",
+    "high voltage side, while the low voltage side is short circuit",
+    "high voltage side, while the low voltage side is open circuit",
+    "low voltage side, while the high voltage side is open circuit"
+   ],
+   "hi": [
+    "निम्न वोल्टता पक्ष पर, जबकि उच्च वोल्टता पक्ष लघुपथन होता है",
+    "उच्च वोल्टेज पक्ष पर, जबकि निम्न वोल्टता पक्ष लघुपथन होता है",
+    "उच्च वोल्टता पक्ष पर, जबकि निम्न वोल्टता पक्ष खुला परिपथ होता है",
+    "निम्न वोल्टता पक्ष पर, जबकि उच्च वोल्टता पक्ष खुला परिपथ होता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Short-circuit test",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Instruments are placed on HV side while LV side is short-circuited.",
+   "hi": "उपकरण उच्च वोल्टता पक्ष पर लगाए जाते हैं जबकि निम्न वोल्टता पक्ष लघुपथित होता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Ohm's law",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "According to Ohm’s Law, how is current related to voltage and resistance?",
+   "hi": "ओम के नियम के अनुसार धारा, वोल्टेज और प्रतिरोध से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "It is directly proportional to voltage and inversely proportional to resistance.",
+    "It has no relation with voltage or resistance.",
+    "It is directly proportional to voltage and resistance.",
+    "It is inversely proportional to voltage and resistance."
+   ],
+   "hi": [
+    "यह वोल्टेज के अनुक्रमानुपाती और प्रतिरोध के व्युत्क्रमानुपाती होती है।",
+    "इसका वोल्टेज अथवा प्रतिरोध से कोई संबंध नहीं होता है।",
+    "यह वोल्टेज और प्रतिरोध के अनुक्रमानुपाती होती है।",
+    "यह वोल्टेज और प्रतिरोध के व्युत्क्रमानुपाती होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "Current is directly proportional to voltage and inversely proportional to resistance.",
+   "hi": "धारा वोल्टेज के अनुक्रमानुपाती और प्रतिरोध के व्युत्क्रमानुपाती होती है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Temperature conversion",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which option shows the correct answer when 27°C is converted to the kelvin scale?",
+   "hi": "27°C को केल्विन पैमाने में परिवर्तित करने पर कौन-सा विकल्प सही होगा?"
+  },
+  "options": {
+   "en": [
+    "– 300 K",
+    "246 K",
+    "300 K",
+    "– 246 K"
+   ],
+   "hi": [
+    "– 300 K",
+    "246 K",
+    "300 K",
+    "– 246 K"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Temperature conversion",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "27°C + 273 = 300 K.",
+   "hi": "27°C + 273 = 300 K।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Earthing test objective",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is the objective of testing an earthing system?",
+   "hi": "अर्थिंग प्रणाली के परीक्षण का उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To test the current capacity of the earthing system",
+    "To check the voltage levels",
+    "To measure the insulation resistance of cables",
+    "To ensure the system has a low resistance path to the earth"
+   ],
+   "hi": [
+    "अर्थिंग प्रणाली की धारा क्षमता का परीक्षण करना",
+    "वोल्टता स्तरों की जाँच करना",
+    "केबलों के विद्युत रोधन प्रतिरोध को मापना",
+    "यह सुनिश्चित करना कि प्रणाली में भूमि के प्रति निम्न प्रतिरोध पथ हो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Earthing test objective",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Earthing testing ensures a low resistance path to earth.",
+   "hi": "अर्थिंग परीक्षण भूमि के प्रति निम्न प्रतिरोध पथ सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "ELCB",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which device is used to protect against electric shocks and fires caused by earth leakage currents?",
+   "hi": "भू-क्षरण धाराओं के कारण होने वाले विद्युत आघात और आग लगने (फायर) से बचाव के लिए किस उपकरण का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "ELCB",
+    "MCCB",
+    "MCB",
+    "ECB"
+   ],
+   "hi": [
+    "ELCB",
+    "MCCB",
+    "MCB",
+    "ECB"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "ELCB",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "ELCB protects against earth leakage shock and fire.",
+   "hi": "ELCB भू-क्षरण आघात और आग से बचाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "NTC thermistor divider",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "In a circuit with an NTC thermistor and a fixed resistor connected in series to a DC power supply, the output voltage is taken across the fixed resistor. What will happen to the output voltage if there is a rise in temperature?",
+   "hi": "DC विद्युत प्रदाय से श्रेणी क्रम में जुड़े NTC थर्मिस्टर और एक अपरिवर्ती प्रतिरोधक वाले परिपथ में आउटपुट वोल्टता अपरिवर्ती प्रतिरोधक के सिरों पर ली जाती है। ताप में वृद्धि होने पर आउटपुट वोल्टता पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The output voltage will increase.",
+    "The output voltage will remain constant.",
+    "The output voltage will fluctuate depending on the resistor value.",
+    "The output voltage will decrease."
+   ],
+   "hi": [
+    "आउटपुट वोल्टता बढ़ जाएगी।",
+    "आउटपुट वोल्टता नियत बनी रहेगी।",
+    "प्रतिरोधक मान के आधार पर आउटपुट वोल्टता में उतार-चढ़ाव होगा।",
+    "आउटपुट वोल्टता कम हो जाएगी।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "NTC thermistor divider",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "On heating, the NTC resistance falls, circuit current rises, so the voltage across the fixed resistor (I × R) increases.",
+   "hi": "ताप बढ़ने पर NTC का प्रतिरोध घटता है, परिपथ धारा बढ़ती है, इसलिए अपरिवर्ती प्रतिरोधक के सिरों पर वोल्टता (I × R) बढ़ जाती है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Transformer oil",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Transformer oil should have _______ dielectric strength and _______ viscosity.",
+   "hi": "ट्रांसफॉर्मर तेल में _______ परावैद्युत सामर्थ्य और _______ श्यानता होनी चाहिए।"
+  },
+  "options": {
+   "en": [
+    "high; high",
+    "low; high",
+    "high; low",
+    "low; low"
+   ],
+   "hi": [
+    "उच्च; उच्च",
+    "निम्न; उच्च",
+    "उच्च; निम्न",
+    "निम्न; निम्न"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Transformer oil",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Transformer oil needs high dielectric strength and low viscosity.",
+   "hi": "ट्रांसफॉर्मर तेल में उच्च परावैद्युत सामर्थ्य और निम्न श्यानता चाहिए।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Mica capacitors",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What are the two types of mica capacitors?",
+   "hi": "अभ्रक संधारित्र के दो प्रकार कौन-से हैं?"
+  },
+  "options": {
+   "en": [
+    "Ceramic and film capacitors",
+    "Electrolytic and paper capacitors",
+    "Variable and fixed capacitors",
+    "Stacked foil and silvered mica capacitors"
+   ],
+   "hi": [
+    "सिरेमिक और फिल्म संधारित्र",
+    "विद्युत् अपघटनी और कागज संधारित्र",
+    "परिवर्ती और स्थिर संधारित्र",
+    "स्टैक्ड फ़ॉॉइल और रजतित अभ्रक संधारित्र"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mica capacitors",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Mica capacitors are of stacked foil and silvered mica types.",
+   "hi": "अभ्रक संधारित्र स्टैक्ड फॉयल और रजतित अभ्रक प्रकार के होते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Emergency response team",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following actions is a part of the emergency response team's responsibilities during an active emergency?",
+   "hi": "सक्रिय आपातकाल के दौरान आपातकालीन सहायता दल के उत्तरदायित्वों में निम्नलिखित में से कौन-सी कार्यवाही शामिल है?"
+  },
+  "options": {
+   "en": [
+    "Preparing reports on emergency incidents",
+    "Rescuing persons in immediate danger",
+    "Conducting routine safety checks",
+    "Scheduling regular evacuation drills"
+   ],
+   "hi": [
+    "आपातकालीन घटनाओं पर रिपोट तैयार करना",
+    "तत्काल खतरे में फंसे व्यक्तियों को बचाना",
+    "नियमित सुरक्षा जांच आयोजित करना",
+    "नियमित निकासी अभ्यास का समय निर्धारित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Emergency response team",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "During an active emergency the team rescues persons in immediate danger.",
+   "hi": "सक्रिय आपातकाल में दल तत्काल खतरे में फंसे व्यक्तियों को बचाता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Primary vs secondary cell",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following is a primary difference between a primary and a secondary electrochemical cell?",
+   "hi": "प्राथमिक और द्वितीयक वैद्युतरासायनिक सेल के बीच मुख्य अंतर निम्नलिखित में क्या है?"
+  },
+  "options": {
+   "en": [
+    "A secondary cell produces more energy than a primary cell.",
+    "A primary cell can be recharged, while a secondary cell cannot be recharged.",
+    "A primary cell cannot be recharged, while a secondary cell can be recharged.",
+    "There is no difference between primary and secondary cells."
+   ],
+   "hi": [
+    "द्वितीयक सेल प्राथमिक सेल की तुलना में अधिक ऊर्जा उत्पन्न करता है।",
+    "प्राथमिक सेल को पुनः आवेशित किया जा सकता है, जबकि द्वितीयक सेल को पुनः आवेशित नहीं किया जा सकता।",
+    "प्राथमिक सेल को पुनः आवेशित नहीं किया जा सकता, जबकि द्वितीयक सेल को पुनः आवेशित किया जा सकता है।",
+    "प्राथमिक और द्वितीयक सेल में कोई अंतर नहीं है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Primary vs secondary cell",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "Primary cells cannot be recharged; secondary cells can be recharged.",
+   "hi": "प्राथमिक सेल पुनः आवेशित नहीं होते; द्वितीयक सेल पुनः आवेशित होते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Fireman's switch",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What should be the position of the ‘OFF’ marking on a fireman’s switch?",
+   "hi": "फायरमैन स्विच पर ‘ऑफ’ चिह्नन की स्थिति क्या होनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "At the top",
+    "In the centre",
+    "At the bottom",
+    "On the side"
+   ],
+   "hi": [
+    "सबसे ऊपर",
+    "बीच में",
+    "सबसे नीचे",
+    "किनारे पर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fireman's switch",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "OFF marking on a fireman's switch is at the top.",
+   "hi": "फायरमैन स्विच पर ऑफ चिह्न सबसे ऊपर होता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Heating effect of current",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What is the primary reason for the heating effect in a conductor when an electric current passes through it?",
+   "hi": "जब किसी चालक से विद्युत धारा प्रवाहित होती है, तो उसमें ऊष्मीय प्रभाव उत्पन्न होने का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "The electric field in the conductor causes heat generation.",
+    "The movement of electrons causes heat generation.",
+    "The conductor absorbs heat from the surrounding environment.",
+    "The movement of protons causes heat generation."
+   ],
+   "hi": [
+    "चालक में विद्युत क्षेत्र के कारण ऊष्मा उत्पन्न होती है।",
+    "इलेक्ट्रॉनों की गति के कारण ऊष्मा उत्पन्न होती है।",
+    "चालक आस-पास के वातावरण से ऊष्मा को अवशोषित करता है।",
+    "प्रोटॉन की गति के कारण ऊष्मा उत्पन्न होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Heating effect of current",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "Movement/collisions of electrons in the conductor generate heat.",
+   "hi": "चालक में इलेक्ट्रॉनों की गति/टकराव से ऊष्मा उत्पन्न होती है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Earth resistance meaning",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "In the context of earthing system measurement, what does 'Earth resistance' refer to?",
+   "hi": "भू-संपर्कन प्रणाली माप के संदर्भ में, 'भू-प्रतिरोध' किसको संदर्भित करता है?"
+  },
+  "options": {
+   "en": [
+    "The resistance between any two points of the ground with a distance of 1 metre",
+    "The resistance between the live wire and the earth",
+    "The ability of the ground to resist current flow",
+    "The voltage required to activate the earthing system"
+   ],
+   "hi": [
+    "1 मीटर की दूरी पर भू-पट्ट के किन्हीं भी दो बिंदुओं के बीच प्रतिरोध",
+    "विद्युत्मय तार और भूमि के बीच प्रतिरोध",
+    "धारा प्रवाह का प्रतिरोध करने की भू-पट्ट की क्षमता",
+    "भू-संपर्कन प्रणाली को सक्रिय करने के लिए आवश्यक वोल्टेज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Earth resistance meaning",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Earth resistance is the ground's ability to resist current flow.",
+   "hi": "भू-प्रतिरोध धारा प्रवाह का प्रतिरोध करने की भूमि की क्षमता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC series motor traction",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which of the following types of DC motor is commonly used in electric traction applications such as trains and trams?",
+   "hi": "निम्नलिखित में से किस प्रकार की DC मोटर का उपयोग सामान्यतः ट्रेनों और ट्रामों जैसे विद्युत संकषण अनुप्रयोगों में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Permanent Magnet DC Motor",
+    "DC Compound Motor",
+    "DC Series Motor",
+    "DC Shunt Motor"
+   ],
+   "hi": [
+    "स्थायी चुंबक DC मोटर",
+    "DC कंपाउंड मोटर",
+    "DC सीरीज मोटर",
+    "DC शंट मोटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DC series motor traction",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "DC series motors give high starting torque, used in trains and trams.",
+   "hi": "DC श्रेणी मोटर उच्च प्रारंभिक बलाघूर्ण देती है, ट्रेनों और ट्रामों में प्रयुक्त होती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Electrical safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a key electrical safety tip in a workshop?",
+   "hi": "निम्नलिखित में से कौन-सा, कार्यशाला में प्रमुख विद्युत सुरक्षा सुझाव है?"
+  },
+  "options": {
+   "en": [
+    "Operate machines with wet hands",
+    "Ignore frayed wires if the device is still working",
+    "Use water to clean electrical panels",
+    "Ensure electrical equipment is properly grounded"
+   ],
+   "hi": [
+    "गीले हाथों से मशीनों को प्रचालित करें",
+    "यदि डिवाइस अभी भी कार्य कर रहा है तो घिसे हुए तारों की उपेक्षा करें",
+    "विद्युत पैनलों को साफ करने के लिए जल का उपयोग करें",
+    "सुनिश्चित करें कि विद्युत उपकरण ठीक से ग्राउंडेड है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrical safety",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Electrical equipment must be properly grounded in the workshop.",
+   "hi": "कार्यशाला में विद्युत उपकरण ठीक से ग्राउंडेड होने चाहिए।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Sine bar accuracy",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Sine bars are used when a high degree of accuracy less than _________ is needed for measuring angles.",
+   "hi": "साइन बार का उपयोग तब किया जाता है जब कोणों को मापने के लिए _________ से कम उच्च कोटि की यथार्थता की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "1 degree",
+    "30 degrees",
+    "1 minute",
+    "30 minutes"
+   ],
+   "hi": [
+    "1 डिग्री",
+    "30 डिग्री",
+    "1 मिनट",
+    "30 मिनट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Sine bar accuracy",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Sine bars are used when angle accuracy better than 1 minute is needed.",
+   "hi": "साइन बार तब प्रयुक्त होता है जब 1 मिनट से बेहतर कोण यथार्थता चाहिए।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Spring joint caliper",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "For which of the following calipers, a screw and nut are provided for opening and closing the caliper legs?",
+   "hi": "निम्नलिखित में से किस कैलिपर के लिए, कैलिपर पाद को खोलने और बंद करने के लिए एक स्क्रू और नट प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Firm joint calipers",
+    "Simple calipers",
+    "Leg and point calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जोड़ कैलिपर",
+    "दृढ़ संधि कैलिपर",
+    "सरल कैलिपर",
+    "पाद और बिंदु कैलिपर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Spring joint caliper",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Spring joint calipers have screw and nut for opening/closing legs.",
+   "hi": "स्प्रिंग जोड़ कैलिपर में पाद खोलने/बंद करने के लिए स्क्रू और नट होता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC shunt motor speed regulation",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which DC motor type provides the best speed regulation under varying loads?",
+   "hi": "किस प्रकार का DC मोटर परिवर्ती लोड के अंतगत सर्वोत्तम चाल विनियमन प्रदान करता है?"
+  },
+  "options": {
+   "en": [
+    "DC Series Motor",
+    "Cumulative Motor",
+    "DC Shunt Motor",
+    "Permanent Magnet DC Motor"
+   ],
+   "hi": [
+    "DC श्रेणी मोटर",
+    "संचयी मोटर",
+    "DC शंट मोटर",
+    "स्थायी चुंबक DC मोटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DC shunt motor speed regulation",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "DC shunt motor gives best (near constant) speed regulation under varying load.",
+   "hi": "DC शंट मोटर परिवर्ती लोड पर सर्वोत्तम (लगभग स्थिर) चाल विनियमन देती है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Mutual inductance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Two coils, A and B, have self-inductances of 120 μH and 300 μH, respectively. When a current of 1 A flows through coil A, it induces a flux linkage of 100 μWb turns in coil What is the mutual inductance between the coils?",
+   "hi": "दो कुंडली A और B में क्रमशः 120 μH और 300 μH का स्व-प्रेरकत्व है। जब कुंडली A से 1 A की धारा प्रवाहित होती है, तो यह कुंडली B में 100 μWb फेरों का फ्लक्स बंधता प्रेरण करती है। कुंडलियों के बीच अन्योन्य प्रेरकत्व कितना है?"
+  },
+  "options": {
+   "en": [
+    "50 μH",
+    "100 μH",
+    "120 μH",
+    "300 μH"
+   ],
+   "hi": [
+    "50 μH",
+    "100 μH",
+    "120 μH",
+    "300 μH"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mutual inductance",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "M = flux linkage/current = 100 μWb-turns/1 A = 100 μH.",
+   "hi": "M = फ्लक्स बंधता/धारा = 100 μWb-फेरे/1 A = 100 μH।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "5S concept",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary goal of the 5S concept?",
+   "hi": "5S संकल्पना का प्राथमिक लक्ष्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To replace traditional safety measures",
+    "To increase the number of safety regulations",
+    "To improve workplace organisation and efficiency",
+    "To eliminate the need for maintenance"
+   ],
+   "hi": [
+    "पारंपरिक सुरक्षा उपायों को प्रतिस्थापित करना।",
+    "सुरक्षा विनियमों की संख्या बढ़ाना।",
+    "कार्यस्थल व्यवस्थापन और दक्षता में सुधार करना।",
+    "अनुरक्षण की आवश्यकता को समाप्त करना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "5S concept",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "5S aims to improve workplace organisation and efficiency.",
+   "hi": "5S का लक्ष्य कार्यस्थल व्यवस्थापन और दक्षता सुधारना है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Insulation resistance test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "In a transformer, insulation resistance test is carried out to measure:",
+   "hi": "ट्रांसफॉर्मर में, विद्युत-रोधन प्रतिरोध परीक्षण _________ को मापने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "frequency",
+    "magnetic flux",
+    "the resistance of the insulation between windings and core",
+    "the inductance between different parts of the transformer"
+   ],
+   "hi": [
+    "आवृत्ति",
+    "चुंबकीय फ्लक्स",
+    "वाइंडिंग और कोर के बीच विद्युत-रोधन का प्रतिरोध",
+    "ट्रांसफॉर्मर के विभिन्न भागों के बीच प्रेरकत्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Insulation resistance test",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "It measures insulation resistance between windings and core.",
+   "hi": "यह कुंडलनों और कोर के बीच विद्युत-रोधन प्रतिरोध मापता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Insulation failure",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the primary cause of sudden insulation resistance failure in a DC generator?",
+   "hi": "DC जनित्र में आकस्मिक विद्युत रोधन प्रतिरोध भंग का प्राथमिक कारण क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Moisture ingress or contamination",
+    "High ambient temperature",
+    "Increase in rotational speed",
+    "Excessive armature current"
+   ],
+   "hi": [
+    "आर्द्रता अंतर्गमन या संदूषण",
+    "उच्च परिवेश तापमान",
+    "घूर्णी चाल में वृद्धि",
+    "अत्यधिक आर्मेचर धारा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Insulation failure",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Moisture ingress or contamination is the primary cause of sudden insulation failure.",
+   "hi": "आर्द्रता प्रवेश या संदूषण आकस्मिक विद्युत-रोधन भंग का मुख्य कारण है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Cross-recess screwdriver",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following screwdrivers has cross-shaped tips that are unlikely to slip from the cruciform slots in Philips recessed head screws?",
+   "hi": "निम्नलिखित में से किस स्क्रूड्राइवर में क्रॉस-आकृति की युक्तियाँ होती हैं जिनके फिलिप्स रिसेस्ड हेड स्क्रू में क्रूसिफॉर्म खांचे से स्लिप होने की संभावना नहीं होती है?"
+  },
+  "options": {
+   "en": [
+    "Stumpy screwdriver",
+    "Offset screwdriver",
+    "Cross-recess screwdriver",
+    "Ratchet screwdriver"
+   ],
+   "hi": [
+    "स्टम्पी स्क्रूड्राइवर",
+    "ऑफ़सेट स्क्रूड्राइवर",
+    "क्रॉस-रिसेस स्क्रूड्राइवर",
+    "रैचेट स्क्रूड्राइवर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cross-recess screwdriver",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Cross-recess screwdriver tips fit Philips cruciform slots without slipping.",
+   "hi": "क्रॉस-रिसेस स्क्रूड्राइवर की नोक फिलिप्स क्रूसिफॉर्म खांचे में बिना स्लिप हुए बैठती है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Polarity test",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "Which electrical component is used to perform a polarity test to check whether or not the switches are connected in phase/live cable?",
+   "hi": "फेज/विद्युत्मय केबल में स्विच जुड़े हुए हैं या नहीं, यह जांचने के लिए ध्रुवता परीक्षण करने के लिए किस विद्युत घटक का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Megger",
+    "Ammeter",
+    "Multimeter",
+    "Test lamp"
+   ],
+   "hi": [
+    "मेगर",
+    "ऐमीटर",
+    "मल्टीमीटर",
+    "टेस्ट लैंप"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Polarity test",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "A test lamp checks whether switches are in phase/live cable.",
+   "hi": "टेस्ट लैंप जाँचता है कि स्विच फेज/विद्युत्मय केबल में हैं या नहीं।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Case-sensitive programs",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "What is the term used to describe programs that distinguish between uppercase and lowercase letters, treating \"yes\" and \"YES\" as different inputs?",
+   "hi": "ऐसे प्रोग्राम का वर्णन करने के लिए किस शब्द का उपयोग किया जाता है जो अपरकेस और लोअरकेस अक्षरों के बीच भेद करते हैं, उदाहरण के लिए, \"yes\" और \"YES\" को अलग-अलग इनपुट मानते हैं?"
+  },
+  "options": {
+   "en": [
+    "Case-insensitive",
+    "Numerical",
+    "Case-sensitive",
+    "Alphabetical"
+   ],
+   "hi": [
+    "केस-इनसेंसिटिव",
+    "संख्यात्मक",
+    "केस सेंसिटिव",
+    "वर्णमाला"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Case-sensitive programs",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Programs treating 'yes' and 'YES' differently are case-sensitive.",
+   "hi": "'yes' और 'YES' को अलग मानने वाले प्रोग्राम केस-सेंसिटिव होते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Preventive maintenance",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the primary purpose of preventive maintenance?",
+   "hi": "निवारक अनुरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the workload of employees",
+    "To reduce unexpected equipment failures",
+    "To delay repairs until breakdowns occur",
+    "To eliminate the need for regular inspections"
+   ],
+   "hi": [
+    "कमचारियों के कार्यभार को बढ़ाना",
+    "अप्रत्याशित उपकरण विफलताओं को कम करना",
+    "ब्रेकडाउन होने पर मरम्मत में देरी करना",
+    "नियमित निरीक्षण की आवश्यकता को समाप्त करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Preventive maintenance",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Preventive maintenance reduces unexpected equipment failures.",
+   "hi": "निवारक अनुरक्षण अप्रत्याशित उपकरण विफलताएँ कम करता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Vehicle road test",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for conducting a vehicle road test?",
+   "hi": "वाहन सड़क परीक्षण कराने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To test how fast the vehicle can go",
+    "To avoid the need for inspections",
+    "To increase fuel efficiency",
+    "To ensure the vehicle is functioning safely and correctly"
+   ],
+   "hi": [
+    "यह जांचने के लिए कि वाहन कितनी तेजी से चल सकता है",
+    "निरीक्षणों की आवश्यकता से बचने के लिए",
+    "ईंधन दक्षता बढ़ाने के लिए",
+    "यह सुनिश्चित करने के लिए कि वाहन सुरक्षित और उचित प्रकार से कार्य कर रहा है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vehicle road test",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Road test ensures the vehicle functions safely and correctly.",
+   "hi": "सड़क परीक्षण सुनिश्चित करता है कि वाहन सुरक्षित और सही कार्य कर रहा है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "DC series motor for cranes",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "In crane and hoist applications, why is a DC series motor preferred over a DC shunt motor?",
+   "hi": "क्रेन और उच्चालक अनुप्रयोगों में, DC शंट मोटर की तुलना में DC श्रेणी मोटर को प्राथमिकता क्यों दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "It requires minimal maintenance compared to other motors.",
+    "It maintains constant speed regardless of load variations.",
+    "It provides a high starting torque, which is required for lifting loads.",
+    "It consumes less power at no load."
+   ],
+   "hi": [
+    "अन्य मोटरों की तुलना में इसे न्यूनतम अनुरक्षण की आवश्यकता होती है।",
+    "यह लोड भिन्नताओं की परवाह किए बिना नियत चाल बनाए रखता है।",
+    "यह एक उच्च प्रारंभिक बलाघूर्ण प्रदान करता है, जो लोड उठाने के लिए आवश्यक है।",
+    "यह शून्य लोड के कम विद्युत की खपत करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DC series motor for cranes",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "DC series motor provides high starting torque needed for lifting loads.",
+   "hi": "DC श्रेणी मोटर लोड उठाने के लिए आवश्यक उच्च प्रारंभिक बलाघूर्ण देती है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Treaded tyres",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Why do cars have treaded tyres?",
+   "hi": "कारों में ट्रेडेड टायर क्यों होते हैं?"
+  },
+  "options": {
+   "en": [
+    "To increase friction and grip on the road",
+    "To reduce weight",
+    "To decrease friction",
+    "To increase speed"
+   ],
+   "hi": [
+    "सड़क पर घर्षण और पकड़ में वृद्धि के लिए",
+    "भार कम करने के लिए",
+    "घर्षण कम करने के लिए",
+    "चाल बढ़ाने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Treaded tyres",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Treads increase friction and grip on the road.",
+   "hi": "ट्रेड सड़क पर घर्षण और पकड़ बढ़ाते हैं।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Marking table care",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following care and maintenance of a marking table is INCORRECT?",
+   "hi": "मार्किंग टेबल के देखभाल और अनुरक्षण के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "The marking table should be protected from damage.",
+    "The marking table should be protected from rust.",
+    "After use, the marking table should be cleaned with a soft cloth.",
+    "The surface of the marking table should not be given a thin layer of oil."
+   ],
+   "hi": [
+    "मार्किंग टेबल को क्षतिग्रस्त होने से बचाना चाहिए।",
+    "मार्किंग टेबल को जंग लगने से बचाना चाहिए।",
+    "उपयोग के बाद, मार्किंग टेबल को मुलायम कपड़े से साफ करना चाहिए।",
+    "मार्किंग टेबल के पृष्ठ पर तेल की पतली परत नहीं लगानी चाहिए।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Marking table care",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "A thin oil layer should be applied to prevent rust, so 'should not' is incorrect.",
+   "hi": "जंग रोकने के लिए तेल की पतली परत लगानी चाहिए, इसलिए 'नहीं लगानी चाहिए' गलत है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Manufacturer guidelines",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the importance of following the manufacturer's guidelines for DC motor maintenance?",
+   "hi": "DC मोटर के अनुरक्षण के लिए निर्माता के दिशानिर्देशों का पालन करने का क्या महत्व है?"
+  },
+  "options": {
+   "en": [
+    "Ensures safe and efficient operation",
+    "Modifies the motor's design",
+    "Increases the motor's power output",
+    "Saves time and resources"
+   ],
+   "hi": [
+    "सुरक्षित और कुशल प्रचालन सुनिश्चित करता है",
+    "मोटर के डिज़ाइन को संशोधित करता है",
+    "मोटर के पावर आउटपुट को बढ़ाता है",
+    "समय और संसाधनों की बचत होती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Manufacturer guidelines",
+   "keyConcept": "DC Machines • Instrument Mechanic",
+   "en": "Following manufacturer guidelines ensures safe and efficient motor operation.",
+   "hi": "निर्माता दिशानिर्देशों का पालन सुरक्षित और कुशल मोटर प्रचालन सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Electrode resistance measurement",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is the purpose of measuring the electrode resistance during the installation of an earthing system?",
+   "hi": "अर्थिंग प्रणाली की स्थापना के दौरान इलेक्ट्रोड प्रतिरोध को मापने का उद्देश्य क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To measure the insulation resistance of the system",
+    "To determine the electrical load capacity of the system",
+    "To ensure the earthing system has low impedance for fault current dissipation",
+    "To ensure proper grounding of electrical equipment"
+   ],
+   "hi": [
+    "प्रणाली के विद्युत रोधन प्रतिरोध को मापना",
+    "प्रणाली की विद्युत लोड क्षमता निर्धारित करना",
+    "अर्थिंग प्रणाली में दोष धारा क्षय के लिए निम्न प्रतिबाधा सुनिश्चित करना",
+    "विद्युत उपकरणों की उचित ग्राउंडिंग सुनिश्चित करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electrode resistance measurement",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "It ensures low impedance for fault current dissipation.",
+   "hi": "यह दोष धारा क्षय के लिए निम्न प्रतिबाधा सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Cable shielding",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What is the primary purpose of shielding in electrical cables?",
+   "hi": "विद्युत केबलों में परिरक्षण का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the voltage capacity of the cable",
+    "To increase the current-carrying capacity of the cable",
+    "To protect the cable from external electromagnetic interference",
+    "To prevent heat loss from the cable"
+   ],
+   "hi": [
+    "केबल की वोल्टेज क्षमता को बढ़ाना",
+    "केबल की धारावाही क्षमता को बढ़ाना",
+    "केबल को बाह्य वैद्युतचुंबकीय व्यतिकरण से बचाना",
+    "केबल से होने वाली ऊष्मा हानि को रोकना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cable shielding",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Shielding protects cables from external electromagnetic interference.",
+   "hi": "परिरक्षण केबलों को बाह्य वैद्युतचुंबकीय व्यतिकरण से बचाता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Centre punch angle",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "A 100-mm centre-punch could have a 10-mm diameter body and a 6-mm diameter point ground to an angle of _________.",
+   "hi": "100 mm लंबे सेंटर पंच में 10 mm व्यास का बॉडी तथा __________ के कोण पर ग्राउंड 6 mm व्यास का पॉइंट हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ],
+   "hi": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Centre punch angle",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "A 100 mm centre punch point is ground to 90°.",
+   "hi": "100 mm सेंटर पंच की नोक 90° पर ग्राउंड होती है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Earth fault loop impedance unit",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is the unit of measurement for earth fault loop impedance?",
+   "hi": "भू-दोष पाश प्रतिबाधा की माप का मात्रक क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Amperes (A)",
+    "Ohms (Ω)",
+    "Volts (V)",
+    "Farads (F)"
+   ],
+   "hi": [
+    "एम्पीयर (A)",
+    "ओम (Ω)",
+    "वोल्ट (V)",
+    "फैराड (F)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Earth fault loop impedance unit",
+   "keyConcept": "Earthing & Protection • Instrument Mechanic",
+   "en": "Impedance is measured in ohms (Ω).",
+   "hi": "प्रतिबाधा ओम (Ω) में मापी जाती है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Try square accuracy",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "The accuracy of measurement by a try square is about:",
+   "hi": "ट्राई स्क्वायर द्वारा मापन की यथार्थता लगभग ____________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "0.02 mm per 10 mm length",
+    "0.001 mm per 10 mm length",
+    "0.004 mm per 10 mm length",
+    "0.002 mm per 10 mm length"
+   ],
+   "hi": [
+    "0.02 mm प्रति 10 mm लंबाई",
+    "0.001 mm प्रति 10 mm लंबाई",
+    "0.004 mm प्रति 10 mm लंबाई",
+    "0.002 mm प्रति 10 mm लंबाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Try square accuracy",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Try square accuracy is about 0.002 mm per 10 mm length.",
+   "hi": "ट्राई स्क्वायर यथार्थता लगभग 0.002 mm प्रति 10 mm लंबाई है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Wire-wound resistor",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "Which of the following types of resistors is preferred for high-current applications?",
+   "hi": "उच्च-धारा अनुप्रयोगों के लिए निम्नलिखित में से किस प्रकार के प्रतिरोधकों को प्राथमिकता दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Film resistor",
+    "Wire-wound resistor",
+    "Variable resistor",
+    "Carbon composition resistor"
+   ],
+   "hi": [
+    "फिल्म प्रतिरोधक",
+    "तार-कुंडलित प्रतिरोधक",
+    "परिवर्ती प्रतिरोधक",
+    "कार्बन संघटन प्रतिरोधक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Wire-wound resistor",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Wire-wound resistors are preferred for high-current applications.",
+   "hi": "उच्च-धारा अनुप्रयोगों के लिए तार-कुंडलित प्रतिरोधक पसंद किए जाते हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Sheet margins SP 46",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "_________________ recommend(s) 20 mm wide margins for sheet sizes AO and A1 in engineering drawings.",
+   "hi": "_________________, इंजीनियरिंग ड्राइंग में शीट आकार A0 और A1 के लिए 20 mm चौड़े मार्जिन का सुझाव देती/देता है।"
+  },
+  "options": {
+   "en": [
+    "Borders and frames: SP: 46 (2003)",
+    "Geographic coordinate systems",
+    "Custom grids",
+    "Grid reference system"
+   ],
+   "hi": [
+    "बॉर्डर और फ्रेम: SP: 46 (2003)",
+    "भौगोलिक निर्देशांक पद्धति",
+    "कस्टम ग्रिड",
+    "ग्रिड संदर्भ पद्धति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sheet margins SP 46",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "Borders and frames: SP 46 (2003) recommends 20 mm margins for A0 and A1.",
+   "hi": "बॉर्डर और फ्रेम: SP 46 (2003) A0 और A1 के लिए 20 mm मार्जिन सुझाता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Fuel spillage risk",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a major risk associated with fuel spillage?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प ईंधन रिसाव से संबंधित प्रमुख जोखिम है?"
+  },
+  "options": {
+   "en": [
+    "Fire hazards and environmental contamination",
+    "Better lubrication for workshop floors",
+    "Increased productivity",
+    "Reduced need for ventilation"
+   ],
+   "hi": [
+    "अग्नि का संकट और पर्यावरण प्रदूषण",
+    "कार्यशाला के फर्श के लिए उचित स्नेहन",
+    "उत्पादकता में वृद्धि",
+    "वेंटिलेशन की कम आवश्यकता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuel spillage risk",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Fuel spillage causes fire hazards and environmental contamination.",
+   "hi": "ईंधन रिसाव से आग का संकट और पर्यावरण प्रदूषण होता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Reflex angle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "An angle greater than 180 degrees is referred to as ________________.",
+   "hi": "180 डिग्री से अधिक के कोण को _______________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "a right angle",
+    "an acute angle",
+    "an obtuse angle",
+    "a reflex angle"
+   ],
+   "hi": [
+    "समकोण",
+    "न्यून कोण",
+    "अधिक कोण",
+    "प्रतिवर्ती कोण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Reflex angle",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "An angle greater than 180° is a reflex angle.",
+   "hi": "180° से अधिक कोण प्रतिवर्ती कोण होता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Line standard",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following is INCORRECT about line standard?",
+   "hi": "रेखा मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "More accurate due to line thickness",
+    "Subject to parallax error",
+    "Quick measurements over a wide range",
+    "Used to measure the distance between two engraved lines"
+   ],
+   "hi": [
+    "रेखा की मोटाई के कारण अधिक परिशुद्ध होता है",
+    "लंबन त्रुटि के अधीन होता है",
+    "विस्तृत परास में त्वरित माप देता है",
+    "दो उत्कीर्ण रेखाओं के बीच दूरी मापने के लिए उपयोग किया जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Line standard",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Line standard is less accurate due to line thickness, so 'more accurate' is incorrect.",
+   "hi": "रेखा मानक रेखा मोटाई के कारण कम परिशुद्ध होता है, इसलिए 'अधिक परिशुद्ध' गलत है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Ring circuit current",
+  "chapter": "Wiring & Installation",
+  "question": {
+   "en": "What is the maximum total current allowed in a ring circuit as per IEE regulations?",
+   "hi": "IEE विनियमों के अनुसार, रिंग सर्किट में अनुमत अधिकतम कुल धारा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "50 amps",
+    "20 amps",
+    "30 amps",
+    "10 amps"
+   ],
+   "hi": [
+    "50 एम्पियर",
+    "20 एम्पियर",
+    "30 एम्पियर",
+    "10 एम्पियर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ring circuit current",
+   "keyConcept": "Wiring & Installation • Instrument Mechanic",
+   "en": "Maximum total current in a ring circuit per IEE regulations is 30 amps.",
+   "hi": "IEE विनियमों के अनुसार रिंग सर्किट में अधिकतम कुल धारा 30 एम्पियर है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Volume conversions",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following conversions are correct?",
+   "hi": "निम्नलिखित में से कौन-से रूपांतरण, सही हैं?"
+  },
+  "options": {
+   "en": [
+    "1 L = 1000 dm³ and 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ and 1000 mL = 1 cm³",
+    "1 L = 1 dm³ and 1 mL = 1 cm³",
+    "1000 L = 1 dm³ and 1 mL = 1000 cm³"
+   ],
+   "hi": [
+    "1 L = 1000 dm³ और 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ और 1000 mL = 1 cm³",
+    "1 L = 1 dm³ और 1 mL = 1 cm³",
+    "1000 L = 1 dm³ और 1 mL = 1000 cm³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Volume conversions",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "1 L = 1 dm³ and 1 mL = 1 cm³ are correct.",
+   "hi": "1 L = 1 dm³ और 1 mL = 1 cm³ सही हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Drawing sheet sizes",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the following designations of sheets with their respective trimmed sizes in length and breadth. Designation Trimmed Size A) A0 P) 297 × 420 B) A1 Q) 420 × 594 C) A2 R) 594 × 841 D) A3 S) 841 × 1189",
+   "hi": "शीटों के निम्नलिखित पदों का मिलान, उनके लंबाई और चौड़ाई में समार्कर्तित आकारों से कीजिए। पद समार्कर्तित आकार A) A0 P) 297 × 420 B) A1 Q) 420 × 594 C) A2 R) 594 × 841 D) A3 S) 841 × 1189"
+  },
+  "options": {
+   "en": [
+    "A-S ; B-R ; C-Q ; D-P",
+    "A-Q ; B-R ; C-S ; D-P",
+    "A-S ; B-P ; C-Q ; D-R",
+    "A-P ; B-R ; C-Q ; D-S"
+   ],
+   "hi": [
+    "A-S ; B-R ; C-Q ; D-P",
+    "A-Q ; B-R ; C-S ; D-P",
+    "A-S ; B-P ; C-Q ; D-R",
+    "A-P ; B-R ; C-Q ; D-S"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet sizes",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "A0=841×1189, A1=594×841, A2=420×594, A3=297×420.",
+   "hi": "A0=841×1189, A1=594×841, A2=420×594, A3=297×420।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Insulation resistance unit",
+  "chapter": "Transformers",
+  "question": {
+   "en": "The Insulation Resistance value for a transformer is measured in:",
+   "hi": "ट्रांसफॉर्मर के लिए विद्युत-रोधन प्रतिरोध का मान ________ में मापा जाता है।"
+  },
+  "options": {
+   "en": [
+    "megaohms",
+    "ohms",
+    "KVA",
+    "kiloohms"
+   ],
+   "hi": [
+    "मेगाओम",
+    "ओम",
+    "KVA",
+    "किलोओम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Insulation resistance unit",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "Transformer insulation resistance is measured in megaohms.",
+   "hi": "ट्रांसफॉर्मर विद्युत-रोधन प्रतिरोध मेगाओम में मापा जाता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Vulcanisation of rubber",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Natural rubber is soft at high temperatures and brittle at low temperatures; hence raw rubber is heated with sulphur and other additives at a temperature range between 373 – 415 K to make it strong. This process is called ______ of rubber.",
+   "hi": "प्राकृतिक रबर उच्च ताप पर नरम और निम्न ताप पर भंगुर होता है; इसलिए कच्चे रबर को प्रबल बनाने के लिए इसे 373 - 415 K के बीच के तापमान पर सल्फर और अन्य योजकों के साथ गरम किया जाता है। इस प्रक्रिया को रबर का ________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "vulcanisation",
+    "molding",
+    "latex",
+    "extrusion"
+   ],
+   "hi": [
+    "वल्कनीकरण",
+    "मोल्डिंग",
+    "लेटेक्स",
+    "उत्सारण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Vulcanisation of rubber",
+   "keyConcept": "Workshop Tools & Practice • Instrument Mechanic",
+   "en": "Heating raw rubber with sulphur at 373–415 K is vulcanisation.",
+   "hi": "कच्चे रबर को सल्फर के साथ 373–415 K पर गरम करना वल्कनीकरण है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements is/are true about Non- Functional Dimensions (NF) in engineering drawing? Statement 1: Non-functional Dimensions are shown without limits, as they do not affect the functionality of the component or space. Statement 2: Non-Functional Dimensions are typically used for reference purposes only, and do not impact the assembly or performance of the component or space.",
+   "hi": "इंजीनियरिंग ड्राइंग में गैर-कार्यात्मक विमाओं के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है? कथन 1: गैर-कार्यात्मक विमाओं को बिना किसी सीमा के दिखाया जाता है, क्योंकि वे घटक या स्थान की कार्यक्षमता को प्रभावित नहीं करती हैं। कथन 2: गैर-कार्यात्मक विमाओं का उपयोग केवल संदर्भ उद्देश्यों के लिए किया जाता है और यह घटक या स्थान की असेंबली या प्रदर्शन को प्रभावित नहीं करती हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 2 is true",
+    "Only statement 1 is true",
+    "Both statements are true",
+    "Neither statement is true"
+   ],
+   "hi": [
+    "केवल कथन 2 सत्य है",
+    "केवल कथन 1 सत्य है",
+    "दोनों कथन सत्य हैं",
+    "कोई भी कथन सत्य नहीं है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "Statement 1 is false: non-functional dimensions still carry limits/general tolerances (only auxiliary/reference dimensions are shown without limits). Statement 2 is true: they are for reference and do not affect assembly or performance.",
+   "hi": "कथन 1 असत्य है: गैर-कार्यात्मक विमाओं पर भी सीमा/सामान्य सहनशीलता लागू होती है (केवल सहायक/संदर्भ विमाएं बिना सीमा के दिखाई जाती हैं)। कथन 2 सत्य है: ये संदर्भ के लिए होती हैं और असेंबली या प्रदर्शन को प्रभावित नहीं करतीं।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Pictorial drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A statement and conclusion for pictorial drawing are given below. Determine the logical relationship between them. Statement: Pictorial drawings are three-dimensional and provide a visual representation of an object. Conclusion: Therefore, pictorial drawings are useful for describing the shape of a piece part or component.",
+   "hi": "चित्रीय ड्राइंग के लिए एक कथन और निष्कर्ष नीचे दिया गया है। उनके बीच तार्किक संबंध निर्धारित कीजिए। कथन: चित्रीय ड्राइंग त्रि-आयामी होती हैं और किसी वस्तु का दृश्य निरूपण प्रदान करती हैं। निष्कर्ष: इसलिए, चित्रीय ड्राइंग किसी पीस पार्ट या घटक की आकृति का वर्णन करने के लिए उपयोगी होती हैं।"
+  },
+  "options": {
+   "en": [
+    "The conclusion does not logically follow from the statement.",
+    "The conclusion is partially supported by the statement.",
+    "The conclusion is unrelated to the statement.",
+    "The conclusion logically follows from the statement."
+   ],
+   "hi": [
+    "निष्कर्ष, कथन का तार्किक रूप से अनुसरण नहीं करता है।",
+    "निष्कर्ष आंशिक रूप से कथन द्वारा समर्थित है।",
+    "निष्कर्ष, कथन से असंबंधित है।",
+    "निष्कर्ष, कथन का तार्किक रूप से अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pictorial drawing",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "The conclusion logically follows: 3D pictorial drawings describe shape of parts.",
+   "hi": "निष्कर्ष तार्किक रूप से अनुसरण करता है: त्रि-आयामी चित्रीय ड्राइंग भागों की आकृति दर्शाती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Energy in inductor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "The energy stored (W) in an inductor is given by the formula _______, where C = Capacitance, V= Voltage, I = Current, and L= inductance.",
+   "hi": "प्रेरक में संग्रहित ऊर्जा (W), सूत्र _______ द्वारा दी जाती है, जहां C = धारिता, V= वोल्टता, I = धारा, और L= प्रेरकत्व है।"
+  },
+  "options": {
+   "en": [
+    "W = ½VI",
+    "W = ½LI²",
+    "W = LI",
+    "W = ½CV²"
+   ],
+   "hi": [
+    "W = ½VI",
+    "W = ½LI²",
+    "W = LI",
+    "W = ½CV²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Energy in inductor",
+   "keyConcept": "Basic Electricity • Instrument Mechanic",
+   "en": "Energy stored in an inductor W = ½LI².",
+   "hi": "प्रेरक में संग्रहित ऊर्जा W = ½LI²।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250506_s1_q59.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/instrument-mechanic_20250506_s1_q59.svg",
+  "image": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250506_s1_q59.svg"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Voltage regulation",
+  "chapter": "Transformers",
+  "question": {
+   "en": "The voltage regulation in percentage for transformer is given by:",
+   "hi": "ट्रांसफॉर्मर के लिए वोल्टता विनियमन प्रतिशत में, _______________ द्वारा दिया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Voltage regulation = [(V_no-load − V_load)/V_no-load] × 100",
+    "Voltage regulation = [(V_no-load − V_load)/V_load] × 100",
+    "Voltage regulation = [(V_no-load − V_no-load)/V_load] × 100",
+    "Voltage regulation = [(V_load − V_no-load)/V_load] × 100"
+   ],
+   "hi": [
+    "वोल्टता विनियमन = [(V_शून्य-लोड − V_लोड)/V_शून्य-लोड] × 100",
+    "वोल्टता विनियमन = [(V_शून्य-लोड − V_लोड)/V_लोड] × 100",
+    "वोल्टता विनियमन = [(V_शून्य-लोड − V_शून्य-लोड)/V_लोड] × 100",
+    "वोल्टता विनियमन = [(V_लोड − V_शून्य-लोड)/V_लोड] × 100"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Voltage regulation",
+   "keyConcept": "Transformers • Instrument Mechanic",
+   "en": "% regulation = [(V_no-load − V_load)/V_load] × 100.",
+   "hi": "% विनियमन = [(V_शून्य-लोड − V_लोड)/V_लोड] × 100।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250506_s1_q60.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/instrument-mechanic_20250506_s1_q60.svg",
+  "image": "/images/alp2024-cbt2-partb/en/instrument-mechanic_20250506_s1_q60.svg"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Feeler gauge",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A feeler gauge is used to measure:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) फीलर गेज किसे मापने के लिए प्रयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Small clearance gaps between two surfaces",
+    "Liquid level in a tank",
+    "Electrical resistance",
+    "Shaft speed"
+   ],
+   "hi": [
+    "दो सतहों के बीच छोटे क्लीयरेंस अंतराल",
+    "टंकी में द्रव स्तर",
+    "विद्युत प्रतिरोध",
+    "शाफ़्ट गति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Feeler gauge",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "Thin blades of known thickness are inserted into the gap to determine small clearances such as valve clearance.",
+   "hi": "ज्ञात मोटाई वाले पतले ब्लेड अंतराल में डालकर वाल्व क्लीयरेंस जैसे छोटे अंतराल ज्ञात किए जाते हैं।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "LVDT",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) An LVDT (linear variable differential transformer) is used to measure:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) LVDT (रैखिक परिवर्ती विभेदक ट्रांसफॉर्मर) किसे मापने के लिए प्रयुक्त होता है?"
+  },
+  "options": {
+   "en": [
+    "Light intensity",
+    "Temperature only",
+    "Linear displacement",
+    "Humidity only"
+   ],
+   "hi": [
+    "प्रकाश तीव्रता",
+    "केवल तापमान",
+    "रैखिक विस्थापन",
+    "केवल आर्द्रता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "LVDT",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Core movement changes the coupling to the two secondary windings, giving an output proportional to displacement.",
+   "hi": "क्रोड की गति दो द्वितीयक कुंडलियों से युग्मन बदलती है, जिससे विस्थापन के समानुपाती निर्गत मिलता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Open-loop control",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) Which of the following is an example of an open-loop control system?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) निम्नलिखित में से कौन-सा खुला-लूप नियंत्रण तंत्र का उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "A thermostat-controlled room heater",
+    "A servo position controller with encoder feedback",
+    "An automatic voltage regulator",
+    "A washing machine running on a fixed timer without sensing cleanliness"
+   ],
+   "hi": [
+    "थर्मोस्टैट-नियंत्रित कमरा हीटर",
+    "एनकोडर पुनर्भरण सहित सर्वो स्थिति नियंत्रक",
+    "स्वचालित वोल्टेज नियामक",
+    "स्वच्छता महसूस किए बिना निश्चित टाइमर पर चलती वाशिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Open-loop control",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Open-loop control has no feedback of the output; a fixed timer runs regardless of the actual result.",
+   "hi": "खुले-लूप नियंत्रण में निर्गत का पुनर्भरण नहीं होता; निश्चित टाइमर वास्तविक परिणाम से निरपेक्ष चलता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Wattmeter connection",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) In an electrodynamometer wattmeter, the current coil and pressure coil are connected respectively:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) विद्युत-गतिक वॉटमीटर में धारा कुंडली और दाब कुंडली क्रमशः कैसे जुड़ी होती हैं?"
+  },
+  "options": {
+   "en": [
+    "Both in parallel with the load",
+    "In series with the load and in parallel across the load",
+    "Both in series with the load",
+    "In parallel and in series respectively"
+   ],
+   "hi": [
+    "दोनों लोड के समानांतर",
+    "लोड के श्रेणी में और लोड के समानांतर",
+    "दोनों लोड के श्रेणी में",
+    "क्रमशः समानांतर और श्रेणी में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Wattmeter connection",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "The current coil carries load current in series, while the pressure coil senses voltage across the load.",
+   "hi": "धारा कुंडली श्रेणी में लोड धारा लेती है, जबकि दाब कुंडली लोड के सिरों पर वोल्टेज महसूस करती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Bridge rectifier",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "(Practice replacement) How many diodes are used in a single-phase bridge rectifier, and what output does it give?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) एकल-कला ब्रिज दिष्टकारी में कितने डायोड प्रयुक्त होते हैं और यह क्या निर्गत देता है?"
+  },
+  "options": {
+   "en": [
+    "One diode, half-wave output",
+    "Four diodes, full-wave output",
+    "Two diodes, half-wave output",
+    "Four diodes, AC output"
+   ],
+   "hi": [
+    "एक डायोड, अर्ध-तरंग निर्गत",
+    "चार डायोड, पूर्ण-तरंग निर्गत",
+    "दो डायोड, अर्ध-तरंग निर्गत",
+    "चार डायोड, AC निर्गत"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Bridge rectifier",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Four diodes in a bridge rectify both half-cycles, giving full-wave DC output.",
+   "hi": "ब्रिज में चार डायोड दोनों अर्ध-चक्रों का दिष्टकरण करते हैं, जिससे पूर्ण-तरंग DC निर्गत मिलता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Third-angle projection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "(Practice replacement) In third-angle projection, the top view is placed:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) तृतीय-कोण प्रक्षेप में शीर्ष दृश्य रखा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Below the front view",
+    "Inside the front view",
+    "Always on the left of the front view",
+    "Above the front view"
+   ],
+   "hi": [
+    "अग्र दृश्य के नीचे",
+    "अग्र दृश्य के अंदर",
+    "हमेशा अग्र दृश्य के बाईं ओर",
+    "अग्र दृश्य के ऊपर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Third-angle projection",
+   "keyConcept": "Engineering Drawing • Instrument Mechanic",
+   "en": "In third-angle projection the view is placed on the same side from which it is seen, so the top view goes above the front view.",
+   "hi": "तृतीय-कोण प्रक्षेप में दृश्य उसी ओर रखा जाता है जिधर से देखा जाता है, इसलिए शीर्ष दृश्य अग्र दृश्य के ऊपर होता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Gas cylinder storage",
+  "chapter": "Safety",
+  "question": {
+   "en": "(Practice replacement) What is the correct way to store a compressed gas cylinder in a workshop?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) कार्यशाला में संपीडित गैस सिलिंडर रखने का सही तरीका क्या है?"
+  },
+  "options": {
+   "en": [
+    "Lying loose on the floor",
+    "Near a welding flame",
+    "Upright and secured with a chain or strap, valve cap fitted",
+    "With the valve fully open"
+   ],
+   "hi": [
+    "फ़र्श पर ढीला लिटाकर",
+    "वेल्डिंग लौ के पास",
+    "सीधा और चेन या पट्टे से सुरक्षित, वाल्व कैप लगाकर",
+    "वाल्व पूरी तरह खोलकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Gas cylinder storage",
+   "keyConcept": "Safety • Instrument Mechanic",
+   "en": "Cylinders must be kept upright, secured against falling, capped, and away from heat sources.",
+   "hi": "सिलिंडर सीधे, गिरने से सुरक्षित, कैप लगाकर और ऊष्मा स्रोतों से दूर रखे जाने चाहिए।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Parallel resistance",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "(Practice replacement) Resistors of 6 Ω and 3 Ω are connected in parallel. What is their equivalent resistance?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) 6 Ω और 3 Ω के प्रतिरोधक समानांतर जुड़े हैं। उनका तुल्य प्रतिरोध क्या है?"
+  },
+  "options": {
+   "en": [
+    "2 Ω",
+    "4.5 Ω",
+    "9 Ω",
+    "1 Ω"
+   ],
+   "hi": [
+    "2 Ω",
+    "4.5 Ω",
+    "9 Ω",
+    "1 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Parallel resistance",
+   "keyConcept": "Workshop Calculation • Instrument Mechanic",
+   "en": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω.",
+   "hi": "1/R = 1/6 + 1/3 = 1/2, अतः R = 2 Ω।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "U-tube manometer",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A U-tube manometer measures pressure difference by means of:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) U-ट्यूब दाबमापी दाब अंतर किसके द्वारा मापता है?"
+  },
+  "options": {
+   "en": [
+    "The colour of a flame",
+    "The speed of a rotating disc",
+    "The height difference of a liquid column",
+    "The resistance of a wire"
+   ],
+   "hi": [
+    "लौ के रंग से",
+    "घूमती डिस्क की गति से",
+    "द्रव स्तंभ की ऊँचाई के अंतर से",
+    "तार के प्रतिरोध से"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "U-tube manometer",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "The difference in liquid levels in the two limbs is proportional to the pressure difference applied.",
+   "hi": "दोनों भुजाओं में द्रव स्तरों का अंतर लगाए गए दाब अंतर के समानुपाती होता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Proximity sensors",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) Which proximity sensor can detect both metallic and non-metallic objects?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) कौन-सा सामीप्य सेंसर धात्विक और अधात्विक दोनों वस्तुओं का पता लगा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Capacitive proximity sensor",
+    "Inductive proximity sensor",
+    "Only a limit switch",
+    "A thermocouple"
+   ],
+   "hi": [
+    "धारिता सामीप्य सेंसर",
+    "प्रेरक सामीप्य सेंसर",
+    "केवल सीमा स्विच",
+    "थर्मोकपल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Proximity sensors",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Capacitive sensors respond to changes in capacitance caused by metal, plastic, liquid and other materials; inductive types need metal.",
+   "hi": "धारिता सेंसर धातु, प्लास्टिक, द्रव आदि से धारिता परिवर्तन पर प्रतिक्रिया करते हैं; प्रेरक प्रकारों को धातु चाहिए।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Proportional band",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) In a proportional controller, making the proportional band narrower results in:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) आनुपातिक नियंत्रक में आनुपातिक बैंड संकरा करने का परिणाम होता है:"
+  },
+  "options": {
+   "en": [
+    "Lower controller gain",
+    "Higher controller gain",
+    "No change in gain",
+    "Complete removal of feedback"
+   ],
+   "hi": [
+    "निम्न नियंत्रक लब्धि",
+    "उच्च नियंत्रक लब्धि",
+    "लब्धि में कोई परिवर्तन नहीं",
+    "पुनर्भरण का पूर्ण हटाव"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Proportional band",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "Gain is inversely related to proportional band; a narrower band gives higher gain and less offset but more oscillation risk.",
+   "hi": "लब्धि आनुपातिक बैंड से व्युत्क्रम संबंधित है; संकरा बैंड उच्च लब्धि और कम ऑफ़सेट देता है पर दोलन का जोखिम बढ़ाता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Current transformer safety",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) Why must the secondary of a current transformer (CT) never be open-circuited while the primary is energised?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) प्राथमिक ऊर्जित रहते हुए धारा ट्रांसफॉर्मर (CT) की द्वितीयक को खुला-परिपथ क्यों नहीं करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "It would stop the primary current",
+    "It improves accuracy",
+    "The CT would become a capacitor",
+    "Dangerously high voltage can be induced in the secondary"
+   ],
+   "hi": [
+    "इससे प्राथमिक धारा रुक जाएगी",
+    "इससे यथार्थता सुधरती है",
+    "CT संधारित्र बन जाएगा",
+    "द्वितीयक में खतरनाक उच्च वोल्टेज प्रेरित हो सकता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current transformer safety",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "With the secondary open, the full primary ampere-turns magnetise the core and induce a dangerously high secondary voltage.",
+   "hi": "द्वितीयक खुली होने पर पूर्ण प्राथमिक ऐम्पियर-फेरे क्रोड को चुंबकित करके खतरनाक उच्च द्वितीयक वोल्टेज प्रेरित करते हैं।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Transistor as switch",
+  "chapter": "Electronic Components",
+  "question": {
+   "en": "(Practice replacement) When a transistor is used as an ON/OFF switch, its two operating regions are:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) जब ट्रांजिस्टर ON/OFF स्विच के रूप में प्रयुक्त होता है, तो उसके दो कार्य क्षेत्र हैं:"
+  },
+  "options": {
+   "en": [
+    "Active region only",
+    "Forward bias only",
+    "Breakdown and active",
+    "Saturation (ON) and cut-off (OFF)"
+   ],
+   "hi": [
+    "केवल सक्रिय क्षेत्र",
+    "केवल अग्र अभिनति",
+    "भंजन और सक्रिय",
+    "संतृप्ति (ON) और कट-ऑफ़ (OFF)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor as switch",
+   "keyConcept": "Electronic Components • Instrument Mechanic",
+   "en": "Saturation gives minimum collector-emitter voltage (ON), while cut-off stops collector current (OFF).",
+   "hi": "संतृप्ति न्यूनतम संग्राहक-उत्सर्जक वोल्टेज (ON) देती है, जबकि कट-ऑफ़ संग्राहक धारा रोकता है (OFF)।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "Rotameter",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "(Practice replacement) A rotameter measures flow rate by:",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) रोटामीटर प्रवाह दर किस प्रकार मापता है?"
+  },
+  "options": {
+   "en": [
+    "Counting gear teeth",
+    "The position of a float in a tapered vertical tube",
+    "Measuring liquid colour",
+    "Timing a falling ball in air"
+   ],
+   "hi": [
+    "गियर दाँत गिनकर",
+    "शंक्वाकार ऊर्ध्वाधर नली में फ्लोट की स्थिति से",
+    "द्रव का रंग मापकर",
+    "हवा में गिरती गेंद का समय लेकर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Rotameter",
+   "keyConcept": "Measuring Instruments • Instrument Mechanic",
+   "en": "Flow lifts the float in the tapered tube until forces balance; float height indicates flow rate on the scale.",
+   "hi": "प्रवाह शंक्वाकार नली में फ्लोट को बल संतुलन तक उठाता है; फ्लोट की ऊँचाई स्केल पर प्रवाह दर दर्शाती है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Instrument Mechanic",
+  "subject": "Instrument Mechanic",
+  "topic": "4-20 mA signal",
+  "chapter": "Sensors & Control Systems",
+  "question": {
+   "en": "(Practice replacement) Why is a 4-20 mA current signal preferred over 0-20 mA for industrial transmitters?",
+   "hi": "(अभ्यास प्रतिस्थापन प्रश्न) औद्योगिक ट्रांसमीटरों के लिए 0-20 mA की अपेक्षा 4-20 mA धारा संकेत क्यों पसंद किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "4 mA represents zero measurement, so a broken wire (0 mA) can be detected",
+    "It uses no power",
+    "It is an AC signal",
+    "It needs no cable"
+   ],
+   "hi": [
+    "4 mA शून्य मापन दर्शाता है, इसलिए टूटा तार (0 mA) पहचाना जा सकता है",
+    "यह शक्ति का उपयोग नहीं करता",
+    "यह AC संकेत है",
+    "इसे केबल नहीं चाहिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "4-20 mA signal",
+   "keyConcept": "Sensors & Control Systems • Instrument Mechanic",
+   "en": "The live zero of 4 mA distinguishes a true zero reading from a broken loop, which reads 0 mA.",
+   "hi": "4 mA का लाइव शून्य वास्तविक शून्य पाठ्यांक को टूटे लूप से अलग करता है, जो 0 mA पढ़ता है।"
+  },
+  "_replacement": true,
+  "practiceReplacement": true
+ }
+]
