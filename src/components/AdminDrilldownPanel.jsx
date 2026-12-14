@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Eye, RefreshCw, Search, UserCheck, X } from 'lucide-react';
+import { ArrowLeft, Eye, RefreshCw, Search, UserCheck } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
@@ -47,6 +47,7 @@ export default function AdminDrilldownPanel({
   filter = '',
   title: titleOverride = '',
   onClose = null,
+  showBackInHeader = false,
   onInspectUser = null,
   onOpen360 = null,
 }) {
@@ -79,15 +80,6 @@ export default function AdminDrilldownPanel({
     load();
   }, [load]);
 
-  useEffect(() => {
-    if (!metric || !onClose) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [metric, onClose]);
-
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return rows;
@@ -99,68 +91,61 @@ export default function AdminDrilldownPanel({
   const heading = titleOverride || (filter ? `${meta.title}: ${filter}` : meta.title);
 
   return (
-    <div
-      className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
+    <section
+      aria-label={heading}
+      className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm overflow-hidden"
     >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-label={heading}
-        className="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
-      >
-        <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex items-center justify-between gap-3 shrink-0">
-          <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
-              Live Drill-Down Window • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
-            </p>
-            <h3 className="font-black text-base sm:text-lg truncate text-white">
-              {heading}
-            </h3>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
+      <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
+            Live Drill-Down Records • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
+          </p>
+          <h3 className="font-black text-base sm:text-lg truncate text-white">
+            {heading}
+          </h3>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {showBackInHeader && onClose && (
             <button
               type="button"
-              onClick={load}
-              disabled={loading}
-              title="Refresh records"
-              className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer disabled:opacity-50"
+              onClick={onClose}
+              className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              <ArrowLeft className="w-3.5 h-3.5" />Back
             </button>
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close drill-down window"
-                className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
-          <label className="relative block">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#7A8794]" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search inside these records (name, email, test, page, UTR)..."
-              className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
-            />
-          </label>
-
-          {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
-          {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
-
-          {!loading && !filtered.length && (
-            <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] py-2">{meta.empty}</p>
           )}
+          <button
+            type="button"
+            onClick={load}
+            disabled={loading}
+            title="Refresh records"
+            className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh
+          </button>
+        </div>
+      </div>
 
-          {!loading && filtered.length > 0 && (
-            <div className="space-y-2 pr-0.5">
+      <div className="p-4 sm:p-5 space-y-3">
+        <label className="relative block">
+          <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#7A8794]" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search inside these records (name, email, test, page, UTR)..."
+            className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
+          />
+        </label>
+
+        {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
+        {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
+
+        {!loading && !filtered.length && (
+          <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] py-2">{meta.empty}</p>
+        )}
+
+        {!loading && filtered.length > 0 && (
+          <div className="space-y-2">
           {filtered.map((r, idx) => {
             if (metric === 'live_students_15m' || metric === 'active_today') {
               const adFree = isAdFreeUser(r);
@@ -343,10 +328,9 @@ export default function AdminDrilldownPanel({
               </div>
             );
           })}
-            </div>
-          )}
-        </div>
-      </section>
-    </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

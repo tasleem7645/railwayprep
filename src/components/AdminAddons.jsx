@@ -63,6 +63,7 @@ export default function AdminAddons({
   onClearPrefill = null,
   onInspectUser = null,
   onOpen360 = null,
+  onOpenDrilldown = null,
 }) {
   const [rows, setRows] = useState([]);
   const [qbankPool, setQbankPool] = useState([]);
@@ -420,40 +421,43 @@ export default function AdminAddons({
       ['open_support', 'Open Support', live?.open_support, 'Pending support tickets'],
       ['queued_telegram', 'Queued Telegram', live?.queued_telegram, 'Pending channel posts'],
     ];
+    if (activeLiveMetric && !onOpenDrilldown) {
+      return (
+        <AdminDrilldownPanel
+          metric={activeLiveMetric}
+          showBackInHeader
+          onClose={() => setActiveLiveMetric(null)}
+          onOpen360={onOpen360}
+          onInspectUser={(email) => {
+            setActiveLiveMetric(null);
+            onInspectUser?.(email);
+          }}
+        />
+      );
+    }
     return (
       <section className="space-y-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {liveCards.map(([metricKey, label, val, hint]) => {
-            const active = activeLiveMetric === metricKey;
-            return (
-              <button
-                key={metricKey}
-                type="button"
-                onClick={() => setActiveLiveMetric(metricKey)}
-                className={`${cardCls} text-left cursor-pointer transition-all hover:border-[#EA580C] ${active ? 'border-2 !border-[#EA580C] ring-2 ring-[#EA580C]/20' : ''}`}
-              >
-                <p className={labelCls}>{label}</p>
-                <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{val ?? '—'}</p>
-                <p className="mt-0.5 text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">{active ? 'Window open' : `${hint} →`}</p>
-              </button>
-            );
-          })}
+          {liveCards.map(([metricKey, label, val, hint]) => (
+            <button
+              key={metricKey}
+              type="button"
+              onClick={() => {
+                if (onOpenDrilldown) onOpenDrilldown({ metric: metricKey, title: label, backLabel: 'Live Telemetry' });
+                else setActiveLiveMetric(metricKey);
+              }}
+              className={`${cardCls} text-left cursor-pointer transition-all hover:border-[#EA580C]`}
+            >
+              <p className={labelCls}>{label}</p>
+              <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{val ?? '—'}</p>
+              <p className="mt-0.5 text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">{hint} →</p>
+            </button>
+          ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button className={ghostCls} onClick={load}><RefreshCw className="inline w-4 h-4 mr-1" />Refresh Live Data</button>
-          <p className={subCls + ' text-xs'}>Tap any card above to open its detailed records window.</p>
+          <p className={subCls + ' text-xs'}>Tap any card above to open its detailed records view.</p>
         </div>
-        {activeLiveMetric && (
-          <AdminDrilldownPanel
-            metric={activeLiveMetric}
-            onClose={() => setActiveLiveMetric(null)}
-            onOpen360={onOpen360}
-            onInspectUser={(email) => {
-              setActiveLiveMetric(null);
-              onInspectUser?.(email);
-            }}
-          />
-        )}
       </section>
     );
   }
@@ -720,7 +724,7 @@ export default function AdminAddons({
             </div>
             <button className={ghostCls} onClick={() => {
               if (onOpen360) {
-                onOpen360(p.id);
+                onOpen360(p.id, 'Student Profiles');
                 return;
               }
               act(async () => {
@@ -728,7 +732,7 @@ export default function AdminAddons({
                 if (error) throw error;
                 setStudent(data);
               }, 'Student profile loaded.', true);
-            }}>360° Window →</button>
+            }}>360° Profile →</button>
           </div>
           {student?.profile?.id === p.id && (
             <div className="mt-3 text-sm text-[#33475C] dark:text-[#CBD5E1] space-y-1 border-t border-[#DFE3E8] dark:border-[#252B3B] pt-2">
