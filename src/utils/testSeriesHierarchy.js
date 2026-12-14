@@ -89,7 +89,7 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ntpc-grad',
     title: 'RRB NTPC Graduate (CEN 06/2025 & CEN 05/2024)',
     shortTitle: 'RRB NTPC Graduate',
-    badge: '426 Tests · CEN 06/2025 & CEN 05/2024',
+    badge: '459 Tests · CEN 06/2025 & CEN 05/2024',
     sublabel: 'Station Master, Goods Train Manager, Chief Commercial Supervisor',
     stages: [
       {
@@ -100,43 +100,78 @@ export const EXAM_CATALOG_DEFS = [
         years: ['2025', '2024'],
         modes: ['full', 'sectional', 'subject'],
       },
+      {
+        key: 'cbt2',
+        label: 'CBT-2 Official Papers, Sectionals & Chapter-wise',
+        shortLabel: 'CBT-2',
+        patternInfo: '120 Qs • 90 Mins • GA 50 • Maths 35 • Reasoning 35',
+        years: ['2025', '2024', 'chapter-pool'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
     ],
     years: [
       {
         key: '2025',
         label: '2025 Exam Cycle (CEN 06/2025)',
         shortLabel: '2025 (CEN 06/25)',
-        subtitle: 'Held in Mar 2026 • 24 Full Shifts + 120 Subject Sectionals',
+        subtitle: 'CBT-1 Held in Mar 2026 • CBT-2 Held in Jul 2026 • 24+1 Full Shifts',
       },
       {
         key: '2024',
         label: '2024 Exam Cycle (CEN 05/2024)',
         shortLabel: '2024 (CEN 05/24)',
-        subtitle: 'Held in Jun 2025 • 47 Full Shifts + 235 Subject Sectionals',
+        subtitle: 'CBT-1 Held in Jun 2025 • CBT-2 Held in Oct 2025 • 47+2 Full Shifts',
+      },
+      {
+        key: 'chapter-pool',
+        label: 'Chapter-wise Sets (All CBT-2 Shifts)',
+        shortLabel: 'Chapter-wise Pool',
+        subtitle: 'CEN 05/2024 & CEN 06/2025 • Held in Oct 2025 & Jul 2026 • 15 Chapter Sets',
       },
     ],
   },
   {
     key: 'ntpc-ug',
-    title: 'RRB NTPC Undergraduate (CEN 06/2024)',
+    title: 'RRB NTPC Undergraduate (CEN 07/2025 & CEN 06/2024)',
     shortTitle: 'RRB NTPC UG',
-    badge: '368 Tests · CEN 06/2024',
-    sublabel: 'Held in Aug–Sep 2025 · Clerk & Trains Clerk',
+    badge: '395 Tests · CEN 07/2025 & CEN 06/2024',
+    sublabel: 'Clerk & Trains Clerk · CBT-1 + CBT-2',
     stages: [
       {
         key: 'cbt1',
         label: 'CBT-1 (12th Level)',
         shortLabel: 'CBT-1',
         patternInfo: '100 Qs • 90 Mins • GA 40 • Maths 30 • Reasoning 30',
+        years: ['2024'],
         modes: ['full', 'sectional', 'subject'],
+      },
+      {
+        key: 'cbt2',
+        label: 'CBT-2 Official Papers, Sectionals & Chapter-wise',
+        shortLabel: 'CBT-2',
+        patternInfo: '120 Qs • 90 Mins • GA 50 • Maths 35 • Reasoning 35',
+        years: ['2025', '2024', 'chapter-pool'],
+        modes: ['full', 'sectional', 'chapter'],
       },
     ],
     years: [
       {
+        key: '2025',
+        label: '2025 Exam Cycle (CEN 07/2025)',
+        shortLabel: '2025 (CEN 07/25)',
+        subtitle: 'CBT-2 Held in Sep 2026 • 1 Full Shift + 5 Sectionals',
+      },
+      {
         key: '2024',
         label: '2024 Exam Cycle (CEN 06/2024)',
         shortLabel: '2024 (CEN 06/24)',
-        subtitle: 'Held in Aug–Sep 2025 • 57 Official Full Shifts + 311 Sectionals',
+        subtitle: 'CBT-1 Held in Aug–Sep 2025 • CBT-2 Held in Dec 2025 • 57+1 Full Shifts',
+      },
+      {
+        key: 'chapter-pool',
+        label: 'Chapter-wise Sets (All CBT-2 Shifts)',
+        shortLabel: 'Chapter-wise Pool',
+        subtitle: 'CEN 06/2024 & CEN 07/2025 • Held in Dec 2025 & Sep 2026 • 15 Chapter Sets',
       },
     ],
   },
@@ -266,6 +301,14 @@ export function resolveSectionKey(test) {
   }
   // ALP 2024 CBT-1 chapter titles can contain other subjects' keywords;
   // resolve strictly from its section like JE.
+  if (id.includes('-cbt2-') && id.startsWith('rrb-ntpc-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (id.includes('-gk')) return 'gk';
+    if (id.includes('-ca')) return 'ca';
+    if (s.includes('math')) return 'maths';
+    if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
+    if (s.includes('general awareness')) return 'ga';
+  }
   if (id.startsWith('rrb-alp-2024-cbt1-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('math')) return 'maths';
@@ -341,6 +384,14 @@ export function classifyCatalogTest(test) {
   if (ey === 'tech3-2024' || examName.includes('Technician')) {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey, sectionKey };
   }
+  // NTPC CBT-2 — explicit, before NTPC CBT-1 name checks and generic
+  // stage==='CBT-2' (which routes to ALP).
+  if (ey === 'ntpc-grad-cbt2-pool') return { examKey: 'ntpc-grad', yearKey: 'chapter-pool', cbtKey: 'cbt2', modeKey, sectionKey };
+  if (ey === 'ntpc-ug-cbt2-pool') return { examKey: 'ntpc-ug', yearKey: 'chapter-pool', cbtKey: 'cbt2', modeKey, sectionKey };
+  if (ey === 'ntpc-grad-2024-cbt2') return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt2', modeKey, sectionKey };
+  if (ey === 'ntpc-grad-2025-cbt2') return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt2', modeKey, sectionKey };
+  if (ey === 'ntpc-ug-2024-cbt2') return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt2', modeKey, sectionKey };
+  if (ey === 'ntpc-ug-2025-cbt2') return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt2', modeKey, sectionKey };
   if (ey === 'ntpc-ug-2024' || examName.includes('NTPC UG')) {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
   }
@@ -429,6 +480,12 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ntpc-grad-2024') {
     return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'ntpc-grad-cbt2') return { examKey: 'ntpc-grad', yearKey: null, cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-ug-cbt2') return { examKey: 'ntpc-ug', yearKey: null, cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-grad-2024-cbt2') return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-grad-2025-cbt2') return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-ug-2024-cbt2') return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-ug-2025-cbt2' || k === 'ntpc-ug-2025') return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
   if (k === 'ntpc-ug' || k === 'ntpc-ug-2024') {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -531,7 +588,7 @@ export function normalizeSelection(raw) {
 
   // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
   let yearKey = raw.yearKey || null;
-  if (def.key === 'ntpc-ug' && (yearKey === '2025' || yearKey === 'all')) yearKey = '2024';
+  if (def.key === 'ntpc-ug' && yearKey === 'all') yearKey = '2024';
   if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
   if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
 

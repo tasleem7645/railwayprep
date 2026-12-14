@@ -251,7 +251,7 @@ function RouteLoadingFallback({ route }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] font-bold text-xs tabular-nums">
-            <span>2,410+ Bilingual Railway CBT Tests</span>
+            <span>2,470+ Bilingual Railway CBT Tests</span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
             Railway Online Test Series
