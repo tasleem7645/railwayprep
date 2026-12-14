@@ -118,7 +118,7 @@ export function inferExamPreset(title = '') {
   if (t.includes('technician') || t.includes('tech')) return 'tech3-2024';
   if (t.includes('group d') || t.includes('level-1') || t.includes('level 1')) return 'groupd-2025';
   if (t.includes('ug') || t.includes('undergraduate') || t.includes('12th') || t.includes('06/2024')) {
-    return 'ntpc-ug-2025';
+    return 'ntpc-ug-2024';
   }
   if (t.includes('ntpc') || t.includes('graduate') || t.includes('05/2024') || t.includes('06/2025')) {
     return 'ntpc-grad-2025';
