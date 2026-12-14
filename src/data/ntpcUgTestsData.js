@@ -1,7 +1,7 @@
 export const NTPC_UG_TESTS = [
   {
-    "id": "rrb-ntpc-ug-2025-shift1",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift1",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 1,
@@ -32,12 +32,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s1-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s1-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -65,7 +65,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
       "slice": [
         40,
         70
@@ -74,8 +74,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s1-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s1-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -103,7 +103,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
       "slice": [
         70,
         100
@@ -112,8 +112,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s1-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s1-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -141,15 +141,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s1-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s1-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -177,15 +177,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s1-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s1-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -213,7 +213,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
       "slice": [
         0,
         40
@@ -222,8 +222,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift2",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift2",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 2,
@@ -254,12 +254,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s2-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s2-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -287,7 +287,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
       "slice": [
         40,
         70
@@ -296,8 +296,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s2-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s2-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -325,7 +325,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
       "slice": [
         70,
         100
@@ -334,8 +334,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s2-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s2-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -363,15 +363,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (24 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s2-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s2-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -399,15 +399,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (16 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s2-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s2-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -435,7 +435,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (24) + Current Affairs (16)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
       "slice": [
         0,
         40
@@ -444,8 +444,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift3",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift3",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 3,
@@ -476,12 +476,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s3-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s3-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -509,7 +509,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
       "slice": [
         40,
         70
@@ -518,8 +518,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s3-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s3-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -547,7 +547,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
       "slice": [
         70,
         100
@@ -556,8 +556,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s3-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s3-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -585,15 +585,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s3-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s3-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -621,15 +621,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s3-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s3-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -657,7 +657,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
       "slice": [
         0,
         40
@@ -666,8 +666,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift4",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift4",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 4,
@@ -698,12 +698,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s4-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s4-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -731,7 +731,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
       "slice": [
         40,
         70
@@ -740,8 +740,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s4-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s4-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -769,7 +769,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
       "slice": [
         70,
         100
@@ -778,8 +778,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s4-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s4-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -807,15 +807,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (24 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s4-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s4-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -843,15 +843,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (16 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s4-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s4-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -879,7 +879,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (24) + Current Affairs (16)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
       "slice": [
         0,
         40
@@ -888,8 +888,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift5",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift5",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 5,
@@ -920,12 +920,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s5-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s5-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -953,7 +953,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
       "slice": [
         40,
         70
@@ -962,8 +962,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s5-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s5-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -991,7 +991,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
       "slice": [
         70,
         100
@@ -1000,8 +1000,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s5-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s5-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -1029,15 +1029,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s5-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s5-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -1065,15 +1065,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s5-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s5-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -1101,7 +1101,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
       "slice": [
         0,
         40
@@ -1110,8 +1110,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift6",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift6",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 6,
@@ -1142,12 +1142,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s6-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s6-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -1175,7 +1175,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
       "slice": [
         40,
         70
@@ -1184,8 +1184,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s6-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s6-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -1213,7 +1213,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
       "slice": [
         70,
         100
@@ -1222,8 +1222,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s6-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s6-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -1251,15 +1251,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s6-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s6-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -1287,15 +1287,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s6-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s6-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -1323,7 +1323,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
       "slice": [
         0,
         40
@@ -1332,8 +1332,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift7",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift7",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 7,
@@ -1364,12 +1364,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s7-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s7-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -1397,7 +1397,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
       "slice": [
         40,
         70
@@ -1406,8 +1406,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s7-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s7-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -1435,7 +1435,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
       "slice": [
         70,
         100
@@ -1444,8 +1444,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s7-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s7-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -1473,15 +1473,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s7-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s7-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -1509,15 +1509,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s7-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s7-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -1545,7 +1545,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
       "slice": [
         0,
         40
@@ -1554,8 +1554,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift8",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift8",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 8,
@@ -1586,12 +1586,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s8-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s8-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -1619,7 +1619,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
       "slice": [
         40,
         70
@@ -1628,8 +1628,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s8-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s8-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -1657,7 +1657,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
       "slice": [
         70,
         100
@@ -1666,8 +1666,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s8-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s8-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -1695,15 +1695,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s8-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s8-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -1731,15 +1731,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s8-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s8-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -1767,7 +1767,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
       "slice": [
         0,
         40
@@ -1776,8 +1776,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift9",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift9",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 9,
@@ -1808,12 +1808,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s9-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s9-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -1841,7 +1841,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
       "slice": [
         40,
         70
@@ -1850,8 +1850,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s9-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s9-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -1879,7 +1879,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
       "slice": [
         70,
         100
@@ -1888,8 +1888,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s9-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s9-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -1917,15 +1917,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s9-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s9-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -1953,15 +1953,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s9-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s9-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -1989,7 +1989,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
       "slice": [
         0,
         40
@@ -1998,8 +1998,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift10",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift10",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 10,
@@ -2030,12 +2030,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s10-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s10-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -2063,7 +2063,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
       "slice": [
         40,
         70
@@ -2072,8 +2072,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s10-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s10-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -2101,7 +2101,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
       "slice": [
         70,
         100
@@ -2110,8 +2110,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s10-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s10-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -2139,15 +2139,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s10-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s10-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -2175,15 +2175,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s10-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s10-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -2211,7 +2211,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
       "slice": [
         0,
         40
@@ -2220,8 +2220,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift11",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift11",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 11,
@@ -2252,12 +2252,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s11-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s11-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -2285,7 +2285,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
       "slice": [
         40,
         70
@@ -2294,8 +2294,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s11-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s11-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -2323,7 +2323,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
       "slice": [
         70,
         100
@@ -2332,8 +2332,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s11-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s11-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -2361,15 +2361,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s11-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s11-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -2397,15 +2397,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s11-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s11-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -2433,7 +2433,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
       "slice": [
         0,
         40
@@ -2442,8 +2442,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift12",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift12",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 12,
@@ -2474,12 +2474,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s12-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s12-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -2507,7 +2507,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
       "slice": [
         40,
         70
@@ -2516,8 +2516,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s12-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s12-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -2545,7 +2545,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
       "slice": [
         70,
         100
@@ -2554,8 +2554,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s12-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s12-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -2583,15 +2583,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s12-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s12-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -2619,15 +2619,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s12-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s12-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -2655,7 +2655,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
       "slice": [
         0,
         40
@@ -2664,8 +2664,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift13",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift13",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 13,
@@ -2696,12 +2696,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s13-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s13-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -2729,7 +2729,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
       "slice": [
         40,
         70
@@ -2738,8 +2738,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s13-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s13-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -2767,7 +2767,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
       "slice": [
         70,
         100
@@ -2776,8 +2776,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s13-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s13-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -2805,15 +2805,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s13-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s13-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -2841,15 +2841,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s13-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s13-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -2877,7 +2877,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
       "slice": [
         0,
         40
@@ -2886,8 +2886,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift14",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift14",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 14,
@@ -2918,12 +2918,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s14-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s14-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -2951,7 +2951,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
       "slice": [
         40,
         70
@@ -2960,8 +2960,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s14-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s14-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -2989,7 +2989,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
       "slice": [
         70,
         100
@@ -2998,8 +2998,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s14-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s14-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -3027,15 +3027,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s14-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s14-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -3063,15 +3063,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s14-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s14-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -3099,7 +3099,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
       "slice": [
         0,
         40
@@ -3108,8 +3108,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift15",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift15",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 15,
@@ -3140,12 +3140,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s15-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s15-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -3173,7 +3173,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
       "slice": [
         40,
         70
@@ -3182,8 +3182,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s15-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s15-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -3211,7 +3211,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
       "slice": [
         70,
         100
@@ -3220,8 +3220,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s15-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s15-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -3249,15 +3249,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s15-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s15-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -3285,15 +3285,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s15-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s15-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -3321,7 +3321,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
       "slice": [
         0,
         40
@@ -3330,8 +3330,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift16",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift16",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 16,
@@ -3362,12 +3362,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s16-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s16-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -3395,7 +3395,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
       "slice": [
         40,
         70
@@ -3404,8 +3404,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s16-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s16-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -3433,7 +3433,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
       "slice": [
         70,
         100
@@ -3442,8 +3442,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s16-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s16-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -3471,15 +3471,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s16-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s16-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -3507,15 +3507,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s16-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s16-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -3543,7 +3543,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
       "slice": [
         0,
         40
@@ -3552,8 +3552,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift17",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift17",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 17,
@@ -3584,12 +3584,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s17-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s17-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -3617,7 +3617,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
       "slice": [
         40,
         70
@@ -3626,8 +3626,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s17-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s17-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -3655,7 +3655,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
       "slice": [
         70,
         100
@@ -3664,8 +3664,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s17-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s17-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -3693,15 +3693,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s17-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s17-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -3729,15 +3729,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s17-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s17-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -3765,7 +3765,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
       "slice": [
         0,
         40
@@ -3774,8 +3774,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift18",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift18",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 18,
@@ -3806,12 +3806,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s18-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s18-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -3839,7 +3839,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
       "slice": [
         40,
         70
@@ -3848,8 +3848,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s18-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s18-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -3877,7 +3877,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
       "slice": [
         70,
         100
@@ -3886,8 +3886,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s18-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s18-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -3915,15 +3915,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s18-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s18-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -3951,15 +3951,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s18-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s18-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -3987,7 +3987,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
       "slice": [
         0,
         40
@@ -3996,8 +3996,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift19",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift19",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 19,
@@ -4028,12 +4028,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s19-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s19-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -4061,7 +4061,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
       "slice": [
         40,
         70
@@ -4070,8 +4070,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s19-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s19-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -4099,7 +4099,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
       "slice": [
         70,
         100
@@ -4108,8 +4108,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s19-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s19-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -4137,15 +4137,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s19-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s19-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -4173,15 +4173,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s19-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s19-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -4209,7 +4209,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
       "slice": [
         0,
         40
@@ -4218,8 +4218,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift20",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift20",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 20,
@@ -4250,12 +4250,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s20-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s20-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -4283,7 +4283,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
       "slice": [
         40,
         70
@@ -4292,8 +4292,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s20-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s20-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -4321,7 +4321,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
       "slice": [
         70,
         100
@@ -4330,8 +4330,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s20-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s20-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -4359,15 +4359,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s20-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s20-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -4395,15 +4395,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s20-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s20-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -4431,7 +4431,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
       "slice": [
         0,
         40
@@ -4440,8 +4440,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift21",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift21",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 21,
@@ -4472,12 +4472,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s21-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s21-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -4505,7 +4505,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
       "slice": [
         40,
         70
@@ -4514,8 +4514,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s21-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s21-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -4543,7 +4543,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
       "slice": [
         70,
         100
@@ -4552,8 +4552,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s21-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s21-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -4581,15 +4581,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s21-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s21-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -4617,15 +4617,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s21-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s21-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -4653,7 +4653,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
       "slice": [
         0,
         40
@@ -4662,8 +4662,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift22",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift22",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 22,
@@ -4694,12 +4694,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s22-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s22-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -4727,7 +4727,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
       "slice": [
         40,
         70
@@ -4736,8 +4736,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s22-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s22-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -4765,7 +4765,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
       "slice": [
         70,
         100
@@ -4774,8 +4774,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s22-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s22-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -4803,15 +4803,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s22-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s22-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -4839,15 +4839,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s22-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s22-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -4875,7 +4875,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
       "slice": [
         0,
         40
@@ -4884,8 +4884,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift23",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift23",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 23,
@@ -4916,12 +4916,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s23-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s23-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -4949,7 +4949,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
       "slice": [
         40,
         70
@@ -4958,8 +4958,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s23-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s23-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -4987,7 +4987,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
       "slice": [
         70,
         100
@@ -4996,8 +4996,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s23-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s23-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -5025,15 +5025,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s23-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s23-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -5061,15 +5061,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s23-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s23-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -5097,7 +5097,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
       "slice": [
         0,
         40
@@ -5106,8 +5106,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift24",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift24",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 24,
@@ -5138,12 +5138,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s24-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s24-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -5171,7 +5171,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
       "slice": [
         40,
         70
@@ -5180,8 +5180,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s24-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s24-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -5209,7 +5209,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
       "slice": [
         70,
         100
@@ -5218,8 +5218,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s24-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s24-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -5247,15 +5247,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s24-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s24-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -5283,15 +5283,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s24-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s24-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -5319,7 +5319,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
       "slice": [
         0,
         40
@@ -5328,8 +5328,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift25",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift25",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 25,
@@ -5360,12 +5360,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s25-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s25-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -5393,7 +5393,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
       "slice": [
         40,
         70
@@ -5402,8 +5402,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s25-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s25-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -5431,7 +5431,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
       "slice": [
         70,
         100
@@ -5440,8 +5440,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s25-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s25-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -5469,15 +5469,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s25-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s25-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -5505,15 +5505,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s25-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s25-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -5541,7 +5541,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
       "slice": [
         0,
         40
@@ -5550,8 +5550,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift26",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift26",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 26,
@@ -5582,12 +5582,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s26-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s26-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -5615,7 +5615,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
       "slice": [
         40,
         70
@@ -5624,8 +5624,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s26-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s26-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -5653,7 +5653,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
       "slice": [
         70,
         100
@@ -5662,8 +5662,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s26-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s26-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -5691,15 +5691,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s26-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s26-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -5727,15 +5727,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s26-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s26-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -5763,7 +5763,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
       "slice": [
         0,
         40
@@ -5772,8 +5772,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift27",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift27",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 27,
@@ -5804,12 +5804,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s27-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s27-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -5837,7 +5837,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
       "slice": [
         40,
         70
@@ -5846,8 +5846,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s27-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s27-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -5875,7 +5875,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
       "slice": [
         70,
         100
@@ -5884,8 +5884,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s27-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s27-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -5913,15 +5913,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s27-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s27-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -5949,15 +5949,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s27-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s27-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -5985,7 +5985,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
       "slice": [
         0,
         40
@@ -5994,8 +5994,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift28",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift28",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 28,
@@ -6026,12 +6026,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s28-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s28-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -6059,7 +6059,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
       "slice": [
         40,
         70
@@ -6068,8 +6068,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s28-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s28-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -6097,7 +6097,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
       "slice": [
         70,
         100
@@ -6106,8 +6106,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s28-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s28-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -6135,15 +6135,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s28-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s28-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -6171,15 +6171,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s28-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s28-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -6207,7 +6207,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
       "slice": [
         0,
         40
@@ -6216,8 +6216,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift29",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift29",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 29,
@@ -6248,12 +6248,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s29-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s29-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -6281,7 +6281,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
       "slice": [
         40,
         70
@@ -6290,8 +6290,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s29-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s29-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -6319,7 +6319,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
       "slice": [
         70,
         100
@@ -6328,8 +6328,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s29-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s29-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -6357,15 +6357,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s29-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s29-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -6393,15 +6393,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s29-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s29-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -6429,7 +6429,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
       "slice": [
         0,
         40
@@ -6438,8 +6438,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift30",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift30",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 30,
@@ -6470,12 +6470,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s30-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s30-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -6503,7 +6503,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
       "slice": [
         40,
         70
@@ -6512,8 +6512,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s30-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s30-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -6541,7 +6541,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
       "slice": [
         70,
         100
@@ -6550,8 +6550,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s30-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s30-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -6579,15 +6579,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s30-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s30-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -6615,15 +6615,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s30-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s30-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -6651,7 +6651,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
       "slice": [
         0,
         40
@@ -6660,8 +6660,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift31",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift31",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 31,
@@ -6692,12 +6692,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s31-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s31-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -6725,7 +6725,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
       "slice": [
         40,
         70
@@ -6734,8 +6734,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s31-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s31-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -6763,7 +6763,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
       "slice": [
         70,
         100
@@ -6772,8 +6772,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s31-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s31-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -6801,15 +6801,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s31-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s31-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -6837,15 +6837,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s31-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s31-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -6873,7 +6873,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
       "slice": [
         0,
         40
@@ -6882,8 +6882,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift32",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift32",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 32,
@@ -6914,12 +6914,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s32-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s32-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -6947,7 +6947,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
       "slice": [
         40,
         70
@@ -6956,8 +6956,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s32-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s32-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -6985,7 +6985,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
       "slice": [
         70,
         100
@@ -6994,8 +6994,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s32-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s32-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -7023,15 +7023,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s32-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s32-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -7059,15 +7059,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s32-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s32-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -7095,7 +7095,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
       "slice": [
         0,
         40
@@ -7104,8 +7104,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift33",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift33",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 33,
@@ -7136,12 +7136,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s33-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s33-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -7169,7 +7169,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
       "slice": [
         40,
         70
@@ -7178,8 +7178,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s33-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s33-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -7207,7 +7207,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
       "slice": [
         70,
         100
@@ -7216,8 +7216,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s33-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s33-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -7245,15 +7245,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s33-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s33-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -7281,15 +7281,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s33-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s33-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -7317,7 +7317,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
       "slice": [
         0,
         40
@@ -7326,8 +7326,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift34",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift34",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 34,
@@ -7358,12 +7358,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s34-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s34-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -7391,7 +7391,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
       "slice": [
         40,
         70
@@ -7400,8 +7400,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s34-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s34-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -7429,7 +7429,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
       "slice": [
         70,
         100
@@ -7438,8 +7438,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s34-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s34-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -7467,15 +7467,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (29 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s34-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s34-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -7503,15 +7503,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (11 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s34-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s34-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -7539,7 +7539,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
       "slice": [
         0,
         40
@@ -7548,8 +7548,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift35",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift35",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 35,
@@ -7580,12 +7580,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s35-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s35-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -7613,7 +7613,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
       "slice": [
         40,
         70
@@ -7622,8 +7622,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s35-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s35-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -7651,7 +7651,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
       "slice": [
         70,
         100
@@ -7660,8 +7660,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s35-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s35-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -7689,15 +7689,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s35-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s35-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -7725,15 +7725,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s35-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s35-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -7761,7 +7761,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
       "slice": [
         0,
         40
@@ -7770,8 +7770,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift36",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift36",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 36,
@@ -7802,12 +7802,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s36-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s36-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -7835,7 +7835,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
       "slice": [
         40,
         70
@@ -7844,8 +7844,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s36-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s36-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -7873,7 +7873,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
       "slice": [
         70,
         100
@@ -7882,8 +7882,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s36-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s36-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -7911,15 +7911,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s36-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s36-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -7947,15 +7947,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s36-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s36-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -7983,7 +7983,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
       "slice": [
         0,
         40
@@ -7992,8 +7992,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift37",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift37",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 37,
@@ -8024,12 +8024,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s37-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s37-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -8057,7 +8057,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
       "slice": [
         40,
         70
@@ -8066,8 +8066,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s37-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s37-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -8095,7 +8095,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
       "slice": [
         70,
         100
@@ -8104,8 +8104,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s37-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s37-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -8133,15 +8133,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s37-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s37-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -8169,15 +8169,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s37-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s37-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -8205,7 +8205,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
       "slice": [
         0,
         40
@@ -8214,8 +8214,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift38",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift38",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 38,
@@ -8246,12 +8246,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s38-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s38-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -8279,7 +8279,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
       "slice": [
         40,
         70
@@ -8288,8 +8288,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s38-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s38-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -8317,7 +8317,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
       "slice": [
         70,
         100
@@ -8326,8 +8326,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s38-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s38-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -8355,15 +8355,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s38-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s38-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -8391,15 +8391,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s38-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s38-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -8427,7 +8427,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
       "slice": [
         0,
         40
@@ -8436,8 +8436,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift39",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift39",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 39,
@@ -8468,12 +8468,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s39-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s39-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -8501,7 +8501,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
       "slice": [
         40,
         70
@@ -8510,8 +8510,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s39-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s39-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -8539,7 +8539,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
       "slice": [
         70,
         100
@@ -8548,8 +8548,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s39-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s39-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -8577,15 +8577,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s39-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s39-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -8613,15 +8613,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s39-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s39-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -8649,7 +8649,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
       "slice": [
         0,
         40
@@ -8658,8 +8658,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift40",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift40",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 40,
@@ -8690,12 +8690,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s40-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s40-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -8723,7 +8723,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
       "slice": [
         40,
         70
@@ -8732,8 +8732,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s40-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s40-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -8761,7 +8761,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
       "slice": [
         70,
         100
@@ -8770,8 +8770,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s40-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s40-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -8799,15 +8799,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s40-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s40-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -8835,15 +8835,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s40-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s40-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -8871,7 +8871,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
       "slice": [
         0,
         40
@@ -8880,8 +8880,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift41",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift41",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 41,
@@ -8912,12 +8912,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s41-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s41-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -8945,7 +8945,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
       "slice": [
         40,
         70
@@ -8954,8 +8954,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s41-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s41-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -8983,7 +8983,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
       "slice": [
         70,
         100
@@ -8992,8 +8992,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s41-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s41-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -9021,15 +9021,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (28 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s41-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s41-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -9057,15 +9057,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (12 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s41-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s41-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -9093,7 +9093,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
       "slice": [
         0,
         40
@@ -9102,8 +9102,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift42",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift42",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 42,
@@ -9134,12 +9134,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s42-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s42-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -9167,7 +9167,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
       "slice": [
         40,
         70
@@ -9176,8 +9176,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s42-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s42-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -9205,7 +9205,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
       "slice": [
         70,
         100
@@ -9214,8 +9214,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s42-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s42-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -9243,15 +9243,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s42-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s42-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -9279,15 +9279,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s42-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s42-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -9315,7 +9315,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
       "slice": [
         0,
         40
@@ -9324,8 +9324,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift43",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift43",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 43,
@@ -9356,12 +9356,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s43-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s43-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -9389,7 +9389,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
       "slice": [
         40,
         70
@@ -9398,8 +9398,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s43-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s43-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -9427,7 +9427,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
       "slice": [
         70,
         100
@@ -9436,8 +9436,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s43-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s43-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -9465,15 +9465,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s43-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s43-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -9501,15 +9501,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s43-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s43-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -9537,7 +9537,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
       "slice": [
         0,
         40
@@ -9546,8 +9546,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift44",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift44",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 44,
@@ -9578,12 +9578,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s44-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s44-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -9611,7 +9611,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
       "slice": [
         40,
         70
@@ -9620,8 +9620,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s44-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s44-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -9649,7 +9649,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
       "slice": [
         70,
         100
@@ -9658,8 +9658,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s44-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s44-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -9687,15 +9687,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s44-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s44-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -9723,15 +9723,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s44-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s44-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -9759,7 +9759,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
       "slice": [
         0,
         40
@@ -9768,8 +9768,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift45",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift45",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 45,
@@ -9800,12 +9800,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s45-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s45-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -9833,7 +9833,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
       "slice": [
         40,
         70
@@ -9842,8 +9842,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s45-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s45-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -9871,7 +9871,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
       "slice": [
         70,
         100
@@ -9880,8 +9880,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s45-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s45-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -9909,15 +9909,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s45-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s45-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -9945,15 +9945,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s45-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s45-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -9981,7 +9981,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
       "slice": [
         0,
         40
@@ -9990,8 +9990,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift46",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift46",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 46,
@@ -10022,12 +10022,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s46-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s46-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -10055,7 +10055,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
       "slice": [
         40,
         70
@@ -10064,8 +10064,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s46-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s46-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -10093,7 +10093,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
       "slice": [
         70,
         100
@@ -10102,8 +10102,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s46-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s46-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -10131,15 +10131,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s46-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s46-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -10167,15 +10167,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s46-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s46-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -10203,7 +10203,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
       "slice": [
         0,
         40
@@ -10212,8 +10212,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift47",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift47",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 47,
@@ -10244,12 +10244,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s47-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s47-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -10277,7 +10277,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
       "slice": [
         40,
         70
@@ -10286,8 +10286,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s47-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s47-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -10315,7 +10315,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
       "slice": [
         70,
         100
@@ -10324,8 +10324,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s47-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s47-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -10353,15 +10353,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s47-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s47-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -10389,15 +10389,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s47-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s47-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -10425,7 +10425,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
       "slice": [
         0,
         40
@@ -10434,8 +10434,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift48",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift48",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 48,
@@ -10466,12 +10466,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s48-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s48-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -10499,7 +10499,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
       "slice": [
         40,
         70
@@ -10508,8 +10508,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s48-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s48-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -10537,7 +10537,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
       "slice": [
         70,
         100
@@ -10546,8 +10546,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s48-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s48-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -10575,15 +10575,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (25 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s48-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s48-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -10611,15 +10611,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (15 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s48-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s48-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -10647,7 +10647,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (25) + Current Affairs (15)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
       "slice": [
         0,
         40
@@ -10656,8 +10656,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift49",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift49",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 49,
@@ -10688,12 +10688,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s49-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s49-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -10721,7 +10721,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
       "slice": [
         40,
         70
@@ -10730,8 +10730,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s49-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s49-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -10759,7 +10759,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
       "slice": [
         70,
         100
@@ -10768,8 +10768,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s49-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s49-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -10797,15 +10797,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s49-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s49-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -10833,15 +10833,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s49-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s49-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -10869,7 +10869,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
       "slice": [
         0,
         40
@@ -10878,8 +10878,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift50",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift50",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 50,
@@ -10910,12 +10910,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s50-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s50-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -10943,7 +10943,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
       "slice": [
         40,
         70
@@ -10952,8 +10952,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s50-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s50-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -10981,7 +10981,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
       "slice": [
         70,
         100
@@ -10990,8 +10990,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s50-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s50-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -11019,15 +11019,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s50-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s50-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -11055,15 +11055,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s50-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s50-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -11091,7 +11091,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
       "slice": [
         0,
         40
@@ -11100,8 +11100,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift51",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift51",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 51,
@@ -11132,12 +11132,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s51-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s51-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -11165,7 +11165,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
       "slice": [
         40,
         70
@@ -11174,8 +11174,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s51-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s51-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -11203,7 +11203,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
       "slice": [
         70,
         100
@@ -11212,8 +11212,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s51-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s51-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -11241,15 +11241,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s51-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s51-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -11277,15 +11277,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s51-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s51-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -11313,7 +11313,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
       "slice": [
         0,
         40
@@ -11322,8 +11322,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift52",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift52",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 52,
@@ -11354,12 +11354,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s52-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s52-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -11387,7 +11387,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
       "slice": [
         40,
         70
@@ -11396,8 +11396,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s52-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s52-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -11425,7 +11425,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
       "slice": [
         70,
         100
@@ -11434,8 +11434,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s52-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s52-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -11463,15 +11463,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (26 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s52-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s52-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -11499,15 +11499,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (14 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s52-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s52-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -11535,7 +11535,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (26) + Current Affairs (14)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
       "slice": [
         0,
         40
@@ -11544,8 +11544,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift53",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift53",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 53,
@@ -11576,12 +11576,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s53-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s53-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -11609,7 +11609,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
       "slice": [
         40,
         70
@@ -11618,8 +11618,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s53-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s53-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -11647,7 +11647,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
       "slice": [
         70,
         100
@@ -11656,8 +11656,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s53-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s53-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -11685,15 +11685,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (24 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s53-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s53-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -11721,15 +11721,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (16 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s53-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s53-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -11757,7 +11757,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (24) + Current Affairs (16)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
       "slice": [
         0,
         40
@@ -11766,8 +11766,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift54",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift54",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 54,
@@ -11798,12 +11798,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s54-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s54-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -11831,7 +11831,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
       "slice": [
         40,
         70
@@ -11840,8 +11840,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s54-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s54-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -11869,7 +11869,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
       "slice": [
         70,
         100
@@ -11878,8 +11878,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s54-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s54-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -11907,15 +11907,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s54-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s54-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -11943,15 +11943,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s54-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s54-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -11979,7 +11979,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
       "slice": [
         0,
         40
@@ -11988,8 +11988,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift55",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift55",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 55,
@@ -12020,12 +12020,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s55-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s55-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -12053,7 +12053,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
       "slice": [
         40,
         70
@@ -12062,8 +12062,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s55-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s55-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -12091,7 +12091,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
       "slice": [
         70,
         100
@@ -12100,8 +12100,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s55-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s55-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -12129,15 +12129,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s55-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s55-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12165,15 +12165,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s55-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s55-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -12201,7 +12201,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
       "slice": [
         0,
         40
@@ -12210,8 +12210,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift56",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift56",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 56,
@@ -12242,12 +12242,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s56-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s56-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -12275,7 +12275,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
       "slice": [
         40,
         70
@@ -12284,8 +12284,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s56-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s56-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -12313,7 +12313,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
       "slice": [
         70,
         100
@@ -12322,8 +12322,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s56-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s56-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -12351,15 +12351,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s56-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s56-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12387,15 +12387,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s56-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s56-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -12423,7 +12423,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
       "slice": [
         0,
         40
@@ -12432,8 +12432,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-shift57",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-shift57",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "full-mock",
     "ntpcUgShiftNo": 57,
@@ -12464,12 +12464,12 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "GA: 40 Qs | Maths: 30 Qs | Reasoning: 30 Qs",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json"
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json"
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s57-maths",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s57-maths",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "maths",
@@ -12497,7 +12497,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
       "slice": [
         40,
         70
@@ -12506,8 +12506,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s57-reasoning",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s57-reasoning",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "reasoning",
@@ -12535,7 +12535,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
       "slice": [
         70,
         100
@@ -12544,8 +12544,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s57-gk",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s57-gk",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "gk",
@@ -12573,15 +12573,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Static GK & General Science (27 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
       "subSectionFilter": "GK",
       "overrideSection": "GK & Science",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s57-ca",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s57-ca",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12609,15 +12609,15 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Pure Current Affairs (13 Official Questions)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
       "subSectionFilter": "CA",
       "overrideSection": "Current Affairs",
       "reindex": true
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-s57-ga",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-s57-ga",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ga",
@@ -12645,7 +12645,7 @@ export const NTPC_UG_TESTS = [
     },
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
-      "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+      "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
       "slice": [
         0,
         40
@@ -12654,8 +12654,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-1",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-1",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12685,11 +12685,11 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift1.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift1.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift2.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift2.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12702,8 +12702,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-2",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-2",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12733,15 +12733,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift3.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift3.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift4.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift4.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12754,8 +12754,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-3",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-3",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12785,15 +12785,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift5.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift5.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift6.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift6.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12806,8 +12806,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-4",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-4",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12837,15 +12837,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift7.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift7.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift8.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift8.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12858,8 +12858,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-5",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-5",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12889,15 +12889,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift9.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift9.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift10.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift10.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12910,8 +12910,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-6",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-6",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12941,15 +12941,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift11.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift11.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift12.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift12.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift13.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift13.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -12962,8 +12962,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-7",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-7",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -12993,15 +12993,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift14.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift14.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift15.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift15.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13014,8 +13014,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-8",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-8",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13045,15 +13045,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift16.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift16.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift17.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift17.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13066,8 +13066,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-9",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-9",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13097,15 +13097,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift18.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift18.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift19.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift19.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13118,8 +13118,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-10",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-10",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13149,19 +13149,19 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift20.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift20.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift21.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift21.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift22.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift22.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13174,8 +13174,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-11",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-11",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13205,15 +13205,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift23.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift23.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift24.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift24.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13226,8 +13226,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-12",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-12",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13257,15 +13257,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift25.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift25.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift26.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift26.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13278,8 +13278,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-13",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-13",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13309,15 +13309,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift27.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift27.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift28.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift28.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13330,8 +13330,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-14",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-14",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13361,19 +13361,19 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift29.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift29.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift30.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift30.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift31.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift31.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13386,8 +13386,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-15",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-15",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13417,15 +13417,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift32.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift32.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift33.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift33.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13438,8 +13438,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-16",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-16",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13469,19 +13469,19 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift34.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift34.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift35.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift35.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift36.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift36.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13494,8 +13494,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-17",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-17",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13525,15 +13525,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift37.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift37.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift38.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift38.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13546,8 +13546,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-18",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-18",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13577,15 +13577,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift39.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift39.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift40.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift40.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13598,8 +13598,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-19",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-19",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13629,15 +13629,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift41.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift41.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift42.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift42.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13650,8 +13650,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-20",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-20",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13681,15 +13681,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift43.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift43.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift44.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift44.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13702,8 +13702,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-21",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-21",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13733,19 +13733,19 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift45.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift45.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift46.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift46.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift47.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift47.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13758,8 +13758,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-22",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-22",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13789,15 +13789,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift48.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift48.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift49.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift49.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13810,8 +13810,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-23",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-23",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13841,15 +13841,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift50.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift50.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift51.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift51.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13862,8 +13862,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-24",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-24",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13893,15 +13893,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift52.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift52.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift53.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift53.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13914,8 +13914,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-25",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-25",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13945,15 +13945,15 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift54.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift54.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift55.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift55.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
           "subSectionFilter": "CA"
         }
       ],
@@ -13966,8 +13966,8 @@ export const NTPC_UG_TESTS = [
     }
   },
   {
-    "id": "rrb-ntpc-ug-2025-ca-master-26",
-    "examYear": "ntpc-ug-2025",
+    "id": "rrb-ntpc-ug-2024-ca-master-26",
+    "examYear": "ntpc-ug-2024",
     "stage": "CBT-1",
     "category": "sectional",
     "sectionalSubject": "ca",
@@ -13997,11 +13997,11 @@ export const NTPC_UG_TESTS = [
     "questionSource": {
       "files": [
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift56.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift56.json",
           "subSectionFilter": "CA"
         },
         {
-          "file": "./ntpcug/rrbNtpcUg2025_shift57.json",
+          "file": "./ntpcug/rrbNtpcUg2024_shift57.json",
           "subSectionFilter": "CA"
         }
       ],
