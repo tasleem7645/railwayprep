@@ -1,0 +1,2049 @@
+[
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some phones are tablets. Some tablets are scanners. All scanners are cameras. Conclusions: (I) Some cameras are tablets. (II) All cameras are phones.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ फ़ोोन, टैबलेट हैं। कुछ टैबलेट, स्कैनर हैं। सभी स्कैनर, कैमरे हैं। निष्कर्ष: (I) कुछ कैमरे, टैबलेट हैं। (II) सभी कैमरे, फ़ोोन हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "A, F, J, K, P and Q live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. F lives on an even numbered floor but not on floor number 4. Only two people live between F and K. J lives on an odd numbered floor but not on the lowermost floor. Only two people live between J and Q. A lives immediately below J. How many people live between P and A?",
+   "hi": "A, F, J, K, P और Q एक ही इमारत की छह अलग-अलग मंजिलों पर रहते हैं। इमारत में सबसे निचली मंजिल की संख्या 1 है, उसके ऊपर की मंजिल की संख्या 2 है और इसी क्रम में ऊपर बढ़ते हुए सबसे ऊपरी मंजिल की संख्या 6 है। F, सम संख्या वाली मंजिल पर रहता है, लेकिन मंजिल संख्या 4 पर नहीं रहता है। F और K के बीच में केवल दो व्यक्ति रहते हैं। J विषम संख्या वाली मंजिल पर रहता है, लेकिन सबसे निचली मंजिल पर नहीं रहता है। J और Q के बीच में केवल दो व्यक्ति रहते हैं। A, J के ठीक नीचे रहता है। P और A के बीच में कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "Three",
+    "Four"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "तीन",
+    "चार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence and Reasoning",
+   "en": "Correct answer: Two. Key concept: Analogy and Odd One Out. Answer key verified.",
+   "hi": "सही उत्तर: दो। मुख्य अवधारणा: Analogy and Odd One Out। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? NQ27 MP38 LO49 KN60 ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई शृंंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न चिह्न (?) के स्थान पर आएगा? NQ27 MP38 LO49 KN60 ?"
+  },
+  "options": {
+   "en": [
+    "JM71",
+    "JM72",
+    "JN72",
+    "JN71"
+   ],
+   "hi": [
+    "JM71",
+    "JM72",
+    "JN72",
+    "JN71"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: JM71. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: JM71। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Refer to the following series and answer the question (all numbers are single digit numbers only). (Left) 3 5 2 3 4 3 1 5 7 9 5 8 5 7 5 4 2 3 6 2 1 3 7 6 9 7 4 (Right) How many such even digits are there each of which is immediately preceded by an odd digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित श्रृंखला का संदर्भ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। (सभी संख्याएँ केवल एक अंकीय संख्याएँ हैं) (बाएँ) 3 5 2 3 4 3 1 5 7 9 5 8 5 7 5 4 2 3 6 2 1 3 7 6 9 7 4 (दाएँ) ऐसे कितने सम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक विषम अंक और ठीक बाद एक सम अंक है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "1",
+    "4",
+    "0"
+   ],
+   "hi": [
+    "3",
+    "1",
+    "4",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 1. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 1। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 29, 33, 41, 53, 69, ?",
+   "hi": "दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 29, 33, 41, 53, 69, ?"
+  },
+  "options": {
+   "en": [
+    "87",
+    "85",
+    "91",
+    "89"
+   ],
+   "hi": [
+    "87",
+    "85",
+    "91",
+    "89"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 89. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 89। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? NVM QYQ TBU WEY ?",
+   "hi": "अंग्रेजी वणानुक्रम पर आधारित दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? NVM QYQ TBU WEY ?"
+  },
+  "options": {
+   "en": [
+    "CHZ",
+    "ZHC",
+    "HZC",
+    "ZCH"
+   ],
+   "hi": [
+    "CHZ",
+    "ZHC",
+    "HZC",
+    "ZCH"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: ZHC. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: ZHC। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (10, 12, 11) (14, 18, 16)",
+   "hi": "उस समुच्चय का चयन कीजिए, जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं। (नोट: संख्याओं को उनके घटक अंकों में तोड़ेे बिना, पूर्ण संख्याओं पर संक्रियाएं की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना, केवल 13 पर की जा सकती हैं। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।) (10, 12, 11) (14, 18, 16)"
+  },
+  "options": {
+   "en": [
+    "(10, 15, 12)",
+    "(9, 8, 16)",
+    "(8, 7, 10)",
+    "(5, 15, 10)"
+   ],
+   "hi": [
+    "(10, 15, 12)",
+    "(9, 8, 16)",
+    "(8, 7, 10)",
+    "(5, 15, 10)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Reasoning • General Intelligence and Reasoning",
+   "en": "Correct answer: (5, 15, 10). Key concept: General Reasoning. Answer key verified.",
+   "hi": "सही उत्तर: (5, 15, 10)। मुख्य अवधारणा: General Reasoning। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Reasoning"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mirror/Water Images and Figures",
+  "question": {
+   "en": "Select the mirror image of the given figure/string when the mirror is placed on the line MN. String: 2h4B%7& (mirror MN vertical, to the right).",
+   "hi": "दिए गए चित्र/अक्षर-समूह का दर्पण प्रतिबिंब चुनिए, जब दर्पण MN रेखा पर रखा गया हो। अक्षर-समूह: 2h4B%7& (दर्पण MN ऊर्ध्वाधर, दाईं ओर)।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mirror/Water Images and Figures • General Intelligence and Reasoning",
+   "en": "Correct answer: &7%ᙠ4h2 (mirror glyphs). Key concept: Mirror/Water Images and Figures. Answer key verified.",
+   "hi": "सही उत्तर: आकृति A। मुख्य अवधारणा: Mirror/Water Images and Figures। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mirror/Water Images and Figures",
+  "image": "/images/rpf2024/constable-set2-q68.svg",
+  "image_hi": "/images/rpf2024/constable-set2-q68.svg"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of '?' in the given series? 11/3, 19/5, 14/3, 22/5, 17/3, 5, ?",
+   "hi": "दी गई श्रृंखला में '?' के स्थान पर क्या आएगा? 11/3, 19/5, 14/3, 22/5, 17/3, 5, ?"
+  },
+  "options": {
+   "en": [
+    "31/5",
+    "23/3",
+    "28/5",
+    "20/3"
+   ],
+   "hi": [
+    "31/5",
+    "23/3",
+    "28/5",
+    "20/3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 20/3. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 20/3। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns",
+  "sourceNotes": [
+   "Source PDFs show only '17/3' (stem image truncated in both); full series recovered from Testbook PYQ page for 02 Mar 2025 Shift 2."
+  ]
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mirror/Water Images and Figures",
+  "question": {
+   "en": "Select the mirror image of the given figure/string when the mirror is placed on the line MN. String: Gw4&pe (mirror MN vertical, to the right).",
+   "hi": "दिए गए चित्र/अक्षर-समूह का दर्पण प्रतिबिंब चुनिए, जब दर्पण MN रेखा पर रखा गया हो। अक्षर-समूह: Gw4&pe (दर्पण MN ऊर्ध्वाधर, दाईं ओर)।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mirror/Water Images and Figures • General Intelligence and Reasoning",
+   "en": "Correct answer: ɘq&4wӘ. Key concept: Mirror/Water Images and Figures. Answer key verified.",
+   "hi": "सही उत्तर: आकृति D। मुख्य अवधारणा: Mirror/Water Images and Figures। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mirror/Water Images and Figures",
+  "image": "/images/rpf2024/constable-set2-q70.svg",
+  "image_hi": "/images/rpf2024/constable-set2-q70.svg"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Science, Technology and Space",
+  "question": {
+   "en": "Which of the following is the SI unit used for measuring thermodynamic temperature?",
+   "hi": "निम्नलिखित में से किस एसआई (SI) मात्रक का उपयोग ऊष्मागर्तिक ताप के मापन के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Kelvin",
+    "Fahrenheit",
+    "Celsius",
+    "Rankine"
+   ],
+   "hi": [
+    "केल्विन (Kelvin)",
+    "फारेनहाइट (Fahrenheit)",
+    "सेल्सियस (Celsius)",
+    "रैंकाइन (Rankine)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Science, Technology and Space • General Awareness",
+   "en": "Correct answer: Kelvin. Key concept: Science, Technology and Space. Answer key verified.",
+   "hi": "सही उत्तर: केल्विन (Kelvin)। मुख्य अवधारणा: Science, Technology and Space। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Science, Technology and Space"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "Ziegler-Natta catalyst is used for ________________.",
+   "hi": "ज़िग्लर-नाटा उत्प्रेरक (Ziegler-Natta catalyst) का उपयोग _______________ के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Substitution reaction",
+    "Polymerisation reaction",
+    "Elimination reaction",
+    "Reduction reaction"
+   ],
+   "hi": [
+    "प्रतिस्थापन अभिक्रिया",
+    "बहुलकीकरण अभिक्रिया",
+    "विलोपन अभिक्रिया",
+    "अपचयन अभिक्रिया"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Polymerisation reaction. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: बहुलकीकरण अभिक्रिया। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "Which of the following locations holds the significance of being the headquarters of the South Central Zone of the Indian Railways?",
+   "hi": "निम्नलिखित में से कौन-सा स्थान, भारतीय रेलवे के दक्षिण मध्य क्षेत्र का मुख्यालय होने का महत्व रखता है?"
+  },
+  "options": {
+   "en": [
+    "Hubli",
+    "Secunderabad",
+    "Bilaspur",
+    "Chennai"
+   ],
+   "hi": [
+    "हुबली",
+    "सिकंदराबाद",
+    "बिलासपुर",
+    "चेन्नई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Secunderabad. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: सिकंदराबाद। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "In 2024, India unveiled four Air Force pilots shortlisted for its maiden Gaganyaan mission. What is the primary objective of the mission?",
+   "hi": "2024 में भारत ने अपने पहले गगनयान मिशन के लिए चार वायुसेना पायलटों की सूची जारी की है। इस मिशन का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To send a satellite into orbit",
+    "To establish a space station",
+    "To send astronauts into space and bring them back",
+    "To land on the Moon"
+   ],
+   "hi": [
+    "उपग्रह को कक्षा में भेजना",
+    "अंतरिक्ष स्टेशन स्थापित करना",
+    "अंतरिक्ष यात्रियों को अंतरिक्ष में भेजना और उन्हें वापस लाना",
+    "चंद्रमा पर उतरना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: To send astronauts into space and bring them back. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: अंतरिक्ष यात्रियों को अंतरिक्ष में भेजना और उन्हें वापस लाना। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which scheme of the Indian government provides lump sum ex-gratia assistance to outstanding sportspersons of yesteryears?",
+   "hi": "भारत सरकार की कौन-सी योजना विगर्त वर्षों के उत्कृष्ट खिलाड़ियों को एकमुश्त अनुग्रह सहायता प्रदान करती है?"
+  },
+  "options": {
+   "en": [
+    "Pandit Deendayal Upadhyay National Welfare Fund for Sportspersons",
+    "Major Dhyan Chand National Scheme for Sportsperson",
+    "Rajiv Gandhi Khel Protsahan Yojana",
+    "Maulana Azad National Scheme for Outstanding Sportsperson"
+   ],
+   "hi": [
+    "खिलाड़ियों के लिए पंडित दीन दयाल उपाध्याय राष्ट्रीयय कल्याण कोष",
+    "खिलाड़ियों के लिए मेजर ध्यानचंद राष्ट्रीयय योजना",
+    "राजीव गांधी खेल प्रोत्साहन योजना",
+    "उत्कृष्ट खिलाड़ियों के लिए मौलाना आजाद राष्ट्रीयय योजना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Pandit Deendayal Upadhyay National Welfare Fund for Sportspersons. Key concept: Geography and Environment. Answer key verified.",
+   "hi": "सही उत्तर: खिलाड़ियों के लिए पंडित दीन दयाल उपाध्याय राष्ट्रीयय कल्याण कोष। मुख्य अवधारणा: Geography and Environment। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "What was promoted to enhance defence procurement under the approved amendments in the Indian Defence Acquisition Council (DAC) 2020, in February 2024?",
+   "hi": "फरवरी 2024 में भारतीय रक्षा अधिग्रहण परिषद (DAC) 2020 म अनुमोदित संशोधनों के अंतगर्त रक्षा खरीद को बढ़ाने के लिए किसका प्रचार किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Increased budget allocations",
+    "Foreign defence collaborations",
+    "Expansion of defence manufacturing units",
+    "Procurement of advanced technology from Startups and MSMEs"
+   ],
+   "hi": [
+    "बजट आवंटन में वृद्धि",
+    "विदेशी रक्षा सहयोग",
+    "रक्षा विनिमाण इकाइयों का विस्तार",
+    "स्टार्टअप और MSME से उन्नत प्रौद्योगिकी की खरीद"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Procurement of advanced technology from Startups and MSMEs. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: स्टार्टअप और MSME से उन्नत प्रौद्योगिकी की खरीद। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following Constitutional Amendment Acts added the 10th Schedule to the Indian Constitution?",
+   "hi": "निम्नलिखित में से किस संविधान संशोधन अधिनियम द्वारा भारतीय संविधान में 10वीं अनुसूची जोड़ीी गई?"
+  },
+  "options": {
+   "en": [
+    "61st Amendment Act",
+    "64th Amendment Act",
+    "52nd Amendment Act",
+    "48th Amendment Act"
+   ],
+   "hi": [
+    "61वां संशोधन अधिनियम",
+    "64वां संशोधन अधिनियम",
+    "52वां संशोधन अधिनियम",
+    "48वां संशोधन अधिनियम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: 52nd Amendment Act. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: 52वां संशोधन अधिनियम। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "In 1930, who in his most famous speech stressed the creation of a Muslim state in North West India?",
+   "hi": "1930 में, किसने अपने सबसे प्रसिद्ध भाषण में, उत्तर पश्चिमी भारत में एक मुस्लिम राज्य के निमाण पर बल दिया था?"
+  },
+  "options": {
+   "en": [
+    "Sir Muhammad Iqbal",
+    "Syed Ali Akhtar Rizvi",
+    "Ali Kutty Musliyar",
+    "Khuzaima Qutbuddin"
+   ],
+   "hi": [
+    "सर मुहम्मद इक़बाल",
+    "सैयद अली अख्तर रिज़वी",
+    "अली कुट्टी मुसलियार",
+    "खुज़ैैमा कुतुबुद्दीीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Sir Muhammad Iqbal. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: सर मुहम्मद इक़बाल। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "What does Article 164 of the Indian Constitution state about the appointment of the Chief Minister?",
+   "hi": "भारतीय संविधान का अनुच्छेद 164 मुख्यमंत्री की नियुक्ति के बारे में क्या कहता है?"
+  },
+  "options": {
+   "en": [
+    "The Chief Minister shall be appointed by the Governor.",
+    "The Chief Minister is appointed by the President of India.",
+    "The Chief Minister is chosen through a referendum in the state.",
+    "The Chief Minister is elected by the legislative assembly of the state."
+   ],
+   "hi": [
+    "मुख्यमंत्री की नियुक्ति राज्यपाल द्वारा की जाएगी।",
+    "मुख्यमंत्री की नियुक्ति भारत के राष्ट्रपति द्वारा की जाती है।",
+    "मुख्यमंत्री का चयन राज्य में जनमत संग्रह के माध्यम से किया जाता है।",
+    "मुख्यमंत्री का चुनाव राज्य की विधान सभा द्वारा किया जाता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: The Chief Minister shall be appointed by the Governor.. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: मुख्यमंत्री की नियुक्ति राज्यपाल द्वारा की जाएगी।। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "The ‘Uttarayani Fair’ of Uttarakhand is related to the Indian festival of _____.",
+   "hi": "उत्तराखंड का 'उत्तरायणी मेला' किस भारतीय त्योहार से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Dussehra",
+    "Maha Shivratri",
+    "Diwali",
+    "Makar Sankranti"
+   ],
+   "hi": [
+    "दशहरा",
+    "महाशिवरात",
+    "दिवाली",
+    "मकर संक्रांति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Makar Sankranti. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: मकर संक्रांति। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "The Slogan of the Purna Swaraj was adopted as a goal on which date?",
+   "hi": "पूर्ण स्वराज का नारा किस तिथि को एक लक्ष्य के रूप में अपनाया गया था?"
+  },
+  "options": {
+   "en": [
+    "26th January 1940",
+    "26th January 1950",
+    "26th January 1930",
+    "26th January 1960"
+   ],
+   "hi": [
+    "26 जनवरी, 1940",
+    "26 जनवरी, 1950",
+    "26 जनवरी, 1930",
+    "26 जनवरी, 1960"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: 26th January 1930. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: 26 जनवरी, 1930। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following conducts the election of state legislatures?",
+   "hi": "राज्य विधानमंडलों का चुनाव निम्नलिखित में से कौन करवाता है?"
+  },
+  "options": {
+   "en": [
+    "Parliament of India",
+    "Election Commission of India",
+    "NITI Aayog",
+    "State Election Commission of the concerned State"
+   ],
+   "hi": [
+    "भारत की संसद",
+    "भारत का निर्वाचन आयोग",
+    "नीति आयोग",
+    "संबंधित राज्य का राज्य निर्वाचन आयोग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Election Commission of India. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: भारत का निर्वाचन आयोग। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "What is the average annual rainfall in India, as per the India Meteorological Department, 2021?",
+   "hi": "भारत मौसम विज्ञान विभाग, 2021 के अनुसार भारत में औसत वार्षिक वर्षा कितनी होती है?"
+  },
+  "options": {
+   "en": [
+    "257 cm",
+    "57 cm",
+    "119 cm",
+    "517 cm"
+   ],
+   "hi": [
+    "257 cm",
+    "57 cm",
+    "119 cm",
+    "517 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: 119 cm. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: 119 cm। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "The southern branch of which of the following jet streams (high winds) plays an important role in the winter season in north and northwestern India?",
+   "hi": "निम्नलिखित में से किस जेट प्रवाह (उच्च भार पवन) की दक्षिणी शाखा, उत्तर और उत्तर-पश्चिमी भारत में शीत ऋतु में महत्वपूर्ण भूमिका निभाती है?"
+  },
+  "options": {
+   "en": [
+    "Polar-Night Jet Stream",
+    "Subtropical Westerly Jet Stream",
+    "Tropical Easterly Jet Stream",
+    "African Easterly Jet"
+   ],
+   "hi": [
+    "ध्रुवरात्रिक जेट प्रवाह",
+    "उपोष्णकटिबंधीय पश्चिमी जेट प्रवाह",
+    "उष्णकटिबंधीय पूर्वी जेट प्रवाह",
+    "अफ़्रीकी पूर्वी जेट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Subtropical Westerly Jet Stream. Key concept: Geography and Environment. Answer key verified.",
+   "hi": "सही उत्तर: उपोष्णकटिबंधीय पश्चिमी जेट प्रवाह। मुख्य अवधारणा: Geography and Environment। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "What is poverty?",
+   "hi": "गरीबी क्या होती है?"
+  },
+  "options": {
+   "en": [
+    "Lack of employment opportunities",
+    "Inability to fulfill basic needs like food, clothing and shelter",
+    "Lack of education",
+    "Having a large population"
+   ],
+   "hi": [
+    "रोजगार अवसरों का अभाव",
+    "भोजन, वस्त्र और आवास जैसी मूलभूत आवश्यकताओं को पूरा करने में असमर्थता",
+    "शिक्षा का अभाव",
+    "बड़ी आबादी होना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: Inability to fulfill basic needs like food, clothing and shelter. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: भोजन, वस्त्र और आवास जैसी मूलभूत आवश्यकताओं को पूरा करने में असमर्थता। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Science, Technology and Space",
+  "question": {
+   "en": "Citrus fruits, which are essential components of a kitchen, contain Vitamin C. Vitamin C is also known as _____.",
+   "hi": "खट्टे फल, जो रसोई का एक आवश्यक घटक होता हैं, इनमें विटामिन C होता है। विटामिन C को _____ के रूप में भी जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "lactic acid",
+    "folic acid",
+    "citric acid",
+    "ascorbic acid"
+   ],
+   "hi": [
+    "लैक्टिक अम्ल (lactic acid)",
+    "फोलिक अम्ल (folic acid)",
+    "सिट्रिक अम्ल (citric acid)",
+    "एस्कॉर्बिक अम्ल (ascorbic acid)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Science, Technology and Space • General Awareness",
+   "en": "Correct answer: ascorbic acid. Key concept: Science, Technology and Space. Answer key verified.",
+   "hi": "सही उत्तर: एस्कॉर्बिक अम्ल (ascorbic acid)। मुख्य अवधारणा: Science, Technology and Space। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Science, Technology and Space"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "The unit of magnetisation is _____________.",
+   "hi": "चुंबकन का मात्रक, _____________ होता है।"
+  },
+  "options": {
+   "en": [
+    "tesla",
+    "weber",
+    "ampere/metre",
+    "weber/metre"
+   ],
+   "hi": [
+    "टेस्ला",
+    "वेबर",
+    "ऐम्पियर/मीटर",
+    "वेबर/मीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: ampere/metre. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: ऐम्पियर/मीटर। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "In the Summer Olympics 2024, who became the first Indian to win two medals in a single Olympics post- Independence?",
+   "hi": "ग्रीष्मकालीन ओलंपिक 2024 में, स्वतंत्रता के बाद एक ही ओलंपिक में दो पदक जीतने वाले पहले भारतीय कौन बने?"
+  },
+  "options": {
+   "en": [
+    "Neeraj Chopra",
+    "Swapnil Kusale",
+    "Manu Bhaker",
+    "Aman Sehrawat"
+   ],
+   "hi": [
+    "नीरज चोपड़ाा",
+    "स्वप्निल कुसाले",
+    "मनु भाकर",
+    "अमन सहरावत"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Manu Bhaker. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: मनु भाकर। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which of the following is mainly labour-intensive farming and utilises high doses of biochemical inputs and irrigation to obtain higher production?",
+   "hi": "निम्नलिखित में से कौन-सी कृषि, मुख्यतः श्रम-प्रधान कृषि है तथा उच्च उत्पादन प्राप्त करने के लिए उच्च मात्रा में जैवरासायनिक आदानो (biochemical inputs) और सिंचाई का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Commercial plantation",
+    "Primitive subsistence farming",
+    "Intensive subsistence farming",
+    "Dryland farming"
+   ],
+   "hi": [
+    "वाणिज्यिक बागान",
+    "आदि जीविका कृषि",
+    "गहन जीविका कृषि",
+    "शुष्क कृषि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Intensive subsistence farming. Key concept: Geography and Environment. Answer key verified.",
+   "hi": "सही उत्तर: गहन जीविका कृषि। मुख्य अवधारणा: Geography and Environment। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "Khan Abdul Ghaffar Khan, who founded the organisation of non-violent revolutionaries known as 'Red Shirts', was known by the name of _____.",
+   "hi": "खान अब्दुल ग़फ़्फ़ार खान को, जिन्होंने 'रेड शट्स' नामक अहिंसक क्रांतिकारियों के संगठन की स्थापना की थी, _____ के नाम से जाना जाता था।"
+  },
+  "options": {
+   "en": [
+    "Frontier Gandhi",
+    "Political Guru of Gandhi",
+    "Bismarck of India",
+    "Shaheed-e-Azam"
+   ],
+   "hi": [
+    "फ्रंटियर गांधी",
+    "गांधी के राजनीतिक गुरु",
+    "भारत के बिस्माक",
+    "शहीद-ए-आज़म"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Frontier Gandhi. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: फ्रंटियर गांधी। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "LIC increased its stake in Bank of Maharashtra to 7.10% by acquiring 25.96 crore shares at what price through QIP in October 2024?",
+   "hi": "LIC ने अक्टूबर 2024 में QIP के माध्यम से किस मूल्य पर 25.96 करोड़ शेयर प्राप्त करके बैंक ऑफ महाराष्ट्र में अपनी हिस्सेदारी बढ़ाकर 7.10% कर ली है?"
+  },
+  "options": {
+   "en": [
+    "₹57.36",
+    "₹50.25",
+    "₹60.63",
+    "₹65.36"
+   ],
+   "hi": [
+    "₹57.36",
+    "₹50.25",
+    "₹60.63",
+    "₹65.36"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: ₹57.36. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: ₹57.36। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "What is the inflation projection for FY25 as retained by the RBI in its Monetary Policy Committee (MPC) meeting held in October 2024?",
+   "hi": "अक्टूबर 2024 में आयोजित अपनी मौद्रिक नीति समिति (MPC) की बैठक में आरबीआई द्वारा FY25 के लिए मुद्रास्फीति का अनुमान क्या रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "6%",
+    "4.5%",
+    "7%",
+    "7.2%"
+   ],
+   "hi": [
+    "6%",
+    "4.5%",
+    "7%",
+    "7.2%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: 4.5%. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: 4.5%। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which major river divides the Peninsular Plateau into two parts?",
+   "hi": "कौन-सी प्रमुख नदी, प्रायद्वीपीय पठार को दो भागों में विभाजित करती है?"
+  },
+  "options": {
+   "en": [
+    "Narmada",
+    "Godavari",
+    "Ganga",
+    "Krishna"
+   ],
+   "hi": [
+    "नमदा",
+    "गोदावरी",
+    "गंगा",
+    "कृष्णा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Narmada. Key concept: Geography and Environment. Answer key verified.",
+   "hi": "सही उत्तर: नमदा। मुख्य अवधारणा: Geography and Environment। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "Which type of poverty is generally considered as a result of insufficient income?",
+   "hi": "किस प्रकार की गरीबी को सामान्यतः अपर्याप्त आय का परिणाम माना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Relative poverty",
+    "Absolute poverty",
+    "Situational poverty",
+    "Urban poverty"
+   ],
+   "hi": [
+    "सापेक्ष गरीबी",
+    "पूर्ण गरीबी",
+    "स्थितिजन्य गरीबी",
+    "शहरी गरीबी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: Absolute poverty. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: पूर्ण गरीबी। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "Which of the following is the death anniversary of Sufi saints usually held at the respective saint's dargah or shrine?",
+   "hi": "सूफी संतों की पुण्यतिथि को ______ कहा जाता है और इसे समान्यतः संबंधित संत की दरगाह या मज़ार पर ही मनाया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Muharram",
+    "Eid al-Fitr",
+    "Urs",
+    "Eid al-Adha"
+   ],
+   "hi": [
+    "मुहर्रम",
+    "ईद-उल-फितर",
+    "उस",
+    "ईद-उल-अज़हा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Urs. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: उस। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "Which international initiative aims to mobilise solar energy investments of $1,000 billion by 2030?",
+   "hi": "किस अंतर्राष्ट्रीयय पहल का लक्ष्य, 2030 तक $1,000 बिलियन का सौर ऊर्जा निवेश जुटाना है?"
+  },
+  "options": {
+   "en": [
+    "World Solar Initiative",
+    "Solar Energy Collaboration",
+    "International Solar Alliance (ISA)",
+    "Global Green Pact"
+   ],
+   "hi": [
+    "विश्व सौर पहल",
+    "सौर ऊर्जा सहयोग",
+    "अंतर्राष्ट्रीयय सौर गठबंधन (ISA)",
+    "वैश्विक हरित संधि"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: International Solar Alliance (ISA). Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: अंतर्राष्ट्रीयय सौर गठबंधन (ISA)। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following directive principles of state policy is NOT provided by the Indian Constitution for its citizens?",
+   "hi": "निम्नलिखित में से कौन-सा राज्य नीति निर्देशक सिद्धांत, भारतीय संविधान द्वारा अपने नागरिकों के लिए प्रदान नहीं किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Protection of children and youth against exploitation",
+    "Ownership of the community material resources not distributed",
+    "Adequate means of livelihood",
+    "Equal pay for equal work"
+   ],
+   "hi": [
+    "शोषण के विरुद्ध बच्चों और युवाओं की सुरक्षा",
+    "सामुदायिक भौतिक संसाधनों का अवितरित स्वामित्व",
+    "आजीविका के पर्याप्त साधन",
+    "समान काम के लिए समान वेतन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Adequate means of livelihood. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: आजीविका के पर्याप्त साधन। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Who took over as the 51st Chief Justice of India on 11 November 2024?",
+   "hi": "11 नवंबर 2024 को भारत के 51वें मुख्य न्यायाधीश के रूप में किसने पदभार ग्रहण किया?"
+  },
+  "options": {
+   "en": [
+    "Justice DY Chandrachud",
+    "Justice Sanjiv Khanna",
+    "Justice Bhushan Ramkrishna Gavai",
+    "Justice VK Bist"
+   ],
+   "hi": [
+    "न्यायमूर्ति डी वाई चंद्रचूड़",
+    "न्यायमूर्ति संजीव खन्ना",
+    "न्यायमूर्ति भूषण रामकृष्ण गवई",
+    "न्यायमूर्ति वीके बिष्ट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Justice Sanjiv Khanna. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: न्यायमूर्ति संजीव खन्ना। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "In September 2024, which of the following countries unveiled all new and powerful suicide drone ‘Shahed-136B’ during its annual military parade?",
+   "hi": "सितंबर 2024 में, अपनी वार्षिक सैन्य परेड के दौरान एकदम नए और शक्तिशाली आत्मघाती ड्रोन 'शाहेद-136B' का अनावरण निम्नलिखित म से किस देश ने किया था?"
+  },
+  "options": {
+   "en": [
+    "Qatar",
+    "Oman",
+    "Iran",
+    "Bahrain"
+   ],
+   "hi": [
+    "क़तर",
+    "ओमान",
+    "ईरान",
+    "बहरीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Iran. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: ईरान। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "As of October 2024, the cash reserve ratio (CRR) in India is _____________.",
+   "hi": "अक्टूबर 2024 तक की स्थिति के अनुसार, भारत में नकद आरक्षित अनुपात (CRR) _____________ है।"
+  },
+  "options": {
+   "en": [
+    "7.8%",
+    "4.5%",
+    "6.5%",
+    "10%"
+   ],
+   "hi": [
+    "7.8%",
+    "4.5%",
+    "6.5%",
+    "10%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: 4.5%. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: 4.5%। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 101,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "At the time of Independence, what was the major characteristic of India's economy?",
+   "hi": "स्वतंत्रता के समय भारत की अर्थव्यवस्था की मुख्य विशेषता क्या थी?"
+  },
+  "options": {
+   "en": [
+    "Highly industrialised",
+    "Completely urbanised",
+    "Predominantly agrarian",
+    "Fully developed"
+   ],
+   "hi": [
+    "अत्यधिक औद्योगिक",
+    "पूर्ण रूप से शहरीकृत",
+    "मूल रूप से कृषि प्रधान",
+    "संपूर्ण विकसित"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Predominantly agrarian. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: मूल रूप से कृषि प्रधान। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 102,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Article 45 (concerning child education) was modified by which of the following Constitutional Amendment Acts?",
+   "hi": "अनुच्छेद 45 (बाल शिक्षा के संबंध में) को निम्नलिखित में से किस संवैधानिक संशोधन अधिनियम द्वारा संशोधित किया गया था?"
+  },
+  "options": {
+   "en": [
+    "73rd Amendment",
+    "86th Amendment",
+    "42nd Amendment",
+    "44th Amendment"
+   ],
+   "hi": [
+    "73वां संशोधन",
+    "86वां संशोधन",
+    "42वां संशोधन",
+    "44वां संशोधन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: 86th Amendment. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: 86वां संशोधन। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 103,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "Who built the temple for goddess Nishumbhasudini?",
+   "hi": "देवी निशुंभसुदिनी मंदिर का निमाण किसने करवाया था?"
+  },
+  "options": {
+   "en": [
+    "Parantaka Chola I",
+    "Karikala Chola",
+    "Vijayalaya",
+    "Rajaraja Chola I"
+   ],
+   "hi": [
+    "परांतक चोल प्रथम",
+    "करिकाल चोल",
+    "विजयालय",
+    "राजराजा चोल प्रथम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Vijayalaya. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: विजयालय। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 104,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "What milestone did the National Stock Exchange (NSE) of India achieve in October 2024?",
+   "hi": "अक्टूबर 2024 में भारत के नेशनल स्टॉक एक्सचेंज (NSE) ने कौन सी उपलब हासिल की?"
+  },
+  "options": {
+   "en": [
+    "20 crore client codes",
+    "16.9 crore client codes",
+    "10 crore unique investors",
+    "3 crore mobile trading app downloads"
+   ],
+   "hi": [
+    "20 करोड़ क्लाइंट कोड",
+    "16.9 करोड़ क्लाइंट कोड",
+    "10 करोड़ अद्वितीय निवेशक",
+    "3 करोड़ मोबाइल ट्रेेडिंग ऐप डाउनलोड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: 20 crore client codes. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: 20 करोड़ क्लाइंट कोड। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 105,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Omni Active Health Technologies acquired ENovate Biolife in 2024. What is ENovate Biolife known for?",
+   "hi": "ओमनी एक्टिव हेल्थ टेक्नोलॉजीज ने 2024 में ईनोवेट बायोलाइफ का अधिग्रहण किया। ईनोवेट बायोलाइफ (ENovate Biolife) किस लिए जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Medical devices",
+    "AI health tech",
+    "Botanical health solutions",
+    "Genetically engineered ingredients"
+   ],
+   "hi": [
+    "चिकित्सा उपकरण",
+    "एआई स्वास्थ्य तकनीक",
+    "वानस्पतिक स्वास्थ्य समाधान",
+    "आनुवंशिक रूप से इंजीनियर की गई सामग्रियां"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Botanical health solutions. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: वानस्पतिक स्वास्थ्य समाधान। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 106,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "Which strategy, widely adopted in India's early economic planning, aimed to reduce foreign dependence and was a significant feature of industrial policy?",
+   "hi": "भारत के प्रारंभिक आर्थिक नियोजन में व्यापक रूप से अपनाई गई किस रणनीति का उद्देश्य विदेशी निर्भरता को कम करना था और यह औद्योगिक नीति की एक महत्वपूर्ण विशेषता थी?"
+  },
+  "options": {
+   "en": [
+    "Import Substitution",
+    "Export Promotion",
+    "Liberalisation",
+    "Globalisation"
+   ],
+   "hi": [
+    "आयात प्रतिस्थापन",
+    "निर्यात संवर्धन",
+    "उदारीकरण",
+    "वैश्वीकरण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: Import Substitution. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: आयात प्रतिस्थापन। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 107,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following Constitutional Amendment Acts added the 9th Schedule to the Constitution?",
+   "hi": "निम्नलिखित में से किस संविधान संशोधन अधिनियम द्वारा संविधान में 9वीं अनुसूची जोड़ीी गई?"
+  },
+  "options": {
+   "en": [
+    "1st Constitutional Amendment Act",
+    "2nd Constitutional Amendment Act",
+    "3rd Constitutional Amendment Act",
+    "4th Constitutional Amendment Act"
+   ],
+   "hi": [
+    "पहले संविधान संशोधन अधिनियम",
+    "दूसरे संविधान संशोधन अधिनियम",
+    "तीसरे संविधान संशोधन अधिनियम",
+    "चौथे संविधान संशोधन अधिनियम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: 1st Constitutional Amendment Act. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: पहले संविधान संशोधन अधिनियम। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 108,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "To promote Inland Water Transport (IWT) in the country, ____________ waterways have been declared as National Waterways (NWs) under the National Waterways Act, 2016.",
+   "hi": "देश में अंतर्देशीय जल परिवहन (IWT) को बढ़ावा देने के लिए, राष्ट्रीयय जलमाग अधिनियम, 2016 के अंतगर्त ____________ जलमार्गों को राष्ट्रीयय जलमाग (NWs) घोषित किया गया है।"
+  },
+  "options": {
+   "en": [
+    "201",
+    "117",
+    "100",
+    "111"
+   ],
+   "hi": [
+    "201",
+    "117",
+    "100",
+    "111"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: 111. Key concept: Geography and Environment. Answer key verified.",
+   "hi": "सही उत्तर: 111। मुख्य अवधारणा: Geography and Environment। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 109,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "Who was the commander-in-chief of Nana Saheb?",
+   "hi": "नाना साहब का मुख्य सेनापति (commander-in-chief) कौन था?"
+  },
+  "options": {
+   "en": [
+    "Mir Kasim",
+    "Siraj-ud-Daulah",
+    "Shah Nazam",
+    "Tatya Tope"
+   ],
+   "hi": [
+    "मीर कासिम",
+    "सिराजुद्दौौला",
+    "शाह नज़म",
+    "तात्या टोपे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Tatya Tope. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: तात्या टोपे। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 110,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "The largest island in the Andaman and Nicobar group is:",
+   "hi": "अंडमान और निकोबार द्वीपसमूह का सबसे बड़ाा द्वीप कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Great Nicobar",
+    "South Andaman",
+    "North Andaman",
+    "Middle Andaman"
+   ],
+   "hi": [
+    "ग्रेट निकोबार",
+    "दक्षिणी अंडमान",
+    "उत्तरी अंडमान",
+    "मध्य अंडमान"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Middle Andaman. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: मध्य अंडमान। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 111,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "When did Swami Vivekananda propagate the real philosophy and culture of India to the world at the Parliament of the World’s Religions in Chicago?",
+   "hi": "स्वामी विवेकानंद ने ________ में शिकागो में हुई विश्व धम संसद में भारत के वास्तविक दशन और संस्कृति का परिचय पूरे विश्व को दिया था।"
+  },
+  "options": {
+   "en": [
+    "1883",
+    "1873",
+    "1893",
+    "1853"
+   ],
+   "hi": [
+    "1883",
+    "1873",
+    "1893",
+    "1853"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: 1893. Key concept: Indian Polity and Constitution. Answer key verified.",
+   "hi": "सही उत्तर: 1893। मुख्य अवधारणा: Indian Polity and Constitution। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 112,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "Which of the following is a government programme meant to reduce poverty in India?",
+   "hi": "भारत में गरीबी कम करने के लिए निम्नलिखित में से कौन-सा एक सरकारी कार्यक्रम है?"
+  },
+  "options": {
+   "en": [
+    "Green Revolution",
+    "Digital India",
+    "NRLM",
+    "Make in India"
+   ],
+   "hi": [
+    "हरित क्रांति (Green Revolution)",
+    "डिजिटल इंडिया (Digital India)",
+    "एनआरएलएम (NRLM)",
+    "मेक इन इंडिया (Make in India)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: NRLM. Key concept: Economy and Business. Answer key verified.",
+   "hi": "सही उत्तर: एनआरएलएम (NRLM)। मुख्य अवधारणा: Economy and Business। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 113,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "What was the name of the Captain of the Awadh Military Police who had been given protection by his Indian subordinates during the mutiny of 1857?",
+   "hi": "अवध सैन्य पुलिस के उस कैप्टन का नाम क्या था जिसे 1857 के विद्रोह के दौरान उसके भारतीय अधीनस्थों द्वारा सुरक्षा प्रदान की गई थी?"
+  },
+  "options": {
+   "en": [
+    "Captain Hearsey",
+    "Captain Savarkar",
+    "Captain Auckland",
+    "Captain Outram"
+   ],
+   "hi": [
+    "कैप्टन हर्से (Captain Hearsey)",
+    "कैप्टन सावरकर (Captain Savarkar)",
+    "कैप्टन ऑकलैंड (Captain Auckland)",
+    "कैप्टन आउट्रम (Captain Outram)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Captain Hearsey. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: कैप्टन हर्से (Captain Hearsey)। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 114,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Which area is NOT a focus of the agreements signed by India under the Indo-Pacific Economic Framework (IPEF) for Prosperity in September 2024?",
+   "hi": "सितंबर 2024 में, समृद के लिए इंडो-पैसिफिक इकोनॉमिक फ्रेेमवक (Indo-Pacific Economic Framework - IPEF) के तहत भारत द्वारा हस्ताक्षरित समझौतों का फोकस किस क्षेत्र पर नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Fair Economy",
+    "IPEF Overarching arrangement",
+    "Clean Economy",
+    "Military Cooperation"
+   ],
+   "hi": [
+    "निष्पक्ष अर्थव्यवस्था (Fair Economy)",
+    "IPEF ओवरआर्किंग व्यवस्था (IPEF Overarching arrangement)",
+    "स्वच्छ अर्थव्यवस्था (Clean Economy)",
+    "सैन्य सहयोग (Military Cooperation)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Military Cooperation. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: सैन्य सहयोग (Military Cooperation)। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 115,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "The M72/AS01E vaccine candidate launched in 2024 almost after a century of BCG vaccine discovery is effective against which of the following diseases?",
+   "hi": "BCG वैक्सीन खोज के लगभग एक सदी के बाद 2024 में लॉन्च किया गया M72/AS01E वैक्सीन कैंडिडेट निम्नलिखित में से किस रोग के विरुद्ध प्रभावी है?"
+  },
+  "options": {
+   "en": [
+    "Malaria",
+    "COVID-19",
+    "HIV",
+    "Tuberculosis"
+   ],
+   "hi": [
+    "मलेरिया (Malaria)",
+    "कोविड-19 (COVID-19)",
+    "एच.आई.वी (HIV)",
+    "तपेदिक (Tuberculosis)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Tuberculosis. Key concept: Current Affairs, Awards and Sports. Answer key verified.",
+   "hi": "सही उत्तर: तपेदिक (Tuberculosis)। मुख्य अवधारणा: Current Affairs, Awards and Sports। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 116,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "In 1917, which Irish woman along with Annie Besant and Sarojini Naidu founded the Women's Indian Association (WIA) in Adyar, Madras, to bring awareness among women?",
+   "hi": "1917 में, एनी बेसेंट और सरोजिनी नायडू के साथ मिलकर, किस आयरिश महिला ने महिलाओं में जागरूकता लाने के लिए मद्रास के अडयार में वीमेन्स इंडियन एसोसिएशन (Women's Indian Association - WIA) की स्थापना की?"
+  },
+  "options": {
+   "en": [
+    "Eilish Cousins",
+    "Tierney Cousins",
+    "Myrna Cousins",
+    "Margaret Cousins"
+   ],
+   "hi": [
+    "इलिश कजिन्स (Eilish Cousins)",
+    "टियरनी कजिन्स (Tierney Cousins)",
+    "मिना कजिन्स (Myrna Cousins)",
+    "मागरेट कजिन्स (Margaret Cousins)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: Margaret Cousins. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: मागरेट कजिन्स (Margaret Cousins)। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 117,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "What is the distance between rails in broad gauge on the basis of width of the track of Indian Railways?",
+   "hi": "भारतीय रेलवे के ट्रैक की चौड़ाई के आधार पर बड़ी लाइन (ब्रॉड गेज) में रेल की पटरियों के बीच की दूरी कितनी होती है?"
+  },
+  "options": {
+   "en": [
+    "1.000 metre",
+    "0.762 metre",
+    "1.676 metre",
+    "2.000 metre"
+   ],
+   "hi": [
+    "1.000 मीटर",
+    "0.762 मीटर",
+    "1.676 मीटर",
+    "2.000 मीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: 1.676 metre. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: 1.676 मीटर। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 118,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness",
+  "question": {
+   "en": "In which year did Jyotiba Phule open a school for girls which was the first girls school ever in the country?",
+   "hi": "ज्योतिबा फुले ने किस वर्ष लड़कियों के लिए एक स्कूल खोला था, जो देश म लड़कियों का पहला स्कूल था?"
+  },
+  "options": {
+   "en": [
+    "1838",
+    "1858",
+    "1868",
+    "1848"
+   ],
+   "hi": [
+    "1838",
+    "1858",
+    "1868",
+    "1848"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Awareness • General Awareness",
+   "en": "Correct answer: 1848. Key concept: General Awareness. Answer key verified.",
+   "hi": "सही उत्तर: 1848। मुख्य अवधारणा: General Awareness। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Awareness"
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 119,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Science, Technology and Space",
+  "question": {
+   "en": "Which of the following quantities remains conserved for a system which is subjected to a conservative force?",
+   "hi": "निम्नलिखित में से कौन-सी राशि, उस निकार्य के लिए संरक्षित रहती है जिस पर कोई संरक्षी बल (conservative force) लगर्ता है?"
+  },
+  "options": {
+   "en": [
+    "Total kinetic energy",
+    "Total mechanical energy",
+    "Total potential energy",
+    "Total linear momentum"
+   ],
+   "hi": [
+    "कुल गर्तिज ऊर्जा",
+    "कुल यांत्रिक ऊर्जा",
+    "कुल स्थितिज ऊर्जा",
+    "कुल रैखिक संवेग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Science, Technology and Space • General Awareness",
+   "en": "Correct answer: Total mechanical energy. Key concept: Science, Technology and Space. Answer key verified.",
+   "hi": "सही उत्तर: कुल यांत्रिक ऊर्जा। मुख्य अवधारणा: Science, Technology and Space। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Science, Technology and Space"
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 120,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "What was the capital of the Gupta empire during the rule of Ashoka?",
+   "hi": "अशोक के शासन के दौरान गुप्त साम्राज्य की राजधानी कहाँ थी?"
+  },
+  "options": {
+   "en": [
+    "Ayodhya",
+    "Prayag",
+    "Pataliputra",
+    "Ujjain"
+   ],
+   "hi": [
+    "अयोध्या",
+    "प्रयाग",
+    "पाटलिपुत्र",
+    "उज्जैन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Ujjain. Key concept: History, Art and Culture. Answer key verified.",
+   "hi": "सही उत्तर: उज्जैन। मुख्य अवधारणा: History, Art and Culture। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ }
+]
