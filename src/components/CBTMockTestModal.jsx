@@ -10,6 +10,7 @@ import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../analytics';
 import { saveSavedSession, removeSavedSession } from '../utils/savedTestSessions';
 import { enableExamWakeLock, releaseExamWakeLock, triggerNativeHaptic } from '../utils/nativeAppBridge';
+import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 
 export default function CBTMockTestModal({
   test,
@@ -17,7 +18,8 @@ export default function CBTMockTestModal({
   onSubmitTest,
   onPauseAndExit,
   defaultLang = 'hi',
-  savedSession: savedSessionProp = null
+  savedSession: savedSessionProp = null,
+  candidateName = ''
 }) {
   // Ignore a saved session belonging to a different test.
   const savedSession = savedSessionProp?.testId === test.id ? savedSessionProp : null;
@@ -49,15 +51,19 @@ export default function CBTMockTestModal({
   // Time spent per question: { [qId]: seconds }
   const [questionTimes, setQuestionTimes] = useState(() => savedSession?.questionTimes ?? {});
 
-  // Flexible Collapsible Right Palette State (Testbook Standard - Screenshot 2 & 3)
+  // Flexible Collapsible Right Palette State (Desktop docked >= 1024px, mobile slide-over)
   const [isPaletteOpen, setIsPaletteOpen] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.innerWidth >= 1280;
+      return window.innerWidth >= 1024;
     }
     return false;
   });
 
-  // Modals & theme inside CBT
+  // Modals, zoom & theme inside CBT
+  const [fontScale, setFontScale] = useState(0);
+  const adjustFontScale = (delta) => {
+    setFontScale((prev) => Math.max(-1, Math.min(2, prev + delta)));
+  };
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
   // In-app toast (replaces native alert); fixed-position so it never shifts layout.
   const [reportToast, setReportToast] = useState('');
@@ -72,22 +78,21 @@ export default function CBTMockTestModal({
   }, []);
   const [showQuestionPaper, setShowQuestionPaper] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
-  const [examLightMode, setExamLightMode] = useState(() => {
-    try {
-      return localStorage.getItem('railwayprep_cbt_light_theme') === '1';
-    } catch {
-      return false;
-    }
-  });
+  const [cbtDark, setCbtDark] = useState(() => getStoredTheme() === 'dark');
+
+  useEffect(() => {
+    const onThemeChange = (e) => {
+      const next = e?.detail?.theme || getStoredTheme();
+      setCbtDark(next === 'dark');
+    };
+    window.addEventListener(THEME_EVENT, onThemeChange);
+    return () => window.removeEventListener(THEME_EVENT, onThemeChange);
+  }, []);
 
   const toggleExamTheme = () => {
-    setExamLightMode((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('railwayprep_cbt_light_theme', next ? '1' : '0');
-      } catch {}
-      return next;
-    });
+    const next = cbtDark ? 'light' : 'dark';
+    setTheme(next);
+    setCbtDark(next === 'dark');
   };
 
   const currentQ = test.questions[currentIndex] || test.questions[0];
@@ -207,9 +212,9 @@ export default function CBTMockTestModal({
   // Palette follows breakpoint crossings (mobile<->desktop resize)
   // without remounting or losing state.
   useEffect(() => {
-    let wasWide = window.innerWidth >= 1280;
+    let wasWide = window.innerWidth >= 1024;
     const onResize = () => {
-      const wide = window.innerWidth >= 1280;
+      const wide = window.innerWidth >= 1024;
       if (wide !== wasWide) { wasWide = wide; setIsPaletteOpen(wide); }
     };
     window.addEventListener('resize', onResize);
@@ -490,7 +495,33 @@ export default function CBTMockTestModal({
   const notVisitedCount = Math.max(0, test.questions.length - visitedCount);
   const notAnsweredCount = Math.max(0, visitedCount - answeredCount);
 
-  // Styling for question palette buttons (Testbook & TCS iON standard)
+  const resolvedCandidateName = (candidateName || '').trim() || 'Railway Aspirant';
+  const candidateInitials = resolvedCandidateName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'RA';
+
+  const stemFontClass =
+    fontScale <= -1
+      ? 'text-[15px] sm:text-base'
+      : fontScale === 1
+        ? 'text-[17px] sm:text-[19px]'
+        : fontScale >= 2
+          ? 'text-lg sm:text-[21px]'
+          : 'text-base sm:text-[17px]';
+
+  const optionFontClass =
+    fontScale <= -1
+      ? 'text-[13.5px] sm:text-sm'
+      : fontScale === 1
+        ? 'text-[15.5px] sm:text-[17px]'
+        : fontScale >= 2
+          ? 'text-[16.5px] sm:text-[18.5px]'
+          : 'text-[14.5px] sm:text-[15.5px]';
+
+  // Styling for question palette buttons (Authentic TCS iON 5-State Standard)
   const getPaletteClass = (q, idx) => {
     const isCurrent = idx === currentIndex;
     const isAnswered = answers[q.id] !== undefined;
@@ -500,19 +531,19 @@ export default function CBTMockTestModal({
     let base = "h-10 rounded-xl text-xs font-bold flex items-center justify-center transition-colors cursor-pointer relative tabular-nums ";
 
     if (isAnswered && isMarked) {
-      base += "bg-[#1E7A46] text-white border-2 border-[#C24E0A]";
+      base += "bg-[#7C3AED] text-white border border-[#6D28D9]";
     } else if (isMarked) {
-      base += "bg-white text-[#B34A08] border-2 border-[#C24E0A]";
+      base += "bg-[#7C3AED] text-white border border-[#6D28D9]";
     } else if (isAnswered) {
-      base += "bg-[#1E7A46] text-white border border-[#1E7A46]";
+      base += "bg-[#16A34A] text-white border border-[#15803D]";
     } else if (isVisited) {
-      base += "bg-[#B42318] text-white border border-[#B42318]";
+      base += "bg-[#DC2626] text-white border border-[#B91C1C]";
     } else {
-      base += "bg-white text-[#5B6B7C] border border-[#D7E2EE] hover:bg-[#EEF4FB]";
+      base += "bg-white dark:bg-[#1B2230] text-[#475569] dark:text-[#94A3B8] border border-[#D7E2EE] dark:border-[#2A3347] hover:bg-[#EEF4FB] dark:hover:bg-[#232B3E]";
     }
 
     if (isCurrent) {
-      base += " ring-2 ring-[#102A43] ring-offset-2 ring-offset-white z-10";
+      base += " ring-2 ring-[#EA580C] ring-offset-2 ring-offset-[#F5F8FC] dark:ring-offset-[#141822] z-10";
     }
 
     return base;
@@ -520,63 +551,66 @@ export default function CBTMockTestModal({
 
   const availableSections = test.sections || ['All Sections'];
 
-  // Palette Inner Content Component (Matches Testbook Drawer Screenshot 3)
+  // Palette Inner Content Component (TCS Option 2 Final Drawer)
   const renderPaletteContent = () => (
     <div className="flex flex-col flex-1 min-h-0 justify-between select-none">
       <div className="overflow-y-auto overscroll-contain min-h-0 pr-0.5">
-        {/* User Profile Header (Indian Flag + Aspirant Name - Testbook Style) */}
-        <div className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#E1E9F1] mb-3">
-          <span className="w-10 h-10 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
-            <Shield className="w-4.5 h-4.5" />
+        {/* Candidate Strip */}
+        <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] mb-3">
+          <span className="w-10 h-10 rounded-xl bg-[#EA580C] text-white text-xs font-extrabold flex items-center justify-center shrink-0 tracking-wide">
+            {candidateInitials}
           </span>
           <div className="text-xs min-w-0">
-            <div className="font-bold text-[#102A43] truncate">Railway Aspirant</div>
-            <div className="text-[#5B6B7C] text-[11px] truncate">Roll: {test.exam || 'RRB ALP 2026'}</div>
+            <div className="font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">{resolvedCandidateName}</div>
+            <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] truncate">{test.exam || 'RRB CBT Mock'}</div>
           </div>
         </div>
 
-        {/* 5 Distinct Status Legend Pills (Exact Testbook Screenshot 3) */}
+        {/* 5 Distinct Counted TCS Status Legend Pills */}
         <div className="grid grid-cols-2 gap-1.5 text-[11px] mb-3">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[#E1E9F1] text-[#102A43] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1E7A46] shrink-0"></span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] shrink-0" />
             <span className="truncate">{answeredCount} Answered</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[#E1E9F1] text-[#102A43] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-white border-2 border-[#C24E0A] shrink-0"></span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
+            <span className="truncate">{notAnsweredCount} Not Answered</span>
+          </div>
+
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED] shrink-0" />
             <span className="truncate">{markedOnlyCount} Marked</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[#E1E9F1] text-[#102A43] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#C9D1D9] shrink-0"></span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
+            <span className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#141822] border border-[#CBD5E1] dark:border-[#475569] shrink-0" />
             <span className="truncate">{notVisitedCount} Not Visited</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[#E1E9F1] text-[#102A43] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1E7A46] border-2 border-[#C24E0A] shrink-0"></span>
-            <span className="truncate">{answeredAndMarkedCount} Marked & Ans</span>
-          </div>
-
-          <div className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-[#E1E9F1] text-[#102A43] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#B42318] shrink-0"></span>
-            <span className="truncate">{notAnsweredCount} Not Answered</span>
+          <div className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
+            <span className="relative w-2.5 h-2.5 rounded-full bg-[#7C3AED] shrink-0">
+              <span className="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+            </span>
+            <span className="truncate">{answeredAndMarkedCount} Answered &amp; Marked</span>
           </div>
         </div>
 
         {/* Section Title Banner in Palette */}
-        <div className="px-3 py-2 rounded-full bg-[#EEF4FB] text-xs font-bold text-[#102A43] mb-2 flex items-center justify-between">
-          <span>SECTION : {activeSectionFilter}</span>
-          <span className="text-[#5B6B7C] font-medium tabular-nums">
+        <div className="px-3 py-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] border border-transparent dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] mb-2 flex items-center justify-between">
+          <span className="truncate">SECTION : {activeSectionFilter}</span>
+          <span className="text-[#5B6B7C] dark:text-[#94A3B8] font-medium tabular-nums shrink-0 ml-1">
             ({activeSectionFilter === 'All Sections' ? test.questions.length : test.questions.filter(q => q.section === activeSectionFilter).length} Qs)
           </span>
         </div>
 
         {/* 5-Column Question Grid */}
-        <div className="grid grid-cols-5 gap-1.5 max-h-[42dvh] sm:max-h-[50vh] overflow-y-auto overscroll-contain pr-1 no-scrollbar p-1.5 rounded-2xl bg-white border border-[#E1E9F1]">
+        <div className="grid grid-cols-5 gap-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain pr-1 no-scrollbar p-1.5 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B]">
           {test.questions.map((q, idx) => {
             if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
               return null;
             }
+            const isAnsAndMarked = answers[q.id] !== undefined && reviewStatus[q.id];
             return (
               <button
                 key={q.id}
@@ -585,35 +619,40 @@ export default function CBTMockTestModal({
                 title={`Question ${idx + 1} (${q.section})`}
               >
                 {idx + 1}
+                {isAnsAndMarked && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#22C55E] border-2 border-white dark:border-[#141822]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Drawer Action Buttons: Paper + Instructions + Submit Test (Exact Testbook Drawer Screenshot 3) */}
-      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] mt-2 space-y-2 shrink-0 bg-[#F5F8FC]">
+      {/* Drawer Action Buttons: Paper + Instructions + Submit Test */}
+      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] dark:border-[#252B3B] mt-2 space-y-2 shrink-0 bg-[#F5F8FC] dark:bg-[#141822]">
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => setShowQuestionPaper(true)}
-            className="min-h-[44px] px-2 rounded-full bg-white hover:bg-[#EEF4FB] border border-[#D7E2EE] text-[#102A43] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Question Paper</span>
           </button>
           <button
             onClick={() => setShowInstructions(true)}
-            className="min-h-[44px] px-2 rounded-full bg-white hover:bg-[#EEF4FB] border border-[#D7E2EE] text-[#102A43] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
           >
             <Info className="w-3.5 h-3.5" />
             <span>Instructions</span>
           </button>
         </div>
 
-        {/* Big Submit Test Button inside Palette Drawer */}
         <button
           onClick={() => setShowConfirmSubmit(true)}
-          className="w-full min-h-[48px] rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[46px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <Check className="w-4 h-4 stroke-[3]" />
           <span>Submit Test</span>
@@ -623,7 +662,7 @@ export default function CBTMockTestModal({
   );
 
   // -------------------------------------------------------------
-  // PRE-TEST INSTRUCTIONS SCREEN (Exact Testbook Screenshot 10)
+  // PRE-TEST INSTRUCTIONS SCREEN
   // -------------------------------------------------------------
   if (!hasStarted) {
     const totalQuestions = test.questions?.length || 75;
@@ -632,59 +671,69 @@ export default function CBTMockTestModal({
     const negMarks = test.negativeMarks || 0.33;
 
     return (
-      <div className="fixed inset-0 z-[70] bg-[#F5F8FC] flex flex-col justify-between text-[#1C2733] overflow-y-auto overscroll-contain">
-        {/* Header Bar */}
-        <header className="bg-white border-b border-[#E1E9F1] px-4 sm:px-8 py-3 flex items-center justify-between shrink-0">
+      <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col justify-between overflow-y-auto overscroll-contain`}>
+        {/* Header Bar (Distraction-Free Slate #181B22) */}
+        <header className="bg-[#181B22] border-b border-[#2A303E] px-4 sm:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between shrink-0 text-white">
           <button
             onClick={onClose}
-            className="flex items-center gap-2 text-[#102A43] font-bold text-sm cursor-pointer min-h-[40px]"
+            className="flex items-center gap-2 text-white font-bold text-sm cursor-pointer min-h-[40px] hover:text-[#FB923C] transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
             <span>Your Tests</span>
           </button>
-          <div className="text-xs font-medium text-[#5B6B7C] hidden sm:block">
-            CBT Examination Pattern
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-[#94A3B8] hidden sm:inline">
+              TCS iON CBT Pattern
+            </span>
+            <button
+              type="button"
+              onClick={toggleExamTheme}
+              title={cbtDark ? 'Switch to Hall Light Mode' : 'Switch to Cool Night Mode'}
+              className="w-9 h-9 rounded-full bg-[#242936] hover:bg-[#2F3647] border border-[#323949] text-white flex items-center justify-center cursor-pointer"
+            >
+              {cbtDark ? <Sun className="w-4 h-4 text-[#FBBF24]" /> : <Moon className="w-4 h-4" />}
+            </button>
           </div>
         </header>
 
         {/* Main Instructions Card */}
         <main className="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-8 flex flex-col justify-center">
-          <div className="bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.06)] p-5 sm:p-7">
-            <h1 className="text-[17px] sm:text-lg font-bold text-[#102A43] mb-2 leading-snug">
+          <div className="bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.06)] dark:shadow-none p-5 sm:p-7">
+            <h1 className="text-[17px] sm:text-lg font-bold text-[#102A43] dark:text-[#F8FAFC] mb-2 leading-snug">
               {test.title}
             </h1>
 
-            <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#68707A] pb-4 border-b border-[#E1E9F1] mb-6">
-              <span>Duration: <strong className="text-[#1C2733]">{test.durationMinutes} Mins.</strong></span>
-              <span>Maximum Marks: <strong className="text-[#1C2733]">{maxMarks}</strong></span>
+            <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#5B6B7C] dark:text-[#94A3B8] pb-4 border-b border-[#E1E9F1] dark:border-[#252B3B] mb-6">
+              <span>Duration: <strong className="text-[#1C2733] dark:text-[#F8FAFC]">{test.durationMinutes} Mins.</strong></span>
+              <span>Maximum Marks: <strong className="text-[#1C2733] dark:text-[#F8FAFC]">{maxMarks}</strong></span>
             </div>
 
-            <div className="space-y-3.5 text-xs sm:text-sm text-[#1C2733] leading-relaxed font-normal">
+            <div className="space-y-3.5 text-xs sm:text-sm text-[#1C2733] dark:text-[#E2E8F0] leading-relaxed font-normal">
               <div className="flex items-start gap-2.5">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>The test contains <strong>{totalQuestions} total questions</strong>.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>Each question has <strong>4 options</strong> out of which only one is correct.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>You have to finish the test in <strong>{test.durationMinutes} minutes</strong>.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
-                  You will be awarded <strong className="text-[#1E7A46]">+{posMarks} mark</strong> for each correct answer and{' '}
-                  <strong className="text-[#B42318]">-{negMarks}</strong> will be deducted for each wrong answer.
+                  You will be awarded <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks} mark</strong> for each correct answer and{' '}
+                  <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> will be deducted for each wrong answer.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>There is no negative marking for the questions that you have not attempted.</span>
               </div>
-              <div className="flex items-start gap-2.5 pt-2 border-t border-[#E1E9F1] text-[#68707A] text-[11px] sm:text-xs">
-                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
+              <div className="flex items-start gap-2.5 pt-2 border-t border-[#E1E9F1] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] sm:text-xs">
+                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
                   I have read all the instructions carefully and have understood them. I agree not to cheat or use unfair means in this examination. I understand that using unfair means of any sort for my own or someone else's advantage will lead to my immediate disqualification. The decision of RailwayPrep will be final in these matters and cannot be appealed.
                 </span>
@@ -694,22 +743,22 @@ export default function CBTMockTestModal({
         </main>
 
         {/* Bottom Sticky Action Bar */}
-        <footer className="sticky bottom-0 bg-white border-t border-[#E1E9F1] px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
+        <footer className="sticky bottom-0 bg-white dark:bg-[#141822] border-t border-[#E1E9F1] dark:border-[#252B3B] px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
           <div className="max-w-3xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
             <div className="w-full sm:w-auto flex-1 max-w-sm">
-              <label className="text-[10px] text-[#68707A] font-bold block mb-1 uppercase tracking-wider">
+              <label className="text-[10px] text-[#5B6B7C] dark:text-[#94A3B8] font-bold block mb-1 uppercase tracking-wider">
                 Choose your Default Language:
               </label>
               <div className="relative">
                 <select
                   value={globalLang}
                   onChange={(e) => handleGlobalLangToggle(e.target.value)}
-                  className="w-full min-h-[48px] bg-white border border-[#D7E2EE] hover:border-[#C24E0A] focus:border-[#C24E0A] text-[#102A43] font-semibold text-sm rounded-full px-4 cursor-pointer outline-none transition-colors appearance-none pr-9"
+                  className="w-full min-h-[48px] bg-white dark:bg-[#1B2230] border border-[#D7E2EE] dark:border-[#2A3347] hover:border-[#EA580C] focus:border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-sm rounded-full px-4 cursor-pointer outline-none transition-colors appearance-none pr-9"
                 >
                   <option value="hi">हिन्दी (Hindi)</option>
                   <option value="en">English</option>
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-[#68707A]">
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-[#5B6B7C] dark:text-[#94A3B8]">
                   ▼
                 </div>
               </div>
@@ -726,7 +775,7 @@ export default function CBTMockTestModal({
                 });
                 setHasStarted(true);
               }}
-              className="w-full sm:w-auto min-h-[48px] px-7 rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
+              className="w-full sm:w-auto min-h-[48px] px-7 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
             >
               <span>Agree and Continue</span>
               <ChevronRight className="w-4 h-4" />
@@ -738,104 +787,124 @@ export default function CBTMockTestModal({
   }
 
   // -------------------------------------------------------------
-  // ACTIVE CBT EXAM INTERFACE (Matches Testbook Screenshot 2)
+  // ACTIVE CBT EXAM INTERFACE (TCS Option 2 Final + Mobile Slider)
   // -------------------------------------------------------------
   return (
-    <div className="fixed inset-0 z-[70] bg-[#F5F8FC] flex flex-col overflow-hidden text-[#1C2733] select-none">
-      
-      {/* 1. TESTBOOK TOP BAR (Exact Testbook Screenshot 2: Pause Icon + Timer + Title + Lang + Menu) */}
-      <header className="bg-white border-b border-[#E1E9F1] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0 z-30">
+    <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col overflow-hidden select-none`}>
+      {/* 1. DISTRACTION-FREE DARK SLATE TOP BAR (#181B22) */}
+      <header className="bg-[#181B22] border-b border-[#2A303E] px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-30 text-white">
         
-        {/* Left: Pause Icon + Overall Timer + Exam/Section Subtitle */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-          {/* Pause Button / Circle */}
+        {/* Left: Pause + RP Badge + Title + Monospace Timer & Auto-saved */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={handleTriggerPause}
             aria-label="Pause and save test"
-            className="w-10 h-10 rounded-full border border-[#D7E2EE] bg-white hover:bg-[#EEF4FB] flex items-center justify-center text-[#102A43] transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#323949] bg-[#242936] hover:bg-[#2F3647] flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
             title="Pause & Save Test"
           >
             <Pause className="w-4 h-4 fill-current" />
           </button>
-          <span aria-hidden="true" className="hidden sm:flex w-10 h-10 rounded-xl bg-[#102A43] text-white text-sm font-extrabold items-center justify-center shrink-0">RP</span>
+          <span aria-hidden="true" className="hidden sm:flex w-9 h-9 rounded-xl bg-[#EA580C] text-white text-xs font-extrabold items-center justify-center shrink-0">RP</span>
 
-          {/* Bold Digital Countdown Timer + Test Title Underneath */}
-          <div className="min-w-0 shrink hidden sm:block">
-            <div className="text-sm sm:text-base font-bold text-[#102A43] truncate sm:max-w-md leading-tight">
+          <div className="min-w-0 shrink hidden lg:block">
+            <div className="text-sm font-bold text-white truncate max-w-xs xl:max-w-md leading-tight">
               {test.title}
             </div>
-            <div className="text-[11px] sm:text-xs text-[#5B6B7C] truncate sm:max-w-md">
+            <div className="text-[11px] text-[#94A3B8] truncate max-w-xs xl:max-w-md">
               {test.exam || 'RailwayPrep Mock Test'}
             </div>
           </div>
-          {/* Timer pill (fixed width: no layout shift as digits change) */}
-          <div className="flex items-center justify-center gap-1.5 min-w-[80px] h-10 px-2.5 rounded-full bg-[#EEF4FB] text-[#102A43] font-mono font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap shrink-0" aria-label="Time remaining">
-            <Clock className="w-4 h-4 shrink-0" />
+
+          <div className="flex items-center justify-center gap-1.5 min-w-[78px] h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-[#242936] border border-[#323949] text-white font-mono font-bold text-xs sm:text-sm tabular-nums whitespace-nowrap shrink-0" aria-label="Time remaining">
+            <Clock className="w-3.5 h-3.5 text-[#FB923C] shrink-0" />
             <span>{formatTimerPill(timeLeft)}</span>
+            <span className="hidden min-[480px]:inline-flex items-center gap-1 ml-1 pl-1.5 border-l border-[#374054] font-sans text-[10px] font-semibold text-[#4ADE80]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
+              <span className="hidden sm:inline">Auto-saved</span>
+            </span>
           </div>
         </div>
 
-        {/* Right: Daylight Theme Toggle + Language Switcher [E | अ] + Palette Hamburger Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Right: Font Zoom [A- / A+] + Lang [E | अ] + Theme + Fullscreen + Palette + Submit */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="hidden sm:inline-flex items-center rounded-full bg-[#242936] border border-[#323949] p-0.5 text-[11px] font-bold" role="group" aria-label="Question text size">
+            <button
+              type="button"
+              onClick={() => adjustFontScale(-1)}
+              disabled={fontScale <= -1}
+              aria-label="Decrease question text size"
+              title="Smaller text"
+              className="h-8 px-2 rounded-full hover:bg-[#2F3647] disabled:opacity-40 text-white cursor-pointer transition-colors"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              onClick={() => adjustFontScale(1)}
+              disabled={fontScale >= 2}
+              aria-label="Increase question text size"
+              title="Larger text"
+              className="h-8 px-2 rounded-full hover:bg-[#2F3647] disabled:opacity-40 text-white cursor-pointer transition-colors"
+            >
+              A+
+            </button>
+          </div>
+
+          <button
+            onClick={() => handleGlobalLangToggle(globalLang === 'hi' ? 'en' : 'hi')}
+            className="h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-[#242936] hover:bg-[#2F3647] border border-[#323949] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer text-white"
+            title="Toggle Test Language"
+          >
+            <span className={globalLang === 'en' ? 'text-[#FB923C] font-bold underline underline-offset-2' : 'text-[#94A3B8]'}>E</span>
+            <span className="text-[#475569]">|</span>
+            <span className={globalLang === 'hi' ? 'text-[#FB923C] font-bold underline underline-offset-2' : 'text-[#94A3B8]'}>अ</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleExamTheme}
-            title={examLightMode ? 'Switch to Study Dark Mode' : 'Switch to TCS Exam-Hall White Mode'}
-            className={`h-10 px-2.5 rounded-full border text-xs font-semibold hidden md:flex items-center gap-1 transition-colors cursor-pointer ${
-              examLightMode
-                ? 'bg-[#102A43] text-white border-[#102A43]'
-                : 'bg-white hover:bg-[#EEF4FB] border-[#D7E2EE] text-[#102A43]'
-            }`}
+            aria-label={cbtDark ? 'Switch to Hall Light Mode' : 'Switch to Cool Night Mode'}
+            title={cbtDark ? 'Switch to Hall Light Mode' : 'Switch to Cool Night Mode'}
+            className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-[#323949] bg-[#242936] hover:bg-[#2F3647] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
-            {examLightMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            <span className="hidden md:inline">{examLightMode ? 'Hall Light' : 'Theme'}</span>
+            {cbtDark ? <Sun className="w-4 h-4 text-[#FBBF24]" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Language Toggle Button [E | अ] */}
-          <button
-            onClick={() => handleGlobalLangToggle(globalLang === 'hi' ? 'en' : 'hi')}
-            className="h-10 px-3 rounded-full bg-[#EEF4FB] hover:bg-[#E1E9F1] border border-transparent text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer text-[#102A43]"
-            title="Toggle Test Language"
-          >
-            <span className={globalLang === 'en' ? 'text-[#C24E0A] font-bold underline underline-offset-2' : 'text-[#5B6B7C]'}>E</span>
-            <span className="text-[#B9C9DA]">|</span>
-            <span className={globalLang === 'hi' ? 'text-[#C24E0A] font-bold underline underline-offset-2' : 'text-[#5B6B7C]'}>अ</span>
-          </button>
-
-          {/* Fullscreen Toggle */}
           <button
             onClick={toggleFullScreen}
             title={isFullscreen ? 'Exit Full Screen' : 'Enter Full Screen'}
-            className="hidden lg:flex h-10 w-10 items-center justify-center rounded-full bg-white hover:bg-[#EEF4FB] border border-[#D7E2EE] text-[#102A43] transition-colors cursor-pointer"
+            className="hidden lg:flex h-10 w-10 items-center justify-center rounded-full bg-[#242936] hover:bg-[#2F3647] border border-[#323949] text-white transition-colors cursor-pointer"
           >
             {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
           </button>
 
-          {/* Hamburger Menu ≡ to open Question Palette Drawer */}
           <button
             onClick={() => setIsPaletteOpen(!isPaletteOpen)}
-            className={`h-10 px-2.5 sm:px-3 rounded-full border transition-colors flex items-center gap-1 cursor-pointer ${
+            className={`h-9 sm:h-10 px-2.5 sm:px-3 rounded-full border transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               isPaletteOpen
-                ? 'bg-[#102A43] text-white border-[#102A43]'
-                : 'bg-[#EEF4FB] text-[#102A43] border-transparent hover:bg-[#E1E9F1]'
+                ? 'bg-[#EA580C]/20 text-white border-[#EA580C]'
+                : 'bg-[#242936] text-white border-[#323949] hover:bg-[#2F3647]'
             }`}
             title="Toggle Question Palette"
+            aria-label="Toggle Question Palette"
           >
             <Menu className="w-4 h-4" />
-            <span className="text-xs font-semibold hidden sm:inline">{isPaletteOpen ? 'Close Grid' : 'Questions'}</span>
+            <span className="text-[11px] sm:text-xs font-bold tabular-nums">
+              {answeredCount}/{test.questions.length}
+            </span>
           </button>
 
           <button
             onClick={() => setShowConfirmSubmit(true)}
-            className="h-10 px-3.5 sm:px-5 rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white text-xs sm:text-[13px] font-bold transition-colors cursor-pointer shrink-0"
+            className="h-9 sm:h-10 px-3 sm:px-4 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-bold transition-colors cursor-pointer shrink-0"
           >
             Submit
           </button>
         </div>
       </header>
 
-      {/* 2. TESTBOOK SECTIONS BAR (Matches Testbook Section Switching) */}
-      <div className="bg-white border-b border-[#E1E9F1] px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0">
+      {/* 2. SECTIONS BAR */}
+      <div className="bg-white dark:bg-[#141822] border-b border-[#E1E9F1] dark:border-[#252B3B] px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0">
         <div className="flex flex-1 min-w-0 items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
           <span className="sr-only">Sections</span>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -852,18 +921,18 @@ export default function CBTMockTestModal({
                 <button
                   key={sec}
                   onClick={() => handleSectionTabClick(sec)}
-                  className={`min-h-[40px] px-3.5 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer border ${
+                  className={`min-h-[38px] px-3.5 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#102A43] text-white border-[#102A43] font-bold'
+                      ? 'bg-[#102A43] dark:bg-[#EA580C] text-white border-[#102A43] dark:border-[#EA580C] font-bold'
                       : isCurrentActive
-                      ? 'bg-white text-[#102A43] border-[#102A43] font-bold'
-                      : 'bg-[#EEF4FB] hover:bg-[#E1E9F1] text-[#5B6B7C] border-transparent font-semibold'
+                      ? 'bg-white dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] border-[#102A43] dark:border-[#FB923C] font-bold'
+                      : 'bg-[#EEF4FB] dark:bg-[#1B2230] hover:bg-[#E1E9F1] dark:hover:bg-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] border-transparent font-semibold'
                   }`}
                   title={`Click to switch to ${sec}`}
                 >
                   <span>{sec === 'All Sections' ? 'All' : sec.replace('General ', '')}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
-                    isSelected ? 'bg-white/15 text-white' : 'bg-white text-[#102A43]'
+                    isSelected ? 'bg-white/20 text-white' : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0]'
                   }}`}>
                     {ansSec}/{totalSec}
                   </span>
@@ -877,15 +946,15 @@ export default function CBTMockTestModal({
         <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
           <button
             onClick={() => setShowQuestionPaper(true)}
-            className="text-[#102A43] font-semibold hover:text-[#C24E0A] flex items-center gap-1 cursor-pointer min-h-[40px] px-1"
+            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#EA580C] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
           >
             <FileText className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Paper</span>
           </button>
-          <span className="text-[#1C2733] hidden md:inline">•</span>
+          <span className="text-[#CBD5E1] dark:text-[#334155] hidden md:inline">•</span>
           <button
             onClick={() => setShowInstructions(true)}
-            className="text-[#102A43] font-semibold hover:text-[#C24E0A] flex items-center gap-1 cursor-pointer min-h-[40px] px-1"
+            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#EA580C] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
           >
             <Info className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Instructions</span>
@@ -896,256 +965,268 @@ export default function CBTMockTestModal({
       {/* 3. MAIN WORKSPACE: Dynamic Full-Width Question View + Collapsible Right Palette */}
       <div className="flex-1 flex overflow-hidden relative">
         
-        {/* LEFT: QUESTION WORKSPACE (Auto-expands to 100% when palette is collapsed) */}
-        <main
-          className="flex-1 min-w-0 min-h-0 flex flex-col overflow-y-auto overscroll-contain p-3 pb-2 sm:p-5 bg-[#F5F8FC] text-[#1C2733] touch-pan-y"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          {/* shrink-0 is essential: without it this flex item (overflow-x-hidden
-              makes its automatic minimum height zero) shrinks inside the scroll
-              container and clips options B-D on tall/visual questions. */}
-          <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden shrink-0">
-            {/* SUBHEADER (Exact Testbook Screenshot 2: [1] | ⏱ 00:06  +1.0  -0.33  ⚠  Bookmark) */}
-            <div className="flex flex-wrap items-start sm:items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs min-h-[92px] sm:min-h-[44px]">
-              
-              {/* Question Number Pill + Vertical Separator + Per-Question Timer + Marks Pills */}
-              <div className="flex items-center gap-2 sm:gap-3">
-                <h2 className="text-[15px] sm:text-base font-bold text-[#102A43] tabular-nums whitespace-nowrap">
-                  Question {currentIndex + 1} of {test.questions.length}
-                </h2>
+        {/* LEFT COLUMN: Scrollable Question Area above Fixed Action Footer */}
+        <div className="flex-1 min-w-0 flex flex-col overflow-hidden bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
+          <main
+            className="flex-1 min-w-0 overflow-y-auto overscroll-contain p-3 pr-7 pb-6 sm:p-5 sm:pb-6 lg:pr-5 touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden shrink-0">
+              {/* SUBHEADER: Question X of Y | Timer | +1 -0.33 | View in Language | Report | Bookmark */}
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <h2 className="text-[15px] sm:text-base font-bold text-[#102A43] dark:text-[#F8FAFC] tabular-nums whitespace-nowrap">
+                    Question {currentIndex + 1} of {test.questions.length}
+                  </h2>
 
-                {/* Per-Question Elapsed Timer */}
-                <div className="flex items-center justify-center gap-1 min-w-[64px] h-8 px-2 rounded-full bg-[#EEF4FB] font-mono text-xs font-semibold text-[#5B6B7C] tabular-nums" title="Time spent on this question">
-                  <Clock className="w-3.5 h-3.5 shrink-0" />
-                  <span>{formatQuestionTime(questionTimes[currentQ.id])}</span>
-                </div>
+                  <div className="flex items-center justify-center gap-1 min-w-[60px] h-7 sm:h-8 px-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] font-mono text-xs font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums" title="Time spent on this question">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>{formatQuestionTime(questionTimes[currentQ.id])}</span>
+                  </div>
 
-                {/* Marks Pills: +1.0 in Green, -0.33 in Maroon (Exact Testbook Screenshot 2) */}
-                <div className="flex items-center gap-1.5 font-mono font-bold text-xs">
-                  <span className="min-w-[44px] text-center px-2.5 py-1 rounded-full bg-[#DFF2E4] text-[#1E7A46] tabular-nums" title="Marks for a correct answer">
-                    +{test.positiveMarks}
-                  </span>
-                  <span className="min-w-[52px] text-center px-2.5 py-1 rounded-full bg-[#FBE3E0] text-[#B42318] tabular-nums" title="Marks deducted for a wrong answer">
-                    -{test.negativeMarks}
-                  </span>
-                  {currentQ._replacement && (
-                    <span className="px-2.5 py-1 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8] font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
-                      Practice Replacement
+                  <div className="flex items-center gap-1.5 font-mono font-bold text-xs">
+                    <span className="min-w-[40px] text-center px-2 py-0.5 rounded-full bg-[#DFF2E4] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] tabular-nums" title="Marks for a correct answer">
+                      +{test.positiveMarks}
                     </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Right Icons: Report Triangle + Bookmark Ribbon + Star (Exact Testbook Screenshot 2) */}
-              <div className="flex items-center gap-1.5 text-[#5B6B7C]">
-                {/* Per-question Language Toggle */}
-                <div className="relative">
-                  <select
-                    value={currentQLang}
-                    onChange={(e) => toggleQuestionLang(e.target.value)}
-                    className="h-10 bg-white border border-[#D7E2EE] hover:border-[#C24E0A] focus:border-[#C24E0A] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43]"
-                  >
-                    <option value="hi">हिन्दी</option>
-                    <option value="en">English</option>
-                  </select>
+                    <span className="min-w-[46px] text-center px-2 py-0.5 rounded-full bg-[#FBE3E0] dark:bg-[#DC2626]/20 text-[#DC2626] dark:text-[#F87171] tabular-nums" title="Marks deducted for a wrong answer">
+                      -{test.negativeMarks}
+                    </span>
+                    {currentQ._replacement && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#B34700] dark:text-[#FB923C] border border-[#F5C6A8] dark:border-[#EA580C]/40 font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
+                        Practice Replacement
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  aria-label="Report this question"
-                  title="Report question"
-                  onClick={() => showReportToast('This question has been marked for reporting and verification.')}
-                  className="w-10 h-10 rounded-full hover:bg-[#FFF3EC] hover:text-[#C24E0A] transition-colors flex items-center justify-center cursor-pointer"
-                >
-                  <AlertTriangle className="w-[18px] h-[18px]" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Bookmark this question"
-                  aria-pressed={!!reviewStatus[currentQ.id]}
-                  title="Bookmark question"
-                  onClick={() => {
-                    const next = !reviewStatus[currentQ.id];
-                    setReviewStatus(prev => ({ ...prev, [currentQ.id]: next }));
-                    try {
-                      const key = 'railwayprep_bookmarks_v1';
-                      const map = JSON.parse(localStorage.getItem(key) || '{}');
-                      const bk = `${test.id}::${currentQ.id}`;
-                      if (next) map[bk] = { id: bk, testId: test.id, testTitle: test.title, exam: test.exam || null, question: currentQ, savedAt: Date.now() };
-                      else delete map[bk];
-                      localStorage.setItem(key, JSON.stringify(map));
-                    } catch {}
-                    showReportToast(next ? 'Question bookmarked for revision.' : 'Bookmark removed.');
-                  }}
-                  className={`w-10 h-10 rounded-full transition-colors flex items-center justify-center cursor-pointer ${reviewStatus[currentQ.id] ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'hover:bg-[#EEF4FB] hover:text-[#C24E0A]'}`}
-                >
-                  <Bookmark className={`w-5 h-5 ${reviewStatus[currentQ.id] ? 'fill-current' : ''}`} />
-                </button>
-              </div>
-            </div>
+                {/* Right Controls: View in: [Lang] + Report + Bookmark */}
+                <div className="flex items-center gap-1.5 text-[#5B6B7C] dark:text-[#94A3B8]">
+                  <span className="hidden sm:inline text-[11px] font-semibold">View in:</span>
+                  <div className="relative">
+                    <select
+                      aria-label="Question language"
+                      value={currentQLang}
+                      onChange={(e) => toggleQuestionLang(e.target.value)}
+                      className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
+                    >
+                      <option value="hi">हिन्दी</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
 
-            {/* QUESTION CONTENT (Renderer with Tables, KaTeX Math & Figures/Diagrams) */}
-            <div className="mb-3.5 bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] p-4 sm:p-6 min-w-0 break-words [overflow-wrap:anywhere]">
-              <QuestionContentRenderer
-                text={currentQ.question[currentQLang] || currentQ.question['en']}
-                image={getQuestionImage(currentQ, currentQLang)}
-                imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom · select your answer from the options below' : 'Question figure — tap to zoom · select your answer from the options below'}
-className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
-              />
-            </div>
-
-            {/* 4 NUMBERED OPTIONS CARDS (Exact Testbook Screenshot 2: 1.  2.  3.  4. with clean border, NO radio bullets) */}
-            <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-[#5B6B7C]">Select your answer</p>
-            <div className="space-y-3">
-              {getOptionsList(currentQ, currentQLang).map((optText, optIdx) => {
-                const isSelected = answers[currentQ.id] === optIdx;
-                return (
                   <button
                     type="button"
-                    key={optIdx}
-                    onClick={() => handleSelectOption(optIdx)}
-                    aria-pressed={isSelected}
-                    className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[64px] min-w-0 ${
-                      isSelected
-                        ? 'bg-[#FFF3EC] border-[#C24E0A] text-[#102A43]'
-                        : 'bg-white border-[#D7E2EE] text-[#102A43] hover:bg-[#F5F8FC] hover:border-[#B9C9DA]'
+                    aria-label="Report this question"
+                    title="Report question"
+                    onClick={() => showReportToast('This question has been marked for reporting and verification.')}
+                    className="w-9 h-9 rounded-full hover:bg-[#FFF3EC] dark:hover:bg-[#EA580C]/15 hover:text-[#EA580C] transition-colors flex items-center justify-center cursor-pointer"
+                  >
+                    <AlertTriangle className="w-[17px] h-[17px]" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Bookmark this question"
+                    aria-pressed={!!reviewStatus[currentQ.id]}
+                    title="Bookmark question"
+                    onClick={() => {
+                      const next = !reviewStatus[currentQ.id];
+                      setReviewStatus(prev => ({ ...prev, [currentQ.id]: next }));
+                      try {
+                        const key = 'railwayprep_bookmarks_v1';
+                        const map = JSON.parse(localStorage.getItem(key) || '{}');
+                        const bk = `${test.id}::${currentQ.id}`;
+                        if (next) map[bk] = { id: bk, testId: test.id, testTitle: test.title, exam: test.exam || null, question: currentQ, savedAt: Date.now() };
+                        else delete map[bk];
+                        localStorage.setItem(key, JSON.stringify(map));
+                      } catch {}
+                      showReportToast(next ? 'Question bookmarked for revision.' : 'Bookmark removed.');
+                    }}
+                    className={`w-9 h-9 rounded-full transition-colors flex items-center justify-center cursor-pointer ${
+                      reviewStatus[currentQ.id]
+                        ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#EA580C]'
+                        : 'hover:bg-[#EEF4FB] dark:hover:bg-[#1B2230] hover:text-[#EA580C]'
                     }`}
                   >
-                    {/* Option letter A-D */}
-                    <span aria-hidden="true" className={`w-10 h-10 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
-                      isSelected ? 'bg-[#C24E0A] text-white' : 'bg-[#EEF4FB] text-[#102A43]'
-                    }`}>
-                      {String.fromCharCode(65 + optIdx)}
-                    </span>
-
-                    {/* Option Text Statement */}
-                    <span className={`text-[15px] sm:text-base leading-relaxed min-w-0 break-words [overflow-wrap:anywhere] ${isSelected ? 'font-semibold' : 'font-medium'}`}>
-                      <OptionContentRenderer value={optText} />
-                    </span>
+                    <Bookmark className={`w-[18px] h-[18px] ${reviewStatus[currentQ.id] ? 'fill-current' : ''}`} />
                   </button>
-                );
-              })}
-            </div>
-
-            {/* Confidence marking: feeds guess analysis in the result.
-                Optional and unobtrusive; unset stays unmarked. */}
-            <div data-no-swipe className="mt-3.5 bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <span className="text-sm font-semibold text-[#5B6B7C]">Confidence</span>
-              <div className="inline-flex rounded-full bg-[#EEF4FB] p-1" role="group" aria-label="Mark confidence for this question">
-                <button
-                  type="button"
-                  onClick={() => handleSetConfidence('sure')}
-                  aria-pressed={confidence[currentQ.id] === 'sure'}
-                  className={`min-h-[40px] min-w-[76px] px-5 rounded-full text-sm font-bold transition-colors cursor-pointer ${
-                    confidence[currentQ.id] === 'sure'
-                      ? 'bg-[#102A43] text-white'
-                      : 'bg-transparent text-[#5B6B7C] hover:text-[#102A43]'
-                  }`}
-                >
-                  Sure
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSetConfidence('guess')}
-                  aria-pressed={confidence[currentQ.id] === 'guess'}
-                  className={`min-h-[40px] min-w-[76px] px-5 rounded-full text-sm font-bold transition-colors cursor-pointer ${
-                    confidence[currentQ.id] === 'guess'
-                      ? 'bg-[#C24E0A] text-white'
-                      : 'bg-transparent text-[#5B6B7C] hover:text-[#102A43]'
-                  }`}
-                >
-                  Guess
-                </button>
+                </div>
               </div>
-              {showConfidenceHint && (
-                <span className="w-full text-[11px] leading-4 text-[#5B6B7C]">
-                  Optional — your result will show whether guessing helps or hurts your score.
-                </span>
+
+              {/* STRICT SINGLE-LANGUAGE QUESTION CONTENT */}
+              <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 break-words [overflow-wrap:anywhere]">
+                <QuestionContentRenderer
+                  text={currentQ.question[currentQLang] || currentQ.question['en']}
+                  image={getQuestionImage(currentQ, currentQLang)}
+                  imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom · select your answer from the options below' : 'Question figure — tap to zoom · select your answer from the options below'}
+                  className={`${stemFontClass} font-medium leading-relaxed text-[#102A43] dark:text-[#F8FAFC]`}
+                />
+              </div>
+
+              {/* STRICT SINGLE-LANGUAGE 4 OPTION CARDS */}
+              <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-[#5B6B7C] dark:text-[#94A3B8]">Select your answer</p>
+              <div className="space-y-2.5 sm:space-y-3">
+                {getOptionsList(currentQ, currentQLang).map((optText, optIdx) => {
+                  const isSelected = answers[currentQ.id] === optIdx;
+                  return (
+                    <button
+                      type="button"
+                      key={optIdx}
+                      onClick={() => handleSelectOption(optIdx)}
+                      aria-pressed={isSelected}
+                      className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 ${
+                        isSelected
+                          ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/15 border-[#EA580C] text-[#102A43] dark:text-white'
+                          : 'bg-white dark:bg-[#141822] border-[#D7E2EE] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F5F8FC] dark:hover:bg-[#1B2230] hover:border-[#B9C9DA] dark:hover:border-[#364156]'
+                      }`}
+                    >
+                      <span aria-hidden="true" className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
+                        isSelected ? 'bg-[#EA580C] text-white' : 'bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#E2E8F0]'
+                      }`}>
+                        {String.fromCharCode(65 + optIdx)}
+                      </span>
+
+                      <span className={`${optionFontClass} leading-relaxed min-w-0 break-words [overflow-wrap:anywhere] ${isSelected ? 'font-semibold' : 'font-medium'}`}>
+                        <OptionContentRenderer value={optText} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* UNCLIPPED CONFIDENCE BAR */}
+              <div data-no-swipe className="mt-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <span className="text-xs sm:text-sm font-semibold text-[#5B6B7C] dark:text-[#94A3B8]">Confidence</span>
+                <div className="inline-flex rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] p-1" role="group" aria-label="Mark confidence for this question">
+                  <button
+                    type="button"
+                    onClick={() => handleSetConfidence('sure')}
+                    aria-pressed={confidence[currentQ.id] === 'sure'}
+                    className={`min-h-[38px] min-w-[74px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      confidence[currentQ.id] === 'sure'
+                        ? 'bg-[#102A43] dark:bg-[#16A34A] text-white'
+                        : 'bg-transparent text-[#5B6B7C] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+                    }`}
+                  >
+                    Sure
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSetConfidence('guess')}
+                    aria-pressed={confidence[currentQ.id] === 'guess'}
+                    className={`min-h-[38px] min-w-[74px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      confidence[currentQ.id] === 'guess'
+                        ? 'bg-[#EA580C] text-white'
+                        : 'bg-transparent text-[#5B6B7C] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+                    }`}
+                  >
+                    Guess
+                  </button>
+                </div>
+                {showConfidenceHint && (
+                  <span className="w-full text-[11px] leading-4 text-[#5B6B7C] dark:text-[#94A3B8]">
+                    Optional — your result will show whether guessing helps or hurts your score.
+                  </span>
+                )}
+              </div>
+
+              {showSwipeHint && (
+                <div className="mt-3 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-xs text-[#102A43] dark:text-[#E2E8F0]">
+                  <span>Swipe left or right to move between questions.</span>
+                  <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline cursor-pointer shrink-0 min-h-[36px] px-1">
+                    Got it
+                  </button>
+                </div>
               )}
             </div>
+          </main>
 
-            {/* Palette legend */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[13px] text-[#5B6B7C] min-h-[24px]" aria-label="Question status legend">
-              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#1E7A46] shrink-0" />Answered <span className="tabular-nums font-semibold text-[#102A43]">{answeredCount}</span></span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#B42318] shrink-0" />Not Answered <span className="tabular-nums font-semibold text-[#102A43]">{notAnsweredCount}</span></span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#C24E0A] shrink-0" />Marked for Review <span className="tabular-nums font-semibold text-[#102A43]">{markedOnlyCount + answeredAndMarkedCount}</span></span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-white border border-[#B9C9DA] shrink-0" />Not Visited <span className="tabular-nums font-semibold text-[#102A43]">{notVisitedCount}</span></span>
-            </div>
-          </div>
-
-          {showSwipeHint && (
-            <div className="mt-3 w-full max-w-4xl mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] border border-[#E1E9F1] text-xs text-[#102A43] shrink-0">
-              <span>Swipe left or right to move between questions.</span>
-              <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0 min-h-[36px] px-1">
-                Got it
-              </button>
-            </div>
-          )}
-
-          {/* Spacer keeps the action bar at the bottom on short questions
-              without justify-between (which clipped tall questions). */}
-          <div className="flex-1 min-h-0" aria-hidden="true" />
-
-          {/* FIXED BOTTOM ACTION BAR (Exact Testbook Screenshot 2: Mark & Next | Clear | Save & Next) */}
-          <footer data-no-swipe className="sticky bottom-0 z-20 mt-3 w-full max-w-4xl mx-auto px-2.5 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:px-3 bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_-4px_24px_rgba(16,42,67,0.10)] flex items-center justify-between gap-1.5 sm:gap-2 shrink-0">
-            {/* 1. Mark & Next Button (Outlined) */}
-            <button
-              onClick={handleMarkForReviewAndNext}
-              className="min-h-[48px] px-2.5 sm:px-5 rounded-full border border-[#D7E2EE] bg-white hover:bg-[#EEF4FB] text-[#102A43] font-bold text-[13px] sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
-            >
-              Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span>
-            </button>
-
-            {/* Center: Previous Navigation (for desktop/tablet convenience) */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* PINNED BOTTOM ACTION BAR */}
+          <footer data-no-swipe className="shrink-0 z-20 px-2.5 sm:px-5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] bg-[#F5F8FC] dark:bg-[#0B0E14] border-t border-[#E1E9F1] dark:border-[#252B3B]">
+            <div className="w-full max-w-4xl mx-auto px-2 py-2 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl shadow-[0_-4px_20px_rgba(16,42,67,0.06)] dark:shadow-none flex items-center justify-between gap-1.5 sm:gap-2">
               <button
-                onClick={handlePrev}
-                disabled={currentIndex === 0}
-                className="flex min-h-[48px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] bg-white hover:bg-[#EEF4FB] disabled:opacity-40 text-[13px] sm:text-sm font-bold text-[#102A43] items-center gap-0.5 sm:gap-1 whitespace-nowrap cursor-pointer"
+                onClick={handleMarkForReviewAndNext}
+                className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#7C3AED]/40 dark:border-[#7C3AED]/60 bg-white dark:bg-[#1B2230] hover:bg-[#7C3AED]/10 text-[#6D28D9] dark:text-[#C4B5FD] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
-                <span className="hidden min-[420px]:inline">Prev</span>
+                Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span>
               </button>
 
-              {/* 2. Clear Response Button (Outlined) */}
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  onClick={handlePrev}
+                  disabled={currentIndex === 0}
+                  className="flex min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] disabled:opacity-40 text-xs sm:text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] items-center gap-0.5 sm:gap-1 whitespace-nowrap cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span className="hidden min-[420px]:inline">Prev</span>
+                </button>
+
+                <button
+                  onClick={handleClearResponse}
+                  className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+
               <button
-                onClick={handleClearResponse}
-                className="min-h-[48px] px-3 sm:px-5 rounded-full border border-[#D7E2EE] bg-white hover:bg-[#EEF4FB] text-[#5B6B7C] font-bold text-[13px] sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
+                onClick={handleSaveAndNext}
+                className="min-h-[44px] sm:min-h-[46px] flex-1 min-w-0 sm:flex-none px-3 sm:px-8 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer flex items-center justify-center gap-1"
               >
-                Clear
+                <span>Save &amp; Next</span>
+                <ChevronRight className="w-4 h-4 hidden sm:inline" />
               </button>
             </div>
-
-            {/* 3. Save & Next Button (Solid Vibrant Blue #2563eb - Exact Testbook Screenshot 2) */}
-            <button
-              onClick={handleSaveAndNext}
-              className="min-h-[48px] flex-1 min-w-0 sm:flex-none px-3 sm:px-10 rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm whitespace-nowrap transition-colors cursor-pointer"
-            >
-              Save &amp; Next
-            </button>
           </footer>
-        </main>
+        </div>
 
-        {/* RIGHT PALETTE DRAWER (Testbook Drawer Screenshot 3) */}
-        {/* On Mobile: Slide-over backdrop drawer. On Desktop: Seamless collapsible column */}
+        {/* MOBILE RIGHT-EDGE SLIDER PULL TAB (lg:hidden when closed) */}
+        {!isPaletteOpen && (
+          <button
+            type="button"
+            onClick={() => setIsPaletteOpen(true)}
+            aria-label="Open question palette slider"
+            data-no-swipe
+            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1 py-3 px-1.5 rounded-l-2xl bg-[#181B22] hover:bg-[#242936] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_18px_rgba(0,0,0,0.28)] cursor-pointer transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4 text-[#FB923C]" />
+            <span className="text-[10px] font-bold tabular-nums leading-none">
+              {answeredCount}/{test.questions.length}
+            </span>
+          </button>
+        )}
+
+        {/* RIGHT PALETTE DRAWER (Desktop docked + Mobile right-side slider) */}
         <aside
           className={`
             fixed lg:static top-0 right-0 bottom-0 z-40
-            w-[min(20rem,88vw)] sm:w-88 lg:w-80 shrink-0
-            bg-[#F5F8FC] border-l border-[#E1E9F1] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
-            flex flex-col justify-between 
-            transition-transform duration-300 ease-in-out shadow-[0_1px_2px_rgba(16,42,67,0.06)]
+            w-[min(21rem,84vw)] sm:w-88 lg:w-80 shrink-0
+            bg-[#F5F8FC] dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
+            p-4 pt-[max(1rem,env(safe-area-inset-top))] lg:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
+            flex flex-col justify-between
+            transition-transform duration-300 ease-in-out shadow-[-8px_0_30px_rgba(11,14,20,0.25)] lg:shadow-none
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
           `}
         >
-          {/* Mobile Close Button for Palette */}
-          <div className="lg:hidden flex justify-between items-center pb-2 mb-2 border-b border-[#E1E9F1]">
-            <span className="text-sm font-bold text-[#102A43]">Question Palette</span>
+          {/* Exterior Left-Edge Close Handle on Mobile Slider */}
+          {isPaletteOpen && (
+            <button
+              type="button"
+              onClick={() => setIsPaletteOpen(false)}
+              aria-label="Collapse question palette slider"
+              className="lg:hidden absolute -left-8 top-1/2 -translate-y-1/2 w-8 h-16 rounded-l-2xl bg-[#181B22] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_16px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4 text-[#FB923C]" />
+            </button>
+          )}
+
+          {/* Mobile Close Header */}
+          <div className="lg:hidden flex justify-between items-center pb-2.5 mb-2.5 border-b border-[#E1E9F1] dark:border-[#252B3B]">
+            <span className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Question Palette</span>
             <button
               onClick={() => setIsPaletteOpen(false)}
               aria-label="Close question palette"
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#EEF4FB] text-[#102A43] cursor-pointer"
+              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1154,11 +1235,11 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
           {renderPaletteContent()}
         </aside>
 
-        {/* Mobile Backdrop Overlay when Palette is open */}
+        {/* Mobile Backdrop Overlay */}
         {isPaletteOpen && (
           <div 
             onClick={() => setIsPaletteOpen(false)}
-            className="fixed inset-0 bg-[#102A43]/50 z-30 lg:hidden"
+            className="fixed inset-0 bg-[#0B0E14]/65 backdrop-blur-[2px] z-30 lg:hidden"
           />
         )}
       </div>
@@ -1167,9 +1248,9 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[75] w-[calc(100%-2rem)] max-w-md flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#102A43] text-white text-sm font-medium shadow-[0_12px_32px_rgba(16,42,67,0.28)]"
+          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[75] w-[calc(100%-2rem)] max-w-md flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#181B22] border border-[#2A303E] text-white text-sm font-medium shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
         >
-          <CheckCircle className="w-5 h-5 shrink-0" />
+          <CheckCircle className="w-5 h-5 text-[#22C55E] shrink-0" />
           <span className="flex-1 leading-snug">{reportToast}</span>
           <button
             type="button"
@@ -1183,27 +1264,27 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/* PAUSE & EXIT CONFIRMATION MODAL (Testbook & Student Flexibility) */}
+      {/* PAUSE & EXIT CONFIRMATION MODAL */}
       {/* ------------------------------------------------------------- */}
       {showPauseModal && (
-        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-          <div className="bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
-            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] text-[#102A43] flex items-center justify-center mx-auto mb-3">
+        <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
+            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] flex items-center justify-center mx-auto mb-3">
               <Pause className="w-5 h-5 fill-current" />
             </div>
-            <h3 className="text-lg font-bold text-[#102A43]">Test Paused — Progress Saved</h3>
-            <p className="text-xs text-[#1C2733] mt-2 leading-relaxed">
+            <h3 className="text-lg font-bold text-[#102A43] dark:text-[#F8FAFC]">Test Paused — Progress Saved</h3>
+            <p className="text-xs text-[#5B6B7C] dark:text-[#94A3B8] mt-2 leading-relaxed">
               Your answers and remaining time have been saved. You can resume this test from question {currentIndex + 1} at any time from the homepage or the test series section.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#E1E9F1] text-xs text-center">
+            <div className="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs text-center">
               <div>
-                <div className="text-[#68707A] text-[11px]">Questions answered</div>
-                <div className="text-[#1E7A46] font-bold mt-0.5">{answeredCount} / {test.questions.length}</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px]">Questions answered</div>
+                <div className="text-[#16A34A] dark:text-[#4ADE80] font-bold mt-0.5">{answeredCount} / {test.questions.length}</div>
               </div>
               <div>
-                <div className="text-[#68707A] text-[11px]">Time remaining</div>
-                <div className="text-[#B34A08] font-bold font-mono mt-0.5">{formatOverallTime(timeLeft)}</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px]">Time remaining</div>
+                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold font-mono mt-0.5">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
 
@@ -1213,13 +1294,13 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
                   setIsPaused(false);
                   setShowPauseModal(false);
                 }}
-                className="w-full min-h-[48px] rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm transition-colors cursor-pointer"
+                className="w-full min-h-[48px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors cursor-pointer"
               >
                 Resume Test
               </button>
               <button
                 onClick={handleConfirmSaveAndExit}
-                className="w-full min-h-[48px] rounded-full bg-white hover:bg-[#EEF4FB] text-[#102A43] font-bold text-sm border border-[#D7E2EE] transition-colors cursor-pointer"
+                className="w-full min-h-[48px] rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm border border-[#D7E2EE] dark:border-[#2A3347] transition-colors cursor-pointer"
               >
                 Save and Exit to Dashboard
               </button>
@@ -1232,46 +1313,46 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
       {/* FINAL SUBMIT CONFIRMATION MODAL */}
       {/* ------------------------------------------------------------- */}
       {showConfirmSubmit && (
-        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-          <div className="bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
-            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] text-[#102A43] flex items-center justify-center mx-auto mb-3">
+        <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
+            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] flex items-center justify-center mx-auto mb-3">
               <AlertCircle className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-[#102A43]">Submit this test?</h3>
-            <p className="text-xs text-[#1C2733] mt-1">
+            <h3 className="text-lg font-bold text-[#102A43] dark:text-[#F8FAFC]">Submit this test?</h3>
+            <p className="text-xs text-[#5B6B7C] dark:text-[#94A3B8] mt-1">
               Please confirm that you are ready to submit your answers for evaluation.
             </p>
 
             {/* Quick summary grid */}
-            <div className="grid grid-cols-2 gap-2 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#E1E9F1] text-xs">
+            <div className="grid grid-cols-2 gap-2 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs">
               <div>
-                <div className="text-[#68707A] text-[10px]">Attempted</div>
-                <div className="text-[#102A43] font-bold mt-0.5 tabular-nums">{answeredCount} Qs</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Attempted</div>
+                <div className="text-[#16A34A] dark:text-[#4ADE80] font-bold mt-0.5 tabular-nums">{answeredCount} Qs</div>
               </div>
               <div>
-                <div className="text-[#68707A] text-[10px]">Unattempted</div>
-                <div className="text-[#B42318] font-bold mt-0.5">{test.questions.length - answeredCount} Qs</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Unattempted</div>
+                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{test.questions.length - answeredCount} Qs</div>
               </div>
               <div>
-                <div className="text-[#68707A] text-[10px]">Marked for Review</div>
-                <div className="text-[#C24E0A] font-bold mt-0.5 tabular-nums">{markedOnlyCount + answeredAndMarkedCount} Qs</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Marked for Review</div>
+                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{markedOnlyCount + answeredAndMarkedCount} Qs</div>
               </div>
               <div>
-                <div className="text-[#68707A] text-[10px]">Time Left</div>
-                <div className="text-[#B34A08] font-bold mt-0.5">{formatOverallTime(timeLeft)}</div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time Left</div>
+                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
 
             <div className="flex gap-2">
               <button
                 onClick={() => setShowConfirmSubmit(false)}
-                className="flex-1 min-h-[48px] rounded-full bg-white hover:bg-[#EEF4FB] text-[#102A43] font-bold text-sm border border-[#D7E2EE] cursor-pointer"
+                className="flex-1 min-h-[48px] rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm border border-[#D7E2EE] dark:border-[#2A3347] cursor-pointer"
               >
                 Continue Test
               </button>
               <button
                 onClick={handleFinalSubmit}
-                className="flex-1 min-h-[48px] rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm cursor-pointer"
+                className="flex-1 min-h-[48px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer"
               >
                 Submit Test
               </button>
@@ -1284,19 +1365,19 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
       {/* QUESTION PAPER FULL MODAL */}
       {/* ------------------------------------------------------------- */}
       {showQuestionPaper && (
-        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex flex-col p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 overflow-hidden">
-          <div className="max-w-4xl w-full mx-auto bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] flex flex-col h-full overflow-hidden">
-            <div className="p-4 border-b border-[#E1E9F1] flex items-center justify-between">
+        <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex flex-col p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 overflow-hidden">
+          <div className="max-w-4xl w-full mx-auto bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] flex flex-col h-full overflow-hidden">
+            <div className="p-4 border-b border-[#E1E9F1] dark:border-[#252B3B] flex items-center justify-between">
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-[#1C2733] flex items-center gap-2 min-w-0 break-words">
-                  <FileText className="w-4 h-4 text-[#C24E0A]" />
+                <h3 className="text-sm sm:text-base font-bold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-2 min-w-0 break-words">
+                  <FileText className="w-4 h-4 text-[#EA580C]" />
                   <span>Question Paper View • {test.title}</span>
                 </h3>
-                <p className="text-[11px] text-[#68707A]">Total {test.questions.length} Questions</p>
+                <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">Total {test.questions.length} Questions</p>
               </div>
               <button
                 onClick={() => setShowQuestionPaper(false)}
-                className="w-10 h-10 rounded-full bg-[#EEF4FB] text-[#102A43] flex items-center justify-center cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1304,20 +1385,20 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
 
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {test.questions.map((q, idx) => (
-                <div key={q.id} className="p-4 rounded-2xl bg-white border border-[#E1E9F1] text-xs sm:text-sm">
+                <div key={q.id} className="p-4 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs sm:text-sm">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-[#102A43]">Q.{idx + 1} ({q.section})</span>
-                    <span className="text-[11px] font-semibold text-[#5B6B7C] tabular-nums">+{test.positiveMarks} / -{test.negativeMarks}</span>
+                    <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">Q.{idx + 1} ({q.section})</span>
+                    <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / -{test.negativeMarks}</span>
                   </div>
                   <QuestionContentRenderer
                     text={q.question[globalLang] || q.question['en']}
                     image={getQuestionImage(q, globalLang)}
-                    className="text-[#1C2733] mb-2"
+                    className="text-[#1C2733] dark:text-[#F8FAFC] mb-2"
                   />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#1C2733] pl-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#1C2733] dark:text-[#CBD5E1] pl-2">
                     {getOptionsList(q, globalLang).map((opt, oIdx) => (
                       <div key={oIdx} className="flex items-start gap-1">
-                        <span className="font-bold text-[#C24E0A] shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
+                        <span className="font-bold text-[#EA580C] dark:text-[#FB923C] shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
                         <OptionContentRenderer value={opt} />
                       </div>
                     ))}
@@ -1326,10 +1407,10 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
               ))}
             </div>
 
-            <div className="p-3 border-t border-[#E1E9F1] text-right">
+            <div className="p-3 border-t border-[#E1E9F1] dark:border-[#252B3B] text-right">
               <button
                 onClick={() => setShowQuestionPaper(false)}
-                className="min-h-[44px] px-6 rounded-full bg-[#EEF4FB] hover:bg-[#E1E9F1] text-[#102A43] font-bold text-sm cursor-pointer"
+                className="min-h-[44px] px-6 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] hover:bg-[#E1E9F1] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm cursor-pointer"
               >
                 Close View
               </button>
@@ -1342,32 +1423,32 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
       {/* INSTRUCTIONS MODAL */}
       {/* ------------------------------------------------------------- */}
       {showInstructions && (
-        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-          <div className="max-w-xl w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] p-5 space-y-4 my-auto">
-            <div className="flex items-center justify-between border-b border-[#E1E9F1] pb-3">
-              <h3 className="text-base font-bold text-[#1C2733] flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#C24E0A]" />
-                <span>Test Instructions & Rules</span>
+        <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="max-w-xl w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] p-5 space-y-4 my-auto">
+            <div className="flex items-center justify-between border-b border-[#E1E9F1] dark:border-[#252B3B] pb-3">
+              <h3 className="text-base font-bold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-2">
+                <Info className="w-4 h-4 text-[#EA580C]" />
+                <span>Test Instructions &amp; Rules</span>
               </h3>
               <button
                 onClick={() => setShowInstructions(false)}
-                className="w-10 h-10 rounded-full bg-[#EEF4FB] text-[#102A43] flex items-center justify-center cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="text-xs text-[#1C2733] space-y-2.5 leading-relaxed">
-              <p>• <strong>Bilingual Toggle:</strong> You can toggle individual question language anytime using the dropdown or toggle the entire test from the top bar.</p>
+            <div className="text-xs text-[#1C2733] dark:text-[#CBD5E1] space-y-2.5 leading-relaxed">
+              <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
               <p>• <strong>Marking Scheme:</strong> +{test.positiveMarks} mark for each correct answer; -{test.negativeMarks} mark for each wrong answer.</p>
-              <p>• <strong>Color Palette:</strong> Green = Answered, Red = Not Answered, Burnt orange outline = Marked for Review, White = Not Visited.</p>
-              <p>• <strong>Save & Exit:</strong> You can pause and exit anytime using the Pause icon; all your answers and remaining time are preserved.</p>
+              <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
+              <p>• <strong>Save &amp; Exit:</strong> You can pause and exit anytime using the Pause icon; all your answers and remaining time are preserved.</p>
             </div>
 
             <div className="pt-2 text-right">
               <button
                 onClick={() => setShowInstructions(false)}
-                className="min-h-[48px] px-6 rounded-full bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm cursor-pointer"
+                className="min-h-[48px] px-6 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer"
               >
                 Understood, Return to Test
               </button>
