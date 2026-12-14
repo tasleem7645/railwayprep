@@ -1,0 +1,6338 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 43,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Which of the following ratios is equivalent to 3: 2?",
+   "hi": "निम्नलिखित में से कौन-सा अनुपात, 3 : 2 के तुल्य है?"
+  },
+  "options": {
+   "en": [
+    "51: 37",
+    "53: 38",
+    "52: 34",
+    "54: 36"
+   ],
+   "hi": [
+    "51 : 37",
+    "53 : 38",
+    "52 : 34",
+    "54 : 36"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simplify each ratio",
+   "keyConcept": "Equivalent ratios reduce to same form",
+   "en": "54:36 divides by 18 to give 3:2, matching the required ratio.",
+   "hi": "54:36 को 18 से भाग देने पर 3:2 मिलता है, जो आवश्यक अनुपात से मेल खाता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 42,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 32 and 24 is x, then what is the value of x?",
+   "hi": "यदि 32 और 24 का तृतीयानुपाती x है, तो x का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "18",
+    "16",
+    "17"
+   ],
+   "hi": [
+    "20",
+    "18",
+    "16",
+    "17"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional: 32:24 = 24:x",
+   "keyConcept": "x = 24²/32",
+   "en": "x = 576/32 = 18.",
+   "hi": "x = 576/32 = 18 होता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 26,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A sum of money is to be distributed among A, B, C and D in the ratio of 10: 7: 9: 5. If C gets ₹334 more than B, then how much did A receive?",
+   "hi": "एक धनराशि A, B, C और D के बीच 10 : 7: 9 : 5 के अनुपात में वितरित की जानी है। यदि C को B से ₹334 अधिक मिलते हैं, तो A को कितनी राशि प्राप्त हुई?"
+  },
+  "options": {
+   "en": [
+    "₹1,671",
+    "₹1,669",
+    "₹1,673",
+    "₹1,670"
+   ],
+   "hi": [
+    "₹1,671",
+    "₹1,669",
+    "₹1,673",
+    "₹1,670"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find one ratio part from C−B",
+   "keyConcept": "Ratio parts difference",
+   "en": "C−B = 2 parts = ₹334, so one part = ₹167 and A = 10×167 = ₹1,670.",
+   "hi": "C−B = 2 भाग = ₹334 है, इसलिए एक भाग = ₹167 और A = 10×167 = ₹1,670 है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 28,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If A: B = 1: 3, B: C = 4: 3 and C: D = 6: 7, then A: B: C: D is:",
+   "hi": "यदि A: B = 1 : 3, B: C = 4 : 3 और C: D = 6 : 7, तो A: B: C: D कितना है?"
+  },
+  "options": {
+   "en": [
+    "8: 22: 18: 21",
+    "6: 24: 18: 21",
+    "8: 24: 16: 21",
+    "8: 24: 18: 21"
+   ],
+   "hi": [
+    "8 : 22 : 18 : 21",
+    "6 : 24 : 18 : 21",
+    "8 : 24 : 16 : 21",
+    "8 : 24 : 18 : 21"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Chain ratios via common terms",
+   "keyConcept": "Combine A:B, B:C, C:D",
+   "en": "A:B = 8:24, B:C = 24:18 and C:D = 18:21, so A:B:C:D = 8:24:18:21.",
+   "hi": "A:B = 8:24, B:C = 24:18 और C:D = 18:21 है, इसलिए A:B:C:D = 8:24:18:21 है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 35,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends, Kiran and Mahesh, are in the ratio 5: 8 respectively, and each of them saves ₹72,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of Kiran (in ₹).",
+   "hi": "दो मित्र, किरण और महेश की मासिक आय का अनुपात क्रमशः 5 : 8 है और उनमें से प्रत्येक हर महीने ₹72,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो किरण की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,80,000",
+    "1,79,000",
+    "2,52,000",
+    "1,81,000"
+   ],
+   "hi": [
+    "1,80,000",
+    "1,79,000",
+    "2,52,000",
+    "1,81,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Incomes 5x, 8x; expenditure ratio 1:2",
+   "keyConcept": "Expenditure = income − saving",
+   "en": "(5x−72000)/(8x−72000) = 1/2 gives x=36000, so Kiran's income = 5×36000 = ₹1,80,000.",
+   "hi": "(5x−72000)/(8x−72000) = 1/2 से x=36000 मिलता है, इसलिए किरण की आय = 5×36000 = ₹1,80,000 है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 26,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a bag containing red, green and pink tokens, the ratio of red to green tokens was 9: 6, while the ratio of pink to red tokens was 18: 16. What was the ratio of green to pink tokens?",
+   "hi": "लाल, हरे और गुलाबी टोकन वाले एक बैग में, लाल और हरे टोकन का अनुपात 9 : 6 था, जबकि गुलाबी और लाल टोकन का अनुपात 18 : 16 था। हरे और गुलाबी टोकन का अनुपात कितना था?"
+  },
+  "options": {
+   "en": [
+    "17: 28",
+    "15: 23",
+    "16: 27",
+    "14: 31"
+   ],
+   "hi": [
+    "17 : 28",
+    "15 : 23",
+    "16 : 27",
+    "14 : 31"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Chain token ratios via red",
+   "keyConcept": "Combine red:green and pink:red",
+   "en": "Red:green = 24:16 and pink:red = 27:24, so green:pink = 16:27.",
+   "hi": "लाल:हरा = 24:16 और गुलाबी:लाल = 27:24 है, इसलिए हरा:गुलाबी = 16:27 है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 36,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A camp has provisions for 48 persons for 12 days. In how many days will the same provisions finish off if the strength of the camp is increased to 72 persons?",
+   "hi": "एक शिविर में 12 दिनों के लिए 48 व्यक्तियों का भोजन है। यदि शिविर में व्यक्तियों की संख्या बढ़ाकर 72 कर दी जाए, तो वही भोजन कितने दिनों में समाप्त हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "8",
+    "11",
+    "7"
+   ],
+   "hi": [
+    "6",
+    "8",
+    "11",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Persons inversely proportional to days",
+   "keyConcept": "Total provisions constant",
+   "en": "Days = 48×12/72 = 8 days.",
+   "hi": "दिन = 48×12/72 = 8 दिन हैं।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 26,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A sum of money is to be distributed among A, B, C and D in the ratio of 17: 3: 9: 6. If C gets ₹294 more than B, then how much did A receive?",
+   "hi": "एक धनराशि A, B, C और D के बीच 17 : 3: 9 : 6 के अनुपात में वितरित की जानी है। यदि C को B से ₹294 अधिक मिलते हैं, तो A को कितनी राशि प्राप्त हुई?"
+  },
+  "options": {
+   "en": [
+    "₹833",
+    "₹836",
+    "₹834",
+    "₹835"
+   ],
+   "hi": [
+    "₹833",
+    "₹836",
+    "₹834",
+    "₹835"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use ratio unit",
+   "keyConcept": "Difference C−B = 6 units",
+   "en": "C−B = 9−3 = 6 units = ₹294, so 1 unit = ₹49. A = 17×49 = ₹833.",
+   "hi": "C−B = 9−3 = 6 भाग = ₹294, तो 1 भाग = ₹49। A = 17×49 = ₹833।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 34,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a bag containing red, green and pink tokens, the ratio of red to green tokens was 14: 8 while the ratio of pink to red tokens was 2: 6. What was the ratio of green to pink tokens?",
+   "hi": "लाल, हरे और गुलाबी टोकन वाले एक बैग में, लाल और हरे टोकन का अनुपात 14 : 8 था जबकि गुलाबी और लाल टोकन का अनुपात 2 : 6 था। हरे और गुलाबी टोकन का अनुपात कितना था?"
+  },
+  "options": {
+   "en": [
+    "12: 7",
+    "9: 11",
+    "7: 12",
+    "11: 14"
+   ],
+   "hi": [
+    "12 : 7",
+    "9 : 11",
+    "7 : 12",
+    "11 : 14"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine ratios via red",
+   "keyConcept": "Red:Green = 14:8; Pink:Red = 2:6 = 14:42 inverted",
+   "en": "Take red = 42: green = 24, pink = 14, so green:pink = 24:14 = 12:7.",
+   "hi": "लाल 42 मानने पर हरा 24, गुलाबी 14; अनुपात 12:7।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 28,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a box containing blue, yellow, and orange tokens, the ratio of blue to yellow tokens was 13: 19, while the ratio of orange to blue tokens was 10: 3. What was the ratio of orange to yellow tokens?",
+   "hi": "नीले, पीले और नारंगी टोकन वाले एक बॉक्स में, नीले और पीले टोकन का अनुपात 13 : 19 था, जबकि नारंगी और नीले टोकन का अनुपात 10 : 3 था। नारंगी और पीले टोकन का अनुपात कितना था?"
+  },
+  "options": {
+   "en": [
+    "130: 57",
+    "137: 61",
+    "134: 62",
+    "132: 59"
+   ],
+   "hi": [
+    "130 : 57",
+    "137 : 61",
+    "134 : 62",
+    "132 : 59"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Combine ratios via blue",
+   "keyConcept": "Blue:Yellow = 13:19; Orange:Blue = 10:3",
+   "en": "Take blue = 39: yellow = 57, orange = 130, so orange:yellow = 130:57.",
+   "hi": "नीला 39 मानने पर पीला 57, नारंगी 130; अनुपात 130:57।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 31,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The price per unit of lemon candy to strawberry candy is in the ratio 4: 14, and a family consumes them in the ratio 23: 2 by quantity. Find the ratio of the expenditure on strawberry candy to that on lemon candy.",
+   "hi": "लेमन कैंडी और स्ट्रॉबेरी कैंडी की प्रति इकाई कीमत का अनुपात 4 : 14 है, और एक परिवार मात्रा के अनुसार इनका उपभोग 23 : 2 के अनुपात में करता है। स्ट्रॉबेरी कैंडी और लेमन कैंडी पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10: 24",
+    "7: 24",
+    "7: 23",
+    "8: 26"
+   ],
+   "hi": [
+    "10 : 24",
+    "7 : 24",
+    "7 : 23",
+    "8 : 26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Expenditure = price × quantity",
+   "keyConcept": "Strawberry:lemon = 14×2 : 4×23",
+   "en": "Expenditure ratio = 28:92 = 7:23 (strawberry to lemon).",
+   "hi": "खर्च अनुपात 28:92 = 7:23।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 32,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How long (in minutes) will he take to type 81 pages?",
+   "hi": "एक टाइपिस्ट को 2 पेज टाइप करने में 40 मिनट लगते हैं। 81 पेज टाइप करने में उसे कितना समय (मिनट में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1630",
+    "1625",
+    "1610",
+    "1620"
+   ],
+   "hi": [
+    "1630",
+    "1625",
+    "1610",
+    "1620"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "20 minutes per page",
+   "en": "81 pages take 81×20 = 1620 minutes.",
+   "hi": "81 पृष्ठों में 1620 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 45,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 8 and 56 is x, then what is the value of x?",
+   "hi": "यदि 8 और 56 का तृतीयानुपाती x है, तो x का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "394",
+    "392",
+    "393",
+    "390"
+   ],
+   "hi": [
+    "394",
+    "392",
+    "393",
+    "390"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional definition",
+   "keyConcept": "8:56 :: 56:x",
+   "en": "x = 56×56/8 = 392.",
+   "hi": "x = 56×56/8 = 392।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 41,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a bag containing teal, maroon, and lime tokens, the ratio of teal to maroon tokens was 15: 10, while the ratio of lime to teal tokens was 19: 11. What was the ratio of lime to maroon tokens?",
+   "hi": "टील, मैरून और लाइम के टोकन वाले एक बैग में, टील और मैरून टोकन का अनुपात 15 : 10 था, जबकि लाइम और टील टोकन का अनुपात 19 : 11 था। लाइम और मैरून टोकन का अनुपात कितना था?"
+  },
+  "options": {
+   "en": [
+    "64: 23",
+    "57: 22",
+    "49: 16",
+    "63: 29"
+   ],
+   "hi": [
+    "64 : 23",
+    "57 : 22",
+    "49 : 16",
+    "63 : 29"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Combine ratios",
+   "keyConcept": "Ratio chaining",
+   "en": "Lime/maroon = (lime/teal)×(teal/maroon) = (19/11)×(15/10)=57/22.",
+   "hi": "लाइम/मैरून = (लाइम/टील)×(टील/मैरून) = (19/11)×(15/10)=57/22।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 29,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A number is split into two parts so that one part exceeds the other by 10. If the ratio of the two parts is 7: 5, write the equation representing this situation by assuming the smaller part to be x.",
+   "hi": "एक संख्या को दो भागों में इस प्रकार विभाजित किया गया है कि एक भाग दूसरे से 10 अधिक है। यदि दोनों भागों का अनुपात 7:5 है, तो छोटे भाग को x मानकर इस स्थिति को दर्शाने वाला समीकरण लिखिए।"
+  },
+  "options": {
+   "en": [
+    "5(x + 10) = 7x",
+    "35(x + 10) = x",
+    "5(10x + 1) = 7x",
+    "7(x + 10) = 5x"
+   ],
+   "hi": [
+    "5(x + 10) = 7x",
+    "35(x + 10) = x",
+    "5(10x + 1) = 7x",
+    "7(x + 10) = 5x"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Smaller x, larger x+10, ratio 7:5",
+   "keyConcept": "Ratio equation",
+   "en": "(x+10)/x = 7/5 ⇒ 5(x+10) = 7x.",
+   "hi": "(x+10)/x = 7/5 ⇒ 5(x+10) = 7x।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 36,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Provisions meant for 100 men for 13 weeks are shared when 30 more men join them. For how many weeks will the provisions now last?",
+   "hi": "100 आदमियों के लिए 13 हफ़्तों का राशन की व्यवस्था है। जब 30 और आदमी उनके साथ जुड़ जाते हैं तब यह राशन कितने हफ़्तों तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "8",
+    "14",
+    "12"
+   ],
+   "hi": [
+    "10",
+    "8",
+    "14",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Men × weeks constant",
+   "keyConcept": "Provisions",
+   "en": "100×13 = 130×weeks ⇒ weeks = 10.",
+   "hi": "100×13 = 130×सप्ताह ⇒ सप्ताह = 10।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 34,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The total number of colour blocks is 4641. If the ratio of red blocks to blue blocks is 6: 10 and the ratio of blue blocks to yellow blocks is 2: 7, then how many yellow blocks are there?",
+   "hi": "रंगीन ब्लॉकों की कुल संख्या 4641 है। यदि लाल ब्लॉकों का नीले ब्लॉकों से अनुपात 6 : 10 है और नीले ब्लॉकों का पीले ब्लॉकों से अनुपात 2 : 7 है, तो कितने पीले ब्लॉक हैं?"
+  },
+  "options": {
+   "en": [
+    "3149",
+    "3148",
+    "3155",
+    "3185"
+   ],
+   "hi": [
+    "3149",
+    "3148",
+    "3155",
+    "3185"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Combine ratios 6:10:35",
+   "keyConcept": "Ratio chaining",
+   "en": "Red:blue:yellow = 6:10:35 (51 parts). Yellow = 4641×35/51 = 3185.",
+   "hi": "लाल:नीला:पीला = 6:10:35 (51 भाग)। पीला = 4641×35/51 = 3185।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 30,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A sum of money is to be distributed among A, B, C and D in the ratio 6: 7: 17: 19. If C gets ₹250 more than B, then how much did A receive?",
+   "hi": "एक धनराशि A, B, C और D के बीच 6 : 7: 17 : 19 के अनुपात में वितरित की जानी है। यदि C को B से ₹250 अधिक मिलते हैं, तो A को कितनी राशि प्राप्त हुई?"
+  },
+  "options": {
+   "en": [
+    "₹148",
+    "₹150",
+    "₹149",
+    "₹147"
+   ],
+   "hi": [
+    "₹148",
+    "₹150",
+    "₹149",
+    "₹147"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio parts difference",
+   "keyConcept": "Ratio distribution",
+   "en": "C−B = 10 parts = ₹250, so 1 part = ₹25. A gets 6×25 = ₹150.",
+   "hi": "C−B = 10 भाग = ₹250, अतः 1 भाग = ₹25। A को 6×25 = ₹150 मिलते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 35,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If A: B = 4: 6 and B: C = 7: 12, then A: B: C is:",
+   "hi": "यदि A: B = 4 : 6 तथा B: C = 7 : 12 है, तो A: B: C ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14: 21: 36",
+    "11: 23: 4",
+    "4: 7: 9",
+    "4: 31: 21"
+   ],
+   "hi": [
+    "14 : 21 : 36",
+    "11 : 23 : 4",
+    "4 : 7: 9",
+    "4 : 31 : 21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Combine ratios via B",
+   "keyConcept": "Ratio chaining",
+   "en": "A:B=4:6=14:21 and B:C=7:12=21:36, so A:B:C = 14:21:36.",
+   "hi": "A:B=4:6=14:21 और B:C=7:12=21:36, अतः A:B:C = 14:21:36।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 41,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1,200 men has provisions for 12 days. How long (in days) will the provisions last if the garrison is increased to 1,800 men?",
+   "hi": "1,200 सैनिकों की एक फौज के पास 12 दिनों का रसद है। यदि फौज में सैनिकों की संख्या बढ़कर 1,800 कर दी जाए, तो रसद कितने दिनों तक चलेगी?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "8",
+    "7",
+    "9"
+   ],
+   "hi": [
+    "10",
+    "8",
+    "7",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Total provisions (man-days) stay constant.",
+   "keyConcept": "Inverse proportion",
+   "en": "Provisions = 1200 × 12 man-days. For 1800 men they last 1200×12/1800 = 8 days.",
+   "hi": "रसद = 1200 × 12 मनुष्य-दिन। 1800 मनुष्यों के लिए यह 1200×12/1800 = 8 दिन चलेगी।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 42,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The unit prices of lemon chocolate and strawberry chocolate are in the ratio 28: 26, and a family consumes them in the ratio 15: 14 by quantity. Find the ratio of expenditure on strawberry chocolate to that on lemon chocolate.",
+   "hi": "लेमन चॉकलेट और स्ट्रॉबेरी चॉकलेट की इकाई कीमतों का अनुपात 28 : 26 है और एक परिवार इनका उपभोग मात्रा के आधार पर 15 : 14 के अनुपात में करता है। स्ट्रॉबेरी चॉकलेट पर व्यय और लेमन चॉकलेट पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12: 21",
+    "13: 15",
+    "15: 17",
+    "10: 21"
+   ],
+   "hi": [
+    "12 : 21",
+    "13 : 15",
+    "15 : 17",
+    "10 : 21"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Expenditure = unit price × quantity.",
+   "keyConcept": "Ratio of expenditure",
+   "en": "Strawberry expenditure ∝ 26×14 = 364 and lemon ∝ 28×15 = 420. Ratio = 364:420 = 13:15.",
+   "hi": "स्ट्रॉबेरी पर व्यय ∝ 26×14 = 364 और नींबू पर ∝ 28×15 = 420। अनुपात = 364:420 = 13:15।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 47,
+  "setNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "What will come in place of 'A' in the following ratio? 180/A = 11/44",
+   "hi": "निम्नलिखित अनुपात में 'A' के स्थान पर कितना आएगा? 180/A = 11/44"
+  },
+  "options": {
+   "en": [
+    "717",
+    "722",
+    "720",
+    "723"
+   ],
+   "hi": [
+    "717",
+    "722",
+    "720",
+    "723"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cross-multiply the proportion.",
+   "keyConcept": "Proportion",
+   "en": "180/A = 11/44 = 1/4, so A = 180 × 4 = 720.",
+   "hi": "180/A = 11/44 = 1/4, अतः A = 180 × 4 = 720।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 33,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Provisions meant for 100 men for 12 weeks are shared when 50 more men join them. For how many weeks will the provisions now last?",
+   "hi": "100 आदमियों के लिए 12 हफ़्तों के राशन की व्यवस्था है। जब 50 और आदमी उनके साथ जुड़ जाते हैं, तब यह राशन कितने हफ़्तों तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "8",
+    "10",
+    "6"
+   ],
+   "hi": [
+    "12",
+    "8",
+    "10",
+    "6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Total provisions (man-weeks) stay constant.",
+   "keyConcept": "Inverse proportion",
+   "en": "Provisions = 100 × 12 man-weeks. For 150 men they last 1200/150 = 8 weeks.",
+   "hi": "रसद = 100 × 12 मनुष्य-सप्ताह। 150 मनुष्यों के लिए यह 1200/150 = 8 सप्ताह चलेगी।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 45,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Given that R is the third proportional of 9 and Q. If Q is the sum of first three odd natural numbers, then find the value of R.",
+   "hi": "दिया गया है कि 9 और Q का तृतीयानुपाती R है। यदि Q प्रथम तीन विषम प्राकृत संख्याओं का योगफल है, तो R का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11",
+    "7",
+    "9",
+    "10"
+   ],
+   "hi": [
+    "11",
+    "7",
+    "9",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional: 9 : Q :: Q : R.",
+   "keyConcept": "Proportion",
+   "en": "Q = 1 + 3 + 5 = 9. Third proportional R satisfies 9/9 = 9/R, so R = 9.",
+   "hi": "Q = 1 + 3 + 5 = 9। तृतीयानुपाती R के लिए 9/9 = 9/R, अतः R = 9।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 31,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A purse has ₹1 and ₹2 coins in the ratio 3: 2. If the total amount of money is ₹70, how many coins are there in total?",
+   "hi": "एक पर्स में ₹1 और ₹2 के सिक्के 3 : 2 के अनुपात में हैं। यदि कुल धनराशि ₹70 है, तो कुल कितने सिक्के हैं?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "50",
+    "45",
+    "40"
+   ],
+   "hi": [
+    "35",
+    "50",
+    "45",
+    "40"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use coin ratio to find total value per part.",
+   "keyConcept": "Ratio — coins",
+   "en": "Let coins be 3k and 2k; value = 3k + 4k = 7k = 70, so k = 10. Total coins = 5k = 50.",
+   "hi": "माना सिक्के 3k और 2k हैं; मूल्य = 3k + 4k = 7k = 70, अतः k = 10। कुल सिक्के = 5k = 50।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 39,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "An amount of ₹4328 is divided among A, B, C and D in such a way that the shares of A and B, B and C, and C and D are in the ratios of 4: 5, 4: 5 and 6: 7, respectively. The share of A (in ₹) is:",
+   "hi": "₹4328 की राशि A, B, C और D के बीच इस प्रकार विभाजित की जाती है कि A और B, B और C, तथा C और D के हिस्से क्रमशः 4 : 5, 4 : 5 और 6 : 7 के अनुपात में हैं। A का हिस्सा (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "804",
+    "724",
+    "768",
+    "700"
+   ],
+   "hi": [
+    "804",
+    "724",
+    "768",
+    "700"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Combine the three ratios.",
+   "keyConcept": "Ratio sharing",
+   "en": "A:B:C:D = 96:120:150:175, sum of parts = 541. One part = 4328/541 = 8, so A's share = 96 × 8 = ₹768.",
+   "hi": "A:B:C:D = 96:120:150:175, भागों का योग = 541। एक भाग = 4328/541 = 8, अतः A का हिस्सा = 96 × 8 = ₹768।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 32,
+  "setNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Ajay and Shanu together have ₹1,050. If ₹350 is taken from Ajay, he will have the same amount that Shanu had initially. Find the initial ratio of the amounts with Ajay and Shanu.",
+   "hi": "अजय और शानू के पास कुल मिलाकर ₹1,050 हैं। यदि अजय से ₹350 ले लिए जाएँ, तो उसके पास उतनी ही राशि होगी जितनी शानू के पास शुरू में थी। अजय और शानू के पास शुरुआतीराशियों का शुरूआत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4: 3",
+    "3: 2",
+    "5: 4",
+    "2: 1"
+   ],
+   "hi": [
+    "4 : 3",
+    "3 : 2",
+    "5 : 4",
+    "2 : 1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ajay − 350 = Shanu and Ajay + Shanu = 1050.",
+   "keyConcept": "Linear equations",
+   "en": "Adding: 2×Ajay = 1400, so Ajay = ₹700 and Shanu = ₹350. Ratio = 2:1.",
+   "hi": "जोड़ने पर: 2×अजय = 1400, अतः अजय = ₹700 और शानू = ₹350। अनुपात = 2:1।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 32,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1200 men has provisions for 12 days. How long (in days) will the provisions last if the garrison be increased by 600 men?",
+   "hi": "1200 सैनिकों की एक टुकड़ी के पास 12 दिनों के लिए रसद है। यदि टुकड़ी में 600 सैनिक और बढ़ा दिए जाएँ, तो रसद कितने समय (दिन में) तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "28",
+    "3",
+    "18"
+   ],
+   "hi": [
+    "8",
+    "28",
+    "3",
+    "18"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Men × days constant",
+   "en": "1200×12 = 1800×days, so days = 8.",
+   "hi": "1200×12 = 1800×दिन, अतः दिन = 8।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 39,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Divide ₹8,118 between Ravina and Sarita in the ratio 3: 15, then find the share of Sarita.",
+   "hi": "रवीना और सरिता के बीच ₹8,118 को 3 : 15 के अनुपात में विभाजित करें, फिर सरिता का हिस्सा ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "₹6,763",
+    "₹6,767",
+    "₹6,765",
+    "₹6,768"
+   ],
+   "hi": [
+    "₹6,763",
+    "₹6,767",
+    "₹6,765",
+    "₹6,768"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ratio share",
+   "keyConcept": "Divide in ratio",
+   "en": "Sarita's share = 15/18 × 8118 = ₹6,765.",
+   "hi": "सरिता का हिस्सा = 15/18 × 8118 = ₹6,765।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 41,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How long (in minutes) will he take to type 87 pages?",
+   "hi": "एक टाइपिस्ट को 2 पेज टाइप करने में 40 मिनट लगते हैं। 87 पेज टाइप करने में उसे कितना समय (मिनट में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1740",
+    "1745",
+    "1730",
+    "1750"
+   ],
+   "hi": [
+    "1740",
+    "1745",
+    "1730",
+    "1750"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Pages ∝ time",
+   "en": "87 pages take 87/2 × 40 = 1740 minutes.",
+   "hi": "87 पृष्ठों में 87/2 × 40 = 1740 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 27,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If third proportional of 9 and 60 be x, then what is the value of x?",
+   "hi": "यदि 9 और 60 का तृतीयानुपाती x है, तो x का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "398",
+    "400",
+    "402",
+    "401"
+   ],
+   "hi": [
+    "398",
+    "400",
+    "402",
+    "401"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Proportion",
+   "keyConcept": "Third proportional",
+   "en": "9:60 = 60:x gives x = 3600/9 = 400.",
+   "hi": "9:60 = 60:x से x = 3600/9 = 400।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 37,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In 330 litres solution of acid and water, the ratio of acid and water is 1:2. How many litres of acid must be added to it to get the solution in which the ratio of acid and water is 8:5?",
+   "hi": "अम्ल और पानी के 330 लीटर विलयन में, अम्ल और पानी का अनुपात 1 : 2 है। 8 : 5 का अनुपात प्राप्त करने के लिए इसमें कितने लीटर अम्ल मिलाना होगा?"
+  },
+  "options": {
+   "en": [
+    "240",
+    "242",
+    "243",
+    "241"
+   ],
+   "hi": [
+    "240",
+    "242",
+    "243",
+    "241"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Mixture ratio",
+   "keyConcept": "Add acid, water fixed",
+   "en": "Acid 110 L, water 220 L; (110+x)/220 = 8/5 gives x = 242 L.",
+   "hi": "अम्ल 110 L, जल 220 L; (110+x)/220 = 8/5 से x = 242 L।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 35,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A number is divided into two parts, such that one part is 10 more than the other. If the two parts are in the ratio 5: 3, find the two parts of the number.",
+   "hi": "किसी संख्या को दो भागों में इस प्रकार विभाजित किया गया है कि संख्या का एक भाग दूसरे से 10 अधिक है। यदि दोनों भागों का अनुपात 5 : 3 है, तो संख्या के दोनों भाग ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25 and 15",
+    "26 and 16",
+    "27 and 17",
+    "24 and 14"
+   ],
+   "hi": [
+    "25 और 15",
+    "26 और 16",
+    "27 और 17",
+    "24 और 14"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio parts",
+   "keyConcept": "Difference of parts",
+   "en": "Parts 5k and 3k differ by 2k=10, k=5; parts are 25 and 15.",
+   "hi": "भाग 5k और 3k का अंतर 2k=10, k=5; भाग 25 और 15 हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 42,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Given that C is the third proportional of 16 and B. If B is the sum of the first three even natural numbers, then find the value of C.",
+   "hi": "16 और B का तृतीयानुपाती C है। यदि B प्रथम तीन सम प्राकृत संख्याओं का योगफल है, तो C का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8.49",
+    "7.55",
+    "9.0",
+    "11.74"
+   ],
+   "hi": [
+    "8.49",
+    "7.55",
+    "9.0",
+    "11.74"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "16:B = B:C",
+   "en": "B = 2+4+6 = 12; C = 12²/16 = 9.0.",
+   "hi": "B = 2+4+6 = 12; C = 12²/16 = 9.0।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 43,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If A: B = 4: 6 and B: C = 7: 10, then A: B: C is:",
+   "hi": "यदि A: B = 4 : 6 और B: C = 7 : 10 है, तो A: B: C कितना है?"
+  },
+  "options": {
+   "en": [
+    "14: 21: 30",
+    "14: 12: 30",
+    "14: 31: 21",
+    "14: 23: 40"
+   ],
+   "hi": [
+    "14 : 21 : 30",
+    "14 : 12 : 30",
+    "14 : 31 : 21",
+    "14 : 23 : 40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio chain",
+   "keyConcept": "Make B common",
+   "en": "A:B = 28:42 and B:C = 42:60, so A:B:C = 14:21:30.",
+   "hi": "A:B = 28:42 और B:C = 42:60, अतः A:B:C = 14:21:30।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 26,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If A: B = 1: 3, B: C = 4: 3 and C: D = 5: 7, then A: B: C: D is:",
+   "hi": "यदि A: B = 1 : 3, B: C = 4 : 3 और C: D = 5 : 7 है, तो A: B: C: D ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18: 60: 45: 63",
+    "20: 60: 43: 63",
+    "20: 58: 45: 63",
+    "20: 60: 45: 63"
+   ],
+   "hi": [
+    "18 : 60 : 45 : 63",
+    "20 : 60 : 43 : 63",
+    "20 : 58 : 45 : 63",
+    "20 : 60 : 45 : 63"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ratio chain",
+   "keyConcept": "Make common terms equal",
+   "en": "A:B:C:D = 20:60:45:63.",
+   "hi": "A:B:C:D = 20:60:45:63।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 32,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 50 and 30 be x, then what is the value of x?",
+   "hi": "यदि 50 और 30 का तृतीयानुपाती x है, तो x का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "21",
+    "18",
+    "15",
+    "20"
+   ],
+   "hi": [
+    "21",
+    "18",
+    "15",
+    "20"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "50:30 = 30:x",
+   "en": "x = 900/50 = 18.",
+   "hi": "x = 900/50 = 18।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 31,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 4 lines of a print, in a column of a book, contain 63 words, how many words will a column of 64 lines contain?",
+   "hi": "यदि किसी पुस्तक के कॉलम में प्रिंट की 4 पंक्तियों में 63 शब्द हैं, तो 64 पंक्तियों के कॉलम में कितने शब्द होंगे?"
+  },
+  "options": {
+   "en": [
+    "1018",
+    "1008",
+    "1004",
+    "1012"
+   ],
+   "hi": [
+    "1018",
+    "1008",
+    "1004",
+    "1012"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "Direct proportion",
+   "en": "Words per line = 63/4; for 64 lines = 63/4 × 64 = 1008 words.",
+   "hi": "प्रति पंक्ति शब्द = 63/4; 64 पंक्तियों में = 63/4 × 64 = 1008 शब्द।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 42,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Given that C is the third proportional of 6 and B. If B is the sum of the first three even natural numbers, then find the value of C.",
+   "hi": "6 और B का तृतीयानुपाती C है। यदि B प्रथम तीन सम प्राकृत संख्याओं का योगफल है, तो C का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23.39",
+    "24.0",
+    "26.31",
+    "21.9"
+   ],
+   "hi": [
+    "23.39",
+    "24.0",
+    "26.31",
+    "21.9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Third proportional B²/A",
+   "keyConcept": "Proportion",
+   "en": "B = 2+4+6 = 12; third proportional C = B²/6 = 144/6 = 24.",
+   "hi": "B = 2+4+6 = 12; तृतीयानुपाती C = B²/6 = 144/6 = 24।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 30,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Kiran and Mahesh, are in the ratio 5: 8 respectively and each of them saves ₹78,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of Kiran (in ₹).",
+   "hi": "दो मित्र, किरण और महेश की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर माह ₹78,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो किरण की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,96,000",
+    "1,94,000",
+    "1,95,000",
+    "2,73,000"
+   ],
+   "hi": [
+    "1,96,000",
+    "1,94,000",
+    "1,95,000",
+    "2,73,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Income − saving = expenditure",
+   "keyConcept": "Ratio and income",
+   "en": "(5x−78000)/(8x−78000) = 2/4 gives x = 39000, so Kiran's income = 5x = ₹1,95,000.",
+   "hi": "(5x−78000)/(8x−78000) = 2/4 से x = 39000, अतः किरण की आय = 5x = ₹1,95,000।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 31,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The total number of colour blocks is 8360. If the ratio of red block to blue block is 1: 3 and the ratio of blue block to yellow block is 7: 4, then how many yellow blocks are there?",
+   "hi": "रंगीन ब्लॉकों की कुल संख्या 8360 है। यदि लाल ब्लॉक का नीले ब्लॉक से अनुपात 1 : 3 है और नीले ब्लॉक का पीले ब्लॉक से अनुपात 7 : 4 है, तो कितने पीले ब्लॉक हैं?"
+  },
+  "options": {
+   "en": [
+    "2495",
+    "2508",
+    "2598",
+    "2494"
+   ],
+   "hi": [
+    "2495",
+    "2508",
+    "2598",
+    "2494"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Combine ratios",
+   "keyConcept": "Ratio combination",
+   "en": "Red:Blue:Yellow = 7:21:12, total 40 parts = 8360, one part = 209, yellow = 12×209 = 2508.",
+   "hi": "लाल:नीला:पीला = 7:21:12, कुल 40 भाग = 8360, एक भाग = 209, पीला = 12×209 = 2508।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 31,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How long (in minutes) will he take to type 96 pages?",
+   "hi": "एक टाइपिस्ट को 2 पृष्ठ टाइप करने में 40 मिनट लगते हैं। 96 पृष्ठ टाइप करने में उसे कितना समय (मिनट में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1920",
+    "1930",
+    "1925",
+    "1910"
+   ],
+   "hi": [
+    "1920",
+    "1930",
+    "1925",
+    "1910"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "Direct proportion",
+   "en": "20 minutes per page, so 96 pages take 96×20 = 1920 minutes.",
+   "hi": "प्रति पृष्ठ 20 मिनट, अतः 96 पृष्ठों में 96×20 = 1920 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 37,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In 532 litres solution of acid and water, the ratio of acid and water is 4:3. How many litres of acid must be added to it to get the solution in which the ratio of acid and water is 8:4?",
+   "hi": "अम्ल और पानी के 532 लीटर विलयन में, अम्ल और पानी का अनुपात 4 : 3 है। इसमें कितने लीटर अम्ल मिलाया जाना चाहिए ताकि विलयन में अम्ल और पानी का अनुपात 8 : 4 हो जाए?"
+  },
+  "options": {
+   "en": [
+    "154",
+    "151",
+    "153",
+    "152"
+   ],
+   "hi": [
+    "154",
+    "151",
+    "153",
+    "152"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Water quantity fixed",
+   "keyConcept": "Mixture ratio",
+   "en": "Acid = 304 L, water = 228 L; for ratio 8:4 acid must be 456 L, add 152 L.",
+   "hi": "अम्ल = 304 L, जल = 228 L; 8:4 अनुपात हेतु अम्ल 456 L चाहिए, 152 L मिलाएँ।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 42,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Gopal and Akshay are in the ratio 5: 8 and each of them saves ₹78,000 every month. If the ratio of their monthly expenditure is 1: 4, then find the monthly income of Gopal (in ₹).",
+   "hi": "दो मित्रों, गोपाल और अक्षय की मासिक आय का अनुपात 5 : 8 है और उनमें से प्रत्येक हर महीने ₹78,000 बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 4 है, तो गोपाल की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "96,500",
+    "98,500",
+    "97,500",
+    "1,36,500"
+   ],
+   "hi": [
+    "96,500",
+    "98,500",
+    "97,500",
+    "1,36,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Income − saving = expenditure",
+   "keyConcept": "Ratio and income",
+   "en": "(5x−78000)/(8x−78000) = 1/4 gives x = 19500, so Gopal's income = 5x = ₹97,500.",
+   "hi": "(5x−78000)/(8x−78000) = 1/4 से x = 19500, अतः गोपाल की आय = 5x = ₹97,500।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 33,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The wages of 5 carpenters for a 2-day week are ₹1,220. What are the 1-day wages (in ₹) of one carpenter?",
+   "hi": "5 कारपेंटरों की 2-दिवसीय सप्ताह की मजदूरी ₹1,220 है। एक कारपेंटर की 1-दिवसीय मजदूरी (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "245",
+    "123",
+    "244",
+    "122"
+   ],
+   "hi": [
+    "245",
+    "123",
+    "244",
+    "122"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "Wages",
+   "en": "One carpenter one day = 1220 ÷ (5×2) = ₹122.",
+   "hi": "एक बढ़ई एक दिन = 1220 ÷ (5×2) = ₹122।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 37,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹567 is divided among Arjun, Nisha and Gaurav in such a way that if ₹10, ₹45 and ₹39 are deducted from their respective shares, they have money in the ratio 3:6:2. Find the actual share of Nisha.",
+   "hi": "₹567 को अर्जुन, निशा और गौरव के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹10, ₹45 और ₹39 काट लिए जाएं, तो उनके पास 3 : 6: 2 के अनुपात में धनराशि बचती है। निशा का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹408",
+    "₹358",
+    "₹303",
+    "₹308"
+   ],
+   "hi": [
+    "₹408",
+    "₹358",
+    "₹303",
+    "₹308"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Deduct then ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions ₹473 remains in ratio 3:6:2 (part ₹43); Nisha = 6×43 + 45 = ₹303.",
+   "hi": "कटौती बाद ₹473 अनुपात 3:6:2 में रहता है (भाग ₹43); निशा = 6×43 + 45 = ₹303।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 34,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of the price per unit of lemon chocolate to that of strawberry chocolate is 22: 6, and a family consumes them in the ratio of 14: 23 by quantity. Determine the ratio of the expenditure on strawberry chocolate to that on lemon chocolate.",
+   "hi": "लेमन चॉकलेट और स्ट्रॉबेरी चॉकलेट की प्रति इकाई कीमत का अनुपात 22 : 6 है, और एक परिवार मात्रा के अनुसार इनका उपभोग 14 : 23 के अनुपात में करता है। स्ट्रॉबेरी चॉकलेट और लेमन चॉकलेट पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "71: 159",
+    "68: 157",
+    "69: 154",
+    "67: 156"
+   ],
+   "hi": [
+    "71 : 159",
+    "68 : 157",
+    "69 : 154",
+    "67 : 156"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Expenditure = price × quantity",
+   "keyConcept": "Ratio expenditure",
+   "en": "Strawberry : lemon expenditure = (6×23) : (22×14) = 138 : 308 = 69 : 154.",
+   "hi": "स्ट्रॉबेरी : नींबू व्यय = (6×23) : (22×14) = 138 : 308 = 69 : 154।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 44,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A camp has provisions for 42 pupils for 12 days. In how many days will the same provisions finish off if the strength of the camp is increased to 63 pupils?",
+   "hi": "एक शिविर में 12 दिनों के लिए 42 विद्यार्थियों के लिए भोजन सामग्री है। यदि शिविर में विद्यार्थियों की संख्याबढ़ाकर 63 कर दी जाए, तो वही भोजन सामग्री कितने दिनों में समाप्त हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "11",
+    "8"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "11",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Provisions",
+   "en": "Days = 42×12/63 = 8 days.",
+   "hi": "दिन = 42×12/63 = 8 दिन।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 29,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "When x is added to each of 10, 14, 38 and 28, then the numbers so obtained, in this order, are in proportion. Then, if 3x: y:: y: (5x − 6), and y > 0, what is the value of y?",
+   "hi": "10, 14, 38 और 28 में से प्रत्येक में x जोड़ने पर इसी क्रम में प्राप्त संख्याएँ समानुपात में होती हैं। यदि 3x: y:: y: (5x − 6), और y > 0 है, तो y का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "65",
+    "78",
+    "79",
+    "72"
+   ],
+   "hi": [
+    "65",
+    "78",
+    "79",
+    "72"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Proportion",
+   "en": "(10+x)(28+x)=(14+x)(38+x) gives x=−18. Then y²=3x(5x−6)=(−54)(−96)=5184, so y=72 (y>0).",
+   "hi": "(10+x)(28+x)=(14+x)(38+x) से x=−18 मिलता है। फिर y²=3x(5x−6)=(−54)(−96)=5184, अतः y=72 (y>0)।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 37,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends, David and Ajay, are in the ratio 5: 8, and each of them saves ₹72,000 every month. If the ratio of their monthly expenditure is 1: 4, find the monthly income of David (in ₹).",
+   "hi": "दो मित्र, डेविड और अजय की मासिक आय का अनुपात 5 : 8 है, तथा उनमें से प्रत्येक हर माह ₹72,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 4 है, तो डेविड की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "91,000",
+    "89,000",
+    "90,000",
+    "1,26,000"
+   ],
+   "hi": [
+    "91,000",
+    "89,000",
+    "90,000",
+    "1,26,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Income-expenditure ratio",
+   "en": "Let incomes 5x, 8x and expenditures y, 4y. 5x−y=8x−4y=72000 gives x=18000, so David's income = 5x = ₹90,000.",
+   "hi": "माना आय 5x, 8x और व्यय y, 4y हैं। 5x−y=8x−4y=72000 से x=18000, अतः डेविड की आय = 5x = ₹90,000।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 31,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If ₹8,404 is divided between Rishi and Yash in the ratio 7: 15, then find the share of Yash (in ₹).",
+   "hi": "यदि ₹8,404 को ऋषि और यश के बीच 7 : 15 के अनुपात में बांटा जाता है, तो यश का हिस्सा (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5,732",
+    "5,731",
+    "5,733",
+    "5,730"
+   ],
+   "hi": [
+    "5,732",
+    "5,731",
+    "5,733",
+    "5,730"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Ratio division",
+   "en": "Yash share = 8404×15/22 = ₹5,730.",
+   "hi": "यश का हिस्सा = 8404×15/22 = ₹5,730।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 39,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "When x is added to each of 17, 9, 26 and 14, then the numbers so obtained, in this order, are in proportion. Then, if 8x: y:: y: (4x−2), and y > 0, what is the value of y?",
+   "hi": "जब 17, 9, 26 और 14 में से प्रत्येक में x जोड़ा जाता है, तो इसी क्रम में प्राप्त संख्याएं, समानुपात में होती हैं। फिर, यदि 8x: y:: y: (4x−2), तथा y > 0 है, तो y का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22",
+    "14",
+    "4",
+    "12"
+   ],
+   "hi": [
+    "22",
+    "14",
+    "4",
+    "12"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Proportion",
+   "en": "(17+x)(14+x)=(9+x)(26+x) gives x=1. Then y²=8x(4x−2)=16, so y=4.",
+   "hi": "(17+x)(14+x)=(9+x)(26+x) से x=1 मिलता है। फिर y²=8x(4x−2)=16, अतः y=4।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 28,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How long (in minutes) will he take to type 101 pages?",
+   "hi": "एक टाइपिस्ट को 2 पृष्ठ टाइप करने में 40 मिनट लगते हैं। 101 पृष्ठ टाइप करने में उसे कितना समय (मिनटों में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "2030",
+    "2010",
+    "2025",
+    "2020"
+   ],
+   "hi": [
+    "2030",
+    "2010",
+    "2025",
+    "2020"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Unitary method",
+   "en": "20 minutes per page, so 101 pages take 2020 minutes.",
+   "hi": "प्रति पृष्ठ 20 मिनट, इसलिए 101 पृष्ठों में 2020 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 30,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The fourth proportional to 18, a and 8a is 16. What is the positive value of a?",
+   "hi": "18, a और 8a का चतुर्थानुपाती 16 है। a का धनात्मक मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "6",
+    "3",
+    "8"
+   ],
+   "hi": [
+    "9",
+    "6",
+    "3",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Fourth proportional",
+   "en": "18:a :: 8a:16 gives a×8a=18×16, a²=36, positive a=6.",
+   "hi": "18:a :: 8a:16 से a×8a=18×16, a²=36, धनात्मक a=6।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 39,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 4 pages. How long (in minutes) will he take to type 112 pages?",
+   "hi": "एक टाइपिस्ट को 4 पृष्ठ टाइप करने में 40 मिनट लगते हैं। 112 पृष्ठ टाइप करने में उसे कितना समय (मिनट में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1125",
+    "1130",
+    "1120",
+    "1110"
+   ],
+   "hi": [
+    "1125",
+    "1130",
+    "1120",
+    "1110"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Unitary method",
+   "en": "10 minutes per page, so 112 pages take 1120 minutes.",
+   "hi": "प्रति पृष्ठ 10 मिनट, इसलिए 112 पृष्ठों में 1120 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 47,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The total number of colour blocks is 6409. If the ratio of red blocks to blue blocks is 7: 5 and the ratio of blue blocks to yellow blocks is 8: 4, then how many yellow blocks are there?",
+   "hi": "रंगीन ब्लॉकों की कुल संख्या 6409 है। यदि लाल ब्लॉकों और नीले ब्लॉकों का अनुपात 7 : 5 है तथा नीले ब्लॉकों और पीले ब्लॉकों का अनुपात 8 : 4 है, तो कितने पीले ब्लॉक हैं?"
+  },
+  "options": {
+   "en": [
+    "1099",
+    "1102",
+    "1105",
+    "1098"
+   ],
+   "hi": [
+    "1099",
+    "1102",
+    "1105",
+    "1098"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Ratio blocks",
+   "en": "Red:blue:yellow=14:10:5 (total29); yellow=6409×5/29=1105.",
+   "hi": "लाल:नीला:पीला=14:10:5 (कुल29); पीले=6409×5/29=1105।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 32,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If A: B = 4: 6 and B: C = 7: 11, then A: B: C is:",
+   "hi": "यदि A: B = 4 : 6 और B: C = 7 : 11 है, तो A: B: C ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14: 21: 33",
+    "4: 12: 33",
+    "4: 31: 21",
+    "11: 23: 40"
+   ],
+   "hi": [
+    "14 : 21 : 33",
+    "4 : 12 : 33",
+    "4 : 31 : 21",
+    "11 : 23 : 40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Combined ratio",
+   "en": "A:B=4:6=14:21 and B:C=7:11=21:33, so A:B:C=14:21:33.",
+   "hi": "A:B=4:6=14:21 और B:C=7:11=21:33, अतः A:B:C=14:21:33।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 41,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "What is the third proportional to 54x2 and 18xy?",
+   "hi": "54x2 और 18xy का तृतीयानुपाती कितना है?"
+  },
+  "options": {
+   "en": [
+    "7y2",
+    "4y2",
+    "6y2",
+    "5y2"
+   ],
+   "hi": [
+    "7y2",
+    "4y2",
+    "6y2",
+    "5y2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Third proportional",
+   "en": "Third proportional=(18xy)²/(54x²)=6y².",
+   "hi": "तृतीय समानुपाती=(18xy)²/(54x²)=6y²।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 34,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The fourth proportional to 12, a, and 6a is 50. What is the positive value of 'a'?",
+   "hi": "12, a, और 6a का चतुर्थानुपाती 50 है। 'a' का धनात्मक मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "8",
+    "12",
+    "13"
+   ],
+   "hi": [
+    "10",
+    "8",
+    "12",
+    "13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Fourth proportional",
+   "en": "12:a ::6a:50 gives6a²=600, a=10 positive.",
+   "hi": "12:a ::6a:50 से6a²=600, धनात्मक a=10।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 35,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A camp has provisions for 55 persons for 14 days. In how many days will the same provisions finish off, if the strength of the camp is increased to 70 persons?",
+   "hi": "एक शिविर में 55 व्यक्तियों के लिए 14 दिन का रसद है। यदि शिविर में सदस्यों की संख्या में वृद्धि करके 70 कर दी जाती है, तो समान रसद कितने दिनों में समाप्त हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "14",
+    "11",
+    "10",
+    "9"
+   ],
+   "hi": [
+    "14",
+    "11",
+    "10",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Provisions inverse",
+   "en": "Days=55×14/70=11 days.",
+   "hi": "दिन=55×14/70=11 दिन।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 43,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹3,246 is divided among A, B, C and D in such a way that the shares of A and B, B and C, and C and D are in the ratios of 4: 5, 4: 5, and 6: 7, respectively. The share of A (in ₹) is:",
+   "hi": "₹3,246 को A, B, C और D के बीच इस प्रकार विभाजित किया जाता है कि A और B, B और C, तथा C और D के हिस्से क्रमशः 4 : 5, 4 : 5 और 6 : 7 के अनुपात में हैं। A का हिस्सा (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "508",
+    "532",
+    "576",
+    "612"
+   ],
+   "hi": [
+    "508",
+    "532",
+    "576",
+    "612"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Ratio shares",
+   "en": "A:B:C:D=96:120:150:175 total541; A=3246×96/541=₹576.",
+   "hi": "A:B:C:D=96:120:150:175 कुल541; A=3246×96/541=₹576।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 39,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The prices of articles of types P, Q and R are ₹280, ₹180 and ₹100, respectively. Rajiv purchases these articles in the ratio 3: 4: 3, spending a total of ₹27,900. How many articles of type Q did he buy?",
+   "hi": "P, Q और R प्रकार की वस्तुओं की कीमतें क्रमशः ₹280, ₹180 और ₹100 हैं। राजीव इन वस्तुओं को 3 : 4: 3 के अनुपात में खरीदता है और कुल ₹27,900 खर्च करता है। उसने Q प्रकार की कितनी वस्तुएँ खरीदीं?"
+  },
+  "options": {
+   "en": [
+    "60",
+    "84",
+    "72",
+    "48"
+   ],
+   "hi": [
+    "60",
+    "84",
+    "72",
+    "48"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cost per ratio unit",
+   "keyConcept": "Ratio and total cost",
+   "en": "One ratio set costs 3×280 + 4×180 + 3×100 = ₹1,860; sets = 27,900/1,860 = 15, so Q articles = 4×15 = 60.",
+   "hi": "एक अनुपात सेट की कीमत 3×280 + 4×180 + 3×100 = ₹1,860; सेट = 27,900/1,860 = 15, इसलिए Q वस्तुएँ = 4×15 = 60।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 44,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In 540 litres solution of acid and water, the ratio of acid and water is 2: 10. How many litres of acid must be added to it to get the solution in which the ratio of acid and water is 9: 5?",
+   "hi": "अम्ल और पानी के 540 लीटर घोल में, अम्ल और पानी का अनुपात 2:10 है। इसमें कितने लीटर अम्ल मिलाया जाना चाहिए ताकि घोल में अम्ल और पानी का अनुपात 9 : 5 हो जाए?"
+  },
+  "options": {
+   "en": [
+    "721",
+    "720",
+    "719",
+    "718"
+   ],
+   "hi": [
+    "721",
+    "720",
+    "719",
+    "718"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Water stays constant",
+   "keyConcept": "Mixture ratio",
+   "en": "Acid = 90 L, water = 450 L; (90+x)/450 = 9/5 gives x = 720 litres.",
+   "hi": "अम्ल = 90 L, पानी = 450 L; (90+x)/450 = 9/5 से x = 720 लीटर।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 32,
+  "setNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "What is the third proportional to 16x2 and 20xy?",
+   "hi": "16x2 और 20xy का तृतीयानुपातीज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25y2",
+    "27y2",
+    "22y2",
+    "28y2"
+   ],
+   "hi": [
+    "25y2",
+    "27y2",
+    "22y2",
+    "28y2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use third proportional = b²/a",
+   "keyConcept": "Third proportional",
+   "en": "Third proportional = (20xy)²/(16x²) = 25y².",
+   "hi": "तृतीयानुपाती = (20xy)²/(16x²) = 25y²।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 43,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 4 and 24 is x, then what is the value of x?",
+   "hi": "यदि 4 और 24 का तृतीयानुपाती x है, तो x का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "141",
+    "146",
+    "144",
+    "142"
+   ],
+   "hi": [
+    "141",
+    "146",
+    "144",
+    "142"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use third proportional = b²/a",
+   "keyConcept": "Third proportional",
+   "en": "x = 24²/4 = 144.",
+   "hi": "x = 24²/4 = 144।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 48,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "What will come in place of 'A' in the given ratio? $\\frac{112}{A}=\\frac{8}{67}$",
+   "hi": "दिए गए अनुपात में 'A' के स्थान पर क्या आएगा? $\\frac{112}{A}=\\frac{8}{67}$"
+  },
+  "options": {
+   "en": [
+    "936",
+    "938",
+    "939",
+    "940"
+   ],
+   "hi": [
+    "936",
+    "938",
+    "939",
+    "940"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cross-multiply ratio",
+   "keyConcept": "Proportion",
+   "en": "A = 112 × 67/8 = 938.",
+   "hi": "A = 112 × 67/8 = 938।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 26,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How many pages will he type in 60 minutes?",
+   "hi": "एक टाइपिस्ट को 2 पृष्ठ टाइप करने में 40 मिनट लगते हैं। वह 60 मिनट में कितने पृष्ठ टाइप करेगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "Direct proportion",
+   "en": "In 40 minutes 2 pages are typed, so in 60 minutes pages = 2 × 60/40 = 3.",
+   "hi": "40 मिनट में 2 पृष्ठ टाइप होते हैं, इसलिए 60 मिनट में पृष्ठ = 2 × 60/40 = 3 होंगे।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 28,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 4 pages. How long (in minutes) will he take to type 111 pages?",
+   "hi": "एक टाइपिस्ट को 4 पृष्ठ टाइप करने में 40 मिनट लगते हैं। 111 पृष्ठ टाइप करने में उसे कितना समय (मिनट में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1115",
+    "1100",
+    "1110",
+    "1120"
+   ],
+   "hi": [
+    "1115",
+    "1100",
+    "1110",
+    "1120"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Unitary method",
+   "keyConcept": "Direct proportion",
+   "en": "4 pages take 40 minutes, i.e. 10 minutes per page, so 111 pages take 111 × 10 = 1110 minutes.",
+   "hi": "4 पृष्ठों में 40 मिनट लगते हैं, अर्थात प्रति पृष्ठ 10 मिनट, इसलिए 111 पृष्ठों में 111 × 10 = 1110 मिनट लगेंगे।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 35,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a pouch containing blue, yellow and orange tokens, the ratio of blue to yellow tokens was 5: 2, while the ratio of orange to blue tokens was 11: 18. What was the ratio of orange to yellow tokens?",
+   "hi": "नीले, पीले और नारंगी टोकन वाली एक थैली में, नीले और पीले टोकन का अनुपात 5 : 2 था, जबकि नारंगी और नीले टोकन का अनुपात 11 : 18 था। नारंगी और पीले टोकन का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "63: 39",
+    "51: 32",
+    "55: 36",
+    "59: 40"
+   ],
+   "hi": [
+    "63 : 39",
+    "51 : 32",
+    "55 : 36",
+    "59 : 40"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine ratios",
+   "keyConcept": "Ratio chaining",
+   "en": "Orange/Yellow = (Orange/Blue) × (Blue/Yellow) = (11/18) × (5/2) = 55/36, so the ratio is 55:36.",
+   "hi": "नारंगी/पीला = (नारंगी/नीला) × (नीला/पीला) = (11/18) × (5/2) = 55/36, इसलिए अनुपात 55:36 है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 47,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "What is the third proportional of 75x2 and 30xy?",
+   "hi": "75x2 और 30xy का तृतीयानुपाती कितना है?"
+  },
+  "options": {
+   "en": [
+    "13y2",
+    "12y2",
+    "11y2",
+    "9y2"
+   ],
+   "hi": [
+    "13y2",
+    "12y2",
+    "11y2",
+    "9y2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "b²/a",
+   "en": "Third proportional = (30xy)² ÷ 75x² = 900x²y²/75x² = 12y².",
+   "hi": "तृतीयानुपाती = (30xy)² ÷ 75x² = 900x²y²/75x² = 12y² होगा।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 28,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹3,787 is divided among A, B, C and D in such a way that the shares of A and B, B and C, and C and D are in the ratios of 4: 5, 4: 5, and 6: 7, respectively. The share of A (in ₹) is:",
+   "hi": "₹3,787 को A, B, C और D के बीच इस प्रकार विभाजित किया जाता है कि A और B, B और C, तथा C और D के हिस्से क्रमशः 4 : 5, 4 : 5 और 6 : 7 के अनुपात में हैं। A का हिस्सा (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "708",
+    "628",
+    "672",
+    "604"
+   ],
+   "hi": [
+    "708",
+    "628",
+    "672",
+    "604"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Chain ratios",
+   "keyConcept": "Combined ratio",
+   "en": "A:B:C:D = 96:120:150:175 (total 541 parts). A's share = 3787 × 96/541 = ₹672.",
+   "hi": "A:B:C:D = 96:120:150:175 (कुल 541 भाग) है। A का हिस्सा = 3787 × 96/541 = ₹672 होगा।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 43,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1,206 men has provisions for 24 days. How long (in days) will the provisions last if the garrison is increased to 1,809 men?",
+   "hi": "1,206 सैनिकों की एक फौज के पास 24 दिनों का रसद है। यदि फौज में सैनिकों की संख्या बढ़ाकर 1,809 कर दी जाए, तो रसद कितने दिनों तक चलेगी?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "15",
+    "17",
+    "16"
+   ],
+   "hi": [
+    "18",
+    "15",
+    "17",
+    "16"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Men and provisions",
+   "en": "Provisions last 24 × 1206/1809 = 24 × 2/3 = 16 days.",
+   "hi": "रसद 24 × 1206/1809 = 24 × 2/3 = 16 दिन चलेगी।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 26,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹3,596 is to be divided among three persons M, N and T. If the shares of M and N are in the ratio 6: 8 and that of N and T are in the ratio 9: 6, what is the share (in ₹) of N?",
+   "hi": "₹3,596 को तीन व्यक्तियों M, N और T के बीच बांटा जाना है। यदि M और N के हिस्से 6 : 8 के अनुपात में हैं तथा N और T के हिस्से 9 : 6 के अनुपात में हैं, तो N का हिस्सा (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1,489",
+    "1,486",
+    "1,488",
+    "1,487"
+   ],
+   "hi": [
+    "1,489",
+    "1,486",
+    "1,488",
+    "1,487"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Chain ratios",
+   "keyConcept": "Combined ratio",
+   "en": "M:N = 3:4 and N:T = 3:2 give M:N:T = 9:12:8 (29 parts). N's share = 3596 × 12/29 = ₹1,488.",
+   "hi": "M:N = 3:4 और N:T = 3:2 से M:N:T = 9:12:8 (29 भाग) मिलता है। N का हिस्सा = 3596 × 12/29 = ₹1,488 होगा।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 40,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Which of the following ratios is equivalent to 5: 3?",
+   "hi": "निम्नलिखित में से कौन सा अनुपात 5 : 3 के बराबर है?"
+  },
+  "options": {
+   "en": [
+    "125: 85",
+    "50: 30",
+    "48: 33",
+    "53: 31"
+   ],
+   "hi": [
+    "125 : 85",
+    "50 : 30",
+    "48 : 33",
+    "53 : 31"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Equivalent ratio",
+   "keyConcept": "Simplify ratio",
+   "en": "50:30 simplifies dividing by 10 to 5:3, so it is equivalent.",
+   "hi": "50:30 को 10 से भाग देने पर 5:3 मिलता है, इसलिए यह बराबर है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 35,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "When x is added to each of 25, 11, 34 and 13, then the numbers so obtained, in this order, are in proportion. Then, if 9x: y:: y: (8x − 7), and y > 0, what is the value of y?",
+   "hi": "जब 25, 11, 34 और 13 में से प्रत्येक में x जोड़ा जाता है, तो इसी क्रम में प्राप्त संख्याएं समानुपात में होती हैं। तब, यदि 9x: y:: y: (8x − 7), और y > 0 है, तो y का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "59",
+    "63",
+    "70",
+    "72"
+   ],
+   "hi": [
+    "59",
+    "63",
+    "70",
+    "72"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Proportion equation",
+   "keyConcept": "Find x then y",
+   "en": "(25+x)/(11+x) = (34+x)/(13+x) gives x = −7. Then y² = 9x(8x − 7) = (−63)(−63) = 3969, so y = 63 (y > 0).",
+   "hi": "(25+x)/(11+x) = (34+x)/(13+x) से x = −7 मिलता है। फिर y² = 9x(8x − 7) = (−63)(−63) = 3969, इसलिए y = 63 होगा (y > 0)।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 38,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 9 and 48 is x, then what is the value of x?",
+   "hi": "यदि 9 और 48 का तृतीयानुपाती x है, तो x का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "259",
+    "256",
+    "254",
+    "255"
+   ],
+   "hi": [
+    "259",
+    "256",
+    "254",
+    "255"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "b²/a",
+   "en": "Third proportional x = 48²/9 = 2304/9 = 256.",
+   "hi": "तृतीयानुपाती x = 48²/9 = 2304/9 = 256 होगा।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 39,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹1,071 is to be divided among three persons M, N and T. If the shares of M and N are in the ratio 3: 9 and that of N and T are in the ratio 6: 9, what is the share (in ₹) of N?",
+   "hi": "₹1,071 को तीन व्यक्तियों M, N और T के बीच बांटा जाना है। यदि M और N के हिस्से 3 : 9 के अनुपात में हैं तथा N और T के हिस्से 6 : 9 के अनुपात में हैं, तो N का हिस्सा (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "380",
+    "376",
+    "379",
+    "378"
+   ],
+   "hi": [
+    "380",
+    "376",
+    "379",
+    "378"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Chain ratios",
+   "keyConcept": "Combined ratio",
+   "en": "M:N = 1:3 and N:T = 2:3 give M:N:T = 2:6:9 (17 parts). N's share = 1071 × 6/17 = ₹378.",
+   "hi": "M:N = 1:3 और N:T = 2:3 से M:N:T = 2:6:9 (17 भाग) मिलता है। N का हिस्सा = 1071 × 6/17 = ₹378 होगा।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 40,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 9 and 51 be x, then what is the value of x?",
+   "hi": "यदि 9 और 51 का तृतीयानुपाती x है, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "291",
+    "288",
+    "287",
+    "289"
+   ],
+   "hi": [
+    "291",
+    "288",
+    "287",
+    "289"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "b²/a",
+   "en": "Third proportional x = 51²/9 = 2601/9 = 289.",
+   "hi": "तृतीयानुपाती x = 51²/9 = 2601/9 = 289 होगा।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 47,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 646 bananas were distributed among three monkeys in the ratio $\\frac{1}{6}:\\frac{1}{9}:\\frac{1}{4}$, how many bananas did the first monkey get?",
+   "hi": "यदि 646 केले तीन बंदरों के बीच $\\frac{1}{6}:\\frac{1}{9}:\\frac{1}{4}$ के अनुपात में वितरित किए गए, तो पहले बंदर को कितने केले मिले?"
+  },
+  "options": {
+   "en": [
+    "234",
+    "204",
+    "214",
+    "174"
+   ],
+   "hi": [
+    "234",
+    "204",
+    "214",
+    "174"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Convert fraction ratio",
+   "keyConcept": "Ratio shares",
+   "en": "1/6:1/9:1/4 = 6:4:9; first share = 646×6÷19 = 204 bananas.",
+   "hi": "1/6:1/9:1/4 = 6:4:9; पहला हिस्सा = 646×6÷19 = 204 केले।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 44,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹10,279 is divided among A, B, and C in such a way that if ₹67, ₹33, and ₹13 are deducted from their respective shares, they have money in the ratio 4: 2: 20. Find the difference between B’s and C’s original shares.",
+   "hi": "₹10,279 को A, B और C के बीच इस तरह से विभाजित किया जाता है कि यदि उनके संबंधित हिस्सों से ₹67, ₹33 और ₹13 काट लिए जाएं, तो उनके पास 4 : 2: 20 के अनुपात में धन बचता है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6988",
+    "₹7188",
+    "₹7138",
+    "₹7018"
+   ],
+   "hi": [
+    "₹6988",
+    "₹7188",
+    "₹7138",
+    "₹7018"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Ratio shares after deduction",
+   "keyConcept": "Ratio division",
+   "en": "Remaining ₹10,166 in ratio 4:2:20 gives unit ₹391; C-B original difference = 18×391+(13-33) = ₹7,018.",
+   "hi": "शेष ₹10,166 अनुपात 4:2:20 में इकाई ₹391 देता है; C-B मूल अंतर = 18×391+(13-33) = ₹7,018।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 32,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "102 men have provisions for 30 weeks. They are joined by 68 men. How long (in weeks) will the provisions last?",
+   "hi": "102 आदमियों के पास 30 सप्ताह के लिए राशन है। उनके साथ 68 आदमी और जुड़ जाते हैं। यह राशन कितने समय (सप्ताह में) तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "22",
+    "16",
+    "20"
+   ],
+   "hi": [
+    "18",
+    "22",
+    "16",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Provisions",
+   "en": "170 men consume for 102×30÷170=18 weeks.",
+   "hi": "170 व्यक्ति 102×30÷170=18 सप्ताह तक खाएँगे।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 43,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of 20 hours to 7 days is equivalent to which of the following?",
+   "hi": "20 घंटे और 7 दिन का अनुपात निम्नलिखित में से किसके समतुल्य है?"
+  },
+  "options": {
+   "en": [
+    "20:7",
+    "4:43",
+    "2:47",
+    "5:42"
+   ],
+   "hi": [
+    "20:7",
+    "4:43",
+    "2:47",
+    "5:42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Convert units ratio",
+   "keyConcept": "Hours to days ratio",
+   "en": "20 hours : 168 hours = 5:42.",
+   "hi": "20 घंटे : 168 घंटे = 5:42 है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 45,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Shivam and Rupesh, are in the ratio 5: 8, respectively, and each of them saves ₹81,000 every month. If the ratio of their monthly expenditure is 1: 4, find the monthly income of Shivam (in ₹).",
+   "hi": "दो दोस्तों शिवम और रूपेश की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹81,000 बचाता है। यदि उनके मासिक व्यय का अनुपात 1 : 4 है, तो शिवम की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,02,250",
+    "1,00,250",
+    "1,01,250",
+    "1,41,750"
+   ],
+   "hi": [
+    "1,02,250",
+    "1,00,250",
+    "1,01,250",
+    "1,41,750"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Income expenditure equations",
+   "keyConcept": "Income and savings",
+   "en": "Incomes 5x,8x and expenditures ratio 1:4 with saving 81000 give x=20250, Shivam income ₹1,01,250.",
+   "hi": "आय 5x,8x, व्यय अनुपात 1:4 व बचत 81000 से x=20250, शिवम की आय ₹1,01,250 है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 32,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Mohan and David, are in the ratio 5: 8, respectively, and each of them saves ₹75,000 every month. If the ratio of their monthly expenditure is 1: 4, find the monthly income of Mohan(in ₹).",
+   "hi": "दो मित्रों, मोहन और डेविड की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹75,000 बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 4 है, तो मोहन की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "93,750",
+    "94,750",
+    "92,750",
+    "1,31,250"
+   ],
+   "hi": [
+    "93,750",
+    "94,750",
+    "92,750",
+    "1,31,250"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Income expenditure equations",
+   "keyConcept": "Income and savings",
+   "en": "Incomes 5x,8x, saving 75000, expenditure ratio1:4 give x=18750, Mohan income ₹93,750.",
+   "hi": "आय 5x,8x, बचत 75000, व्यय अनुपात 1:4 से x=18750, मोहन की आय ₹93,750 है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 42,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹10,415 is divided among P, Q, and R in such a way that if ₹62, ₹17, and ₹79 are deducted from their respective shares, they have money in the ratio 15:10:14. Find the difference between the original shares of Q and R.",
+   "hi": "₹10,415 को P, Q और R में इस प्रकार विभाजित किया जाता है कि यदि उनके संबंधित हिस्सों में से ₹62, ₹17 और ₹79 घटा दिए जाएं, तो उनके पास 15 : 10 : 14 के अनुपात में धन बचता है। Q और R के मूल हिस्सों का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹902",
+    "₹1,114",
+    "₹1,202",
+    "₹1,152"
+   ],
+   "hi": [
+    "₹902",
+    "₹1,114",
+    "₹1,202",
+    "₹1,152"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio shares deduction",
+   "keyConcept": "Ratio division",
+   "en": "Remaining ₹10,257 ratio15:10:14 unit₹263; R-Q original=(3682+79)-(2630+17)=₹1,114.",
+   "hi": "शेष ₹10,257 अनुपात15:10:14 इकाई₹263; R-Q मूल=(3682+79)-(2630+17)=₹1,114 है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 43,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The prices of each article of types P, Q, and R are ₹280, ₹180 and ₹100, respectively. Kishore buys articles of each type in the ratio 3: 4: 5 in ₹6,180. How many articles of type Q did he purchase?",
+   "hi": "P, Q और R प्रकार की प्रत्येक वस्तु के मूल्य क्रमशः ₹280, ₹180 और ₹100 हैं। एक किशोर प्रत्येक प्रकार की वस्तुएं 3 : 4: 5 के अनुपात में कुल ₹6,180 में खरीदता है। उसने Q प्रकार की कितनी वस्तुएं खरीदीं?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "18",
+    "12",
+    "9"
+   ],
+   "hi": [
+    "20",
+    "18",
+    "12",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Article ratio cost",
+   "keyConcept": "Articles purchase",
+   "en": "One set cost=3×280+4×180+5×100=2060; sets=6180÷2060=3, Q articles=12.",
+   "hi": "एक सेट लागत=3×280+4×180+5×100=2060; सेट=6180÷2060=3, Q वस्तुएँ=12 हैं।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 36,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The market prices of jowar to gram are in the ratio 1: 5, and a family consumes them in the ratio 4: 3 by quantity. Find the ratio of expenditure on jowar to that on gram.",
+   "hi": "ज्वार और चने का बाजार मूल्य 1 : 5 के अनुपात में है, और एक परिवार मात्रा के अनुसार उनका उपभोग 4 : 3 के अनुपात में करता है। ज्वार और चने पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6: 17",
+    "3: 11",
+    "4: 15",
+    "5: 16"
+   ],
+   "hi": [
+    "6 : 17",
+    "3 : 11",
+    "4 : 15",
+    "5 : 16"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Multiply price ratio by quantity ratio",
+   "keyConcept": "Expenditure = price × quantity",
+   "en": "Expenditure ratio = (1×4):(5×3) = 4:15.",
+   "hi": "व्यय का अनुपात = (1×4):(5×3) = 4:15 है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 42,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹8,516 is divided among A, B and C in such a way that if ₹88, ₹31 and ₹90 are deducted from their respective shares, they have money in the ratio 18:17:4. Find the difference between B’s and C’s original shares.",
+   "hi": "₹8,516 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹88, ₹31 और ₹90 काट लिए जाएँ, तो उनके पास 18:17:4 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,719",
+    "₹2,619",
+    "₹2,919",
+    "₹2,710"
+   ],
+   "hi": [
+    "₹2,719",
+    "₹2,619",
+    "₹2,919",
+    "₹2,710"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Reduce to ratio parts",
+   "keyConcept": "Subtract deductions, then divide by ratio sum",
+   "en": "Remaining 8516−209=8307 over 39 parts gives ₹213/part; B−C originally = 13×213+31−90 = ₹2,710.",
+   "hi": "शेष 8516−209=8307 को 39 भागों में बाँटने पर ₹213/भाग मिलता है; B−C मूलतः = 13×213+31−90 = ₹2,710।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 43,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1209 men has provisions for 20 days. How long (in days) will the provisions last if the garrison is increased by 403 men?",
+   "hi": "1209 सैनिकों की एक टुकड़ी के पास 20 दिनों के लिए रसद सामग्री है। यदि टुकड़ी में 403 सैनिक और बढ़ा दिए जाएं, तो रसद सामग्री कितने समय (दिन में) तक चलेगी?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "10",
+    "35",
+    "25"
+   ],
+   "hi": [
+    "15",
+    "10",
+    "35",
+    "25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Men × days = constant provisions",
+   "en": "Days = 1209×20/(1209+403) = 24180/1612 = 15 days.",
+   "hi": "दिन = 1209×20/(1209+403) = 24180/1612 = 15 दिन।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 28,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹1,964 is divided among Ashish, Lalita and Pranav in such a way that if ₹50, ₹17 and ₹10 are deducted from their respective shares, they have money in the ratio 20:4:13. Find Lalita’s share.",
+   "hi": "₹1,964 को आशीष, ललिता और प्रणव के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्सों से क्रमशः ₹50, ₹17 और ₹10 काट लिए जाएँ, तो उनके पास 20:4:13 के अनुपात में धनराशि बचती है। ललिता का हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹154",
+    "₹304",
+    "₹354",
+    "₹221"
+   ],
+   "hi": [
+    "₹154",
+    "₹304",
+    "₹354",
+    "₹221"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Reduce to ratio parts",
+   "keyConcept": "Remaining sum divided by 37 parts",
+   "en": "Remaining 1964−77=1887, one part=51, Lalita=4×51+17=₹221.",
+   "hi": "शेष 1964−77=1887, एक भाग=51, ललिता=4×51+17=₹221।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 30,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 4 pages. How many pages will he type in 90 minutes?",
+   "hi": "एक टाइपिस्ट को 4 पृष्ठ टाइप करने में 40 मिनट लगते हैं। वह 90 मिनट में कितने पृष्ठ टाइप करेगा?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "11",
+    "8",
+    "10"
+   ],
+   "hi": [
+    "9",
+    "11",
+    "8",
+    "10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Pages ∝ time",
+   "en": "Pages in 90 min =4×90/40=9.",
+   "hi": "90 मिनट में पृष्ठ =4×90/40=9।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 28,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportional to P, 25 and 8 is 4, then find the value of P.",
+   "hi": "यदि P, 25 और 8 का चतुर्थानुपाती 4 है, तो P का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52",
+    "50",
+    "48",
+    "49"
+   ],
+   "hi": [
+    "52",
+    "50",
+    "48",
+    "49"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fourth proportional definition",
+   "keyConcept": "P:25::8:4, so P/25=8/4",
+   "en": "P=25×2=50.",
+   "hi": "P=25×2=50 है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 32,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Rakesh and Shivam, are in the ratio 5: 9, respectively, and each of them saves ₹39,000 every month. If the ratio of their monthly expenditure is 1: 3, find the monthly income of Rakesh(in ₹).",
+   "hi": "दो मित्रों राकेश और शिवम की मासिक आय क्रमशः 5 : 9 के अनुपात में है और उनमें से प्रत्येक हर माह ₹39,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 3 है, तो राकेश की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "64,000",
+    "66,000",
+    "65,000",
+    "91,000"
+   ],
+   "hi": [
+    "64,000",
+    "66,000",
+    "65,000",
+    "91,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Set up income/expenditure equations",
+   "keyConcept": "(5x−39000)/(9x−39000)=1/3",
+   "en": "Solving gives x=13,000, so Rakesh's income=5x=₹65,000.",
+   "hi": "हल करने पर x=13,000 मिलता है, इसलिए राकेश की आय=5x=₹65,000।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 30,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 64 and Z is 4, then what is the value of Z?",
+   "hi": "यदि 64 और Z का तृतीयानुपाती 4 है, तो Z का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "17",
+    "14",
+    "16"
+   ],
+   "hi": [
+    "18",
+    "17",
+    "14",
+    "16"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Third proportional definition",
+   "keyConcept": "64:Z::Z:4, so Z²=256",
+   "en": "Z=16 (positive value).",
+   "hi": "Z=16 (धनात्मक मान)।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 38,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends David and Ashish, are in the ratio 5: 8, respectively, and each of them saves ₹81,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of David (in ₹).",
+   "hi": "दो दोस्तों डेविड और आशीष की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹81,000 बचाता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो डेविड की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2,83,500",
+    "2,03,500",
+    "2,01,500",
+    "2,02,500"
+   ],
+   "hi": [
+    "2,83,500",
+    "2,03,500",
+    "2,01,500",
+    "2,02,500"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Income/expenditure equations",
+   "keyConcept": "(5x−81000)/(8x−81000)=1/2",
+   "en": "x=40,500, David's income=5x=₹2,02,500.",
+   "hi": "x=40,500, डेविड की आय=5x=₹2,02,500।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 41,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹4,445 is divided among A, B and C in such a way that if ₹65, ₹39 and ₹77 are deducted from their respective shares, they have money in the ratio 18:3:20. Find the difference between B’s and C’s original shares.",
+   "hi": "₹4,445 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹65, ₹39 और ₹77 काट लिए जाएँ, तो उनके पास 18:3:20 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,868",
+    "₹1,918",
+    "₹1,718",
+    "₹1,806"
+   ],
+   "hi": [
+    "₹1,868",
+    "₹1,918",
+    "₹1,718",
+    "₹1,806"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Reduce to ratio parts",
+   "keyConcept": "Remaining 4264 over 41 parts =104/part",
+   "en": "C−B originally=17×104+77−39=₹1,806 difference.",
+   "hi": "C−B मूलतः=17×104+77−39=₹1,806 अंतर है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 34,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Mukund and Sachin are in the ratio 5: 9 respectively and each of them saves ₹45,000 every month. If the ratio of their monthly expenditure is 1: 3, then find the monthly income of Mukund (in ₹).",
+   "hi": "दो दोस्त मुकुंद और सचिन की मासिक आय का अनुपात क्रमशः 5 : 9 है और उनमें से प्रत्येक हर माह ₹45,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 3 है, तो मुकुंद की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "74,000",
+    "75,000",
+    "1,05,000",
+    "76,000"
+   ],
+   "hi": [
+    "74,000",
+    "75,000",
+    "1,05,000",
+    "76,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Income minus expenditure = saving",
+   "keyConcept": "Ratio with equal savings",
+   "en": "Let incomes 5x, 9x; (5x−45000)/(9x−45000) = 1/3 gives x = 15000, so Mukund = 5x = ₹75,000.",
+   "hi": "आय 5x, 9x मानें; (5x−45000)/(9x−45000) = 1/3 से x = 15000, अतः मुकुंद की आय = 5x = ₹75,000।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 37,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹5,575 is divided among X, Y and Z in such a way that if ₹85, ₹65 and ₹61 is deducted from their respective shares, they have money in the ratio 5:11:20. Find the difference between the original shares of Y and Z.",
+   "hi": "₹5,575 को X, Y और Z के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹85, ₹65 और ₹61 काट लिए जाएं, तो उनके पास 5:11:20 के अनुपात में धनराशि बचती है। Y और Z के मूल हिस्सों बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,191",
+    "₹1,241",
+    "₹1,337",
+    "₹1,491"
+   ],
+   "hi": [
+    "₹1,191",
+    "₹1,241",
+    "₹1,337",
+    "₹1,491"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Deduct then use ratio",
+   "keyConcept": "Ratio division",
+   "en": "5364 in ratio 5:11:20 gives unit 149; Y = 1639+65 = 1704, Z = 2980+61 = 3041, difference ₹1,337.",
+   "hi": "5364 को 5:11:20 में बाँटने पर इकाई 149; Y = 1639+65 = 1704, Z = 2980+61 = 3041, अंतर ₹1,337।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 40,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Find the ratio between the fourth proportional of 4, 8 and 19 to the mean proportional of 9 and 4.",
+   "hi": "4, 8 और 19 के चतुर्थानुपाती तथा 9 और 4 के माध्यानुपाती के बीच का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22: 7",
+    "19: 3",
+    "19: 4",
+    "16: 9"
+   ],
+   "hi": [
+    "22 : 7",
+    "19 : 3",
+    "19 : 4",
+    "16 : 9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fourth and mean proportional",
+   "keyConcept": "Proportional",
+   "en": "Fourth proportional = 8×19/4 = 38; mean proportional = √(9×4) = 6; ratio 38:6 = 19:3.",
+   "hi": "चतुर्थानुपाती = 8×19/4 = 38; मध्यानुपाती = √(9×4) = 6; अनुपात 38:6 = 19:3।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 41,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A camp has provisions for 20 pupils for 12 days. In how many days will the same provisions be used up, if the strength of the camp is increased to 80 pupils?",
+   "hi": "एक शिविर में 20 विद्यार्थियों के लिए 12 दिनों का भोजन उपलब्ध है। यदि शिविर में विद्यार्थियों की संख्या बढ़ाकर 80 कर दी जाए, तो उतना ही भोजन कितने दिनों के लिए पर्याप्त होगा?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "4",
+    "6",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "4",
+    "6",
+    "3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Men and provisions",
+   "en": "20×12 = 80×days, so days = 240/80 = 3.",
+   "hi": "20×12 = 80×दिन, अतः दिन = 240/80 = 3।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 32,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 4 lines of a print, in a column of a book, contain 63 words, how many words will a column of 52 lines contain?",
+   "hi": "यदि किसी पुस्तक में छपी 4 पंक्तियों वाले एक कॉलम 63 शब्द हैं, तो 52 पंक्तियों वाले एक कॉलम में कितने शब्द होंगे?"
+  },
+  "options": {
+   "en": [
+    "819",
+    "815",
+    "829",
+    "823"
+   ],
+   "hi": [
+    "819",
+    "815",
+    "829",
+    "823"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Proportion",
+   "en": "Words per line = 63/4; for 52 lines: 63 × 13 = 819 words.",
+   "hi": "प्रति पंक्ति शब्द = 63/4; 52 पंक्तियों में 63 × 13 = 819 शब्द।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 34,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Rupesh and Manjit, are in the ratio 5: 9, respectively, and each of them saves ₹36,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of Rupesh (in ₹).",
+   "hi": "दो मित्रों रूपेश और मंजीत की मासिक आय क्रमशः 5 : 9 के अनुपात में है और उनमें से प्रत्येक हर माह ₹36,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो रूपेश की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,79,000",
+    "1,81,000",
+    "2,52,000",
+    "1,80,000"
+   ],
+   "hi": [
+    "1,79,000",
+    "1,81,000",
+    "2,52,000",
+    "1,80,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Income minus saving ratio",
+   "keyConcept": "Ratio with equal savings",
+   "en": "(5x−36000)/(9x−36000) = 2/4 gives x = 36000; Rupesh = 5x = ₹1,80,000.",
+   "hi": "(5x−36000)/(9x−36000) = 2/4 से x = 36000; रुपेश की आय = 5x = ₹1,80,000।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 48,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 649 bananas were distributed among three monkeys in the ratio $\\frac{1}{2}:\\frac{1}{6}:\\frac{1}{4}$, how many bananas did the first monkey get?",
+   "hi": "यदि 649 केले तीन बंदरों में $\\frac{1}{2}:\\frac{1}{6}:\\frac{1}{4}$ के अनुपात में बाँटे गए, तो पहले बंदर को कितने केले मिले?"
+  },
+  "options": {
+   "en": [
+    "324",
+    "374",
+    "354",
+    "344"
+   ],
+   "hi": [
+    "324",
+    "374",
+    "354",
+    "344"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simplify ratio, share",
+   "keyConcept": "Ratio division",
+   "en": "Ratio = 6:2:3 (sum 11); first = 649×6/11 = 354 bananas.",
+   "hi": "अनुपात = 6:2:3 (योग 11); पहला = 649×6/11 = 354 केले।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 37,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹6,129 is divided among P, Q and R in such a way that if ₹71, ₹38 and ₹20 is deducted from their respective shares, they have money in the ratio 14:3:8. Find the difference between the original shares of Q and R.",
+   "hi": "₹6,129 को P, Q और R के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹71, ₹38 और ₹20 काट लिए जाएं, तो उनके पास 14:3:8 के अनुपात में धनराशि बचती है। Q और R के मूल हिस्सों के मध्य अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,150",
+    "₹1,050",
+    "₹1,100",
+    "₹1,182"
+   ],
+   "hi": [
+    "₹1,150",
+    "₹1,050",
+    "₹1,100",
+    "₹1,182"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Deduct then use ratio",
+   "keyConcept": "Ratio division",
+   "en": "6000 in ratio 14:3:8 gives unit 240; Q = 758, R = 1940, difference ₹1,182.",
+   "hi": "6000 को 14:3:8 में बाँटने पर इकाई 240; Q = 758, R = 1940, अंतर ₹1,182।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 40,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Rupesh and Manjit, are in the ratio 5: 8, respectively, and each of them saves ₹84,000 every month. If the ratio of their monthly expenditure is 1: 3, find the monthly income of Rupesh (in ₹).",
+   "hi": "दो दोस्तों रूपेश और मंजीत की मासिक आय क्रमशः 5:8 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹84,000 बचाता है। यदि उनके मासिक व्यय का अनुपात 1:3 है, तो रूपेशकी मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,68,000",
+    "1,20,000",
+    "1,21,000",
+    "1,19,000"
+   ],
+   "hi": [
+    "1,68,000",
+    "1,20,000",
+    "1,21,000",
+    "1,19,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Income minus saving ratio",
+   "keyConcept": "Ratio with equal savings",
+   "en": "(5x−84000)/(8x−84000) = 1/3 gives x = 24000; Rupesh = 5x = ₹1,20,000.",
+   "hi": "(5x−84000)/(8x−84000) = 1/3 से x = 24000; रुपेश = 5x = ₹1,20,000।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 26,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The prices of articles P, Q and R are ₹280, ₹180 and ₹100, respectively. Subrata buys these articles in the ratio 3: 4: 5, spending a total of ₹26,780. How many articles of type Q did he buy?",
+   "hi": "वस्तुओं P, Q और R के मूल्य क्रमशः ₹280, ₹180 और ₹100 हैं। सुब्रत इन वस्तुओं को 3 : 4: 5 के अनुपात में खरीदता है जिसके लिए वह कुल ₹26,780 खर्च करता है। उसने Q प्रकार की कितनी वस्तुएं खरीदीं?"
+  },
+  "options": {
+   "en": [
+    "40",
+    "84",
+    "52",
+    "76"
+   ],
+   "hi": [
+    "40",
+    "84",
+    "52",
+    "76"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Cost per ratio set",
+   "keyConcept": "Ratio and cost",
+   "en": "One set costs 3×280+4×180+5×100 = 2060; sets = 26780/2060 = 13, Q articles = 52.",
+   "hi": "एक सेट का मूल्य 3×280+4×180+5×100 = 2060; सेट = 26780/2060 = 13, Q वस्तुएँ = 52।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 37,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The salaries of X, Y and Z are in the ratio 4:18:21. If the increments of 90%, 90% and 40% are allowed, respectively, in their salaries, then what will be the new ratio of their salaries?",
+   "hi": "X, Y और Z के वेतनों का अनुपात 4:18:21 है। यदि उनके वेतनों में क्रमशः 90%, 90% और 40% की वृद्धि की जाती है, तो उनके वेतनों का नया अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "41:173:154",
+    "36:172:149",
+    "38:171:147",
+    "35:172:153"
+   ],
+   "hi": [
+    "41:173:154",
+    "36:172:149",
+    "38:171:147",
+    "35:172:153"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply increments to ratio",
+   "keyConcept": "Salary ratio",
+   "en": "New salaries proportional to 7.6 : 34.2 : 29.4 = 38 : 171 : 147.",
+   "hi": "नए वेतन 7.6 : 34.2 : 29.4 = 38 : 171 : 147 के अनुपात में हैं।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 26,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "In a bag containing red, green and pink tokens, the ratio of red to green tokens was 15: 19 while the ratio of pink to red tokens was 17: 2. What was the ratio of green to pink tokens?",
+   "hi": "लाल, हरे और गुलाबी टोकन वाले एक बैग में, लाल और हरे टोकन का अनुपात 15 : 19 था, जबकि गुलाबी और लाल टोकन का अनुपात 17 : 2 था। हरे और गुलाबी टोकन का अनुपात कितना था?"
+  },
+  "options": {
+   "en": [
+    "41:260",
+    "39:259",
+    "37:257",
+    "38:255"
+   ],
+   "hi": [
+    "41:260",
+    "39:259",
+    "37:257",
+    "38:255"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine ratios via red tokens",
+   "keyConcept": "Combined ratio",
+   "en": "Red:Green = 15:19 and Pink:Red = 17:2 = 127.5:15. So Green:Pink = 19:127.5 = 38:255 (D).",
+   "hi": "लाल:हरा = 15:19 और गुलाबी:लाल = 17:2 = 127.5:15। अतः हरा:गुलाबी = 19:127.5 = 38:255 (D)।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 46,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A typist takes 40 minutes to type 2 pages. How many pages will he type in 80 minutes?",
+   "hi": "एक टाइपिस्ट को 2 पृष्ठ टाइप करने में 40 मिनट लगते हैं। वह 80 मिनट में कितने पृष्ठ टाइप करेगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Direct proportion",
+   "en": "40 min → 2 pages, so in double time 80 min he types 4 pages (C).",
+   "hi": "40 मिनट → 2 पृष्ठ, अतः दोगुने समय 80 मिनट में 4 पृष्ठ टाइप करेगा (C)।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 33,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Chetan and Vipul are in the ratio 5: 9 respectively and each of them saves ₹45,000 every month. If the ratio of their monthly expenditure is 2: 4, then find the monthly income of Chetan (in ₹).",
+   "hi": "दो दोस्त चेतन और विपुल की मासिक आय का अनुपात क्रमशः 5 : 9 है और उनमें से प्रत्येक हर माह ₹45,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो चेतन की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2,26,000",
+    "3,15,000",
+    "2,24,000",
+    "2,25,000"
+   ],
+   "hi": [
+    "2,26,000",
+    "3,15,000",
+    "2,24,000",
+    "2,25,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Set up income-expenditure equations",
+   "keyConcept": "Income and expenditure ratio",
+   "en": "Incomes 5x, 9x; expenditures 2y, 4y; savings 45,000 each: 5x−2y=45000 and 9x−4y=45000 ⇒ x=45,000. Chetan = 5x = ₹2,25,000 (D).",
+   "hi": "आय 5x, 9x; व्यय 2y, 4y; बचत प्रत्येक 45,000: 5x−2y=45000 और 9x−4y=45000 ⇒ x=45,000। चेतन = 5x = ₹2,25,000 (D)।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 43,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹1,386 is divided among Vinod, Kajal, and Arpit in such a way that if ₹7, ₹41, and ₹12 be deducted from their respective shares, they have money in the ratio 4: 10: 12. Find the actual share of Kajal.",
+   "hi": "विनोद, काजल और अर्पित के बीच ₹1,386 इस प्रकार विभाजित किए जाते हैं कि यदि उनके हिस्से से क्रमशः ₹7, ₹41 और ₹12 काट लिए जाएं, तो उनके पास 4 : 10 : 12 के अनुपात में धनराशि बचती है। काजल का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹610",
+    "₹551",
+    "₹460",
+    "₹410"
+   ],
+   "hi": [
+    "₹610",
+    "₹551",
+    "₹460",
+    "₹410"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Deduct then share in ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions total = 1386−(7+41+12) = 1326 in ratio 4:10:12 (26 parts). Kajal's reduced share = 1326×10/26 = 510; actual = 510+41 = ₹551 (B).",
+   "hi": "कटौती के बाद कुल = 1386−(7+41+12) = 1326, अनुपात 4:10:12 (26 भाग)। काजल का घटा हिस्सा = 1326×10/26 = 510; वास्तविक = 510+41 = ₹551 (B)।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 33,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Manjit and Keshav are in the ratio 5: 9 respectively and each of them saves ₹48,000 every month. If the ratio of their monthly expenditure is 1: 3, then find the monthly income of Manjit (in ₹).",
+   "hi": "दो दोस्तों मंजीत और केशव की मासिक आय का अनुपात क्रमशः 5 : 9 है और उनमें से प्रत्येक हर माह ₹48,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 3 है, तो मंजीत की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "80,000",
+    "1,12,000",
+    "79,000",
+    "81,000"
+   ],
+   "hi": [
+    "80,000",
+    "1,12,000",
+    "79,000",
+    "81,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Set up income-expenditure equations",
+   "keyConcept": "Income and expenditure ratio",
+   "en": "Incomes 5x, 9x; expenditures y, 3y; savings 48,000: 5x−y=48000, 9x−3y=48000 ⇒ x=16,000. Manjit = 5x = ₹80,000 (A).",
+   "hi": "आय 5x, 9x; व्यय y, 3y; बचत 48,000: 5x−y=48000, 9x−3y=48000 ⇒ x=16,000। मंजीत = 5x = ₹80,000 (A)।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 40,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportion to 17, X and 7 is 91, then find the value of X.",
+   "hi": "यदि 17, X और 7 का चतुर्थानुपाती 91 है, तो X का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "218",
+    "222",
+    "221",
+    "219"
+   ],
+   "hi": [
+    "218",
+    "222",
+    "221",
+    "219"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Fourth proportion relation",
+   "keyConcept": "Proportion",
+   "en": "17/X = 7/91 ⇒ X = 17×13 = 221 (C).",
+   "hi": "17/X = 7/91 ⇒ X = 17×13 = 221 (C)।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 45,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹8,413 is divided among S, B, and C in such a way that if ₹32, ₹60, and ₹71 are deducted from their respective shares, they have money in the ratio 5:11:14. Find the difference between the actual shares of B and C.",
+   "hi": "₹8,413 को S, B और C में इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से में से क्रमशः ₹32, ₹60 और ₹71 घटा दिए जाएं, तो उनके पास 5 : 11 : 14 के अनुपात में धन बचता है। B और C के वास्तविक हिस्से का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹775",
+    "₹836",
+    "₹925",
+    "₹675"
+   ],
+   "hi": [
+    "₹775",
+    "₹836",
+    "₹925",
+    "₹675"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Deduct then share in ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions: 8413−163 = 8250 in ratio 5:11:14 (30 parts, 275 each). B = 3025+60, C = 3850+71; difference = ₹836 (B).",
+   "hi": "कटौती के बाद: 8413−163 = 8250, अनुपात 5:11:14 (30 भाग, प्रत्येक 275)। B = 3025+60, C = 3850+71; अंतर = ₹836 (B)।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 33,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportional to P, 15 and 20 is 1, then find the value of P.",
+   "hi": "यदि P, 15 और 20 का चतुर्थानुपाती 1 है, तो P का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "302",
+    "300",
+    "297",
+    "298"
+   ],
+   "hi": [
+    "302",
+    "300",
+    "297",
+    "298"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fourth proportion relation",
+   "keyConcept": "Proportion",
+   "en": "P/15 = 20/1 ⇒ P = 300 (B).",
+   "hi": "P/15 = 20/1 ⇒ P = 300 (B)।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 34,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "102 men have provisions for 30 weeks. They are joined by 78 men. How long (in weeks) will the provisions last?",
+   "hi": "102 आदमियों के पास 30 सप्ताह के लिए राशन है। उनके साथ 78 आदमी और शामिल हो जाते हैं। यह राशन कितने समय (सप्ताह में) चलेगा?"
+  },
+  "options": {
+   "en": [
+    "17",
+    "15",
+    "21",
+    "19"
+   ],
+   "hi": [
+    "17",
+    "15",
+    "21",
+    "19"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Inverse proportion men-weeks",
+   "keyConcept": "Provisions problem",
+   "en": "Total provisions = 102×30 man-weeks; men now 180. Duration = 3060/180 = 17 weeks (A).",
+   "hi": "कुल प्रावधान = 102×30 व्यक्ति-सप्ताह; अब व्यक्ति 180। अवधि = 3060/180 = 17 सप्ताह (A)।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 41,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹10,511 is divided among X, Y, and Z in such a way that if ₹87, ₹42, and ₹12 be deducted from their respective shares, they have money in the ratio 6: 16: 12. Find the difference between the Y’s and Z’s original shares.",
+   "hi": "₹10,511 को X, Y और Z के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹87, ₹42 और ₹12 काट लिए जाएं, तो उनके पास 6 : 16 : 12 के अनुपात में धनराशि बचती है। Y और Z के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,320",
+    "₹1,120",
+    "₹1,370",
+    "₹1,250"
+   ],
+   "hi": [
+    "₹1,320",
+    "₹1,120",
+    "₹1,370",
+    "₹1,250"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Deduct then share in ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions: 10511−141 = 10370 in ratio 6:16:12 (34 parts, 305 each). Y = 4880+42, Z = 3660+12; difference = ₹1,250 (D).",
+   "hi": "कटौती के बाद: 10511−141 = 10370, अनुपात 6:16:12 (34 भाग, प्रत्येक 305)। Y = 4880+42, Z = 3660+12; अंतर = ₹1,250 (D)।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 34,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The fourth proportion to 24, 3 and 16 is the same as the third proportion to A and 20. What is the value of A?",
+   "hi": "24, 3 और 16 का चतुर्थानुपाती, A और 20 के तृतीयानुपाती के बराबर है। A का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "199",
+    "202",
+    "201"
+   ],
+   "hi": [
+    "200",
+    "199",
+    "202",
+    "201"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fourth and third proportion",
+   "keyConcept": "Proportion",
+   "en": "Fourth proportion to 24,3,16: 24/3=16/x ⇒ x=2. Third proportion to A,20 equals 2: A/20=20/2 ⇒ A=200 (A).",
+   "hi": "24,3,16 का चतुर्थानुपाती: 24/3=16/x ⇒ x=2। A,20 का तृतीयानुपाती 2 के बराबर: A/20=20/2 ⇒ A=200 (A)।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 41,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹2,037 is divided among Vikas, Tina, and Sumit in such a way that if ₹23, ₹42, and ₹52 are deducted from their respective shares, they have money in the ratio 14:19:15. Find the actual share of Tina.",
+   "hi": "₹2,037 को विकास, टीना और सुमित के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से ₹23, ₹42 और ₹52 की कटौती कर ली जाए, तो उनके पास 14 : 19 : 15 के अनुपात में धनराशि बचती है। टीना का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹660",
+    "₹910",
+    "₹802",
+    "₹610"
+   ],
+   "hi": [
+    "₹660",
+    "₹910",
+    "₹802",
+    "₹610"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Deduct then share in ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions: 2037−117 = 1920 in ratio 14:19:15 (48 parts, 40 each). Tina = 760+42 = ₹802 (C).",
+   "hi": "कटौती के बाद: 2037−117 = 1920, अनुपात 14:19:15 (48 भाग, प्रत्येक 40)। टीना = 760+42 = ₹802 (C)।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 26,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional to 50 and Z is 18, then what is the value of Z?",
+   "hi": "यदि 50 और Z का तृतीयानुपाती 18 है, तो Z का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "30",
+    "27",
+    "31"
+   ],
+   "hi": [
+    "28",
+    "30",
+    "27",
+    "31"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional",
+   "keyConcept": "50:Z=Z:18 → Z²=900 → Z=30",
+   "en": "Z² = 50×18 = 900, so Z = 30.",
+   "hi": "Z² = 50×18 = 900, अतः Z = 30।"
+  }
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 39,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹5,177 is divided among A, B and C in such a way that if ₹72, ₹21 and ₹24 be deducted from their respective shares, they have money in the ratio 3: 13: 7. Find the difference between the original shares of B and C.",
+   "hi": "₹5,177 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके क्रमशः हिस्सों से ₹72, ₹21 और ₹24 काट लिए जाएँ तो उनके पास 3 : 13 : 7 के अनुपात में रुपये होंगे। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,420",
+    "₹1,317",
+    "₹1,220",
+    "₹1,470"
+   ],
+   "hi": [
+    "₹1,420",
+    "₹1,317",
+    "₹1,220",
+    "₹1,470"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ratio shares",
+   "keyConcept": "Unit 220; B-C=6×220-3=1317",
+   "en": "After deductions unit is ₹220; original B-C difference is ₹1,317.",
+   "hi": "कटौती के बाद इकाई ₹220 है; मूल B-C अंतर ₹1,317 है।"
+  }
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 42,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportional to P, 22 and 8 is 11, then find the value of P.",
+   "hi": "यदि P, 22 और 8 का चतुर्थानुपाती 11 है, तो P का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19",
+    "15",
+    "13",
+    "16"
+   ],
+   "hi": [
+    "19",
+    "15",
+    "13",
+    "16"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fourth proportional",
+   "keyConcept": "P:22=8:11 → P=16",
+   "en": "P = 22×8/11 = 16.",
+   "hi": "P = 22×8/11 = 16।"
+  }
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 38,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The amount ₹1,404 is divided among Neeraj, Vidya, and Mohan in such a way that if ₹47, ₹26, and ₹29 be deducted from their respective shares, they have money in the ratio 10: 14: 18. Find the actual share of Vidya.",
+   "hi": "₹1,404 की राशि को नीरज, विद्या और मोहन के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमश: ₹47, ₹26 और ₹29 घटा दिए जाएं, तो उनके पास 10 : 14 : 18 के अनुपात में धन बचता है। विद्या का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹534",
+    "₹384",
+    "₹460",
+    "₹284"
+   ],
+   "hi": [
+    "₹534",
+    "₹384",
+    "₹460",
+    "₹284"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio shares",
+   "keyConcept": "Unit 31; Vidya=14×31+26=460",
+   "en": "Vidya's actual share is ₹460.",
+   "hi": "विद्या का वास्तविक हिस्सा ₹460 है।"
+  }
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 43,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹8,200 is divided among A, B and C in such a way that if ₹19, ₹9 and ₹13 are deducted from their respective shares, they have money in the ratio 12:19:10. Find the difference between B’s and C’s original shares.",
+   "hi": "₹8,200 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्सों से क्रमशः ₹19, ₹9 और ₹13 काट लिए जाएँ, तो उनके पास 12:19:10 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,841",
+    "₹1,787",
+    "₹1,691",
+    "₹1,641"
+   ],
+   "hi": [
+    "₹1,841",
+    "₹1,787",
+    "₹1,691",
+    "₹1,641"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ratio shares",
+   "keyConcept": "Unit 199; B-C=9×199-4=1787",
+   "en": "Original B-C difference is ₹1,787.",
+   "hi": "मूल B-C अंतर ₹1,787 है।"
+  }
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 37,
+  "setNo": 71,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Chetan and Vipul, are in the ratio 5: 9, respectively, and each of them saves ₹51,000 every month. If the ratio of their monthly expenditure is 1: 3, find the monthly income of Chetan(in ₹).",
+   "hi": "दो दोस्तों चेतन और विपुल की मासिक आय क्रमशः 5:9 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹51,000 बचाता है। यदि उनके मासिक व्यय का अनुपात 1:3 है, तो चेतन की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,19,000",
+    "84,000",
+    "85,000",
+    "86,000"
+   ],
+   "hi": [
+    "1,19,000",
+    "84,000",
+    "85,000",
+    "86,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Income-expenditure-saving equations",
+   "keyConcept": "Expenditure ratio 1:3 with equal saving",
+   "en": "Solving (5x-51000)/(9x-51000)=1/3 gives x=17000, so Chetan's income is Rs 85,000.",
+   "hi": "समीकरण हल करने पर x=17000, चेतन की आय = ₹85,000।"
+  }
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 26,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportional to 8, X and 15 is 135, then find the value of X.",
+   "hi": "यदि 8, X और 15 का चतुर्थानुपाती 135 है, तो X का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "71",
+    "73",
+    "74",
+    "72"
+   ],
+   "hi": [
+    "71",
+    "73",
+    "74",
+    "72"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Fourth proportional",
+   "keyConcept": "8:X :: 15:135",
+   "en": "X = 8x135/15 = 72.",
+   "hi": "X = 8x135/15 = 72।"
+  }
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 44,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A camp has provisions for 20 pupils for 13 days. In how many days will the same provisions be used up, if the strength of the camp is increased to 65 pupils?",
+   "hi": "एक शिविर में 20 विद्यार्थियों के लिए 13 दिनों का भोजन उपलब्ध है। यदि शिविर में विद्यार्थियों की संख्या बढ़ाकर 65 कर दी जाए, तो उतना ही भोजन कितने दिनों के लिए पर्याप्त होगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "7",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "7",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Inverse proportion provisions",
+   "keyConcept": "Days = 20x13/65",
+   "en": "Provisions last 4 days for 65 pupils.",
+   "hi": "65 छात्रों के लिए प्रावधान 4 दिन चलेगा।"
+  }
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 32,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The market prices of jowar and gram are in the ratio 1: 3, and a family consumes them in the ratio 5: 11 by quantity. Find the ratio of expenditure on jowar to that on gram.",
+   "hi": "ज्वार और चने का बाजार मूल्य 1 : 3 के अनुपात में है, और एक परिवार मात्रा के अनुसार इनका उपभोग 5 : 11 के अनुपात में करता है। ज्वार और चने पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9: 35",
+    "5: 33",
+    "6: 34",
+    "7: 34"
+   ],
+   "hi": [
+    "9 : 35",
+    "5 : 33",
+    "6 : 34",
+    "7 : 34"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Expenditure ratio",
+   "keyConcept": "Price x quantity: 1x5 : 3x11",
+   "en": "Expenditure ratio is 5:33.",
+   "hi": "व्यय अनुपात 5:33 है।"
+  }
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 40,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The salaries of X, Y and Z are in the ratio 18:5:10. If the increments of 45%, 86% and 89% are allowed, respectively, in their salaries, then what will be new ratio of their salaries?",
+   "hi": "X, Y और Z के वेतनों का अनुपात 18:5:10 है। यदि उनके वेतनों में क्रमशः 45%, 86% और 89% की वृद्धि की जाती है, तो उनके वेतनों का नया अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "85:38:67",
+    "90:34:66",
+    "89:37:64",
+    "87:31:63"
+   ],
+   "hi": [
+    "85:38:67",
+    "90:34:66",
+    "89:37:64",
+    "87:31:63"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Salary increments ratio",
+   "keyConcept": "26.1 : 9.3 : 18.9",
+   "en": "Dividing by 0.3 gives 87:31:63.",
+   "hi": "नया अनुपात 87:31:63 है।"
+  }
+ },
+ {
+  "id": 130,
+  "shiftQuestionNo": 31,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹7,085 is divided among X, Y and Z in such a way that if ₹92, ₹9 and ₹48 are deducted from their respective shares, they have money in the ratio 3:15:16. Find the difference between Y’s and Z’s original shares.",
+   "hi": "₹7,085 को X, Y और Z के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹92, ₹9 और ₹48 काट लिए जाएँ, तो उनके पास 3:15:16 के अनुपात में धनराशि बचती है। Y और Z के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹254",
+    "₹104",
+    "₹243",
+    "₹54"
+   ],
+   "hi": [
+    "₹254",
+    "₹104",
+    "₹243",
+    "₹54"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Share ratio after deductions",
+   "keyConcept": "Unit Rs204; Y-Z original diff",
+   "en": "Y original 3069, Z 3312, difference Rs243.",
+   "hi": "Y व Z के मूल हिस्सों का अंतर ₹243 है।"
+  }
+ },
+ {
+  "id": 131,
+  "shiftQuestionNo": 37,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 50 litres of a mixture of milk and water contains 12% of water. How much water should be added to make the water 20% in the new mixture?",
+   "hi": "यदि दूध और पानी के 50 लीटर मिश्रण में 12% पानी है, तो नए मिश्रण में पानी की मात्रा 20% करने के लिए कितना पानी मिलाया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "5 litres",
+    "3 litres",
+    "2 litres",
+    "6 litres"
+   ],
+   "hi": [
+    "5 लीटर",
+    "3 लीटर",
+    "2 लीटर",
+    "6 लीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Mixture water percentage",
+   "keyConcept": "Milk44L stays80% of new mixture",
+   "en": "New total55L, add5L water.",
+   "hi": "5 लीटर जल मिलाना होगा।"
+  }
+ },
+ {
+  "id": 132,
+  "shiftQuestionNo": 41,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The average price of three items of furniture is ₹16,650. If their prices are in the ratio 3: 5: 7, the price of the costliest item (in ₹) is:",
+   "hi": "फर्नीचर की तीन वस्तुओं का औसत मूल्य ₹16,650 है। यदि उनकी कीमतें 3 : 5: 7 के अनुपात में हैं, तो सबसे महंगी वस्तु का मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7,770",
+    "9,990",
+    "23,310",
+    "5,550"
+   ],
+   "hi": [
+    "7,770",
+    "9,990",
+    "23,310",
+    "5,550"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Price ratio average",
+   "keyConcept": "Total49950, ratio total15 parts",
+   "en": "Costliest 7 parts = Rs23,310.",
+   "hi": "सबसे महँगी वस्तु ₹23,310 की है।"
+  }
+ },
+ {
+  "id": 133,
+  "shiftQuestionNo": 43,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Mohan and David, are in the ratio 5: 9, respectively, and each of them saves ₹48,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of Mohan(in ₹).",
+   "hi": "दो मित्र मोहन और डेविड की मासिक आय क्रमशः 5 : 9 के अनुपात में है और उनमें से प्रत्येक हर माह ₹48,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो मोहन की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3,36,000",
+    "2,40,000",
+    "2,41,000",
+    "2,39,000"
+   ],
+   "hi": [
+    "3,36,000",
+    "2,40,000",
+    "2,41,000",
+    "2,39,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Income saving equations",
+   "keyConcept": "Expenditure ratio1:2, equal saving48000",
+   "en": "Solving gives Mohan income Rs2,40,000.",
+   "hi": "मोहन की आय ₹2,40,000 है।"
+  }
+ },
+ {
+  "id": 134,
+  "shiftQuestionNo": 32,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of 38 hours to 2 days is equivalent to what?",
+   "hi": "38 घंटे का 2 दिन से अनुपात इनमें से किसके बराबर है?"
+  },
+  "options": {
+   "en": [
+    "21:27",
+    "19:24",
+    "12:19",
+    "22:27"
+   ],
+   "hi": [
+    "21:27",
+    "19:24",
+    "12:19",
+    "22:27"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Convert to same unit",
+   "keyConcept": "Ratio",
+   "en": "2 days = 48 hours, so 38:48 = 19:24.",
+   "hi": "2 दिन = 48 घंटे, अतः 38:48 = 19:24।"
+  }
+ },
+ {
+  "id": 135,
+  "shiftQuestionNo": 50,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 896 bananas were distributed among three monkeys, respectively, in the ratio $\\frac{4}{6}:\\frac{2}{2}:\\frac{2}{2}$, how many bananas did the third monkey get?",
+   "hi": "यदि 896 केले तीन बंदरों में क्रमशः $\\frac{4}{6}:\\frac{2}{2}:\\frac{2}{2}$ के अनुपात में बाँटे गए, तो तीसरे बंदर को कितने केले मिले?"
+  },
+  "options": {
+   "en": [
+    "338",
+    "336",
+    "335",
+    "334"
+   ],
+   "hi": [
+    "338",
+    "336",
+    "335",
+    "334"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simplify ratio then share",
+   "keyConcept": "Ratio sharing",
+   "en": "Ratio = 2/3 : 1 : 1 = 2:3:3; third share = 896 × 3/8 = 336.",
+   "hi": "अनुपात = 2/3 : 1 : 1 = 2:3:3; तीसरा हिस्सा = 896 × 3/8 = 336।"
+  }
+ },
+ {
+  "id": 136,
+  "shiftQuestionNo": 48,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 241 bananas were distributed among three monkeys, respectively, in the ratio $\\frac{7}{9}:\\frac{3}{2}:\\frac{2}{5}$, how many bananas did the third monkey get?",
+   "hi": "यदि 241 केले तीन बंदरों में, $\\frac{7}{9}:\\frac{3}{2}:\\frac{2}{5}$ के अनुपात में वितरित किए गए, तो तीसरे बंदर को कितने केले मिले?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "35",
+    "36",
+    "38"
+   ],
+   "hi": [
+    "34",
+    "35",
+    "36",
+    "38"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simplify ratio then share",
+   "keyConcept": "Ratio sharing",
+   "en": "Ratio ×45 = 35 : 67.5 : 18 (total 120.5); third share = 241 × 18/120.5 = 36.",
+   "hi": "अनुपात ×45 = 35 : 67.5 : 18 (योग 120.5); तीसरा हिस्सा = 241 × 18/120.5 = 36।"
+  }
+ },
+ {
+  "id": 137,
+  "shiftQuestionNo": 27,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1209 men has provisions for 24 days. How long (in days) will the provisions last if the garrison is increased by 403 men?",
+   "hi": "1209 सैनिकों की एक टुकड़ी के पास 24 दिनों के लिए राशन है। यदि टुकड़ी में 403 सैनिक और बढ़ा दिए जाएँ, तो राशन कितने समय (दिन में) तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "13",
+    "28",
+    "38",
+    "18"
+   ],
+   "hi": [
+    "13",
+    "28",
+    "38",
+    "18"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Provisions",
+   "en": "Provisions last 24 × 1209/(1209+403) = 24 × 1209/1612 = 18 days.",
+   "hi": "रसद 24 × 1209/(1209+403) = 24 × 1209/1612 = 18 दिन चलेगी।"
+  }
+ },
+ {
+  "id": 138,
+  "shiftQuestionNo": 30,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends David and Ashish, are in the ratio 5: 9, respectively, and each of them saves ₹39,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of David (in ₹).",
+   "hi": "दो मित्रों डेविड और आशीष की मासिक आय क्रमशः 5 : 9 के अनुपात में है और उनमें से प्रत्येक हर माह ₹39,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो डेविड की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2,73,000",
+    "1,96,000",
+    "1,95,000",
+    "1,94,000"
+   ],
+   "hi": [
+    "2,73,000",
+    "1,96,000",
+    "1,95,000",
+    "1,94,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Set up income-expenditure equations",
+   "keyConcept": "Income and expenditure",
+   "en": "5x−2y = 39000 and 9x−4y = 39000 give x = 39000, so David's income = 5x = ₹1,95,000.",
+   "hi": "5x−2y = 39000 और 9x−4y = 39000 से x = 39000, अतः डेविड की आय = 5x = ₹1,95,000।"
+  }
+ },
+ {
+  "id": 139,
+  "shiftQuestionNo": 39,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹1,411 is divided among Pooja, Harsh and Madhur in such a way that if ₹12, ₹23 and ₹43 are deducted from their respective shares, they have money in the ratio 21:16:6. Find the actual share of Harsh.",
+   "hi": "₹1411 को पूजा, हर्ष और मधुर के बीच इस तरह से विभाजित किया जाता है कि यदि उनके संबंधित हिस्सों से ₹12, ₹23 और ₹43 घटा दिए जाते हैं, तो उनके पास 21:16:6 के अनुपात में धन होता है। हर्ष का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹596",
+    "₹646",
+    "₹519",
+    "₹546"
+   ],
+   "hi": [
+    "₹596",
+    "₹646",
+    "₹519",
+    "₹546"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Deduct then share by ratio",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions 1333 remains in ratio 21:16:6 (unit ₹31); Harsh gets 16×31+23 = ₹519.",
+   "hi": "कटौती के बाद 1333 अनुपात 21:16:6 में बँटता है (इकाई ₹31); हर्ष को 16×31+23 = ₹519 मिलते हैं।"
+  }
+ },
+ {
+  "id": 140,
+  "shiftQuestionNo": 43,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The fourth proportional to 20, 15 and 8 is the same as the third proportional to A and 30. What is the value of A?",
+   "hi": "20, 15 और 8 का चतुर्थानुपाती, A और 30 के तृतीयानुपाती के बराबर है। A का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "147",
+    "153",
+    "148",
+    "150"
+   ],
+   "hi": [
+    "147",
+    "153",
+    "148",
+    "150"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Fourth then third proportional",
+   "keyConcept": "Proportion",
+   "en": "Fourth proportional to 20,15,8 is 6; third proportional to A,30 is 900/A = 6, so A = 150.",
+   "hi": "20,15,8 का चतुर्थानुपाती 6 है; A,30 का तृतीयानुपाती 900/A = 6 है, अतः A = 150।"
+  }
+ },
+ {
+  "id": 141,
+  "shiftQuestionNo": 38,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Find the ratio between the fourth proportional of 1, 3 and 6 to the mean proportional of 12 and 3.",
+   "hi": "1, 3 और 6 के चतुर्थानुपाती तथा 12 और 3 के माध्यानुपाती के बीच अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1: 6",
+    "3: 1",
+    "3: 2",
+    "2: 2"
+   ],
+   "hi": [
+    "1 : 6",
+    "3 : 1",
+    "3 : 2",
+    "2 : 2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compute both proportionals",
+   "keyConcept": "Proportion",
+   "en": "Fourth proportional of 1,3,6 is 18; mean proportional of 12,3 is 6; ratio = 18:6 = 3:1.",
+   "hi": "1,3,6 का चतुर्थानुपाती 18 है; 12,3 का मध्यानुपाती 6 है; अनुपात = 18:6 = 3:1।"
+  }
+ },
+ {
+  "id": 142,
+  "shiftQuestionNo": 47,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 602 bananas were distributed among three monkeys in the ratio $\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{6}$, how many bananas did the first monkey get?",
+   "hi": "यदि 602 केले तीन बंदरों के बीच $\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{6}$ के अनुपात में वितरित किए गए, तो पहले बंदर को कितने केले मिले?"
+  },
+  "options": {
+   "en": [
+    "281",
+    "301",
+    "271",
+    "311"
+   ],
+   "hi": [
+    "281",
+    "301",
+    "271",
+    "311"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Simplify ratio then share",
+   "keyConcept": "Ratio sharing",
+   "en": "Ratio = 3:2:1; first share = 602 × 3/6 = 301.",
+   "hi": "अनुपात = 3:2:1; पहला हिस्सा = 602 × 3/6 = 301।"
+  }
+ },
+ {
+  "id": 143,
+  "shiftQuestionNo": 26,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Vipul and Vijay, are in the ratio 5: 8, respectively, and each of them saves ₹84,000 every month. If the ratio of their monthly expenditure is 1: 4, find the monthly income of Vipul (in ₹).",
+   "hi": "दो मित्रों विपुल और विजय की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर माह ₹84,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 1 : 4 है, तो विपुल की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,06,000",
+    "1,47,000",
+    "1,04,000",
+    "1,05,000"
+   ],
+   "hi": [
+    "1,06,000",
+    "1,47,000",
+    "1,04,000",
+    "1,05,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Set up income-expenditure equations",
+   "keyConcept": "Income and expenditure",
+   "en": "5x−y = 84000 and 8x−4y = 84000 give x = 21000, so Vipul's income = 5x = ₹1,05,000.",
+   "hi": "5x−y = 84000 और 8x−4y = 84000 से x = 21000, अतः विपुल की आय = 5x = ₹1,05,000।"
+  }
+ },
+ {
+  "id": 144,
+  "shiftQuestionNo": 34,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹6,874 is to be divided among three persons X, Y and Z. If the shares of X and Y are in the ratio 5: 9 and that of Y and Z are in the ratio 9: 7, what is the share (in ₹) of Y?",
+   "hi": "₹6,874 को तीन व्यक्तियों X, Y और Z के बीच बांटा जाना है। यदि X और Y के हिस्से 5 : 9 के अनुपात में हैं तथा Y और Z के हिस्से 9 : 7 के अनुपात में हैं, तो Y का हिस्सा (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "2,946",
+    "2,947",
+    "2,945",
+    "2,948"
+   ],
+   "hi": [
+    "2,946",
+    "2,947",
+    "2,945",
+    "2,948"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine ratios",
+   "keyConcept": "Ratio sharing",
+   "en": "X:Y:Z = 5:9:7 (total 21); Y's share = 6874 × 9/21 = ₹2,946.",
+   "hi": "X:Y:Z = 5:9:7 (योग 21); Y का हिस्सा = 6874 × 9/21 = ₹2,946।"
+  }
+ },
+ {
+  "id": 145,
+  "shiftQuestionNo": 44,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The market prices of paddy and jowar are in the ratio 1: 3, and a family consumes them in the ratio 5: 7 by quantity. Find the ratio of expenditure on paddy to that on jowar.",
+   "hi": "धान और ज्वार के अंकित मूल्य का अनुपात 1 : 3 है, और एक परिवार इनका उपभोग, मात्रा के अनुसार 5 : 7 के अनुपात में करता है। धान और ज्वार पर व्यय का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5: 21",
+    "9: 25",
+    "6: 22",
+    "7: 23"
+   ],
+   "hi": [
+    "5 : 21",
+    "9 : 25",
+    "6 : 22",
+    "7 : 23"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Price ratio times quantity ratio",
+   "keyConcept": "Expenditure ratio",
+   "en": "Expenditure ratio = (1×5):(3×7) = 5:21.",
+   "hi": "व्यय अनुपात = (1×5):(3×7) = 5:21।"
+  }
+ },
+ {
+  "id": 146,
+  "shiftQuestionNo": 28,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The fourth proportional to 12, a, and 2a is 54. What is the positive value of a?",
+   "hi": "12, a, और 2a का चतुर्थानुपाती 54 है। a का धनात्मक मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17",
+    "20",
+    "19",
+    "18"
+   ],
+   "hi": [
+    "17",
+    "20",
+    "19",
+    "18"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use fourth proportional",
+   "keyConcept": "12/a = 2a/54",
+   "en": "12/a=2a/54 ⇒ a²=324 ⇒ a=18 (positive).",
+   "hi": "12/a=2a/54 ⇒ a²=324 ⇒ a=18 (धनात्मक)।"
+  }
+ },
+ {
+  "id": 147,
+  "shiftQuestionNo": 43,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The salaries of P, Q and R are in the ratio 10:8:2. If the increments of 11%, 20% and 35% are allowed, respectively, in their salaries, then what will be the new ratio of their salaries?",
+   "hi": "P, Q और R के वेतनों का अनुपात 10:8:2 है। यदि उनके वेतनों में क्रमशः 11%, 20% और 35% की वृद्धि की जाती है, तो उनके वेतनों का नया अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "37:32:9",
+    "37:23:19",
+    "40:39:14",
+    "34:34:15"
+   ],
+   "hi": [
+    "37:32:9",
+    "37:23:19",
+    "40:39:14",
+    "34:34:15"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply increments to ratio parts",
+   "keyConcept": "New salary ratio",
+   "en": "10×1.11 : 8×1.20 : 2×1.35 = 11.1:9.6:2.7 = 37:32:9.",
+   "hi": "10×1.11 : 8×1.20 : 2×1.35 = 11.1:9.6:2.7 = 37:32:9।"
+  }
+ },
+ {
+  "id": 148,
+  "shiftQuestionNo": 27,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹13,403 is divided among S, B and C in such a way that if ₹40, ₹83 and ₹68 be deducted from their respective shares, they have money in the ratio 21:11:4. Find the difference between the original shares of B and C.",
+   "hi": "₹13,403 को S, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके क्रमशः ₹40, ₹83 और ₹68 काट लिए जाएँ, तो उनके पास 21:11:4 के अनुपात में धनराशि बचती है। B और C के मूल शेयरों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,584",
+    "₹2,719",
+    "₹2,669",
+    "₹2,519"
+   ],
+   "hi": [
+    "₹2,584",
+    "₹2,719",
+    "₹2,669",
+    "₹2,519"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Subtract deductions, use ratio",
+   "keyConcept": "Ratio shares",
+   "en": "After deductions ₹13,212 in ratio 21:11:4 (unit ₹367). B−C=(11−4)×367+(83−68)=₹2,584.",
+   "hi": "कटौती बाद ₹13,212 अनुपात 21:11:4 में (इकाई ₹367)। B−C=(11−4)×367+(83−68)=₹2,584।"
+  }
+ },
+ {
+  "id": 149,
+  "shiftQuestionNo": 31,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If third proportional of 75 and Z be 12, then what is the value of Z?",
+   "hi": "यदि 75 और Z का तृतीयानुपाती 12 है, तो Z का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "27",
+    "28",
+    "30",
+    "32"
+   ],
+   "hi": [
+    "27",
+    "28",
+    "30",
+    "32"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Third proportional definition",
+   "keyConcept": "75/Z = Z/12",
+   "en": "Z²=75×12=900 ⇒ Z=30.",
+   "hi": "Z²=75×12=900 ⇒ Z=30।"
+  }
+ },
+ {
+  "id": 150,
+  "shiftQuestionNo": 38,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹2,288 is divided among Pankaj, Meera, and Ashok in such a way that if ₹39, ₹47, and ₹40 are deducted from their respective shares, they have money in the ratio 17:15:14. Find the actual share of Meera.",
+   "hi": "₹2,288 को पंकज, मीरा और अशोक के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से ₹39, ₹47 और ₹40 की कटौती कर ली जाए, तो उनके पास 17 : 15 : 14 के अनुपात में धनराशि बचती है। मीरा का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹855",
+    "₹605",
+    "₹805",
+    "₹752"
+   ],
+   "hi": [
+    "₹855",
+    "₹605",
+    "₹805",
+    "₹752"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Deductions then ratio",
+   "keyConcept": "Ratio shares",
+   "en": "After deductions ₹2,162 in ratio 17:15:14 (unit ₹47). Meera=15×47+47=₹752.",
+   "hi": "कटौती बाद ₹2,162 अनुपात 17:15:14 में (इकाई ₹47)। मीरा=15×47+47=₹752।"
+  }
+ },
+ {
+  "id": 151,
+  "shiftQuestionNo": 34,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If 4 lines of a print, in a column of a book, contain 36 words, how many words will a column of 50 lines contain?",
+   "hi": "यदि किसी पुस्तक में छपी 4 पंक्तियों वाले एक कॉलम 36 शब्द हैं, तो 50 पंक्तियों वाले एक कॉलम में कितने शब्द होंगे?"
+  },
+  "options": {
+   "en": [
+    "460",
+    "450",
+    "454",
+    "446"
+   ],
+   "hi": [
+    "460",
+    "450",
+    "454",
+    "446"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Words per line constant",
+   "en": "36/4=9 words/line; 50 lines contain 450 words.",
+   "hi": "36/4=9 शब्द/पंक्ति; 50 पंक्तियों में 450 शब्द।"
+  }
+ },
+ {
+  "id": 152,
+  "shiftQuestionNo": 37,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A sum of ₹33,600 is divided among X, Y and Z. X gets ₹4,000 more than Y and Z gets ₹8,000 more than Y. Find the ratio of the amount received by X, Y and Z.",
+   "hi": "₹33,600 की राशि को X, Y और Z के बीच विभाजित किया जाता है। X को Y की तुलना में ₹4,000 अधिक प्राप्त होते हैं तथा Z को Y की तुलना में ₹8,000 अधिक प्राप्त होते हैं। X, Y और Z द्वारा प्राप्त राशि का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14: 10: 17",
+    "14: 11: 20",
+    "13: 11: 18",
+    "14: 9: 19"
+   ],
+   "hi": [
+    "14 : 10 : 17",
+    "14 : 11 : 20",
+    "13 : 11 : 18",
+    "14 : 9: 19"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Shares from differences",
+   "keyConcept": "Let Y=y",
+   "en": "y+(y+4000)+(y+8000)=33600 ⇒ y=7200; X=11200, Z=15200; ratio=14:9:19.",
+   "hi": "y+(y+4000)+(y+8000)=33600 ⇒ y=7200; X=11200, Z=15200; अनुपात=14:9:19।"
+  }
+ },
+ {
+  "id": 153,
+  "shiftQuestionNo": 35,
+  "setNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "104 men have provisions for 12 weeks. They are joined by 52 men. How long (in weeks) will the provisions last?",
+   "hi": "104 पुरुषों के पास 12 सप्ताह का राशन है। उनके साथ 52 और पुरुष जुड़ जाते हैं। यह राशन कितने सप्ताह तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "12",
+    "6",
+    "10"
+   ],
+   "hi": [
+    "8",
+    "12",
+    "6",
+    "10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Inverse proportion",
+   "keyConcept": "Provisions",
+   "en": "104×12/(104+52)=1248/156=8 weeks.",
+   "hi": "104×12/(104+52)=1248/156=8 सप्ताह।"
+  }
+ },
+ {
+  "id": 154,
+  "shiftQuestionNo": 39,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends, Vijay and Mohan, are in the ratio 5 : 9, respectively, and each of them saves ₹42,000 every month. If the ratio of their monthly expenditure is 2 : 4, find the monthly income of Vijay (in ₹).",
+   "hi": "दो मित्र, विजय और मोहन की मासिक आय का अनुपात क्रमशः 5 : 9 है और उनमें से प्रत्येक हर माह ₹42,000 की बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है, तो विजय की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2,11,000",
+    "2,10,000",
+    "2,09,000",
+    "2,94,000"
+   ],
+   "hi": [
+    "2,11,000",
+    "2,10,000",
+    "2,09,000",
+    "2,94,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Income-expenditure-saving",
+   "keyConcept": "Ratio",
+   "en": "Incomes 5x,9x; expenditures 2y,4y; equal saving gives y=2x and saving=x=₹42,000; Vijay=5x=₹2,10,000.",
+   "hi": "आय 5x,9x; व्यय 2y,4y; समान बचत से y=2x व बचत=x=₹42,000; विजय=5x=₹2,10,000।"
+  }
+ },
+ {
+  "id": 155,
+  "shiftQuestionNo": 29,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹1,287 is divided among Rahul, Monika, and Yuvraj in such a way that if ₹36, ₹22, and ₹29 are deducted from their respective shares, they have money in the ratio 17:7:16. Find the actual share of Monika.",
+   "hi": "₹1,287 को राहुल, मोनिका और युवराज के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से ₹36, ₹22 और ₹29 की कटौती कर ली जाए, तो उनके पास 17 : 7: 16 के अनुपात में धनराशि बचती है। मोनिका का वास्तविक हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹160",
+    "₹60",
+    "₹260",
+    "₹232"
+   ],
+   "hi": [
+    "₹160",
+    "₹60",
+    "₹260",
+    "₹232"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Ratio after deductions",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions ₹1200 in ratio 17:7:16 (40 parts, ₹30 each); Monika=7×30+22=₹232.",
+   "hi": "कटौती बाद ₹1200, अनुपात 17:7:16 (40 भाग, ₹30 प्रति भाग); मोनिका=7×30+22=₹232।"
+  }
+ },
+ {
+  "id": 156,
+  "shiftQuestionNo": 41,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The monthly incomes of two friends Ashish and Kiran, are in the ratio 5: 8, respectively, and each of them saves ₹75,000 every month. If the ratio of their monthly expenditure is 2: 4, find the monthly income of Ashish (in ₹).",
+   "hi": "दो मित्रों, आशीष और किरण की मासिक आय क्रमशः 5 : 8 के अनुपात में है और उनमें से प्रत्येक हर महीने ₹75,000 बचत करता है। यदि उनके मासिक व्यय का अनुपात 2 : 4 है. तो आशीष की मासिक आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,86,500",
+    "1,88,500",
+    "1,87,500",
+    "2,62,500"
+   ],
+   "hi": [
+    "1,86,500",
+    "1,88,500",
+    "1,87,500",
+    "2,62,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Income-expenditure-saving",
+   "keyConcept": "Ratio",
+   "en": "Incomes 5x,8x; expenditures 2y,4y; equal saving gives saving=2x=₹75,000, x=37,500; Ashish=₹1,87,500.",
+   "hi": "आय 5x,8x; व्यय 2y,4y; समान बचत से बचत=2x=₹75,000, x=37,500; आशीष=₹1,87,500।"
+  }
+ },
+ {
+  "id": 157,
+  "shiftQuestionNo": 31,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the fourth proportion to 5, X and 3 is 63, then find the value of X.",
+   "hi": "यदि 5, X और 3 का चतुर्थानुपाती 63 है, तो X का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "106",
+    "107",
+    "108",
+    "105"
+   ],
+   "hi": [
+    "106",
+    "107",
+    "108",
+    "105"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fourth proportional",
+   "keyConcept": "Proportion",
+   "en": "5/X=3/63 ⇒ X=105.",
+   "hi": "5/X=3/63 ⇒ X=105।"
+  }
+ },
+ {
+  "id": 158,
+  "shiftQuestionNo": 40,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹5,403 is divided among A, B, and C in such a way that if ₹79, ₹25, and ₹19 be deducted from their respective shares, they have money in the ratio 14:5:11. Find the difference between the B’s and C’s original shares.",
+   "hi": "₹5,403 को A, B और C में इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से में से क्रमशः ₹79, ₹25 और ₹19 घटा दिए जाएं, तो उनके पास 14 : 5: 11 के अनुपात में राशिबचती है। B और C के मूल हिस्सों में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,206",
+    "₹1,156",
+    "₹1,050",
+    "₹956"
+   ],
+   "hi": [
+    "₹1,206",
+    "₹1,156",
+    "₹1,050",
+    "₹956"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Ratio after deductions",
+   "keyConcept": "Ratio sharing",
+   "en": "After deductions ₹5280 in ratio 14:5:11 (₹176/part); B=905, C=1955; difference=₹1,050.",
+   "hi": "कटौती बाद ₹5280, अनुपात 14:5:11 (₹176/भाग); B=905, C=1955; अंतर=₹1,050।"
+  }
+ },
+ {
+  "id": 159,
+  "shiftQuestionNo": 26,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹10,896 is divided among A, B and C in such a way that if ₹91, ₹4 and ₹57 are deducted from their respective shares, they have money in the ratio 3:8:6. Find the difference between B’s and C’s original shares.",
+   "hi": "₹10,896 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्सों से क्रमशः ₹91, ₹4 और ₹57 काट लिए जाएँ, तो उनके पास 3:8:6 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,414",
+    "₹1,211",
+    "₹1,164",
+    "₹1,364"
+   ],
+   "hi": [
+    "₹1,414",
+    "₹1,211",
+    "₹1,164",
+    "₹1,364"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Deduct then ratio parts",
+   "keyConcept": "Share division",
+   "en": "After deductions ₹10,744 is in ratio 3:8:6, one part ₹632; B=₹5,060, C=₹3,849, difference ₹1,211.",
+   "hi": "कटौती के बाद ₹10,744 अनुपात 3:8:6 में है, एक भाग ₹632; B=₹5,060, C=₹3,849, अंतर ₹1,211।"
+  }
+ },
+ {
+  "id": 160,
+  "shiftQuestionNo": 32,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "Find the ratio between the fourth proportional of 10, 15 and 18 to the mean proportional of 9 and 4.",
+   "hi": "10, 15 और 18 के चतुर्थानुपाती तथा 9 और 4 के माध्यानुपाती के बीच का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9:2",
+    "10:5",
+    "12:9",
+    "7:4"
+   ],
+   "hi": [
+    "9:2",
+    "10:5",
+    "12:9",
+    "7:4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fourth and mean proportionals",
+   "keyConcept": "Proportion",
+   "en": "Fourth proportional = 15×18/10=27; mean proportional = √(9×4)=6; ratio 27:6 = 9:2.",
+   "hi": "चतुर्थ समानुपाती = 15×18/10=27; मध्य समानुपाती = √(9×4)=6; अनुपात 27:6 = 9:2।"
+  }
+ },
+ {
+  "id": 161,
+  "shiftQuestionNo": 34,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of income to expenditure of a person is 8:5. What percentage of his income is his saving?",
+   "hi": "एक व्यक्ति की आय और व्यय का अनुपात 8 : 5 है। उसकी बचत उसकी आय का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "37.5%",
+    "25.4%",
+    "31.3%",
+    "20.8%"
+   ],
+   "hi": [
+    "37.5%",
+    "25.4%",
+    "31.3%",
+    "20.8%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Saving 3 of income 8",
+   "keyConcept": "Income-expenditure ratio",
+   "en": "Saving = 8−5=3 parts; 3/8×100 = 37.5% of income.",
+   "hi": "बचत = 8−5=3 भाग; आय का 3/8×100 = 37.5%।"
+  }
+ },
+ {
+  "id": 162,
+  "shiftQuestionNo": 27,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If ₹2,443 is divided among 363 children such that each girl and each boy get ₹6 and ₹7, respectively, then how many boys are there?",
+   "hi": "यदि ₹2,443 को 363 बच्चों में इस प्रकार विभाजित किया जाए कि प्रत्येक लड़की और प्रत्येक लड़के को क्रमशः ₹6 और ₹7 प्राप्त हों, तो लड़कों की कुल संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "285",
+    "325",
+    "225",
+    "265"
+   ],
+   "hi": [
+    "285",
+    "325",
+    "225",
+    "265"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Let boys x",
+   "keyConcept": "Linear equation",
+   "en": "7x+6(363−x)=2443 gives x=265 boys.",
+   "hi": "7x+6(363−x)=2443 से x=265 लड़के।"
+  }
+ },
+ {
+  "id": 163,
+  "shiftQuestionNo": 32,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹12,986 is divided among A, B and C in such a way that if ₹33, ₹70 and ₹19 are deducted from their respective shares, they have money in the ratio 14:8:2. Find the difference between B’s and C’s original shares.",
+   "hi": "₹12,986 को A, B और C के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके हिस्से से क्रमशः ₹33, ₹70 और ₹19 काट लिए जाएँ, तो उनके पास 14:8:2 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,267",
+    "₹3,166",
+    "₹3,116",
+    "₹3,366"
+   ],
+   "hi": [
+    "₹3,267",
+    "₹3,166",
+    "₹3,116",
+    "₹3,366"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Deduct then ratio parts",
+   "keyConcept": "Share division",
+   "en": "After deductions ₹12,864 is in ratio 14:8:2, one part ₹536; B=₹4,358, C=₹1,091, difference ₹3,267.",
+   "hi": "कटौती के बाद ₹12,864 अनुपात 14:8:2 में है, एक भाग ₹536; B=₹4,358, C=₹1,091, अंतर ₹3,267।"
+  }
+ },
+ {
+  "id": 164,
+  "shiftQuestionNo": 42,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "A garrison of 1200 men has provisions for 13 days. How long (in days) will the provisions last if the garrison is increased by 360 men?",
+   "hi": "1200 सैनिकों की एक टुकड़ी के पास 13 दिनों के लिए राशन है। यदि टुकड़ी में 360 सैनिक और बढ़ा दिए जाएँ, तो राशन कितने समय (दिन में) तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "10",
+    "30",
+    "5"
+   ],
+   "hi": [
+    "20",
+    "10",
+    "30",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Men × days constant",
+   "keyConcept": "Provisions",
+   "en": "Days = 1200×13/1560 = 10 days.",
+   "hi": "दिन = 1200×13/1560 = 10 दिन।"
+  }
+ },
+ {
+  "id": 165,
+  "shiftQuestionNo": 32,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of Ratnesh’s monthly income to expenditure is 12: 7. His income is increased by 40% and expenditure is increased by 50%. What is the new ratio of income to expenditure?",
+   "hi": "रत्नेश की मासिक आय और व्यय का अनुपात 12 : 7 है। उसकी आय में 40% वृद्धि हुई और व्यय में 50% की वृद्धि हुई। उसकी आय और व्यय का नया अनुपात कितना है?"
+  },
+  "options": {
+   "en": [
+    "4: 3",
+    "10: 7",
+    "11: 6",
+    "8: 5"
+   ],
+   "hi": [
+    "4 : 3",
+    "10 : 7",
+    "11 : 6",
+    "8 : 5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply income/expenditure increases",
+   "keyConcept": "Ratio change",
+   "en": "New income 12×1.40=16.8, expenditure 7×1.50=10.5; ratio 16.8:10.5 = 8:5.",
+   "hi": "नई आय 12×1.40=16.8, व्यय 7×1.50=10.5; अनुपात 16.8:10.5 = 8:5।"
+  }
+ },
+ {
+  "id": 166,
+  "shiftQuestionNo": 46,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "Compare P and Q, if P = 5:2 and Q = 3:7.",
+   "hi": "यदि P = 5 : 2 और Q = 3 : 7 है, तो P और Q की तुलना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "P = Q",
+    "P < Q",
+    "P > Q",
+    "P = 2Q"
+   ],
+   "hi": [
+    "P = Q",
+    "P < Q",
+    "P > Q",
+    "P = 2Q"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compare ratio values",
+   "keyConcept": "P=2.5, Q≈0.43",
+   "en": "P=5/2=2.5 and Q=3/7≈0.43, so P>Q.",
+   "hi": "P=5/2=2.5 और Q=3/7≈0.43, इसलिए P>Q।"
+  }
+ },
+ {
+  "id": 167,
+  "shiftQuestionNo": 33,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹8,442 is divided among S, B, and C in such a way that if ₹7, ₹73, and ₹68 be deducted from their respective shares, they have money in the ratio 6: 7: 16. Find the difference between the B’s and C’s original shares.",
+   "hi": "₹8,442 को S, B और C के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से क्रमशः ₹7, ₹73 और ₹68 की कटौती कर ली जाए, तो उनके पास 6 : 7: 16 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,524",
+    "₹2,624",
+    "₹2,674",
+    "₹2,569"
+   ],
+   "hi": [
+    "₹2,524",
+    "₹2,624",
+    "₹2,674",
+    "₹2,569"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Deduct then use ratio",
+   "keyConcept": "Remaining 8294 in ratio 6:7:16",
+   "en": "After deductions total = 8442−148 = 8294; one part = 8294÷29 = 286. B−C difference = (16−7)×286 plus deduction difference (68−73) = 2574−5 = ₹2,569.",
+   "hi": "कटौती के बाद कुल = 8442−148 = 8294; एक भाग = 8294÷29 = 286। B−C अंतर = 9×286 −5 = ₹2,569।"
+  }
+ },
+ {
+  "id": 168,
+  "shiftQuestionNo": 29,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹13,525 is divided among A, B, and C in such a way that if ₹29, ₹70, and ₹28 be deducted from their respective shares, they have money in the ratio 19: 6: 8. Find the difference between the B’s and C’s original shares.",
+   "hi": "₹13,525 को A, B और C के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से क्रमशः ₹29, ₹70 और ₹28 की कटौती कर ली जाए, तो उनके पास 19 : 6: 8 के अनुपात में धनराशि बचती है। B और C के मूल हिस्सों में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹712",
+    "₹662",
+    "₹762",
+    "₹770"
+   ],
+   "hi": [
+    "₹712",
+    "₹662",
+    "₹762",
+    "₹770"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Deduct then use ratio",
+   "keyConcept": "Remaining 13398 in ratio 19:6:8",
+   "en": "One part = 13398÷33 = 406. C−B original difference = 2×406 + (28−70) = 812−42 = ₹770.",
+   "hi": "एक भाग = 13398÷33 = 406। C−B मूल अंतर = 2×406 −42 = ₹770।"
+  }
+ },
+ {
+  "id": 169,
+  "shiftQuestionNo": 35,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The ratio of incomes of two persons is 8:5 and the ratio of their expenditure is 2:1. If each of them manages to save ₹160 per month, find the difference of their monthly income.",
+   "hi": "दो व्यक्तियों की आय का अनुपात 8 : 5 है और उनके व्यय का अनुपात 2 : 1 है। यदि उनमें से प्रत्येक प्रति माह ₹160 की बचत करता है, तो उनकी मासिक आय का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹220",
+    "₹260",
+    "₹240",
+    "₹200"
+   ],
+   "hi": [
+    "₹220",
+    "₹260",
+    "₹240",
+    "₹200"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Income minus expenditure = saving",
+   "keyConcept": "Incomes 8x,5x; expenditures 2y,y",
+   "en": "8x−2y=160 and 5x−y=160 give x=80. Income difference = 3x = ₹240.",
+   "hi": "8x−2y=160 और 5x−y=160 से x=80। आय अंतर = 3x = ₹240।"
+  }
+ },
+ {
+  "id": 170,
+  "shiftQuestionNo": 47,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "(Practice replacement — source stem missing) If a : b = 3 : 2 and b : c = 5 : 3, then a : b : c is:",
+   "hi": "(अभ्यास प्रतिस्थापन — मूल प्रश्न-कथन अनुपस्थित) यदि a : b = 3 : 2 और b : c = 5 : 3 है, तो a : b : c है:"
+  },
+  "options": {
+   "en": [
+    "6 : 10 : 15",
+    "10 : 15 : 6",
+    "10 : 6 : 15",
+    "15 : 10 : 6"
+   ],
+   "hi": [
+    "6 : 10 : 15",
+    "10 : 15 : 6",
+    "10 : 6 : 15",
+    "15 : 10 : 6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Labelled practice replacement — equalise b",
+   "keyConcept": "a:b=3:2=15:10; b:c=5:3=10:6",
+   "en": "Practice replacement (source stem missing): making b common, a:b:c = 15:10:6.",
+   "hi": "अभ्यास प्रतिस्थापन (मूल प्रश्न-कथन अनुपस्थित): b को समान करने पर a:b:c = 15:10:6।"
+  }
+ },
+ {
+  "id": 171,
+  "shiftQuestionNo": 41,
+  "setNo": 98,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹9,975 is divided among A, B, C and D in such a way that the shares of A and B, B and C, and C and D are in the ratios of 2: 3, 4: 5 and 6: 7, respectively. The share of A (in ₹) is:",
+   "hi": "₹9,975 को A, B, C और D के बीच इस प्रकार विभाजित किया जाता है कि A और B के हिस्से, B और C के हिस्से, तथा C और D के हिस्से क्रमशः 2 : 3, 4 : 5 और 6 : 7 के अनुपात में हैं। A का हिस्सा (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,560",
+    "1,520",
+    "1,490",
+    "1,460"
+   ],
+   "hi": [
+    "1,560",
+    "1,520",
+    "1,490",
+    "1,460"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Chain ratios",
+   "keyConcept": "A:B:C:D = 16:24:30:35",
+   "en": "Total parts 105; A share = 9975×16÷105 = ₹1,520.",
+   "hi": "कुल भाग 105; A का हिस्सा = 9975×16÷105 = ₹1,520।"
+  }
+ },
+ {
+  "id": 172,
+  "shiftQuestionNo": 38,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "The price of each article of types P, Q, and R is ₹280, ₹185, and ₹105, respectively. Yogesh buys articles of each type in the ratio 4: 2: 5 and spends a total of ₹8,060. How many articles of type Q did he purchase?",
+   "hi": "P, Q और R टाइप की प्रत्येक वस्तु का मूल्य क्रमशः ₹280, ₹185 और ₹105 है। योगेश प्रत्येक टाइप की वस्तुएं 4 : 2: 5 के अनुपात में खरीदता है और कुल ₹8,060 खर्च करता है। वह Q टाइप की कितनी वस्तुएं खरीदता है?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "4",
+    "8",
+    "6"
+   ],
+   "hi": [
+    "12",
+    "4",
+    "8",
+    "6"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Article ratio cost",
+   "keyConcept": "Cost per ratio set=4×280+2×185+5×105=2015",
+   "en": "Sets =8060÷2015=4, so Q articles =2×4=8.",
+   "hi": "समूह =8060÷2015=4, इसलिए Q वस्तुएँ =8।"
+  }
+ },
+ {
+  "id": 173,
+  "shiftQuestionNo": 39,
+  "setNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹12,405 is divided among P, Q, and R in such a way that if ₹53, ₹88, and ₹76 be deducted from their respective shares, they have money in the ratio 15: 20: 9. Find the difference between Q’s and R’s original shares.",
+   "hi": "₹12,405 को P, Q और R में इस प्रकार विभाजित किया जाता है कि यदि उनके संबंधित हिस्से में से ₹53, ₹88 और ₹76 की कटौती की जाए, तो उनके पास 15 : 20 : 9 के अनुपात में धनराशि बचती है। Q और R के मूल हिस्से में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,997",
+    "₹3,059",
+    "₹3,097",
+    "₹3,147"
+   ],
+   "hi": [
+    "₹2,997",
+    "₹3,059",
+    "₹3,097",
+    "₹3,147"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Deduct then ratio",
+   "keyConcept": "Remaining 12188, parts 44, one=277",
+   "en": "Q−R original =11×277+(88−76)=₹3,059.",
+   "hi": "Q−R मूल अंतर =11×277+12=₹3,059।"
+  }
+ },
+ {
+  "id": 174,
+  "shiftQuestionNo": 35,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "Rashmi buys 34 mobile stands for ₹6,800. Now, she decides to start a small business by selling these stands. How many mobile stands can she buy for ₹13,600?",
+   "hi": "रश्मी ने ₹6,800 में 34 मोबाइल स्टैंड खरीदे। अब वह इन स्टैंडों को बेचकर एक लघु व्यवसाय शुरू करने का फैसला करती है। वह ₹13,600 में कितने मोबाइल स्टैंड खरीद सकती है?"
+  },
+  "options": {
+   "en": [
+    "66",
+    "65",
+    "67",
+    "68"
+   ],
+   "hi": [
+    "66",
+    "65",
+    "67",
+    "68"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Direct proportion",
+   "keyConcept": "Double money → double stands",
+   "en": "₹13,600 is double ₹6,800, so stands =68.",
+   "hi": "₹13,600, ₹6,800 का दोगुना है, इसलिए स्टैंड =68।"
+  }
+ },
+ {
+  "id": 175,
+  "shiftQuestionNo": 39,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If ₹2,239 is divided among 269 children such that each girl and each boy get ₹7 and ₹9, respectively, then how many boys are there?",
+   "hi": "यदि ₹2,239 को 269 बच्चों में इस प्रकार विभाजित किया जाता है कि प्रत्येक लड़की और प्रत्येक लड़के को क्रमशः ₹7 और ₹9 प्राप्त होते हैं, तो लड़कों की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "138",
+    "218",
+    "238",
+    "178"
+   ],
+   "hi": [
+    "138",
+    "218",
+    "238",
+    "178"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Boys-girls money equations",
+   "keyConcept": "9b+7(269−b)=2239",
+   "en": "2b=356, boys=178.",
+   "hi": "2b=356, लड़के=178।"
+  }
+ },
+ {
+  "id": 176,
+  "shiftQuestionNo": 45,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "₹5,398 is divided among X, Y, and Z in such a way that if ₹16, ₹15, and ₹75 be deducted from their respective shares, they have money in the ratio 2: 21: 4. Find the difference between the Y’s and Z’s original shares.",
+   "hi": "₹5,398 को X, Y और Z के बीच इस प्रकार बांटा जाता है कि यदि उनके हिस्सों में से क्रमशः ₹16, ₹15 और ₹75 की कटौती कर ली जाए, तो उनके पास 2 : 21 : 4 के अनुपात में धनराशि बचती है। Y और Z के मूल हिस्सों में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,232",
+    "₹3,272",
+    "₹3,182",
+    "₹3,282"
+   ],
+   "hi": [
+    "₹3,232",
+    "₹3,272",
+    "₹3,182",
+    "₹3,282"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Deduct then ratio",
+   "keyConcept": "Remaining5292, parts27, one=196",
+   "en": "Y−Z original =17×196+(15−75)=₹3,272.",
+   "hi": "Y−Z मूल अंतर =17×196−60=₹3,272।"
+  }
+ }
+]
