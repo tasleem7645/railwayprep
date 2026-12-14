@@ -17,14 +17,14 @@
         "25 J"
       ],
       "hi": [
+        "120 J",
         "50 J",
         "125 J",
-        "120 J",
         "25 J"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Kinetic energy = ½mv² = ½ × 10 × 5² = 125 J. Correct option: 125 J.",
       "hi": "गतिज ऊर्जा = ½mv² = ½ × 10 × 5² = 125 J। सही विकल्प: 125 J।"
@@ -49,14 +49,14 @@
         "I"
       ],
       "hi": [
-        "V",
         "W",
-        "I",
-        "U"
+        "U",
+        "V",
+        "I"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "V is on Wednesday, I on Sunday and L on Saturday; applying the J–K gap and W immediately before J leaves Friday for U. Correct option: U.",
       "hi": "V बुधवार को, I रविवार को और L शनिवार को है; J–K के बीच का अंतर और W का J से ठीक पहले होना लगाने पर शुक्रवार U के लिए बचता है। सही विकल्प: U।"
@@ -82,8 +82,8 @@
       ],
       "hi": [
         "200 J",
-        "100 J",
         "120 J",
+        "100 J",
         "400 J"
       ]
     },
@@ -113,9 +113,9 @@
         "2 cm²"
       ],
       "hi": [
-        "0.3 cm²",
-        "13 cm²",
         "5 cm²",
+        "13 cm²",
+        "0.3 cm²",
         "2 cm²"
       ]
     },
@@ -177,14 +177,14 @@
         "−4z(x+y)"
       ],
       "hi": [
-        "−4x(y+z)",
         "−4y(x+z)",
+        "−4x(y+z)",
         "−4(xy+yz+zx)",
         "−4z(x+y)"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Using a² − b² = (a−b)(a+b): [(x−y−z)−(x+y+z)][(x−y−z)+(x+y+z)] = (−2y−2z)(2x) = −4x(y+z). Correct option: −4x(y+z).",
       "hi": "a² − b² = (a−b)(a+b) से: [(x−y−z)−(x+y+z)][(x−y−z)+(x+y+z)] = (−2y−2z)(2x) = −4x(y+z)। सही विकल्प: −4x(y+z)।"
@@ -209,14 +209,14 @@
         "Four"
       ],
       "hi": [
-        "तीन",
-        "एक",
         "दो",
+        "एक",
+        "तीन",
         "चार"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Arranging all seven people facing the centre from the given positions, two people sit between E and F when counted from the right of E. Correct option: Two.",
       "hi": "दी गई स्थितियों से केंद्र की ओर अभिमुख सातों व्यक्तियों को व्यवस्थित करने पर, E के दाएं से गिनने पर E और F के बीच दो व्यक्ति बैठते हैं। सही विकल्प: दो।"
@@ -241,9 +241,9 @@
         "33.6"
       ],
       "hi": [
+        "31.2",
         "36.3",
         "34.2",
-        "31.2",
         "33.6"
       ]
     },
@@ -273,14 +273,14 @@
         "4"
       ],
       "hi": [
-        "4",
         "7",
         "5",
-        "6"
+        "6",
+        "4"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Let the rate and time both be r. Then SI = Pr²/100 = P/4, so r² = 25 and r = 5 years. Correct option: 5.",
       "hi": "माना दर और समय दोनों r हैं। तब साधारण ब्याज = Pr²/100 = P/4, अतः r² = 25 और r = 5 वर्ष। सही विकल्प: 5।"
@@ -305,14 +305,14 @@
         "3 folds"
       ],
       "hi": [
-        "1 तह की",
-        "3 तहों की",
         "2 तहों की",
-        "4 तहों की"
+        "1 तह की",
+        "4 तहों की",
+        "3 तहों की"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "en": "As per BIS SP: 46-2003, an A2 sheet (420 mm × 594 mm) requires 3 folds. Correct option: 3 folds.",
       "hi": "BIS SP: 46-2003 के अनुसार, A2 शीट (420 mm × 594 mm) को मोड़ने के लिए 3 तहों की आवश्यकता होती है। सही विकल्प: 3 तहों की।"
@@ -337,10 +337,10 @@
         "210"
       ],
       "hi": [
-        "210",
         "207",
+        "208",
         "209",
-        "208"
+        "210"
       ]
     },
     "correctIndex": 2,
@@ -369,14 +369,14 @@
         "126"
       ],
       "hi": [
-        "130",
+        "117",
         "108",
-        "126",
-        "117"
+        "130",
+        "126"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "en": "The pattern is +39, −18, +39, −18, +39, so the next term is 148 − 18 = 130. Correct option: 130.",
       "hi": "पैटर्न +39, −18, +39, −18, +39 है, अतः अगला पद 148 − 18 = 130 है। सही विकल्प: 130।"
@@ -401,9 +401,9 @@
         "60"
       ],
       "hi": [
-        "55",
-        "45",
         "75",
+        "45",
+        "55",
         "60"
       ]
     },
@@ -433,14 +433,14 @@
         "independent of the displacement of the ball"
       ],
       "hi": [
+        "शून्य",
         "ऋणात्मक",
         "धनात्मक",
-        "शून्य",
         "गेंद के विस्थापन से स्वतंत्र"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Gravity acts downward while displacement is upward, so the work done by gravity is negative. Correct option: negative.",
       "hi": "गुरुत्वाकर्षण नीचे की ओर कार्य करता है जबकि विस्थापन ऊपर की ओर है, अतः गुरुत्वाकर्षण द्वारा किया गया कार्य ऋणात्मक होता है। सही विकल्प: ऋणात्मक।"
@@ -497,14 +497,14 @@
         "WZRU"
       ],
       "hi": [
-        "WZRU",
         "NQIL",
         "RUNP",
-        "BEWZ"
+        "BEWZ",
+        "WZRU"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "en": "In NQIL, BEWZ and WZRU the position values of the 1st+4th letters equal those of the 2nd+3rd letters; RUNP does not satisfy this. Correct option: RUNP.",
       "hi": "NQIL, BEWZ और WZRU में पहले+चौथे अक्षरों के स्थान-मान दूसरे+तीसरे अक्षरों के स्थान-मान के बराबर हैं; RUNP यह शर्त पूरी नहीं करता। सही विकल्प: RUNP।"
@@ -529,14 +529,14 @@
         "9"
       ],
       "hi": [
+        "6",
         "8",
         "7",
-        "6",
         "9"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Let the grandson's age be x; then son = 5x and grandfather = 10x. So 16x = 128 and x = 8 years. Correct option: 8.",
       "hi": "माना पौत्र की आयु x है; तब पुत्र = 5x और दादा = 10x। अतः 16x = 128 और x = 8 वर्ष। सही विकल्प: 8।"
@@ -561,14 +561,14 @@
         "Both I and II are effects of independent causes."
       ],
       "hi": [
-        "I कारण है और II इसका संभावित प्रभाव है।",
-        "I और II दोनों स्वतंत्र कारणों के प्रभाव हैं।",
         "II कारण है और I इसका संभावित प्रभाव है।",
-        "I और II दोनों स्वतंत्र कारण हैं।"
+        "I कारण है और II इसका संभावित प्रभाव है।",
+        "I और II दोनों स्वतंत्र कारण हैं।",
+        "I और II दोनों स्वतंत्र कारणों के प्रभाव हैं।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "The planned repair of potholes (II) is the cause of the road closure and traffic diversion advisory (I). Correct option: II is the cause and I is its possible effect..",
       "hi": "गड्ढों की मरम्मत की योजना (II) ही सड़क बंद होने और यातायात डायवर्जन सलाह (I) का कारण है। सही विकल्प: II कारण है और I इसका संभावित प्रभाव है।।"
@@ -593,14 +593,14 @@
         "Non-respiratory: Safety helmet, Respiratory: Nose mask"
       ],
       "hi": [
+        "गैर-श्वसन: सुरक्षा चश्मा, श्वसन: सुरक्षा दस्ताने",
         "गैर-श्वसन: नोज़ मास्क, श्वसन: सुरक्षा बूट्स",
         "गैर-श्वसन: ईयर प्लग, श्वसन: सुरक्षा जूते",
-        "गैर-श्वसन: सुरक्षा हेलमेट, श्वसन: नाक मास्क",
-        "गैर-श्वसन: सुरक्षा चश्मा, श्वसन: सुरक्षा दस्ताने"
+        "गैर-श्वसन: सुरक्षा हेलमेट, श्वसन: नाक मास्क"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "A safety helmet is non-respiratory protection, while a nose mask protects the respiratory system. Correct option: Non-respiratory: Safety helmet, Respiratory: Nose mask.",
       "hi": "सुरक्षा हेलमेट गैर-श्वसन सुरक्षा है, जबकि नाक मास्क श्वसन तंत्र की सुरक्षा करता है। सही विकल्प: गैर-श्वसन: सुरक्षा हेलमेट, श्वसन: नाक मास्क।"
@@ -625,14 +625,14 @@
         "Neither Statement 1 nor 2 is true."
       ],
       "hi": [
-        "कथन 1 और कथन 2 दोनों सत्य हैं।",
-        "न तो कथन 1 और न ही कथन 2 सत्य है।",
         "केवल कथन 1 सत्य है।",
-        "केवल कथन 2 सत्य है।"
+        "केवल कथन 2 सत्य है।",
+        "कथन 1 और कथन 2 दोनों सत्य हैं।",
+        "न तो कथन 1 और न ही कथन 2 सत्य है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Daisy-chaining multi-outlet bars is unsafe; keeping equipment away from wet surfaces/hands and protecting cords is correct, so only Statement 2 is true. Correct option: Only Statement 2 is true..",
       "hi": "मल्टी-आउटलेट बारों को एक-दूसरे में लगाना असुरक्षित है; उपकरणों को नम पृष्ठों/गीले हाथों से दूर रखना और तारों की सुरक्षा करना सही है, अतः केवल कथन 2 सत्य है। सही विकल्प: केवल कथन 2 सत्य है।।"
@@ -657,14 +657,14 @@
         "Ignoring minor faults to save costs"
       ],
       "hi": [
-        "नियमित रूप से स्नेहन और निरीक्षण करना।",
         "उपकरणों का उपयोग तब तक करना जब तक कि वे खराब न हो जाएँ।",
-        "लागत बचाने के लिए छोटे-मोटे दोषों की उपेक्षा करना।",
-        "मशीन की मरम्मत से पहले उसके खराब होने की प्रतीक्षा करना।"
+        "नियमित रूप से स्नेहन और निरीक्षण करना।",
+        "मशीन की मरम्मत से पहले उसके खराब होने की प्रतीक्षा करना।",
+        "लागत बचाने के लिए छोटे-मोटे दोषों की उपेक्षा करना।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Regular lubrication and inspection before failure is preventive maintenance. Correct option: Conducting regular lubrication and inspections.",
       "hi": "खराबी से पहले नियमित स्नेहन और निरीक्षण करना निरोधक अनुरक्षण है। सही विकल्प: नियमित रूप से स्नेहन और निरीक्षण करना।।"
@@ -689,14 +689,14 @@
         "V = IR"
       ],
       "hi": [
-        "I = VR",
+        "V = I + R",
         "V = I − R",
-        "V = IR",
-        "V = I + R"
+        "I = VR",
+        "V = IR"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Ohm's law states V = IR. Correct option: V = IR.",
       "hi": "ओम का नियम V = IR है। सही विकल्प: V = IR।"
@@ -721,14 +721,14 @@
         "Wife's father's brother"
       ],
       "hi": [
+        "पत्नी की माता का भाई",
         "पत्नी की माता के भाई का पुत्र",
         "पत्नी के पिता के भाई का पुत्र",
-        "पत्नी के पिता का भाई",
-        "पत्नी की माता का भाई"
+        "पत्नी के पिता का भाई"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "M is the son of N, N is the brother of P, P is the father of S and S is the wife of T; hence M is T's wife's father's brother's son. Correct option: Wife's father's brother's son.",
       "hi": "M, N का पुत्र है, N, P का भाई है, P, S का पिता है और S, T की पत्नी है; अतः M, T की पत्नी के पिता के भाई का पुत्र है। सही विकल्प: पत्नी के पिता के भाई का पुत्र।"
@@ -753,10 +753,10 @@
         "14.3"
       ],
       "hi": [
+        "15.6",
         "13.4",
-        "14.3",
         "11.6",
-        "15.6"
+        "14.3"
       ]
     },
     "correctIndex": 2,
@@ -785,14 +785,14 @@
         "ML⁰T⁻²"
       ],
       "hi": [
-        "ML²T⁻²",
         "ML⁰T",
-        "ML⁰T⁻²",
-        "MLT⁻²"
+        "ML²T⁻²",
+        "MLT⁻²",
+        "ML⁰T⁻²"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Surface tension = force/length, so its dimension is [ML⁰T⁻²]. Correct option: ML⁰T⁻².",
       "hi": "पृष्ठ तनाव = बल/लंबाई, अतः इसकी विमा [ML⁰T⁻²] है। सही विकल्प: ML⁰T⁻²।"
@@ -817,14 +817,14 @@
         "₹2,720"
       ],
       "hi": [
-        "₹2,720",
-        "₹2,560",
         "₹2,620",
-        "₹2,780"
+        "₹2,780",
+        "₹2,560",
+        "₹2,720"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Shop Y sold 34 mangoes on Tuesday at ₹80 each: 34 × 80 = ₹2,720. Correct option: ₹2,720.",
       "hi": "दुकान Y ने मंगलवार को ₹80 प्रति आम की दर से 34 आम बेचे: 34 × 80 = ₹2,720। सही विकल्प: ₹2,720।"
@@ -849,14 +849,14 @@
         "25 m"
       ],
       "hi": [
-        "25 m",
-        "29 m",
+        "33 m",
         "31 m",
-        "33 m"
+        "29 m",
+        "25 m"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "en": "B is 18 m east and 16 m south of A; Y is 18 m east and 47 m south of A, so BY = 47 − 16 = 31 m. Correct option: 31 m.",
       "hi": "B, A से 18 m पूर्व और 16 m दक्षिण में है; Y, A से 18 m पूर्व और 47 m दक्षिण में है, अतः BY = 47 − 16 = 31 m। सही विकल्प: 31 m।"
@@ -882,9 +882,9 @@
       ],
       "hi": [
         "अभिकथन (A) असत्य है, लेकिन कारण (R) सत्य है।",
-        "(A) और (R) दोनों सत्य हैं, लेकिन (R), (A) का सही स्पष्टीकरण नहीं है।",
+        "अभिकथन (A) सत्य है, लेकिन कारण (R) असत्य है।",
         "(A) और (R) दोनों सत्य हैं, और (R), (A) का सही स्पष्टीकरण है।",
-        "अभिकथन (A) सत्य है, लेकिन कारण (R) असत्य है।"
+        "(A) और (R) दोनों सत्य हैं, लेकिन (R), (A) का सही स्पष्टीकरण नहीं है।"
       ]
     },
     "correctIndex": 0,
@@ -915,12 +915,12 @@
       "hi": [
         "2716",
         "3076",
-        "2850",
-        "2896"
+        "2896",
+        "2850"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Volume = √(190 × 285 × 150) = √81,22,500 = 2,850 cm³. Correct option: 2850.",
       "hi": "आयतन = √(190 × 285 × 150) = √81,22,500 = 2,850 cm³। सही विकल्प: 2850।"
@@ -945,8 +945,8 @@
         "Regular machine maintenance only"
       ],
       "hi": [
-        "खतरों को समाप्त करने के लिए मशीन को फिर से डिज़ाइन करना",
         "केवल कर्मचारी शारीरिक फिटनेस प्रशिक्षण",
+        "खतरों को समाप्त करने के लिए मशीन को फिर से डिज़ाइन करना",
         "उचित प्रशिक्षण और अनुभव",
         "केवल नियमित मशीन अनुरक्षण"
       ]
@@ -977,14 +977,14 @@
         "(293.15–323.15) K"
       ],
       "hi": [
+        "(283.15–323.15) K",
         "(308.15–315.15) K",
-        "(293.15–323.15) K",
         "(301.15–323.15) K",
-        "(283.15–323.15) K"
+        "(293.15–323.15) K"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Normal human body temperature is about 310 K (37 °C), which lies in the range (308.15–315.15) K. Correct option: (308.15–315.15) K.",
       "hi": "सामान्य मानव शरीर का तापमान लगभग 310 K (37 °C) होता है, जो (308.15–315.15) K परास में आता है। सही विकल्प: (308.15–315.15) K।"
@@ -1009,14 +1009,14 @@
         "Rubber"
       ],
       "hi": [
+        "चाँदी",
         "प्लास्टिक",
         "ऊन",
-        "चाँदी",
         "रबर"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Silver is a good conductor of heat, whereas plastic, wool and rubber are insulators. Correct option: Silver.",
       "hi": "चाँदी ऊष्मा की सुचालक है, जबकि प्लास्टिक, ऊन और रबर ऊष्मारोधी हैं। सही विकल्प: चाँदी।"
@@ -1041,14 +1041,14 @@
         "To provide free food and beverages to citizens"
       ],
       "hi": [
-        "नागरिकों को ऑनलाइन गेमिंग प्रतियोगिताओं में भाग लेने की सुविधा देना",
+        "नागरिकों को बिल भुगतान, पंजीकरण और सार्वजनिक सूचना जैसी सूचना और सेवाओं तक आसान पहुँच प्रदान करना",
         "सरकारी कर्मचारियों को नागरिकों की सोशल मीडिया गतिविधियों को मॉनिटर करने के लिए सक्षम बनाना",
-        "नागरिकों को निःशुल्क भोजन और पेय पदार्थ उपलब्ध कराना",
-        "नागरिकों को बिल भुगतान, पंजीकरण और सार्वजनिक सूचना जैसी सूचना और सेवाओं तक आसान पहुँच प्रदान करना"
+        "नागरिकों को ऑनलाइन गेमिंग प्रतियोगिताओं में भाग लेने की सुविधा देना",
+        "नागरिकों को निःशुल्क भोजन और पेय पदार्थ उपलब्ध कराना"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Government information kiosks give citizens easy access to information and services like bill payments and registrations. Correct option: To offer citizens easy access to information and services such as bill payments, registrations and public information.",
       "hi": "सरकारी सूचना कियोस्क नागरिकों को बिल भुगतान और पंजीकरण जैसी सूचना और सेवाओं तक आसान पहुँच देते हैं। सही विकल्प: नागरिकों को बिल भुगतान, पंजीकरण और सार्वजनिक सूचना जैसी सूचना और सेवाओं तक आसान पहुँच प्रदान करना।"
@@ -1073,14 +1073,14 @@
         "4"
       ],
       "hi": [
-        "1",
         "7",
-        "4",
-        "5"
+        "5",
+        "1",
+        "4"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "en": "60% of 45 = 27 and 4/5 of 25 = 20; the difference is 27 − 20 = 7. Correct option: 7.",
       "hi": "45 का 60% = 27 और 25 का 4/5 = 20; अंतर 27 − 20 = 7 है। सही विकल्प: 7।"
@@ -1105,14 +1105,14 @@
         "60H"
       ],
       "hi": [
-        "96I",
         "96H",
-        "60H",
-        "96G"
+        "96I",
+        "96G",
+        "60H"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Numbers follow ×4, ÷2, ×4, ÷2, ×4 giving 96; letters advance +1, +2, +3, +4, +5: S, T, V, Y, C, H. Correct option: 96H.",
       "hi": "संख्याएँ ×4, ÷2, ×4, ÷2, ×4 से 96 देती हैं; अक्षर +1, +2, +3, +4, +5 से बढ़ते हैं: S, T, V, Y, C, H। सही विकल्प: 96H।"
@@ -1138,13 +1138,13 @@
       ],
       "hi": [
         "बातचीत को नज़रअंदाज़ करना",
+        "उस व्यक्ति को तुरंत ब्लॉक करना",
         "गलतफ़हमी को विनम्रतापूर्वक और निजी तौर पर संबोधित करना",
-        "दूसरे व्यक्ति को सार्वजनिक रूप से शर्मिंदा करना",
-        "उस व्यक्ति को तुरंत ब्लॉक करना"
+        "दूसरे व्यक्ति को सार्वजनिक रूप से शर्मिंदा करना"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "A misunderstanding online should be addressed politely and privately. Correct option: Addressing the misunderstanding politely and privately.",
       "hi": "ऑनलाइन ग़लतफ़हमी को विनम्रतापूर्वक और निजी तौर पर संबोधित करना चाहिए। सही विकल्प: गलतफ़हमी को विनम्रतापूर्वक और निजी तौर पर संबोधित करना।"
@@ -1169,14 +1169,14 @@
         "Neither conclusion (I) nor (II) follows."
       ],
       "hi": [
-        "केवल निष्कर्ष (II) अनुसरण करता है।",
+        "केवल निष्कर्ष (I) अनुसरण करता है।",
         "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।",
-        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
-        "केवल निष्कर्ष (I) अनुसरण करता है।"
+        "केवल निष्कर्ष (II) अनुसरण करता है।",
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Some cats are rats and all rats are bats, so some cats are bats; conclusion (II) does not follow. Correct option: Only conclusion (I) follows..",
       "hi": "कुछ बिल्लियाँ चूहे हैं और सभी चूहे चमगादड़ हैं, अतः कुछ बिल्लियाँ चमगादड़ हैं; निष्कर्ष (II) अनुसरण नहीं करता। सही विकल्प: केवल निष्कर्ष (I) अनुसरण करता है।।"
@@ -1201,14 +1201,14 @@
         "Distance travelled is 0 km and displacement is 600 km"
       ],
       "hi": [
-        "तय की गई दूरी 0 km है और विस्थापन 600 km है।",
+        "तय की गई दूरी 600 km है और विस्थापन 0 km है।",
         "तय की गई दूरी 300 km है और विस्थापन 0 km है।",
         "तय की गई दूरी 0 km है और विस्थापन 0 km है।",
-        "तय की गई दूरी 600 km है और विस्थापन 0 km है।"
+        "तय की गई दूरी 0 km है और विस्थापन 600 km है।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Total distance = 300 + 300 = 600 km; returning to the start makes displacement 0 km. Correct option: Distance travelled is 600 km and displacement is 0 km.",
       "hi": "कुल दूरी = 300 + 300 = 600 km; प्रारंभिक स्थान पर लौटने से विस्थापन 0 km है। सही विकल्प: तय की गई दूरी 600 km है और विस्थापन 0 km है।।"
@@ -1233,14 +1233,14 @@
         "length only"
       ],
       "hi": [
-        "केवल लंबाई",
-        "केवल अनुप्रस्थ काट क्षेत्रफल",
         "केवल गलनांक",
-        "लंबाई, अनुप्रस्थ काट क्षेत्रफल और उसके पदार्थ की प्रकृति"
+        "लंबाई, अनुप्रस्थ काट क्षेत्रफल और उसके पदार्थ की प्रकृति",
+        "केवल अनुप्रस्थ काट क्षेत्रफल",
+        "केवल लंबाई"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Resistance depends on length, area of cross-section and the nature of the material (R = ρl/A). Correct option: length, area of cross-section, and nature of its material.",
       "hi": "प्रतिरोध लंबाई, अनुप्रस्थ काट क्षेत्रफल और पदार्थ की प्रकृति पर निर्भर करता है (R = ρl/A)। सही विकल्प: लंबाई, अनुप्रस्थ काट क्षेत्रफल और उसके पदार्थ की प्रकृति।"
@@ -1265,14 +1265,14 @@
         "Social media platforms"
       ],
       "hi": [
-        "ईमेल सेवाएँ",
         "वेब पोर्टल",
         "ऑनलाइन भुगतान गेटवे",
+        "ईमेल सेवाएँ",
         "सोशल मीडिया प्लेटफ़ॉर्म"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Railway reservation in e-Governance is commonly done through web portals. Correct option: Web portals.",
       "hi": "ई-गवर्नेंस में रेलवे आरक्षण आमतौर पर वेब पोर्टल के माध्यम से किया जाता है। सही विकल्प: वेब पोर्टल।"
@@ -1329,9 +1329,9 @@
         "FRUIT–FRIUT–TIURF"
       ],
       "hi": [
-        "NIGHT–NGHIT–THGIN",
-        "INDEX–DEXIN–XDEIN",
         "MINOR–MOINR–RNOIM",
+        "INDEX–DEXIN–XDEIN",
+        "NIGHT–NGHIT–THGIN",
         "FRUIT–FRIUT–TIURF"
       ]
     },
@@ -1361,14 +1361,14 @@
         "1.7 m/s"
       ],
       "hi": [
-        "1.7 m/s",
-        "2.5 m/s",
         "0 m/s",
-        "3.2 m/s"
+        "2.5 m/s",
+        "3.2 m/s",
+        "1.7 m/s"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "She returns to the starting point, so displacement is zero and average velocity is 0 m/s. Correct option: 0 m/s.",
       "hi": "वह प्रारंभिक बिंदु पर लौट आती है, अतः विस्थापन शून्य है और औसत वेग 0 m/s है। सही विकल्प: 0 m/s।"
@@ -1393,14 +1393,14 @@
         "watt"
       ],
       "hi": [
-        "वाट",
-        "मीटर",
         "कैंडेला",
-        "मोल"
+        "मोल",
+        "मीटर",
+        "वाट"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "The SI unit of luminous intensity is the candela. Correct option: candela.",
       "hi": "ज्योति तीव्रता का SI मात्रक कैंडेला है। सही विकल्प: कैंडेला।"
@@ -1426,13 +1426,13 @@
       ],
       "hi": [
         "X = 15, Y = 223",
-        "X = 16, Y = 219",
         "X = 16, Y = 222",
-        "X = 18, Y = 219"
+        "X = 18, Y = 219",
+        "X = 16, Y = 219"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "en": "The rule is ×10 − 1: 18 × 10 − 1 = 179 and 22 × 10 − 1 = 219. Correct option: X = 18, Y = 219.",
       "hi": "नियम ×10 − 1 है: 18 × 10 − 1 = 179 और 22 × 10 − 1 = 219। सही विकल्प: X = 18, Y = 219।"
@@ -1457,10 +1457,10 @@
         "47"
       ],
       "hi": [
-        "47",
+        "45",
         "44",
         "46",
-        "45"
+        "47"
       ]
     },
     "correctIndex": 2,
@@ -1489,14 +1489,14 @@
         "10"
       ],
       "hi": [
-        "7",
         "5",
         "14",
+        "7",
         "10"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "en": "There are 7 fundamental (base) units in the SI system. Correct option: 7.",
       "hi": "SI पद्धति में 7 मूल मात्रक होते हैं। सही विकल्प: 7।"
@@ -1521,14 +1521,14 @@
         "3"
       ],
       "hi": [
-        "3",
-        "2",
+        "1",
         "4",
-        "1"
+        "2",
+        "3"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "The clockwise order is A–B–E–C–D–F–G, so counting from the right of C, two people (E and B) sit between C and A. Correct option: 2.",
       "hi": "दक्षिणावर्त क्रम A–B–E–C–D–F–G है, अतः C के दाएं से गिनने पर C और A के बीच दो व्यक्ति (E और B) बैठते हैं। सही विकल्प: 2।"
@@ -1553,10 +1553,10 @@
         "Radiation only"
       ],
       "hi": [
-        "केवल विकिरण",
+        "चालन और विकिरण दोनों",
         "संवहन",
         "केवल चालन",
-        "चालन और विकिरण दोनों"
+        "केवल विकिरण"
       ]
     },
     "correctIndex": 1,
@@ -1585,14 +1585,14 @@
         "Mechanical and Civil"
       ],
       "hi": [
-        "सिविल और इलेक्ट्रॉनिक्स",
         "इलेक्ट्रिकल और इलेक्ट्रॉनिक्स",
-        "मैके निकल और सिविल",
-        "मैके निकल और इलेक्ट्रिकल"
+        "मैके निकल और इलेक्ट्रिकल",
+        "सिविल और इलेक्ट्रॉनिक्स",
+        "मैके निकल और सिविल"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "A building pipeline design needs mechanical and civil drawings referenced together. Correct option: Mechanical and Civil.",
       "hi": "भवन की पाइपलाइन के डिज़ाइन में यांत्रिक और सिविल ड्राइंग्स को एक साथ संदर्भित करना होता है। सही विकल्प: मैके निकल और सिविल।"
@@ -1617,14 +1617,14 @@
         "69.2"
       ],
       "hi": [
-        "70.2",
         "68.2",
-        "69.2",
-        "67.2"
+        "70.2",
+        "67.2",
+        "69.2"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Total score = 12×68 + 18×70 = 816 + 1260 = 2076; average = 2076/30 = 69.2. Correct option: 69.2.",
       "hi": "कुल स्कोर = 12×68 + 18×70 = 816 + 1260 = 2076; औसत = 2076/30 = 69.2। सही विकल्प: 69.2।"
@@ -1650,13 +1650,13 @@
       ],
       "hi": [
         "1 Ω",
+        "2 Ω",
         "8 Ω",
-        "4 Ω",
-        "2 Ω"
+        "4 Ω"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "R ∝ l/A; length doubles and area halves, so resistance becomes 4 times: 2 × 4 = 8 Ω. Correct option: 8 Ω.",
       "hi": "R ∝ l/A; लंबाई दोगुनी और क्षेत्रफल आधा होने से प्रतिरोध 4 गुना हो जाता है: 2 × 4 = 8 Ω। सही विकल्प: 8 Ω।"
@@ -1681,10 +1681,10 @@
         "Work done = force + displacement"
       ],
       "hi": [
-        "किया गया कार्य = बल + विस्थापन",
+        "किया गया कार्य = बल - विस्थापन",
         "किया गया कार्य = बल / विस्थापन",
         "किया गया कार्य = बल × विस्थापन",
-        "किया गया कार्य = बल - विस्थापन"
+        "किया गया कार्य = बल + विस्थापन"
       ]
     },
     "correctIndex": 2,
@@ -1713,14 +1713,14 @@
         "40 V"
       ],
       "hi": [
-        "40 V",
-        "30 V",
+        "10 V",
         "20 V",
-        "10 V"
+        "30 V",
+        "40 V"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "en": "P = V²/R, so 200 = V²/8, V² = 1600 and V = 40 V. Correct option: 40 V.",
       "hi": "P = V²/R, अतः 200 = V²/8, V² = 1600 और V = 40 V। सही विकल्प: 40 V।"
@@ -1745,14 +1745,14 @@
         "On increasing the length of the conductor, resistance remains unchanged."
       ],
       "hi": [
-        "कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध अपरिवर्तित रहता है।",
         "कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध कम हो जाता है।",
+        "कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध बढ़ जाता है।",
         "कं डक्टर की मोटाई बढ़ाने पर प्रतिरोध बढ़ जाता है।",
-        "कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध बढ़ जाता है।"
+        "कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध अपरिवर्तित रहता है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Resistance increases with the length of the conductor (R = ρl/A). Correct option: On increasing the length of the conductor, resistance is increased..",
       "hi": "चालक की लंबाई बढ़ने पर प्रतिरोध बढ़ता है (R = ρl/A)। सही विकल्प: कं डक्टर की लंबाई बढ़ाने पर प्रतिरोध बढ़ जाता है।।"
@@ -1777,14 +1777,14 @@
         "418 m²"
       ],
       "hi": [
-        "416 m²",
+        "414 m²",
         "412 m²",
-        "418 m²",
-        "414 m²"
+        "416 m²",
+        "418 m²"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Radius = 7 m. Wetted area = base + curved surface = πr² + 2πrh = 154 + 264 = 418 m². Correct option: 418 m².",
       "hi": "त्रिज्या = 7 m। गीला पृष्ठ = आधार + वक्र पृष्ठ = πr² + 2πrh = 154 + 264 = 418 m²। सही विकल्प: 418 m²।"
@@ -1809,14 +1809,14 @@
         "Recipient Address, CC, BCC and Attachment"
       ],
       "hi": [
-        "हेडर, बॉडी, फ़ु टर और एन्क्रिप्शन कुं जी",
-        "प्राप्तकर्ता का ऐड्रेस, CC, BCC और अटैचमेंट",
         "सब्जेक्ट लाइन, प्राप्तकर्ता का ऐड्रेस, मैसेज बॉडी और हस्ताक्षर",
-        "यूजरनेम, पासवर्ड, मैसेज बॉडी और हस्ताक्षर"
+        "यूजरनेम, पासवर्ड, मैसेज बॉडी और हस्ताक्षर",
+        "हेडर, बॉडी, फ़ु टर और एन्क्रिप्शन कुं जी",
+        "प्राप्तकर्ता का ऐड्रेस, CC, BCC और अटैचमेंट"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "A standard email consists of subject line, recipient address, message body and signature. Correct option: Subject Line, Recipient Address, Message Body and Signature.",
       "hi": "मानक ई-मेल में विषय पंक्ति, प्राप्तकर्ता का पता, संदेश और हस्ताक्षर होते हैं। सही विकल्प: सब्जेक्ट लाइन, प्राप्तकर्ता का ऐड्रेस, मैसेज बॉडी और हस्ताक्षर।"
@@ -1841,14 +1841,14 @@
         "# = FBG, % = HDJ"
       ],
       "hi": [
-        "# = FBH, % = HDJ",
+        "# = FBH, % = HDI",
         "# = FBH, % = HEJ",
-        "# = FBG, % = HDJ",
-        "# = FBH, % = HDI"
+        "# = FBH, % = HDJ",
+        "# = FBG, % = HDJ"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Each letter decreases by 1: FBH → EAG and IEK → HDJ. Correct option: # = FBH, % = HDJ.",
       "hi": "प्रत्येक अक्षर 1 घटता है: FBH → EAG और IEK → HDJ। सही विकल्प: # = FBH, % = HDJ।"
@@ -1873,14 +1873,14 @@
         "measure the current only"
       ],
       "hi": [
+        "केवल वोल्टता को मापने के लिए",
         "धारा और वोल्टता दोनों को मापने के लिए",
         "परिपथ में प्रतिरोध को परिवर्तित करने के लिए",
-        "केवल धारा को मापने के लिए",
-        "केवल वोल्टता को मापने के लिए"
+        "केवल धारा को मापने के लिए"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "en": "A rheostat is used to change (vary) the resistance in the circuit. Correct option: change the resistance in the circuit.",
       "hi": "धारा नियंत्रक (rheostat) का उपयोग परिपथ में प्रतिरोध बदलने के लिए किया जाता है। सही विकल्प: परिपथ में प्रतिरोध को परिवर्तित करने के लिए।"
@@ -1905,14 +1905,14 @@
         "1400"
       ],
       "hi": [
-        "1400",
-        "1800",
         "1260",
-        "2100"
+        "2100",
+        "1800",
+        "1400"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "en": "After selling 40%, 60% remains: 60% of the original = 840, so original = 840 × 100/60 = 1400. Correct option: 1400.",
       "hi": "40% बेचने के बाद 60% बचता है: मूल का 60% = 840, अतः मूल संख्या = 840 × 100/60 = 1400। सही विकल्प: 1400।"
@@ -1937,14 +1937,14 @@
         "WC – UL"
       ],
       "hi": [
+        "DJ – BT",
         "MS – KB",
         "TZ – RI",
-        "DJ – BT",
         "WC – UL"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "In MS–KB, TZ–RI and WC–UL the shifts are −2 and −17 (i.e. +9); DJ–BT has shifts −2 and +10, so it is the odd pair. Correct option: DJ – BT.",
       "hi": "MS–KB, TZ–RI और WC–UL में परिवर्तन −2 और −17 (अर्थात +9) हैं; DJ–BT में परिवर्तन −2 और +10 हैं, अतः यही असंगत युग्म है। सही विकल्प: DJ – BT।"
@@ -1970,9 +1970,9 @@
       ],
       "hi": [
         "16",
-        "15",
+        "19",
         "14",
-        "19"
+        "15"
       ]
     },
     "correctIndex": 0,
@@ -2033,14 +2033,14 @@
         "OTH"
       ],
       "hi": [
-        "SXF",
-        "OTH",
         "QWG",
-        "MRI"
+        "SXF",
+        "MRI",
+        "OTH"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Each step is +2, +2, −1: INK, KPJ, MRI, OTH, QVG, SXF; hence QWG is incorrect. Correct option: QWG.",
       "hi": "प्रत्येक चरण +2, +2, −1 है: INK, KPJ, MRI, OTH, QVG, SXF; अतः QWG गलत है। सही विकल्प: QWG।"
@@ -2067,12 +2067,12 @@
       "hi": [
         "kc",
         "ns",
-        "sp",
-        "bg"
+        "bg",
+        "sp"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "en": "'wait' is common to both sentences and 'bg' is the common code, so wait = bg. Correct option: bg.",
       "hi": "'wait' दोनों वाक्यों में उभयनिष्ठ है और 'bg' उभयनिष्ठ कूट है, अतः wait = bg। सही विकल्प: bg।"
@@ -2097,14 +2097,14 @@
         "Acid rain"
       ],
       "hi": [
-        "निर्वनीकरण",
-        "अम्लीय वर्षा",
         "वैश्विक तापन",
-        "ओज़ोन अवक्षय"
+        "ओज़ोन अवक्षय",
+        "निर्वनीकरण",
+        "अम्लीय वर्षा"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "The gradual rise in Earth's average temperature due to greenhouse gases is global warming. Correct option: Global warming.",
       "hi": "ग्रीनहाउस गैसों के कारण पृथ्वी के औसत तापमान में क्रमिक वृद्धि ही ग्लोबल वार्मिंग है। सही विकल्प: वैश्विक तापन।"
@@ -2129,14 +2129,14 @@
         "Both base and derived units"
       ],
       "hi": [
-        "व्युत्पन्न मात्रक",
         "न तो मूल और न ही व्युत्पन्न मात्रक",
-        "मूल और व्युत्पन्न दोनों मात्रक",
-        "मूल मात्रक"
+        "मूल मात्रक",
+        "व्युत्पन्न मात्रक",
+        "मूल और व्युत्पन्न दोनों मात्रक"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Only base units measure fundamental physical quantities. Correct option: Base units.",
       "hi": "केवल मूल मात्रक ही मूल भौतिक राशियों को मापते हैं। सही विकल्प: मूल मात्रक।"
@@ -2161,14 +2161,14 @@
         "153"
       ],
       "hi": [
-        "144",
         "165",
         "156",
+        "144",
         "153"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Alternate terms decrease by 8 (197, 189, 181, 173, 165) and increase by 17 (112, 129, 146, 163), so the next term is 165. Correct option: 165.",
       "hi": "एकांतर पद 8 घटते हैं (197, 189, 181, 173, 165) और 17 बढ़ते हैं (112, 129, 146, 163), अतः अगला पद 165 है। सही विकल्प: 165।"
@@ -2194,9 +2194,9 @@
       ],
       "hi": [
         "₹300",
-        "₹340",
+        "₹430",
         "₹250",
-        "₹430"
+        "₹340"
       ]
     },
     "correctIndex": 0,
@@ -2226,8 +2226,8 @@
       ],
       "hi": [
         "2",
-        "5",
         "6",
+        "5",
         "3"
       ]
     },
@@ -2257,14 +2257,14 @@
         "Alters the colour of water"
       ],
       "hi": [
-        "जल में ऑक्सीजन का स्तर कम करता है",
         "जल का pH बढ़ाता है",
+        "जल में ऑक्सीजन का स्तर कम करता है",
         "अवसाद जल्द ही जम जाते हैं",
         "जल का रंग बदल देता है"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Thermal pollution of water reduces the dissolved oxygen level in water. Correct option: Oxygen level in water gets reduced.",
       "hi": "जल का तापीय प्रदूषण जल में घुली ऑक्सीजन का स्तर घटा देता है। सही विकल्प: जल में ऑक्सीजन का स्तर कम करता है।"
@@ -2290,13 +2290,13 @@
       ],
       "hi": [
         "46%",
+        "49%",
         "55%",
-        "50%",
-        "49%"
+        "50%"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "After 32% discount price = 5100 × 0.68 = ₹3,468. To reach ₹1,734 (half), a further 50% discount is needed. Correct option: 50%.",
       "hi": "32% छूट के बाद मूल्य = 5100 × 0.68 = ₹3,468। ₹1,734 (आधा) तक पहुँचने के लिए अतिरिक्त 50% छूट चाहिए। सही विकल्प: 50%।"
@@ -2321,14 +2321,14 @@
         "Convection"
       ],
       "hi": [
+        "विकिरण",
         "चालन",
-        "संवहन",
         "अवशोषण",
-        "विकिरण"
+        "संवहन"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "A hot utensil mainly loses heat to its surroundings by radiation. Correct option: Radiation.",
       "hi": "गर्म बर्तन मुख्य रूप से विकिरण द्वारा अपने परिवेश में ऊष्मा खोता है। सही विकल्प: विकिरण।"
@@ -2353,14 +2353,14 @@
         "Aluminium"
       ],
       "hi": [
-        "प्लास्टिक",
-        "ऐलुमिनियम",
         "चाँदी",
-        "तांबा"
+        "तांबा",
+        "प्लास्टिक",
+        "ऐलुमिनियम"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Plastic is a heat insulator; silver, copper and aluminium are conductors. Correct option: Plastic.",
       "hi": "प्लास्टिक ऊष्मारोधी है; चाँदी, ताँबा और ऐलुमिनियम चालक हैं। सही विकल्प: प्लास्टिक।"
@@ -2385,14 +2385,14 @@
         "5–15 m/s"
       ],
       "hi": [
+        "12–25 m/s",
         "0–2 m/s",
-        "5–15 m/s",
         "3–5 m/s",
-        "12–25 m/s"
+        "5–15 m/s"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Most commercial wind turbines operate efficiently at wind speeds of about 5–15 m/s. Correct option: 5–15 m/s.",
       "hi": "अधिकांश वाणिज्यिक पवन टर्बाइन लगभग 5–15 m/s की पवन गति पर कुशलतापूर्वक संचालित होते हैं। सही विकल्प: 5–15 m/s।"
@@ -2417,14 +2417,14 @@
         "both metal and plastic are good conductors of heat"
       ],
       "hi": [
-        "धातु और प्लास्टिक दोनों ऊष्मा के सुचालक होते हैं।",
-        "धातु और प्लास्टिक दोनों ऊष्मारोधी होते हैं।",
         "धातु ऊष्मा का सुचालक होता है और प्लास्टिक ऊष्मारोधी होता है।",
-        "धातु ऊष्मारोधी होती है और प्लास्टिक ऊष्मा का सुचालक होता है।"
+        "धातु और प्लास्टिक दोनों ऊष्मारोधी होते हैं।",
+        "धातु ऊष्मारोधी होती है और प्लास्टिक ऊष्मा का सुचालक होता है।",
+        "धातु और प्लास्टिक दोनों ऊष्मा के सुचालक होते हैं।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Metal conducts heat to the food while plastic handles insulate the hand from heat. Correct option: metal is a good conductor of heat and plastic is an insulator.",
       "hi": "धातु भोजन तक ऊष्मा पहुँचाती है जबकि प्लास्टिक हैंडल हाथ को ऊष्मा से बचाते हैं। सही विकल्प: धातु ऊष्मा का सुचालक होता है और प्लास्टिक ऊष्मारोधी होता है।।"
@@ -2449,14 +2449,14 @@
         "3"
       ],
       "hi": [
+        "1",
         "2",
         "4",
-        "1",
         "3"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "F = 4, D = 5, B = 1, and E immediately below C gives E = 2, C = 3; two people (floors 3 and 4) live between D and E. Correct option: 2.",
       "hi": "F = 4, D = 5, B = 1, और E के C के ठीक नीचे होने से E = 2, C = 3; D और E के बीच दो व्यक्ति (तल 3 और 4) रहते हैं। सही विकल्प: 2।"
@@ -2481,14 +2481,14 @@
         "12 J"
       ],
       "hi": [
-        "12 J",
-        "4 J",
         "3 J",
-        "10 J"
+        "4 J",
+        "10 J",
+        "12 J"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Work = force × displacement = 6 × 2 = 12 J. Correct option: 12 J.",
       "hi": "कार्य = बल × विस्थापन = 6 × 2 = 12 J। सही विकल्प: 12 J।"
@@ -2513,14 +2513,14 @@
         "Four"
       ],
       "hi": [
-        "चार",
+        "एक",
         "दो",
         "तीन",
-        "एक"
+        "चार"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Only '&' (in Q & *) is immediately preceded by a letter and immediately followed by a symbol, so there is one such symbol. Correct option: One.",
       "hi": "केवल '&' (Q & * में) के ठीक पहले अक्षर और ठीक बाद में प्रतीक है, अतः ऐसा एक प्रतीक है। सही विकल्प: एक।"
@@ -2545,14 +2545,14 @@
         "Statements 2 and 4 are true."
       ],
       "hi": [
-        "कथन 1 और 3 सत्य हैं।",
-        "कथन 2 और 4 सत्य हैं।",
         "कथन 1 और 2 सत्य हैं।",
-        "कथन 3 और 4 सत्य हैं।"
+        "कथन 1 और 3 सत्य हैं।",
+        "कथन 3 और 4 सत्य हैं।",
+        "कथन 2 और 4 सत्य हैं।"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Keeping tools in their proper place (2) and replacing worn-out/damaged tools immediately (4) are true; statements 1 and 3 are unsafe. Correct option: Statements 2 and 4 are true..",
       "hi": "औजारों को उचित स्थान पर रखना (2) और पुराने/क्षतिग्रस्त औजारों को तुरंत बदलना (4) सत्य है; कथन 1 और 3 असुरक्षित हैं। सही विकल्प: कथन 2 और 4 सत्य हैं।।"
@@ -2577,14 +2577,14 @@
         "The normal human body temperature is 98.6°F."
       ],
       "hi": [
-        "मानव शरीर का तापमान मापने के लिए प्रयोगशाला थर्मामीटर का उपयोग किया जाता है।",
+        "तापमान को एक ताप पैमाने से दूसरे ताप पैमाने में परिवर्तित करने की कोई विधि नहीं है।",
         "सामान्य मानव शरीर का तापमान 45°C होता है।",
-        "सामान्य मानव शरीर का तापमान 98.6°F होता है।",
-        "तापमान को एक ताप पैमाने से दूसरे ताप पैमाने में परिवर्तित करने की कोई विधि नहीं है।"
+        "मानव शरीर का तापमान मापने के लिए प्रयोगशाला थर्मामीटर का उपयोग किया जाता है।",
+        "सामान्य मानव शरीर का तापमान 98.6°F होता है।"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Normal human body temperature is 98.6 °F (37 °C). Correct option: The normal human body temperature is 98.6°F..",
       "hi": "सामान्य मानव शरीर का तापमान 98.6 °F (37 °C) होता है। सही विकल्प: सामान्य मानव शरीर का तापमान 98.6°F होता है।।"
@@ -2610,13 +2610,13 @@
       ],
       "hi": [
         "जले हुए स्थान पर मक्खन लगाएं",
-        "जो भी फफोले बनें उन्हें फोड़ दें",
+        "जले हुए स्थान पर ठंडा पानी डालें",
         "जले हुए स्थान को मोटे कपड़े से ढकें",
-        "जले हुए स्थान पर ठंडा पानी डालें"
+        "जो भी फफोले बनें उन्हें फोड़ दें"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "For a minor burn, first run cool water over the burn. Correct option: Run cool water over the burn.",
       "hi": "मामूली जलन पर सबसे पहले जले हुए भाग पर ठंडा पानी बहाना चाहिए। सही विकल्प: जले हुए स्थान पर ठंडा पानी डालें।"
@@ -2641,14 +2641,14 @@
         "42 – 84 – 74 – 222"
       ],
       "hi": [
+        "35 – 70 – 55 – 165",
         "73 – 146 – 114 – 228",
         "13 – 26 – 46 – 138",
-        "42 – 84 – 74 – 222",
-        "35 – 70 – 55 – 165"
+        "42 – 84 – 74 – 222"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "en": "The operations are ×2, −15, ×3: 35 → 70 → 55 → 165. Correct option: 35 – 70 – 55 – 165.",
       "hi": "संक्रियाएँ ×2, −15, ×3 हैं: 35 → 70 → 55 → 165। सही विकल्प: 35 – 70 – 55 – 165।"
@@ -2673,14 +2673,14 @@
         "80"
       ],
       "hi": [
-        "80",
-        "70",
+        "90",
         "60",
-        "90"
+        "70",
+        "80"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "en": "A + B = 140 and B + C = 220; subtracting gives C − A = 80. Correct option: 80.",
       "hi": "A + B = 140 और B + C = 220; घटाने पर C − A = 80। सही विकल्प: 80।"
@@ -2705,14 +2705,14 @@
         "45%"
       ],
       "hi": [
-        "46%",
         "49%",
-        "45%",
-        "47%"
+        "46%",
+        "47%",
+        "45%"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Discount = 1590 − 835 = ₹755; discount % = 755/1590 × 100 ≈ 47%. Correct option: 47%.",
       "hi": "छूट = 1590 − 835 = ₹755; छूट % = 755/1590 × 100 ≈ 47%। सही विकल्प: 47%।"
@@ -2737,14 +2737,14 @@
         "5"
       ],
       "hi": [
-        "5",
-        "4",
         "2",
-        "1"
+        "1",
+        "4",
+        "5"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "5 men do 7/9 of the work, leaving 2/9. 9 women do the whole work in 9 days, so 2 women finish 2/9 in 9 days. Correct option: 2.",
       "hi": "5 पुरुष 7/9 कार्य कर लेते हैं, 2/9 बचता है। 9 महिलाएँ पूरा कार्य 9 दिन में करती हैं, अतः 2 महिलाएँ 2/9 कार्य 9 दिन में पूरा करेंगी। सही विकल्प: 2।"
@@ -2769,14 +2769,14 @@
         "144°"
       ],
       "hi": [
-        "180°",
-        "54°",
         "126°",
+        "54°",
+        "180°",
         "144°"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Angles are 3x and 7x with 10x = 180°, so x = 18° and the greater angle is 126°. Correct option: 126°.",
       "hi": "कोण 3x और 7x हैं तथा 10x = 180°, अतः x = 18° और बड़ा कोण 126° है। सही विकल्प: 126°।"
@@ -2803,12 +2803,12 @@
       "hi": [
         "इन्सर्ट इमेजेज (Insert images)",
         "कमेंट ऑन टेक्स्ट (Comment on text)",
-        "ट्रैक चेंजेज़ (Track changes)",
-        "क्रिएट टेबल्स (Create tables)"
+        "क्रिएट टेबल्स (Create tables)",
+        "ट्रैक चेंजेज़ (Track changes)"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "en": "Google Docs offers inserting images, comments and tables, but not 'Track changes' (it has Suggesting mode instead). Correct option: Track changes.",
       "hi": "Google Docs में चित्र डालना, टिप्पणी और तालिका उपलब्ध हैं, लेकिन 'Track changes' उपलब्ध नहीं है (इसके स्थान पर सुझाव मोड है)। सही विकल्प: ट्रैक चेंजेज़ (Track changes)।"
@@ -2834,13 +2834,13 @@
       ],
       "hi": [
         "−1/3",
-        "−8/7",
         "1/3",
+        "−8/7",
         "8/7"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "en": "tan R = 1/2 gives sin R = 1/√5, cos R = 2/√5, sin P = 2/√5, cos P = 1/√5, sec P = cosec R = √5. Numerator = √5(6/√5 − 2/√5) = 4; denominator = 4√5(4/√5 − 1/√5) = 12; value = 4/12 = 1/3. Correct option: 1/3.",
       "hi": "tan R = 1/2 से sin R = 1/√5, cos R = 2/√5, sin P = 2/√5, cos P = 1/√5, sec P = cosec R = √5। अंश = √5(6/√5 − 2/√5) = 4; हर = 4√5(4/√5 − 1/√5) = 12; मान = 4/12 = 1/3। सही विकल्प: 1/3।"
@@ -2865,14 +2865,14 @@
         "Only length of the wire"
       ],
       "hi": [
-        "केवल तार की लंबाई",
-        "केवल तार का पदार्थ",
         "तार की लंबाई, अनुप्रस्थ काट क्षेत्रफल और पदार्थ",
-        "केवल तार की लंबाई और अनुप्रस्थ काट क्षेत्रफल"
+        "केवल तार का पदार्थ",
+        "केवल तार की लंबाई और अनुप्रस्थ काट क्षेत्रफल",
+        "केवल तार की लंबाई"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Resistance depends on the length, cross-sectional area and material of the wire. Correct option: The length, cross-sectional area and material of the wire.",
       "hi": "प्रतिरोध तार की लंबाई, अनुप्रस्थ काट क्षेत्रफल और पदार्थ पर निर्भर करता है। सही विकल्प: तार की लंबाई, अनुप्रस्थ काट क्षेत्रफल और पदार्थ।"
@@ -2898,13 +2898,13 @@
       ],
       "hi": [
         "लंबाई, समय और ऊर्जा",
-        "द्रव्यमान, समय और बल",
+        "लंबाई, द्रव्यमान और समय",
         "लंबाई, द्रव्यमान और चाल",
-        "लंबाई, द्रव्यमान और समय"
+        "द्रव्यमान, समय और बल"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Mechanical quantities are expressed using length, mass and time. Correct option: Length, mass and time.",
       "hi": "यांत्रिक राशियों को लंबाई, द्रव्यमान और समय द्वारा व्यक्त किया जाता है। सही विकल्प: लंबाई, द्रव्यमान और समय।"
@@ -2929,14 +2929,14 @@
         "heat energy and chemical energy"
       ],
       "hi": [
-        "रासायनिक ऊर्जा और विद्युत ऊर्जा",
         "विद्युत ऊर्जा और प्रकाश ऊर्जा",
-        "ऊष्मीय ऊर्जा और रासायनिक ऊर्जा",
-        "स्थितिज ऊर्जा और गतिज ऊर्जा"
+        "रासायनिक ऊर्जा और विद्युत ऊर्जा",
+        "स्थितिज ऊर्जा और गतिज ऊर्जा",
+        "ऊष्मीय ऊर्जा और रासायनिक ऊर्जा"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Mechanical energy = potential energy + kinetic energy. Correct option: potential energy and kinetic energy.",
       "hi": "यांत्रिक ऊर्जा = स्थितिज ऊर्जा + गतिज ऊर्जा। सही विकल्प: स्थितिज ऊर्जा और गतिज ऊर्जा।"
@@ -2962,8 +2962,8 @@
       ],
       "hi": [
         "60.2",
-        "63.2",
         "59.2",
+        "63.2",
         "62.2"
       ]
     },
@@ -2994,13 +2994,13 @@
       ],
       "hi": [
         "एक",
-        "तीन",
         "दो",
+        "तीन",
         "चार"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "en": "'%' (in # % S) and '£' (in * £ B) are each preceded by a symbol and followed by a letter, so there are two such symbols. Correct option: Two.",
       "hi": "'%' (# % S में) और '£' (* £ B में) दोनों के ठीक पहले प्रतीक और ठीक बाद में अक्षर है, अतः ऐसे दो प्रतीक हैं। सही विकल्प: दो।"
@@ -3025,14 +3025,14 @@
         "400 J"
       ],
       "hi": [
-        "784 J",
         "392 J",
         "300 J",
+        "784 J",
         "400 J"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Potential energy = mgh = 5 × 9.8 × 8 = 392 J. Correct option: 392 J.",
       "hi": "स्थितिज ऊर्जा = mgh = 5 × 9.8 × 8 = 392 J। सही विकल्प: 392 J।"
@@ -3057,14 +3057,14 @@
         "8816"
       ],
       "hi": [
-        "8034",
-        "8019",
         "8813",
+        "8019",
+        "8034",
         "8816"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Each divisor exceeds its remainder by 7 and LCM(21, 42, 147, 105) = 1470, so the number is 1470k − 7; the four-digit option is 1470×6 − 7 = 8813. Correct option: 8813.",
       "hi": "प्रत्येक भाजक अपने शेषफल से 7 अधिक है और LCM(21, 42, 147, 105) = 1470, अतः संख्या 1470k − 7 है; चार अंकों का विकल्प 1470×6 − 7 = 8813 है। सही विकल्प: 8813।"
@@ -3089,14 +3089,14 @@
         "Stand on a stool."
       ],
       "hi": [
-        "परिपथ बंद करने।",
         "सुरक्षा बेल्ट पहनने।",
-        "स्टूल पर खड़े होने।",
-        "रबर के दस्ताने पहनने।"
+        "रबर के दस्ताने पहनने।",
+        "परिपथ बंद करने।",
+        "स्टूल पर खड़े होने।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "en": "Before replacing a fuse, switch off the circuit. Correct option: Switch off circuit..",
       "hi": "फ्यूज बदलने से पहले परिपथ बंद (switch off) कर देना चाहिए। सही विकल्प: परिपथ बंद करने।।"
@@ -3121,14 +3121,14 @@
         "Incineration"
       ],
       "hi": [
-        "क्लोरीनीकरण",
-        "भस्मीकरण",
         "अम्ल उदासीनीकरण",
-        "तेल निस्यंदन"
+        "क्लोरीनीकरण",
+        "तेल निस्यंदन",
+        "भस्मीकरण"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "Chlorination is commonly used to disinfect drinking water. Correct option: Chlorination.",
       "hi": "पेयजल को कीटाणुरहित करने के लिए सामान्यतः क्लोरीनेशन का उपयोग किया जाता है। सही विकल्प: क्लोरीनीकरण।"
@@ -3153,14 +3153,14 @@
         "56"
       ],
       "hi": [
+        "58",
         "68",
         "60",
-        "58",
         "56"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "en": "32 − 4[4 + 5(4 − 4(6−2) + 4) − 18] ÷ 6 = 32 − 4[4 + 5(−8) − 18] ÷ 6 = 32 − 4(−54) ÷ 6 = 32 + 36 = 68. Correct option: 68.",
       "hi": "32 − 4[4 + 5(4 − 4(6−2) + 4) − 18] ÷ 6 = 32 − 4[4 + 5(−8) − 18] ÷ 6 = 32 − 4(−54) ÷ 6 = 32 + 36 = 68। सही विकल्प: 68।"
@@ -3185,14 +3185,14 @@
         "length of conductor"
       ],
       "hi": [
-        "चालक के सिरों के बीच विभवान्तर",
-        "चालक की लंबाई",
         "पदार्थ",
-        "अनुप्रस्थ-काट के क्षेत्रफल"
+        "चालक के सिरों के बीच विभवान्तर",
+        "अनुप्रस्थ-काट के क्षेत्रफल",
+        "चालक की लंबाई"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "en": "Resistivity depends on the material (and temperature), not on length or cross-sectional area. Correct option: material.",
       "hi": "प्रतिरोधकता पदार्थ (और तापमान) पर निर्भर करती है, लंबाई या अनुप्रस्थ काट क्षेत्रफल पर नहीं। सही विकल्प: पदार्थ।"

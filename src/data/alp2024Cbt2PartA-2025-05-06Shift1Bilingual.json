@@ -17,14 +17,14 @@
         "2R"
       ],
       "hi": [
-        "2R",
         "4R",
+        "R/2",
         "R/4",
-        "R/2"
+        "2R"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Electricity – Resistance",
       "keyConcept": "Electricity – Resistance",
@@ -51,14 +51,14 @@
         "490 J"
       ],
       "hi": [
-        "490 J",
-        "400 J",
         "450 J",
-        "500 J"
+        "400 J",
+        "500 J",
+        "490 J"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Work, Power and Energy – Potential Energy",
       "keyConcept": "Work, Power and Energy – Potential Energy",
@@ -119,14 +119,14 @@
         "7"
       ],
       "hi": [
-        "7",
-        "11",
         "9",
-        "3"
+        "3",
+        "11",
+        "7"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Units and Measurements – SI Units",
       "keyConcept": "Units and Measurements – SI Units",
@@ -153,14 +153,14 @@
         "180"
       ],
       "hi": [
-        "180",
         "199",
+        "171",
         "188",
-        "171"
+        "180"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Number Series",
       "keyConcept": "Number Series",
@@ -187,14 +187,14 @@
         "27"
       ],
       "hi": [
-        "31",
-        "27",
         "28.6",
-        "29.5"
+        "29.5",
+        "31",
+        "27"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Time, Speed and Distance",
       "keyConcept": "Time, Speed and Distance",
@@ -221,14 +221,14 @@
         "one-dimensional figure, which has length but no width"
       ],
       "hi": [
-        "एक-विमीय आकृति है, जिसमें लंबाई तो होती है लेकिन चौड़ाई नहीं होती",
         "बंद वक्र होती है जहां सभी बिंदु एक निश्चित केंद्र बिंदु से समान दूरी पर होते",
+        "लंबाई, चौड़ाई और ऊंचाई वाली त्रि-विमीय वस्तु होती",
         "स्पेस में या ड्राइंग शीट पर विमाहीन स्थान है जिसमें कोई चौड़ाई, ऊंचाई या गहराई नहीं होती",
-        "लंबाई, चौड़ाई और ऊंचाई वाली त्रि-विमीय वस्तु होती"
+        "एक-विमीय आकृति है, जिसमें लंबाई तो होती है लेकिन चौड़ाई नहीं होती"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Engineering Drawing – Lines",
       "keyConcept": "Engineering Drawing – Lines",
@@ -255,14 +255,14 @@
         "9 seconds"
       ],
       "hi": [
-        "9 सेकंड",
-        "14 सेकंड",
+        "7 सेकंड",
         "18 सेकंड",
-        "7 सेकंड"
+        "14 सेकंड",
+        "9 सेकंड"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Trains – Relative Speed",
       "keyConcept": "Trains – Relative Speed",
@@ -289,14 +289,14 @@
         "560"
       ],
       "hi": [
-        "560",
-        "1,280",
+        "600",
         "1,320",
-        "600"
+        "1,280",
+        "560"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Percentage – Income and Expenditure",
       "keyConcept": "Percentage – Income and Expenditure",
@@ -324,13 +324,13 @@
       ],
       "hi": [
         "12,600 m³",
+        "14,000 m³",
         "15,400 m³",
-        "11,200 m³",
-        "14,000 m³"
+        "11,200 m³"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Wall area = 2(l+b)h.",
       "keyConcept": "Mensuration – Volume of a Hall",
@@ -358,14 +358,14 @@
         "10%"
       ],
       "hi": [
-        "15%",
-        "10%",
         "18%",
-        "16%"
+        "15%",
+        "16%",
+        "10%"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Discount",
       "keyConcept": "Discount",
@@ -392,14 +392,14 @@
         "Sort"
       ],
       "hi": [
-        "सॉर्ट (Sort)",
+        "सुपरवाइज़ (Supervise)",
         "स्टैंडर्डाइज़ (Standardise)",
         "सस्टेन (Sustain)",
-        "सुपरवाइज़ (Supervise)"
+        "सॉर्ट (Sort)"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Workshop Practice – 5S",
       "keyConcept": "Workshop Practice – 5S",
@@ -426,9 +426,9 @@
         "The white container becomes hotter than the black container."
       ],
       "hi": [
-        "किसी भी पात्र पर कोई प्रभाव नहीं पड़ता है।",
-        "काला पात्र, सफेद पात्र की तुलना में अधिक गर्म हो जाता है।",
         "दोनों पात्र समान रूप से गर्म हो जाते हैं।",
+        "काला पात्र, सफेद पात्र की तुलना में अधिक गर्म हो जाता है।",
+        "किसी भी पात्र पर कोई प्रभाव नहीं पड़ता है।",
         "सफेद पात्र, काले पात्र की तुलना में अधिक गर्म हो जाता है।"
       ]
     },
@@ -460,14 +460,14 @@
         "155"
       ],
       "hi": [
-        "155",
-        "175",
+        "161",
         "149",
-        "161"
+        "175",
+        "155"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Number Series",
       "keyConcept": "Number Series",
@@ -529,13 +529,13 @@
       ],
       "hi": [
         "433",
-        "431",
         "434",
+        "431",
         "432"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "HCF and LCM",
       "keyConcept": "HCF and LCM",
@@ -563,13 +563,13 @@
       ],
       "hi": [
         "1365",
-        "1080",
+        "805",
         "833",
-        "805"
+        "1080"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Mensuration – Cuboid",
       "keyConcept": "Mensuration – Cuboid",
@@ -598,8 +598,8 @@
       "hi": [
         "ऊन",
         "तांबा",
-        "ऐलुमिनियम छड़",
-        "स्टील की चम्मच"
+        "स्टील की चम्मच",
+        "ऐलुमिनियम छड़"
       ]
     },
     "correctIndex": 0,
@@ -630,14 +630,14 @@
         "Four"
       ],
       "hi": [
-        "चार",
-        "दो",
+        "तीन",
         "एक",
-        "तीन"
+        "दो",
+        "चार"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Scheduling – Days of the Week",
       "keyConcept": "Scheduling – Days of the Week",
@@ -664,14 +664,14 @@
         "40 J"
       ],
       "hi": [
-        "2400 J",
-        "500 J",
         "1000 J",
+        "500 J",
+        "2400 J",
         "40 J"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Electricity – Heating Effect",
       "keyConcept": "Electricity – Heating Effect",
@@ -699,13 +699,13 @@
       ],
       "hi": [
         "0.16 m/s",
-        "4 m/s",
         "40 m/s",
+        "4 m/s",
         "16 m/s"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Work, Power and Energy – Kinetic Energy",
       "keyConcept": "Work, Power and Energy – Kinetic Energy",
@@ -732,14 +732,14 @@
         "35°C to 42°C"
       ],
       "hi": [
+        "10°C से 45°C",
         "31°C से 44°C",
         "30°C से 43°C",
-        "35°C से 42°C",
-        "10°C से 45°C"
+        "35°C से 42°C"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Heat – Thermometer",
       "keyConcept": "Heat – Thermometer",
@@ -766,14 +766,14 @@
         "92,000"
       ],
       "hi": [
-        "1,40,000",
+        "1,12,000",
         "1,14,240",
-        "92,000",
-        "1,12,000"
+        "1,40,000",
+        "92,000"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Percentage – Successive Increase",
       "keyConcept": "Percentage – Successive Increase",
@@ -800,14 +800,14 @@
         "accelerated motion"
       ],
       "hi": [
-        "त्वरित गति",
         "एकसमान गति",
+        "असमान गति",
         "मंदित गति",
-        "असमान गति"
+        "त्वरित गति"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Motion – Uniform Motion",
       "keyConcept": "Motion – Uniform Motion",
@@ -834,14 +834,14 @@
         "MU – QL"
       ],
       "hi": [
-        "WE – AU",
-        "MU – QL",
         "DL – HB",
-        "SA – WQ"
+        "WE – AU",
+        "SA – WQ",
+        "MU – QL"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Letter Series – Odd One Out",
       "keyConcept": "Letter Series – Odd One Out",
@@ -868,10 +868,10 @@
         "Hydroelectric power"
       ],
       "hi": [
-        "जलविद्युत ऊर्जा",
         "पवन ऊर्जा",
+        "सौर तापीय ऊर्जा",
         "हाइड्रोजन ईंधन सेल",
-        "सौर तापीय ऊर्जा"
+        "जलविद्युत ऊर्जा"
       ]
     },
     "correctIndex": 2,
@@ -902,14 +902,14 @@
         "25 – 625 – 725 – 675"
       ],
       "hi": [
-        "23 – 529 – 629 – 589",
         "13 – 169 – 244 – 188",
-        "25 – 625 – 725 – 675",
-        "16 – 196 – 296 – 246"
+        "16 – 196 – 296 – 246",
+        "23 – 529 – 629 – 589",
+        "25 – 625 – 725 – 675"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Number Sets – Operations Pattern",
       "keyConcept": "Number Sets – Operations Pattern",
@@ -938,8 +938,8 @@
       "hi": [
         "18 दिन",
         "16 दिन",
-        "14 दिन",
-        "12 दिन"
+        "12 दिन",
+        "14 दिन"
       ]
     },
     "correctIndex": 1,
@@ -971,13 +971,13 @@
       ],
       "hi": [
         "केवल II अनुसरण करता है।",
-        "I और II दोनों अनुसरण करते हैं।",
         "न तो I और न ही II अनुसरण करता है।",
+        "I और II दोनों अनुसरण करते हैं।",
         "केवल I अनुसरण करता है।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Statement and Courses of Action",
       "keyConcept": "Statement and Courses of Action",
@@ -1004,14 +1004,14 @@
         "visible edges and surface boundaries of objects"
       ],
       "hi": [
+        "चौड़ी रेखाएँ जिनके अनुदिश प्रिंट को ट्रिम किया जाता है",
         "आंतरिक या छिपे हुए किनारे को",
-        "वस्तुओं के प्रत्यक्ष किनारे और पृष्ठ परिसीमाओं को",
         "बेलनाकार, शंक्वाकार या गोलाकार वस्तुओं के अक्ष को",
-        "चौड़ी रेखाएँ जिनके अनुदिश प्रिंट को ट्रिम किया जाता है"
+        "वस्तुओं के प्रत्यक्ष किनारे और पृष्ठ परिसीमाओं को"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Engineering Drawing – Principal Lines",
       "keyConcept": "Engineering Drawing – Principal Lines",
@@ -1038,14 +1038,14 @@
         "Ignoring minor electrical faults"
       ],
       "hi": [
+        "अत्यधिक गर्म हो चुके विद्युत उपकरणों को शीतल करने के लिए जल का उपयोग करना।",
         "विद्युत-रोधी उपकरणों का उपयोग करना और रबर के दस्ताने पहनना।",
         "नंगे हाथों से विद्युन्मय तारों पर काम करना।",
-        "छोटे-मोटे वैद्युत दोषों की उपेक्षा करना।",
-        "अत्यधिक गर्म हो चुके विद्युत उपकरणों को शीतल करने के लिए जल का उपयोग करना।"
+        "छोटे-मोटे वैद्युत दोषों की उपेक्षा करना।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Occupational Safety – Electrical Safety",
       "keyConcept": "Occupational Safety – Electrical Safety",
@@ -1072,10 +1072,10 @@
         "556 × 10⁶ km"
       ],
       "hi": [
-        "556 × 10⁶ km",
+        "55.6 × 10⁴ km",
         "5.56 × 10⁴ km",
         "5.56 × 10⁶ km",
-        "55.6 × 10⁴ km"
+        "556 × 10⁶ km"
       ]
     },
     "correctIndex": 2,
@@ -1106,14 +1106,14 @@
         "3 – 15 – 12 – 20"
       ],
       "hi": [
-        "3 – 15 – 12 – 20",
         "11 – 13 – 22 – 63",
         "8 – 16 – 26 – 13",
-        "9 – 18 – 28 – 20"
+        "9 – 18 – 28 – 20",
+        "3 – 15 – 12 – 20"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Number Sets – Operations Pattern",
       "keyConcept": "Number Sets – Operations Pattern",
@@ -1142,12 +1142,12 @@
       "hi": [
         "SL – NP",
         "MF – HJ",
-        "DW – YA",
-        "WP – RS"
+        "WP – RS",
+        "DW – YA"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Letter Series – Odd One Out",
       "keyConcept": "Letter Series – Odd One Out",
@@ -1174,14 +1174,14 @@
         "electric power"
       ],
       "hi": [
-        "विद्युत धारा",
         "द्रव्यमान",
-        "विद्युत शक्ति",
-        "विद्युत आवेश"
+        "विद्युत आवेश",
+        "विद्युत धारा",
+        "विद्युत शक्ति"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Electricity – SI Units",
       "keyConcept": "Electricity – SI Units",
@@ -1208,9 +1208,9 @@
         "fabric of jacket is a conductor of heat so it traps body heat"
       ],
       "hi": [
-        "यह अच्छा दिखता है।",
-        "जैकेट का कपड़ा ऊष्मारोधी होता है, इसलिए यह शरीर की ऊष्मा को रोक लेता है।",
         "जैकेट ऊष्मा को हमारे शरीर से परिवेश में प्रवाहित होने देती है।",
+        "जैकेट का कपड़ा ऊष्मारोधी होता है, इसलिए यह शरीर की ऊष्मा को रोक लेता है।",
+        "यह अच्छा दिखता है।",
         "जैकेट का कपड़ा ऊष्मा का चालक होता है इसलिए यह शरीर की ऊष्मा को रोक लेता है।"
       ]
     },
@@ -1244,12 +1244,12 @@
       "hi": [
         "प्रभावी क्षमता (Effective capacity)",
         "शिखर लोड (Peak load)",
-        "निर्धारित क्षमता (Rated capacity)",
-        "नेमप्लेट क्षमता (Nameplate capacity)"
+        "नेमप्लेट क्षमता (Nameplate capacity)",
+        "निर्धारित क्षमता (Rated capacity)"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Solar Energy – Photovoltaic Systems",
       "keyConcept": "Solar Energy – Photovoltaic Systems",
@@ -1277,9 +1277,9 @@
       ],
       "hi": [
         "ऊर्जा बचत के अवसरों की पहचान करना",
-        "ऊर्जा के प्रति यूनिट उपयोग पर इसकी कीमत में कमी",
         "ऊर्जा बिलों की लागत में वृद्धि",
-        "भवन के बाजार मूल्य में कमी"
+        "भवन के बाजार मूल्य में कमी",
+        "ऊर्जा के प्रति यूनिट उपयोग पर इसकी कीमत में कमी"
       ]
     },
     "correctIndex": 0,
@@ -1344,14 +1344,14 @@
         "potential energy"
       ],
       "hi": [
+        "ऊष्मीय ऊर्जा",
         "गतिज ऊर्जा",
         "प्रकाश ऊर्जा",
-        "स्थितिज ऊर्जा",
-        "ऊष्मीय ऊर्जा"
+        "स्थितिज ऊर्जा"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Work, Power and Energy – Kinetic Energy",
       "keyConcept": "Work, Power and Energy – Kinetic Energy",
@@ -1378,14 +1378,14 @@
         "Ctrl+S"
       ],
       "hi": [
-        "टैब (Tab)",
         "Ctrl+C",
-        "Ctrl+S",
-        "Ctrl+V"
+        "टैब (Tab)",
+        "Ctrl+V",
+        "Ctrl+S"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Computer Awareness – Keyboard Shortcuts",
       "keyConcept": "Computer Awareness – Keyboard Shortcuts",
@@ -1412,14 +1412,14 @@
         "5"
       ],
       "hi": [
-        "4",
         "1",
+        "4",
         "3",
         "5"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Coding-Decoding",
       "keyConcept": "Coding-Decoding",
@@ -1446,14 +1446,14 @@
         "An extended rubber band"
       ],
       "hi": [
-        "एक मेज पर रखी हुई किताब",
         "एक गतिमान पत्थर",
-        "एक विस्तारित रबर बैंड",
-        "एक संपीड़ित स्प्रिंग"
+        "एक मेज पर रखी हुई किताब",
+        "एक संपीड़ित स्प्रिंग",
+        "एक विस्तारित रबर बैंड"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Work, Power and Energy – Kinetic Energy",
       "keyConcept": "Work, Power and Energy – Kinetic Energy",
@@ -1480,14 +1480,14 @@
         "110 ohm"
       ],
       "hi": [
+        "12 ओम",
         "10 ओम",
         "0.1 ओम",
-        "110 ओम",
-        "12 ओम"
+        "110 ओम"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Electricity – Parallel Resistance",
       "keyConcept": "Electricity – Parallel Resistance",
@@ -1514,8 +1514,8 @@
         "40 A"
       ],
       "hi": [
-        "1.82 A",
         "2 A",
+        "1.82 A",
         "0.2 A",
         "40 A"
       ]
@@ -1548,14 +1548,14 @@
         "Both conclusions (I) and (II) follow."
       ],
       "hi": [
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
         "केवल निष्कर्ष (II) अनुसरण करता है।",
         "केवल निष्कर्ष (I) अनुसरण करता है।",
-        "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।",
-        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+        "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Syllogism",
       "keyConcept": "Syllogism",
@@ -1582,14 +1582,14 @@
         "Reliable data transfer and error correction"
       ],
       "hi": [
-        "विश्वसनीय डेटा ट्रांसफर और त्रुटि सुधार (Reliable data transfer and error correction)",
-        "डेटा एनकैप्सुलेशन (Data encapsulation)",
         "पैकेट की रूटिंग (Routing of packets)",
-        "IP एड्रेसिंग (IP addressing)"
+        "डेटा एनकैप्सुलेशन (Data encapsulation)",
+        "IP एड्रेसिंग (IP addressing)",
+        "विश्वसनीय डेटा ट्रांसफर और त्रुटि सुधार (Reliable data transfer and error correction)"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Computer Awareness – Internet Architecture",
       "keyConcept": "Computer Awareness – Internet Architecture",
@@ -1616,14 +1616,14 @@
         "6"
       ],
       "hi": [
+        "5",
         "5.5",
         "6.5",
-        "5",
         "6"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Statistics – Median",
       "keyConcept": "Statistics – Median",
@@ -1650,14 +1650,14 @@
         "A line that is drawn to make a section evident"
       ],
       "hi": [
-        "किसी अक्षर की रेखा की मोटाई",
-        "एक रेखा जो किसी खंड को स्पष्ट करने के लिए खींची जाती है",
+        "मापन के उपयुक्त मात्रक में व्यक्त संख्यात्मक मान",
         "एक सतत मोटी या चौड़ी रेखा जिसके अनुदिश प्रिंटों को ट्रिम किया जाता है",
-        "मापन के उपयुक्त मात्रक में व्यक्त संख्यात्मक मान"
+        "किसी अक्षर की रेखा की मोटाई",
+        "एक रेखा जो किसी खंड को स्पष्ट करने के लिए खींची जाती है"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Engineering Drawing – Dimensioning",
       "keyConcept": "Engineering Drawing – Dimensioning",
@@ -1684,14 +1684,14 @@
         "3.1"
       ],
       "hi": [
-        "3.1",
-        "5.8",
         "10.9",
-        "7.7"
+        "7.7",
+        "5.8",
+        "3.1"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Ratio and Proportion",
       "keyConcept": "Ratio and Proportion",
@@ -1719,13 +1719,13 @@
       ],
       "hi": [
         "30 A",
+        "20 A",
         "10 A",
-        "15 A",
-        "20 A"
+        "15 A"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Electricity – Ohm's Law",
       "keyConcept": "Electricity – Ohm's Law",
@@ -1752,14 +1752,14 @@
         "2"
       ],
       "hi": [
-        "2",
         "1",
+        "7",
         "8",
-        "7"
+        "2"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Coding-Decoding",
       "keyConcept": "Coding-Decoding",
@@ -1786,14 +1786,14 @@
         "21"
       ],
       "hi": [
-        "18",
-        "21",
+        "16",
         "10",
-        "16"
+        "18",
+        "21"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Mathematical Operations",
       "keyConcept": "Mathematical Operations",
@@ -1820,14 +1820,14 @@
         "7/13"
       ],
       "hi": [
-        "12/13",
-        "7/13",
         "5/13",
-        "17/13"
+        "12/13",
+        "17/13",
+        "7/13"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "_replacement": true,
     "solution": {
       "approach": "Trigonometry",
@@ -1855,14 +1855,14 @@
         "Opposite to the direction of positive charge flow"
       ],
       "hi": [
-        "धनात्मक आवेश प्रवाह की दिशा की विपरीत दिशा",
-        "इलेक्ट्रॉन प्रवाह की दिशा की समान दिशा",
         "इलेक्ट्रॉन प्रवाह की दिशा की विपरीत दिशा",
-        "निम्न विभव से उच्च विभव की ओर"
+        "निम्न विभव से उच्च विभव की ओर",
+        "इलेक्ट्रॉन प्रवाह की दिशा की समान दिशा",
+        "धनात्मक आवेश प्रवाह की दिशा की विपरीत दिशा"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Electricity – Direction of Current",
       "keyConcept": "Electricity – Direction of Current",
@@ -1890,13 +1890,13 @@
       ],
       "hi": [
         "निरपेक्ष त्रुटि = वास्तविक मान + प्रेक्षित मान",
+        "निरपेक्ष त्रुटि = वास्तविक मान/प्रेक्षित मान",
         "निरपेक्ष त्रुटि = वास्तविक मान − प्रेक्षित मान",
-        "निरपेक्ष त्रुटि = वास्तविक मान × प्रेक्षित मान",
-        "निरपेक्ष त्रुटि = वास्तविक मान/प्रेक्षित मान"
+        "निरपेक्ष त्रुटि = वास्तविक मान × प्रेक्षित मान"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Units and Measurements – Error",
       "keyConcept": "Units and Measurements – Error",
@@ -1923,14 +1923,14 @@
         "Four"
       ],
       "hi": [
-        "एक",
-        "दो",
         "तीन",
+        "दो",
+        "एक",
         "चार"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Alpha-Numeric Series",
       "keyConcept": "Alpha-Numeric Series",
@@ -1957,14 +1957,14 @@
         "Q"
       ],
       "hi": [
-        "P",
-        "Q",
+        "R",
         "S",
-        "R"
+        "P",
+        "Q"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Seating Arrangement – Two Rows",
       "keyConcept": "Seating Arrangement – Two Rows",
@@ -1991,14 +1991,14 @@
         "By wasting electrical devices"
       ],
       "hi": [
-        "विद्युत उपकरणों को बर्बाद करके",
+        "उपयोगिता बिलों को कम करके",
         "ऊर्जा उपयोग बढ़ाकर",
         "उपकरण के निष्पादन को बढ़ाकर",
-        "उपयोगिता बिलों को कम करके"
+        "विद्युत उपकरणों को बर्बाद करके"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Energy Conservation",
       "keyConcept": "Energy Conservation",
@@ -2059,14 +2059,14 @@
         "because alloys oxidise (burn) readily at high temperatures."
       ],
       "hi": [
-        "क्योंकि मिश्रातुओं का उच्च ताप पर शीघ्र ही उपचयन (दहन) हो जाता है।",
-        "क्योंकि मिश्रातुओं की प्रत्यास्थता उनकी अवयवी धातुओं की तुलना में अधिक होती है।",
+        "क्योंकि मिश्रातुओं की प्रतिरोधकता उनकी अवयवी धातुओं की तुलना में कम होती है।",
         "क्योंकि मिश्रातुओं की प्रतिरोधकता सामान्यतः उनकी अवयवी धातुओं की तुलना में अधिक होती है।",
-        "क्योंकि मिश्रातुओं की प्रतिरोधकता उनकी अवयवी धातुओं की तुलना में कम होती है।"
+        "क्योंकि मिश्रातुओं की प्रत्यास्थता उनकी अवयवी धातुओं की तुलना में अधिक होती है।",
+        "क्योंकि मिश्रातुओं का उच्च ताप पर शीघ्र ही उपचयन (दहन) हो जाता है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Electricity – Heating Devices and Alloys",
       "keyConcept": "Electricity – Heating Devices and Alloys",
@@ -2095,8 +2095,8 @@
       "hi": [
         "5",
         "6",
-        "7",
-        "4"
+        "4",
+        "7"
       ]
     },
     "correctIndex": 1,
@@ -2127,14 +2127,14 @@
         "3"
       ],
       "hi": [
-        "5",
+        "7",
         "4",
-        "3",
-        "7"
+        "5",
+        "3"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Coding-Decoding",
       "keyConcept": "Coding-Decoding",
@@ -2161,14 +2161,14 @@
         "1500"
       ],
       "hi": [
-        "2250",
         "1350",
-        "1500",
-        "1800"
+        "1800",
+        "2250",
+        "1500"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Percentage",
       "keyConcept": "Percentage",
@@ -2195,14 +2195,14 @@
         "13,997"
       ],
       "hi": [
-        "13,997",
-        "14,442",
         "14,512",
-        "14,112"
+        "14,112",
+        "14,442",
+        "13,997"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Compound Interest",
       "keyConcept": "Compound Interest",
@@ -2229,14 +2229,14 @@
         "24B"
       ],
       "hi": [
-        "26B",
         "26A",
+        "26B",
         "26C",
         "24B"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Alpha-Numeric Series",
       "keyConcept": "Alpha-Numeric Series",
@@ -2263,14 +2263,14 @@
         "V²/R"
       ],
       "hi": [
-        "V²/R",
-        "I²R",
         "VI",
-        "I²Rt"
+        "I²Rt",
+        "I²R",
+        "V²/R"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Electricity – Electric Power",
       "keyConcept": "Electricity – Electric Power",
@@ -2297,14 +2297,14 @@
         "Disconnect all power sources permanently"
       ],
       "hi": [
-        "सभी बिजली स्रोतों को स्थायी रूप से डिस्कनेक्ट करें।",
         "समस्या की रिपोर्ट करें और आपातकालीन प्रोटोकॉल का पालन करें।",
         "बिना निरीक्षण के सभी सिस्टम को तुरंत पुनः आरंभ करें।",
-        "विफलता को अनदेखा करें और कार्य जारी रखें।"
+        "विफलता को अनदेखा करें और कार्य जारी रखें।",
+        "सभी बिजली स्रोतों को स्थायी रूप से डिस्कनेक्ट करें।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Occupational Safety – System Failure",
       "keyConcept": "Occupational Safety – System Failure",
@@ -2331,14 +2331,14 @@
         "A train moving at a constant speed on a straight track"
       ],
       "hi": [
-        "सीधी पटरी पर अपरिवर्ती चाल से चलती हुई रेलगाड़ी",
-        "ढलान से लुढ़कती हुई एक गेंद",
         "भीड़भाड़ वाले क्षेत्र में गतिमान वाहन",
-        "परिवर्ती चाल से 100 मीटर की दौड़ में भाग लेने वाला धावक"
+        "परिवर्ती चाल से 100 मीटर की दौड़ में भाग लेने वाला धावक",
+        "ढलान से लुढ़कती हुई एक गेंद",
+        "सीधी पटरी पर अपरिवर्ती चाल से चलती हुई रेलगाड़ी"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Motion – Uniform Motion",
       "keyConcept": "Motion – Uniform Motion",
@@ -2365,14 +2365,14 @@
         "132 – 264 – 444 – 138"
       ],
       "hi": [
-        "53 – 106 – 166 – 55",
-        "132 – 264 – 444 – 138",
         "82 – 139 – 234 – 78",
-        "48 – 96 – 156 – 52"
+        "48 – 96 – 156 – 52",
+        "53 – 106 – 166 – 55",
+        "132 – 264 – 444 – 138"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Number Sets – Operations Pattern",
       "keyConcept": "Number Sets – Operations Pattern",
@@ -2399,14 +2399,14 @@
         "32"
       ],
       "hi": [
-        "32",
         "29",
         "26",
-        "20"
+        "20",
+        "32"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Mathematical Operations – Interchange of Signs",
       "keyConcept": "Mathematical Operations – Interchange of Signs",
@@ -2433,14 +2433,14 @@
         "The potential energy would increase while the kinetic energy would decrease."
       ],
       "hi": [
-        "स्थितिज ऊर्जा में वृद्धि होगी जबकि गतिज ऊर्जा में कमी होगी।",
         "स्थितिज ऊर्जा और गतिज ऊर्जा दोनों में वृद्धि होगी।",
+        "स्थितिज ऊर्जा में कमी होगी जबकि गतिज ऊर्जा में वृद्धि होगी।",
         "गतिज ऊर्जा और स्थितिज ऊर्जा में कोई परिवर्तन नहीं होगा।",
-        "स्थितिज ऊर्जा में कमी होगी जबकि गतिज ऊर्जा में वृद्धि होगी।"
+        "स्थितिज ऊर्जा में वृद्धि होगी जबकि गतिज ऊर्जा में कमी होगी।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Work, Power and Energy – Energy Transformation",
       "keyConcept": "Work, Power and Energy – Energy Transformation",
@@ -2468,9 +2468,9 @@
       ],
       "hi": [
         "A-(IV), B-(III), C-(II), D-(I)",
+        "A-(I), B-(III), C-(II), D-(IV)",
         "A-(IV), B-(II), C-(III), D-(I)",
-        "A-(IV), B-(III), C-(I), D-(II)",
-        "A-(I), B-(III), C-(II), D-(IV)"
+        "A-(IV), B-(III), C-(I), D-(II)"
       ]
     },
     "correctIndex": 0,
@@ -2501,14 +2501,14 @@
         "21 years"
       ],
       "hi": [
-        "18 वर्ष",
-        "16 वर्ष",
         "20 वर्ष",
+        "16 वर्ष",
+        "18 वर्ष",
         "21 वर्ष"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Ages – Linear Equations",
       "keyConcept": "Ages – Linear Equations",
@@ -2535,14 +2535,14 @@
         "DE - FG - HI"
       ],
       "hi": [
-        "WE - DF - HI",
         "DE - FB - DF",
-        "DE - FG - HI",
-        "DE - FG - KL"
+        "DE - FG - KL",
+        "WE - DF - HI",
+        "DE - FG - HI"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Letter Triads – Pattern",
       "keyConcept": "Letter Triads – Pattern",
@@ -2569,10 +2569,10 @@
         "Archive"
       ],
       "hi": [
+        "ड्राफ़्ट (Draft)",
         "सॉर्ट (Sort)",
-        "आर्काइव (Archive)",
         "फ़िल्टर (Filter)",
-        "ड्राफ़्ट (Draft)"
+        "आर्काइव (Archive)"
       ]
     },
     "correctIndex": 2,
@@ -2603,10 +2603,10 @@
         "840 J"
       ],
       "hi": [
-        "840 J",
-        "120 J",
         "3.33 J",
-        "720 J"
+        "120 J",
+        "720 J",
+        "840 J"
       ]
     },
     "correctIndex": 1,
@@ -2637,14 +2637,14 @@
         "1"
       ],
       "hi": [
-        "1",
-        "2",
+        "3",
         "4",
-        "3"
+        "2",
+        "1"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Units and Measurements – Significant Figures",
       "keyConcept": "Units and Measurements – Significant Figures",
@@ -2671,14 +2671,14 @@
         "Keeping tools and materials organised for easy access"
       ],
       "hi": [
-        "सुगम अभिगम्यता के लिए उपकरण और सामग्री को व्यवस्थित रूप से रखना।",
-        "उचित भंडारण के बिना अतिरिक्त उपकरणों का उपयोग करना।",
         "दक्षता में सुधार के लिए सुरक्षा प्रोटोकॉल हटाना।",
-        "सुरक्षा पर्यवेक्षकों की संख्या बढ़ाना।"
+        "सुरक्षा पर्यवेक्षकों की संख्या बढ़ाना।",
+        "उचित भंडारण के बिना अतिरिक्त उपकरणों का उपयोग करना।",
+        "सुगम अभिगम्यता के लिए उपकरण और सामग्री को व्यवस्थित रूप से रखना।"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Workshop Practice – 5S",
       "keyConcept": "Workshop Practice – 5S",
@@ -2705,10 +2705,10 @@
         "A-R, B-S, C-Q, D-P"
       ],
       "hi": [
-        "A-R, B-S, C-Q, D-P",
         "A-S, B-R, C-P, D-Q",
+        "A-P, B-R, C-Q, D-S",
         "A-S, B-R, C-Q, D-P",
-        "A-P, B-R, C-Q, D-S"
+        "A-R, B-S, C-Q, D-P"
       ]
     },
     "correctIndex": 2,
@@ -2739,14 +2739,14 @@
         "56"
       ],
       "hi": [
+        "98",
         "69",
         "100",
-        "56",
-        "98"
+        "56"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Algebra – Algebraic Identities",
       "keyConcept": "Algebra – Algebraic Identities",
@@ -2773,14 +2773,14 @@
         "Brother's wife's father"
       ],
       "hi": [
-        "भाई की पत्नी का भाई",
         "भाई की पत्नी के पिता का भाई",
-        "भाई की पत्नी का पिता",
-        "भाई की पत्नी के पिता का पिता"
+        "भाई की पत्नी के पिता का पिता",
+        "भाई की पत्नी का भाई",
+        "भाई की पत्नी का पिता"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Blood Relations",
       "keyConcept": "Blood Relations",
@@ -2807,14 +2807,14 @@
         "Four"
       ],
       "hi": [
-        "दो",
-        "चार",
+        "तीन",
         "एक",
-        "तीन"
+        "दो",
+        "चार"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Seating Arrangement – Circular",
       "keyConcept": "Seating Arrangement – Circular",
@@ -2841,14 +2841,14 @@
         "220 and 6"
       ],
       "hi": [
-        "235 और 4",
         "227 और 5",
+        "235 और 4",
         "275 और 3",
         "220 और 6"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Linear Equations – Taxi Charges",
       "keyConcept": "Linear Equations – Taxi Charges",
@@ -2875,9 +2875,9 @@
         "5,760"
       ],
       "hi": [
-        "5,910",
         "5,510",
         "5,610",
+        "5,910",
         "5,760"
       ]
     },
@@ -2909,14 +2909,14 @@
         "₹46,700"
       ],
       "hi": [
-        "₹46,700",
-        "₹46,400",
         "₹46,500",
-        "₹46,600"
+        "₹46,600",
+        "₹46,400",
+        "₹46,700"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Profit and Loss – Successive Change",
       "keyConcept": "Profit and Loss – Successive Change",
@@ -2943,14 +2943,14 @@
         "DNS secures the data transmitted over the internet by encrypting it."
       ],
       "hi": [
-        "DNS, इंटरनेट पर प्रसारित डेटा को एन्क्रिप्ट करके सुरक्षित करता है।",
         "DNS, डेटा पैकेट को इंटरनेट पर उनके गंतव्य तक पहुंचाता है।",
         "DNS, IP पतों को डोमेन नामों में रूपांतरित करता है ताकि उन्हें याद रखना आसान हो जाए।",
-        "DNS, डोमेन नामों को IP पतों में रूपांतरित करता है ताकि ब्राउज़र वेब सर्वर का पता लगा सकें।"
+        "DNS, डोमेन नामों को IP पतों में रूपांतरित करता है ताकि ब्राउज़र वेब सर्वर का पता लगा सकें।",
+        "DNS, इंटरनेट पर प्रसारित डेटा को एन्क्रिप्ट करके सुरक्षित करता है।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Computer Awareness – DNS",
       "keyConcept": "Computer Awareness – DNS",
@@ -2977,14 +2977,14 @@
         "28 m"
       ],
       "hi": [
+        "25 m",
         "31 m",
         "26 m",
-        "28 m",
-        "25 m"
+        "28 m"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Direction Sense",
       "keyConcept": "Direction Sense",
@@ -3011,14 +3011,14 @@
         "JH19"
       ],
       "hi": [
+        "IH21",
         "IG21",
         "IH29",
-        "JH19",
-        "IH21"
+        "JH19"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Alpha-Numeric Series",
       "keyConcept": "Alpha-Numeric Series",
@@ -3045,14 +3045,14 @@
         "14 : 15"
       ],
       "hi": [
+        "15 : 14",
         "16 : 15",
         "15 : 16",
-        "14 : 15",
-        "15 : 14"
+        "14 : 15"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Data Interpretation – Pie Chart",
       "keyConcept": "Data Interpretation – Pie Chart",
@@ -3079,14 +3079,14 @@
         "Ignore the fire and continue working"
       ],
       "hi": [
-        "आग की उपेक्षा करते हुए, काम करना जारी रखें।",
         "अलार्म बजाएँ और क्षेत्र को खाली करें।",
         "आग के प्रकार को जाने बिना पानी का उपयोग करके इसे बुझाने का प्रयास करें।",
-        "स्थिति का निरीक्षण करने के लिए आग के पास इकट्ठे हो जाएं।"
+        "स्थिति का निरीक्षण करने के लिए आग के पास इकट्ठे हो जाएं।",
+        "आग की उपेक्षा करते हुए, काम करना जारी रखें।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Occupational Safety – Fire Safety",
       "keyConcept": "Occupational Safety – Fire Safety",
@@ -3113,14 +3113,14 @@
         "24 cm"
       ],
       "hi": [
-        "20 cm",
         "36 cm",
-        "24 cm",
-        "34 cm"
+        "34 cm",
+        "20 cm",
+        "24 cm"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Geometry – Parallelogram",
       "keyConcept": "Geometry – Parallelogram",
@@ -3147,14 +3147,14 @@
         "KRW : NPZ"
       ],
       "hi": [
-        "HVD : LTH",
-        "KRW : NPZ",
+        "QGT : TDW",
         "RWH : WUM",
-        "QGT : TDW"
+        "HVD : LTH",
+        "KRW : NPZ"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Letter Pairs – Pattern",
       "keyConcept": "Letter Pairs – Pattern",
@@ -3181,14 +3181,14 @@
         "64"
       ],
       "hi": [
+        "36",
         "63",
-        "64",
         "42",
-        "36"
+        "64"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Time and Work",
       "keyConcept": "Time and Work",
@@ -3215,9 +3215,9 @@
         "No heat is transferred."
       ],
       "hi": [
-        "ऊष्मा वस्तु 2 से वस्तु 1 में अंतरित होती है।",
-        "दोनों वस्तुएं एक-दूसरे को ऊष्मा अंतरित करती हैं।",
         "ऊष्मा वस्तु 1 से वस्तु 2 में अंतरित होती है।",
+        "दोनों वस्तुएं एक-दूसरे को ऊष्मा अंतरित करती हैं।",
+        "ऊष्मा वस्तु 2 से वस्तु 1 में अंतरित होती है।",
         "कोई ऊष्मा अंतरित नहीं होती है।"
       ]
     },
@@ -3285,13 +3285,13 @@
       ],
       "hi": [
         "दो कंबलों के बीच घर्षण से ऊष्मा उत्पन्न होती है।",
-        "एक मोटे कंबल की तुलना में दो कंबल सस्ते हैं।",
         "कंबलों के बीच फँसी हुई वायु ऊष्मा की अल्प चालक होती है।",
+        "एक मोटे कंबल की तुलना में दो कंबल सस्ते हैं।",
         "परिवेश की तुलना में कंबलों का तापमान उच्च होता है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Heat – Insulation",
       "keyConcept": "Heat – Insulation",
@@ -3318,14 +3318,14 @@
         "96,86,572"
       ],
       "hi": [
+        "96,86,57,200",
         "9,68,65,720",
         "0.9686572",
-        "96,86,57,200",
         "96,86,572"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Number System – Powers of Ten",
       "keyConcept": "Number System – Powers of Ten",
@@ -3352,14 +3352,14 @@
         "Solar energy requires mining and extraction, whereas fossil fuels are free of cost."
       ],
       "hi": [
-        "सौर ऊर्जा के लिए खनन और निष्कर्षण की आवश्यकता होती है, जबकि जीवाश्म ईंधन निःशुल्क उपलब्ध हैं।",
-        "सौर ऊर्जा प्रकृति में प्रचुर मात्रा में उपलब्ध एवं नवीकरणीय है।",
+        "जीवाश्म ईंधनों की तुलना में सौर ऊर्जा निष्कर्षण के लिए उच्च प्रचालन लागत की आवश्यकता होती है।",
         "सौर ऊर्जा का उपयोग करने से ग्रीनहाउस गैस उत्सर्जन उच्चतर होता है।",
-        "जीवाश्म ईंधनों की तुलना में सौर ऊर्जा निष्कर्षण के लिए उच्च प्रचालन लागत की आवश्यकता होती है।"
+        "सौर ऊर्जा प्रकृति में प्रचुर मात्रा में उपलब्ध एवं नवीकरणीय है।",
+        "सौर ऊर्जा के लिए खनन और निष्कर्षण की आवश्यकता होती है, जबकि जीवाश्म ईंधन निःशुल्क उपलब्ध हैं।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Energy Sources – Solar Energy",
       "keyConcept": "Energy Sources – Solar Energy",
@@ -3387,9 +3387,9 @@
       ],
       "hi": [
         "लकड़ी, कागज, चाँदी",
-        "ऐलुमिनियम, प्लास्टिक, लकड़ी",
+        "कागज, तांबा, प्लास्टिक",
         "ऐलुमिनियम, चाँदी, तांबा",
-        "कागज, तांबा, प्लास्टिक"
+        "ऐलुमिनियम, प्लास्टिक, लकड़ी"
       ]
     },
     "correctIndex": 2,

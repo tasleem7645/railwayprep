@@ -17,10 +17,10 @@
         "₹40,000"
       ],
       "hi": [
-        "₹40,000",
-        "₹45,000",
         "₹42,000",
-        "₹48,000"
+        "₹45,000",
+        "₹48,000",
+        "₹40,000"
       ]
     },
     "correctIndex": 1,
@@ -51,14 +51,14 @@
         "60 J"
       ],
       "hi": [
-        "1000 J",
         "5000 J",
-        "60 J",
-        "9000 J"
+        "9000 J",
+        "1000 J",
+        "60 J"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Electric Heating: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Electric Heating",
@@ -86,9 +86,9 @@
       ],
       "hi": [
         "60",
+        "58",
         "56",
-        "62",
-        "58"
+        "62"
       ]
     },
     "correctIndex": 0,
@@ -120,13 +120,13 @@
       ],
       "hi": [
         "विमाओं को स्थानांतरित करने और रेखाओं को कई समान भागों में विभाजित करने",
-        "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देने",
+        "क्षैतिज रेखाओं, समानांतर रेखाओं को खींचने और सेट स्क्वेयर को गाइड/होल्ड करने",
         "ड्राइंग शीट पर घुमावदार रेखाएँ खींचने",
-        "क्षैतिज रेखाओं, समानांतर रेखाओं को खींचने और सेट स्क्वेयर को गाइड/होल्ड करने"
+        "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देने"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Engineering Drawing Instruments: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Engineering Drawing Instruments",
@@ -153,9 +153,9 @@
         "1100 and 600"
       ],
       "hi": [
-        "1100 और 1100",
-        "500 और 600",
         "1100 और 500",
+        "500 और 600",
+        "1100 और 1100",
         "1100 और 600"
       ]
     },
@@ -187,14 +187,14 @@
         "Non-point Source Pollution"
       ],
       "hi": [
+        "यादृच्छिक प्रदूषण",
         "नियत स्रोत प्रदूषण",
         "रेडिकल प्रदूषण",
-        "अनियत स्रोत प्रदूषण",
-        "यादृच्छिक प्रदूषण"
+        "अनियत स्रोत प्रदूषण"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Environment and Pollution: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Environment and Pollution",
@@ -221,14 +221,14 @@
         "# = LIN, % = NKO"
       ],
       "hi": [
-        "# = LIN, % = NKP",
-        "# = LIN, % = NKO",
         "# = LIN, % = NLP",
-        "# = LIM, % = NKP"
+        "# = LIM, % = NKP",
+        "# = LIN, % = NKP",
+        "# = LIN, % = NKO"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Letter Analogy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Letter Analogy",
@@ -256,8 +256,8 @@
       ],
       "hi": [
         "ठोसों में, ऊष्मा अंतरण सामान्यतः चालन के माध्यम से होता है।",
-        "चालन, गर्म निकाय से ठंडे निकाय में ऊष्मा अंतरण का प्रक्रम है।",
         "गर्म रेत पर पैरों का जलना चालन द्वारा ऊष्मा अंतरण का उदाहरण है।",
+        "चालन, गर्म निकाय से ठंडे निकाय में ऊष्मा अंतरण का प्रक्रम है।",
         "चालन, ऊष्मा अंतरण का वह प्रक्रम है जिसमें ऊष्मा अंतरण के लिए किसी माध्यम की आवश्यकता नहीं होती है।"
       ]
     },
@@ -289,14 +289,14 @@
         "K"
       ],
       "hi": [
-        "K",
-        "2 K",
         "4 K",
-        "K/2"
+        "2 K",
+        "K/2",
+        "K"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Kinetic Energy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Kinetic Energy",
@@ -323,10 +323,10 @@
         "153"
       ],
       "hi": [
-        "153",
+        "142",
         "134",
         "147",
-        "142"
+        "153"
       ]
     },
     "correctIndex": 2,
@@ -357,14 +357,14 @@
         "Mean"
       ],
       "hi": [
-        "माध्य (Mean)",
-        "यथार्थता (Accuracy)",
         "परिशुद्धता (Precision)",
-        "सन्निकट (Approximate)"
+        "सन्निकट (Approximate)",
+        "यथार्थता (Accuracy)",
+        "माध्य (Mean)"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Measurement and Accuracy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Measurement and Accuracy",
@@ -391,14 +391,14 @@
         "BC <AB < AC"
       ],
       "hi": [
-        "AC <AB < BC",
+        "BC <AC < AB",
         "AB <AC < BC",
-        "BC <AB < AC",
-        "BC <AC < AB"
+        "AC <AB < BC",
+        "BC <AB < AC"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Triangles and Exterior Angles: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Triangles and Exterior Angles",
@@ -425,14 +425,14 @@
         "48 V"
       ],
       "hi": [
-        "48 V",
-        "24 V",
         "12 V",
-        "2 V"
+        "24 V",
+        "2 V",
+        "48 V"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Electric Potential: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Electric Potential",
@@ -459,14 +459,14 @@
         "R"
       ],
       "hi": [
-        "G",
         "P",
-        "R",
-        "H"
+        "H",
+        "G",
+        "R"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Circular Seating Arrangement: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Circular Seating Arrangement",
@@ -493,14 +493,14 @@
         "1/n Ω"
       ],
       "hi": [
+        "1/(n − 1) Ω",
         "शून्य",
         "1/n² Ω",
-        "1/n Ω",
-        "1/(n − 1) Ω"
+        "1/n Ω"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Resistors in Parallel: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Resistors in Parallel",
@@ -527,14 +527,14 @@
         "Iron"
       ],
       "hi": [
-        "ताँबा",
         "ऐलुमिनियम",
-        "लोहा",
-        "फर"
+        "ताँबा",
+        "फर",
+        "लोहा"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Heat Conductors and Insulators: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Heat Conductors and Insulators",
@@ -561,14 +561,14 @@
         "Cybercrime Reporting Tribunal"
       ],
       "hi": [
+        "इंटरनेट अपराध शिकायत केंद्र (Internet Crime Complaint Center)",
         "राष्ट्रीय साइबर अपराध रिपोर्टिंग स्टेशन (National Cybercrime Reporting Station)",
         "साइबर अपील न्यायाधिकरण (Cyber Appellate Tribunal)",
-        "इंटरनेट अपराध शिकायत केंद्र (Internet Crime Complaint Center)",
         "साइबर अपराध रिपोर्टिंग न्यायाधिकरण (Cybercrime Reporting Tribunal)"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Information Technology Act: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Information Technology Act",
@@ -595,14 +595,14 @@
         "r⁴/20"
       ],
       "hi": [
-        "10r⁴",
-        "r⁴/20",
         "r⁴/10",
-        "r⁴/5"
+        "10r⁴",
+        "r⁴/5",
+        "r⁴/20"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Algebra and Percentage: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Algebra and Percentage",
@@ -630,14 +630,14 @@
         "To increase vehicle performance by optimising engine efficiency"
       ],
       "hi": [
-        "इंजन की दक्षता को अनुकूलित करके वाहन निष्पादन में वृद्धि",
-        "वायु में मौजूद हानिकारक धुएं और धूल से मानव स्वास्थ्य की रक्षा करना",
+        "यांत्रिक घिसाव को कम करके वाहन की जीवन-अवधि बढ़ाना",
         "ईंधन की खपत को कम करना और समग्र दक्षता में सुधार करना",
-        "यांत्रिक घिसाव को कम करके वाहन की जीवन-अवधि बढ़ाना"
+        "वायु में मौजूद हानिकारक धुएं और धूल से मानव स्वास्थ्य की रक्षा करना",
+        "इंजन की दक्षता को अनुकूलित करके वाहन निष्पादन में वृद्धि"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Environment and Pollution Control: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Environment and Pollution Control",
@@ -664,14 +664,14 @@
         "Ignore the situation and wait for power to return"
       ],
       "hi": [
-        "स्थिति को अनदेखा करें और बिजली वापस आने का इंतज़ार करें।",
-        "सामान्य रूप से काम करना जारी रखें।",
         "जांच करें कि क्या आपातकालीन प्रकाश व्यवस्था और बैकअप पावर काम कर रही है।",
-        "घबराएं और तुरंत परिसर छोड़ दें।"
+        "सामान्य रूप से काम करना जारी रखें।",
+        "घबराएं और तुरंत परिसर छोड़ दें।",
+        "स्थिति को अनदेखा करें और बिजली वापस आने का इंतज़ार करें।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Occupational Safety: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Occupational Safety",
@@ -698,14 +698,14 @@
         "4"
       ],
       "hi": [
+        "6",
         "5",
-        "4",
         "7",
-        "6"
+        "4"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Floor Arrangement: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Floor Arrangement",
@@ -732,14 +732,14 @@
         "Perspective view"
       ],
       "hi": [
-        "संदर्श दृश्य (Perspective view)",
         "त्रिसमलंबाक्ष दृश्य (Isometric view)",
         "तिर्यक् दृश्य (Oblique view)",
-        "लंबकोणीय दृश्य (Orthographic view)"
+        "लंबकोणीय दृश्य (Orthographic view)",
+        "संदर्श दृश्य (Perspective view)"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Engineering Drawing Views: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Engineering Drawing Views",
@@ -767,9 +767,9 @@
       ],
       "hi": [
         "50 J",
-        "80 J",
+        "100 J",
         "120 J",
-        "100 J"
+        "80 J"
       ]
     },
     "correctIndex": 0,
@@ -800,14 +800,14 @@
         "[M L⁻³ T⁻²]"
       ],
       "hi": [
-        "[M⁰ L³ T⁰]",
+        "[M L⁻³ T⁰]",
         "[M L⁻² T⁰]",
-        "[M L⁻³ T⁻²]",
-        "[M L⁻³ T⁰]"
+        "[M⁰ L³ T⁰]",
+        "[M L⁻³ T⁻²]"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Units and Dimensions: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Units and Dimensions",
@@ -834,14 +834,14 @@
         "35°C to 42°C"
       ],
       "hi": [
-        "35°C से 42°C",
         "−10°C से 110°C",
         "−100°C से 130°C",
-        "−10°C से 150°C"
+        "−10°C से 150°C",
+        "35°C से 42°C"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Temperature Measurement: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Temperature Measurement",
@@ -868,14 +868,14 @@
         "Section 27"
       ],
       "hi": [
-        "धारा 27",
         "धारा 29",
+        "धारा 25",
         "धारा 21",
-        "धारा 25"
+        "धारा 27"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Factories Act, 1948: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Factories Act, 1948",
@@ -902,14 +902,14 @@
         "1 kg"
       ],
       "hi": [
-        "1 kg",
-        "0.1 kg",
         "100 kg",
-        "10 kg"
+        "10 kg",
+        "0.1 kg",
+        "1 kg"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "SI Units: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • SI Units",
@@ -936,10 +936,10 @@
         "0 Ω"
       ],
       "hi": [
+        "44 Ω",
         "220 Ω",
-        "0 Ω",
         "1100 Ω",
-        "44 Ω"
+        "0 Ω"
       ]
     },
     "correctIndex": 2,
@@ -971,13 +971,13 @@
       ],
       "hi": [
         "वृत्तीय कक्षा में पृथ्वी के चारों ओर उपग्रह की गति एकसमान वृत्तीय गति है।",
-        "पार्क में जॉगिंग करने वाला व्यक्ति एकसमान वृत्तीय गति का उदाहरण नहीं है।",
         "एकसमान गति से गतिमान पिंड का दूरी-समय ग्राफ एक सरल रेखा नहीं है।",
+        "पार्क में जॉगिंग करने वाला व्यक्ति एकसमान वृत्तीय गति का उदाहरण नहीं है।",
         "एकसमान वेग से गतिमान पिंड एकसमान गति को दर्शाता है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Motion and Graphs: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Motion and Graphs",
@@ -1004,14 +1004,14 @@
         "4.5"
       ],
       "hi": [
-        "4.5",
-        "3",
         "3.5",
-        "4"
+        "4",
+        "3",
+        "4.5"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Time and Work: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Time and Work",
@@ -1038,14 +1038,14 @@
         "1.6 m/s"
       ],
       "hi": [
-        "1.6 m/s",
         "0 m/s",
+        "0.1 m/s",
         "3.3 m/s",
-        "0.1 m/s"
+        "1.6 m/s"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Speed, Velocity and Displacement: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Speed, Velocity and Displacement",
@@ -1072,14 +1072,14 @@
         "Reduction in administrative costs"
       ],
       "hi": [
-        "गोपनीयता उल्लंघन (violation) और डेटा उल्लंघन (breaches)",
+        "शैक्षणिक संसाधनों तक पहुँच में वृद्धि",
         "संचार चैनलों का संवर्धन",
-        "प्रशासनिक लागत में कमी",
-        "शैक्षणिक संसाधनों तक पहुँच में वृद्धि"
+        "गोपनीयता उल्लंघन (violation) और डेटा उल्लंघन (breaches)",
+        "प्रशासनिक लागत में कमी"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Information Technology Ethics: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Information Technology Ethics",
@@ -1106,8 +1106,8 @@
         "1 : 4"
       ],
       "hi": [
-        "4 : 1",
         "2 : 1",
+        "4 : 1",
         "1 : 2",
         "1 : 4"
       ]
@@ -1140,14 +1140,14 @@
         "31"
       ],
       "hi": [
-        "33",
-        "31",
         "28",
-        "21"
+        "33",
+        "21",
+        "31"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Data Interpretation — Table: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Data Interpretation — Table",
@@ -1174,14 +1174,14 @@
         "change in speed"
       ],
       "hi": [
-        "चाल में परिवर्तन",
-        "ऊर्जा ह्रास",
+        "अंतरित ऊर्जा",
         "वेग में परिवर्तन",
-        "अंतरित ऊर्जा"
+        "ऊर्जा ह्रास",
+        "चाल में परिवर्तन"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Work and Energy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Work and Energy",
@@ -1208,14 +1208,14 @@
         "23.3"
       ],
       "hi": [
-        "25.2",
         "23.9",
-        "23.3",
-        "25.4"
+        "25.4",
+        "25.2",
+        "23.3"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Ratio and Proportion: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Ratio and Proportion",
@@ -1242,14 +1242,14 @@
         "Only conclusion I follows."
       ],
       "hi": [
-        "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
         "केवल निष्कर्ष II अनुसरण करता है।",
-        "केवल निष्कर्ष I अनुसरण करता है।",
-        "निष्कर्ष I और II दोनों अनुसरण करते हैं।"
+        "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
+        "निष्कर्ष I और II दोनों अनुसरण करते हैं।",
+        "केवल निष्कर्ष I अनुसरण करता है।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Statement and Conclusions: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Statement and Conclusions",
@@ -1276,14 +1276,14 @@
         "BW – YE"
       ],
       "hi": [
-        "QL – NT",
+        "KF – HM",
         "DY – AG",
-        "BW – YE",
-        "KF – HM"
+        "QL – NT",
+        "BW – YE"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Odd One Out — Letter Clusters: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Odd One Out — Letter Clusters",
@@ -1310,14 +1310,14 @@
         "Cleaning supplies"
       ],
       "hi": [
+        "जॉब चक्र चार्ट",
         "लेबल और संकेत",
         "फर्श चिह्न",
-        "जॉब चक्र चार्ट",
         "क्लीनिंग सप्लाई"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "5S Methodology: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • 5S Methodology",
@@ -1344,14 +1344,14 @@
         "−6.125 and x = 1.25"
       ],
       "hi": [
-        "6.125 और x = 1.25",
-        "−6.125 और x = 1.25",
+        "6.125 और x = 1.2",
         "−6.125 और x = 0.25",
-        "6.125 और x = 1.2"
+        "6.125 और x = 1.25",
+        "−6.125 और x = 1.25"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Quadratic Expressions: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Quadratic Expressions",
@@ -1378,14 +1378,14 @@
         "34 2/8"
       ],
       "hi": [
+        "32 2/7",
         "34 3/7",
         "34 2/7",
-        "32 2/7",
         "34 2/8"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Pipes and Cisterns: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Pipes and Cisterns",
@@ -1412,14 +1412,14 @@
         "185"
       ],
       "hi": [
-        "185",
         "180",
+        "184",
         "175",
-        "184"
+        "185"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Speed, Time and Distance: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Speed, Time and Distance",
@@ -1446,14 +1446,14 @@
         "J6"
       ],
       "hi": [
-        "G4",
         "H6",
         "G6",
+        "G4",
         "J6"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 2,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Alpha-Numeric Series: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Alpha-Numeric Series",
@@ -1480,14 +1480,14 @@
         "6"
       ],
       "hi": [
-        "3",
         "9",
         "7",
+        "3",
         "6"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Coding-Decoding: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Coding-Decoding",
@@ -1515,13 +1515,13 @@
       ],
       "hi": [
         "केवल बल्ब",
-        "वोल्टता स्रोत युक्त एक बंद चालक पथ",
         "केवल तार",
+        "वोल्टता स्रोत युक्त एक बंद चालक पथ",
         "केवल स्विच"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Electric Circuits: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Electric Circuits",
@@ -1548,14 +1548,14 @@
         "0.09 mm"
       ],
       "hi": [
-        "0.57 mm",
-        "0.09 mm",
+        "0.057 mm",
         "171 mm",
-        "0.057 mm"
+        "0.57 mm",
+        "0.09 mm"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Measurement and Magnification: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Measurement and Magnification",
@@ -1582,14 +1582,14 @@
         "C"
       ],
       "hi": [
-        "B",
-        "C",
         "D",
-        "A"
+        "B",
+        "A",
+        "C"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Seating Arrangement — Two Rows: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Seating Arrangement — Two Rows",
@@ -1616,14 +1616,14 @@
         "Only conclusions I and III follow."
       ],
       "hi": [
-        "केवल निष्कर्ष I और III अनुसरण करते हैं।",
         "निष्कर्ष I, II और III, सभी अनुसरण करते हैं।",
+        "केवल निष्कर्ष I और II अनुसरण करते हैं।",
         "केवल निष्कर्ष II और III अनुसरण करते हैं।",
-        "केवल निष्कर्ष I और II अनुसरण करते हैं।"
+        "केवल निष्कर्ष I और III अनुसरण करते हैं।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Syllogism: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Syllogism",
@@ -1650,10 +1650,10 @@
         "3 J"
       ],
       "hi": [
-        "3 J",
-        "12 J",
         "25 J",
-        "10 J"
+        "12 J",
+        "10 J",
+        "3 J"
       ]
     },
     "correctIndex": 1,
@@ -1684,14 +1684,14 @@
         "100 J"
       ],
       "hi": [
-        "100 J",
-        "250 N",
         "200 J",
-        "250 J"
+        "250 N",
+        "250 J",
+        "100 J"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Work and Potential Energy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Work and Potential Energy",
@@ -1718,14 +1718,14 @@
         "₹6,500"
       ],
       "hi": [
+        "₹5,000",
         "₹6,000",
         "₹4,000",
-        "₹5,000",
         "₹6,500"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Linear Equations: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Linear Equations",
@@ -1752,14 +1752,14 @@
         "QULS"
       ],
       "hi": [
-        "CGXF",
         "JNEL",
         "UYPW",
+        "CGXF",
         "QULS"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Odd One Out — Letter Clusters: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Odd One Out — Letter Clusters",
@@ -1787,13 +1787,13 @@
       ],
       "hi": [
         "₹3,460",
+        "₹3,500",
         "₹3,350",
-        "₹3,200",
-        "₹3,500"
+        "₹3,200"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Profit, Loss and Discount: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Profit, Loss and Discount",
@@ -1820,10 +1820,10 @@
         "QEB : NBD"
       ],
       "hi": [
-        "QEB : NBD",
+        "MEL : HZN",
         "KXF : HZH",
         "SZN : QBP",
-        "MEL : HZN"
+        "QEB : NBD"
       ]
     },
     "correctIndex": 2,
@@ -1889,13 +1889,13 @@
       ],
       "hi": [
         "PS35",
+        "PS32",
         "OS32",
-        "OR35",
-        "PS32"
+        "OR35"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Alpha-Numeric Series: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Alpha-Numeric Series",
@@ -1922,14 +1922,14 @@
         "Current through a resistor is directly proportional to its resistance."
       ],
       "hi": [
+        "किसी चालक के सिरों पर विभवांतर, उसमें से प्रवाहित होने वाली धारा के व्युत्क्रमानुपाती होता है।",
         "किसी चालक के सिरों पर विभवांतर, उसमें से प्रवाहित होने वाली धारा के अनुक्रमानुपाती होता है।",
-        "किसी प्रतिरोधक से प्रवाहित होने वाली धारा उसके प्रतिरोध के अनुक्रमानुपाती होती है।",
         "यदि किसी चालक के दोनों सिरों पर विभवांतर 1 V है तथा उसमें से प्रवाहित होने वाली धारा 1 A है, तो चालक का प्रतिरोध 2 Ω है।",
-        "किसी चालक के सिरों पर विभवांतर, उसमें से प्रवाहित होने वाली धारा के व्युत्क्रमानुपाती होता है।"
+        "किसी प्रतिरोधक से प्रवाहित होने वाली धारा उसके प्रतिरोध के अनुक्रमानुपाती होती है।"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Ohm’s Law: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Ohm’s Law",
@@ -1956,14 +1956,14 @@
         "4 – 16 – 36 – 64 – 100"
       ],
       "hi": [
-        "4 – 16 – 36 – 64 – 100",
-        "64 – 100 – 144 – 196 – 256",
         "16 – 36 – 64 – 100 – 144",
-        "64 – 225 – 529 – 1444 – 3721"
+        "64 – 225 – 529 – 1444 – 3721",
+        "64 – 100 – 144 – 196 – 256",
+        "4 – 16 – 36 – 64 – 100"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Number Sets and Patterns: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Number Sets and Patterns",
@@ -1990,14 +1990,14 @@
         "Holding a large load on one's head while standing motionless"
       ],
       "hi": [
+        "सीढ़ियाँ चढ़ना",
         "मित्रों से बातचीत करते हुए समय व्यतीत करना",
         "फ़िल्म देखना",
-        "सीढ़ियाँ चढ़ना",
         "सिर पर भारी लोड रख कर गतिहीन खड़े रहना"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Work and Energy: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Work and Energy",
@@ -2024,14 +2024,14 @@
         "2"
       ],
       "hi": [
-        "3",
-        "2",
         "4",
-        "1"
+        "1",
+        "3",
+        "2"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Percentage: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Percentage",
@@ -2058,14 +2058,14 @@
         "123 – 146 – 171 – 198 – 227"
       ],
       "hi": [
-        "38 – 51 – 66 – 83 – 102",
-        "3 – 6 – 11 – 18 – 27",
         "3 – 10 – 29 – 66 – 127",
+        "3 – 6 – 11 – 18 – 27",
+        "38 – 51 – 66 – 83 – 102",
         "123 – 146 – 171 – 198 – 227"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Number Sets and Patterns: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Number Sets and Patterns",
@@ -2093,13 +2093,13 @@
       ],
       "hi": [
         "50 m³",
+        "500 m³",
         "5 m³",
-        "20 m³",
-        "500 m³"
+        "20 m³"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Mensuration — Cuboid: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Mensuration — Cuboid",
@@ -2127,13 +2127,13 @@
       ],
       "hi": [
         "आग लगने का संभावित कारण और इमारत के मालिक का नाम",
-        "धुएँ का रंग और वह किस दिशा में बढ़ रहा है",
         "आग लगने के समय मौसम की स्थिति",
-        "आग कैसे लगी और क्या कोई घायल या लापता है"
+        "आग कैसे लगी और क्या कोई घायल या लापता है",
+        "धुएँ का रंग और वह किस दिशा में बढ़ रहा है"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Emergency Safety Awareness: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Emergency Safety Awareness",
@@ -2161,9 +2161,9 @@
       ],
       "hi": [
         "8",
-        "3",
+        "2",
         "4",
-        "2"
+        "3"
       ]
     },
     "correctIndex": 0,
@@ -2194,14 +2194,14 @@
         "920"
       ],
       "hi": [
-        "920",
-        "600",
         "560",
-        "880"
+        "600",
+        "880",
+        "920"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Percentage and Income: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Percentage and Income",
@@ -2230,8 +2230,8 @@
       "hi": [
         "लेड",
         "मर्करी",
-        "ब्रोमीन",
-        "गैलियम"
+        "गैलियम",
+        "ब्रोमीन"
       ]
     },
     "correctIndex": 1,
@@ -2262,9 +2262,9 @@
         "Two blankets create an additional insulating layer of air, reducing heat loss."
       ],
       "hi": [
-        "दो पतले कंबल एक मोटे कंबल की तुलना में अधिक ऊष्मा उत्पन्न करते हैं।",
         "दो पतले कंबल, एकल मोटे कंबल की तुलना में परिवेश से अधिक ऊष्मा अवशोषित करते हैं।",
         "दो पतले कंबल अधिक ऊष्मा को बाहर निकलने देते हैं, जिससे आप गर्म रहते हैं।",
+        "दो पतले कंबल एक मोटे कंबल की तुलना में अधिक ऊष्मा उत्पन्न करते हैं।",
         "दो कंबल वायु की एक अतिरिक्त रोधी परत बनाते हैं, जिससे ऊष्मा हानि कम होती है।"
       ]
     },
@@ -2296,14 +2296,14 @@
         "IOMV"
       ],
       "hi": [
-        "IOMV",
-        "VBZI",
         "EKJR",
-        "GMKT"
+        "VBZI",
+        "GMKT",
+        "IOMV"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Odd One Out — Letter Clusters: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Odd One Out — Letter Clusters",
@@ -2398,14 +2398,14 @@
         "Dry air is a good conductor of heat."
       ],
       "hi": [
+        "सभी धातुएँ ऊष्मा की अल्प चालक होती हैं।",
         "प्लास्टिक और लकड़ी ऊष्मा को आसानी से अपने अंदर से गुज़रने देते हैं।",
         "ताँबा और ऐलुमिनियम ऊष्मा के सुचालक होते हैं।",
-        "शुष्क वायु ऊष्मा की सुचालक होती है।",
-        "सभी धातुएँ ऊष्मा की अल्प चालक होती हैं।"
+        "शुष्क वायु ऊष्मा की सुचालक होती है।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 1,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Heat Conductors and Insulators: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Heat Conductors and Insulators",
@@ -2434,12 +2434,12 @@
       "hi": [
         "मीटर",
         "कैंडेला",
-        "रेडियन",
-        "स्टेरेडियन"
+        "स्टेरेडियन",
+        "रेडियन"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "SI Units: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • SI Units",
@@ -2466,14 +2466,14 @@
         "1"
       ],
       "hi": [
-        "1",
-        "5",
         "3",
-        "7"
+        "7",
+        "5",
+        "1"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Number System and Divisibility: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Number System and Divisibility",
@@ -2500,14 +2500,14 @@
         "20,680"
       ],
       "hi": [
-        "20,086",
         "20,860",
-        "20,680",
-        "26,080"
+        "26,080",
+        "20,086",
+        "20,680"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Successive Discounts: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Successive Discounts",
@@ -2535,9 +2535,9 @@
       ],
       "hi": [
         "औद्योगिक अपशिष्टों का अनुचित निपटान",
+        "प्राकृतिक मृदा निर्माण",
         "ओजोन परत का अवक्षय",
-        "जल वाष्पीकरण",
-        "प्राकृतिक मृदा निर्माण"
+        "जल वाष्पीकरण"
       ]
     },
     "correctIndex": 0,
@@ -2568,14 +2568,14 @@
         "138 – 69 – 14 – 98"
       ],
       "hi": [
-        "138 – 69 – 14 – 98",
         "682 – 341 – 291 – 381",
+        "226 – 113 – 144 – 268",
         "586 – 293 – 244 – 328",
-        "226 – 113 – 144 – 268"
+        "138 – 69 – 14 – 98"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Number Operations: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Number Operations",
@@ -2602,14 +2602,14 @@
         "800"
       ],
       "hi": [
-        "600",
-        "800",
         "720",
-        "750"
+        "750",
+        "600",
+        "800"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 3,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "Profit, Loss and Dishonest Weight: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Profit, Loss and Dishonest Weight",
@@ -2636,9 +2636,9 @@
         "44"
       ],
       "hi": [
+        "45",
         "47",
         "37",
-        "45",
         "44"
       ]
     },
@@ -2704,14 +2704,14 @@
         "0.25 × 10¹⁹"
       ],
       "hi": [
-        "0.25 × 10²⁰",
+        "1.25 × 10¹⁹",
         "1.25 × 10²⁰",
-        "0.25 × 10¹⁹",
-        "1.25 × 10¹⁹"
+        "0.25 × 10²⁰",
+        "0.25 × 10¹⁹"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Electric Charge: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Electric Charge",
@@ -2738,10 +2738,10 @@
         "75 km/h"
       ],
       "hi": [
-        "75 km/h",
         "80 km/h",
+        "85 km/h",
         "90 km/h",
-        "85 km/h"
+        "75 km/h"
       ]
     },
     "correctIndex": 2,
@@ -2772,10 +2772,10 @@
         "GE17"
       ],
       "hi": [
-        "HF17",
+        "HE15",
         "HF13",
-        "GE17",
-        "HE15"
+        "HF17",
+        "GE17"
       ]
     },
     "correctIndex": 1,
@@ -2806,14 +2806,14 @@
         "155"
       ],
       "hi": [
-        "155",
         "153",
+        "151",
         "157",
-        "151"
+        "155"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Number Series: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Number Series",
@@ -2842,12 +2842,12 @@
       "hi": [
         "बेंड (Bend)",
         "यूनियन (Union)",
-        "क्रॉस (Cross)",
-        "टी (Tee)"
+        "टी (Tee)",
+        "क्रॉस (Cross)"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 2,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Pipe Fitting Symbols: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Pipe Fitting Symbols",
@@ -2874,14 +2874,14 @@
         "8"
       ],
       "hi": [
-        "3",
         "5",
-        "8",
-        "6"
+        "3",
+        "6",
+        "8"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Coding-Decoding: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Coding-Decoding",
@@ -2908,10 +2908,10 @@
         "It increases the cost of energy."
       ],
       "hi": [
-        "यह ऊर्जा की लागत को बढ़ाता है।",
-        "यह सिस्टम की ऊर्जा खपत को कम करता है।",
         "यह सिस्टम को अतितापन से रोकता है।",
-        "यह सिस्टम ब्रेकडाउन की गति को बढ़ाता है।"
+        "यह सिस्टम की ऊर्जा खपत को कम करता है।",
+        "यह सिस्टम ब्रेकडाउन की गति को बढ़ाता है।",
+        "यह ऊर्जा की लागत को बढ़ाता है।"
       ]
     },
     "correctIndex": 1,
@@ -2942,14 +2942,14 @@
         "Kilogram"
       ],
       "hi": [
-        "घंटा",
-        "किलोग्राम",
         "मोल",
-        "मीटर"
+        "घंटा",
+        "मीटर",
+        "किलोग्राम"
       ]
     },
     "correctIndex": 1,
-    "correctIndexHi": 0,
+    "correctIndexHi": 1,
     "solution": {
       "approach": "SI Units: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • SI Units",
@@ -2976,14 +2976,14 @@
         "Helium"
       ],
       "hi": [
-        "नाइट्रोजन",
         "कार्बन डाइऑक्साइड",
+        "नाइट्रोजन",
         "ऑक्सीजन",
         "हीलियम"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Environment and Climate: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Environment and Climate",
@@ -3010,14 +3010,14 @@
         "Clinical thermometer should not be used to measure the temperature of boiling water."
       ],
       "hi": [
-        "क्वथन जल का तापमान मापने के लिए क्लिनिकल थर्मामीटर का उपयोग नहीं किया जाना चाहिए।",
-        "शरीर का तापमान मापने के लिए प्रयोगशाला थर्मामीटर का उपयोग नहीं किया जा सकता।",
+        "क्लिनिकल और प्रयोगशाला थर्मामीटर समान होते हैं।",
         "क्लिनिकल थर्मामीटर की परास 35 से 42°C होती है।",
-        "क्लिनिकल और प्रयोगशाला थर्मामीटर समान होते हैं।"
+        "शरीर का तापमान मापने के लिए प्रयोगशाला थर्मामीटर का उपयोग नहीं किया जा सकता।",
+        "क्वथन जल का तापमान मापने के लिए क्लिनिकल थर्मामीटर का उपयोग नहीं किया जाना चाहिए।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 3,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Temperature Measurement: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Temperature Measurement",
@@ -3044,14 +3044,14 @@
         "In parallel across the points where potential difference is to be measured"
       ],
       "hi": [
-        "उन बिंदुओं के बीच समांतर क्रम में, जहाँ विभवांतर को मापा जाना है",
-        "परिपथ के साथ श्रेणीक्रम में",
+        "न तो श्रेणीक्रम में और न ही समांतर क्रम में",
         "सीधे विद्युत स्रोत से ही",
-        "न तो श्रेणीक्रम में और न ही समांतर क्रम में"
+        "परिपथ के साथ श्रेणीक्रम में",
+        "उन बिंदुओं के बीच समांतर क्रम में, जहाँ विभवांतर को मापा जाना है"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Electrical Measuring Instruments: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Electrical Measuring Instruments",
@@ -3078,14 +3078,14 @@
         "It increases the need for artificial lighting."
       ],
       "hi": [
-        "इसका ऊर्जा खपत पर कोई प्रभाव नहीं पड़ता।",
         "इससे इमारत की हीटिंग और कूलिंग लागत कम हो जाती है।",
-        "इससे कृत्रिम-प्रकाश की ज़रूरत बढ़ जाती है।",
-        "इससे घर के अंदर का ताप बढ़ जाता है।"
+        "इससे घर के अंदर का ताप बढ़ जाता है।",
+        "इसका ऊर्जा खपत पर कोई प्रभाव नहीं पड़ता।",
+        "इससे कृत्रिम-प्रकाश की ज़रूरत बढ़ जाती है।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Energy Conservation: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Energy Conservation",
@@ -3112,14 +3112,14 @@
         "End-to-end encryption for all messages"
       ],
       "hi": [
-        "सहज साझाकरण (seamless sharing) के लिए फेसबुक के साथ एकीकरण",
         "बड़ी संख्या में दर्शकों (audiences) को संदेश ब्रॉडकास्ट करने के लिए चैनल क्रिएट करने की क्षमता",
-        "सभी संदेशों के लिए एंड-टू-एंड एन्क्रिप्शन",
-        "वॉयस और वीडियो कॉलिंग सुविधाएँ"
+        "सहज साझाकरण (seamless sharing) के लिए फेसबुक के साथ एकीकरण",
+        "वॉयस और वीडियो कॉलिंग सुविधाएँ",
+        "सभी संदेशों के लिए एंड-टू-एंड एन्क्रिप्शन"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 1,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Computer and Internet Awareness: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Computer and Internet Awareness",
@@ -3147,13 +3147,13 @@
       ],
       "hi": [
         "43.4%",
-        "44.1%",
+        "45%",
         "44%",
-        "45%"
+        "44.1%"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 1,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Data Interpretation — Graph: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Intelligence & Reasoning • Data Interpretation — Graph",
@@ -3180,14 +3180,14 @@
         "To ensure polite and respectful interactions"
       ],
       "hi": [
-        "विनम्र और शिष्ट इंटरैक्शन सुनिश्चित करना",
         "सोशल मीडिया पर फ़ॉलोअर्स की संख्या बढ़ाना",
+        "टाइपिंग की स्पीड में सुधार करना",
         "इंटरनेट कनेक्शन की स्पीड बढ़ाना",
-        "टाइपिंग की स्पीड में सुधार करना"
+        "विनम्र और शिष्ट इंटरैक्शन सुनिश्चित करना"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Computer and Internet Awareness: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "General Awareness & Current Affairs • Computer and Internet Awareness",
@@ -3214,14 +3214,14 @@
         "The diagonals are perpendicular to each other."
       ],
       "hi": [
-        "सम्मुख कोणों का कम से कम एक युग्म सर्वांगसम होता है।",
-        "कम से कम एक विकर्ण दूसरे विकर्ण से समद्विभाजित होता है।",
         "सम्मुख कोणों के युग्म संगत विकर्णों द्वारा समद्विभाजित होते हैं।",
+        "कम से कम एक विकर्ण दूसरे विकर्ण से समद्विभाजित होता है।",
+        "सम्मुख कोणों का कम से कम एक युग्म सर्वांगसम होता है।",
         "विकर्ण एक-दूसरे के लंबवत होते हैं।"
       ]
     },
     "correctIndex": 0,
-    "correctIndexHi": 2,
+    "correctIndexHi": 0,
     "solution": {
       "approach": "Geometry — Quadrilaterals: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Geometry — Quadrilaterals",
@@ -3250,12 +3250,12 @@
       "hi": [
         "3/5",
         "2/5",
-        "2/3",
-        "3/2"
+        "3/2",
+        "2/3"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 3,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Algebraic Identities: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Algebraic Identities",
@@ -3282,14 +3282,14 @@
         "40 cm"
       ],
       "hi": [
-        "42 cm",
-        "21 cm",
         "48 cm",
+        "21 cm",
+        "42 cm",
         "40 cm"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Mensuration — Sphere: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Mensuration — Sphere",
@@ -3316,14 +3316,14 @@
         "Heat produced in a resistor is directly proportional to the square of the current for a given resistance."
       ],
       "hi": [
-        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, किसी दिए गए प्रतिरोध के लिए धारा के वर्ग के व्युत्क्रमानुपाती होती है।",
-        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, किसी दिए गए प्रतिरोध के लिए धारा के वर्ग के अनुक्रमानुपाती होती है।",
         "किसी प्रतिरोधक में उत्पन्न ऊष्मा, किसी दी गई धारा के प्रतिरोध के अनुक्रमानुपाती होती है।",
-        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, उस समय के अनुक्रमानुपाती होती है, जिसके लिए प्रतिरोधक से धारा प्रवाहित होती है।"
+        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, उस समय के अनुक्रमानुपाती होती है, जिसके लिए प्रतिरोधक से धारा प्रवाहित होती है।",
+        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, किसी दिए गए प्रतिरोध के लिए धारा के वर्ग के व्युत्क्रमानुपाती होती है।",
+        "किसी प्रतिरोधक में उत्पन्न ऊष्मा, किसी दिए गए प्रतिरोध के लिए धारा के वर्ग के अनुक्रमानुपाती होती है।"
       ]
     },
     "correctIndex": 2,
-    "correctIndexHi": 0,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Joule’s Law of Heating: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Basic Science & Engineering • Joule’s Law of Heating",
@@ -3351,9 +3351,9 @@
       ],
       "hi": [
         "A1",
-        "Y1",
+        "Z2",
         "Z1",
-        "Z2"
+        "Y1"
       ]
     },
     "correctIndex": 2,
@@ -3384,14 +3384,14 @@
         "165 : 273 : 140"
       ],
       "hi": [
-        "165 : 273 : 140",
-        "21 : 35 : 44",
+        "96 : 135 : 101",
         "3 : 5 : 8",
-        "96 : 135 : 101"
+        "21 : 35 : 44",
+        "165 : 273 : 140"
       ]
     },
     "correctIndex": 3,
-    "correctIndexHi": 0,
+    "correctIndexHi": 3,
     "solution": {
       "approach": "Partnership: apply the relevant concept/formula and verify against the options.",
       "keyConcept": "Mathematics • Partnership",
