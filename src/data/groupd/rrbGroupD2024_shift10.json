@@ -1,0 +1,3602 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Motion, Force, Heat and Sound",
+  "topic": "Motion & Kinematics",
+  "question": {
+   "en": "A body of mass 2 kg is moving with a speed of 3 m/s. Its kinetic energy is _________.",
+   "hi": "2 kg द्रव्यमान का एक पिंड 3 m/s की चाल से गतिमान है। इसकी गतिज ऊर्जा _________ है।"
+  },
+  "options": {
+   "en": [
+    "9 J",
+    "6 J",
+    "3 J",
+    "18 J"
+   ],
+   "hi": [
+    "9 J",
+    "6 J",
+    "3 J",
+    "18 J"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use KE formula",
+   "keyConcept": "KE = ½mv²",
+   "en": "KE = ½×2×3² = 9 J.",
+   "hi": "गतिज ऊर्जा = ½×2×3² = 9 जूल।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Motion, Force, Heat and Sound",
+  "topic": "Motion & Kinematics",
+  "question": {
+   "en": "A car moving at a speed of 720 km/hr comes to a stop in 4 seconds after the brakes are applied. If the total mass of the car and passengers is 80 kg, what is the force applied by the brakes?",
+   "hi": "720 km/hr की चाल से चल रही एक कार ब्रेक लगाने के 4 सेकंड बाद रुक जाती है। यदि कार और यात्रियों का कुल द्रव्यमान 80 kg है, तो ब्रेक द्वारा अनुप्रयुक्त बल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "– 14,400 N",
+    "4000 N",
+    "– 4000 N",
+    "– 2000 N"
+   ],
+   "hi": [
+    "– 14,400 N",
+    "4000 N",
+    "– 4000 N",
+    "– 2000 N"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use F = ma with retardation",
+   "keyConcept": "720 km/hr = 200 m/s; a = (0−200)/4 = −50 m/s²",
+   "en": "Force = 80×(−50) = −4000 N, negative sign showing retardation.",
+   "hi": "बल = 80×(−50) = −4000 न्यूटन।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Reactions and Compounds",
+  "topic": "Chemical Reactions & Equations",
+  "question": {
+   "en": "Which of the following functional groups is represented by -OH in carbon compounds?",
+   "hi": "कार्बन यौगिकों में निम्नलिखित में से कौन-सा प्रकार्यात्मक समूह -OH द्वारा दर्शाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Alcohol",
+    "Ketone",
+    "Carboxylic acid",
+    "Aldehyde"
+   ],
+   "hi": [
+    "ऐल्कोहॉल",
+    "कीटोन",
+    "कार्बोक्सिलिक अम्ल",
+    "एल्डिहाइड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall functional groups",
+   "keyConcept": "−OH = alcohol group",
+   "en": "The −OH functional group characterises alcohols.",
+   "hi": "−OH समूह अल्कोहॉल का है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Reactions and Compounds",
+  "topic": "Chemical Reactions & Equations",
+  "question": {
+   "en": "Oxidation is defined as:",
+   "hi": "ऑक्सीकरण को किस रूप में परिभाषित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "gain of electrons",
+    "loss of electrons",
+    "gain of neutrons",
+    "loss of protons"
+   ],
+   "hi": [
+    "इलेक्ट्रॉनों के लाभ",
+    "इलेक्ट्रॉनों की हानि",
+    "न्यूट्रॉनों के लाभ",
+    "प्रोटॉनों की हानि"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall oxidation definition",
+   "keyConcept": "Oxidation = loss of electrons",
+   "en": "Oxidation is loss of electrons (reduction is gain).",
+   "hi": "ऑक्सीकरण इलेक्ट्रॉनों की हानि है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Motion, Force, Heat and Sound",
+  "topic": "Motion & Kinematics",
+  "question": {
+   "en": "Which of the following statements is correct about acceleration due to gravity?",
+   "hi": "गुरुत्वीय त्वरण के संबंध में, निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "It decreases with altitude",
+    "It is the same everywhere on Earth",
+    "It remains constant with depth",
+    "It increases as we go inside the Earth"
+   ],
+   "hi": [
+    "यह ऊँ चाई के साथ घटता है",
+    "यह पृथ्वी पर हर जगह समान रहता है",
+    "यह गहराई के साथ स्थिर रहता है",
+    "यह पृथ्वी के भीतर जाने पर बढ़ता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall variation of g",
+   "keyConcept": "g decreases with altitude",
+   "en": "Acceleration due to gravity decreases as altitude increases.",
+   "hi": "ऊँचाई बढ़ने पर गुरुत्वीय त्वरण घटता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Motion, Force, Heat and Sound",
+  "topic": "Sound & Waves",
+  "question": {
+   "en": "The speed of sound in air is approximately 340 m/s. If a reflecting surface is 17 m away, how long does it take for an echo to return to the source?",
+   "hi": "वायु में ध्वनि की चाल लगभग 340 m/s है। यदि कोई परावर्तक सतह 17 m दूर है, तो प्रतिध्वनि को स्रोत तक लौटने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "0.1 s",
+    "0.05 s",
+    "0.5 s",
+    "1 s"
+   ],
+   "hi": [
+    "0.1 s",
+    "0.05 s",
+    "0.5 s",
+    "1 s"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Echo time = 2d/v",
+   "keyConcept": "Round trip distance 34 m at 340 m/s",
+   "en": "Time = 2×17/340 = 0.1 s.",
+   "hi": "समय = 2×17/340 = 0.1 सेकंड।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Nutrition, Digestion & Respiration",
+  "question": {
+   "en": "Where is the embryo implanted after fertilisation in the human female body under normal conditions?",
+   "hi": "सामान्य परिस्थितियों में मानव महिला शरीर में निषेचन के बाद भ्रूण को कहां रोपित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Cervix",
+    "Oviduct",
+    "Ovary",
+    "Uterus lining"
+   ],
+   "hi": [
+    "गर्भाशय ग्रीवा (Cervix)",
+    "अंडवाहिनी (Oviduct)",
+    "अंडाशय (Ovary)",
+    "गर्भाशय अस्तर (Uterus lining)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall implantation site",
+   "keyConcept": "Embryo implants in uterus lining",
+   "en": "After fertilisation the embryo implants in the lining of the uterus.",
+   "hi": "भ्रूण गर्भाशय की परत में आरोपित होता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Electricity and Magnetism",
+  "topic": "Current Electricity & Circuits",
+  "question": {
+   "en": "On which of the following does resistivity of a material depend?",
+   "hi": "किसी पदार्थ की प्रतिरोधकता निम्नलिखित में से किस पर निर्भर करती है?"
+  },
+  "options": {
+   "en": [
+    "Nature of the material",
+    "Current passing through it",
+    "Shape of the conductor",
+    "Length and area of the conductor"
+   ],
+   "hi": [
+    "सामग्री की प्रकृति",
+    "इससे गुजरने वाली धारा",
+    "चालक की आकृति",
+    "चालक की लंबाई और क्षेत्रफल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall resistivity factors",
+   "keyConcept": "Resistivity depends on material nature (and temperature)",
+   "en": "Resistivity is a property of the material itself, not of length, area or current.",
+   "hi": "प्रतिरोधकता पदार्थ की प्रकृति पर निर्भर है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Light",
+  "topic": "Mirrors & Lenses",
+  "question": {
+   "en": "Which of the following muscular structures is/are responsible for modifying the curvature and thus changing the focal length of the fibrous, jelly-like eye lens?",
+   "hi": "निम्नलिखित में से कौन-सी पेशीय संरचना, वक्रता को संशोधित करने और इस प्रकार रेशेदार, जेली-जैसे नेत्र लेंस की फोकस दूरी को बदलने के लिए उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "Retina",
+    "Iris",
+    "Pupil",
+    "Ciliary muscles"
+   ],
+   "hi": [
+    "रेटिना (Retina)",
+    "आइरिस (Iris)",
+    "पुतली (Pupil)",
+    "सिलियरी पेशियां (Ciliary muscles)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall eye accommodation",
+   "keyConcept": "Ciliary muscles change lens curvature",
+   "en": "Ciliary muscles modify eye-lens curvature and focal length for focusing.",
+   "hi": "सिलियरी पेशियाँ लेंस की वक्रता व फोकस दूरी बदलती हैं।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Environment and Ecosystem",
+  "topic": "Ecosystem & Environment",
+  "question": {
+   "en": "Which of the following statement is true regarding big dams and flood control?",
+   "hi": "बड़े बांधों और बाढ़ नियंत्रण के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Big dams do not increase the risk of floods.",
+    "Big dams can help in flood control by regulating river flow.",
+    "Big dams are never used for flood control.",
+    "Big dams completely eliminate the possibility of floods."
+   ],
+   "hi": [
+    "बड़े बांध बाढ़ के खतरे को नहीं बढ़ाते हैं।",
+    "बड़े बांध नदी प्रवाह को नियंत्रित करके बाढ़ नियंत्रण में सहायता कर सकते हैं।",
+    "बड़े बांध का उपयोग कभी भी बाढ़ नियंत्रण के लिए नहीं किया जाता है।",
+    "बड़े बांध बाढ़ की संभावना को पूरी तरह से समाप्त कर देते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall dam functions",
+   "keyConcept": "Dams regulate river flow for flood control",
+   "en": "Big dams help control floods by regulating river flow, though they cannot eliminate floods completely.",
+   "hi": "बड़े बाँध नदी प्रवाह नियंत्रित कर बाढ़ नियंत्रण में मदद करते हैं।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Reactions and Compounds",
+  "topic": "Chemical Reactions & Equations",
+  "question": {
+   "en": "In which of the following states of matter do particles possess the highest speed of rapid random motion?",
+   "hi": "पदार्थ की निम्नलिखित में से किस अवस्था में कणों की तीव्र यादृच्छिक गति सबसे अधिक होती है?"
+  },
+  "options": {
+   "en": [
+    "Solid only",
+    "Liquid only",
+    "Gas",
+    "Liquid and solid both"
+   ],
+   "hi": [
+    "केवल ठोस",
+    "केवल तरल",
+    "गैस",
+    "तरल और ठोस दोनों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall particle motion",
+   "keyConcept": "Gas particles move fastest randomly",
+   "en": "Gas particles have the highest speed of rapid random motion.",
+   "hi": "गैस कणों की यादृच्छिक गति सबसे तेज़ होती है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Circulation, Excretion & Control",
+  "question": {
+   "en": "Which of the following is NOT an example of a tissue of an organism?",
+   "hi": "निम्नलिखित में से कौन-सा, जीव के ऊतक का उदाहरण नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Bone",
+    "Neuron",
+    "Muscle",
+    "Blood"
+   ],
+   "hi": [
+    "अस्थि",
+    "न्यूरॉन",
+    "पेशी",
+    "रुधिर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Tissue vs cell",
+   "keyConcept": "Neuron is a cell, not tissue",
+   "en": "Bone, muscle and blood are tissues; a neuron is a single cell.",
+   "hi": "अस्थि, पेशी, रक्त ऊतक हैं; न्यूरॉन कोशिका है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Nutrition, Digestion & Respiration",
+  "question": {
+   "en": "Which of the following is related to human females in the same manner as vasectomy is related to human males?",
+   "hi": "निम्नलिखित में से कौन-सा, महिलाओं से उसी प्रकार संबंधित है जिस प्रकार शक्रवाहिका-उच्छेदन (vasectomy) पुरुषों से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Tubectomy",
+    "Copper-T",
+    "Cervical caps",
+    "Coitus interruptus"
+   ],
+   "hi": [
+    "ट्यूबेक्टमी (Tubectomy)",
+    "कॉपर-टी (Copper-T)",
+    "सरवाइकल कैप्स (Cervical caps)",
+    "कोइटस इंटेररप्टस (Coitus interruptus)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall sterilisation methods",
+   "keyConcept": "Tubectomy (female) ↔ vasectomy (male)",
+   "en": "Tubectomy in females corresponds to vasectomy in males as permanent contraception.",
+   "hi": "महिलाओं में ट्यूबेक्टॉमी, पुरुषों में वैसेक्टॉमी के समान है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Light",
+  "topic": "Mirrors & Lenses",
+  "question": {
+   "en": "Which of the following statements about a spherical lens is NOT correct?",
+   "hi": "गोलीय लेंस के संबंध में, निम्नलिखित में से कौन सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "The line joining the two centres of curvature is called the principal axis.",
+    "Every spherical lens has two centres of curvature.",
+    "A concave lens also possesses two centres of curvature.",
+    "The optical centre coincides with the centre of curvature."
+   ],
+   "hi": [
+    "दो वक्रता केंद्रों को मिलाने वाली रेखा को मुख्य अक्ष कहते हैं।",
+    "प्रत्येक गोलीय लेंस में दो वक्रता केंद्र होते हैं।",
+    "अवतल लेंस में भी दो वक्रता केंद्र होते हैं।",
+    "प्रकाशिक केंद्र, वक्रता केंद्र के साथ संपाती होता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall lens terms",
+   "keyConcept": "Optical centre ≠ centre of curvature",
+   "en": "The optical centre does not coincide with the centre of curvature, so statement D is incorrect.",
+   "hi": "प्रकाशिक केंद्र वक्रता केंद्र से नहीं मिलता; कथन D गलत है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Electricity and Magnetism",
+  "topic": "Magnetic Effects & Induction",
+  "question": {
+   "en": "A solenoid behaves like a magnet because:",
+   "hi": "एक सोलेनॉइड चुंबक की तरह व्यवहार करता है क्योंकि..............।"
+  },
+  "options": {
+   "en": [
+    "Current in its turns produces a magnetic field",
+    "It has a high resistance",
+    "It stores electricity",
+    "It contains iron inside"
+   ],
+   "hi": [
+    "इसके फेरों में प्रवाहित धाराएक चुंबकीय क्षेत्र उत्पन्न करती है",
+    "इसका प्रतिरोध उच्च होता है",
+    "यह बिजली संग्रहीत करता है",
+    "इसमें अंदर लोहा होता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall solenoid magnetism",
+   "keyConcept": "Current turns create magnetic field",
+   "en": "Current flowing in solenoid turns produces a magnetic field like a bar magnet.",
+   "hi": "परिनालिका के फेरों में धारा चुंबकीय क्षेत्र बनाती है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds",
+  "topic": "Atomic Structure",
+  "question": {
+   "en": "Which of the following is a diatomic molecule formed by a non-metallic element?",
+   "hi": "निम्नलिखित में से कौन-सा, अधात्विक तत्व द्वारा निर्मित द्विपरमाणुक अणु है?"
+  },
+  "options": {
+   "en": [
+    "O₂",
+    "Na",
+    "Mg",
+    "He"
+   ],
+   "hi": [
+    "O₂",
+    "Na",
+    "Mg",
+    "He"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Identify diatomic molecule",
+   "keyConcept": "O₂ is diatomic non-metal molecule",
+   "en": "Oxygen O₂ is a diatomic molecule of a non-metallic element.",
+   "hi": "O₂ अधातु का द्विपरमाणुक अणु है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Acids, Bases and Salts",
+  "topic": "Acids, Bases & pH",
+  "question": {
+   "en": "Which equation correctly represents the reaction of aluminum with hydrochloric acid?",
+   "hi": "कौन-सा समीकरण, हाइड्रोक्लोरिक अम्ल के साथ ऐलुमिनियम की अभिक्रिया को सही ढंग से दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Al + HCl → AlCl₃ + H₂",
+    "Al + HCl → AlCl + H₂",
+    "2Al + 3HCl → 2AlCl₃ + 3H₂",
+    "2Al + 6HCl → 2AlCl₃ + 3H₂"
+   ],
+   "hi": [
+    "Al + HCl → AlCl₃ + H₂",
+    "Al + HCl → AlCl + H₂",
+    "2Al + 3HCl → 2AlCl₃ + 3H₂",
+    "2Al + 6HCl → 2AlCl₃ + 3H₂"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Balance reaction equation",
+   "keyConcept": "2Al + 6HCl → 2AlCl₃ + 3H₂",
+   "en": "The balanced equation is 2Al + 6HCl → 2AlCl₃ + 3H₂.",
+   "hi": "संतुलित समीकरण 2Al + 6HCl → 2AlCl₃ + 3H₂ है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Physics — Motion, Force, Heat and Sound",
+  "topic": "Motion & Kinematics",
+  "question": {
+   "en": "A force that changes the state of motion of an object is called:",
+   "hi": "वह बल जो किसी वस्तु की गति की अवस्था को परिवर्तित करता है,....................कहलाता है।"
+  },
+  "options": {
+   "en": [
+    "Unbalanced force",
+    "Frictional force",
+    "Balanced force",
+    "Gravitational force"
+   ],
+   "hi": [
+    "असंतुलित बल",
+    "घर्षण बल",
+    "संतुलित बल",
+    "गुरुत्वाकर्षण बल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall force types",
+   "keyConcept": "Unbalanced force changes motion",
+   "en": "An unbalanced (net) force changes an object's state of motion.",
+   "hi": "असंतुलित बल गति की अवस्था बदलता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Reproduction & Classification",
+  "question": {
+   "en": "Which of the following methods of reproduction ensures rapid increase in population?",
+   "hi": "निम्नलिखित में से प्रजनन की कौन-सी विधि जनसंख्या में तीव्र वृद्धि सुनिश्चित करती है?"
+  },
+  "options": {
+   "en": [
+    "Asexual reproduction",
+    "Internal fertilisation",
+    "Cross poliination",
+    "Self pollination"
+   ],
+   "hi": [
+    "अलैंगिक प्रजनन",
+    "आंतरिक निषेचन",
+    "पर-परागण",
+    "स्व-परागण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall reproduction speed",
+   "keyConcept": "Asexual reproduction is rapid",
+   "en": "Asexual reproduction needs no mate and produces many offspring quickly.",
+   "hi": "अलैंगिक जनन से जनसंख्या तेज़ी से बढ़ती है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Acids, Bases and Salts",
+  "topic": "Acids, Bases & pH",
+  "question": {
+   "en": "Which of the following organs is present in chest cavity?",
+   "hi": "निम्नलिखित अंगों में से कौन-सा अंग, वक्ष गुहा में होता है?"
+  },
+  "options": {
+   "en": [
+    "Liver",
+    "Pharynx",
+    "Pancreas",
+    "Lungs"
+   ],
+   "hi": [
+    "यकृत",
+    "ग्रसनी",
+    "अग्न्याशय",
+    "फुप्फुस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall body cavities",
+   "keyConcept": "Lungs in chest (thoracic) cavity",
+   "en": "Lungs lie in the chest cavity; liver and pancreas are abdominal.",
+   "hi": "फेफड़े छाती गुहा में होते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Nutrition, Digestion & Respiration",
+  "question": {
+   "en": "What are the primary functions of xylem and phloem tissues in a plant?",
+   "hi": "पादप में जाइलम और फ्लोएम ऊतकों के प्राथमिक कार्य क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "Both xylem and phloem transport food.",
+    "Xylem transports water and minerals, phloem transports food.",
+    "Both xylem and phloem transport water and minerals.",
+    "Xylem transports food, phloem transports water and minerals."
+   ],
+   "hi": [
+    "जाइलम और फ्लोएम दोनों भोजन का गमन करते हैं।",
+    "जाइलम जल और खनिजों का गमन करता है, फ्लोएम भोजन का गमन करता है।",
+    "जाइलम और फ्लोएम दोनों जल और खनिजों का गमन करते हैं।",
+    "जाइलम भोजन का गमन करता है, फ्लोएम जल और खनिजों का गमन करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall vascular tissues",
+   "keyConcept": "Xylem: water/minerals; phloem: food",
+   "en": "Xylem transports water and minerals upward, phloem transports food.",
+   "hi": "जाइलम जल-खनिज, फ्लोएम भोजन ले जाता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds",
+  "topic": "Carbon & Organic Compounds",
+  "question": {
+   "en": "Which of the following is the chemical formula of fullerene carbon allotropes?",
+   "hi": "निम्नलिखित में से कौन-सा फुलेरीन कार्बन अपरूप का रासायनिक सूत्र है?"
+  },
+  "options": {
+   "en": [
+    "C0",
+    "C60",
+    "C6",
+    "C"
+   ],
+   "hi": [
+    "C0",
+    "C60",
+    "C6",
+    "C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall fullerene formula",
+   "keyConcept": "Fullerene = C₆₀",
+   "en": "Fullerene carbon allotrope is C₆₀.",
+   "hi": "फुलरीन का सूत्र C₆₀ है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Reactions and Compounds",
+  "topic": "Matter, Mixtures & Separation",
+  "question": {
+   "en": "Which of the following statements best explains why isotopes of an element have identical chemical properties but different physical properties?",
+   "hi": "निम्नलिखित में से कौन-सा कथन, इसको अच्छी तरह से स्पष्ट करता है कि किसी तत्व के समस्थानिकों के रासायनिक गुणधर्म समान होते हैं लेकिन भौतिक गुणधर्म भिन्न होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Isotopes differ in the number of protons, leading to different behaviours in chemical reactions.",
+    "Isotopes have the same atomic number but differ in their number of neutrons, which affects physical properties like mass.",
+    "Isotopes have completely different atomic structures, affecting both their physical and chemical properties.",
+    "Isotopes have the same number of protons and neutrons but different numbers of electrons."
+   ],
+   "hi": [
+    "समस्थानिकों में प्रोटॉन की संख्या भिन्न होती है, जिसके कारण रासायनिक अभिक्रियाओं में उनका व्यवहार भिन्न होता है।",
+    "समस्थानिकों की परमाणु संख्या समान होती है, लेकिन उनके न्यूट्रॉनों की संख्या भिन्न होती है, जो द्रव्यमान जैसे भौतिक गुणों को प्रभावित करती है।",
+    "समस्थानिकों की परमाणु संरचना पूरी तरह से भिन्न होती है, जो उनके भौतिक और रासायनिक गुणों को प्रभावित करती है।",
+    "समस्थानिकों में प्रोटॉन और न्यूट्रॉन की संख्या समान होती है, लेकिन इलेक्ट्रॉनों की संख्या भिन्न होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall isotopes",
+   "keyConcept": "Same protons, different neutrons",
+   "en": "Isotopes share atomic number (same chemistry) but differ in neutrons, affecting mass and physical properties.",
+   "hi": "समस्थानिकों में प्रोटॉन समान, न्यूट्रॉन भिन्न होते हैं।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Chemistry — Reactions and Compounds",
+  "topic": "Matter, Mixtures & Separation",
+  "question": {
+   "en": "What happens to the pH of a solution when the concentration of H+ ions increases?",
+   "hi": "जब H+ आयनों की सांद्रता बढ़तीहै, तो विलयन के pH पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It cannot be determined.",
+    "It increases.",
+    "It decreases."
+   ],
+   "hi": [
+    "यह समान रहता है",
+    "इसका निर्धारण नहीं किया जा सकता है",
+    "यह बढ़ता है",
+    "यह घटता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall pH scale",
+   "keyConcept": "More H⁺ → lower pH",
+   "en": "Increasing H⁺ concentration makes solution more acidic and pH decreases.",
+   "hi": "H⁺ बढ़ने से pH घटता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "setNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Life Processes and Reproduction",
+  "topic": "Circulation, Excretion & Control",
+  "question": {
+   "en": "The main thinking part of the human brain is located in the:",
+   "hi": "मानव मस्तिष्क का मुख्य विचारक भाग कहाँ स्थित होता है?"
+  },
+  "options": {
+   "en": [
+    "Mid-brain",
+    "Spinal cord",
+    "Fore-brain",
+    "Medulla"
+   ],
+   "hi": [
+    "मध्य मस्तिष्क",
+    "मेरु रज्जु",
+    "अग्र-मस्तिष्क",
+    "मेडुला"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall brain parts",
+   "keyConcept": "Fore-brain is main thinking part",
+   "en": "The fore-brain (cerebrum) is the main thinking part of the human brain.",
+   "hi": "अग्र-मस्तिष्क सोचने का मुख्य भाग है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time and Work",
+  "topic": "Time & Work",
+  "question": {
+   "en": "A, B and C can complete a piece of work in 3, 9 and 18 days, respectively. How long (in days) will they take to complete thrice the same work, working together?",
+   "hi": "A, B और C किसी काम को क्रमशः 3, 9 और 18 दिनों में पूरा कर सकते हैं। एक साथ मिलकर काम करते हुए, उन्हें उसी काम का तीन गुना काम पूरा करने में कितना समय (दिन में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "6",
+    "12",
+    "18"
+   ],
+   "hi": [
+    "7",
+    "6",
+    "12",
+    "18"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Add work rates",
+   "keyConcept": "Combined rate = 1/3+1/9+1/18 = 1/2",
+   "en": "Together they do half the work per day, so thrice the work takes 6 days.",
+   "hi": "तीनों मिलकर प्रतिदिन आधा काम, तिगुना काम 6 दिन में।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Algebra and Equations",
+  "topic": "Algebra & Equations",
+  "question": {
+   "en": "Ravi spends ₹80 more than Raj. If together they spend ₹380, how much does Raj spend?",
+   "hi": "रवि, राज से ₹80 अधिक खर्च करता है। यदि दोनों मिलकर ₹380 खर्च करते हैं, तो राज कितना खर्च करता है?"
+  },
+  "options": {
+   "en": [
+    "₹110",
+    "₹150",
+    "₹120",
+    "₹140"
+   ],
+   "hi": [
+    "₹110",
+    "₹150",
+    "₹120",
+    "₹140"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sum-difference",
+   "keyConcept": "Raj = (380−80)/2",
+   "en": "Raj spends (380−80)/2 = ₹150 (Ravi ₹230).",
+   "hi": "राज ₹150 खर्च करता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Average and Ages",
+  "topic": "Ages",
+  "question": {
+   "en": "The ratio of the present age of Sunil and Shyam is 3: 4. The ratio of their age after 25 years from now, will be 8: 9. What is the present age of Sunil?",
+   "hi": "सुनील और श्याम की वर्तमान आयु का अनुपात 3 : 4 है। अब से 25 वर्ष बाद उनकी आयु का अनुपात 8 : 9 होगा। सुनील की वर्तमान आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "15 years",
+    "14 years",
+    "18 years",
+    "16 years"
+   ],
+   "hi": [
+    "15 वर्ष",
+    "14 वर्ष",
+    "18 वर्ष",
+    "16 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Form ratio equation",
+   "keyConcept": "Ages 3x, 4x; after 25 years 8:9",
+   "en": "(3x+25)/(4x+25) = 8/9 gives x = 5, Sunil's age = 15 years.",
+   "hi": "x = 5, सुनील की आयु 15 वर्ष।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Nirmal borrowed an amount of ₹2,40,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Nirmal after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक की दर से ऋण देते हैं। निर्मल ने प्रत्येक बैंक से ₹2,40,000 उधार लिए। 3 वर्षों के बाद निर्मल द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28,300",
+    "29,800",
+    "28,800",
+    "30,300"
+   ],
+   "hi": [
+    "28,300",
+    "29,800",
+    "28,800",
+    "30,300"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Difference rate 4% on ₹2,40,000 for 3 years",
+   "en": "Difference = 240000×4×3/100 = ₹28,800.",
+   "hi": "अंतर = 240000×4×3/100 = ₹28,800।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "An article was bought for ₹2,600. Its price was marked up by 20%. Thereafter, it was sold at a discount of 10% on the marked price. What was the profit percentage on the transaction?",
+   "hi": "एक वस्तु ₹2,600 में खरीदी गई। इसका मूल्य 20% अधिक अंकित किया गया। इसके बाद, इसे अंकित मूल्य पर 10% की छूट पर बेचा गया। इस सौदे पर लाभ प्रतिशत कितना था?"
+  },
+  "options": {
+   "en": [
+    "8%",
+    "9%",
+    "10%",
+    "7%"
+   ],
+   "hi": [
+    "8%",
+    "9%",
+    "10%",
+    "7%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Markup then discount",
+   "keyConcept": "SP = 2600×1.20×0.90",
+   "en": "SP = ₹2,808, profit ₹208 on ₹2,600 = 8%.",
+   "hi": "विक्रय मूल्य ₹2,808, लाभ 8%।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "The insect population in a building was 9580 in 2015. It increased by 12% in 2016, decreased by 8% in 2017, and again increased by 8% in 2018. Find the insect population in 2018, rounded off to the nearest integer.",
+   "hi": "2015 में एक इमारत में कीटों की आबादी 9580 थी। 2016 में यह 12% बढ़ गई, 2017 में 8% घट गई, और 2018 में फिर 8% बढ़ गई। 2018 में कीटों की आबादी (निकटतम पूर्णांक तक पूर्णांकित) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10,661",
+    "11,661",
+    "11,665",
+    "10,665"
+   ],
+   "hi": [
+    "10,661",
+    "11,661",
+    "11,665",
+    "10,665"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Successive percentage change",
+   "keyConcept": "9580 × 1.12 × 0.92 × 1.08",
+   "en": "Population = 9580×1.12×0.92×1.08 ≈ 10,661.",
+   "hi": "जनसंख्या ≈ 10,661।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "A shopkeeper buys an article for ₹12,000 and sells it for ₹13,500. Find his profit percentage.",
+   "hi": "एक दुकानदार एक वस्तु ₹12,000 में खरीदता है और उसे ₹13,500 में बेचता है। उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10.5%",
+    "20%",
+    "15%",
+    "12.5%"
+   ],
+   "hi": [
+    "10.5%",
+    "20%",
+    "15%",
+    "12.5%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Profit percent on CP",
+   "keyConcept": "Profit ₹1,500 on ₹12,000",
+   "en": "Profit% = 1500/12000×100 = 12.5%.",
+   "hi": "लाभ% = 12.5%।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "After selling an article at a discount of 20%, the profit percentage obtained is 32%. What is the markup percentage?",
+   "hi": "एक वस्तु को 20% छूट पर बेचने पर प्राप्त लाभ प्रतिशत 32% है। वस्तु का मूल्य कितने प्रतिशत बढ़ाकर अंकित किया गया है?"
+  },
+  "options": {
+   "en": [
+    "65%",
+    "71%",
+    "69%",
+    "61%"
+   ],
+   "hi": [
+    "65%",
+    "71%",
+    "69%",
+    "61%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Relate MP, SP, CP",
+   "keyConcept": "SP = 80% of MP = 132% of CP",
+   "en": "MP = 132/0.80 = 165% of CP, so markup = 65%.",
+   "hi": "अंकित मूल्य क्रय का 165%, मार्कअप 65%।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time and Work",
+  "topic": "Time & Work",
+  "question": {
+   "en": "19 men and 13 women can complete a piece of work in 12 days, while 17 men and 9 women can complete the same work in 14 days. The work of how many women is equivalent to that of one man?",
+   "hi": "19 पुरुष और 13 महिलाएँ किसी कार्य को 12 दिनों में पूरा कर सकते हैं, जबकि 17 पुरुष और 9 महिलाएँ उसी कार्य को 14 दिनों में पूरा कर सकते हैं। कितनी महिलाओं का कार्य, एक पुरुष के कार्य के बराबर है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Equate man-women work",
+   "keyConcept": "12(19m+13w) = 14(17m+9w)",
+   "en": "228m+156w = 238m+126w gives 10m = 30w, so 1 man = 3 women.",
+   "hi": "1 पुरुष = 3 महिलाएँ।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System and Simplification",
+  "topic": "Number System, HCF/LCM & Simplification",
+  "question": {
+   "en": "The sum of three numbers is 8784. If the ratio between the first and second numbers is 20:18 and that of between second and third is 21: 12, then find the difference between the first and the third number.",
+   "hi": "तीन संख्याओं का योग 8784 है। यदि पहली और दूसरी संख्या के बीच अनुपात 20 : 18 है तथा दूसरी और तीसरी संख्या के बीच अनुपात 21 : 12 है, तो पहली और तीसरी संख्या के बीच अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1786",
+    "1687",
+    "1768",
+    "1678"
+   ],
+   "hi": [
+    "1786",
+    "1687",
+    "1768",
+    "1678"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Combine ratios",
+   "keyConcept": "Numbers in ratio 140:126:72",
+   "en": "Total parts 338, unit = 8784/338 = 26; first−third = 68×26 = 1768.",
+   "hi": "पहली−तीसरी = 68×26 = 1768।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "In an election between two candidates, 80% of the total voters cast their votes. Out of the total votes cast, 10% were declared invalid. If Candidate A secured 70% of the valid votes and Candidate B received the rest, and the total number of eligible voters was 50,000. How many votes did candidate A receive?",
+   "hi": "दो उम्मीदवारों के बीच हुए एक चुनाव में, कुल मतदाताओं में से 80% मतदाताओं ने अपने मत डाले। कुल डाले गए मतों में से 10% अवैध घोषित कर दिए गए। यदि उम्मीदवार A को वैध मतों में से 70% मत और उम्मीदवार B को शेष मत प्राप्त हुए, तथा पात्र मतदाताओं की कुल संख्या 50,000 थी, तो उम्मीदवार A को कितने मत प्राप्त हुए?"
+  },
+  "options": {
+   "en": [
+    "25,500",
+    "26,200",
+    "26,500",
+    "25,200"
+   ],
+   "hi": [
+    "25,500",
+    "26,200",
+    "26,500",
+    "25,200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Valid votes percentage chain",
+   "keyConcept": "50000 × 80% × 90% × 70%",
+   "en": "A's votes = 50000×0.80×0.90×0.70 = 25,200.",
+   "hi": "A के वोट = 25,200।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time, Speed and Distance",
+  "topic": "Time, Speed, Distance & Trains",
+  "question": {
+   "en": "A train passes two tunnels of length 2708 m and 2195 m in 88 seconds and 76 seconds, respectively. What is the length of the train?",
+   "hi": "एक रेलगाड़ी 2708 m और 2195 m लंबी दो सुरंगों को क्रमशः 88 सेकंड और 76 सेकंड में पार करती है। रेलगाड़ी की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "1063 m",
+    "1064 m",
+    "1054 m",
+    "1048 m"
+   ],
+   "hi": [
+    "1063 m",
+    "1064 m",
+    "1054 m",
+    "1048 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Speed from tunnel difference",
+   "keyConcept": "Speed = (2708−2195)/(88−76) = 42.75 m/s",
+   "en": "Train length = 42.75×88 − 2708 = 1054 m.",
+   "hi": "ट्रेन की लंबाई 1054 मीटर।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time, Speed and Distance",
+  "topic": "Time, Speed, Distance & Trains",
+  "question": {
+   "en": "A jeep travels 80 km at the speed of 40 km/hr and the next 32 km at the speed of 16 km/hr. What is its average speed (in km/hr)?",
+   "hi": "एक जीप 80 km की दूरी 40 km/hr की चाल से, और अगली 32 km की दूरी 16 km/hr की चाल से तय करती है। इसकी औसत चाल (km/hr में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "28",
+    "22",
+    "32"
+   ],
+   "hi": [
+    "34",
+    "28",
+    "22",
+    "32"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Average speed = distance/time",
+   "keyConcept": "Times 2 h and 2 h",
+   "en": "Average speed = (80+32)/(2+2) = 28 km/hr.",
+   "hi": "औसत गति = 112/4 = 28 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic sphere of radius 10.5 cm is melted and recast into smaller spherical balls of radius 1.5 cm each. If the surface area of the original sphere is S, what is the total surface area of all the small balls combined?",
+   "hi": "10.5 cm त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर प्रत्येक 1.5 cm त्रिज्या वाले छोटे गोले बनाए जाते हैं। यदि मूल गोले का पृष्ठीय क्षेत्रफल S है, तो सभी छोटी गेंदों का संयुक्त संपूर्ण पृष्ठीय क्षेत्रफल कितना है?"
+  },
+  "options": {
+   "en": [
+    "6S",
+    "8S",
+    "7S",
+    "5S"
+   ],
+   "hi": [
+    "6S",
+    "8S",
+    "7S",
+    "5S"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume conservation, then areas",
+   "keyConcept": "Number of balls = (10.5/1.5)³ = 343",
+   "en": "Total small area = 343×(1.5/10.5)² × S = 7S.",
+   "hi": "कुल छोटा क्षेत्रफल 7S है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Statistics and Data Interpretation",
+  "topic": "Mean, Median & Mode",
+  "question": {
+   "en": "The median of the data 4, 23, 11, 7, 6, 9, (K + 5), 15, 20 and 16 is 12. Find the value of K.",
+   "hi": "यदि आँकड़ों 4, 23, 11, 7, 6, 9, (K + 5), 15, 20 और 16 की माध्यिका 12 है, तो K का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6",
+    "8",
+    "7",
+    "5"
+   ],
+   "hi": [
+    "6",
+    "8",
+    "7",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Median of 10 values",
+   "keyConcept": "Median = average of 5th and 6th values",
+   "en": "Sorted middle values must average 12; K+5 = 13 gives K = 8.",
+   "hi": "K+5 = 13 से K = 8।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System and Simplification",
+  "topic": "Number System, HCF/LCM & Simplification",
+  "question": {
+   "en": "The sum of the first 16 prime numbers is:",
+   "hi": "प्रथम 16 अभाज्य संख्याओं का योगफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "381",
+    "377",
+    "383",
+    "382"
+   ],
+   "hi": [
+    "381",
+    "377",
+    "383",
+    "382"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Add first 16 primes",
+   "keyConcept": "Primes 2 to 53",
+   "en": "Sum of first 16 prime numbers (2, 3, …, 53) = 381.",
+   "hi": "पहली 16 अभाज्य संख्याओं का योग 381।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Average and Ages",
+  "topic": "Average",
+  "question": {
+   "en": "The average age of 25 students of a class is 33 years. If the age of the teacher is also included, the average age of the whole group becomes 34 years. The age (in years) of the teacher is:",
+   "hi": "एक कक्षा के 25 विद्यार्थियों की औसत आयु 33 वर्ष है। यदि शिक्षक की आयु भी शामिल कर ली जाए, तो पूरे समूह की औसत आयु 34 वर्ष हो जाती है। शिक्षक की आयु (वर्ष में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "61",
+    "59",
+    "56",
+    "55"
+   ],
+   "hi": [
+    "61",
+    "59",
+    "56",
+    "55"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use total ages",
+   "keyConcept": "Teacher = 26×34 − 25×33",
+   "en": "Teacher's age = 884 − 825 = 59 years.",
+   "hi": "शिक्षक की आयु 59 वर्ष।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System and Simplification",
+  "topic": "Number System, HCF/LCM & Simplification",
+  "question": {
+   "en": "Simplify the following. 6 × 6 + 6 × (8 − 5) ² ÷ 3 × 9",
+   "hi": "निम्नलिखित को सरल कीजिए। 6 × 6 + 6 × (8 − 5) ² ÷ 3 × 9"
+  },
+  "options": {
+   "en": [
+    "192",
+    "138",
+    "164",
+    "198"
+   ],
+   "hi": [
+    "192",
+    "138",
+    "164",
+    "198"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Apply BODMAS",
+   "keyConcept": "Brackets and powers first",
+   "en": "6×6 + 6×9÷3×9 = 36 + 162 = 198.",
+   "hi": "36 + 162 = 198।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 41 cm, 21 cm, and 50 cm. What is the length of its altitude corresponding to the side with a length of 21 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 41 cm, 21 cm और 50 cm हैं। 21 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "54 cm",
+    "22 cm",
+    "85 cm",
+    "40 cm"
+   ],
+   "hi": [
+    "54 cm",
+    "22 cm",
+    "85 cm",
+    "40 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron area then altitude",
+   "keyConcept": "s = 56; area = 420 cm²",
+   "en": "Area = √[56×15×35×6] = 420 cm², altitude on 21 cm = 840/21 = 40 cm.",
+   "hi": "क्षेत्रफल 420 सेमी², ऊँचाई 40 सेमी।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio and Proportion",
+  "topic": "Ratio, Proportion & Mixture",
+  "question": {
+   "en": "If the third proportional of 8 and 56 is x, then what is the value of x?",
+   "hi": "यदि 8 और 56 का तृतीयानुपाती x है, तो x का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "394",
+    "392",
+    "393",
+    "390"
+   ],
+   "hi": [
+    "394",
+    "392",
+    "393",
+    "390"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Third proportional definition",
+   "keyConcept": "8:56 :: 56:x",
+   "en": "x = 56×56/8 = 392.",
+   "hi": "x = 56×56/8 = 392।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System and Simplification",
+  "topic": "Number System, HCF/LCM & Simplification",
+  "question": {
+   "en": "Which of the following numbers is divisible by 41?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 41 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "7575438",
+    "7397665",
+    "7497194",
+    "7132975"
+   ],
+   "hi": [
+    "7575438",
+    "7397665",
+    "7497194",
+    "7132975"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Test divisibility by 41",
+   "keyConcept": "7132975 ÷ 41 = 173975",
+   "en": "7132975 = 41×173975 exactly, so it is divisible by 41.",
+   "hi": "7132975 = 41×173975, 41 से विभाज्य है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Algebra and Equations",
+  "topic": "Algebra & Equations",
+  "question": {
+   "en": "Simplify the given expression. (x + 2)(x + 3)",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। (x + 2)(x + 3)"
+  },
+  "options": {
+   "en": [
+    "x² + 6x + 5",
+    "x² + 5x + 6",
+    "x² + 2x + 3",
+    "x² + 3x + 2"
+   ],
+   "hi": [
+    "x² + 6x + 5",
+    "x² + 5x + 6",
+    "x² + 2x + 3",
+    "x² + 3x + 2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Expand product",
+   "keyConcept": "(x+2)(x+3) = x²+5x+6",
+   "en": "(x+2)(x+3) = x² + 5x + 6.",
+   "hi": "(x+2)(x+3) = x² + 5x + 6।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The perimeter of an equilateral triangle is three-fifth of the perimeter of a square of diagonal 16√2 cm. Find the ratio between the area of the triangle and the area of the square.",
+   "hi": "एक समबाहु त्रिभुज का परिमाप, 16√2 cm विकर्ण वाले एक वर्ग के परिमाप का तीन-पाँचवाँ भाग है। त्रिभुज के क्षेत्रफल और वर्ग के क्षेत्रफल के बीच अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3√2 : 16",
+    "2√3 : 11",
+    "4√3 : 25",
+    "3√5 : 26"
+   ],
+   "hi": [
+    "3√2 : 16",
+    "2√3 : 11",
+    "4√3 : 25",
+    "3√5 : 26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find sides then areas",
+   "keyConcept": "Square side 16 cm; triangle side 12.8 cm",
+   "en": "Square area = 256 cm²; triangle area = (√3/4)×12.8², ratio = 4√3:25.",
+   "hi": "क्षेत्रफल अनुपात 4√3:25 है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss and Discount",
+  "topic": "Percentage",
+  "question": {
+   "en": "If 50% of 70% of 2/6 of a number is 539, find the number.",
+   "hi": "यदि किसी संख्या के 2/6 के 70% का 50%, 539 है, तो वह संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3800",
+    "6880",
+    "7200",
+    "4620"
+   ],
+   "hi": [
+    "3800",
+    "6880",
+    "7200",
+    "4620"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Reverse successive fractions",
+   "keyConcept": "50%×70%×2/6 = 7/60 of number",
+   "en": "Number = 539×60/7 = 4620.",
+   "hi": "संख्या = 539×60/7 = 4620।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point 20 m away from the base of a tower, the angle of elevation to the top of the tower is 30°. Find the height of the tower. (Use √3 ≈ 2)",
+   "hi": "एक मीनार के आधार से 20 m दूर एक बिंदु पर, मीनार के शीर्ष का उन्नयन कोण 30° है। मीनार की ऊँचाई ज्ञात कीजिए। (√3 ≈ 2 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "15 m",
+    "12 m",
+    "11 m",
+    "10 m"
+   ],
+   "hi": [
+    "15 m",
+    "12 m",
+    "11 m",
+    "10 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan of elevation angle",
+   "keyConcept": "tan30° = height/20; √3 ≈ 2",
+   "en": "Height = 20/√3 ≈ 20/2 = 10 m.",
+   "hi": "ऊँचाई = 20/√3 ≈ 10 मीटर।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 5 7 11 19? 67",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिन्ह (?) के स्थान पर क्या आएगा? 5 7 11 19? 67"
+  },
+  "options": {
+   "en": [
+    "35",
+    "44",
+    "34",
+    "20"
+   ],
+   "hi": [
+    "35",
+    "44",
+    "34",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Check differences",
+   "keyConcept": "Differences 2, 4, 8, 16, 32",
+   "en": "Differences double each time, so missing term = 19+16 = 35 (then 67).",
+   "hi": "अंतर दोगुना होता है, लुप्त पद 35 है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy and Odd One Out",
+  "topic": "Odd One Out & Classification",
+  "question": {
+   "en": "Refer to the given number series and answer the question that follows. Counting to be done from left to right only. All numbers are single-digit numbers. (Left) 1 1 9 6 4 1 5 3 1 1 8 2 3 2 1 4 5 9 3 9 5 5 4 6 9 3 1 (Right) How many such odd numbers are there each of which is immediately preceded by an odd number and also immediately followed by an odd number?",
+   "hi": "निम्नलिखित संख्या शृंखला का संदर्भ लीजिए तथा दिए गए प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी है। सभी संख्याएं एकल-अंकीय संख्याएं हैं। (बाएं) 1 1 9 6 4 1 5 3 1 1 8 2 3 2 1 4 5 9 3 9 5 5 4 6 9 3 1 (दाएं) ऐसी कितनी विषम संख्याएं हैं जिनमें से प्रत्येक के ठीक पहले एक विषम संख्या है तथा ठीक बाद भी एक विषम संख्या है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "10",
+    "9",
+    "11"
+   ],
+   "hi": [
+    "8",
+    "10",
+    "9",
+    "11"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Scan triplets left to right",
+   "keyConcept": "Pattern: odd–odd–odd",
+   "en": "Nine odd digits in the series have odd digits on both sides.",
+   "hi": "नौ विषम अंकों के दोनों ओर विषम अंक हैं।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations and Sets",
+  "topic": "Mathematical Operations",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, what will come in place of the question mark (?) in the following equation? 12 C 16 B 15 A 8 D 14 =?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखितसमीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 12 C 16 B 15 A 8 D 14 =?"
+  },
+  "options": {
+   "en": [
+    "29",
+    "28",
+    "23",
+    "27"
+   ],
+   "hi": [
+    "29",
+    "28",
+    "23",
+    "27"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Substitute symbols then BODMAS",
+   "keyConcept": "A=÷, B=×, C=+, D=−",
+   "en": "12 + 16×15÷8 − 14 = 12 + 30 − 14 = 28.",
+   "hi": "12 + 30 − 14 = 28।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations and Sets",
+  "topic": "Mathematical Operations",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 458 569 248 671 349 (Right) (Example: 697 – First digit = 6, second digit = 9 and third digit = 7) (NOTE: All operations to be done from left to right.) If 2 is added to the first digit of every number, in how many numbers will the first digit be exactly divisible by the second digit?",
+   "hi": "यह प्रश्न नीचे दी गई पाँच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 458 569 248 671 349 (दाएं) (उदाहरण: 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) (नोट: सभी संक्रियाएँ बाएं से दाएं की जाएँ।) यदि प्रत्येक संख्या के पहले अंक में 2 जोड़ दिया जाए, तो कितनी संख्याओं में पहला अंक दूसरे अंक से पूर्णतः विभाजित होगा?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Three",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "चार",
+    "तीन",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Modify first digit and test",
+   "keyConcept": "First digit +2 divisible by second",
+   "en": "Only 248 works: 2+2 = 4 divisible by second digit 4. Count = one.",
+   "hi": "केवल 248 में 4, 4 से विभाज्य है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations and Direction Sense",
+  "topic": "Direction Sense",
+  "question": {
+   "en": "Five people, A, B, C, D and E are sitting in a row, facing north. D sits third from the left end of the line. E sits fifth from the left end of the line. B sits between A and D. Who sits at the extreme left end of the line?",
+   "hi": "पाँच व्यक्ति, A, B, C, D और E, एक पंक्ति में उत्तर दिशा की ओर अभिमुख होकर बैठे हैं। D, पंक्ति के बाएं छोर से तीसरे स्थान पर बैठा है। E, पंक्ति के बाएं छोर से पाँचवें स्थान पर बैठा है। A और D के बीच B बैठा है। पंक्ति के बाएं छोर पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "B",
+    "E",
+    "A",
+    "C"
+   ],
+   "hi": [
+    "B",
+    "E",
+    "A",
+    "C"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fix seats from clues",
+   "keyConcept": "D third, E fifth, B between A and D",
+   "en": "Row is A B D C E, so A sits at the extreme left end.",
+   "hi": "पंक्ति A B D C E है, बाएँ सिरे पर A है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations and Direction Sense",
+  "topic": "Blood Relations",
+  "question": {
+   "en": "Naveen starts from Point A and drives 11 km towards the south. He then takes a left turn, drives 5 km, turns left and drives 4 km. He then takes a right turn and drives 6 km. He takes a final left turn, drives 7 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified).",
+   "hi": "नवीन, बिंदु A से ड्राइव करना शुरू करता है और दक्षिण की ओर 11 km ड्राइव करता है। फिर वह बाएं मुड़ता है, और 5 km ड्राइव करता है, फिर वह बाएं मुड़ता है और 4 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 6 km ड्राइव करता है। अंत में वह बाएं मुड़ता है, और 7 km ड्राइव करके बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूरी (सबसे कम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "5 km towards the north",
+    "5 km towards the east",
+    "11 km towards the south",
+    "11 km towards the west"
+   ],
+   "hi": [
+    "उत्तर की ओर 5 km",
+    "पूर्व की ओर 5 km",
+    "दक्षिण की ओर 11 km",
+    "पश्चिम की ओर 11 km"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Track coordinates",
+   "keyConcept": "Net displacement from A",
+   "en": "Net movement ends 11 km east of A, so he must drive 11 km west to return.",
+   "hi": "अंत में वह A से 11 किमी पूर्व है, इसलिए 11 किमी पश्चिम जाना होगा।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Coding-Decoding",
+  "topic": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘queen area add’ is coded as ' mk ng uk' and ‘game queen ant’ is coded as ‘ng oz ie’. How is ‘queen’ coded in the given language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘queen area add’ को ' mk ng uk' के रूप में और ‘game queen ant’ को ‘ng oz ie’ के रूप में कूटबद्ध किया गया है। दी गई भाषा में ‘queen’ को किस प्रकार कूटबद्ध किया गया है?"
+  },
+  "options": {
+   "en": [
+    "oz",
+    "mk",
+    "ng",
+    "uk"
+   ],
+   "hi": [
+    "oz",
+    "mk",
+    "ng",
+    "uk"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find common word and code",
+   "keyConcept": "Common word queen, common code ng",
+   "en": "'queen' is common to both phrases and 'ng' is the common code.",
+   "hi": "साझा शब्द queen, साझा कोड ng है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Coding-Decoding",
+  "topic": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘ROUT’ is coded as ‘1625’ and ‘AUTO’ is coded as ‘1546’. What is the code for ‘A’ in the given code language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘ROUT’ को ‘1625’ के रूप में कूटबद्ध किया गया है और ‘AUTO’ को ‘1546’ के रूप में कूटबद्ध किया गया है। दी गई कूट भाषा में ‘A’ के लिए कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find common letters/digits",
+   "keyConcept": "O, U, T common; A extra",
+   "en": "Common letters take common digits 1, 6, 5, leaving 4 for A.",
+   "hi": "साझा अक्षरों के अंक 1, 6, 5 हैं, A के लिए 4 बचता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations and Direction Sense",
+  "topic": "Blood Relations",
+  "question": {
+   "en": "Rahul starts from Point A and drives 9 km towards North. He then takes a right turn, drives 6 km, turns right and drives 14 km. He then takes a right turn and drives 9 km. He takes a final right turn, drives 5 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "राहुल बिंदु A से चलना शुरू करता है और उत्तर दिशा में 9 km गाड़ी चलाता है। फिर वह दाएं मुड़ता है, 6 kmगाड़ी चलाता है, फिर दाएं मुड़ता है और 14 km गाड़ी चलाता है। फिर वह दाएं मुड़ता है और 9 km गाड़ी चलाता है। अंत में वह दाएं मुड़ता है, 5 km गाड़ी चलाता है और बिंदु P पर रुकता है। बिंदु A पर दोबारा पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में गाड़ी चलानी चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के हैं)"
+  },
+  "options": {
+   "en": [
+    "3 km to the east",
+    "4 km to the east",
+    "3 km to the west",
+    "4 km to the west"
+   ],
+   "hi": [
+    "पूर्व में 3 km",
+    "पूर्व में 4 km",
+    "पश्चिम में 3 km",
+    "पश्चिम में 4 km"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Track coordinates",
+   "keyConcept": "Net displacement from A",
+   "en": "Net movement ends 3 km west of A, so he must drive 3 km east to return.",
+   "hi": "अंत में वह A से 3 किमी पश्चिम है, इसलिए 3 किमी पूर्व जाना होगा।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations and Sets",
+  "topic": "Mathematical Operations",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘x’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘-‘, what will come in place of the question mark ‘?’ in the following equation? 8 D 14 A 2 C 3 B 9 =?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘x’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘-‘ है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न ‘?’ के स्थान पर क्या आएगा? 8 D 14 A 2 C 3 B 9 =?"
+  },
+  "options": {
+   "en": [
+    "26",
+    "25",
+    "28",
+    "27"
+   ],
+   "hi": [
+    "26",
+    "25",
+    "28",
+    "27"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Substitute symbols then BODMAS",
+   "keyConcept": "A=÷, B=×, C=+, D=−",
+   "en": "8 − 14÷2 + 3×9 = 8 − 7 + 27 = 28.",
+   "hi": "8 − 7 + 27 = 28।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 113 99 85 71 57?",
+   "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 113 99 85 71 57?"
+  },
+  "options": {
+   "en": [
+    "39",
+    "47",
+    "45",
+    "43"
+   ],
+   "hi": [
+    "39",
+    "47",
+    "45",
+    "43"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Check differences",
+   "keyConcept": "Constant difference −14",
+   "en": "Each term decreases by 14, so next = 57 − 14 = 43.",
+   "hi": "हर पद 14 घटता है, अगला 43 है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking and Arrangement",
+  "topic": "Seating & Arrangement Puzzles",
+  "question": {
+   "en": "Seven boxes, A, B, C, D, I, J and K, are kept one over the other, but not necessarily in the same order. Only two boxes are kept below I. Only one box is kept above J. Only one box is kept between J and K. B is kept immediately above C. D is kept at some place below A. How many boxes are kept between A and B?",
+   "hi": "सात डिब्बे, A, B, C, D, I, J और K, एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि वे इसी क्रम में हों। I के नीचे केवल दो डिब्बे रखे गए हैं। J के ऊपर केवल एक डिब्बा रखा गया है। J और K के बीच केवल एक डिब्बा रखा गया है। B को C के ठीक ऊपर रखा गया है। D को A के नीचे किसी स्थान पर रखा गया है। A और B के बीच कितने डिब्बे रखे गए हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Fix box positions",
+   "keyConcept": "J second, K fourth, I fifth from top",
+   "en": "Order top to bottom is A, J, D, K, I, B, C, so four boxes lie between A and B.",
+   "hi": "क्रम A, J, D, K, I, B, C है, A व B के बीच चार बक्से हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार वे एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, उसमें व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "CZ−ZZ",
+    "CZ−AX",
+    "DA−BY",
+    "GD−EB"
+   ],
+   "hi": [
+    "CZ−ZZ",
+    "CZ−AX",
+    "DA−BY",
+    "GD−EB"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compare letter shifts",
+   "keyConcept": "Common pattern −2, −2",
+   "en": "CZ→AX, DA→BY and GD→EB are −2,−2, but CZ→ZZ is not, so it is the odd one.",
+   "hi": "बाकी तीनों में −2,−2 है, CZ→ZZ में नहीं।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy and Odd One Out",
+  "topic": "Analogy",
+  "question": {
+   "en": "KP 15 is related to NL 7 in a certain way. In the same way, BL 5 is related to EH −3. To which of the given options is RP 18 related, following the same logic?",
+   "hi": "KP 15 का संबंध एक निश्चित तरीके से NL 7 से है। इसी प्रकार, BL 5 का संबंध EH −3 से है। समान तर्क का अनुसरण करते हुए, दिए गए विकल्पों में से RP 18 का संबंध किससे है?"
+  },
+  "options": {
+   "en": [
+    "VL 8",
+    "VK 10",
+    "UK 8",
+    "UL 10"
+   ],
+   "hi": [
+    "VL 8",
+    "VK 10",
+    "UK 8",
+    "UL 10"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find letter and number shifts",
+   "keyConcept": "Letters +3, −4; number −8",
+   "en": "KP 15→NL 7 and BL 5→EH −3 follow +3,−4,−8, so RP 18 → UL 10.",
+   "hi": "पैटर्न +3,−4,−8 है, RP 18 → UL 10।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations and Sets",
+  "topic": "Mathematical Operations",
+  "question": {
+   "en": "What will come in the place of ‘?’ in the following equation, if ‘+’ and ‘ ÷ ‘ are interchanged and ‘ - ’ and ‘ x ’ are interchanged? 312 + 6 x 5 - 32 ÷ 300 =?",
+   "hi": "निम्नलिखित समीकरण में ‘?’ के स्थान पर क्या आएगा, यदि ‘+’ और ‘ ÷ ‘ को परस्पर बदल दिया जाए तथा ‘ - ‘ और ‘ x ‘ को परस्पर बदल दिया जाए? 312 + 6 x 5 - 32 ÷ 300 =?"
+  },
+  "options": {
+   "en": [
+    "186",
+    "179",
+    "180",
+    "192"
+   ],
+   "hi": [
+    "186",
+    "179",
+    "180",
+    "192"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Interchange signs then BODMAS",
+   "keyConcept": "+↔÷ and −↔×",
+   "en": "Equation becomes 312÷6 − 5×32 + 300 = 52 − 160 + 300 = 192.",
+   "hi": "समीकरण 52 − 160 + 300 = 192 बनता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy and Odd One Out",
+  "topic": "Odd One Out & Classification",
+  "question": {
+   "en": "Refer to the following series and answer the question that follows (all numbers are single digit numbers only). Counting to be done from left to right only. (Left) 5 1 3 8 4 5 1 6 3 7 1 9 2 5 9 4 8 5 5 3 1 2 2 1 6 2 8 (Right) How many such odd numbers are there each of which is immediately preceded by an odd number and also immediately followed by an even number?",
+   "hi": "निम्नलिखित श्रृंखला को देखें और उसके बाद दिए गए प्रश्न का उत्तर दें (सभी संख्याएँ केवल एकल अंकीय संख्याएँ हैं)। गिनती केवल बाएं से दाएं की जानी है। (बाएं) 5 1 3 8 4 5 1 6 3 7 1 9 2 5 9 4 8 5 5 3 1 2 2 1 6 2 8 (दाएं) ऐसी कितनी विषम संख्याएँ हैं जिनके ठीक पहले एक विषम संख्या और ठीक बाद एक सम संख्या आती है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "7",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "7",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Scan triplets left to right",
+   "keyConcept": "Pattern: odd–odd–even",
+   "en": "Five odd digits in the series are preceded by an odd and followed by an even digit.",
+   "hi": "पाँच विषम अंक शर्त पूरी करते हैं।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित रूप से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन- सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह उसमें व्यंजनों/स्वरों की संख्या या अक्षर-समूह में उनके स्थान पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "LNT",
+    "DFL",
+    "FHM",
+    "ACI"
+   ],
+   "hi": [
+    "LNT",
+    "DFL",
+    "FHM",
+    "ACI"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compare letter gaps",
+   "keyConcept": "Common pattern +2, +6",
+   "en": "LNT, DFL and ACI are +2,+6, but FHM is +2,+5, so it is the odd one.",
+   "hi": "बाकी तीनों में +2,+6 है, FHM में +2,+5 है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy and Odd One Out",
+  "topic": "Analogy",
+  "question": {
+   "en": "SG 11 is related to VH −6 in a certain way. In the same way, NM 19 is related to QN 2. To which of the given options is ON 2 related, following the same logic?",
+   "hi": "SG 11 का संबंध एक निश्चित तरीके से VH −6 से है। इसी प्रकार, NM 19 का संबंध QN 2 से है। समान तर्क का अनुसरण करते हुए, ON 2 का संबंध दिए गए विकल्पों में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "SP −18",
+    "QP −15",
+    "SO −18",
+    "RO −15"
+   ],
+   "hi": [
+    "SP −18",
+    "QP −15",
+    "SO −18",
+    "RO −15"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find letter and number shifts",
+   "keyConcept": "Letters +3, +1; number −17",
+   "en": "SG 11→VH −6 and NM 19→QN 2 follow +3,+1,−17, so ON 2 → RO −15.",
+   "hi": "पैटर्न +3,+1,−17 है, ON 2 → RO −15।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking and Arrangement",
+  "topic": "Seating & Arrangement Puzzles",
+  "question": {
+   "en": "M, N, O, P, W, X and Y are sitting around a circular table facing the centre of the table. Only two people sit between P and O when counted from the left of O. W sits third to the left of N. Y sits to the immediate right of N. Y sits second to the left of P. X is not an immediate neighbour of W. Who sits third to the right of M?",
+   "hi": "M, N, O, P, W, X और Y एक गोल मेज के परित: केन्द्र की ओर अभिमुख होकर बैठे हैं। O के बाएं से गिनने पर P और O के बीच केवल दो व्यक्ति बैठे हैं। N के बाएं तीसरे स्थान पर W बैठा है। N के ठीक दाएं पड़ोस में Y बैठा है। P के बाएं दूसरे स्थान पर Y बैठा है। W का निकटतम पड़ोसी X नहीं है। M के दाएं तीसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "W",
+    "O",
+    "Y",
+    "N"
+   ],
+   "hi": [
+    "W",
+    "O",
+    "Y",
+    "N"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Arrange around circle",
+   "keyConcept": "Use left/right positions facing centre",
+   "en": "Arranging all seven from the clues, Y sits third to the right of M.",
+   "hi": "व्यवस्था में M के दाईं ओर तीसरे स्थान पर Y है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Syllogism and Statements",
+  "topic": "Syllogism, Statements & Conclusions",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All fruits are candies. All fruits are sprouts. Conclusions: (I): Some candies are sprouts. (II): All sprouts are fruits.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह ज्ञात तथ्यों से अलग प्रतीत होती हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं। कथन:: सभी फल, कैंडी हैं। सभी फल, अंकुरित हैं। निष्कर्ष: (I): कुछ कैंडी, अंकुरित हैं। (II): सभी अंकुरित, फल हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use syllogism",
+   "keyConcept": "Fruits ⊆ candies and fruits ⊆ sprouts",
+   "en": "Fruits are both candies and sprouts, so some candies are sprouts; only conclusion I follows.",
+   "hi": "फल कैंडी भी हैं व अंकुर भी, इसलिए कुछ कैंडी अंकुर हैं।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Coding-Decoding",
+  "topic": "Coding-Decoding",
+  "question": {
+   "en": "Refer to the given number, symbol series and answer the question that follows. Counting to be done from left to right only. All numbers are single-digit numbers. (Left) $ 9 $ 6 7 8 £ 5 1 8 2 £ 9 3 4 6 9 # 8 8 7 7 (Right) How many such numbers are there, each of which is immediately preceded by a symbol and also immediately followed by a symbol?",
+   "hi": "निम्नलिखित संख्या और प्रतीक शृंखला का संदर्भ लीजिए तथा दिए गए प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी है। सभी संख्याएं एकल-अंकीय संख्याएं हैं। (बाएं) $ 9 $ 6 7 8 £ 5 1 8 2 £ 9 3 4 6 9 # 8 8 7 7 (दाएं) ऐसी कितनी संख्याएं हैं, जिनमें से प्रत्येक के ठीक पहले एक प्रतीक है और ठीक बाद भी एक प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "0",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "एक भी नहीं",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Scan symbol-number-symbol",
+   "keyConcept": "Number with symbol on both sides",
+   "en": "Only one number in the series has a symbol immediately before and after it.",
+   "hi": "केवल एक संख्या के दोनों ओर प्रतीक हैं।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy and Odd One Out",
+  "topic": "Analogy",
+  "question": {
+   "en": "PO 8 is related to SM -5 in a certain way. In the same way, QW 12 is related to TU -1. To which of the following is CJ 18 related, following the same logic?",
+   "hi": "PO 8 का संबंध एक निश्चित तरीके से SM -5 से है। उसी प्रकार, QW 12 का संबंध TU -1 से है। समान तर्क का अनुसरण करते हुए, CJ 18 का संबंध निम्नलिखित में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "FG 7",
+    "EH 7",
+    "FH 5",
+    "EG 5"
+   ],
+   "hi": [
+    "FG 7",
+    "EH 7",
+    "FH 5",
+    "EG 5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find letter and number shifts",
+   "keyConcept": "Letters +3, −2; number −13",
+   "en": "PO 8→SM −5 and QW 12→TU −1 follow +3,−2,−13, so CJ 18 → FH 5.",
+   "hi": "पैटर्न +3,−2,−13 है, CJ 18 → FH 5।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations and Direction Sense",
+  "topic": "Blood Relations",
+  "question": {
+   "en": "In a certain code language, A + B means ‘A is the sister of B’, A − B means ‘A is the mother of B’, A × B means ‘A is the husband of B’ and A ÷ B means ‘A is the brother of B’. Based on the above, how is T related to J if ‘T + K ÷ S × U - J’?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है कि 'A, B की बहन है', A − B का अर्थ है कि 'A, B की माता है', A × B का अर्थ है कि 'A, B का पति है' और A ÷ B का अर्थ है कि 'A, B का भाई है'। उपरोक्त के आधार पर, यदि 'T + K ÷ S × U - J' तो T का J से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father’s mother",
+    "Mother’s mother",
+    "Father’s sister",
+    "Mother’s sister"
+   ],
+   "hi": [
+    "पिता की माता",
+    "माता की माता",
+    "पिता की बहन",
+    "माता की बहन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Decode relations step by step",
+   "keyConcept": "T sister of K; K brother of S; S husband of U; U mother of J",
+   "en": "S is J's father and T is S's sister, so T is J's father's sister.",
+   "hi": "S, J का पिता है और T, S की बहन, इसलिए T बुआ है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking and Arrangement",
+  "topic": "Seating & Arrangement Puzzles",
+  "question": {
+   "en": "Roshan ranked 54th from the top and 18th from the bottom in his class. How many students are there in his class?",
+   "hi": "रोशन अपनी कक्षा में ऊपर से 54वें और नीचे से 18वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "72",
+    "73",
+    "71",
+    "70"
+   ],
+   "hi": [
+    "72",
+    "73",
+    "71",
+    "70"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Rank from both ends",
+   "keyConcept": "Total = top + bottom − 1",
+   "en": "Total students = 54 + 18 − 1 = 71.",
+   "hi": "कुल छात्र = 54 + 18 − 1 = 71।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? UXZ 79, QTV 77, MPR 75, ILN 73,?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न चिह्न (?) के स्थान पर आएगा? UXZ 79, QTV 77, MPR 75, ILN 73,?"
+  },
+  "options": {
+   "en": [
+    "FGJ 71",
+    "EGJ 71",
+    "FHJ 71",
+    "EHJ 71"
+   ],
+   "hi": [
+    "FGJ 71",
+    "EGJ 71",
+    "FHJ 71",
+    "EHJ 71"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Track letters and number",
+   "keyConcept": "Letters −4, −3, −4; number −2",
+   "en": "UXZ79→QTV77→MPR75→ILN73 follows −4,−3,−4,−2, giving EHJ71.",
+   "hi": "पैटर्न −4,−3,−4,−2 है, अगला EHJ 71।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Syllogism and Statements",
+  "topic": "Syllogism, Statements & Conclusions",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: Some teachers are writers. All writers are professionals. Conclusions: (I) Some professionals are teachers. (II) All teachers are professionals.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह ज्ञात तथ्यों से अलग प्रतीत होती हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथन/कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं। कथन: कुछ शिक्षक, लेखक हैं। सभी लेखक, पेशेवर हैं। निष्कर्ष: (I) कुछ पेशेवर, शिक्षक हैं। (II) सभी शिक्षक, पेशेवर हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use syllogism",
+   "keyConcept": "Some teachers are writers ⊆ professionals",
+   "en": "Some teachers are writers and all writers are professionals, so some professionals are teachers; only conclusion I follows.",
+   "hi": "कुछ शिक्षक लेखक हैं और सभी लेखक पेशेवर हैं, इसलिए कुछ पेशेवर शिक्षक हैं।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 532 530 526 520 512?",
+   "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 532 530 526 520 512?"
+  },
+  "options": {
+   "en": [
+    "498",
+    "499",
+    "502",
+    "501"
+   ],
+   "hi": [
+    "498",
+    "499",
+    "502",
+    "501"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Check differences",
+   "keyConcept": "Differences −2, −4, −6, −8, −10",
+   "en": "Differences grow by 2, so next term = 512 − 10 = 502.",
+   "hi": "अंतर −2,−4,−6,−8,−10 है, अगला पद 502।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations and Sets",
+  "topic": "Mathematical Operations",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operation(s) to the first number. Select the number-pair in which the numbers are related in the same way as are the numbers of the following pairs. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding to/subtracting from/multiplying with 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 16, 29 25, 47",
+   "hi": "निम्नलिखित संख्या-युग्मों में, पहली संख्या पर कुछ गणितीय संक्रियाएं करके दूसरी संख्या प्राप्त की गई है। उस संख्या-युग्म का चयन कीजिए, जिसमें संख्याएं उसी प्रकार संबंधित हैं जैसे कि निम्नलिखित युग्मों की संख्याएं संबंधित हैं। (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 लीजिए - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि केवल 13 पर की जा सकती है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।) 16, 29 25, 47"
+  },
+  "options": {
+   "en": [
+    "62, 121",
+    "84, 79",
+    "95, 186",
+    "78, 152"
+   ],
+   "hi": [
+    "62, 121",
+    "84, 79",
+    "95, 186",
+    "78, 152"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find pair operation",
+   "keyConcept": "Second = 2×first − 3",
+   "en": "29 = 2×16−3 and 47 = 2×25−3; likewise 121 = 2×62−3.",
+   "hi": "दूसरी संख्या = 2×पहली − 3; 121 = 2×62−3।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Series and Letter Patterns",
+  "topic": "Number & Letter Series",
+  "question": {
+   "en": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series. PPR NQO LRL? HTF",
+   "hi": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन कीजिए जो निम्नलिखित श्रृंखला में प्रश्न-चिन्ह (?) के स्थान पर आ सकता है। PPR NQO LRL? HTF"
+  },
+  "options": {
+   "en": [
+    "IJG",
+    "LKJ",
+    "KJU",
+    "JSI"
+   ],
+   "hi": [
+    "IJG",
+    "LKJ",
+    "KJU",
+    "JSI"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Track each letter column",
+   "keyConcept": "First −2, second +1, third −3",
+   "en": "PPR→NQO→LRL follows −2,+1,−3, giving JSI before HTF.",
+   "hi": "पैटर्न −2,+1,−3 है, अगला JSI।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "setNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking and Arrangement",
+  "topic": "Seating & Arrangement Puzzles",
+  "question": {
+   "en": "A, B, C, D, E, F and G are sitting around a circular table facing the centre. Only two people sit between F and B when counted from the right of F. Only two people sit between B and A when counted from the right of B. Only three people sit between F and E when counted from the right of F. D sits to the immediate left of C. How many people sit between F and G when counted from the left of F?",
+   "hi": "A, B, C, D, E, F और G, एक गोल मेज के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। F के दाईं ओर से गिनने पर, F और B के बीच केवल दो व्यक्ति बैठे हैं। B के दाईं ओर से गिनने पर, B और A के बीच केवल दो व्यक्ति बैठे हैं। F के दाईं ओर से गिनने पर, F और E के बीच केवल तीन व्यक्ति बैठे हैं। D, C के ठीक बाईं ओर पड़ोस में बैठा है। F के बाईं ओर से गिनने पर, F और G के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Arrange around circle",
+   "keyConcept": "Use left/right positions facing centre",
+   "en": "Arranging all seven from the clues, one person sits between F and G counted from F's left.",
+   "hi": "व्यवस्था में F के बाईं ओर से F व G के बीच एक व्यक्ति है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Current Affairs, Awards and Sports",
+  "topic": "Awards & Honors",
+  "question": {
+   "en": "Who was named the Men's Player of the Year at the AIFF Awards 2025?",
+   "hi": "AIFF पुरस्कार 2025 में, वर्ष का सर्वश्रेष्ठ पुरुष खिलाड़ी किसे चुना गया?"
+  },
+  "options": {
+   "en": [
+    "Subhasish Bose",
+    "Brison Fernandes",
+    "Khalid Jamil",
+    "Vishal Kaith"
+   ],
+   "hi": [
+    "सुभाशीष बोस (Subhasish Bose)",
+    "ब्रिसन फर्नांडीस (Brison Fernandes)",
+    "खालिद जमील (Khalid Jamil)",
+    "विशाल कैथ (Vishal Kaith)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall AIFF Awards 2025",
+   "keyConcept": "Men's Player of the Year",
+   "en": "Subhasish Bose was named Men's Player of the Year at the AIFF Awards 2025.",
+   "hi": "सुभाषीश बोस AIFF पुरुष खिलाड़ी ऑफ द ईयर बने।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "As of April 2025, which Ministry/Department approved 10 Plastic Parks in different states under the Scheme for Setting up of Plastic Parks in India?",
+   "hi": "अप्रैल 2025 तक प्राप्त जानकारी के अनुसार, किस मंत्रालय/विभाग ने भारत में प्लास्टिक पार्क स्थापित करने की योजना के तहत विभिन्न राज्यों में 10 प्लास्टिक पार्कों को मंजूरी दी?"
+  },
+  "options": {
+   "en": [
+    "Department of Chemicals and Petro-Chemicals",
+    "Department of Pharmaceuticals",
+    "Ministry of Power",
+    "Ministry of Environment, Forest and Climate Change"
+   ],
+   "hi": [
+    "रसायन और पेट्रो-रसायन विभाग",
+    "फार्मास्यूटिकल्स विभाग",
+    "विद्युत मंत्रालय",
+    "पर्यावरण, वन एवं जलवायु परिवर्तन मंत्रालय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Plastic Parks approval",
+   "keyConcept": "10 Plastic Parks approved April 2025",
+   "en": "The Department of Chemicals and Petro-Chemicals approved 10 Plastic Parks.",
+   "hi": "रसायन व पेट्रो-रसायन विभाग ने 10 प्लास्टिक पार्क स्वीकृत किए।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Science, Technology and Space",
+  "topic": "Science, Tech, Space & Defence",
+  "question": {
+   "en": "How many indigenously developed weapon systems were released by Defence Research and Development Organization (DRDO) in June 2024 to Indian armed forces under the emergency procurement clause?",
+   "hi": "आपातकालीन खरीद खंड (emergency procurement clause) के तहत जून 2024 में रक्षा अनुसंधान एवं विकास संगठन (DRDO) द्वारा भारतीय सशस्त्र बलों को कितनी स्वदेशी रूप से विकसित हथियार प्रणालियाँ जारी की गईं?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "38",
+    "48",
+    "28"
+   ],
+   "hi": [
+    "18",
+    "38",
+    "48",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall DRDO release figure",
+   "keyConcept": "Weapon systems released June 2024",
+   "en": "DRDO released 28 indigenously developed weapon systems under emergency procurement.",
+   "hi": "DRDO ने 28 स्वदेशी हथियार प्रणालियाँ जारी कीं।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "Which of the following services have been integrated into the newly revamped Mission Vatsalya Portal launched by the Ministry of Women and Child Development in July 2025?",
+   "hi": "जुलाई 2025 में महिला एवं बाल विकास मंत्रालय द्वारा शुरू किए गए नए संशोधित मिशन वात्सल्य पोर्टल (Mission Vatsalya Portal) में कौन- सी सेवाएं एकीकृत की गई हैं?"
+  },
+  "options": {
+   "en": [
+    "TrackChild and Khoya-Paya Services",
+    "Pradhan Mantri Matru Vandana Yojana and Sakhi",
+    "Poshan Abhiyaan and Ujjawala Scheme",
+    "Beti Bachao Beti Padhao and Childline 1098"
+   ],
+   "hi": [
+    "ट्रैकचाइल्ड और खोया-पाया सेवाएं",
+    "प्रधानमंत्री मातृ वंदना योजना एवं सखी",
+    "पोषण अभियान और उज्ज्वला योजना",
+    "बेटी बचाओ बेटी पढ़ाओ एवं चाइल्डलाइन 1098"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Mission Vatsalya Portal",
+   "keyConcept": "Integrated services July 2025",
+   "en": "TrackChild and Khoya-Paya services were integrated into the revamped Mission Vatsalya Portal.",
+   "hi": "TrackChild व Khoya-Paya सेवाएँ पोर्टल में जोड़ी गईं।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Current Affairs, Awards and Sports",
+  "topic": "Awards & Honors",
+  "question": {
+   "en": "In 2025, which Union Minister inaugurated the Khelo India multipurpose hall in Kamle district, Arunachal Pradesh?",
+   "hi": "2025 में, किस केंद्रीय मंत्री ने अरुणाचल प्रदेश के कामले जिले में खेलो इंडिया बहुउद्देशीय हॉल का उद्घाटन किया?"
+  },
+  "options": {
+   "en": [
+    "Mansukh Mandaviya",
+    "Kiren Rijiju",
+    "Dharmendra Pradhan",
+    "Anurag Thakur"
+   ],
+   "hi": [
+    "मनसुख मंडाविया",
+    "किरण रिजिजू",
+    "धर्मेंद्र प्रधान",
+    "अनुराग ठाकुर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Khelo India hall inauguration",
+   "keyConcept": "Kamle district, Arunachal Pradesh",
+   "en": "Mansukh Mandaviya inaugurated the Khelo India multipurpose hall in Kamle district.",
+   "hi": "मनसुख मांडविया ने खेलो इंडिया हॉल का उद्घाटन किया।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Geography and Environment",
+  "topic": "Geography, Environment & International",
+  "question": {
+   "en": "Where was India’s first wooden Gurdwara, Sri Nanak Niwas, constructed in Punjab in July 2025?",
+   "hi": "जुलाई 2025 में, भारत का पहला लकड़ी का गुरुद्वारा, श्री नानक निवास, पंजाब में कहाँ बनाया गया?"
+  },
+  "options": {
+   "en": [
+    "Khanna",
+    "Fazilka",
+    "Moga",
+    "Abohar"
+   ],
+   "hi": [
+    "खन्ना",
+    "फाजिल्का",
+    "मोगा",
+    "अबोहर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall wooden Gurdwara place",
+   "keyConcept": "Sri Nanak Niwas, Punjab July 2025",
+   "en": "India's first wooden Gurdwara, Sri Nanak Niwas, was constructed at Fazilka.",
+   "hi": "पहला लकड़ी का गुरुद्वारा फाजिल्का में बना।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Indian Polity and Constitution",
+  "topic": "Polity & Constitution",
+  "question": {
+   "en": "In June 2025, the Government of India launched which of the following new disaster management tech platforms?",
+   "hi": "जून 2025 में, भारत सरकार ने निम्नलिखित में से कौन-सा नया आपदा प्रबंधन तकनीकी प्लेटफॉर्म लॉन्च किया?"
+  },
+  "options": {
+   "en": [
+    "Integrated Common Response for Emergency Response",
+    "Indian Control Room for Emergency Response",
+    "Integrated Control Room for Emergency Response",
+    "Integrated Centre Room for Emergency Response"
+   ],
+   "hi": [
+    "इंटीग्रेटेड कॉमन रिस्पांस फॉर इमर्जेंसी रेस्पॉन्स (Integrated Common Response for Emergency Response)",
+    "इंडियन कंट्रोल रूम फॉर इमर्जेंसी रेस्पॉन्स (Indian Control Room for Emergency Response)",
+    "इंटीग्रेटेड कंट्रोल रूम फॉर इमर्जेंसी रेस्पॉन्स (Integrated Control Room for EmergencyResponse)",
+    "इंटीग्रेटेड सेंटर रूम फॉर इमर्जेंसी रेस्पॉन्स (Integrated Centre Room for Emergency Response)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall disaster tech platform",
+   "keyConcept": "Launched June 2025",
+   "en": "The platform is the Integrated Control Room for Emergency Response.",
+   "hi": "प्लेटफॉर्म Integrated Control Room for Emergency Response है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Science, Technology and Space",
+  "topic": "Science, Tech, Space & Defence",
+  "question": {
+   "en": "Which of the following is the goal of the India AI Safety Institute set up in January 2025?",
+   "hi": "जनवरी 2025 में स्थापित भारत AI सुरक्षा संस्थान (India AI Safety Institute) का लक्ष्य निम्नलिखित में से क्या है?"
+  },
+  "options": {
+   "en": [
+    "Promoting online gaming",
+    "Developing quantum computers",
+    "Regulating social media ads",
+    "Ensuring safe and ethical AI"
+   ],
+   "hi": [
+    "ऑन-लाइन गेमिंग को बढ़ावा देना",
+    "क्वांटम कंप्यूटर विकसित करना",
+    "सोशल मीडिया विज्ञापनों का विनियमन",
+    "सुरक्षित और नैतिक AI सुनिश्चित करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall AI Safety Institute goal",
+   "keyConcept": "Set up January 2025",
+   "en": "The India AI Safety Institute aims at ensuring safe and ethical AI.",
+   "hi": "संस्थान का लक्ष्य सुरक्षित व नैतिक AI है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Science, Technology and Space",
+  "topic": "Science, Tech, Space & Defence",
+  "question": {
+   "en": "Which of the following labs under the Defence Research and Development Organisation (DRDO), successfully conducted high-altitude trials of the Indigenous On-Board Oxygen Generating System (OBOGS)-based Integrated Life Support System (ILSS) for the LCA Tejas aircraft, on March 04, 2025?",
+   "hi": "रक्षा अनुसंधान एवं विकास संगठन (DRDO) के अंतर्गत निम्नलिखित में से किस प्रयोगशाला द्वारा 04 मार्च, 2025 को LCA तेजस विमान के लिए स्वदेशी ऑन-बोर्ड ऑक्सीजन जनरेटिंग सिस्टम (OBOGS) पर आधारित इंटीग्रेटेड लाइफ सपोर्ट सिस्टम (ILSS) का अधिकतम ऊं चाई पर सफलतापूर्वक परीक्षण किया गया?"
+  },
+  "options": {
+   "en": [
+    "Defence Laboratory Jodhpur (DLJ)",
+    "Aerial Delivery Research and Development Establishment (ADRDE)",
+    "Defence Electronics Research Laboratory (DLRL)",
+    "Defence Bio-Engineering & Electro Medical Laboratory (DEBEL)"
+   ],
+   "hi": [
+    "डिफेंस लेबोरेटरी जोधपुर (DLJ)",
+    "एरियल डिलीवरी रिसर्च एंड डेवलपमेंट एस्टेब्लिशमेंट (ADRDE)",
+    "डिफेंस इलेक्ट्रॉनिक्स रिसर्च लेबोरेटरी (DLRL)",
+    "डिफेंस बायो-इंजीनियरिंग एंड इलेक्ट्रो मेडिकल प्रयोगशाला (DEBEL)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall DRDO lab trial",
+   "keyConcept": "OBOGS-based ILSS for LCA Tejas",
+   "en": "DEBEL conducted high-altitude trials of the OBOGS-based Integrated Life Support System for LCA Tejas.",
+   "hi": "DEBEL ने तेजस के लिए ILSS परीक्षण किया।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "Who joined as the Mission Director of Atal Innovation Mission under NITI Aayog in 2025?",
+   "hi": "2025 में नीति (NITI) आयोग के तहत अटल इनोवेशन मिशन के मिशन निदेशक के रूप में कौन शामिल हुए?"
+  },
+  "options": {
+   "en": [
+    "Deepak Bagla",
+    "V. K. Paul",
+    "B S Subrahmanyam",
+    "Poonam Gupta"
+   ],
+   "hi": [
+    "दीपक बागला",
+    "वी.के. पॉल",
+    "बी. एस. सुब्रह्मण्यम",
+    "पूनम गुप्ता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall AIM Mission Director",
+   "keyConcept": "Atal Innovation Mission 2025",
+   "en": "Deepak Bagla joined as Mission Director of Atal Innovation Mission.",
+   "hi": "दीपक बागला AIM मिशन निदेशक बने।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "Who inaugurated the newly established Hedging Desk in Pune in 2025?",
+   "hi": "2025 में पुणे में नव स्थापित हेजिंग डेस्क (Hedging Desk) का उद्घाटन किसने किया?"
+  },
+  "options": {
+   "en": [
+    "Uddhav Thackeray",
+    "Eknath Shinde",
+    "Sharad Pawar",
+    "Devendra Fadnavis"
+   ],
+   "hi": [
+    "उद्धव ठाकरे",
+    "एकनाथ शिंदे",
+    "शरद पवार",
+    "देवेंद्र फडणवीस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Hedging Desk inauguration",
+   "keyConcept": "Pune 2025",
+   "en": "Devendra Fadnavis inaugurated the newly established Hedging Desk in Pune.",
+   "hi": "देवेंद्र फडणवीस ने पुणे में हेजिंग डेस्क का उद्घाटन किया।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Current Affairs, Awards and Sports",
+  "topic": "Sports",
+  "question": {
+   "en": "Which of the following female runners won the women’s race in the Paris Marathon 2025?",
+   "hi": "निम्नलिखित में से किस महिला धावक ने, पेरिस मैराथन 2025 में महिला दौड़ जीती?"
+  },
+  "options": {
+   "en": [
+    "Letesenbet Gidey",
+    "Dera Dida",
+    "Angela Tanui",
+    "Bedatu Hirpa"
+   ],
+   "hi": [
+    "लेटेसेनबेट गिडे (Letesenbet Gidey)",
+    "डेरा दीदा (Dera Dida)",
+    "एंजेला तनुई (Angela Tanui)",
+    "बेदातु हिरपा (Bedatu Hirpa)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Paris Marathon winner",
+   "keyConcept": "Women's race 2025",
+   "en": "Bedatu Hirpa won the women's race in the Paris Marathon 2025.",
+   "hi": "बेदातु हिरपा ने पेरिस मैराथन महिला दौड़ जीती।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Current Affairs, Awards and Sports",
+  "topic": "Sports",
+  "question": {
+   "en": "Which Pakistani female cricketer was inducted into the ICC Hall of Fame in June 2025?",
+   "hi": "जून 2025 में किस पाकिस्तानी महिला क्रिकेटर को ICC हॉल ऑफ फेम में शामिल किया गया?"
+  },
+  "options": {
+   "en": [
+    "Bismah Maroof",
+    "Sana Mir",
+    "Nida Dar",
+    "Diana Baig"
+   ],
+   "hi": [
+    "बिस्माह मारूफ (Bismah Maroof)",
+    "सना मीर (Sana Mir)",
+    "निदा डार (Nida Dar)",
+    "डायना बेग (Diana Baig)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall ICC Hall of Fame",
+   "keyConcept": "Pakistani cricketer June 2025",
+   "en": "Sana Mir was inducted into the ICC Hall of Fame in June 2025.",
+   "hi": "सना मीर ICC हॉल ऑफ फेम में शामिल हुईं।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Geography and Environment",
+  "topic": "Geography, Environment & International",
+  "question": {
+   "en": "World Ocean Day 2025, observed on 8 June, emphasised which of the following themes?",
+   "hi": "8 जून को मनाए गए विश्व महासागर दिवस 2025 (World Ocean Day 2025) में निम्नलिखित में से किस थीम पर जोर दिया गया?"
+  },
+  "options": {
+   "en": [
+    "Sustain the Sea",
+    "Revive Ocean Life",
+    "Blue Future, Green Planet",
+    "Wonder: Sustaining what sustains us"
+   ],
+   "hi": [
+    "सस्टेन द सी (Sustain the Sea)",
+    "रिवाइव ओशन लाइफ (Revive Ocean Life)",
+    "ब्लू फ्यूचर, ग्रीन प्लैनेट (Blue Future, Green Planet)",
+    "वंडर: सस्टेनिंग व्हाट सस्टेन्स अस (Wonder: Sustaining what sustains us)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall World Ocean Day theme",
+   "keyConcept": "8 June 2025 theme",
+   "en": "World Ocean Day 2025 theme was 'Wonder: Sustaining what sustains us'.",
+   "hi": "थीम 'Wonder: Sustaining what sustains us' थी।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "Who among the following was appointed as a Whole-time Member (Life) at the Insurance Regulatory and Development Authority of India (IRDAI) in March 2025?",
+   "hi": "निम्नलिखित में से किसे, मार्च 2025 में भारतीय बीमा विनियामक और विकास प्राधिकरण (IRDAI) के पूर्णकालिक सदस्य (जीवन) के रूप में नियुक्त किया गया?"
+  },
+  "options": {
+   "en": [
+    "Dinesh Khara",
+    "Ramesh B Iyer",
+    "Ajay Kumar Bhalla",
+    "Swaminathan S Iyer"
+   ],
+   "hi": [
+    "दिनेश खारा",
+    "रमेश बी. अय्यर",
+    "अजय कुमार भल्ला",
+    "स्वामीनाथन एस. अय्यर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall IRDAI appointment",
+   "keyConcept": "Whole-time Member (Life) March 2025",
+   "en": "Swaminathan S Iyer was appointed Whole-time Member (Life) at IRDAI.",
+   "hi": "स्वामीनाथन एस अय्यर IRDAI पूर्णकालिक सदस्य बने।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Geography and Environment",
+  "topic": "Geography, Environment & International",
+  "question": {
+   "en": "In June 2025, the Bonn Climate Change Conference 2025 was held in:",
+   "hi": "जून 2025 में, बॉन जलवायु परिवर्तन सम्मेलन (Bonn Climate Change Conference) 2025 कहां आयोजित किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Germany",
+    "France",
+    "Switzerland",
+    "Paris"
+   ],
+   "hi": [
+    "जर्मनी",
+    "फ्रांस",
+    "स्विट्ज़रलैंड",
+    "पेरिस"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Bonn conference country",
+   "keyConcept": "Bonn Climate Change Conference 2025",
+   "en": "The Bonn Climate Change Conference 2025 was held in Germany.",
+   "hi": "बॉन जलवायु सम्मेलन जर्मनी में हुआ।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "As per Union Budget 2025–26, for how many years has the Cotton Mission been planned to enhance cotton productivity, especially in extra-long staple varieties?",
+   "hi": "केंद्रीय बजट 2025-26 के अनुसार, कपास की उत्पादकता विशेष रूप से अतिरिक्त लंबे स्टेपल वाली किस्मों को बढ़ाने के लिए ______ कपास मिशन की योजना बनाई गई?"
+  },
+  "options": {
+   "en": [
+    "5 years",
+    "10 years",
+    "12 years",
+    "2 years"
+   ],
+   "hi": [
+    "5 वर्षीय",
+    "10 वर्षीय",
+    "12 वर्षीय",
+    "2 वर्षीय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Cotton Mission duration",
+   "keyConcept": "Union Budget 2025–26",
+   "en": "The Cotton Mission is planned for 5 years.",
+   "hi": "कॉटन मिशन 5 वर्षों के लिए नियोजित है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Science, Technology and Space",
+  "topic": "Science, Tech, Space & Defence",
+  "question": {
+   "en": "What is the name of Google’s largest campus in India, unveiled in February 2025, that marks a milestone in the ongoing seismic shift in technology?",
+   "hi": "भारत में फरवरी 2025 में अनावरण किए गए गूगल के सबसे बड़े कैंपस का क्या नाम है, जो प्रौद्योगिकी में सतत परिवर्तनकारी बदलाव में उपलब्धि को चिन्हित करता है?"
+  },
+  "options": {
+   "en": [
+    "Mahakaya",
+    "Vishaal",
+    "Kshitij",
+    "Ananta"
+   ],
+   "hi": [
+    "महाकाय (Mahakaya)",
+    "विशाल (Vishaal)",
+    "क्षितिज (Kshitij)",
+    "अनंत (Ananta)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Google campus name",
+   "keyConcept": "Largest Google campus in India, Feb 2025",
+   "en": "Google's largest campus in India is named Ananta.",
+   "hi": "Google के सबसे बड़े भारतीय कैंपस का नाम अनंत है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "How much carbon sink does the Revised Green India Mission (GIM) Plan released in 2025 aim to create by 2030?",
+   "hi": "2025 में जारी संशोधित ग्रीन इंडिया मिशन (Green India Mission - GIM) योजना का लक्ष्य 2030 तक कितना कार्बन सिंक बनाना है?"
+  },
+  "options": {
+   "en": [
+    "1 billion tonnes",
+    "2.5 billion tonnes",
+    "4 billion tonnes",
+    "3.39 billion tonnes"
+   ],
+   "hi": [
+    "1 बिलियन टन",
+    "2.5 बिलियन टन",
+    "4 बिलियन टन",
+    "3.39 बिलियन टन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall GIM carbon sink target",
+   "keyConcept": "Revised Green India Mission by 2030",
+   "en": "The plan aims to create a carbon sink of 3.39 billion tonnes by 2030.",
+   "hi": "2030 तक 3.39 अरब टन कार्बन सिंक का लक्ष्य है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "setNo": 10,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "chapter": "Economy and Business",
+  "topic": "Schemes, Economy & Reports",
+  "question": {
+   "en": "In July 2025, which investigative authority unearthed over ₹24 crore in unaccounted assets in Karnataka?",
+   "hi": "जुलाई 2025 में, किस जांच प्राधिकरण ने कर्नाटक में 24 करोड़ रुपये से अधिक की बेहिसाब संपत्ति का पता लगाया?"
+  },
+  "options": {
+   "en": [
+    "Central Bureau of Investigation",
+    "Income Tax Department",
+    "Karnataka Lokayukta",
+    "Enforcement Directorate"
+   ],
+   "hi": [
+    "केंद्रीय जांच ब्यूरो",
+    "आयकर विभाग",
+    "कर्नाटक लोकायुक्त",
+    "प्रवर्तन निदेशालय"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Karnataka investigation",
+   "keyConcept": "₹24 crore unaccounted assets July 2025",
+   "en": "Karnataka Lokayukta unearthed over ₹24 crore in unaccounted assets.",
+   "hi": "कर्नाटक लोकायुक्त ने ₹24 करोड़ से अधिक अघोषित संपत्ति पकड़ी।"
+  }
+ }
+]
