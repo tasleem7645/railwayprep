@@ -380,7 +380,7 @@ export default function HomeExactA({
       sub: 'Constable, SI & Junior Engineer',
       pill: 'Practice Sets',
       pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-      meta: 'PYQ Practice Sets  •  Syllabus & Answer Key',
+      meta: `${HOME_EXAM_TEST_COUNTS.je || 145} JE Mocks  •  PYQ Practice Sets`,
       goal: 'RRB JE & DMS (CEN 04/2026)',
       action: () => openAction('rrb-je', { examId: 'je' }),
     },
@@ -919,7 +919,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 1,075+ →
+              Browse All 2,180+ →
             </button>
           </div>
 

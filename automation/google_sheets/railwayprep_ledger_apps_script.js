@@ -240,7 +240,7 @@ function sendApprovedPaymentReceiptEmail_(p) {
       '</div>' +
       '<p style="font-size:15px;margin:0 0 12px">Namaste <b>' + escHtml_(studentName) + '</b>,</p>' +
       '<p style="font-size:14px;color:#cbd5e1;line-height:1.55;margin:0 0 18px">' +
-      'Aapka <b>RailwayPrep Pass Pro (1 Year Ad-Free VIP)</b> payment verify ho gaya hai aur aapke account par sabhi <b>1,075+ CBT Mocks, NCERT Science Labs &amp; Bilingual Solved PDFs</b> unlock ho gaye hain!' +
+      'Aapka <b>RailwayPrep Pass Pro (1 Year Ad-Free VIP)</b> payment verify ho gaya hai aur aapke account par sabhi <b>2,180+ CBT Mocks, NCERT Science Labs &amp; Bilingual Solved PDFs</b> unlock ho gaye hain!' +
       '</p>' +
       '<table style="width:100%;border-collapse:collapse;background:#020617;border-radius:12px;overflow:hidden;font-size:13px;margin-bottom:20px">' +
       '<tr><td style="padding:10px 14px;color:#94a3b8;border-bottom:1px solid #1e293b">Receipt No</td><td style="padding:10px 14px;font-family:monospace;font-weight:bold;color:#fbbf24;border-bottom:1px solid #1e293b">' + escHtml_(receiptNo) + '</td></tr>' +

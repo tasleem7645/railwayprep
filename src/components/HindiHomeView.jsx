@@ -60,7 +60,7 @@ export default function HindiHomeView({ onNavigateTab }) {
 
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
           {[
-            ['1,075+', 'द्विभाषी CBT मॉक टेस्ट'],
+            ['2,180+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
             ['₹49/वर्ष', 'Pass Pro — एकमुश्त भुगतान'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
