@@ -6,7 +6,7 @@ import { Pause, Play } from 'lucide-react';
 // banners appear once that chunk arrives and rotate every 5 seconds.
 // Every banner is clickable and opens its feature.
 const SLIDES = [
-  { id: 'journey', key: 'BANNER_SELECTION_JOURNEY', label: 'Your Selection Journey Starts Here — RRB and SSC Mock Tests', alt: 'Your Selection Journey Starts Here — RRB + SSC Mock Tests, 2,410+ Tests, 21,483+ PYQs', tab: 'mock-tests' },
+  { id: 'journey', key: 'BANNER_SELECTION_JOURNEY', label: 'Your Selection Journey Starts Here — RRB and SSC Mock Tests', alt: 'Your Selection Journey Starts Here — RRB + SSC Mock Tests, 2,640+ Tests, 21,483+ PYQs', tab: 'mock-tests' },
   { id: 'checker', key: 'BANNER_ANSWER_KEY', label: 'Check Your Answer Key, Know Your Rank — Free Answer Key Checker', alt: 'Check Your Answer Key, Know Your Rank — RRB, SSC, UP Police, Banking, UPSC', tab: 'tools/rrb-answer-key-calculator' },
   { id: 'passpro', key: 'BANNER_PASS_PRO', label: 'Pass Pro offer — Full Year, Just 49 rupees', alt: 'Pass Pro — Full Year, Just ₹49. All Mock Tests, PYQs, Smart Notes, Ad-Free', passPro: true },
   { id: 'live', key: 'BANNER_LIVE_TEST', label: 'All India Live Mock — Daily 9 AM to 9 PM', alt: 'All India Live Mock — Daily 9 AM – 9 PM, Real Rank', tab: 'live-tests' },

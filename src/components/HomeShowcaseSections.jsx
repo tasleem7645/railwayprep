@@ -107,7 +107,7 @@ function isGoalMatch(packKey, selectedGoal = '') {
   const g = String(selectedGoal || '').toLowerCase();
   if (!g) return false;
   if (g.includes('alp') && (packKey === 'alp-2026-cbt1' || packKey === 'alp-cbt2-a' || packKey === 'alp-cbt2-part-b')) return true;
-  if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2024')) return true;
+  if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2024' || packKey === 'ntpc-ug-2025')) return true;
   if (g.includes('technician') && packKey === 'tech3-2024') return true;
   if (g.includes('group d') && (packKey === 'groupd-2025' || packKey === 'groupd-2024')) return true;
   return false;
@@ -193,8 +193,16 @@ export default function HomeShowcaseSections({
       image: '/images/track-ntpc.webp',
       tag: '57 OFFICIAL SHIFTS',
       title: 'RRB NTPC UG 2024 (CEN 06/2024) CBT-1',
-      totalTests: packCount('ntpc-ug-2024', (t) => t.examYear === 'ntpc-ug-2024' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
+      totalTests: packCount('ntpc-ug-2024', (t) => t.examYear === 'ntpc-ug-2024'),
       bullets: ['57 Official 100-Q Bilingual Shifts • Held in Aug–Sep 2025', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 3 Sectionals Free'],
+    },
+    {
+      key: 'ntpc-ug-2025',
+      image: '/images/track-ntpc.webp',
+      tag: '32 OFFICIAL SHIFTS',
+      title: 'RRB NTPC UG 2025 (CEN 07/2025) CBT-1',
+      totalTests: packCount('ntpc-ug-2025', (t) => t.examYear === 'ntpc-ug-2025'),
+      bullets: ['32 Official 100-Q Bilingual Shifts • Held in May–Jun 2026', 'GA 40 • Maths 30 • Reasoning 30 + 33 Chapter-wise', 'Shift 1 + 5 Sectionals Free'],
     },
     {
       key: 'alp-cbt2-a',
@@ -269,7 +277,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 2,410+ tests.
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 2,640+ tests.
             </p>
           </div>
 
@@ -278,7 +286,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>View All (2,410+)</span>
+            <span>View All (2,640+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -415,7 +423,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all 2,410+ shifts &amp; sectionals.
+              Launch an authentic bilingual CBT paper in 1 click, or browse all 2,640+ shifts &amp; sectionals.
             </p>
           </div>
           <button
@@ -423,7 +431,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>All 2,410+ Tests</span>
+            <span>All 2,640+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -459,7 +467,7 @@ export default function HomeShowcaseSections({
             </div>
             <div>
               <div className="text-sm font-semibold text-[#102A43]">
-                Explore All 2,410+ Official Shifts, Sectionals &amp; 15 ITI Trades
+                Explore All 2,640+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
               <div className="text-xs text-[#5B6570] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
@@ -659,7 +667,7 @@ export default function HomeShowcaseSections({
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
               <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
-                Unlock 2,410+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
+                Unlock 2,640+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
                 Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.

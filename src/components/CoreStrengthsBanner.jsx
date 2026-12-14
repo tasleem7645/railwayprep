@@ -93,7 +93,7 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
       },
       icon: ClipboardList,
       tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-      tag: '2,410+ CBT MOCKS',
+      tag: '2,640+ CBT MOCKS',
       title: isHi ? `${ctx.examLabel} CBT टेस्ट सीरीज़` : `${ctx.examLabel} CBT Mock Test Series`,
       desc: isHi
         ? 'CBT-1, CBT-2, ट्रेड टेस्ट और साल-वार फुल/सेक्शनल पेपर हिंदी व अंग्रेज़ी में।'

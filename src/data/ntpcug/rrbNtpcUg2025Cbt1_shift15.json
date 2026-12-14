@@ -1,0 +1,3442 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Computer & Technology",
+  "topic": "Computer & Technology • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In standard Windows Sleep mode on a laptop, where is the current session primarily stored while the machine is idle?",
+   "hi": "लैपटॉप पर मानक Windows Sleep मोड में, मशीन के निष्क्रिय रहते समय वर्तमान सत्र मुख्यतः कहाँ संग्रहीत रहता है?"
+  },
+  "options": {
+   "en": [
+    "In the CPU cache only",
+    "On the system drive only",
+    "In RAM, which remains powered with a small amount of electricity",
+    "Permanently in the BIOS chip"
+   ],
+   "hi": [
+    "केवल CPU कैश में",
+    "केवल सिस्टम ड्राइव पर",
+    "RAM में, जो थोड़ी बिजली से चालू रहती है",
+    "स्थायी रूप से BIOS चिप में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the computer concept / term",
+   "keyConcept": "Windows Sleep keeps session in RAM",
+   "en": "Sleep keeps the session in powered RAM for quick resume.",
+   "hi": "Sleep सत्र को शीघ्र पुनः शुरू करने के लिए चालू RAM में रखता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Sports",
+  "topic": "Sports • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following cricket players was awarded the Sir Garfield Sobers Award for ICC Men’s Cricketer of the Year 2024?",
+   "hi": "निम्नलिखित में से किस क्रिकेट खिलाड़ी को ICC पुरुष क्रिकेटर ऑफ द ईयर 2024 के लिए सर गारफील्ड सोबर्स पुरस्कार दिया गया?"
+  },
+  "options": {
+   "en": [
+    "Travis Head",
+    "Jasprit Bumrah",
+    "Joe Root",
+    "Mitchell Starc"
+   ],
+   "hi": [
+    "ट्रैविस हेड",
+    "जसप्रीत बुमराह",
+    "जो रूट",
+    "मिचेल स्टार्क"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the sports rule / event",
+   "keyConcept": "ICC Cricketer of the Year 2024",
+   "en": "Jasprit Bumrah won the Sir Garfield Sobers Award for ICC Men’s Cricketer of the Year 2024.",
+   "hi": "जसप्रीत बुमराह ने ICC पुरुष क्रिकेटर ऑफ द ईयर 2024 का सर गारफील्ड सोबर्स पुरस्कार जीता।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "General Science",
+  "topic": "General Science • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which part of the small intestine in the human digestive system receives bile from the gall bladder and pancreatic juice from the pancreas through a common bile duct?",
+   "hi": "मानव पाचन तंत्र में छोटी आंत का कौन-सा भाग एक उभयनिष्ठ पित्त वाहिनी के माध्यम से पित्ताशय से पित्त और अग्न्याशय से अग्न्याशयी रस प्राप्त करता है?"
+  },
+  "options": {
+   "en": [
+    "Ileum",
+    "Jejunum",
+    "Duodenum",
+    "Colon"
+   ],
+   "hi": [
+    "शेषांत्र (Ileum)",
+    "मध्यांत्र (Jejunum)",
+    "ग्रहणी (Duodenum)",
+    "बृहदांत्र (Colon)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the scientific principle / fact",
+   "keyConcept": "Duodenum receives bile and pancreatic juice",
+   "en": "The duodenum, first part of the small intestine, receives bile and pancreatic juice via the common bile duct.",
+   "hi": "ग्रहणी, छोटी आंत का पहला भाग, उभयनिष्ठ पित्त वाहिनी से पित्त और अग्न्याशयी रस प्राप्त करती है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Computer & Technology",
+  "topic": "Computer & Technology • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "When you choose 'Shut down' in Windows, what happens?",
+   "hi": "जब आप Windows में 'Shut down' चुनते हैं, तो क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "The PC goes into stand-by mode",
+    "All apps and data are closed and the PC powers off completely",
+    "The PC saves the session to the disk and then powers off",
+    "The PC enters a low-power state but keeps apps in memory"
+   ],
+   "hi": [
+    "PC स्टैंड-बाय मोड में चला जाता है",
+    "सभी ऐप और डेटा बंद हो जाते हैं और PC पूरी तरह बंद हो जाता है",
+    "PC सत्र को डिस्क पर सहेजता है और फिर बंद हो जाता है",
+    "PC निम्न-शक्ति अवस्था में जाता है लेकिन ऐप मेमोरी में रखता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the computer concept / term",
+   "keyConcept": "Shut down powers off completely",
+   "en": "Shut down closes all apps and data and powers the PC off completely.",
+   "hi": "Shut down सभी ऐप और डेटा बंद करके PC को पूरी तरह बंद कर देता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following statements is NOT correct regarding the Indian Desert (Thar Desert)?",
+   "hi": "भारतीय मरुस्थल (थार मरुस्थल) के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "This region receives low rainfall below 15 mm per year",
+    "During the Mesozoic era, this region is believed to have been under the sea.",
+    "It has an arid climate with low vegetation cover",
+    "To the northwest of the Aravali hills lies the Great Indian desert"
+   ],
+   "hi": [
+    "इस क्षेत्र में प्रति वर्ष 15 mm से कम वर्षा होती है",
+    "मेसोज़ोइक युग में यह क्षेत्र समुद्र के नीचे रहा माना जाता है",
+    "यहाँ शुष्क जलवायु और कम वनस्पति आवरण है",
+    "अरावली पहाड़ियों के उत्तर-पश्चिम में विशाल भारतीय मरुस्थल स्थित है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "Thar rainfall is not below 15 mm/year",
+   "en": "The Thar receives roughly 100–500 mm annual rainfall, so “below 15 mm per year” is incorrect.",
+   "hi": "थार में लगभग 100–500 mm वार्षिक वर्षा होती है, अतः \"प्रति वर्ष 15 mm से कम\" कथन गलत है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "During which edition of the BIMSTEC Summit was the “Bangkok Vision 2030” approved?",
+   "hi": "BIMSTEC शिखर सम्मेलन के किस संस्करण में \"बैंकॉक विज़न 2030\" को मंजूरी दी गई?"
+  },
+  "options": {
+   "en": [
+    "Sixth",
+    "Fifth",
+    "Third",
+    "Eighth"
+   ],
+   "hi": [
+    "छठा",
+    "पाँचवाँ",
+    "तीसरा",
+    "आठवाँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "Bangkok Vision 2030 at sixth BIMSTEC Summit",
+   "en": "The Bangkok Vision 2030 was approved at the Sixth BIMSTEC Summit.",
+   "hi": "बैंकॉक विज़न 2030 को छठे BIMSTEC शिखर सम्मेलन में मंजूरी दी गई थी।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Economy",
+  "topic": "Indian Economy • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The Fiscal Responsibility and Budget Management (FRBM) Act was enacted in which year in India?",
+   "hi": "भारत में राजकोषीय उत्तरदायित्व और बजट प्रबंधन (FRBM) अधिनियम किस वर्ष लागू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "2001",
+    "2004",
+    "2003",
+    "2005"
+   ],
+   "hi": [
+    "2001",
+    "2004",
+    "2003",
+    "2005"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the economic concept / reform",
+   "keyConcept": "FRBM Act year",
+   "en": "The FRBM Act was enacted in 2003.",
+   "hi": "FRBM अधिनियम 2003 में लागू किया गया था।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Computer & Technology",
+  "topic": "Computer & Technology • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "How many control characters are included in the original 7-bit ASCII standard?",
+   "hi": "मूल 7-बिट ASCII मानक में कितने नियंत्रण वर्ण (control characters) शामिल हैं?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "64",
+    "32",
+    "33"
+   ],
+   "hi": [
+    "16",
+    "64",
+    "32",
+    "33"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the computer concept / term",
+   "keyConcept": "ASCII control characters",
+   "en": "The original 7-bit ASCII has 32 control characters (codes 0–31).",
+   "hi": "मूल 7-बिट ASCII में 32 नियंत्रण वर्ण (कोड 0–31) हैं।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which state, as of December 2025, holds the highest number of UNESCO World Heritage Sites in India with a total of five?",
+   "hi": "दिसंबर 2025 तक, कुल पाँच के साथ भारत में सर्वाधिक UNESCO विश्व धरोहर स्थल किस राज्य में हैं?"
+  },
+  "options": {
+   "en": [
+    "Karnataka",
+    "Maharashtra",
+    "Uttar Pradesh",
+    "Rajasthan"
+   ],
+   "hi": [
+    "कर्नाटक",
+    "महाराष्ट्र",
+    "उत्तर प्रदेश",
+    "राजस्थान"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "Most UNESCO sites in India",
+   "en": "As of December 2025 Maharashtra has five UNESCO World Heritage Sites, the most in India.",
+   "hi": "दिसंबर 2025 तक महाराष्ट्र में पाँच UNESCO विश्व धरोहर स्थल हैं, जो भारत में सर्वाधिक हैं।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The Central Administrative Tribunal (CAT) was established under which law?",
+   "hi": "केंद्रीय प्रशासनिक अधिकरण (CAT) की स्थापना किस कानून के तहत की गई थी?"
+  },
+  "options": {
+   "en": [
+    "Public Service Commission Act, 1986",
+    "Administrative Tribunals Act, 1985",
+    "Administrative Reforms Act, 1980",
+    "Central Services Act, 1985"
+   ],
+   "hi": [
+    "लोक सेवा आयोग अधिनियम, 1986",
+    "प्रशासनिक अधिकरण अधिनियम, 1985",
+    "प्रशासनिक सुधार अधिनियम, 1980",
+    "केंद्रीय सेवा अधिनियम, 1985"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "CAT under Administrative Tribunals Act",
+   "en": "The Central Administrative Tribunal was established under the Administrative Tribunals Act, 1985.",
+   "hi": "केंद्रीय प्रशासनिक अधिकरण की स्थापना प्रशासनिक अधिकरण अधिनियम, 1985 के तहत की गई थी।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "General Science",
+  "topic": "General Science • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The process of growth and healing in the body is supported by which food component?",
+   "hi": "शरीर में वृद्धि और उपचार की प्रक्रिया को किस खाद्य घटक से सहायता मिलती है?"
+  },
+  "options": {
+   "en": [
+    "Fats",
+    "Vitamins",
+    "Proteins",
+    "Minerals"
+   ],
+   "hi": [
+    "वसा",
+    "विटामिन",
+    "प्रोटीन",
+    "खनिज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the scientific principle / fact",
+   "keyConcept": "Proteins for growth and repair",
+   "en": "Proteins support growth and healing/repair of body tissues.",
+   "hi": "प्रोटीन शरीर के ऊतकों की वृद्धि और उपचार/मरम्मत में सहायता करते हैं।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which Article of the Constitution of India grants the “Right to Constitutional Remedies,” empowering individuals to move the Supreme Court for enforcement of Fundamental Rights?",
+   "hi": "भारत के संविधान का कौन-सा अनुच्छेद \"संवैधानिक उपचारों का अधिकार\" प्रदान करता है, जो व्यक्तियों को मौलिक अधिकारों के प्रवर्तन के लिए सर्वोच्च न्यायालय जाने का अधिकार देता है?"
+  },
+  "options": {
+   "en": [
+    "Article 21",
+    "Article 19",
+    "Article 32",
+    "Article 226"
+   ],
+   "hi": [
+    "अनुच्छेद 21",
+    "अनुच्छेद 19",
+    "अनुच्छेद 32",
+    "अनुच्छेद 226"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "Article 32 — constitutional remedies",
+   "en": "Article 32 grants the Right to Constitutional Remedies before the Supreme Court.",
+   "hi": "अनुच्छेद 32 सर्वोच्च न्यायालय के समक्ष संवैधानिक उपचारों का अधिकार प्रदान करता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "India's Aeronautical Development Agency (ADA) successfully conducted the test launch of the Astra Beyond Visual Range Air-to- Air Missile (BVRAAM) from the LCA Tejas AF MK1 prototype in _____.",
+   "hi": "भारत की वैमानिकी विकास एजेंसी (ADA) ने LCA तेजस AF MK1 प्रोटोटाइप से अस्त्र बियॉन्ड विज़ुअल रेंज एयर-टू-एयर मिसाइल (BVRAAM) का परीक्षण प्रक्षेपण _____ में सफलतापूर्वक किया।"
+  },
+  "options": {
+   "en": [
+    "Odisha",
+    "Kerala",
+    "Andhra Pradesh",
+    "Gujarat"
+   ],
+   "hi": [
+    "ओडिशा",
+    "केरल",
+    "आंध्र प्रदेश",
+    "गुजरात"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "Astra BVRAAM test location",
+   "en": "ADA test-launched the Astra BVRAAM from LCA Tejas AF MK1 off Odisha.",
+   "hi": "ADA ने ओडिशा तट से LCA तेजस AF MK1 से अस्त्र BVRAAM का परीक्षण प्रक्षेपण किया।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following states has high population density due to early human settlement and development?",
+   "hi": "निम्नलिखित में से किस राज्य में प्रारंभिक मानव बसावट और विकास के कारण जनसंख्या घनत्व अधिक है?"
+  },
+  "options": {
+   "en": [
+    "Sikkim",
+    "Rajasthan",
+    "Uttar Pradesh",
+    "Meghalaya"
+   ],
+   "hi": [
+    "सिक्किम",
+    "राजस्थान",
+    "उत्तर प्रदेश",
+    "मेघालय"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "High population density state",
+   "en": "Uttar Pradesh has high population density due to early settlement and development.",
+   "hi": "प्रारंभिक बसावट और विकास के कारण उत्तर प्रदेश का जनसंख्या घनत्व अधिक है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Seleucus sent his ambassador Megasthenes to the court of which Mauryan ruler at Pataliputra?",
+   "hi": "सेल्यूकस ने अपने राजदूत मेगास्थनीज़ को पाटलिपुत्र में किस मौर्य शासक के दरबार में भेजा था?"
+  },
+  "options": {
+   "en": [
+    "Brihadratha",
+    "Bindusara",
+    "Ashoka",
+    "Chandragupta Maurya"
+   ],
+   "hi": [
+    "बृहद्रथ",
+    "बिंदुसार",
+    "अशोक",
+    "चंद्रगुप्त मौर्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "Megasthenes at Chandragupta’s court",
+   "en": "Seleucus sent Megasthenes to Chandragupta Maurya’s court at Pataliputra.",
+   "hi": "सेल्यूकस ने मेगास्थनीज़ को पाटलिपुत्र में चंद्रगुप्त मौर्य के दरबार में भेजा था।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which report, released in 2025, gives a perception-based safety score of urban women across 31 Indian cities?",
+   "hi": "2025 में जारी कौन-सी रिपोर्ट 31 भारतीय शहरों में शहरी महिलाओं का धारणा-आधारित सुरक्षा स्कोर देती है?"
+  },
+  "options": {
+   "en": [
+    "NARI 2025 Index",
+    "Women Safety Report 2025",
+    "Safe City Report 2025",
+    "Urban Women Index 2025"
+   ],
+   "hi": [
+    "NARI 2025 सूचकांक",
+    "महिला सुरक्षा रिपोर्ट 2025",
+    "सुरक्षित शहर रिपोर्ट 2025",
+    "शहरी महिला सूचकांक 2025"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "NARI 2025 Index",
+   "en": "The NARI 2025 Index gives perception-based safety scores for women in 31 Indian cities.",
+   "hi": "NARI 2025 सूचकांक 31 भारतीय शहरों में महिलाओं के धारणा-आधारित सुरक्षा स्कोर देता है।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following Articles of the Indian Constitution provides free legal aid to the poor and weaker sections of the society?",
+   "hi": "भारतीय संविधान का निम्नलिखित में से कौन-सा अनुच्छेद समाज के गरीब और कमजोर वर्गों को निःशुल्क विधिक सहायता प्रदान करता है?"
+  },
+  "options": {
+   "en": [
+    "Article 29",
+    "Article 51 A",
+    "Article 78",
+    "Article 39 A"
+   ],
+   "hi": [
+    "अनुच्छेद 29",
+    "अनुच्छेद 51A",
+    "अनुच्छेद 78",
+    "अनुच्छेद 39A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "Article 39A — free legal aid",
+   "en": "Article 39A provides free legal aid to the poor and weaker sections.",
+   "hi": "अनुच्छेद 39A गरीब और कमजोर वर्गों को निःशुल्क विधिक सहायता प्रदान करता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which region in India is best known for slash-and-burn agriculture (jhum)?",
+   "hi": "भारत का कौन-सा क्षेत्र झूम (काटो और जलाओ) कृषि के लिए सबसे अधिक प्रसिद्ध है?"
+  },
+  "options": {
+   "en": [
+    "Western Ghats",
+    "Deccan Plateau",
+    "Indo-Gangetic Plain",
+    "North-Eastern Hills"
+   ],
+   "hi": [
+    "पश्चिमी घाट",
+    "दक्कन पठार",
+    "सिंधु-गंगा मैदान",
+    "उत्तर-पूर्वी पहाड़ियाँ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "Jhum in North-Eastern Hills",
+   "en": "Slash-and-burn (jhum) agriculture is best known in the North-Eastern Hills.",
+   "hi": "झूम (काटो और जलाओ) कृषि उत्तर-पूर्वी पहाड़ियों में सबसे प्रसिद्ध है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Economy",
+  "topic": "Indian Economy • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "When was national Agriculture policy launched in India?",
+   "hi": "भारत में राष्ट्रीय कृषि नीति कब शुरू की गई थी?"
+  },
+  "options": {
+   "en": [
+    "2005",
+    "2002",
+    "2007",
+    "2000"
+   ],
+   "hi": [
+    "2005",
+    "2002",
+    "2007",
+    "2000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the economic concept / reform",
+   "keyConcept": "National Agriculture Policy year",
+   "en": "The National Agriculture Policy was launched in 2000.",
+   "hi": "राष्ट्रीय कृषि नीति 2000 में शुरू की गई थी।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which mountain range in India is one of the oldest fold mountains in the world?",
+   "hi": "भारत की कौन-सी पर्वत श्रृंखला विश्व की सबसे पुरानी वलित पर्वत श्रृंखलाओं में से एक है?"
+  },
+  "options": {
+   "en": [
+    "Karakoram Range",
+    "Aravalli Range",
+    "Himalayas",
+    "Eastern Ghats"
+   ],
+   "hi": [
+    "काराकोरम श्रृंखला",
+    "अरावली श्रृंखला",
+    "हिमालय",
+    "पूर्वी घाट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "Aravalli — oldest fold mountains",
+   "en": "The Aravalli Range is one of the world’s oldest fold mountain ranges.",
+   "hi": "अरावली श्रृंखला विश्व की सबसे पुरानी वलित पर्वत श्रृंखलाओं में से एक है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The President of India’s “pocket veto” refers to:",
+   "hi": "भारत के राष्ट्रपति के \"पॉकेट वीटो\" का अर्थ है:"
+  },
+  "options": {
+   "en": [
+    "returning a bill for reconsideration",
+    "vetoing a law secretly",
+    "keeping a bill pending indefinitely",
+    "refusing to sign the budget"
+   ],
+   "hi": [
+    "विधेयक को पुनर्विचार के लिए लौटाना",
+    "किसी कानून को गुप्त रूप से वीटो करना",
+    "विधेयक को अनिश्चित काल तक लंबित रखना",
+    "बजट पर हस्ताक्षर करने से इनकार करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "Pocket veto",
+   "en": "Pocket veto means keeping a bill pending indefinitely without assent or return.",
+   "hi": "पॉकेट वीटो का अर्थ है विधेयक को स्वीकृति या वापसी के बिना अनिश्चित काल तक लंबित रखना।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Static GK & Miscellaneous",
+  "topic": "Static GK & Miscellaneous • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The Munda languages of India belong to which language family?",
+   "hi": "भारत की मुंडा भाषाएँ किस भाषा परिवार से संबंधित हैं?"
+  },
+  "options": {
+   "en": [
+    "Dravidian",
+    "Indo-Aryan",
+    "Sino-Tibetan",
+    "Austroasiatic"
+   ],
+   "hi": [
+    "द्रविड़",
+    "भारोपीय (इंडो-आर्यन)",
+    "चीनी-तिब्बती",
+    "ऑस्ट्रोएशियाटिक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the static GK fact",
+   "keyConcept": "Munda language family",
+   "en": "Munda languages belong to the Austroasiatic family.",
+   "hi": "मुंडा भाषाएँ ऑस्ट्रोएशियाटिक परिवार से संबंधित हैं।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Awards, Schemes & Institutions",
+  "topic": "Awards, Schemes & Institutions • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Rashtriya Avishkar Abhiyan, introduced in 2015, focuses on encouraging school students to develop interest in:",
+   "hi": "2015 में शुरू किया गया राष्ट्रीय आविष्कार अभियान स्कूली छात्रों में किसमें रुचि विकसित करने पर केंद्रित है?"
+  },
+  "options": {
+   "en": [
+    "Arts and cultural activities",
+    "Sports and physical education",
+    "Environmental awareness programmes",
+    "Science and mathematics learning"
+   ],
+   "hi": [
+    "कला और सांस्कृतिक गतिविधियाँ",
+    "खेल और शारीरिक शिक्षा",
+    "पर्यावरण जागरूकता कार्यक्रम",
+    "विज्ञान और गणित सीखना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the award, scheme or institution",
+   "keyConcept": "Rashtriya Avishkar Abhiyan focus",
+   "en": "It encourages interest in science and mathematics learning among school students.",
+   "hi": "यह स्कूली छात्रों में विज्ञान और गणित सीखने में रुचि को प्रोत्साहित करता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The Wahabi Movement primarily originated in which region of India?",
+   "hi": "वहाबी आंदोलन मुख्यतः भारत के किस क्षेत्र से शुरू हुआ था?"
+  },
+  "options": {
+   "en": [
+    "Punjab",
+    "Delhi",
+    "Bihar",
+    "Bengal"
+   ],
+   "hi": [
+    "पंजाब",
+    "दिल्ली",
+    "बिहार",
+    "बंगाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "Wahabi Movement origin",
+   "en": "The Wahabi Movement primarily originated in Bihar (Patna).",
+   "hi": "वहाबी आंदोलन मुख्यतः बिहार (पटना) से शुरू हुआ था।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Computer & Technology",
+  "topic": "Computer & Technology • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The speed at which a Central Processing Unit (CPU) executes instructions is primarily determined by its clock rate, which is typically measured in gigahertz (GHz). If a CPU has a clock rate of 3.5 GHz, approximately how many clock cycles occur every second?",
+   "hi": "जिस गति से केंद्रीय प्रसंस्करण इकाई (CPU) निर्देशों को निष्पादित करती है, वह मुख्यतः उसकी क्लॉक दर से निर्धारित होती है, जिसे सामान्यतः गीगाहर्ट्ज़ (GHz) में मापा जाता है। यदि CPU की क्लॉक दर 3.5 GHz है, तो प्रति सेकंड लगभग कितने क्लॉक चक्र होते हैं?"
+  },
+  "options": {
+   "en": [
+    "350 cycles per second",
+    "3.5 billion cycles per second",
+    "3.5 thousand cycles per second",
+    "3.5 million cycles per second"
+   ],
+   "hi": [
+    "350 चक्र प्रति सेकंड",
+    "3.5 अरब चक्र प्रति सेकंड",
+    "3.5 हजार चक्र प्रति सेकंड",
+    "3.5 मिलियन चक्र प्रति सेकंड"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the computer concept / term",
+   "keyConcept": "GHz = billions of cycles per second",
+   "en": "3.5 GHz means about 3.5 billion clock cycles per second.",
+   "hi": "3.5 GHz का अर्थ है प्रति सेकंड लगभग 3.5 अरब क्लॉक चक्र।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In October 2025, India and Spain signed a Memorandum of Understanding (MoU) to develop a world-class convention center in which Indian state?",
+   "hi": "अक्टूबर 2025 में भारत और स्पेन ने किस भारतीय राज्य में विश्वस्तरीय कन्वेंशन सेंटर विकसित करने के लिए समझौता ज्ञापन (MoU) पर हस्ताक्षर किए?"
+  },
+  "options": {
+   "en": [
+    "Tamil Nadu",
+    "Maharashtra",
+    "Madhya Pradesh",
+    "Gujarat"
+   ],
+   "hi": [
+    "तमिलनाडु",
+    "महाराष्ट्र",
+    "मध्य प्रदेश",
+    "गुजरात"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "India–Spain convention centre MoU",
+   "en": "The October 2025 MoU is for a world-class convention centre in Maharashtra.",
+   "hi": "अक्टूबर 2025 का MoU महाराष्ट्र में विश्वस्तरीय कन्वेंशन सेंटर के लिए है।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which Constitutional Article was primarily referenced by the Supreme Court in the declaration of maternity leave being a constitutional right even for a third child, in May 2025?",
+   "hi": "मई 2025 में तीसरे बच्चे के लिए भी मातृत्व अवकाश को संवैधानिक अधिकार घोषित करते समय सर्वोच्च न्यायालय ने मुख्यतः किस संवैधानिक अनुच्छेद का उल्लेख किया था?"
+  },
+  "options": {
+   "en": [
+    "Article 14",
+    "Article 27",
+    "Article 19",
+    "Article 21"
+   ],
+   "hi": [
+    "अनुच्छेद 14",
+    "अनुच्छेद 27",
+    "अनुच्छेद 19",
+    "अनुच्छेद 21"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "Maternity leave and Article 21",
+   "en": "The Supreme Court referenced Article 21 (right to life) for maternity leave as a constitutional right.",
+   "hi": "सर्वोच्च न्यायालय ने मातृत्व अवकाश को संवैधानिक अधिकार मानते हुए अनुच्छेद 21 (जीवन का अधिकार) का उल्लेख किया।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Static GK & Miscellaneous",
+  "topic": "Static GK & Miscellaneous • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which historical policy skewed China’s gender ratio at birth?",
+   "hi": "किस ऐतिहासिक नीति ने जन्म के समय चीन के लिंग अनुपात को असंतुलित कर दिया था?"
+  },
+  "options": {
+   "en": [
+    "Universal Healthcare Act",
+    "One-Child Policy",
+    "Rural Migration Ban",
+    "Gender Equity Law"
+   ],
+   "hi": [
+    "सार्वभौमिक स्वास्थ्य सेवा अधिनियम",
+    "एक-संतान नीति",
+    "ग्रामीण प्रवासन प्रतिबंध",
+    "लिंग समानता कानून"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the static GK fact",
+   "keyConcept": "China One-Child Policy",
+   "en": "China’s One-Child Policy skewed the sex ratio at birth.",
+   "hi": "चीन की एक-संतान नीति ने जन्म के समय लिंग अनुपात को असंतुलित कर दिया था।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What was the theme of the 10th National Consultation conducted on 11-12 October 2025?",
+   "hi": "11-12 अक्टूबर 2025 को आयोजित 10वें राष्ट्रीय परामर्श की थीम क्या थी?"
+  },
+  "options": {
+   "en": [
+    "Safeguarding the Girl Child",
+    "Education for All",
+    "Protecting Child Labourers",
+    "Digital Future for Children"
+   ],
+   "hi": [
+    "बालिका की सुरक्षा",
+    "सभी के लिए शिक्षा",
+    "बाल श्रमिकों की सुरक्षा",
+    "बच्चों के लिए डिजिटल भविष्य"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "10th National Consultation theme",
+   "en": "Its theme was “Safeguarding the Girl Child”.",
+   "hi": "इसकी थीम \"बालिका की सुरक्षा\" थी।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Who among the following presided over the first session of the Indian National Congress held in 1885?",
+   "hi": "1885 में आयोजित भारतीय राष्ट्रीय कांग्रेस के प्रथम अधिवेशन की अध्यक्षता निम्नलिखित में से किसने की थी?"
+  },
+  "options": {
+   "en": [
+    "Dadabhai Naoroji",
+    "Dinshaw Wacha",
+    "Womesh Chandra Bonnerjee",
+    "Allan Octavian Hume"
+   ],
+   "hi": [
+    "दादाभाई नौरोजी",
+    "दिनशा वाचा",
+    "व्योमेश चंद्र बनर्जी",
+    "एलन ऑक्टेवियन ह्यूम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "First INC session president",
+   "en": "Womesh Chandra Bonnerjee presided over the first INC session in 1885.",
+   "hi": "व्योमेश चंद्र बनर्जी ने 1885 में कांग्रेस के प्रथम अधिवेशन की अध्यक्षता की थी।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "General Science",
+  "topic": "General Science • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The discovery of the atomic nucleus by bombarding a thin gold foil with alpha particles is associated with which of the following scientists?",
+   "hi": "पतली सोने की पन्नी पर अल्फा कणों की बौछार करके परमाणु नाभिक की खोज निम्नलिखित में से किस वैज्ञानिक से जुड़ी है?"
+  },
+  "options": {
+   "en": [
+    "John Dalton",
+    "Ernest Rutherford",
+    "Dmitri Mendeleev",
+    "Robert Boyle"
+   ],
+   "hi": [
+    "जॉन डाल्टन",
+    "अर्नेस्ट रदरफोर्ड",
+    "दिमित्री मेंडेलीफ",
+    "रॉबर्ट बॉयल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the scientific principle / fact",
+   "keyConcept": "Rutherford gold foil experiment",
+   "en": "Ernest Rutherford’s alpha-particle gold foil experiment discovered the atomic nucleus.",
+   "hi": "अर्नेस्ट रदरफोर्ड के अल्फा-कण सोने की पन्नी प्रयोग से परमाणु नाभिक की खोज हुई।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Economy",
+  "topic": "Indian Economy • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The Constitution (88th) Amendment Act, 2003, is related to which tax?",
+   "hi": "संविधान (88वाँ) संशोधन अधिनियम, 2003 किस कर से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Property Tax",
+    "Service Tax",
+    "Goods and Services Tax",
+    "Wealth Tax"
+   ],
+   "hi": [
+    "संपत्ति कर",
+    "सेवा कर",
+    "वस्तु एवं सेवा कर",
+    "धन कर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the economic concept / reform",
+   "keyConcept": "88th Amendment — service tax",
+   "en": "The 88th Amendment Act, 2003 relates to service tax.",
+   "hi": "88वाँ संशोधन अधिनियम, 2003 सेवा कर से संबंधित है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which among the following measures was introduced by Muhammad bin Tughlaq to address the shortage of silver?",
+   "hi": "मुहम्मद बिन तुगलक ने चाँदी की कमी को दूर करने के लिए निम्नलिखित में से कौन-सा उपाय किया था?"
+  },
+  "options": {
+   "en": [
+    "Garrison towns",
+    "Prohibition of wine",
+    "Token currency",
+    "Land revenue reforms"
+   ],
+   "hi": [
+    "सैन्य छावनी नगर",
+    "शराब पर प्रतिबंध",
+    "टोकन मुद्रा",
+    "भू-राजस्व सुधार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "Token currency of Muhammad bin Tughlaq",
+   "en": "He introduced token currency to address the shortage of silver.",
+   "hi": "उन्होंने चाँदी की कमी दूर करने के लिए टोकन मुद्रा शुरू की थी।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The dominant sights at Lothal are the ________, which have helped make this place so important to international archaeology.",
+   "hi": "लोथल के प्रमुख स्थल ________ हैं, जिन्होंने इस स्थान को अंतरराष्ट्रीय पुरातत्व के लिए इतना महत्वपूर्ण बनाने में मदद की है।"
+  },
+  "options": {
+   "en": [
+    "Granaries",
+    "Dockyards",
+    "Citadels",
+    "Great Baths"
+   ],
+   "hi": [
+    "धान्यागार",
+    "गोदी (डॉकयार्ड)",
+    "नगर-दुर्ग",
+    "महान स्नानागार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "Lothal dockyards",
+   "en": "Lothal is famous for its dockyards.",
+   "hi": "लोथल अपनी गोदी (डॉकयार्ड) के लिए प्रसिद्ध है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "History & Freedom Movement",
+  "topic": "History & Freedom Movement • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following major battles did Maulvi Ahmadullah Shah participate in during the revolt of 1857?",
+   "hi": "1857 के विद्रोह के दौरान मौलवी अहमदुल्ला शाह ने निम्नलिखित में से किस प्रमुख लड़ाई में भाग लिया था?"
+  },
+  "options": {
+   "en": [
+    "Battle of Jhansi",
+    "Battle of Chinhat",
+    "Battle of Plassey",
+    "Battle of Kanpur"
+   ],
+   "hi": [
+    "झाँसी की लड़ाई",
+    "चिनहट की लड़ाई",
+    "प्लासी की लड़ाई",
+    "कानपुर की लड़ाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the historical event and its year/context",
+   "keyConcept": "Battle of Chinhat",
+   "en": "Maulvi Ahmadullah Shah participated in the Battle of Chinhat in 1857.",
+   "hi": "मौलवी अहमदुल्ला शाह ने 1857 में चिनहट की लड़ाई में भाग लिया था।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "General Science",
+  "topic": "General Science • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In a laboratory, copper sulphate solution reacts with iron filings, causing a colour change and the deposition of a new metal. Which statement correctly explains the reason for this reaction?",
+   "hi": "प्रयोगशाला में कॉपर सल्फेट विलयन लोहे के बुरादे से अभिक्रिया करता है, जिससे रंग बदल जाता है और एक नई धातु जमा हो जाती है। कौन-सा कथन इस अभिक्रिया का कारण सही ढंग से समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Iron is more reactive than copper",
+    "Iron and copper belong to the same group",
+    "Copper is more reactive than iron",
+    "Iron and copper sulphate have similar reactivity"
+   ],
+   "hi": [
+    "लोहा ताँबे से अधिक क्रियाशील है",
+    "लोहा और ताँबा एक ही समूह के हैं",
+    "ताँबा लोहे से अधिक क्रियाशील है",
+    "लोहे और कॉपर सल्फेट की क्रियाशीलता समान है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the scientific principle / fact",
+   "keyConcept": "Reactivity series",
+   "en": "Iron is more reactive than copper, so it displaces copper from copper sulphate.",
+   "hi": "लोहा ताँबे से अधिक क्रियाशील है, अतः वह कॉपर सल्फेट से ताँबे को विस्थापित कर देता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Geography & Environment",
+  "topic": "Geography & Environment • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The asthenosphere plays an important role in plate movements because:",
+   "hi": "दुर्बलतामंडल (एस्थेनोस्फीयर) प्लेटों की गति में महत्वपूर्ण भूमिका निभाता है क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "It is made of water bodies",
+    "It is partially molten and allows plates to move",
+    "It is perfectly solid and rigid",
+    "It forms the Earth’s magnetic field"
+   ],
+   "hi": [
+    "यह जल निकायों से बना है",
+    "यह आंशिक रूप से पिघला हुआ है और प्लेटों को गति करने देता है",
+    "यह पूरी तरह ठोस और कठोर है",
+    "यह पृथ्वी का चुंबकीय क्षेत्र बनाता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the geographical fact / location",
+   "keyConcept": "Asthenosphere is partially molten",
+   "en": "The partially molten asthenosphere allows tectonic plates to move.",
+   "hi": "आंशिक रूप से पिघला दुर्बलतामंडल विवर्तनिक प्लेटों को गति करने देता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Books, Authors & Culture",
+  "topic": "Books, Authors & Culture • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Ustad Bismillah Khan was most closely associated with which musical instrument?",
+   "hi": "उस्ताद बिस्मिल्ला ख़ान मुख्यतः किस वाद्य यंत्र से जुड़े थे?"
+  },
+  "options": {
+   "en": [
+    "Shehnai",
+    "Sarod",
+    "Tabla",
+    "Sitar"
+   ],
+   "hi": [
+    "शहनाई",
+    "सरोद",
+    "तबला",
+    "सितार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the book, author or cultural fact",
+   "keyConcept": "Bismillah Khan — shehnai",
+   "en": "Ustad Bismillah Khan was associated with the shehnai.",
+   "hi": "उस्ताद बिस्मिल्ला ख़ान शहनाई से जुड़े थे।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Indian Polity & Constitution",
+  "topic": "Indian Polity & Constitution • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Women's Reservation (The Constitution One Hundred Twenty-Eighth Amendment) Bill 2023 passed by the Parliament provides one-third reservation of all seats for women in Lok Sabha, state legislative assemblies and the Legislative Assembly of the National Capital Territory of Delhi for an initial period of how many years?",
+   "hi": "संसद द्वारा पारित महिला आरक्षण (संविधान एक सौ अट्ठाईसवाँ संशोधन) विधेयक 2023 लोकसभा, राज्य विधानसभाओं और राष्ट्रीय राजधानी क्षेत्र दिल्ली की विधानसभा में महिलाओं के लिए सभी सीटों का एक-तिहाई आरक्षण प्रारंभिक कितने वर्षों के लिए प्रदान करता है?"
+  },
+  "options": {
+   "en": [
+    "15 Years",
+    "20 Years",
+    "5 Years",
+    "10 Years"
+   ],
+   "hi": [
+    "15 वर्ष",
+    "20 वर्ष",
+    "5 वर्ष",
+    "10 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the constitutional provision / article",
+   "keyConcept": "Women’s reservation period",
+   "en": "The 128th Amendment Bill provides one-third reservation initially for 15 years.",
+   "hi": "128वाँ संशोधन विधेयक प्रारंभ में 15 वर्षों के लिए एक-तिहाई आरक्षण प्रदान करता है।"
+  },
+  "subSection": "GK"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "chapter": "Current Affairs & Awards",
+  "topic": "Current Affairs & Awards • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which of the following was officially named the Host City for the 2030 Centenary edition, following approval at the 2025 Commonwealth Sport General Assembly in Glasgow (UK)?",
+   "hi": "ग्लासगो (UK) में 2025 राष्ट्रमंडल खेल महासभा में मंजूरी के बाद, 2030 शताब्दी संस्करण के लिए निम्नलिखित में से किस शहर को आधिकारिक रूप से मेज़बान शहर नामित किया गया?"
+  },
+  "options": {
+   "en": [
+    "New Delhi",
+    "Pune",
+    "Ahmedabad",
+    "Bhopal"
+   ],
+   "hi": [
+    "नई दिल्ली",
+    "पुणे",
+    "अहमदाबाद",
+    "भोपाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the recent event / appointment",
+   "keyConcept": "2030 Commonwealth host city",
+   "en": "Ahmedabad was named host city for the 2030 Centenary Commonwealth Games.",
+   "hi": "अहमदाबाद को 2030 शताब्दी राष्ट्रमंडल खेलों का मेज़बान शहर नामित किया गया।"
+  },
+  "subSection": "CA"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time & Work",
+  "topic": "Time & Work • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A and B can do a piece of work in 12 days and 30 days, respectively. Both work for 4 days and then A leaves. How long (in days) will B take to complete the remaining work?",
+   "hi": "A और B एक काम को क्रमशः 12 दिनों और 30 दिनों में पूरा कर सकते हैं। दोनों 4 दिन काम करते हैं और फिर A चला जाता है। शेष काम को पूरा करने में B को कितना समय (दिनों में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "17",
+    "15",
+    "16",
+    "18"
+   ],
+   "hi": [
+    "17",
+    "15",
+    "16",
+    "18"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use work rate = 1/time and add rates",
+   "keyConcept": "Work rate = 1/time",
+   "en": "Together they do 4×(1/12+1/30)=7/15; remaining 8/15 at B’s rate 1/30 takes 16 days.",
+   "hi": "दोनों मिलकर 4×(1/12+1/30)=7/15 काम करते हैं; शेष 8/15 काम B की दर 1/30 से 16 दिनों में होगा।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry & Mensuration",
+  "topic": "Geometry & Mensuration • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A spherical tank has a diameter of 28 cm. What is the total surface area of the tank? (Use π = 22/7)",
+   "hi": "एक गोलाकार टंकी का व्यास 28 cm है। टंकी का कुल पृष्ठीय क्षेत्रफल कितना है? (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "2460 cm²",
+    "2458 cm²",
+    "2464 cm²",
+    "2456 cm²"
+   ],
+   "hi": [
+    "2460 cm²",
+    "2458 cm²",
+    "2464 cm²",
+    "2456 cm²"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use the relevant area / perimeter / angle property",
+   "keyConcept": "Sphere surface area = 4πr²",
+   "en": "r=14 cm, so area = 4×(22/7)×14² = 2464 cm².",
+   "hi": "r=14 cm, अतः क्षेत्रफल = 4×(22/7)×14² = 2464 cm²।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System & Simplification",
+  "topic": "Number System & Simplification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Evaluate 23³ + (−19)³ + (−4)³",
+   "hi": "23³ + (−19)³ + (−4)³ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5089",
+    "5244",
+    "4998",
+    "4958"
+   ],
+   "hi": [
+    "5089",
+    "5244",
+    "4998",
+    "4958"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply divisibility / simplification rules step by step",
+   "keyConcept": "a+b+c=0 ⇒ a³+b³+c³=3abc",
+   "en": "23+(−19)+(−4)=0, so value = 3×23×(−19)×(−4) = 5244.",
+   "hi": "23+(−19)+(−4)=0, अतः मान = 3×23×(−19)×(−4) = 5244।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "If 40% of a number exceeds 25% of it by 42, then the number is:",
+   "hi": "यदि किसी संख्या का 40%, उसके 25% से 42 अधिक है, तो वह संख्या ______ है।"
+  },
+  "options": {
+   "en": [
+    "300",
+    "320",
+    "260",
+    "280"
+   ],
+   "hi": [
+    "300",
+    "320",
+    "260",
+    "280"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Percentage difference",
+   "en": "(40−25)% = 15% of the number = 42, so number = 42×100/15 = 280.",
+   "hi": "(40−25)% = संख्या का 15% = 42, अतः संख्या = 42×100/15 = 280।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A trader marks his goods such that even after allowing a discount of 25%, he makes a profit of 10%. If he gives only 10% discount, then find the profit percentage.",
+   "hi": "एक व्यापारी अपने सामान पर इस प्रकार मूल्य अंकित करता है कि 25% छूट देने के बाद भी उसे 10% लाभ होता है। यदि वह केवल 10% छूट दे, तो लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30%",
+    "35%",
+    "32%",
+    "28%"
+   ],
+   "hi": [
+    "30%",
+    "35%",
+    "32%",
+    "28%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Marked price from discount and profit",
+   "en": "0.75×MP = 1.10×CP; at 10% discount SP = 0.90×MP = 1.32×CP, i.e. 32% profit.",
+   "hi": "0.75×अंकित मूल्य = 1.10×क्रय मूल्य; 10% छूट पर विक्रय मूल्य = 0.90×अंकित मूल्य = 1.32×क्रय मूल्य, अर्थात 32% लाभ।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time & Work",
+  "topic": "Time & Work • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Eduardo, Abraham and Xavier can finish a certain piece of work in 6, 34 and 36 days, respectively. All three of them started the work together. Eduardo left the work after 2 days and Abraham left just 3 days before the work was completed. Find the total number of days taken for the work to be completed.",
+   "hi": "एडुआर्डो, अब्राहम और जेवियर एक निश्चित काम को क्रमशः 6, 34 और 36 दिनों में पूरा कर सकते हैं। तीनों ने एक साथ काम शुरू किया। एडुआर्डो 2 दिन बाद काम छोड़कर चला गया और अब्राहम काम पूरा होने से केवल 3 दिन पहले चला गया। काम पूरा होने में लगे कुल दिनों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15.2",
+    "11.7",
+    "14.6",
+    "13.2"
+   ],
+   "hi": [
+    "15.2",
+    "11.7",
+    "14.6",
+    "13.2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use work rate = 1/time and add rates",
+   "keyConcept": "Add fractional work done",
+   "en": "If total days = x: 2/6 + (x−3)/34 + x/36 = 1, giving x = 13.2 days.",
+   "hi": "यदि कुल दिन = x: 2/6 + (x−3)/34 + x/36 = 1, जिससे x = 13.2 दिन।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time, Speed & Distance",
+  "topic": "Time, Speed & Distance • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Patna Express leaves Delhi at 10:00 AM and reaches Patna at 7:00 PM the same day. Delhi Express leaves Patna at 2:00 PM and reaches Delhi at 1:00 AM on the next day. Both trains travel on the same route in opposite directions. At what time do they meet?",
+   "hi": "पटना एक्सप्रेस दिल्ली से सुबह 10:00 बजे चलती है और उसी दिन शाम 7:00 बजे पटना पहुँचती है। दिल्ली एक्सप्रेस पटना से दोपहर 2:00 बजे चलती है और अगले दिन रात 1:00 बजे दिल्ली पहुँचती है। दोनों ट्रेनें एक ही मार्ग पर विपरीत दिशाओं में चलती हैं। वे किस समय मिलती हैं?"
+  },
+  "options": {
+   "en": [
+    "04:45PM",
+    "04:15PM",
+    "04:30PM",
+    "03:45PM"
+   ],
+   "hi": [
+    "दोपहर 04:45 बजे",
+    "दोपहर 04:15 बजे",
+    "दोपहर 04:30 बजे",
+    "दोपहर 03:45 बजे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use speed = distance / time with unit conversion",
+   "keyConcept": "Relative speed on same route",
+   "en": "By 2 PM the first train covers 4/9 of the route; closing rate is 1/9+1/11=20/99 per hour, so remaining 5/9 takes 2.75 hours — they meet at 04:45 PM.",
+   "hi": "दोपहर 2 बजे तक पहली ट्रेन मार्ग का 4/9 भाग तय कर लेती है; सापेक्ष दर 1/9+1/11=20/99 प्रति घंटा है, अतः शेष 5/9 भाग में 2.75 घंटे लगेंगे — वे दोपहर 04:45 बजे मिलती हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Statistics & Data Interpretation",
+  "topic": "Statistics & Data Interpretation • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What is the mode of the following data? 43, 40, 41, 53, 50, 41, 44, 45, 43, 46, 48, 46, 51, 55, 52, 42, 46, 45",
+   "hi": "निम्नलिखित आँकड़ों का बहुलक क्या है? 43, 40, 41, 53, 50, 41, 44, 45, 43, 46, 48, 46, 51, 55, 52, 42, 46, 45"
+  },
+  "options": {
+   "en": [
+    "46",
+    "41",
+    "43",
+    "40"
+   ],
+   "hi": [
+    "46",
+    "41",
+    "43",
+    "40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use mean / data relations from the given values",
+   "keyConcept": "Mode = most frequent value",
+   "en": "46 occurs three times, more than any other value, so the mode is 46.",
+   "hi": "46 तीन बार आता है, किसी भी अन्य मान से अधिक, अतः बहुलक 46 है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry & Mensuration",
+  "topic": "Geometry & Mensuration • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The difference between the measure of an interior angle and an exterior angle of a regular polygon is 100°. What is the number of sides of the polygon?",
+   "hi": "एक सम बहुभुज के अंतःकोण और बहिष्कोण के माप का अंतर 100° है। बहुभुज की भुजाओं की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "10",
+    "12",
+    "8"
+   ],
+   "hi": [
+    "9",
+    "10",
+    "12",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use the relevant area / perimeter / angle property",
+   "keyConcept": "Interior + exterior angle = 180°",
+   "en": "Exterior angle = (180−100)/2 = 40°, so sides = 360/40 = 9.",
+   "hi": "बहिष्कोण = (180−100)/2 = 40°, अतः भुजाएँ = 360/40 = 9।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Algebra & Equations",
+  "topic": "Algebra & Equations • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The cost of five tables and seven chairs is ₹7040. If a table costs ₹400 more than a chair, find the cost of a table.",
+   "hi": "पाँच मेजों और सात कुर्सियों की कीमत ₹7040 है। यदि एक मेज की कीमत एक कुर्सी से ₹400 अधिक है, तो एक मेज की कीमत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹820",
+    "₹700",
+    "₹800",
+    "₹420"
+   ],
+   "hi": [
+    "₹820",
+    "₹700",
+    "₹800",
+    "₹420"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Form equations from the conditions and solve",
+   "keyConcept": "Linear equations",
+   "en": "Let a chair cost ₹c; 5(c+400)+7c=7040 gives c=420, so a table costs ₹820.",
+   "hi": "माना कुर्सी की कीमत ₹c है; 5(c+400)+7c=7040 से c=420, अतः मेज की कीमत ₹820 है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System & Simplification",
+  "topic": "Number System & Simplification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The largest four-digit number which when divided by 11, 7 and 14 leaves the remainder 2 in each case, is:",
+   "hi": "वह सबसे बड़ी चार अंकों की संख्या कौन-सी है जिसे 11, 7 और 14 से विभाजित करने पर प्रत्येक बार शेषफल 2 बचता है?"
+  },
+  "options": {
+   "en": [
+    "9972",
+    "9901",
+    "9858",
+    "9435"
+   ],
+   "hi": [
+    "9972",
+    "9901",
+    "9858",
+    "9435"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply divisibility / simplification rules step by step",
+   "keyConcept": "LCM and remainder",
+   "en": "LCM(11,7,14)=154; the largest four-digit multiple is 9856, so the number is 9856+2=9858.",
+   "hi": "LCM(11,7,14)=154; सबसे बड़ा चार अंकों का गुणज 9856 है, अतः संख्या 9856+2=9858 है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio, Proportion & Average",
+  "topic": "Ratio, Proportion & Average • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What smallest positive number should be subtracted from 3 and 5 so that 8 is the third proportional to them?",
+   "hi": "3 और 5 दोनों में से कौन-सी सबसे छोटी धन संख्या घटाई जाए ताकि 8 उनका तृतीयानुपाती हो?"
+  },
+  "options": {
+   "en": [
+    "-2",
+    "2",
+    "-1",
+    "1"
+   ],
+   "hi": [
+    "-2",
+    "2",
+    "-1",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Set up the ratio or average relation and solve",
+   "keyConcept": "Third proportional",
+   "en": "(5−x)² = 8(3−x) gives (x−1)²=0, so x=1.",
+   "hi": "(5−x)² = 8(3−x) से (x−1)²=0, अतः x=1।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "An article is sold at a profit of 21%. If the cost price is increased by ₹50 and the selling price is reduced by ₹69, then the profit would be 13.6%. What is the original cost price (in ₹) of the article?",
+   "hi": "एक वस्तु 21% लाभ पर बेची जाती है। यदि क्रय मूल्य ₹50 बढ़ा दिया जाए और विक्रय मूल्य ₹69 घटा दिया जाए, तो लाभ 13.6% होगा। वस्तु का मूल क्रय मूल्य (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "1,500",
+    "1,400",
+    "1,700",
+    "2,000"
+   ],
+   "hi": [
+    "1,500",
+    "1,400",
+    "1,700",
+    "2,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Profit percentage equation",
+   "en": "If CP=₹x, 1.21x−69 = 1.136(x+50), giving x=1700.",
+   "hi": "यदि क्रय मूल्य=₹x, तो 1.21x−69 = 1.136(x+50), जिससे x=1700।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System & Simplification",
+  "topic": "Number System & Simplification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Find the smallest number which when divided by 9, 12 and 15 leaves a remainder 3 in each case.",
+   "hi": "वह सबसे छोटी संख्या ज्ञात कीजिए जिसे 9, 12 और 15 से विभाजित करने पर प्रत्येक बार शेषफल 3 बचता है।"
+  },
+  "options": {
+   "en": [
+    "123",
+    "363",
+    "183",
+    "723"
+   ],
+   "hi": [
+    "123",
+    "363",
+    "183",
+    "723"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply divisibility / simplification rules step by step",
+   "keyConcept": "LCM plus remainder",
+   "en": "LCM(9,12,15)=180, so the smallest such number is 180+3=183.",
+   "hi": "LCM(9,12,15)=180, अतः सबसे छोटी ऐसी संख्या 180+3=183 है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Statistics & Data Interpretation",
+  "topic": "Statistics & Data Interpretation • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The median of the given distribution is 28.5. Find the missing frequency x. Class 0-10 10-20 20-30 30-40 40-50 50-60 Frequency 5 x 20 15 7 5",
+   "hi": "दिए गए वितरण की माध्यिका 28.5 है। लुप्त बारंबारता x ज्ञात कीजिए। वर्ग 0-10 10-20 20-30 30-40 40-50 50-60; बारंबारता 5 x 20 15 7 5"
+  },
+  "options": {
+   "en": [
+    "5",
+    "3",
+    "8",
+    "10"
+   ],
+   "hi": [
+    "5",
+    "3",
+    "8",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use mean / data relations from the given values",
+   "keyConcept": "Median formula",
+   "en": "Median class is 20–30; 28.5 = 20 + ((52+x)/2 − (5+x))/20 × 10 gives x=8.",
+   "hi": "माध्यिका वर्ग 20–30 है; 28.5 = 20 + ((52+x)/2 − (5+x))/20 × 10 से x=8।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio, Proportion & Average",
+  "topic": "Ratio, Proportion & Average • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A company has two departments, 'A' and 'B', with employees in the ratio 5:7, respectively. If 28 employees are transferred from department 'B' to 'A', the ratio becomes 1:1. How many employees does each department have originally?",
+   "hi": "एक कंपनी में 'A' और 'B' दो विभाग हैं, जिनमें कर्मचारियों का अनुपात क्रमशः 5:7 है। यदि विभाग 'B' से 28 कर्मचारी विभाग 'A' में स्थानांतरित कर दिए जाएँ, तो अनुपात 1:1 हो जाता है। मूल रूप से प्रत्येक विभाग में कितने कर्मचारी हैं?"
+  },
+  "options": {
+   "en": [
+    "140 in A, 84 in B",
+    "140 in A, 196 in B",
+    "150 in A, 84 in B",
+    "140 in A, 96 in B"
+   ],
+   "hi": [
+    "A में 140, B में 84",
+    "A में 140, B में 196",
+    "A में 150, B में 84",
+    "A में 140, B में 96"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Set up the ratio or average relation and solve",
+   "keyConcept": "Ratio with transfer",
+   "en": "Let employees be 5k and 7k; 5k+28 = 7k−28 gives k=28, i.e. 140 in A and 196 in B.",
+   "hi": "माना कर्मचारी 5k और 7k हैं; 5k+28 = 7k−28 से k=28, अर्थात A में 140 और B में 196।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A retailer has fixed the price of an article at 20% above the cost price. If he offers a discount of ₹2 for a purchase of ₹30, what is his gain or loss percentage?",
+   "hi": "एक खुदरा विक्रेता ने एक वस्तु का मूल्य क्रय मूल्य से 20% अधिक निर्धारित किया है। यदि वह ₹30 की खरीद पर ₹2 की छूट देता है, तो उसका लाभ या हानि प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "16% gain",
+    "14% gain",
+    "11% loss",
+    "12% gain"
+   ],
+   "hi": [
+    "16% लाभ",
+    "14% लाभ",
+    "11% हानि",
+    "12% लाभ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Markup then discount",
+   "en": "CP ₹100 → MP ₹120; discount ₹2 per ₹30 is 1/15, so SP = 120×14/15 = ₹112, a 12% gain.",
+   "hi": "क्रय मूल्य ₹100 → अंकित मूल्य ₹120; ₹30 पर ₹2 छूट 1/15 है, अतः विक्रय मूल्य = 120×14/15 = ₹112, अर्थात 12% लाभ।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The marked price of a cooker is the same at four shops I, II, III and IV. Shop I allows two successive discounts of 87% and 37%, shop II allows successive discounts of 81% and 37%, shop III allows successive discounts of 57% and 54% and shop IV allows successive discounts of 91%, 25%, and 59% on the marked price of the cooker. Which shop is selling the cooker at the lowest price?",
+   "hi": "चार दुकानों I, II, III और IV पर एक कुकर का अंकित मूल्य समान है। दुकान I कुकर के अंकित मूल्य पर 87% और 37% की दो क्रमागत छूट देती है, दुकान II 81% और 37% की क्रमागत छूट देती है, दुकान III 57% और 54% की क्रमागत छूट देती है और दुकान IV 91%, 25% और 59% की क्रमागत छूट देती है। कौन-सी दुकान कुकर सबसे कम कीमत पर बेच रही है?"
+  },
+  "options": {
+   "en": [
+    "II",
+    "IV",
+    "III",
+    "I"
+   ],
+   "hi": [
+    "II",
+    "IV",
+    "III",
+    "I"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Successive discount remainder",
+   "en": "Price fractions left: I 0.0819, II 0.1197, III 0.1978, IV 0.0277 — shop IV is cheapest.",
+   "hi": "शेष कीमत के भिन्न: I 0.0819, II 0.1197, III 0.1978, IV 0.0277 — दुकान IV सबसे सस्ती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple & Compound Interest",
+  "topic": "Simple & Compound Interest • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Which formula correctly calculates simple interest when the principal, rate, and time are known?",
+   "hi": "जब मूलधन, दर और समय ज्ञात हों, तो कौन-सा सूत्र साधारण ब्याज की सही गणना करता है?"
+  },
+  "options": {
+   "en": [
+    "Simple Interest = Principal × Rate / Time",
+    "Simple Interest = (Principal × Rate × Time) / 100",
+    "Simple Interest = Principal + Rate + Time",
+    "Simple Interest = Principal × Time / Rate"
+   ],
+   "hi": [
+    "साधारण ब्याज = मूलधन × दर / समय",
+    "साधारण ब्याज = (मूलधन × दर × समय) / 100",
+    "साधारण ब्याज = मूलधन + दर + समय",
+    "साधारण ब्याज = मूलधन × समय / दर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use the interest formula for the given rate and time",
+   "keyConcept": "Simple interest formula",
+   "en": "SI = (Principal × Rate × Time)/100.",
+   "hi": "साधारण ब्याज = (मूलधन × दर × समय)/100।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Algebra & Equations",
+  "topic": "Algebra & Equations • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Ramu is 8 years older than Keeran. Seven years ago, Ramu's age was three times Keeran's age. Find the present age of Ramu.",
+   "hi": "रामू, कीरन से 8 वर्ष बड़ा है। सात वर्ष पहले रामू की आयु कीरन की आयु की तीन गुनी थी। रामू की वर्तमान आयु ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19 years",
+    "16 years",
+    "25 years",
+    "23 years"
+   ],
+   "hi": [
+    "19 वर्ष",
+    "16 वर्ष",
+    "25 वर्ष",
+    "23 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Form equations from the conditions and solve",
+   "keyConcept": "Age equations",
+   "en": "If Ramu is r, r−7 = 3(r−15), giving r=19 years.",
+   "hi": "यदि रामू की आयु r है, तो r−7 = 3(r−15), जिससे r=19 वर्ष।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Percentage, Profit & Loss",
+  "topic": "Percentage, Profit & Loss • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "By selling lemons at 5 for a rupee, a man loses 34%. To gain 10% how many must he sell for a rupee?",
+   "hi": "एक रुपये में 5 नींबू बेचने पर एक व्यक्ति को 34% हानि होती है। 10% लाभ पाने के लिए उसे एक रुपये में कितने नींबू बेचने होंगे?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work on a base of 100 and apply percentage change",
+   "keyConcept": "Unit price and profit",
+   "en": "At 5 per rupee SP per lemon is ₹0.20 = 66% of CP; for 10% gain SP must be ₹1/3, i.e. 3 lemons per rupee.",
+   "hi": "एक रुपये में 5 पर प्रति नींबू विक्रय मूल्य ₹0.20 = क्रय मूल्य का 66% है; 10% लाभ के लिए विक्रय मूल्य ₹1/3 होना चाहिए, अर्थात एक रुपये में 3 नींबू।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry & Mensuration",
+  "topic": "Geometry & Mensuration • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A water pipe is in the shape of a hollow cylinder with an outer radius of 10 cm and an inner radius of 8 cm. If the length of the pipe is 2 m, what is the total surface area (including both ends and the inner and outer curved surfaces) of the pipe in square centimeters? (Use π = 22/7 and rounded off to the nearest integer)",
+   "hi": "एक पानी का पाइप खोखले बेलन के आकार का है, जिसकी बाहरी त्रिज्या 10 cm और आंतरिक त्रिज्या 8 cm है। यदि पाइप की लंबाई 2 m है, तो पाइप का कुल पृष्ठीय क्षेत्रफल (दोनों सिरों तथा आंतरिक और बाहरी वक्र पृष्ठों सहित) वर्ग सेंटीमीटर में कितना है? (π = 22/7 का प्रयोग करें और निकटतम पूर्णांक तक पूर्णांकित करें)"
+  },
+  "options": {
+   "en": [
+    "25124 cm²",
+    "22848 cm²",
+    "18848 cm²",
+    "22855 cm²"
+   ],
+   "hi": [
+    "25124 cm²",
+    "22848 cm²",
+    "18848 cm²",
+    "22855 cm²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the relevant area / perimeter / angle property",
+   "keyConcept": "Hollow cylinder total surface area",
+   "en": "Area = 2π(10+8)×200 + 2π(10²−8²) = 7272π ≈ 22855 cm².",
+   "hi": "क्षेत्रफल = 2π(10+8)×200 + 2π(10²−8²) = 7272π ≈ 22855 cm²।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Ratio, Proportion & Average",
+  "topic": "Ratio, Proportion & Average • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A and B invest ₹12,000 and ₹8,000, respectively, in a business. If the total profit is ₹10,000, what is A’s share of profit?",
+   "hi": "A और B एक व्यवसाय में क्रमशः ₹12,000 और ₹8,000 का निवेश करते हैं। यदि कुल लाभ ₹10,000 है, तो लाभ में A का हिस्सा कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹6,000",
+    "₹5,000",
+    "₹7,000",
+    "₹4,000"
+   ],
+   "hi": [
+    "₹6,000",
+    "₹5,000",
+    "₹7,000",
+    "₹4,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Set up the ratio or average relation and solve",
+   "keyConcept": "Profit in investment ratio",
+   "en": "Investments are in ratio 3:2, so A gets 3/5×10000 = ₹6,000.",
+   "hi": "निवेशों का अनुपात 3:2 है, अतः A को 3/5×10000 = ₹6,000 मिलते हैं।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple & Compound Interest",
+  "topic": "Simple & Compound Interest • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Venu invested a certain sum of money at 10% per annum. After 2 years, he received ₹136.50 as compound interest, compounded annually. Find the corresponding simple interest (in ₹) for 2 years at the same rate.",
+   "hi": "वेणु ने 10% वार्षिक दर पर एक निश्चित राशि निवेश की। 2 वर्ष बाद उसे वार्षिक संयोजन पर ₹136.50 चक्रवृद्धि ब्याज मिला। उसी दर पर 2 वर्ष का संगत साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "120",
+    "115",
+    "130",
+    "125"
+   ],
+   "hi": [
+    "120",
+    "115",
+    "130",
+    "125"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use the interest formula for the given rate and time",
+   "keyConcept": "CI vs SI for 2 years",
+   "en": "CI = P(1.1²−1)=0.21P=136.50 gives P=650; SI = 650×10×2/100 = ₹130.",
+   "hi": "चक्रवृद्धि ब्याज = P(1.1²−1)=0.21P=136.50 से P=650; साधारण ब्याज = 650×10×2/100 = ₹130।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Time, Speed & Distance",
+  "topic": "Time, Speed & Distance • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A man walks 6 km at a speed of 6 km/h and then runs 18 km at a speed of 9 km/h. What is his average speed (in km/h) for the entire distance?",
+   "hi": "एक व्यक्ति 6 km/h की चाल से 6 km चलता है और फिर 9 km/h की चाल से 18 km दौड़ता है। पूरी दूरी के लिए उसकी औसत चाल (km/h में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "10",
+    "8",
+    "7"
+   ],
+   "hi": [
+    "9",
+    "10",
+    "8",
+    "7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use speed = distance / time with unit conversion",
+   "keyConcept": "Average speed = total distance/total time",
+   "en": "Time = 6/6 + 18/9 = 3 hours; average speed = 24/3 = 8 km/h.",
+   "hi": "समय = 6/6 + 18/9 = 3 घंटे; औसत चाल = 24/3 = 8 km/h।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System & Simplification",
+  "topic": "Number System & Simplification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The simplified value of the expression 0.5 × 0.125 ÷ 8⁻² is ____.",
+   "hi": "व्यंजक 0.5 × 0.125 ÷ 8⁻² का सरलीकृत मान ____ है।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "4",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "8",
+    "4",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply divisibility / simplification rules step by step",
+   "keyConcept": "Negative index",
+   "en": "0.5×0.125 = 0.0625; dividing by 8⁻²=1/64 gives 0.0625×64 = 4.",
+   "hi": "0.5×0.125 = 0.0625; 8⁻²=1/64 से भाग देने पर 0.0625×64 = 4।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Surds, Indices & Logarithms",
+  "topic": "Surds, Indices & Logarithms • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "If 4ˣ − 4ˣ⁻¹ = 48, then the value of (2x−1)/(2x+3) is:",
+   "hi": "यदि 4ˣ − 4ˣ⁻¹ = 48 है, तो (2x−1)/(2x+3) का मान है:"
+  },
+  "options": {
+   "en": [
+    "5/8",
+    "5/11",
+    "5/9",
+    "5/4"
+   ],
+   "hi": [
+    "5/8",
+    "5/11",
+    "5/9",
+    "5/4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use laws of indices and surds",
+   "keyConcept": "Factor out 4ˣ⁻¹",
+   "en": "4ˣ⁻¹(4−1)=48 gives 4ˣ⁻¹=16, so x=3 and (2x−1)/(2x+3)=5/9.",
+   "hi": "4ˣ⁻¹(4−1)=48 से 4ˣ⁻¹=16, अतः x=3 और (2x−1)/(2x+3)=5/9।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Number System & Simplification",
+  "topic": "Number System & Simplification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A recipe requires 0.75 cups of sugar and 1¼ cups of flour. What is the total quantity of ingredients used (in cups), expressed as a decimal?",
+   "hi": "एक रेसिपी में 0.75 कप चीनी और 1¼ कप मैदा चाहिए। प्रयुक्त सामग्री की कुल मात्रा (कप में) दशमलव में कितनी है?"
+  },
+  "options": {
+   "en": [
+    "2.05",
+    "2.5",
+    "2.0",
+    "1.95"
+   ],
+   "hi": [
+    "2.05",
+    "2.5",
+    "2.0",
+    "1.95"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply divisibility / simplification rules step by step",
+   "keyConcept": "Add mixed fractions",
+   "en": "0.75 + 1.25 = 2.0 cups.",
+   "hi": "0.75 + 1.25 = 2.0 कप।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Given that tan θ = 2 and θ is in the first quadrant, what is the value of sec θ?",
+   "hi": "दिया गया है कि tan θ = 2 है और θ प्रथम चतुर्थांश में है, तो sec θ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "√5",
+    "√3",
+    "2",
+    "√2"
+   ],
+   "hi": [
+    "√5",
+    "√3",
+    "2",
+    "√2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use standard trigonometric identities",
+   "keyConcept": "sec²θ = 1 + tan²θ",
+   "en": "sec θ = √(1+2²) = √5 (first quadrant, positive).",
+   "hi": "sec θ = √(1+2²) = √5 (प्रथम चतुर्थांश में धनात्मक)।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Surds, Indices & Logarithms",
+  "topic": "Surds, Indices & Logarithms • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Find the value of √[ ((169)² × (2.56)² × (0.25)²) / ((13)⁴ × (1.6)⁴ × (0.5)²) ].",
+   "hi": "√[ ((169)² × (2.56)² × (0.25)²) / ((13)⁴ × (1.6)⁴ × (0.5)²) ] का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.05",
+    "1.05",
+    "1.5",
+    "0.5"
+   ],
+   "hi": [
+    "0.05",
+    "1.05",
+    "1.5",
+    "0.5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use laws of indices and surds",
+   "keyConcept": "Square root of squares",
+   "en": "√ gives (169×2.56×0.25)/(13²×1.6²×0.5) = 0.5.",
+   "hi": "वर्गमूल लेने पर (169×2.56×0.25)/(13²×1.6²×0.5) = 0.5।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "DVUK is related to GZZQ in a certain way based on the English alphabetical order. In the same way, PLOI is related to SPTO. To which of the following options is YXDA related, following the same logic?",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर DVUK, GZZQ से एक निश्चित प्रकार से संबंधित है। उसी प्रकार PLOI, SPTO से संबंधित है। उसी तर्क का पालन करते हुए YXDA निम्नलिखित में से किस विकल्प से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "GBBI",
+    "BBIG",
+    "BGIG",
+    "BGIB"
+   ],
+   "hi": [
+    "GBBI",
+    "BBIG",
+    "BGIG",
+    "BGIB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Shifts +3,+4,+5,+6",
+   "en": "DVUK→GZZQ uses +3,+4,+5,+6; YXDA becomes BBIG.",
+   "hi": "DVUK→GZZQ में +3,+4,+5,+6 है; YXDA से BBIG बनता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "The position(s) of how many letters will remain unchanged if each letter in the word COMBINE is arranged in the English alphabetical order?",
+   "hi": "यदि शब्द COMBINE के प्रत्येक अक्षर को अंग्रेज़ी वर्णक्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "2",
+    "0"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "2",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Alphabetical rearrangement",
+   "en": "COMBINE sorted is BCEIMNO; only N keeps its position, so 1.",
+   "hi": "COMBINE को क्रम में रखने पर BCEIMNO बनता है; केवल N का स्थान वही रहता है, अतः 1।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "KG 13 is related to IC −2 in a certain way. In the same way, NH 20 is related to LD 5. To which of the following is NW 24 related, following the same logic?",
+   "hi": "KG 13, IC −2 से एक निश्चित प्रकार से संबंधित है। उसी प्रकार NH 20, LD 5 से संबंधित है। उसी तर्क का पालन करते हुए NW 24 निम्नलिखित में से किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "MS 11",
+    "LS 9",
+    "LR 9",
+    "MR 11"
+   ],
+   "hi": [
+    "MS 11",
+    "LS 9",
+    "LR 9",
+    "MR 11"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Letters −2,−4 and number −15",
+   "en": "KG13→IC−2 follows −2,−4,−15; NW24 becomes LS 9.",
+   "hi": "KG13→IC−2 में −2,−4,−15 है; NW24 से LS 9 बनता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy & Classification",
+  "topic": "Analogy & Classification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। कौन-सा अक्षर-समूह युग्म उस समूह से संबंधित नहीं है? (नोट: विषम युग्म व्यंजनों/स्वरों की संख्या या अक्षर-समूह में उनके स्थान पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "OP - EA",
+    "MN - CY",
+    "JK - WV",
+    "UV - KG"
+   ],
+   "hi": [
+    "OP - EA",
+    "MN - CY",
+    "JK - WV",
+    "UV - KG"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the common pattern and spot the odd one",
+   "keyConcept": "Pair shift pattern",
+   "en": "Three pairs follow −10,+15 (mod 26); JK−WV does not, so it is the odd one.",
+   "hi": "तीन युग्म −10,+15 (mod 26) का पालन करते हैं; JK−WV नहीं करता, अतः वही विषम है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Refer to the given letter series and answer the question that follows. (Left) P W I C T G T X W J N L X T D X E S C S Z (Right) How many such vowels are there, each of which is immediately preceded by a consonant and also immediately followed by a consonant?",
+   "hi": "दिए गए अक्षर क्रम को देखें और उसके बाद दिए गए प्रश्न का उत्तर दें। (बाएँ) P W I C T G T X W J N L X T D X E S C S Z (दाएँ) ऐसे कितने स्वर हैं जिनके ठीक पहले एक व्यंजन है और ठीक बाद भी एक व्यंजन है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक भी नहीं",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Vowel between consonants",
+   "en": "I (W-I-C) and E (X-E-S) qualify — two vowels.",
+   "hi": "I (W-I-C) और E (X-E-S) शर्त पूरी करते हैं — दो स्वर।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Each vowel in the word 'VOLUNTARY' is changed to the second letter immediately following it in the English alphabetical order and each consonant is changed to the letter immediately preceding it in the English alphabetical order. Which letter will appear exactly twice in the group of letters thus formed?",
+   "hi": "शब्द 'VOLUNTARY' के प्रत्येक स्वर को अंग्रेज़ी वर्णक्रम में उसके ठीक बाद आने वाले दूसरे अक्षर से बदल दिया जाता है और प्रत्येक व्यंजन को अंग्रेज़ी वर्णक्रम में उसके ठीक पहले आने वाले अक्षर से बदल दिया जाता है। इस प्रकार बने अक्षरों के समूह में कौन-सा अक्षर ठीक दो बार आएगा?"
+  },
+  "options": {
+   "en": [
+    "Q",
+    "W",
+    "K",
+    "M"
+   ],
+   "hi": [
+    "Q",
+    "W",
+    "K",
+    "M"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Vowel +2, consonant −1",
+   "en": "VOLUNTARY becomes UQKWMSCQX; Q appears exactly twice.",
+   "hi": "VOLUNTARY से UQKWMSCQX बनता है; Q ठीक दो बार आता है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Syllogism & Statements",
+  "topic": "Syllogism & Statements • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: Some cameras are pictures. Some pictures are monkeys. Conclusions: (I) Some cameras are monkeys. (II) All monkeys are pictures.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हो, तय करें कि कौन-सा निष्कर्ष तार्किक रूप से कथनों का अनुसरण करता है। कथन: कुछ कैमरे तस्वीरें हैं। कुछ तस्वीरें बंदर हैं। निष्कर्ष: (I) कुछ कैमरे बंदर हैं। (II) सभी बंदर तस्वीरें हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Test each conclusion against all possibilities",
+   "keyConcept": "No definite conclusion",
+   "en": "Some cameras are pictures and some pictures are monkeys gives no definite camera–monkey or monkey–picture conclusion.",
+   "hi": "कुछ कैमरे तस्वीरें हैं और कुछ तस्वीरें बंदर हैं, इससे कैमरा–बंदर या बंदर–तस्वीर का कोई निश्चित निष्कर्ष नहीं निकलता।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? FOL ZIF TCZ NWT?",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर दिए गए क्रम में प्रश्नचिह्न (?) के स्थान पर क्या आना चाहिए? FOL ZIF TCZ NWT ?"
+  },
+  "options": {
+   "en": [
+    "HNY",
+    "HON",
+    "HQN",
+    "HNJ"
+   ],
+   "hi": [
+    "HNY",
+    "HON",
+    "HQN",
+    "HNJ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Each letter −6",
+   "en": "FOL→ZIF→TCZ→NWT shifts −6 each step; next is HQN.",
+   "hi": "FOL→ZIF→TCZ→NWT में प्रत्येक चरण में −6 है; अगला HQN है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What should come in place of '?' in the given series based on the English alphabetical order? MAI PEN SIS VMX?",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर दिए गए क्रम में ? के स्थान पर क्या आना चाहिए? MAI PEN SIS VMX ?"
+  },
+  "options": {
+   "en": [
+    "APD",
+    "YQC",
+    "ZRC",
+    "ZRD"
+   ],
+   "hi": [
+    "APD",
+    "YQC",
+    "ZRC",
+    "ZRD"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Each letter +3",
+   "en": "MAI→PEN→SIS→VMX shifts +3 each step; next is YQC.",
+   "hi": "MAI→PEN→SIS→VMX में प्रत्येक चरण में +3 है; अगला YQC है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations",
+  "topic": "Blood Relations • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In a certain code language, A × B means ‘A is the mother of B’, A – B means ‘A is the brother of B’, A + B means ‘A is the wife of B’ and A * B means ‘A is the father of B’. How is H related to J if ‘H – I + O * D × J’?",
+   "hi": "एक निश्चित कूट भाषा में, A × B का अर्थ है 'A, B की माँ है', A – B का अर्थ है 'A, B का भाई है', A + B का अर्थ है 'A, B की पत्नी है' और A * B का अर्थ है 'A, B का पिता है'। यदि 'H – I + O * D × J' है, तो H, J से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother's brother",
+    "Mother's mother's father",
+    "Son",
+    "Husband"
+   ],
+   "hi": [
+    "माँ की माँ का भाई",
+    "माँ की माँ के पिता",
+    "पुत्र",
+    "पति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Build the family tree from the relations",
+   "keyConcept": "Family tree from codes",
+   "en": "I is J’s mother’s mother and H is I’s brother, so H is mother’s mother’s brother.",
+   "hi": "I, J की माँ की माँ है और H, I का भाई है, अतः H माँ की माँ का भाई है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Coding-Decoding",
+  "topic": "Coding-Decoding • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In a certain code language, ‘FAME’ is coded as ‘8341’ and ‘FEAL’ is coded as ‘6438’. What is the code for ‘L’ in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FAME' को '8341' और 'FEAL' को '6438' कूटबद्ध किया गया है। दी गई कूट भाषा में 'L' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Decode the letter/word mapping from the examples",
+   "keyConcept": "Common letters in codes",
+   "en": "F, A, E are common with digits 8, 3, 4; the remaining digit for L is 6.",
+   "hi": "F, A, E उभयनिष्ठ हैं जिनके अंक 8, 3, 4 हैं; L के लिए शेष अंक 6 है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking & Order",
+  "topic": "Seating, Ranking & Order • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Seven people, U, T, E, N, S, I and L, are sitting in a row, facing the north. Only E sits to the left of N. Only four people sit between E and T. Only U sits between I and L and I is not an immediate neighbor of T. Who sits at the extreme right of the line?",
+   "hi": "सात व्यक्ति, U, T, E, N, S, I और L, उत्तर की ओर मुख करके एक पंक्ति में बैठे हैं। केवल E, N के बाईं ओर बैठा है। E और T के बीच केवल चार व्यक्ति बैठे हैं। केवल U, I और L के बीच बैठा है और I, T का निकटतम पड़ोसी नहीं है। पंक्ति के सबसे दाहिने छोर पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "N",
+    "S",
+    "L",
+    "U"
+   ],
+   "hi": [
+    "N",
+    "S",
+    "L",
+    "U"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fix positions from the clues one by one",
+   "keyConcept": "Row seating clues",
+   "en": "E and N are first two, T is sixth with four between E and T, leaving S at the extreme right.",
+   "hi": "E और N पहले दो हैं, E और T के बीच चार के साथ T छठा है, अतः S सबसे दाहिने छोर पर है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking & Order",
+  "topic": "Seating, Ranking & Order • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Seven boxes L, M, N, O, P, Q and R are kept one over the other but not necessarily in the same order. Only one box is kept between R and O. R is kept on one of the positions above O. Box N is kept immediately below L. Q is placed at the topmost position. Exactly three boxes are kept between P and M. P is kept on one of the positions above M. Box M is kept immediately above O. Which box is kept fourth from the top?",
+   "hi": "सात बक्से L, M, N, O, P, Q और R एक के ऊपर एक रखे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। R और O के बीच केवल एक बक्सा रखा है। R, O के ऊपर किसी स्थान पर रखा है। बक्सा N, L के ठीक नीचे रखा है। Q सबसे ऊपरी स्थान पर रखा है। P और M के बीच ठीक तीन बक्से रखे हैं। P, M के ऊपर किसी स्थान पर रखा है। बक्सा M, O के ठीक ऊपर रखा है। ऊपर से चौथे स्थान पर कौन-सा बक्सा रखा है?"
+  },
+  "options": {
+   "en": [
+    "M",
+    "N",
+    "L",
+    "P"
+   ],
+   "hi": [
+    "M",
+    "N",
+    "L",
+    "P"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fix positions from the clues one by one",
+   "keyConcept": "Box stacking clues",
+   "en": "Order from top: Q, P, L, N, R, M, O — fourth from top is N.",
+   "hi": "ऊपर से क्रम: Q, P, L, N, R, M, O — ऊपर से चौथा N है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking & Order",
+  "topic": "Seating, Ranking & Order • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "A, B, C, D, S, T and U are sitting around a circular table, facing the centre of the table. Only three people sit between B and C, when counted from the left of B. Only three people sit between U and T, when counted from the right of T. D sits to the immediate right of U. A is an immediate neighbor of T as well as C. Who sits second to the left of S?",
+   "hi": "A, B, C, D, S, T और U एक गोलाकार मेज़ के चारों ओर मेज़ के केंद्र की ओर मुख करके बैठे हैं। B के बाईं ओर से गिनने पर B और C के बीच केवल तीन व्यक्ति बैठे हैं। T के दाहिनी ओर से गिनने पर U और T के बीच केवल तीन व्यक्ति बैठे हैं। D, U के ठीक दाहिने बैठा है। A, T और C दोनों का निकटतम पड़ोसी है। S के बाईं ओर दूसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "A",
+    "U",
+    "T",
+    "C"
+   ],
+   "hi": [
+    "A",
+    "U",
+    "T",
+    "C"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fix positions from the clues one by one",
+   "keyConcept": "Circular seating clues",
+   "en": "Fixing opposite pairs and neighbours places A second to the left of S.",
+   "hi": "विपरीत युग्मों और पड़ोसियों को निश्चित करने पर A, S के बाईं ओर दूसरे स्थान पर आता है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Number Series",
+  "topic": "Number Series • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What should come in place of ‘?’ in the given series? 70 80? 106 122 140",
+   "hi": "दिए गए क्रम में '?' के स्थान पर क्या आना चाहिए? 70 80 ? 106 122 140"
+  },
+  "options": {
+   "en": [
+    "100",
+    "96",
+    "92",
+    "94"
+   ],
+   "hi": [
+    "100",
+    "96",
+    "92",
+    "94"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the difference pattern in the series",
+   "keyConcept": "Differences increase by 2",
+   "en": "Differences are 10, 12, 14, 16, 18, so the missing term is 92.",
+   "hi": "अंतर 10, 12, 14, 16, 18 हैं, अतः लुप्त पद 92 है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking & Order",
+  "topic": "Seating, Ranking & Order • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Seven boxes, A, B, C, D, E, F and G, are kept one over the other but not necessarily in the same order. Only two boxes are kept above F. Only three boxes are kept below C. B is kept above G but below D. E is kept immediately above F but below A. How many boxes are kept between A and C?",
+   "hi": "सात बक्से, A, B, C, D, E, F और G, एक के ऊपर एक रखे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। F के ऊपर केवल दो बक्से रखे हैं। C के नीचे केवल तीन बक्से रखे हैं। B, G के ऊपर लेकिन D के नीचे रखा है। E, F के ठीक ऊपर लेकिन A के नीचे रखा है। A और C के बीच कितने बक्से रखे हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Three",
+    "None",
+    "Two"
+   ],
+   "hi": [
+    "एक",
+    "तीन",
+    "एक भी नहीं",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Fix positions from the clues one by one",
+   "keyConcept": "Box positions from clues",
+   "en": "A, E, F, C are the top four in order, so two boxes lie between A and C.",
+   "hi": "A, E, F, C क्रम से ऊपर के चार हैं, अतः A और C के बीच दो बक्से हैं।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Coding-Decoding",
+  "topic": "Coding-Decoding • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In a certain code language, ‘MOPS’ is coded as ‘5863’ and ‘POEM’ is coded as ‘8765’. What is the code for ‘E’ in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'MOPS' को '5863' और 'POEM' को '8765' कूटबद्ध किया गया है। दी गई कूट भाषा में 'E' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Decode the letter/word mapping from the examples",
+   "keyConcept": "Common letters in codes",
+   "en": "M, O, P are common; the remaining digit for E is 7.",
+   "hi": "M, O, P उभयनिष्ठ हैं; E के लिए शेष अंक 7 है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy & Classification",
+  "topic": "Analogy & Classification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does not belong to that group? (Note: The odd man out is not based on the number of consonants/vowels or their position in the letter cluster.)",
+   "hi": "वर्णक्रम के आधार पर निम्नलिखित चार में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (नोट: विषम विकल्प व्यंजनों/स्वरों की संख्या या अक्षर-समूह में उनके स्थान पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "OLM",
+    "AWY",
+    "CYA",
+    "EAC"
+   ],
+   "hi": [
+    "OLM",
+    "AWY",
+    "CYA",
+    "EAC"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the common pattern and spot the odd one",
+   "keyConcept": "Shift pattern −4,+2",
+   "en": "AWY, CYA, EAC follow −4,+2; OLM does not.",
+   "hi": "AWY, CYA, EAC में −4,+2 है; OLM में नहीं है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Syllogism & Statements",
+  "topic": "Syllogism & Statements • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: All kings are buttons. No pants are kings. Conclusion (I): All buttons are kings. Conclusion (II): Some buttons are not pants.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हो, तय करें कि कौन-सा निष्कर्ष तार्किक रूप से कथनों का अनुसरण करता है। कथन: सभी राजा बटन हैं। कोई पैंट राजा नहीं है। निष्कर्ष (I): सभी बटन राजा हैं। निष्कर्ष (II): कुछ बटन पैंट नहीं हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Test each conclusion against all possibilities",
+   "keyConcept": "Kings are buttons, no pants are kings",
+   "en": "Kings are buttons who are not pants, so only conclusion II follows.",
+   "hi": "राजा वे बटन हैं जो पैंट नहीं हैं, अतः केवल निष्कर्ष II अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Blood Relations",
+  "topic": "Blood Relations • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "In a certain code language, A ÷ B means ‘A is the son of B’, A # B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A & B means ‘A is the father of B’. How is S related to H if ‘S ÷ D & R # Y + H’?",
+   "hi": "एक निश्चित कूट भाषा में, A ÷ B का अर्थ है 'A, B का पुत्र है', A # B का अर्थ है 'A, B की पत्नी है', A + B का अर्थ है 'A, B का भाई है' और A & B का अर्थ है 'A, B का पिता है'। यदि 'S ÷ D & R # Y + H' है, तो S, H से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Wife's brother",
+    "Brother's wife's father",
+    "Brother's brother",
+    "Brother's wife's brother"
+   ],
+   "hi": [
+    "पत्नी का भाई",
+    "भाई की पत्नी के पिता",
+    "भाई का भाई",
+    "भाई की पत्नी का भाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Build the family tree from the relations",
+   "keyConcept": "Family tree from codes",
+   "en": "R is S’s sister, Y is R’s husband and H is Y’s brother, so S is brother’s wife’s brother.",
+   "hi": "R, S की बहन है, Y, R का पति है और H, Y का भाई है, अतः S भाई की पत्नी का भाई है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Seating, Ranking & Order",
+  "topic": "Seating, Ranking & Order • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "All 195 people are standing in a row facing north. Rt is 143rd from the left end while Kl is 36th from the right end. How many people are there between Rt and Kl?",
+   "hi": "सभी 195 व्यक्ति उत्तर की ओर मुख करके एक पंक्ति में खड़े हैं। Rt बाएँ छोर से 143वें स्थान पर है जबकि Kl दाहिने छोर से 36वें स्थान पर है। Rt और Kl के बीच कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "13",
+    "16",
+    "14"
+   ],
+   "hi": [
+    "12",
+    "13",
+    "16",
+    "14"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Fix positions from the clues one by one",
+   "keyConcept": "Position from both ends",
+   "en": "Kl is 160th from the left; between 143rd and 160th there are 16 people.",
+   "hi": "Kl बाएँ से 160वें स्थान पर है; 143वें और 160वें के बीच 16 व्यक्ति हैं।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations & Puzzles",
+  "topic": "Mathematical Operations & Puzzles • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘÷' are interchanged and ‘−’ and ‘×’ are interchanged? 14 − 2 × 48 + 3 ÷ 7 =?",
+   "hi": "यदि '+' और '÷' आपस में बदल दिए जाएँ और '−' और '×' आपस में बदल दिए जाएँ, तो निम्नलिखित समीकरण में प्रश्नचिह्न (?) के स्थान पर क्या आएगा? 14 − 2 × 48 + 3 ÷ 7 = ?"
+  },
+  "options": {
+   "en": [
+    "14",
+    "19",
+    "23",
+    "7"
+   ],
+   "hi": [
+    "14",
+    "19",
+    "23",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply BODMAS / the given operation rule",
+   "keyConcept": "Interchange operators, then BODMAS",
+   "en": "14×2−48÷3+7 = 28−16+7 = 19.",
+   "hi": "14×2−48÷3+7 = 28−16+7 = 19।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations & Puzzles",
+  "topic": "Mathematical Operations & Puzzles • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (2, 11, 31) (13, 10, 41)",
+   "hi": "वह समुच्चय चुनें जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं। (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में विभाजित किए बिना। उदाहरण: 13 पर जोड़/घटाव/गुणन आदि संक्रियाएँ की जा सकती हैं। 13 को 1 और 3 में विभाजित करके उन पर संक्रियाएँ करना अनुमत नहीं है।) (2, 11, 31) (13, 10, 41)"
+  },
+  "options": {
+   "en": [
+    "(29, 19, 56)",
+    "(6, 1, 25)",
+    "(10, 20, 50)",
+    "(8, 22, 45)"
+   ],
+   "hi": [
+    "(29, 19, 56)",
+    "(6, 1, 25)",
+    "(10, 20, 50)",
+    "(8, 22, 45)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply BODMAS / the given operation rule",
+   "keyConcept": "Third = first + second + 18",
+   "en": "2+11+18=31 and 13+10+18=41; likewise 6+1+18=25.",
+   "hi": "2+11+18=31 और 13+10+18=41; इसी प्रकार 6+1+18=25।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations & Puzzles",
+  "topic": "Mathematical Operations & Puzzles • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "If + means -, - means ×, × means ÷, and ÷ means +, then what will come in place of the question mark (?) in the following equation? 38 - 25 ÷ 133 + 703 × 19 =?",
+   "hi": "यदि + का अर्थ -, - का अर्थ ×, × का अर्थ ÷, और ÷ का अर्थ + है, तो निम्नलिखित समीकरण में प्रश्नचिह्न (?) के स्थान पर क्या आएगा? 38 - 25 ÷ 133 + 703 × 19 = ?"
+  },
+  "options": {
+   "en": [
+    "1046",
+    "1052",
+    "1156",
+    "1191"
+   ],
+   "hi": [
+    "1046",
+    "1052",
+    "1156",
+    "1191"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply BODMAS / the given operation rule",
+   "keyConcept": "Substitute operators, then BODMAS",
+   "en": "38×25+133−703÷19 = 950+133−37 = 1046.",
+   "hi": "38×25+133−703÷19 = 950+133−37 = 1046।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Number Series",
+  "topic": "Number Series • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What should come in place of ‘?’ in the given series? 486 441 401 366 336?",
+   "hi": "दिए गए क्रम में '?' के स्थान पर क्या आना चाहिए? 486 441 401 366 336 ?"
+  },
+  "options": {
+   "en": [
+    "313",
+    "310",
+    "312",
+    "311"
+   ],
+   "hi": [
+    "313",
+    "310",
+    "312",
+    "311"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the difference pattern in the series",
+   "keyConcept": "Differences decrease by 5",
+   "en": "Differences are −45,−40,−35,−30, so next is −25: 336−25=311.",
+   "hi": "अंतर −45,−40,−35,−30 हैं, अतः अगला −25 है: 336−25=311।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? CIF IOL OUR UAX?",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर दिए गए क्रम में प्रश्नचिह्न (?) के स्थान पर क्या आना चाहिए? CIF IOL OUR UAX ?"
+  },
+  "options": {
+   "en": [
+    "MFY",
+    "AGD",
+    "STH",
+    "FYH"
+   ],
+   "hi": [
+    "MFY",
+    "AGD",
+    "STH",
+    "FYH"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Each letter +6",
+   "en": "CIF→IOL→OUR→UAX shifts +6 each step; next is AGD.",
+   "hi": "CIF→IOL→OUR→UAX में प्रत्येक चरण में +6 है; अगला AGD है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Letter Series & Alphabet",
+  "topic": "Letter Series & Alphabet • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Select the pair which follows the same pattern as that followed by the two pairs given below. Both pairs follow the same pattern. QMO−KGI RNP−LHJ",
+   "hi": "वह युग्म चुनें जो नीचे दिए गए दो युग्मों के समान पैटर्न का पालन करता है। दोनों युग्म समान पैटर्न का पालन करते हैं। QMO−KGI RNP−LHJ"
+  },
+  "options": {
+   "en": [
+    "KFG−DZB",
+    "KGI−EAC",
+    "KGI−DAB",
+    "KFG−EAC"
+   ],
+   "hi": [
+    "KFG−DZB",
+    "KGI−EAC",
+    "KGI−DAB",
+    "KFG−EAC"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letter positions and shifts in alphabetical order",
+   "keyConcept": "Each letter −6",
+   "en": "QMO→KGI and RNP→LHJ shift −6; KGI→EAC follows the same.",
+   "hi": "QMO→KGI और RNP→LHJ में −6 है; KGI→EAC भी उसी का पालन करता है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Direction Sense",
+  "topic": "Direction Sense • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Sitara starts from Point A and drives 23 km towards the west. He then takes a left turn, drives 24 km, turns left and drives 33 km. He then takes a left turn and drives 34 km. He takes a final left turn, drives 10 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "सितारा बिंदु A से शुरू करता है और पश्चिम की ओर 23 km गाड़ी चलाता है। फिर वह बाएँ मुड़ता है, 24 km चलता है, बाएँ मुड़ता है और 33 km चलता है। फिर वह बाएँ मुड़ता है और 34 km चलता है। वह अंतिम बार बाएँ मुड़ता है, 10 km चलता है और बिंदु P पर रुक जाता है। बिंदु A पर पुनः पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में गाड़ी चलानी चाहिए? (जब तक निर्दिष्ट न हो, सभी मोड़ केवल 90 डिग्री के हैं।)"
+  },
+  "options": {
+   "en": [
+    "8 km to the south",
+    "9 km to the north",
+    "10 km to the south",
+    "11 km to the east"
+   ],
+   "hi": [
+    "दक्षिण की ओर 8 km",
+    "उत्तर की ओर 9 km",
+    "दक्षिण की ओर 10 km",
+    "पूर्व की ओर 11 km"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Draw the path with directions and net displacement",
+   "keyConcept": "Net displacement",
+   "en": "Path ends 10 km north of A, so drive 10 km south to return.",
+   "hi": "मार्ग A से 10 km उत्तर में समाप्त होता है, अतः लौटने के लिए 10 km दक्षिण चलना होगा।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Mathematical Operations & Puzzles",
+  "topic": "Mathematical Operations & Puzzles • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "If + means −, − means ×, × means ÷, and ÷ means +, then what will come in place of the question mark (?) in the following equation? 9 − 4 + 45 × 5 ÷ 3 =?",
+   "hi": "यदि + का अर्थ −, − का अर्थ ×, × का अर्थ ÷, और ÷ का अर्थ + है, तो निम्नलिखित समीकरण में प्रश्नचिह्न (?) के स्थान पर क्या आएगा? 9 − 4 + 45 × 5 ÷ 3 = ?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "25",
+    "20",
+    "35"
+   ],
+   "hi": [
+    "30",
+    "25",
+    "20",
+    "35"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply BODMAS / the given operation rule",
+   "keyConcept": "Substitute operators, then BODMAS",
+   "en": "9×4−45÷5+3 = 36−9+3 = 30.",
+   "hi": "9×4−45÷5+3 = 36−9+3 = 30।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "chapter": "Analogy & Classification",
+  "topic": "Analogy & Classification • RRB NTPC UG 2025 (CEN 07/2025) (15 Jun 2026 Shift 2)",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which is the one that does not belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter cluster.)",
+   "hi": "अंग्रेज़ी वर्णक्रम के आधार पर निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (नोट: विषम युग्म अक्षर-समूह में व्यंजनों/स्वरों की संख्या या उनके स्थान पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "AI - ZF",
+    "QC - PY",
+    "TL - SI",
+    "GY - FV"
+   ],
+   "hi": [
+    "AI - ZF",
+    "QC - PY",
+    "TL - SI",
+    "GY - FV"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the common pattern and spot the odd one",
+   "keyConcept": "Pair shift pattern −1,−3",
+   "en": "AI−ZF, TL−SI, GY−FV follow −1,−3; QC−PY follows −1,−2, so it is odd.",
+   "hi": "AI−ZF, TL−SI, GY−FV में −1,−3 है; QC−PY में −1,−2 है, अतः वही विषम है।"
+  }
+ }
+]
