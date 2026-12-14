@@ -27,11 +27,11 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
   if (!checks?.length) return null;
 
   return (
-    <section aria-label="Previous checks" className="rounded-2xl bg-white border border-[#DFE3E8] p-4 space-y-3">
+    <section aria-label="Previous checks" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-black text-[#102A43] inline-flex items-center gap-1.5">
-          <History className="w-4 h-4 text-[#1D6FB8]" /> Previous checks
-          <span className="text-[11px] font-bold text-[#5B6570]">({checks.length})</span>
+        <h3 className="text-sm font-black text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1.5">
+          <History className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" /> Previous checks
+          <span className="text-[11px] font-bold text-[#5B6570] dark:text-slate-400">({checks.length})</span>
         </h3>
         <button type="button" onClick={onClearAll}
           className="text-[11px] font-bold text-[#BE123C] hover:underline cursor-pointer">
@@ -57,7 +57,7 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
           const displayName = c.nickname || c.candidateName || 'Student';
           const busy = busyId === c.id;
           return (
-            <article key={c.id} className="rounded-xl border border-[#DFE3E8] bg-[#F8FAFC] p-3 space-y-2">
+            <article key={c.id} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   {editingId === c.id ? (
@@ -106,7 +106,7 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
               </div>
 
               <button type="button" disabled={busy} onClick={() => onRecheck(c)}
-                className="w-full min-h-[42px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] disabled:opacity-60 text-white rp-keep-white text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                className="w-full min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
                 <RotateCcw className="w-4 h-4" />
                 {busy ? 'Checking again…' : 'Check again — latest rank'}
               </button>

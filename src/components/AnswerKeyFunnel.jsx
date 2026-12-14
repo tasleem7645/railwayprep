@@ -17,18 +17,18 @@ export function AnswerKeyHowItWorks() {
     ['3. See score, rank and next steps', 'Get marks after negative marking, section analysis, an expected-cutoff estimate and practice links.'],
   ];
   return (
-    <section aria-label="How the answer key checker works" className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm min-w-0">
+    <section aria-label="How the answer key checker works" className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 shadow-xs min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-bold text-[#102A43]">How it works</h3>
-        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E7A46]">
+        <h3 className="text-lg font-bold text-[#102A43] dark:text-[#F8FAFC]">How it works</h3>
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16A34A] dark:text-emerald-400">
           <ShieldCheck className="h-4 w-4" /> Free to check · No login needed
         </span>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {steps.map(([title, body]) => (
-          <div key={title} className="rounded-lg border border-[#DFE3E8] bg-[#F7F9FB] p-4">
-            <div className="font-bold text-[#102A43]">{title}</div>
-            <p className="mt-1 text-sm leading-relaxed text-[#5B6570]">{body}</p>
+          <div key={title} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F7F9FB] dark:bg-[#0B0E14] p-4">
+            <div className="font-bold text-[#102A43] dark:text-[#F8FAFC]">{title}</div>
+            <p className="mt-1 text-sm leading-relaxed text-[#5B6570] dark:text-slate-400">{body}</p>
           </div>
         ))}
       </div>
@@ -103,17 +103,17 @@ export default function AnswerKeyFunnel({
 
       {/* Share first, while the result is fresh: prominent, labelled actions
           instead of the previous small secondary buttons. */}
-      <div className="rounded-lg border border-[#F0C9A8] bg-[#FFF7F2] p-4">
-        <h4 className="text-sm font-bold text-[#102A43]">Share your result</h4>
-        <p className="mt-0.5 text-[13px] leading-5 text-[#5B6570]">
+      <div className="rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7F2] dark:bg-[#1B2230] p-4">
+        <h4 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Share your result</h4>
+        <p className="mt-0.5 text-[13px] leading-5 text-[#5B6570] dark:text-slate-400">
           Send your score and shift rank to your study group so friends from the same
           shift can check theirs too.
         </p>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer">
+          <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2.5 text-sm font-bold text-white rp-keep-white hover:bg-[#C24E0A] cursor-pointer">
             <Share2 className="h-4 w-4" aria-hidden="true" /> Share result on WhatsApp
           </button>
-          <button type="button" onClick={onShareTelegram} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1B3A5C] cursor-pointer">
+          <button type="button" onClick={onShareTelegram} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#181B22] px-4 py-2.5 text-sm font-bold text-white rp-keep-white hover:bg-[#252936] cursor-pointer">
             <Send className="h-4 w-4" aria-hidden="true" /> Share on Telegram
           </button>
         </div>
@@ -126,20 +126,20 @@ export default function AnswerKeyFunnel({
       />
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <a href="/mock-tests" onClick={go('mock-tests')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95">
+        <a href="/mock-tests" onClick={go('mock-tests')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2.5 text-sm font-bold text-white rp-keep-white hover:bg-[#C24E0A]">
           <Target className="h-4 w-4" /> Take a free mock test
         </a>
-        <a href="/daily-quiz" onClick={go('daily-quiz')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]">
+        <a href="/daily-quiz" onClick={go('daily-quiz')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#0B0E14] px-4 py-2.5 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]">
           <CalendarCheck2 className="h-4 w-4" /> Today&apos;s Daily Quiz
         </a>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB]">
+        <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3.5 py-2 text-sm font-semibold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]">
           <BookOpen className="h-4 w-4" /> Explore free notes
         </a>
-        <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-lg border border-[#C24E0A]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
-          <BarChart3 className="h-4 w-4 text-[#C24E0A]" /> See marks distribution, top 10 &amp; free PDF report
+        <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-xl border border-[#EA580C]/40 bg-[#FFF7F2] dark:bg-[#1B2230] px-3.5 py-2 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#FFEFE5] dark:hover:bg-[#252B3B]">
+          <BarChart3 className="h-4 w-4 text-[#EA580C]" /> See marks distribution, top 10 &amp; free PDF report
         </a>
       </div>
 
@@ -170,13 +170,13 @@ export default function AnswerKeyFunnel({
       <p className="text-xs text-[#5B6570]">RailwayPrep is an independent preparation platform and is not affiliated with the Railway Recruitment Boards. Marks are calculated from your own response sheet; the official result and cutoff are published by RRB.</p>
 
       {!hasPassPro && (
-        <div className="rounded-lg border border-[#C24E0A]/40 bg-[#FFF7F2] p-4">
+        <div className="rounded-xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 font-bold text-[#102A43]">
-                <Crown className="h-4 w-4 text-[#C24E0A]" /> Pass Pro — ₹49 for one year
+              <div className="inline-flex items-center gap-2 font-bold text-white">
+                <Crown className="h-4 w-4 text-[#EA580C]" /> Pass Pro — ₹49 for one year
               </div>
-              <p className="mt-1 text-sm text-[#5B6570]">
+              <p className="mt-1 text-xs sm:text-sm text-slate-300">
                 All mock tests and previous-year questions unlocked. No auto-debit; activation is manual after UPI payment verification, so it is not instant.
                 {passProQuote?.finalPayable != null && passProQuote.finalPayable < 49 && <> With your wallet balance, payable now: ₹{passProQuote.finalPayable}.</>}
               </p>
