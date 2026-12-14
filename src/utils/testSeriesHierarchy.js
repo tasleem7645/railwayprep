@@ -48,9 +48,9 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-2 Part B (15 ITI Trades)',
         shortLabel: 'CBT-2 Part B',
         patternInfo: '75 Technical Qs • 60 Mins • Qualifying Trade Test',
-        years: ['2025'],
+        years: ['2025', '2024'],
         isTradeStage: true,
-        modes: ['full'],
+        modes: ['full', 'chapter', 'subject'],
       },
       {
         key: 'cbat',
@@ -79,7 +79,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2024',
         label: '2024 Exam Cycle (CEN 01/2024)',
         shortLabel: '2024 (CEN 01/24)',
-        subtitle: 'CBT-2 Part A held 02 & 06 May 2025 • 4 Full Shifts + Sectionals + Chapter-wise Sets',
+        subtitle: 'CBT-2 held 02 & 06 May 2025 • Part A 4 Shifts + Part B 47 Trade Papers + Chapter-wise Sets',
       },
     ],
   },
@@ -223,6 +223,12 @@ export function classifyCatalogTest(test) {
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
 
+  // CEN 01/2024 CBT-2 Part B (15 ITI trades, held May 2025) stays in the
+  // 2024 cycle. Checked before Part A: Part B ids share the 2024 prefix.
+  if (ey === 'alp-2024-cbt2-part-b' || String(test.id || '').startsWith('rrb-alp-2024-cbt2-partb-')) {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-b', modeKey, sectionKey };
+  }
+
   // CEN 01/2024 CBT-2 Part A (held May 2025) stays in the 2024 cycle,
   // separate from the 2025 and 2026 ALP cycles.
   if (ey === 'alp-2024-cbt2' || String(test.id || '').startsWith('rrb-alp-2024-cbt2-')) {
@@ -245,7 +251,7 @@ export function classifyCatalogTest(test) {
     return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
   }
   if (stage === 'CBT-2 Part B' || ey === 'cbt2-part-b') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey };
+    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey, sectionKey };
   }
   if (stage === 'CBT-2' || ey === 'cbt2') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey, sectionKey };
@@ -329,6 +335,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'tech3' || k === 'tech3-2024') {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'alp-2024-cbt2-part-b' || k === 'alp-2024-part-b') {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-b', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'cbt2-part-b' || k === 'alp-cbt2-b') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
   }
@@ -403,8 +412,8 @@ export function normalizeSelection(raw) {
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {
     yearKey = null;
   }
-  if (stageObj && !stageObj.isCbatSimulator && cbtKey === 'cbt2-b') {
-    yearKey = '2025';
+  if (cbtKey === 'cbt2-b' && yearKey && !['2024', '2025'].includes(yearKey)) {
+    yearKey = null;
   }
   if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
     yearKey = null;
@@ -417,8 +426,6 @@ export function normalizeSelection(raw) {
   let modeKey = raw.modeKey || null;
   if (stageObj?.isCbatSimulator) {
     modeKey = 'cbat';
-  } else if (stageObj?.isTradeStage && !modeKey) {
-    modeKey = 'full';
   } else if (modeKey && !['all', 'full', 'sectional', 'chapter', 'subject', 'cbat'].includes(modeKey)) {
     modeKey = null;
   }

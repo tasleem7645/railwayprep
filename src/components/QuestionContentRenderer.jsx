@@ -182,7 +182,7 @@ export function OptionContentRenderer({ value = '' }) {
 /**
  * Renders question text, KaTeX formulas, markdown tables, inline math/figure PNGs, and standalone diagrams with click-to-zoom.
  */
-export default function QuestionContentRenderer({ text = '', image = null, className = '' }) {
+export default function QuestionContentRenderer({ text = '', image = null, className = '', imageCaption = 'Official railway question figure — tap to zoom' }) {
   const [zoomSrc, setZoomSrc] = useState(null);
 
   if (!text && !image) return null;
@@ -333,7 +333,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-teal-300 italic cursor-zoom-in"
           >
             <ZoomIn className="w-3 h-3" />
-            <span>Official railway question figure — tap to zoom</span>
+            <span>{imageCaption}</span>
           </button>
         </div>
       )}

@@ -926,6 +926,11 @@ export default function CBTMockTestModal({
                   <span className="min-w-[52px] text-center px-2.5 py-1 rounded-full bg-[#FBE3E0] text-[#B42318] tabular-nums" title="Marks deducted for a wrong answer">
                     -{test.negativeMarks}
                   </span>
+                  {currentQ._replacement && (
+                    <span className="px-2.5 py-1 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8] font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
+                      Practice Replacement
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -982,6 +987,7 @@ export default function CBTMockTestModal({
               <QuestionContentRenderer
                 text={currentQ.question[currentQLang] || currentQ.question['en']}
                 image={getQuestionImage(currentQ, currentQLang)}
+                imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom' : undefined}
 className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
               />
             </div>

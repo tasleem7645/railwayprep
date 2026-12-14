@@ -160,15 +160,17 @@ export function loadFullRailwayTests() {
     catalogPromise = Promise.all([
       import('./mockTestData'),
       import('./tradeTestsData'),
+      import('./alp2024Cbt2PartBTestsData'),
       import('./groupDTestsData'),
       import('./ntpcUgTestsData'),
       import('./ntpcGradTestsData'),
       import('./ntpcGrad2024TestsData'),
       import('./tech3TestsData'),
     ])
-      .then(([alp, trade, gd, ug, g25, g24, tech3]) => [
+      .then(([alp, trade, partB2024, gd, ug, g25, g24, tech3]) => [
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
+        ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
         ...(gd.GROUP_D_TESTS || []),
         ...(ug.NTPC_UG_TESTS || []),
         ...(g25.NTPC_GRAD_TESTS || []),
