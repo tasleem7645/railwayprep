@@ -1,273 +1,508 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CalendarDays, HelpCircle, ListChecks, Radio, Trophy, Users } from 'lucide-react';
-import { ServiceHub, ServiceBackBar } from './ServiceHub';
-import LiveTestCard from './LiveTestCard';
-import TelegramCta from './TelegramCta';
-import { getLiveTestSchedule, formatLiveWindow, formatLiveDate } from '../utils/liveTestSchedule';
-import { LIVE_TEST_FAQS, buildFaqPageSchema, buildBreadcrumbListSchema, injectPageJsonLd } from '../utils/seoConfig';
+import {
+  Award,
+  CalendarClock,
+  ChevronRight,
+  Clock,
+  Crown,
+  FileCheck2,
+  HelpCircle,
+  Layers,
+  Radio,
+  ShieldCheck,
+  Trophy,
+  Users,
+  Wallet,
+  Zap,
+} from 'lucide-react';
+import {
+  createLiveTestPayload,
+  formatCountdown,
+  formatLiveDate,
+  formatLiveWindow,
+  getLiveTestSchedule,
+} from '../utils/liveTestSchedule';
 import { useLiveCatalog } from './useLiveCatalog';
+import LiveTestCard from './LiveTestCard';
+import LeaderboardCard from './LeaderboardCard';
+import LeaderboardView from './LeaderboardView';
+import TelegramCta from './TelegramCta';
+import {
+  DEFAULT_LEADERBOARD_REWARDS_CONFIG,
+  fetchLeaderboardRewardsConfig,
+  formatLeaderboardCycleTag,
+  formatLeaderboardPeriodLabel,
+} from '../utils/leaderboardRewardsConfig';
 
-/**
- * /live-tests — Daily All-India Live Test hub.
- * Today's full mock + subject test, next 3 days (register/remind) and
- * yesterday's closed test with its real leaderboard. Schedule is computed
- * from the IST date and the full test bank, so it is identical for everyone.
- */
-export default function LiveTestsView({ railwayTests = [], onStartMock, onNavigateTab, loadingTestId = null }) {
+const WORKSPACE_TABS = [
+  { id: 'today', label: 'Live Arena', icon: Radio },
+  { id: 'leaderboard', label: 'All-India Leaderboard', icon: Trophy },
+  { id: 'upcoming', label: '3-Day Schedule', icon: CalendarClock },
+  { id: 'rules', label: 'Prizes & FAQ', icon: Award },
+];
+
+export default function LiveTestsView({
+  railwayTests = [],
+  onStartMock,
+  onNavigateTab,
+  loadingTestId = null,
+  user = null,
+  profile = null,
+  attemptSummaries = {},
+  onOpenAuth,
+}) {
+  const [section, setSection] = useState('today');
   const [nowMs, setNowMs] = useState(() => Date.now());
-  // Hub landing first; a tile opens exactly one section with a back bar.
-  const [section, setSection] = useState(null); // 'today' | 'subject' | 'upcoming' | 'leaderboard' | 'how' | 'faq'
-  // Nested depth: an upcoming-day / FAQ tile opens exactly that item.
-  const [nestedDay, setNestedDay] = useState(null);
-  const [nestedFaq, setNestedFaq] = useState(null);
-  const openSection = (next) => {
-    setNestedDay(null);
-    setNestedFaq(null);
-    setSection(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
+
+  const { tests: catalog, catalogReady } = useLiveCatalog(railwayTests, { eager: true });
+
   useEffect(() => {
     const t = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
 
-  useEffect(
-    () =>
-      injectPageJsonLd([
-        buildFaqPageSchema(LIVE_TEST_FAQS),
-        buildBreadcrumbListSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Live Tests', path: '/live-tests' },
-        ]),
-      ]),
-    []
-  );
+  useEffect(() => {
+    let cancelled = false;
+    import('../lib/supabaseClient')
+      .then(({ supabase }) => fetchLeaderboardRewardsConfig(supabase))
+      .then((cfg) => {
+        if (!cancelled && cfg) setRewardsCfg(cfg);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  const { tests: catalog, catalogReady } = useLiveCatalog(railwayTests, { eager: true });
   const schedule = useMemo(
     () => (catalogReady ? getLiveTestSchedule(catalog, nowMs, 3) : null),
-    // Recompute the pick at most once a minute; countdown uses nowMs directly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [catalog, catalogReady, Math.floor(nowMs / 60000)]
   );
 
+  const fullSlot = schedule?.today?.full || null;
+  const heroCountdownMs =
+    fullSlot?.state === 'live'
+      ? Math.max(0, fullSlot.endsAtMs - nowMs)
+      : fullSlot?.state === 'upcoming'
+        ? Math.max(0, fullSlot.startsAtMs - nowMs)
+        : 0;
+
+  const rewardPillText = rewardsCfg.active ? rewardsCfg.homeBadgeText : '';
+
+  const handleHeroStart = () => {
+    if (!fullSlot?.baseTest || !onStartMock) {
+      setSection('today');
+      return;
+    }
+    const isPractice = fullSlot.state !== 'live';
+    const payload = createLiveTestPayload(fullSlot, { practice: isPractice });
+    if (payload) onStartMock(payload);
+  };
+
   return (
-    <div className="bg-[#F5F8FC] dark:bg-[#0B0E14]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-      <header className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-7 text-white shadow-sm">
-        <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-[11px] font-extrabold uppercase tracking-wider text-red-200">
-          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
-          <Radio className="w-3.5 h-3.5 text-[#FB923C]" aria-hidden="true" /> Daily All-India Live Test Window ({formatLiveWindow()} IST)
-        </p>
-        <h1 className="mt-3 text-[24px] sm:text-[34px] font-extrabold tracking-tight text-white leading-[1.14]">
-          One live railway mock every day, with a real All-India rank
-        </h1>
-        <p className="mt-2.5 text-[13.5px] sm:text-[15px] leading-relaxed text-slate-300 max-w-3xl">
-          Every day a full-length paper rotates across RRB NTPC, ALP, Group D and Technician. Submit inside the{' '}
-          <strong className="text-white">{formatLiveWindow()} IST</strong> window for All-India ranking, normalized score, and percentile — free &amp; bilingual.
-        </p>
-      </header>
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+      {/* 1. Deep Charcoal Command Hero (Option 1 + Option 5 Reward Pool) */}
+      <section
+        aria-label="All-India Railway Live Tests and Rewards"
+        className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#242936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" aria-hidden="true" />
+                {fullSlot?.state === 'live'
+                  ? `LIVE TODAY • ${formatLiveWindow()} IST`
+                  : `DAILY WINDOW • ${formatLiveWindow()} IST`}
+              </span>
+              {rewardsCfg.active && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+                  <Wallet className="w-3 h-3" aria-hidden="true" />
+                  {formatLeaderboardCycleTag(rewardsCfg.activePeriod)}
+                </span>
+              )}
+            </div>
 
-      {section === null ? (
-        <div className="mt-8">
-          <ServiceHub
-            title="All Services"
-            subtitle={`Choose a live-test service. Today's live window is ${formatLiveWindow()} IST.`}
-            ariaLabel="Live test services"
-            groups={[
-              {
-                label: 'Live Tests',
-                tiles: [
-                  { icon: Radio, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: "Today's Live Mock", desc: schedule?.today?.full?.baseTest?.title || 'Full-length All-India live paper with real rank', badge: schedule?.today?.state === 'live' ? 'Live' : undefined, onClick: () => openSection('today') },
-                  { icon: BookOpen, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Subject Test', desc: schedule?.today?.subject?.baseTest?.title || "Today's focused subject live test", badge: schedule?.today?.state === 'live' ? 'Live' : undefined, onClick: () => openSection('subject') },
-                  { icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Upcoming Tests', desc: 'Next 3 days — register for a reminder', onClick: () => openSection('upcoming') },
-                  { icon: Trophy, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Leaderboard & Results', desc: "Yesterday's final leaderboard and rank", onClick: () => openSection('leaderboard') },
-                  { icon: Users, tint: 'bg-[#E7F8EE] text-[#1E7A46]', title: 'Friends Group Test', desc: 'Create a private room, invite friends, compare every detail', badge: 'FREE', onClick: () => onNavigateTab?.('group-test') },
-                ],
-              },
-              {
-                label: 'Guide',
-                tiles: [
-                  { icon: ListChecks, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'How It Works', desc: 'Window, marking, rank and review explained', onClick: () => openSection('how') },
-                  { icon: HelpCircle, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Frequently Asked Questions', desc: 'Common questions about live tests', onClick: () => openSection('faq') },
-                ],
-              },
-            ]}
-          />
-        </div>
-      ) : (
-        <div className="mt-8">
-          <ServiceBackBar
-            title={section === 'today' ? "Today's Live Mock" : section === 'subject' ? 'Subject Test' : section === 'upcoming' ? 'Upcoming Tests' : section === 'leaderboard' ? 'Leaderboard & Results' : section === 'how' ? 'How It Works' : 'Frequently Asked Questions'}
-            onBack={() => openSection(null)}
-          />
-        </div>
-      )}
+            <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white">
+              All-India Railway Live Tests &amp; Topper Rewards
+            </h1>
+            <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-2xl">
+              Daily Full CBT + Subject Speed live windows on TCS pattern. Climb the{' '}
+              <strong className="text-white">Daily / Weekly / 1-Year Leaderboard</strong> and earn{' '}
+              <strong className="text-[#4ADE80]">{rewardsCfg.homeBadgeText}</strong>.
+            </p>
 
-      {section !== null && section !== 'how' && section !== 'faq' && (!catalogReady || !schedule ? (
-        <div className="mt-8 rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 text-[14px] text-[#5B6570]" role="status">
-          Loading today&rsquo;s live test…
-        </div>
-      ) : (
-        <>
-          {section === 'today' && (
-          <section aria-label="Today's live mock" className="mt-6 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-              Today&rsquo;s Live Mock
-            </h2>
-            {schedule.today.full ? (
-              <LiveTestCard slot={schedule.today.full} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
-            ) : (
-              <p className="text-[13px] text-[#5B6570]">No live mock is scheduled for today.</p>
-            )}
-            {schedule.today.state === 'closed' && (
-              <p className="text-[13px] text-[#5B6570]">
-                Today&rsquo;s live window has closed. You can still attempt the paper as practice, or
-                register for tomorrow&rsquo;s live test from Upcoming Tests.
-              </p>
-            )}
-          </section>
-          )}
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              {fullSlot && (
+                <button
+                  type="button"
+                  onClick={handleHeroStart}
+                  disabled={loadingTestId === fullSlot.liveTestId || loadingTestId === fullSlot.baseTest?.id}
+                  className="min-h-[42px] px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition"
+                >
+                  <Zap className="w-4 h-4" aria-hidden="true" />
+                  {fullSlot.state === 'live'
+                    ? 'Start Today Full Live Mock →'
+                    : fullSlot.state === 'upcoming'
+                      ? 'Practice Sample Before 9 AM →'
+                      : 'Attempt Today Paper as Practice →'}
+                </button>
+              )}
 
-          {section === 'subject' && (
-          <section aria-label="Today's subject test" className="mt-6 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-              Today&rsquo;s Subject Test
-            </h2>
-            {schedule.today.subject ? (
-              <LiveTestCard slot={schedule.today.subject} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
-            ) : (
-              <p className="text-[13px] text-[#5B6570]">No subject test is scheduled for today.</p>
-            )}
-            {schedule.today.state === 'closed' && (
-              <p className="text-[13px] text-[#5B6570]">
-                Today&rsquo;s live window has closed. You can still attempt the paper as practice.
-              </p>
-            )}
-          </section>
-          )}
-
-          {section === 'upcoming' && (
-          <section aria-label="Upcoming live tests" className="mt-6 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
-              Upcoming — Register for a Reminder
-            </h2>
-            {nestedDay ? (
-              <div className="space-y-4">
-                <ServiceBackBar backLabel="Upcoming Tests" title={nestedDay.full?.label} onBack={() => setNestedDay(null)} />
-                <LiveTestCard slot={nestedDay.full} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} showDate />
-              </div>
-            ) : (
-              <ServiceHub
-                title="Choose a Day"
-                subtitle="Register for a reminder, or open a day to see its paper."
-                ariaLabel="Upcoming live test days"
-                groups={[{
-                  label: 'Next 3 Days',
-                  tiles: schedule.upcoming.filter((day) => day.full).map((day) => ({
-                    icon: CalendarDays,
-                    tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                    title: day.full.label || 'Live Mock Test',
-                    desc: `${formatLiveDate(day.dateKey)} · ${formatLiveWindow()} IST · ${day.full.baseTest?.title || ''}`,
-                    badge: 'Register',
-                    onClick: () => setNestedDay(day),
-                  })),
-                }]}
-              />
-            )}
-          </section>
-          )}
-
-          {section === 'leaderboard' && (
-          <section aria-label="Yesterday's closed live test" className="mt-6 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
-              Yesterday&rsquo;s Live Test — Final Leaderboard
-            </h2>
-            {schedule.yesterday.full && (
-              <LiveTestCard
-                slot={schedule.yesterday.full}
-                nowMs={nowMs}
-                onStartMock={onStartMock}
-                loadingTestId={loadingTestId}
-                showDate
-              />
-            )}
-          </section>
-          )}
-        </>
-      ))}
-
-      {section === 'how' && (
-      <section aria-label="How the live test works" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
-        <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">How it works</h2>
-        <ol className="mt-3 space-y-2 text-[14px] leading-relaxed text-[#3D4A57] list-decimal pl-5">
-          <li>Register free for tomorrow&rsquo;s test, or start today&rsquo;s test inside the {formatLiveWindow()} IST window.</li>
-          <li>Attempt the full paper in the TCS-pattern CBT interface with negative marking (-0.33).</li>
-          <li>Submit to see your score, accuracy, live rank and percentile from real recorded attempts.</li>
-          <li>Review solutions, check why marks were lost, and challenge a friend on the same paper.</li>
-        </ol>
-        <div className="mt-5">
-          <ServiceHub
-            title="Start Practising"
-            ariaLabel="Practice options"
-            groups={[{
-              label: 'Practice',
-              tiles: [
-                { icon: ListChecks, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'All Mock Tests', desc: 'Full CBT-pattern railway mock tests', badge: 'Free', onClick: () => onNavigateTab?.('mock-tests') },
-                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Daily Quiz', desc: "Today's free bilingual quiz with solutions", badge: 'Free', onClick: () => onNavigateTab?.('daily-quiz') },
-              ],
-            }]}
-          />
-        </div>
-        <TelegramCta
-          placement="live-tests"
-          className="mt-5"
-          title="Get the daily live-test reminder on Telegram"
-          subtitle="Join the RailwayPrep Telegram channel free for the live-test reminder, daily quiz and exam updates."
-        />
-      </section>
-      )}
-
-      {section === 'faq' && (
-      <section aria-label="Live test FAQs" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
-        <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Frequently asked questions</h2>
-        {nestedFaq ? (
-          <div className="mt-4 space-y-4">
-            <ServiceBackBar backLabel="All Questions" onBack={() => setNestedFaq(null)} />
-            <div>
-              <h3 className="font-bold text-[15px] text-[#102A43]">{nestedFaq.q}</h3>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#3D4A57]">{nestedFaq.a}</p>
+              {heroCountdownMs > 0 && (
+                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-[13px] font-bold text-white tabular-nums">
+                  <Clock className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  {formatCountdown(heroCountdownMs)}{' '}
+                  <span className="text-slate-300 font-medium text-[11.5px]">
+                    {fullSlot?.state === 'live' ? 'remaining' : 'until open'}
+                  </span>
+                </span>
+              )}
             </div>
           </div>
-        ) : (
-          <div className="mt-4">
-            <ServiceHub
-              title="Choose a Question"
-              subtitle={`${LIVE_TEST_FAQS.length} common questions about live tests.`}
-              ariaLabel="Live test questions"
-              groups={[{
-                label: 'Questions',
-                tiles: LIVE_TEST_FAQS.map((faq) => ({
-                  icon: HelpCircle,
-                  tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                  title: faq.q,
-                  desc: 'Tap to read the answer',
-                  onClick: () => setNestedFaq(faq),
-                })),
-              }]}
-            />
-          </div>
-        )}
-        <p className="mt-4 text-[12.5px] text-[#68707A]">
-          RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or
-          the Railway Recruitment Boards. Live ranks are calculated only from real recorded attempts on
-          this platform.
-        </p>
+
+          {/* Option 5 Right Reward Box */}
+          {rewardsCfg.active && (
+            <div className="lg:w-[330px] shrink-0 rounded-2xl bg-white/10 border border-white/15 p-4 backdrop-blur-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#FDBA74]">
+                  <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                  Live Reward Pool
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-[#4ADE80] text-[10px] font-black uppercase">
+                  {formatLeaderboardPeriodLabel(rewardsCfg.activePeriod)}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[14px] font-extrabold text-white leading-snug">
+                {rewardsCfg.headline}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-200">
+                {rewardsCfg.tiers.slice(0, 3).map((t) => (
+                  <span key={t.rankLabel} className="px-2 py-1 rounded-lg bg-[#11151E] border border-white/10">
+                    {t.rankLabel}: <strong className="text-[#4ADE80]">{t.walletInr > 0 ? `₹${t.walletInr}` : 'Pass Pro'}</strong>
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSection('leaderboard')}
+                className="mt-3 text-[12px] font-bold text-[#FB923C] hover:underline cursor-pointer inline-flex items-center gap-1"
+              >
+                Check Standings &amp; Flexible 1-Year Ranks →
+              </button>
+            </div>
+          )}
+        </div>
       </section>
+
+      {/* 2. Option 5 4-Tab Workspace Navigation Bar */}
+      <nav
+        aria-label="Live tests workspace tabs"
+        className="flex flex-wrap items-center gap-2 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-1.5 shadow-xs"
+      >
+        {WORKSPACE_TABS.map((t) => {
+          const Icon = t.icon;
+          const active = section === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => setSection(t.id)}
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-[13px] font-extrabold inline-flex items-center gap-2 cursor-pointer transition ${
+                active
+                  ? 'bg-[#EA580C] text-white shadow-xs'
+                  : 'text-[#475569] dark:text-[#94A3B8] hover:bg-[#FAF9F6] dark:hover:bg-[#1C2230] hover:text-[#111827] dark:hover:text-white'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* TAB 1: LIVE ARENA (Today Full + Subject + Inline Leaderboard + Schedule Preview) */}
+      {section === 'today' && (
+        <div className="space-y-5">
+          {!schedule ? (
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-6 text-[13.5px] text-[#64748B] dark:text-[#94A3B8]" role="status">
+              Loading today&rsquo;s All-India live schedule &amp; leaderboard…
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Left 60% Bento Column: Today's Active Live Tests + Challenge + 3-Day Preview */}
+              <div className="lg:col-span-7 space-y-4">
+                {schedule.today.full && (
+                  <LiveTestCard
+                    slot={schedule.today.full}
+                    nowMs={nowMs}
+                    onStartMock={onStartMock}
+                    onViewLeaderboard={() => setSection('leaderboard')}
+                    loadingTestId={loadingTestId}
+                    rewardPill={rewardPillText}
+                  />
+                )}
+
+                {schedule.today.subject && (
+                  <LiveTestCard
+                    slot={schedule.today.subject}
+                    nowMs={nowMs}
+                    onStartMock={onStartMock}
+                    onViewLeaderboard={() => setSection('leaderboard')}
+                    loadingTestId={loadingTestId}
+                  />
+                )}
+
+                {/* Challenge Friends + Upcoming 3-Day Snapshot */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">
+                        <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                        Group Competition
+                      </span>
+                      <h3 className="mt-1.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                        Challenge Friends Group Test
+                      </h3>
+                      <p className="mt-1 text-[12.5px] text-[#64748B] dark:text-[#94A3B8]">
+                        Create a shared exam room link &amp; compare instant group ranks.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab?.('group-test')}
+                      className="mt-3 min-h-[38px] px-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C] text-[12.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer inline-flex items-center justify-between"
+                    >
+                      <span>Create / Join Group Room</span>
+                      <ChevronRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#16A34A]">
+                        <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
+                        Next 3 Days
+                      </span>
+                      <h3 className="mt-1.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                        Upcoming Live Tests
+                      </h3>
+                      <p className="mt-1 text-[12.5px] text-[#64748B] dark:text-[#94A3B8]">
+                        {schedule.upcoming.slice(0, 2).map((u) => `${u.exam?.label || 'RRB'} (${formatLiveDate(u.dateKey).split(',')[0]})`).join(' · ')}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSection('upcoming')}
+                      className="mt-3 min-h-[38px] px-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C] text-[12.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer inline-flex items-center justify-between"
+                    >
+                      <span>View 3-Day Schedule &amp; Notify</span>
+                      <ChevronRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right 40% Bento Column: Interactive Flexible Leaderboard Dock */}
+              <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+                <LeaderboardCard
+                  limit={7}
+                  onOpenLeaderboard={() => setSection('leaderboard')}
+                  initialPeriod={rewardsCfg.activePeriod}
+                />
+
+                <TelegramCta
+                  compact
+                  placement="live-tests"
+                  title="Never miss a 9 AM live test or prize announcement"
+                  subtitle="Daily reminders & instant rank PDFs on our official Telegram."
+                />
+              </div>
+            </div>
+          )}
+        </div>
       )}
-    </div>
+
+      {/* TAB 2: FULL ALL-INDIA LEADERBOARD & FILTERABLE STANDINGS */}
+      {section === 'leaderboard' && (
+        <LeaderboardView
+          embedded
+          user={user}
+          profile={profile}
+          attemptSummaries={attemptSummaries}
+          onOpenAuth={onOpenAuth}
+          onNavigateTab={onNavigateTab}
+        />
+      )}
+
+      {/* TAB 3: UPCOMING 3-DAY SCHEDULE + YESTERDAY RESULTS */}
+      {section === 'upcoming' && (
+        <div className="space-y-6">
+          {!schedule ? (
+            <p className="text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">Loading schedule…</p>
+          ) : (
+            <>
+              <section className="space-y-3">
+                <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                  Next 3 Days Live Exam Calendar (09:00 AM – 09:00 PM IST)
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {schedule.upcoming.map((day) => (
+                    <React.Fragment key={day.dateKey}>
+                      {day.full && (
+                        <LiveTestCard
+                          slot={day.full}
+                          nowMs={nowMs}
+                          onStartMock={onStartMock}
+                          loadingTestId={loadingTestId}
+                          compact
+                          showDate
+                          rewardPill={rewardPillText}
+                        />
+                      )}
+                      {day.subject && (
+                        <LiveTestCard
+                          slot={day.subject}
+                          nowMs={nowMs}
+                          onStartMock={onStartMock}
+                          loadingTestId={loadingTestId}
+                          compact
+                          showDate
+                        />
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </section>
+
+              {schedule.yesterday && (schedule.yesterday.full || schedule.yesterday.subject) && (
+                <section className="space-y-3 pt-2">
+                  <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                    Yesterday&rsquo;s Closed Live Tests (View Toppers &amp; Practice)
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {schedule.yesterday.full && (
+                      <LiveTestCard
+                        slot={schedule.yesterday.full}
+                        nowMs={nowMs}
+                        onStartMock={onStartMock}
+                        onViewLeaderboard={() => setSection('leaderboard')}
+                        loadingTestId={loadingTestId}
+                        compact
+                        showDate
+                      />
+                    )}
+                    {schedule.yesterday.subject && (
+                      <LiveTestCard
+                        slot={schedule.yesterday.subject}
+                        nowMs={nowMs}
+                        onStartMock={onStartMock}
+                        onViewLeaderboard={() => setSection('leaderboard')}
+                        loadingTestId={loadingTestId}
+                        compact
+                        showDate
+                      />
+                    )}
+                  </div>
+                </section>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* TAB 4: PRIZE & WALLET RULES + LIVE FAQ */}
+      {section === 'rules' && (
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {rewardsCfg.tiers.map((t, i) => (
+              <div key={t.rankLabel} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 shadow-xs">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
+                  {i === 0 ? <Crown className="w-3.5 h-3.5" /> : <Wallet className="w-3.5 h-3.5" />}
+                  {t.rankLabel}
+                </span>
+                <p className="mt-2 text-lg font-black text-[#111827] dark:text-[#F8FAFC]">{t.bonusLabel}</p>
+                <p className="mt-1 text-[12.5px] text-[#64748B] dark:text-[#94A3B8]">
+                  Active Cycle: {formatLeaderboardPeriodLabel(rewardsCfg.activePeriod)} (Admin flexible across Daily / Weekly / Monthly / 1-Year).
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 space-y-3 shadow-xs">
+              <h2 className="flex items-center gap-2 text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                <ShieldCheck className="w-5 h-5 text-[#16A34A]" aria-hidden="true" />
+                How Live Tests &amp; Wallet Prizes Work
+              </h2>
+              <ol className="space-y-2.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">1. Daily 09:00–21:00 IST:</strong> Fresh RRB NTPC, ALP, Group D &amp; Technician full CBT + sectional tests open free for every student.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">2. Fair Ranking:</strong> Ranks are ordered strictly by normalized score %, accuracy %, and honest attempts — anti-cheat verification checks every winning account.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">3. Instant Wallet Credit:</strong> Top rankers in the active cycle (Daily / Weekly / Monthly / 1-Year) receive ₹50 / ₹100+ RailwayPrep Wallet balance + Pass Pro directly in their account.</li>
+              </ol>
+            </div>
+
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 space-y-2.5 shadow-xs">
+              <h2 className="flex items-center gap-2 text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                <HelpCircle className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                Quick FAQ
+              </h2>
+              {[
+                ['Are live tests free without Pass Pro?', 'Yes — both Daily Live Full Mock and Daily Subject Live Tests are 100% free with bilingual TCS CBT mode.'],
+                ['How can I use Wallet Balance (₹50 / ₹100)?', 'Wallet balance automatically applies toward Pass Pro annual unlocks & special test packs inside Checkout.'],
+                ['Can I attempt yesterday’s missed live test?', 'Yes — any closed live paper stays playable as a free Practice Test right from the 3-Day Schedule tab.'],
+              ].map(([q, a]) => (
+                <div key={q} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                  <p className="text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{q}</p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Persistent Cross-Promotion Row: 2,700+ Mock Series & Digialm Answer Key Checker */}
+      {onNavigateTab && (
+        <section aria-label="Promote CBT Mocks and Answer Key Checker" className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+          <button
+            type="button"
+            onClick={() => onNavigateTab('mock-tests')}
+            className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
+          >
+            <div>
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Core Strength</span>
+              <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                Explore 2,700+ CBT Mock Tests &amp; PYQ Shifts
+              </div>
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                RRB ALP, NTPC Grad/UG, Group D, Technician &amp; JE chapter/full series.
+              </p>
+            </div>
+            <Layers className="w-6 h-6 text-[#EA580C] shrink-0" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('cutoff-predictor')}
+            className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#16A34A] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
+          >
+            <div>
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#16A34A]">Instant Rank Tool</span>
+              <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                Check Digialm Answer Key Score &amp; Cutoff
+              </div>
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                Paste your official RRB response URL for normalized shift rank in 5 seconds.
+              </p>
+            </div>
+            <FileCheck2 className="w-6 h-6 text-[#16A34A] shrink-0" aria-hidden="true" />
+          </button>
+        </section>
+      )}
     </div>
   );
 }

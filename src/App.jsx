@@ -2235,6 +2235,10 @@ export default function App() {
               onStartMock={handleStartMock}
               onNavigateTab={handleNavigateFromFooter}
               loadingTestId={loadingTestId}
+              user={session?.user || null}
+              profile={profile}
+              attemptSummaries={attemptSummaries}
+              onOpenAuth={(msg) => openAuthPrompt(msg || '')}
             />
           )}
           {activeTab === 'group-test' && (
