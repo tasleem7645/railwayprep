@@ -898,11 +898,14 @@ export default function CBTMockTestModal({
         
         {/* LEFT: QUESTION WORKSPACE (Auto-expands to 100% when palette is collapsed) */}
         <main
-          className="flex-1 min-w-0 flex flex-col justify-between overflow-y-auto overscroll-contain p-3 pb-2 sm:p-5 bg-[#F5F8FC] text-[#1C2733] touch-pan-y"
+          className="flex-1 min-w-0 min-h-0 flex flex-col overflow-y-auto overscroll-contain p-3 pb-2 sm:p-5 bg-[#F5F8FC] text-[#1C2733] touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden">
+          {/* shrink-0 is essential: without it this flex item (overflow-x-hidden
+              makes its automatic minimum height zero) shrinks inside the scroll
+              container and clips options B-D on tall/visual questions. */}
+          <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden shrink-0">
             {/* SUBHEADER (Exact Testbook Screenshot 2: [1] | ⏱ 00:06  +1.0  -0.33  ⚠  Bookmark) */}
             <div className="flex flex-wrap items-start sm:items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs min-h-[92px] sm:min-h-[44px]">
               
@@ -987,12 +990,13 @@ export default function CBTMockTestModal({
               <QuestionContentRenderer
                 text={currentQ.question[currentQLang] || currentQ.question['en']}
                 image={getQuestionImage(currentQ, currentQLang)}
-                imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom' : undefined}
+                imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom · select your answer from the options below' : 'Question figure — tap to zoom · select your answer from the options below'}
 className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
               />
             </div>
 
             {/* 4 NUMBERED OPTIONS CARDS (Exact Testbook Screenshot 2: 1.  2.  3.  4. with clean border, NO radio bullets) */}
+            <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-[#5B6B7C]">Select your answer</p>
             <div className="space-y-3">
               {getOptionsList(currentQ, currentQLang).map((optText, optIdx) => {
                 const isSelected = answers[currentQ.id] === optIdx;
@@ -1071,13 +1075,17 @@ className="text-base sm:text-lg font-medium leading-relaxed text-[#102A43]"
           </div>
 
           {showSwipeHint && (
-            <div className="mt-3 w-full max-w-4xl mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] border border-[#E1E9F1] text-xs text-[#102A43]">
+            <div className="mt-3 w-full max-w-4xl mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] border border-[#E1E9F1] text-xs text-[#102A43] shrink-0">
               <span>Swipe left or right to move between questions.</span>
               <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0 min-h-[36px] px-1">
                 Got it
               </button>
             </div>
           )}
+
+          {/* Spacer keeps the action bar at the bottom on short questions
+              without justify-between (which clipped tall questions). */}
+          <div className="flex-1 min-h-0" aria-hidden="true" />
 
           {/* FIXED BOTTOM ACTION BAR (Exact Testbook Screenshot 2: Mark & Next | Clear | Save & Next) */}
           <footer data-no-swipe className="sticky bottom-0 z-20 mt-3 w-full max-w-4xl mx-auto px-2.5 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:px-3 bg-white border border-[#E1E9F1] rounded-[20px] shadow-[0_-4px_24px_rgba(16,42,67,0.10)] flex items-center justify-between gap-1.5 sm:gap-2 shrink-0">
