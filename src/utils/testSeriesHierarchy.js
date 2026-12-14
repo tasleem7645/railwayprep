@@ -165,7 +165,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2024',
         label: '2024 Exam Cycle (CEN 08/2024)',
         shortLabel: '2024 (CEN 08/24)',
-        subtitle: 'Nov 2025–Feb 2026 Level-1 Shifts · Full Papers, Sectionals & Chapter-wise Sets',
+        subtitle: 'Nov 2025–Feb 2026 · 101 Full Shifts + 404 Sectionals + 34 Chapter-wise Sets',
       },
     ],
   },

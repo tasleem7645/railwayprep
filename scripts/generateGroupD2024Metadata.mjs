@@ -19,9 +19,13 @@
  *
  * Only tests whose question file actually exists are emitted, so catalog
  * counts stay honest at every stage (empty array until data lands).
+ * Every shift also emits its 4 subject sectionals (Science 25 / Maths 25 /
+ * Reasoning 30 / GA 20, sliced from that shift's own file), so the full
+ * catalog is 101 full + 404 sectional + chapter-wise sets.
  * Access (enforced in src/utils/testAccess.js by exact groupDShiftNo):
- *   Set 1 full + its 4 sectionals = guest-free, Sets 2-3 = login-free,
- *   Sets 4-101 + all chapter-wise sets = Pass Pro.
+ *   Set 1 full + its 4 sectionals = guest-free, Sets 2-3 full + their
+ *   8 sectionals = login-free, Sets 4-101 (full + sectionals) + all
+ *   chapter-wise sets = Pass Pro.
  * No accessTier field is emitted (it would kill the login-free tier).
  */
 import fs from 'node:fs';
@@ -56,10 +60,10 @@ const SHIFT_TIMES = ['9:00 AM - 10:30 AM', '12:45 PM - 2:15 PM', '4:30 PM - 6:00
 const SECTIONS = ['General Science', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness & Current Affairs'];
 const SECTION_DISTRIBUTION = { 'General Science': 25, Mathematics: 25, 'General Intelligence & Reasoning': 30, 'General Awareness & Current Affairs': 20 };
 const SECTIONALS = [
-  { slug: 'science', section: 'General Science', label: 'General Science', labelHi: 'सामान्य विज्ञान', slice: [0, 25], minutes: 25, sub: '25 Qs • 25 Mins • Physics, Chemistry & Life Sciences' },
-  { slug: 'maths', section: 'Mathematics', label: 'Mathematics', labelHi: 'गणित', slice: [25, 50], minutes: 25, sub: '25 Qs • 25 Mins • Arithmetic, Algebra, Geometry, Mensuration & DI' },
-  { slug: 'reasoning', section: 'General Intelligence & Reasoning', label: 'Reasoning & Intelligence', labelHi: 'तार्किक एवं मानसिक क्षमता', slice: [50, 80], minutes: 30, sub: '30 Qs • 30 Mins • Syllogism, Series, Coding, Blood Relations & Puzzles' },
-  { slug: 'ga', section: 'General Awareness & Current Affairs', label: 'General Awareness & Current Affairs', labelHi: 'सामान्य ज्ञान एवं समसामयिकी', slice: [80, 100], minutes: 15, sub: '20 Qs • 15 Mins • Current Affairs, Sports, Awards & Indian Polity' },
+  { slug: 'science', section: 'General Science', label: 'General Science', short: 'Science', labelHi: 'सामान्य विज्ञान', slice: [0, 25], minutes: 25, sub: '25 Qs • 25 Mins • Physics, Chemistry & Life Sciences' },
+  { slug: 'maths', section: 'Mathematics', label: 'Mathematics', short: 'Maths', labelHi: 'गणित', slice: [25, 50], minutes: 25, sub: '25 Qs • 25 Mins • Arithmetic, Algebra, Geometry, Mensuration & DI' },
+  { slug: 'reasoning', section: 'General Intelligence & Reasoning', label: 'Reasoning & Intelligence', short: 'Reasoning', labelHi: 'तार्किक एवं मानसिक क्षमता', slice: [50, 80], minutes: 30, sub: '30 Qs • 30 Mins • Syllogism, Series, Coding, Blood Relations & Puzzles' },
+  { slug: 'ga', section: 'General Awareness & Current Affairs', label: 'General Awareness & Current Affairs', short: 'GA', labelHi: 'सामान्य ज्ञान एवं समसामयिकी', slice: [80, 100], minutes: 15, sub: '20 Qs • 15 Mins • Current Affairs, Sports, Awards & Indian Polity' },
 ];
 const SECTION_ALIASES = {
   'general science': 'General Science', science: 'General Science',
@@ -106,19 +110,31 @@ function fullEntry({ setNo, date, shiftInDay, time }) {
   };
 }
 
-function sectionalEntries(first) {
+function sectionalAccessBadge(setNo) {
+  if (setNo === 1) return 'FREE';
+  if (setNo === 2 || setNo === 3) return 'LOGIN FREE';
+  return 'PRO';
+}
+
+// One sectional per subject per shift, sliced from that shift's own file.
+// Ids keep the legacy s1 pattern for Set 1 (rrb-groupd-2024-s1-maths) and
+// extend it per set (rrb-groupd-2024-s37-maths); access is governed ONLY by
+// the exact groupDShiftNo in testAccess.js, never by id substrings, and
+// isFreeDemo is true only for Set 1.
+function sectionalEntries({ setNo, date, shiftInDay, time }) {
   return SECTIONALS.map((sec) => ({
-    id: `rrb-groupd-2024-s1-${sec.slug}`,
+    id: `rrb-groupd-2024-s${setNo}-${sec.slug}`,
     examYear: 'groupd-2024', examCycle: '2024', cen: 'CEN 08/2024',
-    stage: 'Level-1', category: 'sectional', groupDShiftNo: 1,
-    title: `RRB Group D 2024: ${sec.label} Sectional (${first.date} Shift 1)`,
-    titleHi: `आरआरबी ग्रुप डी 2024: ${sec.labelHi} अनुभागीय टेस्ट (${first.date} शिफ्ट 1)`,
+    stage: 'Level-1', category: 'sectional', groupDShiftNo: setNo,
+    title: `RRB Group D 2024: ${sec.label} Sectional — Set ${setNo} (${date} Shift ${shiftInDay})`,
+    titleHi: `आरआरबी ग्रुप डी 2024: ${sec.labelHi} अनुभागीय टेस्ट — सेट ${setNo} (${date} शिफ्ट ${shiftInDay})`,
     subTitle: sec.sub,
     exam: 'RRB Group D 2024 Level-1',
-    badge: `Sectional • ${sec.label} (FREE)`, badgeColor: 'emerald',
-    isFreeDemo: true,
-    shiftDate: first.date, shiftTime: first.time,
-    shiftName: `${first.date} Shift 1 (Set 1)`,
+    badge: `Sectional • ${sec.short} • Set ${setNo} (${sectionalAccessBadge(setNo)})`,
+    badgeColor: setNo === 1 ? 'emerald' : 'blue',
+    isFreeDemo: setNo === 1,
+    shiftDate: date, shiftTime: time,
+    shiftName: `${date} Shift ${shiftInDay} (Set ${setNo})`,
     durationMinutes: sec.minutes,
     totalQuestions: sec.slice[1] - sec.slice[0],
     maxMarks: sec.slice[1] - sec.slice[0],
@@ -126,7 +142,7 @@ function sectionalEntries(first) {
     sections: [sec.section],
     sectionDistribution: { [sec.section]: sec.slice[1] - sec.slice[0] },
     sectionSummary: `Pure ${sec.label} (${sec.slice[1] - sec.slice[0]} Official Questions)`,
-    questionSource: { file: './groupd/rrbGroupD2024_shift1.json', slice: sec.slice, reindex: sec.slice[0] !== 0 },
+    questionSource: { file: `./groupd/rrbGroupD2024_shift${setNo}.json`, slice: sec.slice, reindex: sec.slice[0] !== 0 },
   }));
 }
 
@@ -202,8 +218,16 @@ for (const set of sets) {
   if (questions.length !== 100) {
     throw new Error(`rrbGroupD2024_shift${set.setNo}.json: ${questions.length} questions, expected exactly 100`);
   }
+  // Sectionals slice fixed subject blocks; refuse to emit if a shift file
+  // is not ordered Science 1-25 / Maths 26-50 / Reasoning 51-80 / GA 81-100.
+  for (const sec of SECTIONALS) {
+    const block = questions.slice(sec.slice[0], sec.slice[1]);
+    if (block.length !== sec.slice[1] - sec.slice[0] || block.some((q) => q.section !== sec.section)) {
+      throw new Error(`rrbGroupD2024_shift${set.setNo}.json: ${sec.section} block Q${sec.slice[0] + 1}-${sec.slice[1]} is not uniformly "${sec.section}"`);
+    }
+  }
   entries.push(fullEntry(set));
-  if (set.setNo === 1) entries.push(...sectionalEntries(set));
+  entries.push(...sectionalEntries(set));
 }
 const chapters = chapterEntries();
 entries.push(...chapters);
@@ -218,11 +242,12 @@ const fullCount = entries.filter((e) => e.category === 'full-mock').length;
 const sectionalCount = entries.filter((e) => e.category === 'sectional').length;
 const header = `// GENERATED by scripts/generateGroupD2024Metadata.mjs — do not edit by hand.
 // RRB Group D 2024 (CEN 08/2024, held 27 Nov 2025 - 10 Feb 2026):
-// ${fullCount} full shifts + ${sectionalCount} Shift-1 sectionals + ${chapters.length} chapter-wise sets.
+// ${fullCount} full shifts + ${sectionalCount} sectionals (4 per shift) + ${chapters.length} chapter-wise sets.
 // Only tests whose question JSON exists on disk are emitted, so counts stay
 // honest. After dropping data files in, re-run:
 //   node scripts/generateGroupD2024Metadata.mjs
-// Access: Set 1 + sectionals guest-free, Sets 2-3 login-free, rest + chapters
+// Access: Set 1 full + sectionals guest-free, Sets 2-3 full + sectionals
+// login-free, Sets 4-101 full + sectionals + chapters
 // Pass Pro (exact groupDShiftNo in src/utils/testAccess.js; no accessTier).
 `;
 fs.writeFileSync(OUT_FILE, `${header}export const GROUP_D_2024_TESTS = ${JSON.stringify(entries, null, 2)};\n`);

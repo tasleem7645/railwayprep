@@ -2,7 +2,8 @@
 /**
  * Node checks for Group D 2024 site wiring (no browser needed):
  *  - hierarchy classification / selection normalization / track keys
- *  - access tiers (guest Shift 1, login Shifts 2-3, PRO rest + chapters)
+ *  - every-shift sectionals (4 per shift) + access tiers (guest Set 1
+ *    full+sectionals, login Sets 2-3 full+sectionals, PRO rest + chapters)
  *  - PYQ taxonomy year filters
  *  - metadata generator against a temp fixture (fake shift + chapter files)
  *  - regression: JE 2024/2025, ALP Part A/B 2024, Group D 2025 classification
@@ -48,7 +49,7 @@ fs.writeFileSync(path.join(gdDir, 'chapters2024/ga-awards-and-sports.json'),
 execFileSync('node', [path.join(ROOT, 'scripts/generateGroupD2024Metadata.mjs'), '--root', tmp, '--no-counts'], { stdio: 'pipe' });
 const { GROUP_D_2024_TESTS } = await import(pathToFileURL(path.join(tmp, 'src/data/groupD2024TestsData.js')).href);
 
-eq(GROUP_D_2024_TESTS.length, 5 + 4 + 2, 'fixture: 5 full + 4 sectional + 2 chapter');
+eq(GROUP_D_2024_TESTS.length, 5 + 20 + 2, 'fixture: 5 full + 20 sectional (4/shift) + 2 chapter');
 const byId = Object.fromEntries(GROUP_D_2024_TESTS.map((t) => [t.id, t]));
 eq(byId['rrb-groupd-2024-shift1'].title, 'RRB Group D 2024: 27 Nov 2025 (Shift 1)');
 eq(byId['rrb-groupd-2024-shift101'].title, 'RRB Group D 2024: 10 Feb 2026 (Shift 3)');
@@ -70,11 +71,32 @@ eq(classifyCatalogTest(byId['rrb-groupd-2024-chapter-maths-time-and-work']).sect
 // --- Access tiers ---
 eq(isGuestDemoTest(byId['rrb-groupd-2024-shift1']), true, 'set1 guest');
 eq(isGuestDemoTest(byId['rrb-groupd-2024-s1-science']), true, 'set1 sectional guest');
-for (const id of ['rrb-groupd-2024-shift2', 'rrb-groupd-2024-shift3']) {
+// Every fixture shift has all 4 sectionals, sliced from its own file.
+for (const n of [1, 2, 3, 10, 101]) {
+  for (const [slug, count] of [['science', 25], ['maths', 25], ['reasoning', 30], ['ga', 20]]) {
+    const t = byId[`rrb-groupd-2024-s${n}-${slug}`];
+    ok(t, `sectional s${n}-${slug} exists`);
+    eq([t.groupDShiftNo, t.totalQuestions, t.questionSource.file],
+      [n, count, `./groupd/rrbGroupD2024_shift${n}.json`], `s${n}-${slug} wiring`);
+    eq(t.isFreeDemo, n === 1, `s${n}-${slug} isFreeDemo only set 1`);
+    eq(classifyCatalogTest(t).sectionKey, slug, `s${n}-${slug} sectionKey`);
+  }
+}
+eq(byId['rrb-groupd-2024-s1-maths'].badge, 'Sectional • Maths • Set 1 (FREE)');
+eq(byId['rrb-groupd-2024-s2-maths'].badge, 'Sectional • Maths • Set 2 (LOGIN FREE)');
+eq(byId['rrb-groupd-2024-s3-ga'].badge, 'Sectional • GA • Set 3 (LOGIN FREE)');
+eq(byId['rrb-groupd-2024-s10-reasoning'].badge, 'Sectional • Reasoning • Set 10 (PRO)');
+ok(byId['rrb-groupd-2024-s101-science'].title.includes('Set 101') && byId['rrb-groupd-2024-s101-science'].title.includes('10 Feb 2026 Shift 3'), 's101 title findable');
+ok(byId['rrb-groupd-2024-s101-science'].titleHi.includes('सेट 101'), 's101 Hindi title');
+// Fixture access counts: guest 1 full + 4 sec, login 2 full + 8 sec, PRO rest.
+eq(GROUP_D_2024_TESTS.filter(isGuestDemoTest).length, 5, 'fixture guest = 5');
+eq(GROUP_D_2024_TESTS.filter(isLoginFreeTest).length, 10, 'fixture login = 10');
+eq(GROUP_D_2024_TESTS.filter((t) => !isGuestDemoTest(t) && !isLoginFreeTest(t)).length, 12, 'fixture PRO = 12');
+for (const id of ['rrb-groupd-2024-shift2', 'rrb-groupd-2024-shift3', 'rrb-groupd-2024-s2-science', 'rrb-groupd-2024-s3-ga']) {
   eq(isGuestDemoTest(byId[id]), false, `${id} not guest`);
   eq(isLoginFreeTest(byId[id]), true, `${id} login-free`);
 }
-for (const id of ['rrb-groupd-2024-shift10', 'rrb-groupd-2024-shift101',
+for (const id of ['rrb-groupd-2024-shift10', 'rrb-groupd-2024-shift101', 'rrb-groupd-2024-s10-maths', 'rrb-groupd-2024-s101-ga',
   'rrb-groupd-2024-chapter-maths-time-and-work', 'rrb-groupd-2024-chapter-ga-awards-and-sports']) {
   eq(isGuestDemoTest(byId[id]), false, `${id} not guest (shift1-substring trap)`);
   eq(isLoginFreeTest(byId[id]), false, `${id} not login-free -> PRO`);
@@ -123,12 +145,39 @@ ok(ALP2024_CBT2_PART_B_TESTS.every((t) => { const m = classifyCatalogTest(t); re
 // --- Honest dynamic counts ---
 const stats = getExamCatalogStats(buildAnnotatedCatalog([...GROUP_D_TESTS, ...GROUP_D_2024_TESTS]));
 eq(stats.groupd.byYear['2025'], { total: 52, full: 48, sectional: 4, chapter: 0 });
-eq(stats.groupd.byYear['2024'], { total: 11, full: 5, sectional: 4, chapter: 2 });
-eq(stats.groupd.total, 63);
+eq(stats.groupd.byYear['2024'], { total: 27, full: 5, sectional: 20, chapter: 2 });
+eq(stats.groupd.total, 79);
 
-// --- Real generated metadata (empty until data lands) ---
+// --- Real generated metadata: 101 full + 404 sectional + 34 chapter ---
 const real = await imp('src/data/groupD2024TestsData.js');
-ok(Array.isArray(real.GROUP_D_2024_TESTS), 'real GROUP_D_2024_TESTS is an array (empty fallback)');
+const realTests = real.GROUP_D_2024_TESTS;
+eq(realTests.length, 539, 'real total 539');
+eq(realTests.filter((t) => t.category === 'full-mock').length, 101, 'real full 101');
+eq(realTests.filter((t) => t.category === 'chapter-wise').length, 34, 'real chapter 34');
+const realSectionals = realTests.filter((t) => t.category === 'sectional');
+eq(realSectionals.length, 404, 'real sectionals 404');
+eq(new Set(realTests.map((t) => t.id)).size, realTests.length, 'no duplicate ids');
+for (const [slug, count] of [['science', 25], ['maths', 25], ['reasoning', 30], ['ga', 20]]) {
+  const sub = realSectionals.filter((t) => classifyCatalogTest(t).sectionKey === slug);
+  eq(sub.length, 101, `real ${slug} sectionals 101`);
+  ok(sub.every((t) => t.totalQuestions === count && t.maxMarks === count), `real ${slug} ${count} Qs each`);
+  eq(sub.map((t) => t.groupDShiftNo), Array.from({ length: 101 }, (_, i) => i + 1), `real ${slug} sets 1..101 in order`);
+}
+eq(realTests.filter(isGuestDemoTest).length, 5, 'real guest = 1 full + 4 sectional');
+eq(realTests.filter(isLoginFreeTest).length, 10, 'real login = 2 full + 8 sectional');
+eq(realTests.filter((t) => !isGuestDemoTest(t) && !isLoginFreeTest(t)).length, 524, 'real PRO = 98 full + 392 sectional + 34 chapter');
+ok(realSectionals.every((t) => t.isFreeDemo === (t.groupDShiftNo === 1)), 'real isFreeDemo only set 1 sectionals');
+// Slice spot-check: sets 1/37/101 sectionals match their shift JSON blocks.
+for (const n of [1, 37, 101]) {
+  const qs = JSON.parse(fs.readFileSync(path.join(ROOT, `src/data/groupd/rrbGroupD2024_shift${n}.json`), 'utf8'));
+  for (const t of realSectionals.filter((x) => x.groupDShiftNo === n)) {
+    const [a, b] = t.questionSource.slice;
+    const block = qs.slice(a, b);
+    eq(block.length, t.totalQuestions, `${t.id} slice length`);
+    ok(block.every((q) => q.section === t.sections[0]), `${t.id} slice section block`);
+    ok(block.every((q) => Number.isInteger(q.correctIndex) && Number.isInteger(q.correctIndexHi)), `${t.id} EN/HI correctIndex present`);
+  }
+}
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`groupd2024 wiring: all ${checks} checks passed`);
