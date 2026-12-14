@@ -70,11 +70,11 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
   // title, one line with the real count, badge); clicking a tile opens
   // exactly that item, and the back bar returns to the previous level.
   const itemGroup = (item) =>
-    item.route === 'free-pdfs' ? { label: 'Formula & Shortcut Sheets', icon: FileDown, tint: 'bg-[#FFE3D3] text-[#C24E0A]' }
-    : item.route.startsWith('guides/') ? { label: 'Guides', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' }
-    : item.route === 'tools/railway-flashcards' ? { label: 'Flashcards', icon: Layers, tint: 'bg-[#ECFDF5] text-[#1E7A46]' }
-    : item.route === 'current-affairs' ? { label: 'Current Affairs', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' }
-    : { label: 'Chapter Notes', icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]' };
+    item.route === 'free-pdfs' ? { label: 'Formula & Shortcut Sheets', icon: FileDown, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]' }
+    : item.route.startsWith('guides/') ? { label: 'Guides', icon: Sparkles, tint: 'bg-[#F3EEFC] dark:bg-purple-500/20 text-[#5B3FA8] dark:text-purple-300' }
+    : item.route === 'tools/railway-flashcards' ? { label: 'Flashcards', icon: Layers, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]' }
+    : item.route === 'current-affairs' ? { label: 'Current Affairs', icon: Zap, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]' }
+    : { label: 'Chapter Notes', icon: BookOpen, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]' };
   const notesGroups = () => {
     const groups = new Map();
     cat.items.forEach((item) => {
@@ -106,12 +106,41 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         <span className="text-[var(--rp-text)] font-semibold">{cat.name} Notes</span>
       </nav>
 
-      <header className="max-w-3xl">
-        <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#102A43] leading-tight">
-          {cat.name} Notes for Railway Exams
-        </h1>
-        <p className="text-[15px] text-[var(--rp-text-muted)] mt-2">{cat.nameHi} · {cat.count} study items</p>
-        <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-3">{cat.blurb}</p>
+      <header className="rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-5 sm:p-7 text-white shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="max-w-3xl space-y-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+              {cat.nameHi} · {cat.count} Study Items
+            </span>
+            <h1 className="font-display text-2xl sm:text-[32px] font-extrabold text-white leading-tight">
+              {cat.name} Notes for Railway Exams
+            </h1>
+            <p className="text-xs sm:text-sm leading-relaxed text-white/75">{cat.blurb}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={(e) => nav(e, 'free-pdfs')}
+              className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
+            >
+              Free Formula PDFs →
+            </button>
+            <button
+              type="button"
+              onClick={(e) => nav(e, 'mock-tests')}
+              className="min-h-[40px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
+            >
+              2,700+ CBT Mocks
+            </button>
+            <button
+              type="button"
+              onClick={(e) => nav(e, 'tools/rrb-answer-key-calculator')}
+              className="min-h-[40px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
+            >
+              Answer Key Rank
+            </button>
+          </div>
+        </div>
       </header>
 
       <div className="empty:hidden">
@@ -133,23 +162,23 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
             {
               label: 'Study',
               tiles: [
-                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Notes & Guides', desc: `${cat.count} study items for ${cat.name}`, badge: 'Free', progress: subjectProgress, onClick: () => openSection('notes') },
-                { icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: `Practise ${cat.name} PYQs`, desc: 'Previous-year questions by topic and exam', onClick: () => openSection('pyqs') },
+                { icon: BookOpen, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', title: 'Notes & Guides', desc: `${cat.count} study items for ${cat.name}`, badge: 'Free', progress: subjectProgress, onClick: () => openSection('notes') },
+                { icon: Target, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: `Practise ${cat.name} PYQs`, desc: 'Previous-year questions by topic and exam', onClick: () => openSection('pyqs') },
               ],
             },
             {
               label: 'More Practice',
               tiles: [
-                { icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Free Mock Tests', desc: 'Full CBT-pattern railway mock tests', onClick: (e) => nav(e, 'mock-tests') },
-                { icon: FileDown, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Free Formula PDFs', desc: 'Printable formula and revision sheets', onClick: (e) => nav(e, 'free-pdfs') },
-                { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Daily Quiz', desc: 'Today’s free bilingual railway quiz', onClick: (e) => nav(e, 'daily-quiz') },
-                { icon: Layers, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Other Subject Notes', desc: 'Maths, Science, Reasoning and GK notes', onClick: () => openSection('others') },
+                { icon: ClipboardList, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Free Mock Tests', desc: 'Full CBT-pattern railway mock tests', onClick: (e) => nav(e, 'mock-tests') },
+                { icon: FileDown, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', title: 'Free Formula PDFs', desc: 'Printable formula and revision sheets', onClick: (e) => nav(e, 'free-pdfs') },
+                { icon: Zap, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Answer Key Rank Checker', desc: 'Check Digialm score & shift rank free', onClick: (e) => nav(e, 'tools/rrb-answer-key-calculator') },
+                { icon: Layers, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', title: 'Other Subject Notes', desc: 'Maths, Science, Reasoning and GK notes', onClick: () => openSection('others') },
               ],
             },
             {
               label: 'Help',
               tiles: [
-                { icon: HelpCircle, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Frequently Asked Questions', desc: `Common questions about ${cat.name} notes`, onClick: () => openSection('faq') },
+                { icon: HelpCircle, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Frequently Asked Questions', desc: `Common questions about ${cat.name} notes`, onClick: () => openSection('faq') },
               ],
             },
           ]}
@@ -199,7 +228,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
             label: 'Subjects',
             tiles: others.map((c) => ({
               icon: Layers,
-              tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+              tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]',
               title: `${c.name} Notes`,
               desc: `${c.count} study items \u2022 ${c.nameHi}`,
               badge: 'Free',
@@ -228,9 +257,9 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
       )}
 
       {section === 'faq' && openFaq !== null && (
-        <section className={`p-4 sm:p-6 ${SEO_CARD}`} aria-label="Answer">
-          <h2 className="text-[19px] font-extrabold text-[#102A43]">{faqs[openFaq].q}</h2>
-          <p className="text-[15px] text-[var(--rp-text-muted)] mt-2 leading-relaxed">{faqs[openFaq].a}</p>
+        <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-6" aria-label="Answer">
+          <h2 className="text-[19px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{faqs[openFaq].q}</h2>
+          <p className="text-[15px] text-[#5B6570] dark:text-[#94A3B8] mt-2 leading-relaxed">{faqs[openFaq].a}</p>
         </section>
       )}
       </div>
