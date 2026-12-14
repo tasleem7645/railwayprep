@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <g stroke="#102A43" stroke-width="4" fill="none" stroke-linecap="round">
+    <!-- A: two facing arcs -->
+    <path d="M40 90 H110"/><path d="M230 90 H300"/>
+    <path d="M125 55 A38 38 0 0 1 125 125"/>
+    <path d="M215 55 A38 38 0 0 0 215 125"/>
+    <!-- B: wire crossing with semicircular hop -->
+    <path d="M380 90 H455"/><path d="M455 90 A25 25 0 0 1 505 90"/><path d="M505 90 H600"/>
+    <path d="M480 35 V145"/>
+    <!-- C: junction dot -->
+    <path d="M40 270 H300"/><path d="M170 215 V325"/>
+    <!-- D: coil -->
+    <path d="M380 270 H430"/>
+    <path d="M430 270 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0 a16 16 0 0 1 32 0"/>
+    <path d="M558 270 H600"/>
+  </g>
+  <circle cx="170" cy="270" r="9" fill="#102A43"/>
+  <g font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#102A43">
+    <text x="30" y="40">A</text>
+    <text x="370" y="40">B</text>
+    <text x="30" y="220">C</text>
+    <text x="370" y="220">D</text>
+  </g>
+</svg>
