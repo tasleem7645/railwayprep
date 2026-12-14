@@ -1,0 +1,431 @@
+[
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 1,
+  "heldOn": "02 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Ijk ranked 89th from the bottom and 19th from the top in his class. How many students are there in his class?",
+   "hi": "Ijk अपनी कक्षा में नीचे से 89वें और ऊपर से 19वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "107",
+    "99",
+    "121",
+    "111"
+   ],
+   "hi": [
+    "107",
+    "99",
+    "121",
+    "111"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '107' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '107' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "E, A, R, T and H each have different age. Only four people are younger than R. There are only two people who are aged between T and A. H is younger than E but elder than",
+   "hi": "E, A, R, T और H प्रत्येक की आयु अलग-अलग है। R से केवल चार व्यक्ति छोटे हैं। केवल दो व्यक्ति हैं जिनकी आयु T और A के बीच है। H, E से छोटा है लेकिन A से बड़ाा है। कितने व्यक्ति E से बड़ेे हैं?"
+  },
+  "options": {
+   "en": [
+    "How many people are elder than E? A. Two",
+    "Three",
+    "One",
+    "Four"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "एक",
+    "चार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, 'How many people are elder than E? A. Two' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "N, D, L, M, O, B and T have different heights. D is shorter than only two people. There are only three people who have heights between D and B. There are only two people who are taller than O but shorter than N. Only M is taller than N. T is taller than L. Who is the second shortest?",
+   "hi": "N, D, L, M, O, B और T की लंबाई अलग-अलग है। D की लंबाई, केवल दो व्यक्तियों की लंबाई से कम है। D और B की लंबाई के बीच केवल तीन व्यक्तियों की लंबाई है। केवल दो व्यक्तियों की लंबाई O की लंबाई से अधिक है लेकिन N की लंबाई से कम है। केवल M की लंबाई, N की लंबाई से अधिक है। T की लंबाई, L की लंबाई से अधिक है। दूसरा सबसे कम लंबाई वाला कौन है?"
+  },
+  "options": {
+   "en": [
+    "T",
+    "L",
+    "N",
+    "M"
+   ],
+   "hi": [
+    "T",
+    "L",
+    "N",
+    "M"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, 'L' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः 'L' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 8,
+  "heldOn": "09 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "G, L, O, F and S each has a different age. Only S is elder than G. Only two people is aged between G and O. F is younger than L. Who is the third youngest?",
+   "hi": "G, L, O, F और S में से प्रत्येक की आयु अलग-अलग है। केवल S की आयु, G की आयु से अधिक है। G और O की आयु के बीच केवल दो व्यक्तियों की आयु है। F की आयु, L की आयु से कम है। तीसरा सबसे कम आयु वाला कौन है?"
+  },
+  "options": {
+   "en": [
+    "O",
+    "F",
+    "L",
+    "G"
+   ],
+   "hi": [
+    "O",
+    "F",
+    "L",
+    "G"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, 'L' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः 'L' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 8,
+  "heldOn": "09 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "UVW ranked 21st from the top and 64th from the bottom in his class. How many students are there in his class?",
+   "hi": "UVW अपनी कक्षा में ऊपर से 21वें और नीचे से 64वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "88",
+    "78",
+    "81",
+    "84"
+   ],
+   "hi": [
+    "88",
+    "78",
+    "81",
+    "84"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '84' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '84' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 8,
+  "heldOn": "09 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Navin ranked 19th from the bottom and 18th from the top in his class. How many students are there in his class?",
+   "hi": "नवीन अपनी कक्षा में नीचे से 19वें और ऊपर से 18वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "36",
+    "33",
+    "35"
+   ],
+   "hi": [
+    "34",
+    "36",
+    "33",
+    "35"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '36' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '36' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 9,
+  "heldOn": "09 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "TUV ranked 16th from the top and 19th from the bottom in his class. How many students are there in his class?",
+   "hi": "TUV अपनी कक्षा में ऊपर से 16वें और नीचे से 19वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "23",
+    "43",
+    "32",
+    "34"
+   ],
+   "hi": [
+    "23",
+    "43",
+    "32",
+    "34"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '34' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '34' सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Karan ranked 34th from the top and 38th from the bottom in his class. How many students are there in his class?",
+   "hi": "करण अपनी कक्षा में ऊपर से 34वें और नीचे से 38वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "73",
+    "70",
+    "72",
+    "71"
+   ],
+   "hi": [
+    "73",
+    "70",
+    "72",
+    "71"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '71' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '71' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Shekhar ranked 24th from the top and 21st from the bottom in his class. How many students are there in his class?",
+   "hi": "शेखर अपनी कक्षा में ऊपर से 24वें और नीचे से 21वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "41",
+    "43",
+    "42",
+    "44"
+   ],
+   "hi": [
+    "41",
+    "43",
+    "42",
+    "44"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '44' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '44' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "G, H, I, J, K and L each have different heights. Only two people are taller than K. Only J is taller than G. Only I is shorter than L. Who is the fourth tallest?",
+   "hi": "G, H, I, J, K और L प्रत्येक की ऊँचाई अलग-अलग है। केवल दो व्यक्ति K से लंबे हैं। केवल J, G से लंबा है। केवल I, L से छोटा है। चौथा सबसे लंबा व्यक्ति कौन है?"
+  },
+  "options": {
+   "en": [
+    "H",
+    "K",
+    "L",
+    "G"
+   ],
+   "hi": [
+    "H",
+    "K",
+    "L",
+    "G"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, 'H' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः 'H' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Raj ranked 29th from the top and 37th from the bottom in his class. How many students are there in his class?",
+   "hi": "राज अपनी कक्षा में ऊपर से 29वें और नीचे से 37वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "66",
+    "67",
+    "65",
+    "64"
+   ],
+   "hi": [
+    "66",
+    "67",
+    "65",
+    "64"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '65' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '65' सही है।"
+  }
+ }
+]

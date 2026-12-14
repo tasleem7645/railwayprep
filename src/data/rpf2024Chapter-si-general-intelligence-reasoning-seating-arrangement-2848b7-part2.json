@@ -1,0 +1,548 @@
+[
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 12,
+  "heldOn": "12 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Y, X, D, E, U, G and P have different ages. X is younger than U. Only Y is elder than G. Only one person is aged between X and G. D is elder than E but younger than P. Who is the third youngest?",
+   "hi": "Y, X, D, E, U, G और P की आयु अलग-अलग है। X की आयु, U की आयु से कम है। केवल Y की आयु, G की आयु से अधिक है। X और G की आयु के बीच केवल एक व्यक्ति की आयु है। D की आयु, E की आयु से अधिक है लेकिन P की आयु से कम है। तीसरा सबसे कम आयु वाला कौन है?"
+  },
+  "options": {
+   "en": [
+    "D",
+    "U",
+    "P",
+    "G"
+   ],
+   "hi": [
+    "D",
+    "U",
+    "P",
+    "G"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'P' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'P' सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 12,
+  "heldOn": "12 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven boxes O, P, Q, R, S, T and D are kept one over the other but not necessarily in the same order. Only three boxes are kept above T. Only one box is kept between O and T. Only three boxes are kept between O and D. D is kept at some place above T. P is kept immediately below D. S is kept at one of the places above R. Q is not kept immediately above or below O. How many boxes are kept between Q and R?",
+   "hi": "सात डिब्बों O, P, Q, R, S, T और D को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि ये डिब्बे इसी क्रम में रखे गए हों। डिब्‍बे T के ऊपर केवल तीन डिब्बों को रखा गया है। डिब्‍बे O और T के बीच केवल एक डिब्बे को रखा गया है। डिब्बों O और D के बीच केवल तीन डिब्बों को रखा गया है। डिब्‍बे D को डिब्‍बे T के ऊपर किसी स्थान पर रखा गया है। डिब्‍बे P को डिब्‍बे D के ठीक नीचे रखा गया है। डिब्‍बे S को डिब्‍बे R के ऊपर किसी स्थान पर रखा गया है। डिब्‍बे Q को डिब्‍बे O के ठीक ऊपर या नीचे नहीं रखा गया है। डिब्बों Q और R के बीच कितने डिब्बों को रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "Five",
+    "One",
+    "Three",
+    "Four"
+   ],
+   "hi": [
+    "पांच",
+    "एक",
+    "तीन",
+    "चार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Five' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'पांच' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven boxes U, V, W, X, P, Q and R are kept one over the other but not necessarily in the same order. Only two boxes are kept below X. Only one box is kept above Q. Only one box is kept between Q and U. V is kept immediately above P. R is kept at some place below W. How many boxes are kept between W and V?",
+   "hi": "सात डिब्बों U, V, W, X, P, Q और R को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि ये डिब्बे इसी क्रम में हों। डिब्बा X के नीचे केवल दो डिब्बों को रखा गया है। डिब्बा Q के ऊपर केवल एक डिब्बे को रखा गया है। डिब्बों Q और U के बीच केवल एक डिब्बे को रखा गया है। डिब्बा V को डिब्बा P के ठीक ऊपर रखा गया है। डिब्बा R को डिब्बा W के नीचे किसी स्थान पर रखा गया है। डिब्बों W और V के बीच कितने डिब्बों को रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Four' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'चार' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven people, D, E, F, G, H, I and T, are sitting around a circular table facing the centre of the table. Only two people sit between T and D when counted from the right of T. Only three people sit between H and F when counted from the right of F. D sits to the immediate right of F. I sits to the immediate left of G. Who sits second to the right of E?",
+   "hi": "सात व्यक्ति, D, E, F, G, H, I और T, एक गोल मेज के परितः मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। T के दाईं ओर से गिनने पर T और D के बीच केवल दो व्यक्ति बैठे हैं। F के दाईं ओर से गिनने पर H और F के बीच केवल तीन व्यक्ति बैठे हैं। D, F के ठीक दाईं ओर पड़ोस में बैठा है। I, G के ठीक बाईं ओर पड़ोस में बैठा है। E के दाईं ओर दूसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "I",
+    "D",
+    "T",
+    "G"
+   ],
+   "hi": [
+    "I",
+    "D",
+    "T",
+    "G"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'D' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'D' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "A, B, C, D, E, F and G are sitting around a circular table facing the centre. A sits third to the left of E. B sits second to the left of F. Only E sits between D and B. C is not an immediate neighbour of A. How many people sit between D and F, when counted from the left of F?",
+   "hi": "A, B, C, D, E, F और G एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। A, E के बाईं ओर तीसरे स्थान पर बैठा है। B, F के बाईं ओर दूसरे स्थान पर बैठा है। D और B के बीच में केवल E बैठा है। C, A का निकटतम पड़ोोसी नहीं है। F के बाईं ओर से गणना करने पर, D और F के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '3' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven boxes U, V, W, X, P, Q and R are kept one over the other but not necessarily in the same order. Only three boxes are kept below V. Only two boxes are kept between V and U. Only P is kept above X. R is kept at some place below Q and at some place above W. Which box is kept at the second position from the bottom?",
+   "hi": "सात डिब्बों U, V, W, X, P, Q और R को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि ये डिब्बे इसी क्रम में हों। डिब्बा V के नीचे केवल तीन डिब्बों को रखा गया है। डिब्बों V और U के बीच केवल दो डिब्बों को रखा गया है। डिब्बा X के ऊपर केवल डिब्बा P को रखा गया है। डिब्बा R को डिब्बा Q के नीचे किसी स्थान पर रखा गया है और डिब्बा W के ऊपर किसी स्थान पर रखा गया है। नीचे से दूसरे स्थान पर किस डिब्बे को रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "W",
+    "R",
+    "U",
+    "V"
+   ],
+   "hi": [
+    "W",
+    "R",
+    "U",
+    "V"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'W' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'W' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Six people, named W, X, Y, Z, T and U, each are of different ages. The age of X is 40. The age of T is two times the age of Z. The age of W is two times the age of U. The age of Z is one-fifth the age of W. The age of X is two times the age of T. If the age of U is one-third the age of Y, what is the age of Y?",
+   "hi": "छह व्यक्ति, जिनके नाम W, X, Y, Z, T और U हैं, प्रत्येक अलग-अलग आयु के हैं। X की आयु 40 है। T की आयु, Z की आयु की दोगुनी है। W की आयु, U की आयु की दोगुनी है। Z की आयु, W की आयु का पांचवां भाग (one-fifth) है। X की आयु, T की आयु की दोगुनी है। यदि U की आयु, Y की आयु की एक-तिहाई है, तो Y की आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "85",
+    "76",
+    "52",
+    "75"
+   ],
+   "hi": [
+    "85",
+    "76",
+    "52",
+    "75"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '75' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '75' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 13,
+  "heldOn": "13 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. D lives on a floor which is a prime number. The product of floors on which D and A live is 8. E lives immediately above B. The sum of floors on which A and C lives is 7. How many people live between D and E?",
+   "hi": "A, B, C, D, E और F एक ही भवन के छह अलग-अलग तलों पर रहते हैं। भवन में सबसे नीचे वाले तल का क्रमांक 1 है, उसके ऊपर वाले तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपर वाले तल का क्रमांक 6 है। D एक अभाज्य क्रमांक वाले तल पर रहता है। जिन तलों पर D और A रहते हैं, उन तलों के क्रमांकों का गुणनफल 8 है। E, B के तल के ठीक ऊपर वाले तल पर रहता है। जिन तलों पर A और C रहते हैं, उन तलों के क्रमांकों का योगफल 7 है। D और E के तलों के बीच के तलों पर कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '4' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven boxes, E, F, G, H, I, J and W, are kept one over the other but not necessarily in the same order. Only one box is kept above J. Only three boxes are kept between E and J. I is kept at one of the positions below E. Only W is kept between J and F. H is kept at one of the positions above J. How many boxes are kept between I and H?",
+   "hi": "सात डिब्बों E, F, G, H, I, J और W को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि ये डिब्बे इसी क्रम में रखे गए हों। डिब्बे J के ऊपर केवल एक डिब्बे को रखा गया है। डिब्बों E और J के बीच केवल तीन डिब्बो को रखा गया है। डिब्बे I को डिब्बे E के नीचे किसी एक स्थान पर रखा गया है। डिब्बों J और F के बीच केवल डिब्बे W को रखा गया है। डिब्बे H को डिब्बे J के ऊपर किसी एक स्थान पर रखा गया है। डिब्बों I और H के बीच कितने डिब्बों को रखा गया है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "One",
+    "Five"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "एक",
+    "पांच"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Five' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'पांच' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "Seven people, A, B, C, D, E, F and G, are sitting in a row, facing north. Only C sits to the left of A. Only four people sit between C and F. Only E sits between B and G, and B is not an immediate neighbour of F. How many people sit between A and F?",
+   "hi": "सात व्यक्ति, A, B, C, D, E, F और G, उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। A के बायीं ओर केवल C बैठा है। C और F के बीच केवल चार व्यक्ति बैठे हैं। B और G के बीच केवल E बैठा है तथा B, F का निकटतम पड़ोोसी नहीं है। A और F के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '3' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 14,
+  "heldOn": "13 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "I, J, K, L, P, Q and R are sitting around a square table facing the centre of the table. Only three people sit to the left of K. Only R sits to the right of Q. Only three people sit between Q and L. P sits at some place to the left of I but at some place to the right of J. How many people sit between J and I?",
+   "hi": "I, J, K, L, P, Q और R, एक वगाकार मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। K के बाएं केवल तीन व्यक्ति बैठे हैं। Q के दाए केवल R बैठा है। Q और L के बीच केवल तीन व्यक्ति बैठे हैं। P, I के बाए किसी स्थान पर लेकिन J के दाएं किसी स्थान पर बैठा है। J और I के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "चार",
+    "तीन",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Three' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "P, Q, R, S, T, U and W are sitting around a circular table facing the centre of the table. R sits to the immediate right of Q. Only three people sit between R and U, when counted from the left of R. Only three people sit between Q and T. W sits to the immediate right of S. How many people sit between R and S, when counted from the left of S?",
+   "hi": "P, Q, R, S, T, U और W एक गोल मेज के परित: मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। R, Q के ठीक दाईं ओर बैठा है। R के बाईं ओर से गिने जाने पर R और U के बीच केवल तीन व्यक्ति बैठे हैं। Q और T के बीच केवल तीन व्यक्ति बैठे हैं। W, S के ठीक दाईं ओर बैठा है। S के बाई ओर से गिने जाने पर R और S के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Three' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "96 people are standing in a row facing north. Yoon is 71st from the right end, while Fang is 36th from the left end. How many people are there between Yoon and Fang?",
+   "hi": "96 व्यक्ति उत्तर दिशा की ओर अभिमुख होकर एक पंक्ति में खड़ेे हैं। यून दाएं छोर से 71वें स्थान पर है, जबकि फैंग बाएं छोर से 36वें स्थान पर है। यून और फैंग के बीच कितने व्यक्ति खड़ेे हैं?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "6",
+    "8",
+    "9"
+   ],
+   "hi": [
+    "7",
+    "6",
+    "8",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '9' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "P, Q, R, S, U, V and W are sitting around a circular table facing the centre of the table. Only two people sit between P and S when counted from the right of P. Only two people sit between S and R. Only three people sit between P and Q. U sits to the immediate left of W. Who sits third to the left of V?",
+   "hi": "P, Q, R, S, U, V और W, एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। P के दाएं से गिनती करने पर P और S के बीच केवल दो व्यक्ति बैठे हैं। S और R के बीच केवल दो व्यक्ति बैठे हैं। P और Q के बीच केवल तीन व्यक्ति बैठे हैं। U, W के ठीक बाएं पड़ोस में बैठा है। V के बाएं से तीसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "P",
+    "W",
+    "Q",
+    "U"
+   ],
+   "hi": [
+    "P",
+    "W",
+    "Q",
+    "U"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'W' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'W' सही है।"
+  }
+ }
+]

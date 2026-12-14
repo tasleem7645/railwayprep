@@ -1,0 +1,314 @@
+[
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 3,
+  "heldOn": "02 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. R has an exam on Wednesday. Exactly 3 people have an exam between R and U. V has an exam immediately after S and Q has an exam immediately before S. Only 3 people have an exam between P and S. Who has an exam on Monday?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन है। R की परीक्षा बुधवार को है। R और U के बीच ठीक 3 व्यक्तियों की परीक्षा है। V की परीक्षा S के ठीक बाद है और Q की परीक्षा S से ठीक पहले है। P और S के बीच केवल 3 व्यक्तियों की परीक्षा है। सोमवार को किसकी परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "Q",
+    "U",
+    "V",
+    "P"
+   ],
+   "hi": [
+    "Q",
+    "U",
+    "V",
+    "P"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'P' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'P' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V, has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. R has an exam on Thursday. Exactly 4 people have their exam between U and Q, neither of whom has an exam on Sunday. P has an exam immediately before S. V does not have an exam on Friday. U does not have an exam after S. How many people have an exam after Q?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन है। R की परीक्षा गुरुवार को है। U और Q के बीच ठीक 4 व्यक्तियों की परीक्षा है, जिनमें से किसी की भी परीक्षा रविवार को नहीं है। P की परीक्षा S से ठीक पहले है। V की परीक्षा शुक्रवार को नहीं है। U की परीक्षा S के बाद नहीं है। Q के बाद कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, '1' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः '1' सही है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 5,
+  "heldOn": "03 Dec 2024",
+  "shift": "12:30 PM - 2:00 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of A, B, C, D, P, Q and R has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. No one has exam before D. Only three people have exam between D and Q. Only one person has exam between Q and R. B has exam on Wednesday. A has exam on one of the days after C but on one of the days before P. On which day of the week does A have exam?",
+   "hi": "A, B, C, D, P, Q और R में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। D की परीक्षा से पहले किसी की भी परीक्षा नहीं है। D और Q की परीक्षाओं के बीच केवल तीन व्यक्तियों की परीक्षा है। Q और R की परीक्षाओं के बीच केवल एक व्यक्ति की परीक्षा है। B की परीक्षा बुधवार को है। A की परीक्षा, C की परीक्षा के बाद, लेकिन P की परीक्षा से पहले किसी एक दिन है। A की परीक्षा सप्ताह के किस दिन है?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Monday",
+    "Saturday",
+    "Thursday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "सोमवार",
+    "शनिवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'Thursday' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'गुरुवार' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 7,
+  "heldOn": "09 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. S has an exam on Friday. Only 2 people have an exam between S and R. Q has an exam immediately before T and U has an exam immediately after V. Only 2 people have an exam between P and T. How many people have an exam before T?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन है। S की शुक्रवार को परीक्षा है। S और R के बीच केवल 2 व्यक्तियों की परीक्षा है। Q की परीक्षा T से ठीक पहले है और U की परीक्षा V के ठीक बाद है। P और T के बीच केवल 2 व्यक्तियों की परीक्षा है। T से पहले कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, '3' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 7,
+  "heldOn": "09 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of A, B, C, D, P, Q and R has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only two people have exam before R. Only one person has exam after A. Only three people have exam between R and Q. Only one person has exam between C and D. P has exam immediately before C. Who among the following has exam on Friday?",
+   "hi": "A, B, C, D, P, Q और R में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। R की परीक्षा से पहले केवल दो व्यक्तियों की परीक्षा है। A की परीक्षा के बाद केवल एक व्यक्ति की परीक्षा है। R और Q की परीक्षाओं के बीच केवल तीन व्यक्तियो की परीक्षा है। C और D की परीक्षाओं के बीच केवल एक व्यक्ति की परीक्षा है। P की परीक्षा, C की परीक्षा से ठीक पहले है। निम्नलिखित में से किसकी परीक्षा शुक्रवार को है?"
+  },
+  "options": {
+   "en": [
+    "A",
+    "P",
+    "Q",
+    "B"
+   ],
+   "hi": [
+    "A",
+    "P",
+    "Q",
+    "B"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'B' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'B' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 9,
+  "heldOn": "09 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only two people have exam between R and V. U has an exam on Tuesday. P has an exam on the day immediately before V and immediately after U. S has an exam on Monday. T has an exam on the day before R and the day after Q. Q has an exam on Friday. Who amongst the following has exam on Wednesday?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। R और V की परीक्षाओं के बीच केवल दो व्यक्तियों की परीक्षा है। U की परीक्षा मंगलवार को है। P की परीक्षा, V की परीक्षा से ठीक पहले वाले दिन है और U की परीक्षा के ठीक बाद वाले दिन है। S की परीक्षा सोमवार को है। T की परीक्षा, R की परीक्षा से पहले वाले दिन है और Q की परीक्षा के बाद वाले दिन है। Q की परीक्षा शुक्रवार को है। निम्नलिखित में से किसकी परीक्षा बुधवार को है?"
+  },
+  "options": {
+   "en": [
+    "R",
+    "P",
+    "T",
+    "V"
+   ],
+   "hi": [
+    "R",
+    "P",
+    "T",
+    "V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'P' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'P' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 10,
+  "heldOn": "12 Dec 2024",
+  "shift": "9:00 AM - 10:30 AM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only two people have exam between S and V. U has an exam on Monday. Only P has an exam between U and S. V has an exam on the day immediately before T and the day immediately after R. Q has an exam on the day immediately before R. Who amongst the following has an exam on Saturday?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। S और V की परीक्षाओं के बीच केवल दो व्यक्तियों की परीक्षा है। U की परीक्षा सोमवार को है। U और S की परीक्षाओं के बीच केवल P की परीक्षा है। V की परीक्षा, T की परीक्षा से ठीक पहले, और R की परीक्षा के ठीक बाद वाले दिन है। Q की परीक्षा, R की परीक्षा से ठीक पहले वाले दिन है। निम्नलिखित में से किसकी परीक्षा शनिवार को है?"
+  },
+  "options": {
+   "en": [
+    "T",
+    "V",
+    "P",
+    "R"
+   ],
+   "hi": [
+    "T",
+    "V",
+    "P",
+    "R"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'V' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'V' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only one person has exam between P and T. S has an exam on Tuesday. P has an exam on the day immediately before Q. V has an exam on the day immediately before U and immediately after R. T has an exam on Monday. How many people have exams after R?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। P और T की परीक्षाओं के बीच केवल एक व्यक्ति की परीक्षा है। S की परीक्षा मंगलवार को है। P की परीक्षा, Q की परीक्षा से ठीक पहले वाले दिन है। V की परीक्षा, U की परीक्षा से ठीक पहले वाले दिन है और R की परीक्षा के ठीक बाद वाले दिन है। T की परीक्षा सोमवार को है। R की परीक्षा के बाद कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "एक भी नहीं",
+    "तीन",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'Two' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'दो' सही है।"
+  }
+ }
+]

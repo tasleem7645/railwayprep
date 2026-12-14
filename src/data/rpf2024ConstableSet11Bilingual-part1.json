@@ -1,0 +1,2045 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "A bus travelling at 80 km/h completes a journey in 14 hours. At what speed will it have to cover the same distance in 20 hours?",
+   "hi": "80 km/h की चाल से चलने वाली एक बस, 14 घंटे में एक यात्रा पूरी करती है। 20 घंटे में समान दूरी तय करने के लिए, बस को किस चाल से यात्रा करनी होगी?"
+  },
+  "options": {
+   "en": [
+    "53 km/h",
+    "56 km/h",
+    "48 km/h",
+    "51 km/h"
+   ],
+   "hi": [
+    "53 km/h",
+    "56 km/h",
+    "48 km/h",
+    "51 km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Arithmetic",
+   "en": "Correct answer: 56 km/h. Key concept: Time, Speed and Distance. Answer key verified.",
+   "hi": "सही उत्तर: 56 km/h। मुख्य अवधारणा: Time, Speed and Distance। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "The difference between a number increased by 17% and the same number decreased by 18% is 28. Find the number.",
+   "hi": "एक संख्या में 17% की वृद्धि से प्राप्त संख्या तथा उसी संख्या में 18% की कमी से प्राप्त संख्या के बीच 28 का अंतर है। संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.8",
+    "4.76",
+    "80",
+    "476"
+   ],
+   "hi": [
+    "0.8",
+    "4.76",
+    "80",
+    "476"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: 80. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: 80। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The average of first 110 even numbers is",
+   "hi": "प्रथम 110 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "112",
+    "110.5",
+    "111",
+    "111.5"
+   ],
+   "hi": [
+    "112",
+    "110.5",
+    "111",
+    "111.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Arithmetic",
+   "en": "Correct answer: 111. Key concept: Average, Ages and Statistics. Answer key verified.",
+   "hi": "सही उत्तर: 111। मुख्य अवधारणा: Average, Ages and Statistics। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "An amount of ₹351 is divided among three persons in the ratio of 4 : 11 : 3. The difference between the largest and the smallest shares (in ₹) in the distribution is:",
+   "hi": "₹351 की राशि को तीन व्यक्तियों के बीच 4 : 11 : 3 के अनुपात में वितरित किया जाता है। वितरण में सबसे बड़े और सबसे छोटे हिस्से के बीच का अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "240",
+    "228",
+    "156",
+    "124"
+   ],
+   "hi": [
+    "240",
+    "228",
+    "156",
+    "124"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Ratio and Proportion • Arithmetic",
+   "en": "Correct answer: 156. Key concept: Ratio and Proportion. Answer key verified.",
+   "hi": "सही उत्तर: 156। मुख्य अवधारणा: Ratio and Proportion। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 46% and its height is increased by 270%, then what is the percentage increase (closest integer) in its volume?",
+   "hi": "यदि एक लम्ब वृत्तीय बेलन के आधार की त्रिज्या 46% कम कर दी जाती है तथा इसकी ऊंचाई 270% बढ़ा दी जाती है, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक तक) क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "8%",
+    "19%",
+    "28%",
+    "22%"
+   ],
+   "hi": [
+    "8%",
+    "19%",
+    "28%",
+    "22%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: 8%. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: 8%। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If 18 , 36 , 14 , and y are in proportion, then the value of y is:",
+   "hi": "यदि 18, 36, 14 और y समानुपात में हैं, तो y का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19",
+    "28",
+    "36",
+    "34"
+   ],
+   "hi": [
+    "19",
+    "28",
+    "36",
+    "34"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Ratio and Proportion • Arithmetic",
+   "en": "Correct answer: 28. Key concept: Ratio and Proportion. Answer key verified.",
+   "hi": "सही उत्तर: 28। मुख्य अवधारणा: Ratio and Proportion। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "A bank gives 12% per annum interest on an account. If the interest is compounded half-yearly, then _______ of the principal would have been earned more in a year as interest on the account.",
+   "hi": "एक बैंक एक खाते पर 12% वार्षिक ब्याज देता है। यदि ब्याज अध-वार्षिक रूप से चक्रवृद्धि्धि किया जाता है, तो खाते पर एक वर्ष में ब्याज के रूप म मूलधन का _______ अधिक अर्जित होगा।"
+  },
+  "options": {
+   "en": [
+    "0.36%",
+    "3.6%",
+    "0.18%",
+    "1.8%"
+   ],
+   "hi": [
+    "0.36%",
+    "3.6%",
+    "0.18%",
+    "1.8%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Simple and Compound Interest • Arithmetic",
+   "en": "Correct answer: 0.36%. Key concept: Simple and Compound Interest. Answer key verified.",
+   "hi": "सही उत्तर: 0.36%। मुख्य अवधारणा: Simple and Compound Interest। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A person sold 20 dining tables for ₹5,39,000; thereby gaining the cost price of five dining tables. Find the cost price of each dining table.",
+   "hi": "एक व्यक्ति ने 20 डाइनिंग टेबल ₹5,39,000 में बेचीं; जिससे उसे पाँच डाइनिंग टेबल के क्रय मूल्य के बराबर लाभ प्राप्त हुआ। प्रत्येक डाइनिंग टेबल का क्रय मूल्य ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹26,950",
+    "₹25,000",
+    "₹21,560",
+    "₹27,855"
+   ],
+   "hi": [
+    "₹26,950",
+    "₹25,000",
+    "₹21,560",
+    "₹27,855"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: ₹21,560. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: ₹21,560। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "question": {
+   "en": "Two inlet pipes A and B can fill a cistern in 30 minutes and 36 minutes, respectively. Initially, only A is opened for 10 minutes. After 10 minutes, A is closed and B is opened. In how much time (in minutes) will the inlet pipe B fill the remaining part of the cistern?",
+   "hi": "दो इनलेट पाइप A और B, एक टंकी को क्रमशः 30 मिनट और 36 मिनट में भर सकते हैं। प्रारंभ में, केवल A को 10 मिनट के लिए खोला जाता है। 10 मिनट के बाद, A को बंद कर दिया जाता है और B को खोल दिया जाता है। इनलेट पाइप B टंकी के शेष भाग को कितने समय (मिनट में) में भरेगा?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "24",
+    "22",
+    "26"
+   ],
+   "hi": [
+    "20",
+    "24",
+    "22",
+    "26"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time and Work • Arithmetic",
+   "en": "Correct answer: 24. Key concept: Time and Work. Answer key verified.",
+   "hi": "सही उत्तर: 24। मुख्य अवधारणा: Time and Work। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 300 m in 50 sec in the first lap. He covers the second lap of the same length in 150 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले चक्कर में 300 m की दूरी 50 सेकंड में तय करता है। वह समान लंबाई का दूसरा चक्कर 150 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "11",
+    "12",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "11",
+    "12",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Arithmetic",
+   "en": "Correct answer: 3. Key concept: Time, Speed and Distance. Answer key verified.",
+   "hi": "सही उत्तर: 3। मुख्य अवधारणा: Time, Speed and Distance। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A shopkeeper marks up an item by 25% above its cost price. If the cost price of the item is ₹500, what is the marked price (in ₹)?",
+   "hi": "एक दुकानदार किसी वस्तु पर उसके क्रय मूल्य से 25% अधिक मूल्य अंकित करता है। यदि वस्तु का क्रय मूल्य ₹500 है, तो अंकित मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "625",
+    "655",
+    "512.5",
+    "650"
+   ],
+   "hi": [
+    "625",
+    "655",
+    "512.5",
+    "650"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: 625. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: 625। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "A sum, when invested at 10% simple interest per annum, amounts to ₹2400 after 2 years. What is the simple interest (in ₹) on the same sum at the same rate of interest in 2 years?",
+   "hi": "10% वार्षिक साधारण ब्याज पर निवेश करने पर, एक राशि 2 वर्ष बाद ₹2400 हो जाती है। समान राशि पर समान ब्याज दर से 2 वर्ष का साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "400",
+    "800",
+    "1600"
+   ],
+   "hi": [
+    "200",
+    "400",
+    "800",
+    "1600"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Simple and Compound Interest • Arithmetic",
+   "en": "Correct answer: 400. Key concept: Simple and Compound Interest. Answer key verified.",
+   "hi": "सही उत्तर: 400। मुख्य अवधारणा: Simple and Compound Interest। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "In a class the average marks obtained in a science test by a group of 12 students is 70, by another group of 15 students is 85 and that by another group of 18 students is 90. Find the average marks of all the students.",
+   "hi": "एक कक्षा में 12 विद्यार्थियोंं के एक समूह द्वारा विज्ञान की परीक्षा में प्राप्त औसत अंक 70 है, 15 विद्यार्थियोंं के एक अन्य समूह द्वारा प्राप्त औसत अंक 85 है और 18 विद्यार्थियोंं के एक अन्य समूह द्वारा प्राप्त औसत अंक 90 है। सभी विद्यार्थियोंं के औसत अंक ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "86",
+    "83",
+    "84.5",
+    "82.5"
+   ],
+   "hi": [
+    "86",
+    "83",
+    "84.5",
+    "82.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Arithmetic",
+   "en": "Correct answer: 83. Key concept: Average, Ages and Statistics. Answer key verified.",
+   "hi": "सही उत्तर: 83। मुख्य अवधारणा: Average, Ages and Statistics। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "A 280 m long train overtakes a man moving at a speed of 5 km/h (in same direction) in 42 seconds. How much time (in seconds) will it take this train to completely cross another 500 m long train, moving in the opposite direction at a speed of 43 km/h?",
+   "hi": "280 m लंबी एक ट्रेेन, 5 km/h की चाल से चल रहे (समान दिशा में) एक व्यक्ति को 42 सेकंड में पार करती है। यह ट्रेेन 43 km/h की चाल से विपरीत दिशा में आ रही एक अन्य 500 m लंबी ट्रेेन को पूरी तरह से पार करने में कितना समय (सेकंड में) लेगी?"
+  },
+  "options": {
+   "en": [
+    "38",
+    "52",
+    "34",
+    "39"
+   ],
+   "hi": [
+    "38",
+    "52",
+    "34",
+    "39"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Arithmetic",
+   "en": "Correct answer: 39. Key concept: Time, Speed and Distance. Answer key verified.",
+   "hi": "सही उत्तर: 39। मुख्य अवधारणा: Time, Speed and Distance। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "Find the compound interest on an amount of ₹24,000 after three years, when compounded annually at the rate of 15% per annum.",
+   "hi": "ब्याज 15% वार्षिक दर से वार्षिक रूप से संयोजित किए जाने पर ₹24,000 की राशि पर तीन वर्ष बाद चक्रवृद्धि्धि ब्याज ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹11,901",
+    "₹12,501",
+    "₹12,905",
+    "₹11,250"
+   ],
+   "hi": [
+    "₹11,901",
+    "₹12,501",
+    "₹12,905",
+    "₹11,250"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Simple and Compound Interest • Arithmetic",
+   "en": "Correct answer: ₹12,501. Key concept: Simple and Compound Interest. Answer key verified.",
+   "hi": "सही उत्तर: ₹12,501। मुख्य अवधारणा: Simple and Compound Interest। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "What is the greatest number which, when it divides 2987, 3755 and 4331, leaves a remainder of 11 in each case?",
+   "hi": "वह सबसे बड़ी संख्या ज्ञात कीजिए जिससे 2987, 3755 और 4331 को विभाजित करने पर प्रत्येक स्थिति में शेषफल 11 प्राप्त हो?"
+  },
+  "options": {
+   "en": [
+    "96",
+    "94",
+    "90",
+    "92"
+   ],
+   "hi": [
+    "96",
+    "94",
+    "90",
+    "92"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 96. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 96। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of K for which the five-digit number 68K52 is divisible by 13.",
+   "hi": "पाँच अंकों वाली संख्या 68K52 में K का वह मान ज्ञात कीजिए, जिसके बाद वह संख्या 13 से विभाज्य हो जाएगी।"
+  },
+  "options": {
+   "en": [
+    "9",
+    "3",
+    "8",
+    "5"
+   ],
+   "hi": [
+    "9",
+    "3",
+    "8",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "A person can complete a journey in 9 hours. He covers the first one-third part of the journey at the rate of 35 km/h and the remaining distance at the rate of 28 km/h. What is the total distance (in km) of his journey?",
+   "hi": "एक व्यक्ति एक यात्रा 9 घंटे में पूरी कर सकता है। वह यात्रा का पहला एक- तिहाई भाग 35 km/h की चाल से और शेष दूरी 28 km/h की चाल से तय करता है। उसकी यात्रा की कुल दूरी (km में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "277",
+    "275",
+    "270",
+    "268"
+   ],
+   "hi": [
+    "277",
+    "275",
+    "270",
+    "268"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Arithmetic",
+   "en": "Correct answer: 270. Key concept: Time, Speed and Distance. Answer key verified.",
+   "hi": "सही उत्तर: 270। मुख्य अवधारणा: Time, Speed and Distance। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The average weight of 7 persons increases by 3 kg when a new person comes in place of one of them weighing 56 kg. What might be the weight of the new person?",
+   "hi": "7 व्यक्तियों का औसत वजन 3 kg बढ़ जाता है जब उनमें से 56 kg वजन वाले एक व्यक्ति के स्थान पर एक नया व्यक्ति आता है। नए व्यक्ति का वजन कितना हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "66 kg",
+    "71 kg",
+    "59 kg",
+    "77 kg"
+   ],
+   "hi": [
+    "66 kg",
+    "71 kg",
+    "59 kg",
+    "77 kg"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Arithmetic",
+   "en": "Correct answer: 77 kg. Key concept: Average, Ages and Statistics. Answer key verified.",
+   "hi": "सही उत्तर: 77 kg। मुख्य अवधारणा: Average, Ages and Statistics। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "question": {
+   "en": "Vijay can do a piece of work in 4 hours. Ajay can do it in 28 hours. With the assistance of Amit, they completed the work in 3 hours. In how many hours can Amit alone do it?",
+   "hi": "विजय किसी कार्य को 4 घंटे में कर सकता है। अजय उस कार्य को 28 घंटे में कर सकता है। अमित की सहायता से उन्होंने 3 घंटे में कार्य पूरा कर लिया। अमित अकेले उस कार्य को कितने घंटे में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "21",
+    "20",
+    "22",
+    "23"
+   ],
+   "hi": [
+    "21",
+    "20",
+    "22",
+    "23"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time and Work • Arithmetic",
+   "en": "Correct answer: 21. Key concept: Time and Work. Answer key verified.",
+   "hi": "सही उत्तर: 21। मुख्य अवधारणा: Time and Work। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A number when increased by 40 %', gives 3500. The number is:",
+   "hi": "एक संख्या में 40 % की वृद्धि करने पर 3500 प्राप्त होता है। वह संख्या ________है।"
+  },
+  "options": {
+   "en": [
+    "5000",
+    "2500",
+    "1250",
+    "7500"
+   ],
+   "hi": [
+    "5000",
+    "2500",
+    "1250",
+    "7500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: 2500. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: 2500। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Four chimes ring simultaneously at 5:30 a.m. After that, they ring at the intervals of 15 seconds, 20 seconds, 25 seconds and 30 seconds, respectively. How many times will these chimes ring together till 8:15 a.m., including at 5:30 a.m.?",
+   "hi": "चार घंटियाँ 5:30 a.m. पर एक साथ बजती हैं। उसके बाद, वे क्रमशः 15 सेकंड, 20 सेकंड, 25 सेकंड और 30 सेकंड के अंतराल पर बजती हैं। 5:30 a.m. सहित 8:15 a.m. तक ये घंटियाँ कितनी बार एक साथ बजेंगी?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "32",
+    "33",
+    "31"
+   ],
+   "hi": [
+    "34",
+    "32",
+    "33",
+    "31"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 34. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 34। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The sum of five numbers is 655. The average of the first two numbers is 77 and the third number is 134. Find the average of the remaining two numbers?",
+   "hi": "पाँच संख्याओं का योगफल 655 है। पहली दो संख्याओं का औसत 77 है और तीसरी संख्या 134 है। शेष दो संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "212",
+    "183.5",
+    "211",
+    "184.5"
+   ],
+   "hi": [
+    "212",
+    "183.5",
+    "211",
+    "184.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Arithmetic",
+   "en": "Correct answer: 183.5. Key concept: Average, Ages and Statistics. Answer key verified.",
+   "hi": "सही उत्तर: 183.5। मुख्य अवधारणा: Average, Ages and Statistics। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 2 × {17 - 3 × (9 -5)}",
+   "hi": "हल कीजिए: 2 × {17 - 3 × (9 -5)}"
+  },
+  "options": {
+   "en": [
+    "10",
+    "7",
+    "14",
+    "9"
+   ],
+   "hi": [
+    "10",
+    "7",
+    "14",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 10. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 10। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The sum of 8 numbers is 864. Find their average.",
+   "hi": "8 संख्याओं का योगफल 864 है। उनका औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "107",
+    "108",
+    "109",
+    "106"
+   ],
+   "hi": [
+    "107",
+    "108",
+    "109",
+    "106"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Arithmetic",
+   "en": "Correct answer: 108. Key concept: Average, Ages and Statistics. Answer key verified.",
+   "hi": "सही उत्तर: 108। मुख्य अवधारणा: Average, Ages and Statistics। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "The radius of the base of a solid cone is 21 cm and its height is 9 cm. What is the volume of the cone?",
+   "hi": "एक ठोस शंकु के आधार की त्रिज्या 21 cm है और इसकी ऊंचाई 9 cm है। शंकु का आयतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4158 cm³",
+    "5940 cm³",
+    "1386 cm³",
+    "1980 cm³"
+   ],
+   "hi": [
+    "4158 cm³",
+    "5940 cm³",
+    "1386 cm³",
+    "1980 cm³"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geometry and Mensuration • Arithmetic",
+   "en": "Correct answer: 4158 cm³. Key concept: Geometry and Mensuration. Answer key verified.",
+   "hi": "सही उत्तर: 4158 cm³। मुख्य अवधारणा: Geometry and Mensuration। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "What is the difference in the amounts between two schemes of discount, the first one being a discount of 20%, and the second one, 2 successive discounts of 15% and 5%, both given on shopping of ₹5,050?",
+   "hi": "₹5,050 की खरीदारी पर दो प्रकार की स्कीम उपलब्ध हैं, जहां पहली स्कीम में 20% की छूट दी जाती है, तथा दूसरी स्कीम में 15% और 5% की 2 क्रमिक छूट दी जाती हैं, दोनोंं स्कीमों की राशियों का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹97.225",
+    "₹37.875",
+    "₹1,010",
+    "₹975.75"
+   ],
+   "hi": [
+    "₹97.225",
+    "₹37.875",
+    "₹1,010",
+    "₹975.75"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: ₹37.875. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: ₹37.875। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A person bought a watch for ₹800 and sold it for ₹600. What is the loss percentage?",
+   "hi": "किसी व्यक्ति ने एक घड़ीी ₹800 में खरीदी और ₹600 में बेच दी। व्यक्ति का हानि प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "20%",
+    "25%",
+    "30%",
+    "10%"
+   ],
+   "hi": [
+    "20%",
+    "25%",
+    "30%",
+    "10%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: 25%. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: 25%। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "After a 20% hike, the cost of a dining cloth is ₹1,740. What was the original price of the cloth?",
+   "hi": "20% बढ़ोोतरी के बाद, डाइनिंग कपड़े की कीमत ₹1,740 है। कपड़ेे की मूल कीमत क्या थी?"
+  },
+  "options": {
+   "en": [
+    "₹1,530",
+    "₹1,500",
+    "₹1,410",
+    "₹1,450"
+   ],
+   "hi": [
+    "₹1,530",
+    "₹1,500",
+    "₹1,410",
+    "₹1,450"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Arithmetic",
+   "en": "Correct answer: ₹1,450. Key concept: Percentage, Profit & Loss and Discount. Answer key verified.",
+   "hi": "सही उत्तर: ₹1,450। मुख्य अवधारणा: Percentage, Profit & Loss and Discount। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Find the value of (1/4)⁻² + (1/8)⁻² + (1/5)⁻².",
+   "hi": "(1/4)⁻² + (1/8)⁻² + (1/5)⁻² का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "111",
+    "101",
+    "113",
+    "105"
+   ],
+   "hi": [
+    "111",
+    "101",
+    "113",
+    "105"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 105. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 105। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "The length of one side of a regular hexagon is 4 cm. The area (in cm²) of the hexagon is:",
+   "hi": "एक सम षट्भुज की एक भुजा की लंबाई 4 cm है। षट्भुज का क्षेत्रफल (cm² में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "36.14 cm²",
+    "26√5 cm²",
+    "24√3 cm²",
+    "32√3 cm²"
+   ],
+   "hi": [
+    "36.14 cm²",
+    "26√5 cm²",
+    "24√3 cm²",
+    "32√3 cm²"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geometry and Mensuration • Arithmetic",
+   "en": "Correct answer: 24√3 cm². Key concept: Geometry and Mensuration. Answer key verified.",
+   "hi": "सही उत्तर: 24√3 cm²। मुख्य अवधारणा: Geometry and Mensuration। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of ((2023)²⁰²⁴ + (2023)²⁰²³ + 2024)/((2023)²⁰²³ + 1) is:",
+   "hi": "((2023)²⁰²⁴ + (2023)²⁰²³ + 2024)/((2023)²⁰²³ + 1) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2023",
+    "2025",
+    "2024",
+    "4047"
+   ],
+   "hi": [
+    "2023",
+    "2025",
+    "2024",
+    "4047"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 2024. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 2024। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: √(76 + √(21 + √(9 + √(40 + √81)))).",
+   "hi": "मान निकालिए: √(76 + √(21 + √(9 + √(40 + √81))))।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "9",
+    "11",
+    "12"
+   ],
+   "hi": [
+    "8",
+    "9",
+    "11",
+    "12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: 9. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: 9। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification",
+  "sourceNotes": [
+   "Tick correction: HI tick 12 wrong; value=9"
+  ]
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time and Work",
+  "question": {
+   "en": "Prakash and Vinesh can complete a certain piece of work in 10 and 8 days, respectively, They started to work together, and after 3 days, Vinesh left. In how many days will Prakash complete the remaining work?",
+   "hi": "प्रकाश और विनेश किसी निश्चित कार्य को क्रमशः 10 और 8 दिनों में पूरा कर सकते हैं। उन्होंने एक साथ मिलकर कार्य करना शुरू किया और 3 दिनों के बाद, विनेश ने कार्य छोड़ दिया। प्रकाश शेष कार्य को कितने दिनों में पूरा करेगा?"
+  },
+  "options": {
+   "en": [
+    "133/40",
+    "130/40",
+    "131/41",
+    "130/42"
+   ],
+   "hi": [
+    "133/40",
+    "130/40",
+    "131/41",
+    "130/42"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time and Work • Arithmetic",
+   "en": "Correct answer: 130/40. Key concept: Time and Work. Answer key verified.",
+   "hi": "सही उत्तर: 130/40। मुख्य अवधारणा: Time and Work। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify: 6/10 − (0.6 ÷ 10/3 of 0.6 + 7 − 10 ÷ 5) − 0.3.",
+   "hi": "6/10 − (0.6 ÷ 10/3 of 0.6 + 7 − 10 ÷ 5) − 0.3 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "-5",
+    "0.6",
+    "1",
+    "0"
+   ],
+   "hi": [
+    "-5",
+    "0.6",
+    "1",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Arithmetic",
+   "en": "Correct answer: -5. Key concept: Number System and Simplification. Answer key verified.",
+   "hi": "सही उत्तर: -5। मुख्य अवधारणा: Number System and Simplification। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "MIKL is related to RNPQ in a certain way based on the English alphabetical order. In the same way, PLNO is related to UQST. To which of the following is TPRS related, following the same logic?",
+   "hi": "अंग्रेजी वणानुक्रम के आधार पर MIKL किसी निश्चित तरीके से RNPQ से संबंधित है। उसी प्रकार, PLNO, UQST से संबंधित है। उसी तक का अनुसरण करते हुए, TPRS निम्नलिखित में से किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "YUWX",
+    "UYXW",
+    "UYWX",
+    "YUXW"
+   ],
+   "hi": [
+    "YUWX",
+    "UYXW",
+    "UYWX",
+    "YUXW"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: YUWX. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: YUWX। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 271 415 612 872 547 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) (NOTE: All operations to be done from left to right.) If all the numbers are arranged in descending order, the position(s) of how many numbers will remain unchanged?",
+   "hi": "यह प्रश्न नीचे दी गई पाँच, तीन-अंकीय संख्याओं पर आधारित है। (बाएँ) 271 415 612 872 547 (दाएँ) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) (नोट: सभी संक्रियाएं बाएँ से दाएँ की जानी हैं।) यदि सभी संख्याओं को अवरोही क्रम में व्यवस्थित किया जाए, तो कितनी संख्याओं का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence and Reasoning",
+   "en": "Correct answer: 0. Key concept: Seating, Ranking and Arrangement. Answer key verified.",
+   "hi": "सही उत्तर: 0। मुख्य अवधारणा: Seating, Ranking and Arrangement। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Suresh starts from Point Z and drives 8 km towards west. Then, he takes a right turn, drives 4 km, again takes a right turn and drives 12 km. Then, he turns left and drives 5 km. Then, he turns left again and drives 6 km; again he takes a left turn and drives 15 km. Then, again he takes a left turn, drives 2 km and stops at Point N. How far (shortest distance) and towards which direction should he drive in order to reach Point Z again?",
+   "hi": "सुरेश, बिंदु Z से गाड़ीी चलाना शुरु करता है और पश्चिम की ओर 8 km गाड़ी चलाता है। फिर, वह दाऍं मुड़ता है, 4 km गाड़ी चलाता है, फिर से दाऍ मुड़ता है और 12 km गाड़ी चलाता है। फिर, वह बाऍं मुड़ता है और 5 km गाड़ी चलाता है। फिर, वह एक बार और बाऍं मुड़ता है और 6 km गाड़ी चलाता है; वह फिर से बाऍं मुड़ता है और 15 km गाड़ी चलाता है। फिर से, वह बाऍं मुड़ता है, 2 km गाड़ी चलाता है और बिंदु N पर रुक जाता है। फिर से बिंदु Z पर पहुंचने के लिए उसे कितनी दूरी (न्यूनतम दूरी) तक और किस दिशा में गाड़ीी चलानी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "6 km towards South",
+    "6 km towards North",
+    "9 km towards North",
+    "10 km towards North"
+   ],
+   "hi": [
+    "6 km दक्षिण की ओर",
+    "6 km उत्तर की ओर",
+    "9 km उत्तर की ओर",
+    "10 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence and Reasoning",
+   "en": "Correct answer: 6 km towards North. Key concept: Mathematical Operations, Direction and DI. Answer key verified.",
+   "hi": "सही उत्तर: 6 km उत्तर की ओर। मुख्य अवधारणा: Mathematical Operations, Direction and DI। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of the week starting from Monday and ending on Sunday of the same week. Q answers the exam immediately before T. T answers the exam immediately before P. P answers an exam on Wednesday. R does not answer the exam on Saturday or Sunday. U answers the exam on Friday. S answers the exam immediately after U. Who answers the exam on Sunday?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सप्ताह के अलग-अलग दिन होती है जो सोमवार से शुरू होते हुए रविवार को समाप्त होती है। Q, T से ठीक पहले परीक्षा देता है। T, P से ठीक पहले परीक्षा देता है। P बुधवार को परीक्षा देता है। R, शनिवार या रविवार को परीक्षा नहीं देता है। U शुक्रवार को परीक्षा देता है। S, U के ठीक बाद परीक्षा देता है। रविवार को किसकी परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "V",
+    "Q",
+    "T",
+    "U"
+   ],
+   "hi": [
+    "V",
+    "Q",
+    "T",
+    "U"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Reasoning • General Intelligence and Reasoning",
+   "en": "Correct answer: V. Key concept: General Reasoning. Answer key verified.",
+   "hi": "सही उत्तर: V। मुख्य अवधारणा: General Reasoning। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Reasoning"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "A, B, C, D, E, F and G are sitting around a circular table, facing the centre. G sits third to the left of C. A sits second to the left of G. F sits to the immediate right of E. D sits to the immediate right of A. How many people sit between B and C when counted from the left of C?",
+   "hi": "A, B, C, D, E, F और G एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। G, C के बाएँ से तीसरे स्थान पर बैठा है। A, G के बाएँ से दूसरे स्थान पर बैठा है। F, E के ठीक दाएँ पड़ोस में बैठा है। D, A के ठीक दाएँ पड़ोस में बैठा है। C के बाएँ से गिनने पर B और C के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Four",
+    "Three",
+    "Five"
+   ],
+   "hi": [
+    "दो",
+    "चार",
+    "तीन",
+    "पाँच"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence and Reasoning",
+   "en": "Correct answer: Five. Key concept: Seating, Ranking and Arrangement. Answer key verified.",
+   "hi": "सही उत्तर: पाँच। मुख्य अवधारणा: Seating, Ranking and Arrangement। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Which of the following letter number-clusters will replace the question mark (?) in the given series to make it logically complete? JO37 KP44 LQ51 MR58 ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर संख्या-समूह दी गई शृंंखला को तार्किक रूप से पूरा करने के लिए प्रश्न-चिह्न (?) को प्रतिस्थापित करेगा? JO37 KP44 LQ51 MR58 ?"
+  },
+  "options": {
+   "en": [
+    "NS65",
+    "NS64",
+    "NR64",
+    "NR65"
+   ],
+   "hi": [
+    "NS65",
+    "NS64",
+    "NR64",
+    "NR65"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: NS65. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: NS65। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of ‘?’ in the given series? 35, 8, 43, 47, 11, 58, 59, 14, ?",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 35, 8, 43, 47, 11, 58, 59, 14, ?"
+  },
+  "options": {
+   "en": [
+    "70",
+    "73",
+    "71",
+    "17"
+   ],
+   "hi": [
+    "70",
+    "73",
+    "71",
+    "17"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 73. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 73। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 574 941 523 971 563 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the third digit of the second highest number is added to the third digit of the second lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पाँच, तीन-अंकीय संख्याओं पर आधारित है। (बाएँ) 574 941 523 971 563 (दाएँ) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएं बाएँ से दाएँ की जानी चाहिए। यदि दूसरी सबसे बड़ी संख्या के तीसरे अंक को दूसरी सबसे छोटी संख्या के तीसरे अंक में जोड़ाा जाए, तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "7",
+    "9"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "7",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence and Reasoning",
+   "en": "Correct answer: 4. Key concept: Mathematical Operations, Direction and DI. Answer key verified.",
+   "hi": "सही उत्तर: 4। मुख्य अवधारणा: Mathematical Operations, Direction and DI। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Which two signs should be interchanged to make the following equation correct? 54 + 6 × 2 ÷ 6 – 5 = 19",
+   "hi": "निम्नलिखित समीकरण को संतुलित करने के लिए किन दो चिह्नों को आपस में बदला जाना चाहिए? 54 + 6 × 2 ÷ 6 – 5 = 19"
+  },
+  "options": {
+   "en": [
+    "+ and ×",
+    "+ and −",
+    "÷ and −",
+    "+ and ÷"
+   ],
+   "hi": [
+    "+ और ×",
+    "+ और −",
+    "÷ और −",
+    "+ और ÷"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence and Reasoning",
+   "en": "Correct answer: + and ÷. Key concept: Mathematical Operations, Direction and DI. Answer key verified.",
+   "hi": "सही उत्तर: + और ÷। मुख्य अवधारणा: Mathematical Operations, Direction and DI। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 250 210 175 145 120 ?",
+   "hi": "दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 250 210 175 145 120 ?"
+  },
+  "options": {
+   "en": [
+    "80",
+    "90",
+    "100",
+    "110"
+   ],
+   "hi": [
+    "80",
+    "90",
+    "100",
+    "110"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 100. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 100। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 19 - 4 - 23 59 - 7 - 66",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार दिए गए समुच्चयों की संख्याएँ संबंधित हैं। (नोट: संख्याओं को उनके घटक अंकों में तोड़ेे बिना, संक्रियाएँ पूर्ण संख्याओ पर की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएँ जैसे कि 13 में जोड़ना/घटाना/गुणा करना, 13 पर किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) 19 - 4 - 23 59 - 7 - 66"
+  },
+  "options": {
+   "en": [
+    "15 - 12 - 17",
+    "17 - 24 - 41",
+    "32 - 9 - 51",
+    "13 - 8 - 23"
+   ],
+   "hi": [
+    "15 - 12 - 17",
+    "17 - 24 - 41",
+    "32 - 9 - 51",
+    "13 - 8 - 23"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Reasoning • General Intelligence and Reasoning",
+   "en": "Correct answer: 17 - 24 - 41. Key concept: General Reasoning. Answer key verified.",
+   "hi": "सही उत्तर: 17 - 24 - 41। मुख्य अवधारणा: General Reasoning। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Reasoning"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "FBT is related to IEW in a certain way based on the English alphabetical order. In the same way, HUP is related to KXS. To which of the following is ISD related, following the same logic?",
+   "hi": "अंग्रेजी वणमाला क्रम के आधार पर एक निश्चित तरीके से FBT का संबंध IEW से है। उसी तरह, HUP का संबंध KXS से है। समान तक का पालन करते हुए, ISD का संबंध निम्नलिखित में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "MUG",
+    "LVH",
+    "MUH",
+    "LVG"
+   ],
+   "hi": [
+    "MUG",
+    "LVH",
+    "MUH",
+    "LVG"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: LVG. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: LVG। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 8 14 24 47 74 114 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आना चाहिए? 8 14 24 47 74 114 ?"
+  },
+  "options": {
+   "en": [
+    "145",
+    "185",
+    "154",
+    "158"
+   ],
+   "hi": [
+    "145",
+    "185",
+    "154",
+    "158"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: 158. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: 158। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some mobiles are tablets. Some tablets are laptops. All laptops are cameras. Conclusions: (I) Some cameras are tablets. (II) All laptops are mobiles.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ मोबाइल, टैबलेट हैं। कुछ टैबलेट, लैपटॉप हैं। सभी लैपटॉप, कैमरे हैं। निष्कर्ष: (I) कुछ कैमरे, टैबलेट हैं। (II) सभी लैपटॉप, मोबाइल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वणमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार वे एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगर्त अक्षर-समूह, व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "SRQ",
+    "EDB",
+    "MLK",
+    "XWV"
+   ],
+   "hi": [
+    "SRQ",
+    "EDB",
+    "MLK",
+    "XWV"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: EDB. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: EDB। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B' A − B means 'A is the father of B' A X B means 'A is the sister of B' A / B means 'A is the brother of B' A > B means 'A is the husband of B' A * B means 'A is the wife of B' How is M related to O if M / J − O X T + L?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अथ है कि 'A, B की माता है' A − B का अथ है कि 'A, B का पिता है' A X B का अथ है कि 'A, B की बहन है' A / B का अथ है कि 'A, B का भाई है' A > B का अथ है कि 'A, B का पति है' A * B का अथ है कि 'A, B की पत्नी है' यदि M / J − O X T + L है, तो M का O से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's father",
+    "Father",
+    "Father's brother",
+    "Son"
+   ],
+   "hi": [
+    "पिता के पिता",
+    "पिता",
+    "पिता का भाई",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: Father's brother. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: पिता का भाई। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "Seven friends C, D, E, P, Q, R and S are sitting around a circular table facing the centre of the table. S sits third to the left of Q. C sits second to the right of R. Only Q sits between E and R. P is not an immediate neighbour of S. Who sits second to the right of D?",
+   "hi": "सात मित्र C, D, E, P, Q, R और S, एक गोल मेज के परित: मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। S, Q के बाएँ तीसरे स्थान पर बैठा है। C, R के दाएँ दूसरे स्थान पर बैठा है। E और R के बीच केवल Q बैठा है। P, S का निकटतम पड़ोसी नहीं है। D के दाएँ दूसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "C",
+    "P",
+    "R",
+    "Q"
+   ],
+   "hi": [
+    "C",
+    "P",
+    "R",
+    "Q"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence and Reasoning",
+   "en": "Correct answer: Q. Key concept: Seating, Ranking and Arrangement. Answer key verified.",
+   "hi": "सही उत्तर: Q। मुख्य अवधारणा: Seating, Ranking and Arrangement। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All rocks are pens. Some flowers are rocks. All trees are flowers. Conclusions: (I) Some trees are rocks. (II) Some pens are flowers.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनोंं में दी गई जानकारी सत्य है, भले ही यह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/कौन- से निष्कर्ष इन कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी चट्टानें, कलमें हैं। कुछ फूल, चट्टानें हैं। सभी पेड़, फूल हैं। निष्कर्ष: (I) कुछ पेड़, चट्टानें हैं। (II) कुछ कलमें, फूल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है",
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "निष्कर्ष I और II दोनोंं अनुसरण करते ह"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष II अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "Six people M, A, T, E, R, and S are sitting around a circular table facing the centre. S sits to the immediate left of T. Only M sits between S and A. R sits to the immediate right of T. Who sits second to the left of E?",
+   "hi": "छह व्यक्ति M, A, T, E, R, और S एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। S, T के ठीक बाएँ पड़ोस में बैठा है। S और A के बीच में केवल M बैठा है। R, T के ठीक दाएँ पड़ोस में बैठा है। E के बाए से दूसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "S",
+    "A",
+    "T",
+    "E"
+   ],
+   "hi": [
+    "S",
+    "A",
+    "T",
+    "E"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence and Reasoning",
+   "en": "Correct answer: T. Key concept: Seating, Ranking and Arrangement. Answer key verified.",
+   "hi": "सही उत्तर: T। मुख्य अवधारणा: Seating, Ranking and Arrangement। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All mints are papers. All papers are stones. All stones are cutters. Conclusions: (I) : All mints are cutters. (II) : Some cutters are papers.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी टकसाल, कागज हैं। सभी कागज, पत्थर हैं। सभी पत्थर, कटर हैं। निष्कर्ष: (I) : सभी टकसाल, कटर हैं। (II) : कुछ कटर, कागज हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Which of the following terms will replace the question mark (?) in the given series to make it logically complete? FMD −2 HOH −4 JQL −8 LSP −16 ?",
+   "hi": "दी गई शृंंखला को तार्किक रूप से पूर्ण बनाने के लिए निम्नलिखित में से कौन-सा पद प्रश्न-चिह्न (?) के स्थान पर आएगा? FMD −2 HOH −4 JQL −8 LSP −16 ?"
+  },
+  "options": {
+   "en": [
+    "NUT −32",
+    "NVS −34",
+    "NUS −34",
+    "MUS −32"
+   ],
+   "hi": [
+    "NUT −32",
+    "NVS −34",
+    "NUS −34",
+    "MUS −32"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence and Reasoning",
+   "en": "Correct answer: NUT −32. Key concept: Series and Letter Patterns. Answer key verified.",
+   "hi": "सही उत्तर: NUT −32। मुख्य अवधारणा: Series and Letter Patterns। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code language, ‘who was it’ is coded as ‘pb tk jk’ and ‘was he present’ is coded as ‘jo mt pb’. How is ‘was’ coded in the given language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘who was it’ को ‘pb tk jk’ के रूप म कूटबद्ध किया गया है और ‘was he present’ को ‘jo mt pb’ के रूप में कूटबद्ध किया गया है। दी गई भाषा में ‘was’ को किस रूप में कूटबद्ध किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "mt",
+    "pb",
+    "tk",
+    "jo"
+   ],
+   "hi": [
+    "mt",
+    "pb",
+    "tk",
+    "jo"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: pb. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: pb। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "General Reasoning",
+  "question": {
+   "en": "Select the pair that follows the same pattern as that followed by the two pairs given below. Both pairs follow the same pattern. JWD : KXD FVQ : GWQ",
+   "hi": "उस युग्म का चयन कीजिए जो नीचे दिए गए दो युग्मों के समान पैटर्न का अनुसरण करता हो। दोनोंं युग्म समान पैटर्न का अनुसरण करते हैं। JWD : KXD FVQ : GWQ"
+  },
+  "options": {
+   "en": [
+    "TCS : UDT",
+    "HLO : IMO",
+    "GXT : HWT",
+    "DMN : FON"
+   ],
+   "hi": [
+    "TCS : UDT",
+    "HLO : IMO",
+    "GXT : HWT",
+    "DMN : FON"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "General Reasoning • General Intelligence and Reasoning",
+   "en": "Correct answer: HLO : IMO. Key concept: General Reasoning. Answer key verified.",
+   "hi": "सही उत्तर: HLO : IMO। मुख्य अवधारणा: General Reasoning। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "General Reasoning"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code language, ‘WISE’ is coded as ‘4268’ and ‘SOUP’ is coded as ‘3879’. What is the code for ‘S’ in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘WISE’ को ‘4268’ के रूप में कूटबद्ध किया जाता है और ‘SOUP’ को ‘3879’ के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में ‘S’ के लिए क्या कूट होगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "7",
+    "8",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "7",
+    "8",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence and Reasoning",
+   "en": "Correct answer: 8. Key concept: Coding-Decoding and Blood Relations. Answer key verified.",
+   "hi": "सही उत्तर: 8। मुख्य अवधारणा: Coding-Decoding and Blood Relations। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "All 41 people are standing in a row facing North. Nimita is 11th from the left end while Shivani is 19th from the right end. How many people are there between Nimita and Shivani?",
+   "hi": "सभी 41 व्यक्ति, उत्तर की ओर अभिमुख होकर एक पंक्ति में खड़ेे हैं। निमिता बाएँ छोर से 11वें स्थान पर है जबकि शिवानी दाएँ छोर से 19वें स्थान पर है। निमिता और शिवानी के बीच कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "11",
+    "13",
+    "10"
+   ],
+   "hi": [
+    "12",
+    "11",
+    "13",
+    "10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence and Reasoning",
+   "en": "Correct answer: 11. Key concept: Seating, Ranking and Arrangement. Answer key verified.",
+   "hi": "सही उत्तर: 11। मुख्य अवधारणा: Seating, Ranking and Arrangement। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ }
+]
