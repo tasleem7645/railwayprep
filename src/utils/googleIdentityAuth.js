@@ -159,6 +159,7 @@ export async function initializeGoogleIdentityClient({
   callback,
   clientId = getGoogleClientId(),
   shouldAbort,
+  cancelOnTapOutside = true,
 } = {}) {
   const { rawNonce, hashedNonce } = await generateGoogleNoncePair();
   if (shouldAbort?.()) return null;
@@ -170,7 +171,49 @@ export async function initializeGoogleIdentityClient({
       ux_mode: 'popup',
       itp_support: true,
       auto_select: false,
+      cancel_on_tap_outside: cancelOnTapOutside,
     });
   }
   return { rawNonce, hashedNonce };
+}
+
+/**
+ * Answer Key Checker routes must stay 100% login-free and uninterrupted so
+ * viral peak-day traffic on answer key release day faces zero friction.
+ */
+export function isAnswerKeyOrCheckerRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k.includes('answer-key') || k.includes('checker');
+}
+
+/**
+ * Trigger Google One-Tap silently once per session for unauthenticated web
+ * visitors on non-answer-key pages.
+ */
+export async function triggerGoogleOneTapPrompt({
+  onCredential,
+  onSkippedOrDismissed,
+  shouldAbort,
+} = {}) {
+  if (!shouldUseGoogleIdentityServices()) return { started: false, rawNonce: '' };
+  const ok = await loadGoogleIdentityScript(5000);
+  if (!ok || shouldAbort?.() || !window.google?.accounts?.id) {
+    return { started: false, rawNonce: '' };
+  }
+  const initRes = await initializeGoogleIdentityClient({
+    callback: onCredential,
+    shouldAbort,
+    cancelOnTapOutside: true,
+  });
+  if (!initRes || shouldAbort?.()) return { started: false, rawNonce: '' };
+  try {
+    window.google.accounts.id.prompt((notification) => {
+      if (notification?.isDismissedMoment?.() || notification?.isSkippedMoment?.()) {
+        onSkippedOrDismissed?.(notification);
+      }
+    });
+    return { started: true, rawNonce: initRes.rawNonce };
+  } catch {
+    return { started: false, rawNonce: initRes.rawNonce };
+  }
 }

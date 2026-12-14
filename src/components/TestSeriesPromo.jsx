@@ -113,8 +113,8 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
       ? `Practise Free ${ctx.examLabel} Mock Tests`
       : 'Start Free Railway Mock Tests';
   const body = ctx.hindi
-    ? '3,060+ द्विभाषी CBT मॉक टेस्ट और 21,483+ हल किए गए PYQ — बिना लॉगिन के मुफ़्त अभ्यास करें।'
-    : '3,060+ bilingual CBT mock tests and 21,483+ solved PYQs, with All-India rank and detailed analysis. Free to start, no login needed.';
+    ? '3,060+ द्विभाषी CBT मॉक टेस्ट और 21,483+ PYQ — Shift-1 मुफ़्त शुरू करें, Google लॉगिन से रैंक व Shifts 2–3 सेव करें।'
+    : '3,060+ bilingual CBT mock tests and 21,483+ solved PYQs with All-India rank. Try Shift-1 free — 1-tap Google login saves your progress & Shifts 2–3.';
   const cta = ctx.hindi ? 'मुफ़्त टेस्ट सीरीज़ खोलें' : 'View Free Test Series';
 
   return (

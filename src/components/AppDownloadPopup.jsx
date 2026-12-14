@@ -99,17 +99,23 @@ export default function AppDownloadPopup({ suppressed = false, canInstallPwa = f
     };
 
     const onScroll = () => {
-      if (window.scrollY > 350) show();
+      if (window.scrollY > 260) show();
     };
 
-    const startClock = () => {
+    const startClock = (delayMs = 10000) => {
       if (started) return;
       started = true;
-      timer = window.setTimeout(show, 8000);
+      timer = window.setTimeout(show, delayMs);
       window.addEventListener('scroll', onScroll, { passive: true });
     };
 
-    const onConsent = () => startClock();
+    const onConsent = () => {
+      if (!started) startClock(4000);
+      else if (timer) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(show, 4000);
+      }
+    };
 
     const cleanup = () => {
       if (timer) window.clearTimeout(timer);
@@ -132,11 +138,17 @@ export default function AppDownloadPopup({ suppressed = false, canInstallPwa = f
         .catch(() => {});
     }
 
-    // One pop-up at a time: wait for the cookie-consent choice first.
+    // Start shortly after consent OR after 12s/260px scroll so quick organic
+    // mobile visitors still see the PWA/App prompt (CSS --rp-pwa-bottom stacks
+    // cleanly above the cookie banner without overlap).
     let hasConsent = false;
     try { hasConsent = Boolean(localStorage.getItem(CONSENT_KEY)); } catch {}
-    if (hasConsent) startClock();
-    else window.addEventListener('railwayprep:consent-change', onConsent);
+    if (hasConsent) {
+      startClock(7500);
+    } else {
+      startClock(12000);
+      window.addEventListener('railwayprep:consent-change', onConsent);
+    }
 
     const onInstalled = () => {
       try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}

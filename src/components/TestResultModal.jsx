@@ -5,7 +5,7 @@ import {
   RotateCcw, ArrowRight, Eye, Share2, Award,
   Check, X, BookOpen, Layers, BarChart3, Filter,
   Printer, Bookmark, Flag, Send, Swords, ChevronLeft, ChevronRight,
-  Menu, Sun, Moon, Table2, LayoutGrid
+  Menu, Sun, Moon, Table2, LayoutGrid, ShieldCheck
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import {
@@ -1114,6 +1114,43 @@ export default function TestResultModal({
                 </div>
               </section>
 
+              {!user && onOpenAuth && (
+                <section
+                  aria-label="Save score and unlock free shifts"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#FFF3EA] dark:bg-[#141822] border border-l-[6px] border-[#F0C9A8] border-l-[#EA580C] dark:border-[#EA580C]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="w-9 h-9 rounded-xl bg-[#EA580C]/15 text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
+                      <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <div className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                        {wrongCount > 0
+                          ? `Save ${wrongCount} Mistakes & Score (${finalScore}/${test.maxMarks}) + Unlock Shifts 2–3 FREE`
+                          : `Save Your Score (${finalScore}/${test.maxMarks}) & Track All-India Rank FREE`}
+                      </div>
+                      <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">
+                        Sign in free with Google in 1 tap so your Mistake Notebook, study streak &amp; shift rank stay synced across devices.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenAuth(
+                        wrongCount > 0
+                          ? `Save your ${wrongCount} mistakes & score (${finalScore}/${test.maxMarks}) + unlock Shifts 2 and 3 FREE!`
+                          : `Save your score (${finalScore}/${test.maxMarks}) & unlock Shifts 2 and 3 FREE!`
+                      )
+                    }
+                    className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 rp-keep-white"
+                  >
+                    <span>Save Free with Google</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </section>
+              )}
+
               {/* AI Personal Mock Breakdown if applicable */}
               {isPersonalMock && (
                 <section
@@ -1677,35 +1714,6 @@ export default function TestResultModal({
                     onOpenPassPro={onOpenPassPro}
                     allowWhatsApp
                   />
-
-                  {!user && onOpenAuth && (
-                    <div className="p-4 rounded-2xl bg-[#FFF3EA] dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#EA580C]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="space-y-0.5">
-                        <div className="text-xs font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                          {wrongCount > 0
-                            ? `Save ${wrongCount} Mistakes + Unlock Shifts 2 & 3 FREE`
-                            : `Save Score (${finalScore}/${test.maxMarks}) to Cloud History`}
-                        </div>
-                        <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
-                          Log in free so your Mistake Notebook &amp; All-India Rank never get lost.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenAuth(
-                            wrongCount > 0
-                              ? `Save your ${wrongCount} mistakes & unlock Shifts 2 & 3 FREE!`
-                              : `Save your score (${finalScore}/${test.maxMarks}) & unlock Shifts 2 & 3 FREE!`
-                          )
-                        }
-                        className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shrink-0"
-                      >
-                        <span>Save FREE</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  )}
                 </div>
               </section>
 

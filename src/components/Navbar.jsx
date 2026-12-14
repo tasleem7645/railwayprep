@@ -1,7 +1,8 @@
 import React from 'react';
-import { Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Download, Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 import NotificationBell from './NotificationBell';
 import { resolvePassType } from '../utils/passType';
+import { isAndroidApp } from '../utils/appUpdateCheck';
 
 // Stitch Option A light header:
 // logo + RailwayPrep | Mock Tests PYQs Answer Key Live Tests Notes Tools |
@@ -41,6 +42,8 @@ export default function Navbar({
   onOpenSearch = null,
   onNavigate = null,
   onOpenMenu = null,
+  canInstallApp = false,
+  onInstallApp = null,
   studyStreak = null,
   theme = 'light',
   onToggleTheme = null,
@@ -176,6 +179,19 @@ export default function Navbar({
               <span className={selectedLang === 'hi' ? 'text-[#102A43]' : 'text-[#98A2AD]'}>HI</span>
             </button>
 
+            {canInstallApp && onInstallApp && !isAndroidApp() && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                aria-label="Install RailwayPrep Web App"
+                title="Install RailwayPrep App"
+                className="flex items-center gap-1 h-10 px-2.5 sm:px-3 rounded-[10px] bg-[#EAF2F8] hover:bg-[#DCEBFA] border border-[#C7DCEC] text-[12.5px] font-bold text-[#1D6FB8] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
+              >
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="hidden min-[400px]:inline">Install</span>
+              </button>
+            )}
+
             {user ? (
               <button
                 type="button"
@@ -195,9 +211,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="h-10 px-3.5 sm:px-4 rounded-[10px] bg-white border border-[#DFE7EF] text-[13.5px] font-bold text-[#102A43] hover:border-[#C9D6E2] cursor-pointer touch-manipulation whitespace-nowrap"
+                className="h-10 px-3 sm:px-3.5 rounded-[10px] bg-[#FFF8F4] hover:bg-[#FFF0E6] border border-[#F0C9A8] text-[13px] sm:text-[13.5px] font-bold text-[#C24E0A] cursor-pointer touch-manipulation whitespace-nowrap"
               >
-                Login
+                Free Login
               </button>
             )}
 
