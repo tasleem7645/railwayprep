@@ -2,7 +2,7 @@
 // Full 1,077-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 1077,
+  total: 1272,
   '2026': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -10,7 +10,7 @@ export const HOME_CATALOG_COUNTS = {
   'ntpc-grad-2024': 282,
   'ntpc-ug-2025': 368,
   cbt2: 10,
-  'cbt2-part-b': 30,
+  'cbt2-part-b': 77,
 };
 
 // Real per-exam counts from the full catalog (RAILWAY_TESTS in mockTestData.js):
@@ -19,7 +19,7 @@ export const HOME_CATALOG_COUNTS = {
 // dedicated mock track yet (PYQ practice sets only), so no count is claimed.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 794,
-  alp: 116,
+  alp: 311,
   groupd: 52,
   technician: 115,
 };

@@ -413,6 +413,7 @@ export function normalizeSelection(raw) {
     yearKey = null;
   }
   if (cbtKey === 'cbt2-b' && yearKey && !['2024', '2025'].includes(yearKey)) {
+    // No All-Years combined Part B: years/trades must never mix.
     yearKey = null;
   }
   if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
@@ -435,7 +436,7 @@ export function normalizeSelection(raw) {
     cbtKey,
     yearKey,
     modeKey,
-    sectionKey: (modeKey === 'sectional' || modeKey === 'chapter' || modeKey === 'all') ? raw.sectionKey || null : null,
+    sectionKey: (!stageObj?.isTradeStage && (modeKey === 'sectional' || modeKey === 'chapter' || modeKey === 'all')) ? raw.sectionKey || null : null,
     tradeKey: (stageObj?.isTradeStage || cbtKey === 'cbt2-b') ? raw.tradeKey || null : null,
   };
 }
