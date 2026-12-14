@@ -190,8 +190,8 @@ export const EXAM_CATALOG_DEFS = [
     key: 'je',
     title: 'RRB JE (Junior Engineer)',
     shortTitle: 'RRB JE',
-    badge: 'CEN 03/2024',
-    sublabel: 'CBT-1 2024: 9 Full Shifts, Sectionals & Chapter-wise Sets',
+    badge: 'CEN 05/2025 & 03/2024',
+    sublabel: 'CBT-1 2025 & 2024: Full Shifts, Sectionals & Chapter-wise Sets',
     forceStageStep: true,
     forceYearStep: true,
     stages: [
@@ -200,11 +200,17 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-1 (Stage 1)',
         shortLabel: 'CBT-1',
         patternInfo: '100 Qs • 90 Mins • Maths 30 • Reasoning 25 • GA 15 • Science 30',
-        years: ['2024'],
+        years: ['2025', '2024'],
         modes: ['full', 'sectional', 'chapter'],
       },
     ],
     years: [
+      {
+        key: '2025',
+        label: '2025 Exam Cycle (CEN 05/2025)',
+        shortLabel: '2025 (CEN 05/25)',
+        subtitle: 'CBT-1 held 19-25 Feb 2026 • 7 Full Shifts + Sectionals + Chapter-wise Sets',
+      },
       {
         key: '2024',
         label: '2024 Exam Cycle (CEN 03/2024)',
@@ -258,6 +264,11 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+
+  // RRB JE 2025 CBT-1 (CEN 05/2025, held Feb 2026) stays in the 2025 cycle.
+  if (ey === 'je-2025-cbt1' || String(test.id || '').startsWith('rrb-je-2025-cbt1-')) {
+    return { examKey: 'je', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
 
   // RRB JE 2024 CBT-1 (CEN 03/2024) — explicit, checked before any generic
   // CBT-1/CBT-2 rules so JE tests never mix into ALP.
@@ -398,7 +409,13 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === '2026' || k === 'alp-2026') {
     return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'je' || k === 'je-2024' || k === 'je-2024-cbt1' || k === 'rrb-je') {
+  if (k === 'je-2025' || k === 'je-2025-cbt1') {
+    return { examKey: 'je', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'je-2024' || k === 'je-2024-cbt1') {
+    return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'je' || k === 'rrb-je') {
     return { examKey: 'je', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'alp') {
