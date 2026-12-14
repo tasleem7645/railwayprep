@@ -1,4 +1,5 @@
 import { ALP2024_CBT2_PART_A_TESTS } from './alp2024Cbt2TestsData';
+import { JE2024_CBT1_TESTS } from './je2024Cbt1TestsData';
 
 // --- SHIFT 1 SECTIONAL SUBSETS ---
 // Strict pure separation as per user commands:
@@ -2380,4 +2381,7 @@ export const RAILWAY_TESTS = [
 
   // RRB ALP 2024 CBT-2 PART A: 4 full shifts + sectionals + chapter-wise sets
   ...ALP2024_CBT2_PART_A_TESTS,
+
+  // RRB JE 2024 CBT-1: 9 full shifts + 36 sectionals + chapter-wise sets
+  ...JE2024_CBT1_TESTS,
 ];

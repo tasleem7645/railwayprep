@@ -1,0 +1,3423 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "If a 1352 m long train crosses a pole in 169 seconds, then find the time (in seconds) taken by the train to cross a 256 m long platform.",
+   "hi": "यदि 1352 m लंबी एक रेलगाड़ी किसी खंभे को 169 सेकंड में पार करती है, तो रेलगाड़ी द्वारा 256 m लंबे प्लेटफाम को पार करने में लिया गया समय (सेकंड में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "195",
+    "201",
+    "193",
+    "205"
+   ],
+   "hi": [
+    "195",
+    "201",
+    "193",
+    "205"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Time, Speed and Distance.",
+   "keyConcept": "Time, Speed and Distance • Mathematics",
+   "en": "Correct answer: 201. Key concept: Time, Speed and Distance.",
+   "hi": "सही उत्तर: 201। मुख्य अवधारणा: Time, Speed and Distance।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A man sold an article for ₹390 by first giving a d% discount on its marked price, and then another discount having the same nominal value (in ₹). If the marked price of the article is ₹3900, then what is the value of d?",
+   "hi": "एक व्यक्ति ने एक वस्तु को इसके अंकित मूल्य पर पहले d% की छूट और फिर उतने ही सममूल्य (₹ में) की एक और छूट देकर ₹390 में बेचा। यदि वस्तु का अंकित मूल्य ₹3900 है, तो d का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "48",
+    "45",
+    "50",
+    "41"
+   ],
+   "hi": [
+    "48",
+    "45",
+    "50",
+    "41"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 45. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 45। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "What is the average of all the natural numbers from 1 to 87?",
+   "hi": "1 से 87 तर्क की सभी प्राकृत संख्याओं का औसत कितना है?"
+  },
+  "options": {
+   "en": [
+    "44.5",
+    "43.5",
+    "45",
+    "44"
+   ],
+   "hi": [
+    "44.5",
+    "43.5",
+    "45",
+    "44"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Average, Ages and Statistics.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 44. Key concept: Average, Ages and Statistics.",
+   "hi": "सही उत्तर: 44। मुख्य अवधारणा: Average, Ages and Statistics।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "Two numbers are in the ratio 7: 5. If the first number is increased by 14 and the second number is decreased by 5, then the ratio becomes 4: 2. What is the sum of the original two numbers?",
+   "hi": "दो संख्याएँ 7 : 5 के अनुपात में हैं। यदि पहली संख्या में 14 की वृद्धि की जाए तथा दूसरी संख्या में 5 की कमी की जाए, तो अनुपात 4 : 2 हो जाता है। दोनों मूल संख्याओं का योगफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "106",
+    "96",
+    "115",
+    "111"
+   ],
+   "hi": [
+    "106",
+    "96",
+    "115",
+    "111"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Ratio and Proportion.",
+   "keyConcept": "Ratio and Proportion • Mathematics",
+   "en": "Correct answer: 96. Key concept: Ratio and Proportion.",
+   "hi": "सही उत्तर: 96। मुख्य अवधारणा: Ratio and Proportion।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "If the interest earned during the 2nd year on a certain sum is ₹9911, and the rate of interest is 10% per annum compounded annually, then the sum is:",
+   "hi": "किसी निश्चित धनराशि पर दूसरे वर्ष के लिए अर्जित ब्याज ₹9911 है और ब्याज दर 10% वार्षिक है, जो वार्षिक रूप से चक्रवृद्धि त होती है। धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹90100",
+    "₹90055",
+    "₹90115",
+    "₹90080"
+   ],
+   "hi": [
+    "₹90100",
+    "₹90055",
+    "₹90115",
+    "₹90080"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Simple and Compound Interest.",
+   "keyConcept": "Simple and Compound Interest • Mathematics",
+   "en": "Correct answer: ₹90100. Key concept: Simple and Compound Interest.",
+   "hi": "सही उत्तर: ₹90100। मुख्य अवधारणा: Simple and Compound Interest।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time and Work",
+  "question": {
+   "en": "A and B complete a work in 17 days. If A alone can do it in 34 days then, B alone can do in______________(days).",
+   "hi": "A और B किसी कार्य को 17 दिन में पूरा करते हैं। यदि A अकेले इसे 34 दिन में कर सकता है, तो B अकेले इसे ______________ (दिन) में कर सकता है।"
+  },
+  "options": {
+   "en": [
+    "34",
+    "35",
+    "36",
+    "33"
+   ],
+   "hi": [
+    "34",
+    "35",
+    "36",
+    "33"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Time and Work.",
+   "keyConcept": "Time and Work • Mathematics",
+   "en": "Correct answer: 34. Key concept: Time and Work.",
+   "hi": "सही उत्तर: 34। मुख्य अवधारणा: Time and Work।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A shopkeeper bought an article for ₹760. At what price (in ₹) should he sell the article to make 30% profit?",
+   "hi": "एक दुकानदार, किसी वस्तु को ₹760 में खरीदता है। 30% का लाभ प्राप्त करने के लिए उसे वस्तु को किस मूल्य पर (₹ में) बेचना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "988",
+    "532",
+    "976",
+    "1000"
+   ],
+   "hi": [
+    "988",
+    "532",
+    "976",
+    "1000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 988. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 988। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "Aman completes his journey in 14 hours. He covers half the distance at 39 km/h and the rest at 45 km/h. What is the length of the journey (in Km)?",
+   "hi": "अमन अपनी यात्रा 14 घंटे में पूरी करता है। वह आधी दूरी 39 km/h की चाल से और शेष दूरी 45 km/h की चाल से तय करता है। यात्रा की कुल दूरी (km में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "592",
+    "585",
+    "594",
+    "591"
+   ],
+   "hi": [
+    "592",
+    "585",
+    "594",
+    "591"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Time, Speed and Distance.",
+   "keyConcept": "Time, Speed and Distance • Mathematics",
+   "en": "Correct answer: 585. Key concept: Time, Speed and Distance.",
+   "hi": "सही उत्तर: 585। मुख्य अवधारणा: Time, Speed and Distance।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A number when increased by 50%, gives 3030. The number is:",
+   "hi": "एक संख्या में 50 % की वृद्धि करने पर 3030 प्राप्त होता है। वह संख्या ________है।"
+  },
+  "options": {
+   "en": [
+    "1010",
+    "4040",
+    "6060",
+    "2020"
+   ],
+   "hi": [
+    "1010",
+    "4040",
+    "6060",
+    "2020"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 2020. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 2020। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "Find the simple interest (in closest integral ₹) on ₹3000 at 8% per annum rate of interest for the period from 22 February 2024 to 23 April 2024",
+   "hi": "22 फरवरी 2024 से 23 अप्रैल 2024 तर्क की अवधि के लिए 8% प्रति वर्ष ब्याज दर पर ₹3000 पर साधारण ब्याज (निकटतम पूर्णांक ₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "38",
+    "40",
+    "39",
+    "41"
+   ],
+   "hi": [
+    "38",
+    "40",
+    "39",
+    "41"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Simple and Compound Interest.",
+   "keyConcept": "Simple and Compound Interest • Mathematics",
+   "en": "Correct answer: 40. Key concept: Simple and Compound Interest.",
+   "hi": "सही उत्तर: 40। मुख्य अवधारणा: Simple and Compound Interest।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "PN is a secant intersecting a circle at points M and N such that PN > PM. A tangent PT is drawn to the circle touching it at T. If PM = 32 cm and PT = 40 cm, what is the length (in cm) of the chord MN?",
+   "hi": "PN एक छेदक रेखा है जो वृत्त को M और N बिंदुओं पर प्रतिच्छेद करती है, जहाँ PN > PM है। वृत्त पर T बिंदु पर स्पर्श करते हुए एक स्पर्श रेखा PT खींची गई है। यदि PM = 32 cm और PT = 40 cm है, तो जीवा MN की लंबाई (cm में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "36",
+    "50",
+    "18"
+   ],
+   "hi": [
+    "20",
+    "36",
+    "50",
+    "18"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Geometry and Mensuration.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 18. Key concept: Geometry and Mensuration.",
+   "hi": "सही उत्तर: 18। मुख्य अवधारणा: Geometry and Mensuration।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time and Work",
+  "question": {
+   "en": "44 men can do a piece of work in 48 days. The number of men required to complete the same work in 8 days is:",
+   "hi": "44 पुरुष एक कार्य को 48 दिन में पूरा कर सकते हैं। उसी कार्य को 8 दिन में पूरा करने के लिए कितने पुरुषों की आवश्यकता होगी?"
+  },
+  "options": {
+   "en": [
+    "264",
+    "260",
+    "266",
+    "261"
+   ],
+   "hi": [
+    "264",
+    "260",
+    "266",
+    "261"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Time and Work.",
+   "keyConcept": "Time and Work • Mathematics",
+   "en": "Correct answer: 264. Key concept: Time and Work.",
+   "hi": "सही उत्तर: 264। मुख्य अवधारणा: Time and Work।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The marks scored by 10 students are given below. 14, 15, 16, 17, 10, 17, 19, 13, 14, 14 The mode of the data is:",
+   "hi": "10 विद्यार्थियों द्वारा प्राप्त अंक नीचे दिए गए हैं। 14, 15, 16, 17, 10, 17, 19, 13, 14, 14 आँकड़ों का बहुलक ____ है।"
+  },
+  "options": {
+   "en": [
+    "17",
+    "15",
+    "14",
+    "16"
+   ],
+   "hi": [
+    "17",
+    "15",
+    "14",
+    "16"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Average, Ages and Statistics.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 14. Key concept: Average, Ages and Statistics.",
+   "hi": "सही उत्तर: 14। मुख्य अवधारणा: Average, Ages and Statistics।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "Write the expanded form of (6a + 5b + 8c)².",
+   "hi": "(6a + 5b + 8c)² को विस्तारित रूप में लिखिए।"
+  },
+  "options": {
+   "en": [
+    "36a² + 25b² + 64c² + 64ab + 80bc + 96ac",
+    "36a² + 25b² + 64c² + 60ab + 80bc + 106ac",
+    "36a² + 25b² + 64c² + 60ab + 80bc + 96ac",
+    "36a² + 25b² + 64c² + 60ab + 75bc + 96ac"
+   ],
+   "hi": [
+    "36a² + 25b² + 64c² + 64ab + 80bc + 96ac",
+    "36a² + 25b² + 64c² + 60ab + 80bc + 106ac",
+    "36a² + 25b² + 64c² + 60ab + 80bc + 96ac",
+    "36a² + 25b² + 64c² + 60ab + 75bc + 96ac"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Algebra and Equations.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: 36a² + 25b² + 64c² + 60ab + 80bc + 96ac. Key concept: Algebra and Equations.",
+   "hi": "सही उत्तर: 36a² + 25b² + 64c² + 60ab + 80bc + 96ac। मुख्य अवधारणा: Algebra and Equations।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "Sangeeta and Hemlata invest in a business in the ratio 1: 3. If total profit is Rs. 2568, then what is difference between the profit (in Rs.) of Sangeeta and Hemlata?",
+   "hi": "संगीता और हेमलता एक व्यवसाय में 1:3 के अनुपात में निवेश करती हैं। यदि कुल लाभ ₹2568 है, तो संगीता और हेमलता को प्राप्त लाभों (₹ में) में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "1184",
+    "1334",
+    "1284",
+    "1384"
+   ],
+   "hi": [
+    "1184",
+    "1334",
+    "1284",
+    "1384"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 1284. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 1284। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "Write the expanded form of (5a + 7b + 3c)².",
+   "hi": "(5a + 7b + 3c)² को विस्तारित रूप में लिखिए।"
+  },
+  "options": {
+   "en": [
+    "25a² + 49b² + 9c² + 70ab + 42bc + 30ac",
+    "25a² + 49b² + 9c² + 74ab + 42bc + 30ac",
+    "25a² + 49b² + 9c² + 70ab + 37bc + 30ac",
+    "25a² + 49b² + 9c² + 70ab + 42bc + 40ac"
+   ],
+   "hi": [
+    "25a² + 49b² + 9c² + 70ab + 42bc + 30ac",
+    "25a² + 49b² + 9c² + 74ab + 42bc + 30ac",
+    "25a² + 49b² + 9c² + 70ab + 37bc + 30ac",
+    "25a² + 49b² + 9c² + 70ab + 42bc + 40ac"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Algebra and Equations.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: 25a² + 49b² + 9c² + 70ab + 42bc + 30ac. Key concept: Algebra and Equations.",
+   "hi": "सही उत्तर: 25a² + 49b² + 9c² + 70ab + 42bc + 30ac। मुख्य अवधारणा: Algebra and Equations।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "The cost of a washing machine is 40% less than the cost of a TV. If the cost of the washing machine increases by 64% and that of the TV decreases by 20%, then what is the change in the total cost of 5 washing machines and 7 TVs?",
+   "hi": "एक वॉशिंग मशीन की कीमत, एक टीवी की कीमत से 40% कम है। यदि वॉशिंग मशीन की कीमत में 64% की वृद्धि की जाती है तथा टीवी की कीमत में 20% की कमी की जाती है, तो 5 वॉशिंग मशीन और 7 टीवी की कुल कीमत में होने वाला परिवर्तन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Decrease by 5%",
+    "Increase by 13%",
+    "Decrease by 4%",
+    "Increase by 5.2%"
+   ],
+   "hi": [
+    "5% की कमी",
+    "13% की वृद्धि",
+    "4% की कमी",
+    "5.2% की वृद्धि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: Increase by 5.2%. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 5.2% की वृद्धि। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The average price of three items of furniture is Rs 16845. If their prices are in the ratio 3:5:7, the price of the cheapest item (in Rs) is",
+   "hi": "फर्नीचर की तीन वस्तुओं का औसत मूल्य ₹ 16845 है। यदि उनके मूल्यो का अनुपात 3:5:7 है, तो सबसे सस्ती वस्तु का मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10107",
+    "5615",
+    "7861",
+    "3369"
+   ],
+   "hi": [
+    "10107",
+    "5615",
+    "7861",
+    "3369"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Average, Ages and Statistics.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 10107. Key concept: Average, Ages and Statistics.",
+   "hi": "सही उत्तर: 10107। मुख्य अवधारणा: Average, Ages and Statistics।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "The length of each of the two equal sides of an isosceles triangle is 89 cm each and the length of its base is 78 cm. The area (in cm²) of the triangle is:",
+   "hi": "एक समद्विबाहु त्रिभुज की दो समान भुजाओं में से प्रत्येक की लंबाई 89 cm है और इसके आधार की लंबाई 78 cm है। त्रिभुज का क्षेत्रफल (cm² में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3139",
+    "3134",
+    "3102",
+    "3120"
+   ],
+   "hi": [
+    "3139",
+    "3134",
+    "3102",
+    "3120"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Geometry and Mensuration.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 3120. Key concept: Geometry and Mensuration.",
+   "hi": "सही उत्तर: 3120। मुख्य अवधारणा: Geometry and Mensuration।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "Write the expanded form of (8a + 5b + 9c)².",
+   "hi": "(8a + 5b + 9c)² को विस्तारित रूप में लिखिए।"
+  },
+  "options": {
+   "en": [
+    "64a² + 25b² + 81c² + 80ab + 85bc + 144ac",
+    "64a² + 25b² + 81c² + 80ab + 90bc + 154ac",
+    "64a² + 25b² + 81c² + 84ab + 90bc + 144ac",
+    "64a² + 25b² + 81c² + 80ab + 90bc + 144ac"
+   ],
+   "hi": [
+    "64a² + 25b² + 81c² + 80ab + 85bc + 144ac",
+    "64a² + 25b² + 81c² + 80ab + 90bc + 154ac",
+    "64a² + 25b² + 81c² + 84ab + 90bc + 144ac",
+    "64a² + 25b² + 81c² + 80ab + 90bc + 144ac"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Algebra and Equations.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: 64a² + 25b² + 81c² + 80ab + 90bc + 144ac. Key concept: Algebra and Equations.",
+   "hi": "सही उत्तर: 64a² + 25b² + 81c² + 80ab + 90bc + 144ac। मुख्य अवधारणा: Algebra and Equations।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate 184²",
+   "hi": "184 ² का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33856",
+    "33866",
+    "33806",
+    "33836"
+   ],
+   "hi": [
+    "33856",
+    "33866",
+    "33806",
+    "33836"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Number System and Simplification.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 33856. Key concept: Number System and Simplification.",
+   "hi": "सही उत्तर: 33856। मुख्य अवधारणा: Number System and Simplification।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Evaluate: 16 + 18 ÷ 6 - 2 × 3",
+   "hi": "मूल्यांकन कीजिए: 16 + 18 ÷ 6 - 2 × 3"
+  },
+  "options": {
+   "en": [
+    "12",
+    "15",
+    "13",
+    "16"
+   ],
+   "hi": [
+    "12",
+    "15",
+    "13",
+    "16"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Number System and Simplification.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 13. Key concept: Number System and Simplification.",
+   "hi": "सही उत्तर: 13। मुख्य अवधारणा: Number System and Simplification।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The average marks of a student in six subjects is 94. After re-evaluation in three subjects the marks were changed to 89 from 75, 90 from 82 and 88 from 80. In the remaining subjects, the marks remained unchanged. Find the new average marks.",
+   "hi": "किसी विद्यार्थी का छह विषयों में औसत अंक 94 है। तीन विषयों म पुनमूल्यांकन के बाद अंक 75 से 89, 82 से 90 और 80 से 88 हो गए। शेष विषयों में अंक अपरिवर्तित रहे। नया औसत अंक ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "95",
+    "97",
+    "98",
+    "99"
+   ],
+   "hi": [
+    "95",
+    "97",
+    "98",
+    "99"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Average, Ages and Statistics.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 99. Key concept: Average, Ages and Statistics.",
+   "hi": "सही उत्तर: 99। मुख्य अवधारणा: Average, Ages and Statistics।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Express the value of 35.63 − 47.058 + 10.36 − 24.28 + 5.316 × 5 as a vulgar fraction.",
+   "hi": "निम्नलिखित का मान साधारण (vulgar) भिन्न के रूप में व्यक्त कीजिए: 35.63 − 47.058 + 10.36 − 24.28 + 5.316 × 5"
+  },
+  "options": {
+   "en": [
+    "1 29/125",
+    "2 13/58",
+    "1 31/48",
+    "1 21/47"
+   ],
+   "hi": [
+    "1 29/125",
+    "2 13/58",
+    "1 31/48",
+    "1 21/47"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Number System and Simplification.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 1 29/125. Key concept: Number System and Simplification.",
+   "hi": "सही उत्तर: 1 29/125। मुख्य अवधारणा: Number System and Simplification।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "If the radius of a hemisphere is increased by 50%, then find the percentage increase in the volume. (Take π = 22/7)",
+   "hi": "यदि एक अर्धगोले की त्रिज्या में 50% की वृद्धि की जाए, तो आयतन में प्रतिशत वृद्धि ज्ञात कीजिए। (π = 22/7 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "137.5%",
+    "125%",
+    "150%",
+    "112.5%"
+   ],
+   "hi": [
+    "137.5%",
+    "125%",
+    "150%",
+    "112.5%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Geometry and Mensuration.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 125%. Key concept: Geometry and Mensuration.",
+   "hi": "सही उत्तर: 125%। मुख्य अवधारणा: Geometry and Mensuration।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "If the mean of the following data is 37, then the value of X is:\n\n| xi | 20 | 30 | 40 | 85 |\n|---|---|---|---|---|\n| fi | 19 | X | 13 | 24 |",
+   "hi": "यदि निम्नलिखित आंकड़ों का माध्य 37 है, तो X का मान क्या है? xi 20 30 40 85 fi 19 X 13 24"
+  },
+  "options": {
+   "en": [
+    "106",
+    "107",
+    "124",
+    "125"
+   ],
+   "hi": [
+    "106",
+    "107",
+    "124",
+    "125"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Average, Ages and Statistics.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 124. Key concept: Average, Ages and Statistics.",
+   "hi": "सही उत्तर: 124। मुख्य अवधारणा: Average, Ages and Statistics।"
+  },
+  "chapter": "Average, Ages and Statistics",
+  "visual": {
+   "type": "data-table",
+   "data": {
+    "xi": [
+     20,
+     30,
+     40,
+     85
+    ],
+    "fi": [
+     19,
+     "X",
+     13,
+     24
+    ]
+   },
+   "placeholder": "Table transcribed in question text."
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "If 214 apples were distributed among Ajay, Amit, and Amar in the ratio 1/5: 1/7: 1/6, how many apples did the Amar get?",
+   "hi": "यदि अजय, अमित और अमर के बीच 214 सेबों को 1/5 : 1/7 : 1/6 के अनुपात में वितरित किया जाए, तो अमर को कितने सेब मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "40",
+    "70",
+    "100",
+    "80"
+   ],
+   "hi": [
+    "40",
+    "70",
+    "100",
+    "80"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Ratio and Proportion.",
+   "keyConcept": "Ratio and Proportion • Mathematics",
+   "en": "Correct answer: 70. Key concept: Ratio and Proportion.",
+   "hi": "सही उत्तर: 70। मुख्य अवधारणा: Ratio and Proportion।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "(a¹⁰ × b³ × c⁹)/(a⁹ × b⁶ × c⁹) in simplified form is:",
+   "hi": "(a¹⁰ × b³ × c⁹)/(a⁹ × b⁶ × c⁹) का सरलतम रूप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "(a⁻¹) × (b⁻⁹) × (c⁻⁸)",
+    "(a⁻¹) × (b⁻³) × (c⁻¹⁰)",
+    "(a¹) × (b⁻³) × (c⁰)",
+    "(a¹) × (b⁻⁹) × (c⁻⁷)"
+   ],
+   "hi": [
+    "(a⁻¹) × (b⁻⁹) × (c⁻⁸)",
+    "(a⁻¹) × (b⁻³) × (c⁻¹⁰)",
+    "(a¹) × (b⁻³) × (c⁰)",
+    "(a¹) × (b⁻⁹) × (c⁻⁷)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Algebra and Equations.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: (a¹) × (b⁻³) × (c⁰). Key concept: Algebra and Equations.",
+   "hi": "सही उत्तर: (a¹) × (b⁻³) × (c⁰)। मुख्य अवधारणा: Algebra and Equations।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "By selling an article at 2/5 of its actual selling price, Manav incurs a loss of 27%. If he sells it at 84% of its actual selling price, then the profit percentage is:",
+   "hi": "एक वस्तु को उसके वास्तविक विक्रय मूल्य के 2/5 पर बेचने से मानव को 27% की हानि होती है। यदि वह उसे वास्तविक विक्रय मूल्य के 84% पर बेचे, तो लाभ प्रतिशत कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "56.9%",
+    "52.6%",
+    "53.3%",
+    "55.5%"
+   ],
+   "hi": [
+    "56.9%",
+    "52.6%",
+    "53.3%",
+    "55.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Percentage, Profit & Loss and Discount.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 53.3%. Key concept: Percentage, Profit & Loss and Discount.",
+   "hi": "सही उत्तर: 53.3%। मुख्य अवधारणा: Percentage, Profit & Loss and Discount।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of (cos35°/sin55°) − (sin11°/cos79°) + cos28°cosec62° + cos0°.",
+   "hi": "(cos35°/sin55°) − (sin11°/cos79°) + cos28°cosec62° + cos0° का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "2",
+    "1",
+    "−1"
+   ],
+   "hi": [
+    "0",
+    "2",
+    "−1",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Trigonometry.",
+   "keyConcept": "Trigonometry • Mathematics",
+   "en": "Correct answer: 2. Key concept: Trigonometry.",
+   "hi": "सही उत्तर: 2। मुख्य अवधारणा: Trigonometry।"
+  },
+  "chapter": "Trigonometry"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 12,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Among five people named A, B, C, D and E, each has a certain age. D is four times the age of C. A is two times the age of C. D is five times the age of B. The age of B is 12. If E is thrice the age of A, what is the age of E?",
+   "hi": "पाँच व्यक्तियों A, B, C, D और E में से, D की आयु, C की आयु की चार गुना है। A की आयु, C की आयु की दो गुनी है। D की आयु, B की आयु की पाँच गुनी है। B की आयु 12 है। यदि E की आयु, A की आयु की तीन गुनी है, तो E की आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "90",
+    "92",
+    "88",
+    "94"
+   ],
+   "hi": [
+    "90",
+    "92",
+    "88",
+    "94"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Mathematical Operations, Direction and DI.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: 90. Key concept: Mathematical Operations, Direction and DI.",
+   "hi": "सही उत्तर: 90। मुख्य अवधारणा: Mathematical Operations, Direction and DI।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All ovals are bins. No bin is a car. No bin is a plum. Conclusions: (I): No oval is a car. (II): Some plums are cars.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई सूचना सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करता है/करते हैं? कथन: सभी ओवल, डिब्बे हैं। कोई डिब्बा, कार नहीं है। कोई डिब्बा, बेर नहीं है। निष्कर्ष: (I): कोई ओवल, कार नहीं है। (II): कुछ बेर, कार हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Syllogism and Statements.",
+   "keyConcept": "Syllogism and Statements • General Intelligence & Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? VCF PWZ JQT DKN?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई शृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? VCF PWZ JQT DKN ?"
+  },
+  "options": {
+   "en": [
+    "EHX",
+    "XEH",
+    "XHE",
+    "EXH"
+   ],
+   "hi": [
+    "EHX",
+    "XEH",
+    "XHE",
+    "EXH"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: XEH. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: XEH। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series. OHA MFY KDW IBU?",
+   "hi": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन कीजिए जो निम्नलिखित श्रृंखला में प्रश्न चिह्न (?) को प्रतिस्थापित कर सकता है। OHA MFY KDW IBU ?"
+  },
+  "options": {
+   "en": [
+    "GZS",
+    "GSZ",
+    "SGZ",
+    "SZG"
+   ],
+   "hi": [
+    "GZS",
+    "GSZ",
+    "SGZ",
+    "SZG"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: GZS. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: GZS। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Pratap starts from Point A and drives 16 km towards south. He then takes a right turn, drives 13 km, turns right and drives 18 km. He then takes a right turn and drives 18 km. He takes a final right turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "प्रताप बिंदु A से चलना शुरू करता है और दक्षिण की ओर 16 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 13 km ड्राइव करता है, फिर दाए मुड़ता है और 18 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 18 km ड्राइव करता है। वह अंत में दाएं मुड़ता है और 2 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर फिर से पहुँचने के लिए उसे कितनी दूर (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तर्क निर्दिष्ट न किया गया हो, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "6 km to the west",
+    "3 km to the west",
+    "7 km to the west",
+    "5 km to the west"
+   ],
+   "hi": [
+    "पश्चिम की ओर 6 km",
+    "पश्चिम की ओर 3 km",
+    "पश्चिम की ओर 7 km",
+    "पश्चिम की ओर 5 km"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Mathematical Operations, Direction and DI.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: 5 km to the west. Key concept: Mathematical Operations, Direction and DI.",
+   "hi": "सही उत्तर: पश्चिम की ओर 5 km। मुख्य अवधारणा: Mathematical Operations, Direction and DI।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will be come in place of the question mark (?) in the following equation? 13 D 32 C 36 B 49 A 49 =?",
+   "hi": "यदि ‘A’ का अथ ‘÷’ है, ‘B’ का अथ ‘×’ है, ‘C’ का अथ ‘+’ है और ‘D’ का अथ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 13 D 32 C 36 B 49 A 49 = ?"
+  },
+  "options": {
+   "en": [
+    "19",
+    "15",
+    "18",
+    "17"
+   ],
+   "hi": [
+    "19",
+    "15",
+    "18",
+    "17"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Analogy and Odd One Out.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: 17. Key concept: Analogy and Odd One Out.",
+   "hi": "सही उत्तर: 17। मुख्य अवधारणा: Analogy and Odd One Out।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Refer to the given number, symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 7 5 ^ 5 + % 5 6 $ 2 3 * 6 + 3 & 4? $ # 6 1 2 3 & 6 3 % @ (Right) How many such symbols are there each of which is immediately preceded by a number and immediately followed by another symbol?",
+   "hi": "दी गई संख्या, प्रतीक शृंखला का संदर्भ लें और निम्नलिखित प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी है। (बायाँ) 7 5 ^ 5 + % 5 6 $ 2 3 * 6 + 3 & 4 ? $ # 6 1 2 3 & 6 3 % @ (दायाँ) ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक संख्या और ठीक बाद एक अन्य प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 3. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: 3। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "What will come in the place of the question mark (?) in the following equation if ‘÷’ and ‘−' are interchanged and ‘+’ and ‘×’ are interchanged? 10 + 52 − 13 × 4 ÷ 18 =?",
+   "hi": "यदि निम्नलिखित समीकरण में '÷' और '−' को आपस में बदल दिया जाए तथा '+' और '×' को आपस में बदल दिया जाए, तो इसमें प्रश्न चिह्न (?) के स्थान पर क्या आएगा,? 10 + 52 − 13 × 4 ÷ 18 = ?"
+  },
+  "options": {
+   "en": [
+    "19",
+    "26",
+    "22",
+    "24"
+   ],
+   "hi": [
+    "19",
+    "26",
+    "22",
+    "24"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Analogy and Odd One Out.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: 26. Key concept: Analogy and Odd One Out.",
+   "hi": "सही उत्तर: 26। मुख्य अवधारणा: Analogy and Odd One Out।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "A question is given, followed by two statements labelled I and II. Identify which of the statements is/are sufficient to answer the question. A, B, C, D and E are sitting in a straight line facing north. Who sits on the extreme left end? (I) Exactly 2 people sit between A and E. (II) Exactly 2 people sit between B and C.",
+   "hi": "एक प्रश्न दिया गया है जिसके बाद I और II से अंकित दो कथन दिए गए हैं। पहचान कीजिए कि कौन-सा/से कथन, प्रश्न का उत्तर देने के लिए पर्याप्त है/ हैं। A, B, C, D और E उत्तर की ओर अभिमुख होकर एक सीधी रेखा में बैठे हैं। बाएं छोर पर कौन बैठा है? (I) A और E के बीच ठीक 2 व्यक्ति बैठे हैं। (II) B और C के बीच ठीक 2 व्यक्ति बैठे हैं।"
+  },
+  "options": {
+   "en": [
+    "Both Statements I and II put together (and not independently) are sufficient to answer the question.",
+    "Data in Statement I alone is sufficient to answer the question, while data in Statement II alone is not.",
+    "Both Statements I and II put together are not sufficient to answer the question.",
+    "Data in Statement II alone is sufficient to answer the question, while data in Statement I alone is not."
+   ],
+   "hi": [
+    "कथन I और II दोनों एक साथ (स्वतंत्र रूप से नहीं) प्रश्न का उत्तर देने के लिए पर्याप्त हैं। कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है,",
+    "जबकि कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II दोनों एक साथ मिलकर भी प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।",
+    "कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Seating, Ranking and Arrangement.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence & Reasoning",
+   "en": "Correct answer: Both Statements I and II put together are not sufficient to answer the question.. Key concept: Seating, Ranking and Arrangement.",
+   "hi": "सही उत्तर: कथन I और II दोनों एक साथ मिलकर भी प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।। मुख्य अवधारणा: Seating, Ranking and Arrangement।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "L is brother of K. Q is married to N. Z is mother of L. N is daughter of Z. P is wife of K. How is Q related to K?",
+   "hi": "L, K का भाई है। Q का विवाह N से हुआ है। Z, L की माँ है। N, Z की बेटी है। P, K की पत्नी है। Q का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister’s husband",
+    "Mother’s father",
+    "Father’s brother",
+    "Brother"
+   ],
+   "hi": [
+    "बहन का पति",
+    "माँ के पिता",
+    "पिता का भाई",
+    "भाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Coding-Decoding and Blood Relations.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: Sister’s husband. Key concept: Coding-Decoding and Blood Relations.",
+   "hi": "सही उत्तर: बहन का पति। मुख्य अवधारणा: Coding-Decoding and Blood Relations।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 6 $ < 8 1 ^ 3 * 2 @ 7 # 4 & 5 % @ 9 (Right) If all the symbols are dropped from the series, which of the following will be fifth from right?",
+   "hi": "दी गई संख्या और प्रतीक श्रृंखला को देखिए और उसके बाद आने वाले प्रश्न का उत्तर दीजिए। गणना केवल बाएँ से दाएँ करनी है। (बाएँ) 6 $ < 8 1 ^ 3 * 2 @ 7 # 4 & 5 % @ 9 (दाएँ) यदि श्रृंखला से सभी प्रतीक हटा दिए जाएँ, तो निम्नलिखित में से कौन-सा दाएँ से पाँचवाँ होगा?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "7",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "2",
+    "7",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 2. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: 2। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code language, ‘PLOT’ is coded as ‘9137’ and ‘LIFE’ is coded as ‘4872’. What is the code for ‘L’ in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में 'PLOT' को '9137' के रूप में कूटबद्ध किया जाता है और 'LIFE' को '4872' के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में 'L' के लिए कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "1",
+    "4",
+    "3"
+   ],
+   "hi": [
+    "7",
+    "1",
+    "4",
+    "3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Coding-Decoding and Blood Relations.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: 7. Key concept: Coding-Decoding and Blood Relations.",
+   "hi": "सही उत्तर: 7। मुख्य अवधारणा: Coding-Decoding and Blood Relations।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Select the letter-cluster pair that best represents a similar relationship to the one expressed in the pairs of letter- clusters given below. OQP: PTO VWV: WZU",
+   "hi": "उस अक्षर-समूह युग्म का चयन कीजिए जो नीचे दिए गए अक्षर-समूह युग्मो में व्यक्त संबंध के समान संबंध को सर्वोत्तम रूप से दर्शाता है। OQP : PTO VWV : WZU"
+  },
+  "options": {
+   "en": [
+    "HFN: IIM",
+    "NEO: OHL",
+    "KND: LQF",
+    "QEK: RHI"
+   ],
+   "hi": [
+    "HFN : IIM",
+    "NEO : OHL",
+    "KND : LQF",
+    "QEK : RHI"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: HFN: IIM. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: HFN : IIM। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Which of the following letter-clusters should replace # and % so that the pattern and relationship followed between the letter-cluster pair on the left side of:: is the same as that on the right side of::? #: DHJ:: BFH: %",
+   "hi": "निम्नलिखित में से किन अक्षर-समूहों द्वारा # और % को प्रतिस्थापित करने पर :: के बायीं ओर के अक्षर-समूह युग्म के बीच का पैटन और संबंध, :: के दायीं ओर के अक्षर-समूह युग्म के बीच के पैटन और संबंध के समान हो जाएगा? # : DHJ :: BFH : %"
+  },
+  "options": {
+   "en": [
+    "# = JNP, % = VZB",
+    "# = JNP, % = WZB",
+    "# = KNP, % = VZB",
+    "# = JNP, % = VZO"
+   ],
+   "hi": [
+    "# = JNP, % = VZB",
+    "# = JNP, % = WZB",
+    "# = KNP, % = VZB",
+    "# = JNP, % = VZO"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: # = JNP, % = VZB. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: # = JNP, % = VZB। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter- cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन- सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, अक्षर-समूह में व्यंजन/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "CJSX",
+    "BIRW",
+    "JQZF",
+    "UBKP"
+   ],
+   "hi": [
+    "CJSX",
+    "BIRW",
+    "JQZF",
+    "UBKP"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: JQZF. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: JQZF। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Select the letter-cluster pair that best represents a similar relationship to the one expressed in the pairs of letter- clusters given below. NGJ: OJE MHK: NKF",
+   "hi": "उस अक्षर-समूह युग्म का चयन कीजिए जो नीचे दिए गए अक्षर-समूह युग्मो में व्यक्त संबंध के समान संबंध को सर्वोत्तम रूप से दर्शाता है। NGJ : OJE MHK : NKF"
+  },
+  "options": {
+   "en": [
+    "XHJ: YKF",
+    "KNI: LQD",
+    "JJK: KME",
+    "LMO: MOJ"
+   ],
+   "hi": [
+    "XHJ : YKF",
+    "KNI : LQD",
+    "JJK : KME",
+    "LMO : MOJ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: KNI: LQD. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: KNI : LQD। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 18 49 18 45 18 41 18?",
+   "hi": "निम्नांकित श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आएगा? 18 49 18 45 18 41 18 ?"
+  },
+  "options": {
+   "en": [
+    "31",
+    "34",
+    "37",
+    "29"
+   ],
+   "hi": [
+    "31",
+    "34",
+    "37",
+    "29"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 37. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: 37। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 180 131 90 57 32?",
+   "hi": "निम्नांकित श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आएगा? 180 131 90 57 32 ?"
+  },
+  "options": {
+   "en": [
+    "22",
+    "20",
+    "17",
+    "15"
+   ],
+   "hi": [
+    "22",
+    "20",
+    "17",
+    "15"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 15. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: 15। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. E lives on an even numbered floor but not 6. The sum of floors on which A and E live is 7. F lives immediately above B. The sum of floors on which E and D live is 3. How many people live between A and D?",
+   "hi": "A, B, C, D, E और F एक ही भवन के छ: विभिन्न तलों पर रहते हैं। भवन में सबसे निचले तल का क्रमांक 1 है, उसके ऊपर वाले तल का क्रमांक 2 है, और इसी प्रकार क्रमांकित अन्य तलों के साथ सबसे ऊपर वाले तल का क्रमांक 6 है। E एक सम संख्या वाले तल पर रहता है, किंतु 6 पर नहीं। A और E जिन तलों पर रहते हैं उनका योगफल 7 है। B के ठीक ऊपर F रहता है। E और D जिन तलों पर रहते हैं उनका योगफल 3 है। A और D के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Seating, Ranking and Arrangement.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence & Reasoning",
+   "en": "Correct answer: 3. Key concept: Seating, Ranking and Arrangement.",
+   "hi": "सही उत्तर: 3। मुख्य अवधारणा: Seating, Ranking and Arrangement।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "L, K, M, N, O and P are sitting around a circular table facing the centre. L sits fourth to the right of O. M sits second to the left of L. N is not the immediate neighbour of M. K sits second to the right of N. How many people are sitting between P and N, when counted from the left of N?",
+   "hi": "L, K, M, N, O और P एक गोलाकार मेज के परित: मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। O के दाईं ओर से चौथे स्थान पर L बैठा है। L के बाईं ओर से दूसरे स्थान पर M बैठा है। M का निकटतम पड़ोोसी N नहीं है। N के दाईं ओर से दूसरे स्थान पर K बैठा है। N के बाईं ओर से गिनने पर P और N के बीच कितने लोग बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "One",
+    "Two",
+    "Three"
+   ],
+   "hi": [
+    "कोई नहीं",
+    "एक",
+    "दो",
+    "तीन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Seating, Ranking and Arrangement.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence & Reasoning",
+   "en": "Correct answer: One. Key concept: Seating, Ranking and Arrangement.",
+   "hi": "सही उत्तर: एक। मुख्य अवधारणा: Seating, Ranking and Arrangement।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "A, B, C, D, E, F and G live on seven different floors of the same building. The lowermost floor on the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 7. C lives on the sixth floor. Only three people live between C and F. A lives on an even numbered floor. D lives on one of the floors below B but immediately above F. E lives on one of the floors above C. Who lives on the lowermost floor?",
+   "hi": "A, B, C, D, E, F और G एक ही भवन के सात विभिन्न तलों पर रहते हैं। भवन के सबसे नीचे वाले तल का क्रमांक 1 है, उसके ऊपर वाले तल का क्रमांक 2 है और इसी प्रकार क्रमांकित तलों के साथ सबसे ऊपर वाले तल का क्रमांक 7 है। C छठे तल पर रहता है। C और F के बीच केवल तीन व्यक्ति रहते हैं। A सम क्रमांक वाले तल पर रहता है। B के नीचे किसी तल पर किंतु F के ठीक ऊपर D रहता है। C के ऊपर किसी तल पर E रहता है। सबसे निचले तल पर कौन रहता है?"
+  },
+  "options": {
+   "en": [
+    "G",
+    "F",
+    "E",
+    "B"
+   ],
+   "hi": [
+    "G",
+    "F",
+    "E",
+    "B"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Seating, Ranking and Arrangement.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence & Reasoning",
+   "en": "Correct answer: G. Key concept: Seating, Ranking and Arrangement.",
+   "hi": "सही उत्तर: G। मुख्य अवधारणा: Seating, Ranking and Arrangement।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों म से तीन अक्षर-समूह युग्म एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन सा अक्षर-समूह युग्म, उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, अक्षर-समूह युग्म में व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "NJ – SO",
+    "VQ – ZU",
+    "GB – KF",
+    "MH – QL"
+   ],
+   "hi": [
+    "NJ – SO",
+    "VQ – ZU",
+    "GB – KF",
+    "MH – QL"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Series and Letter Patterns.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: NJ – SO. Key concept: Series and Letter Patterns.",
+   "hi": "सही उत्तर: NJ – SO। मुख्य अवधारणा: Series and Letter Patterns।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code,‘silence gold words’ is coded as ‘nu mh ke’,‘gold is precious’ is coded as ‘mh bi py’ and‘silence is calm’ is coded as ‘nu py gh’.What is the possible code for 'gold silence' in that language?",
+   "hi": "एक निश्चित कूट में, 'silence gold words' को 'nu mh ke' के रूप म कूटबद्ध किया जाता है, 'gold is precious' को 'mh bi py' के रूप म कूटबद्ध किया जाता है और 'silence is calm' को 'nu py gh' के रूप में कूटबद्ध किया जाता है। उसी भाषा में 'gold silence' के लिए संभावित कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "mh nu",
+    "nu ke",
+    "bi ke",
+    "mh bi"
+   ],
+   "hi": [
+    "mh nu",
+    "nu ke",
+    "bi ke",
+    "mh bi"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Coding-Decoding and Blood Relations.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: mh nu. Key concept: Coding-Decoding and Blood Relations.",
+   "hi": "सही उत्तर: mh nu। मुख्य अवधारणा: Coding-Decoding and Blood Relations।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Select the option in which the numbers share the same relationship as that shared by the given pairs of numbers. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 18, 111 13, 81",
+   "hi": "उस विकल्प का चयन कीजिए जिसमें संख्याओं के बीच वही संबंध है जो संबंध दिए गए संख्या-युग्मों के बीच है। (नोट: संख्याओं को उनके घटक अंकों में तोड़ें बिना पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएं, जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि, की जा सकती हैं। 13 को 1 और 3 में तोड़ने और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) 18, 111 13, 81"
+  },
+  "options": {
+   "en": [
+    "15, 93",
+    "19, 114",
+    "12, 69",
+    "17, 104"
+   ],
+   "hi": [
+    "15, 93",
+    "19, 114",
+    "12, 69",
+    "17, 104"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Mathematical Operations, Direction and DI.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: 15, 93. Key concept: Mathematical Operations, Direction and DI.",
+   "hi": "सही उत्तर: 15, 93। मुख्य अवधारणा: Mathematical Operations, Direction and DI।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Select the option in which the numbers share the same relationship as that shared by the given pair of numbers. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 12, 113 15, 140",
+   "hi": "उस विकल्प का चयन कीजिए जिसमें संख्याओं के बीच वही संबंध है जो संबंध दिए गए संख्या-युग्म के बीच है। (नोट: संख्याओं को उनके घटक अंकों में तोड़ें बिना पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएं, जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि, की जा सकती हैं। 13 को 1 और 3 में तोड़ने और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) 12, 113 15, 140"
+  },
+  "options": {
+   "en": [
+    "14, 126",
+    "8, 67",
+    "17, 136",
+    "11, 104"
+   ],
+   "hi": [
+    "14, 126",
+    "8, 67",
+    "17, 136",
+    "11, 104"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Mathematical Operations, Direction and DI.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: 11, 104. Key concept: Mathematical Operations, Direction and DI.",
+   "hi": "सही उत्तर: 11, 104। मुख्य अवधारणा: Mathematical Operations, Direction and DI।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which of the following states is also known as the ‘Molassis basin’, which is made up of soft unconsolidated deposits?",
+   "hi": "निम्नलिखित में से किस राज्य को 'मोलासिस बेसिन' ('Molassis basin') के रूप में भी जाना जाता है, जो नरम असंगठित निक्षेपों से बना है?"
+  },
+  "options": {
+   "en": [
+    "Tripura",
+    "Assam",
+    "Mizoram",
+    "Meghalaya"
+   ],
+   "hi": [
+    "त्रिपुरा",
+    "असम",
+    "मिज़ोरम",
+    "मेघालय"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Geography and Environment.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Mizoram. Key concept: Geography and Environment.",
+   "hi": "सही उत्तर: मिज़ोरम। मुख्य अवधारणा: Geography and Environment।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "What was the venue of the 23rd meeting of the Shanghai Cooperation Organisation (SCO) in 2024?",
+   "hi": "2024 में शंघाई सहयोग संगठन (SCO) की 23वीं बैठक का आयोजन स्थल कहाँ था?"
+  },
+  "options": {
+   "en": [
+    "Islamabad, Pakistan",
+    "Dhaka, Bangladesh",
+    "Shanghai, China",
+    "New Delhi, India"
+   ],
+   "hi": [
+    "इस्लामाबाद, पाकिस्तान",
+    "ढाका, बांग्लादेश",
+    "शंघाई, चीन",
+    "नई दिल्ली, भारत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Islamabad, Pakistan. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: इस्लामाबाद, पाकिस्तान। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 60,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "In May 2024, the Indian Air Force successfully tested its Arogya Maitri Disaster Management Cube in __________.",
+   "hi": "मई 2024 में, भारतीय वायु सेना ने __________ में अपने आरोग्य मैत्री आपदा प्रबंधन क्यूब (Arogya Maitri Disaster Management Cube) का सफलतापूर्वक परीक्षण किया।"
+  },
+  "options": {
+   "en": [
+    "Pokhran",
+    "Agra",
+    "Bhuj",
+    "Mysuru"
+   ],
+   "hi": [
+    "पोखरण",
+    "आगरा",
+    "भुज",
+    "मैसूर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Agra. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: आगरा। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 61,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Science, Technology and Space",
+  "question": {
+   "en": "What is the name of the Lunar Polar Exploration Mission, a collaboration with Japan's JAXA which was approved by India's National Space Commission in October 2024?",
+   "hi": "जापान के JAXA के सहयोग से चंद्र ध्रुुवीय अन्वेषण मिशन (Lunar Polar Exploration Mission) का नाम क्या है जिसे अक्टूबर 2024 म भारत के राष्ट्रीय अंतरिक्ष आयोग द्वारा अनुमोदित किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Lupex",
+    "Mopex",
+    "SpaceX",
+    "Moonet"
+   ],
+   "hi": [
+    "लुपेक्स (Lupex)",
+    "मोपेक्स (Mopex)",
+    "स्पेसएक्स (SpaceX)",
+    "मूनेट (Moonet)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Science, Technology and Space.",
+   "keyConcept": "Science, Technology and Space • General Awareness",
+   "en": "Correct answer: Lupex. Key concept: Science, Technology and Space.",
+   "hi": "सही उत्तर: लुपेक्स (Lupex)। मुख्य अवधारणा: Science, Technology and Space।"
+  },
+  "chapter": "Science, Technology and Space"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 62,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following Constitution Amendments empowers Parliament to establish common High court for two or more than two States?",
+   "hi": "निम्नलिखित में से कौन-सा संविधान संशोधन, संसद को दो या दो से अधिक राज्यों के लिए एक साझा उच्च न्यायालय स्थापित करने का अधिकार देता है?"
+  },
+  "options": {
+   "en": [
+    "6th Constitutional Amendment Act",
+    "8th Constitutional Amendment Act",
+    "7th Constitutional Amendment Act",
+    "9th Constitutional Amendment Act"
+   ],
+   "hi": [
+    "6वाँ संविधान संशोधन अधिनियम",
+    "8वाँ संविधान संशोधन अधिनियम",
+    "7वाँ संविधान संशोधन अधिनियम",
+    "9वाँ संविधान संशोधन अधिनियम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Indian Polity and Constitution.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: 7th Constitutional Amendment Act. Key concept: Indian Polity and Constitution.",
+   "hi": "सही उत्तर: 7वाँ संविधान संशोधन अधिनियम। मुख्य अवधारणा: Indian Polity and Constitution।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 63,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "Who is the author of 'Fiction as History: The Novel and the City in Modern North India,' published in 2019?",
+   "hi": "2019 में प्रकाशित 'फिक्शन एज हिस्ट्री: द नॉवेल एंड द सिटी इन मॉडन नॉथ इंडिया (Fiction as History: The Novel and the City in Modern North India)' के लेखक कौन हैं?"
+  },
+  "options": {
+   "en": [
+    "Vasudha Dalmia",
+    "Arundhati Roy",
+    "Salman Rushdie",
+    "Jhumpa Lahiri"
+   ],
+   "hi": [
+    "वसुधा डालमिया",
+    "अरुंधति रॉय",
+    "सलमान रुश्दी",
+    "झुम्पा लाहिड़ी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: History, Art and Culture.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Vasudha Dalmia. Key concept: History, Art and Culture.",
+   "hi": "सही उत्तर: वसुधा डालमिया। मुख्य अवधारणा: History, Art and Culture।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 65,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "The Khilafat committee was formed in Bombay, to defend temporal powers of Khalifa, in _________.",
+   "hi": "खलीफा की लौकिक शक्तियों (Khalifa's temporal powers) की रक्षा के लिए, बॉम्बे में _________ में एक खिलाफत समिति का गठन किया गया था।"
+  },
+  "options": {
+   "en": [
+    "July 1919",
+    "June 1919",
+    "March 1919",
+    "January 1919"
+   ],
+   "hi": [
+    "जुलाई 1919",
+    "जून 1919",
+    "मार्च 1919",
+    "जनवरी 1919"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: March 1919. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: मार्च 1919। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 66,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "According to the Annual Report 2019-20 of the Ministry of Textiles, India's textile industry contributes what percentage to the industry output, in value terms?",
+   "hi": "कपड़ा मंत्रालय की वार्षिक रिपोट 2019-20 के अनुसार, भारत का कपड़ा उद्योोग मूल्य के संदर्भ में उद्योोग उत्पादन में कितने प्रतिशत का योगदान देता है?"
+  },
+  "options": {
+   "en": [
+    "7%",
+    "6%",
+    "15%",
+    "18%"
+   ],
+   "hi": [
+    "7%",
+    "6%",
+    "15%",
+    "18%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Economy and Business.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: 7%. Key concept: Economy and Business.",
+   "hi": "सही उत्तर: 7%। मुख्य अवधारणा: Economy and Business।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 69,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "In which of the following cases did the Supreme Court mention that the Fundamental Right to Primary Education is the Right to Life under Article 21 of the Indian Constitution?",
+   "hi": "सर्वोच्च न्यायालय ने निम्नलिखित में से किस मामले में उल्लेख किया कि प्राथमिक शिक्षा का मौलिक अधिकार भारतीय संविधान के अनुच्छेद 21 के अंतगत जीवन का अधिकार है?"
+  },
+  "options": {
+   "en": [
+    "P Sambamurthy vs Union of India",
+    "Navtej Singh Johar vs Union of India",
+    "Unni Krishnan vs State of Andhra Pradesh",
+    "Shreya Singhal vs Union of India"
+   ],
+   "hi": [
+    "पी. सांबमूर्ति बनाम भारत संघ (P Sambamurthy vs Union of India)",
+    "नवतेज सिंह जौहर बनाम भारत संघ (Navtej Singh Johar vs Union of India)",
+    "उन्नीकृष्णन बनाम आंध्र प्रदेश राज्य (Unni Krishnan vs State of Andhra Pradesh)",
+    "श्रेया सिंघल बनाम भारत संघ (Shreya Singhal vs Union of India)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Indian Polity and Constitution.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Unni Krishnan vs State of Andhra Pradesh. Key concept: Indian Polity and Constitution.",
+   "hi": "सही उत्तर: उन्नीकृष्णन बनाम आंध्र प्रदेश राज्य (Unni Krishnan vs State of Andhra Pradesh)। मुख्य अवधारणा: Indian Polity and Constitution।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 70,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "Manyakheta was the capital of which of following dynasties during the eighth century AD?",
+   "hi": "आठवीं शताब्दी ईस्वी के दौरान मान्यखेत (Manyakheta) निम्नलिखित म से किस राजवंश की राजधानी थी?"
+  },
+  "options": {
+   "en": [
+    "Rashtrakuta",
+    "Pratiharas",
+    "Chera",
+    "Pala"
+   ],
+   "hi": [
+    "राष्ट्रकूट",
+    "प्रतिहार",
+    "चेरा",
+    "पाल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: History, Art and Culture.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: Rashtrakuta. Key concept: History, Art and Culture.",
+   "hi": "सही उत्तर: राष्ट्रकूट। मुख्य अवधारणा: History, Art and Culture।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 72,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "How many seats did the Bhartiya Janata Party win in the Jammu & Kashmir assembly elections held in 2024?",
+   "hi": "2024 में हुए जम्मू-कश्मीर विधानसभा चुनाव में, भारतीय जनता पार्टी ने कितनी सीटें जीतीं?"
+  },
+  "options": {
+   "en": [
+    "39",
+    "19",
+    "29",
+    "49"
+   ],
+   "hi": [
+    "39",
+    "19",
+    "29",
+    "49"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: 29. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: 29। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 76,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Which of the following articles deals with the office of the special officer for Linguistic Minorities?",
+   "hi": "निम्नलिखित में से कौन-सा अनुच्छेद, भाषाई अल्पसंख्यकों के लिए विशेष अधिकारी के पद से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "350-B",
+    "351-B",
+    "351-A",
+    "350-A"
+   ],
+   "hi": [
+    "350-B",
+    "351-B",
+    "351-A",
+    "350-A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: 350-B. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: 350-B। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 77,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Which of the following teams won the 17th Edition of Indian Premier League?",
+   "hi": "निम्नलिखित में से किस टीम ने इंडियन प्रीमियर लीग का 17वां संस्करण जीता?"
+  },
+  "options": {
+   "en": [
+    "Kolkata Knight Riders",
+    "Delhi Capitals",
+    "Mumbai Indians",
+    "Chennai Superkings"
+   ],
+   "hi": [
+    "कोलकाता नाइट राइडस",
+    "दिल्ली कैपिटल्स",
+    "मुंबई इंडियंस",
+    "चेन्नई सुपरकिंग्स"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Current Affairs, Awards and Sports.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Kolkata Knight Riders. Key concept: Current Affairs, Awards and Sports.",
+   "hi": "सही उत्तर: कोलकाता नाइट राइडस। मुख्य अवधारणा: Current Affairs, Awards and Sports।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 79,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "What is the primary function of ‘viharas’ in Buddhist architecture?",
+   "hi": "बौद्ध वास्तुकला में ‘विहार (viharas)’ का प्राथमिक कार्य क्या था?"
+  },
+  "options": {
+   "en": [
+    "To serve as meditation halls",
+    "To house relics",
+    "To serve as residential places for Buddhist priests",
+    "To hold public gatherings"
+   ],
+   "hi": [
+    "ध्यान कक्ष के रूप म",
+    "अवशेषों को रखना",
+    "बौद्ध भिक्षुओं के लिए आवासीय स्थान",
+    "सावजनिक सभा आयोजन स्थल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: History, Art and Culture.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: To serve as residential places for Buddhist priests. Key concept: History, Art and Culture.",
+   "hi": "सही उत्तर: बौद्ध भिक्षुओं के लिए आवासीय स्थान। मुख्य अवधारणा: History, Art and Culture।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 80,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Match the Following:\n\n| Column A | Column B |\n|---|---|\n| 1. Marginal Efficiency of Capital | A. Spending on consumer goods |\n| 2. Autonomous Investment | B. Tendency for employment to fluctuate |\n| 3. Consumption Function | C. Expected rate of return on investment |\n| 4. Paradox of Thrift | D. Investment independent of income |\n| 5. Cyclical Unemployment | E. Increased saving reduces total demand |",
+   "hi": "निम्नलिखित का मिलान कीजिए:\n\n| स्तंभ A | स्तंभ B |\n|---|---|\n| 1. पूंजी की सीमांत दक्षता | A. उपभोक्ता वस्तुओं पर व्यय |\n| 2. स्वायत्त निवेश | B. रोज़गार में उतार-चढ़ाव की प्रवृत्ति |\n| 3. उपभोग फलन | C. निवेश पर अपेक्षित प्रतिफल दर |\n| 4. मितव्ययिता का विरोधाभास | D. आय से स्वतंत्र निवेश |\n| 5. चक्रीय बेरोज़गारी | E. बढ़ी हुई बचत कुल माँग घटाती है |"
+  },
+  "options": {
+   "en": [
+    "1 - E, 2 - D, 3 - A, 4 - C, 5 - B",
+    "1 - B, 2 - D, 3 - A, 4 - E, 5 - C",
+    "1 - C, 2 - D, 3 - A, 4 - E, 5 - B",
+    "1 - A, 2 - D, 3 - C, 4 - E, 5 - B"
+   ],
+   "hi": [
+    "1 - E, 2 - D, 3 - A, 4 - C, 5 - B",
+    "1 - B, 2 - D, 3 - A, 4 - E, 5 - C",
+    "1 - C, 2 - D, 3 - A, 4 - E, 5 - B",
+    "1 - A, 2 - D, 3 - C, 4 - E, 5 - B"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Geography and Environment.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: 1 - C, 2 - D, 3 - A, 4 - E, 5 - B. Key concept: Geography and Environment.",
+   "hi": "सही उत्तर: 1 - C, 2 - D, 3 - A, 4 - E, 5 - B। मुख्य अवधारणा: Geography and Environment।"
+  },
+  "chapter": "Geography and Environment",
+  "visual": {
+   "type": "table"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 58,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Why is the depletion of the ozone layer a concern for humans?",
+   "hi": "ओजोन परत का क्षरण, मनुष्यों के लिए चिंता का विषय क्यों है?"
+  },
+  "options": {
+   "en": [
+    "It promotes plant growth.",
+    "It leads to increased water pollution.",
+    "It protects us from harmful radiation.",
+    "It increases soil fertility."
+   ],
+   "hi": [
+    "यह पौधों की वृद्धि को बढ़ावा देता है।",
+    "इससे जल प्रदूषण बढ़ता है।",
+    "यह हमें हानिकारक विकिरणों से संरक्षा करता है।",
+    "यह मृदा की उर्वरता बढ़ाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: It protects us from harmful radiation.. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: यह हमें हानिकारक विकिरणों से संरक्षा करता है।। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 59,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Which of the following categories are NOT a class of consumers?",
+   "hi": "निम्नलिखित में से कौन-सी श्रेणी उपभोक्ताओं का वर्ग नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Carnivores",
+    "Herbivores",
+    "Parasites",
+    "Producers"
+   ],
+   "hi": [
+    "मांसाहारी",
+    "शाकाहारी",
+    "परजीवी",
+    "उत्पादक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Producers. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: उत्पादक। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 64,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Why do non-biodegradable wastes cause environmental problems?",
+   "hi": "गैर-जैवनिम्नीकरणीय अपशिष्ट (non-biodegradable wastes) पर्यावरणीय समस्याएँ क्यों उत्पन्न करते हैं?"
+  },
+  "options": {
+   "en": [
+    "They are toxic to plants only.",
+    "They remain in the environment for a long time.",
+    "They increase soil fertility.",
+    "They can be easily recycled."
+   ],
+   "hi": [
+    "वे केवल पौधों के लिए विषाक्त होते हैं।",
+    "वे पर्यावरण में लंबे समय तर्क बने रहते हैं।",
+    "वे मृदा की उर्वरता बढ़ाते हैं।",
+    "उन्हें आसानी से पुनर्चक्रित किया जा सकता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: They remain in the environment for a long time.. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: वे पर्यावरण में लंबे समय तर्क बने रहते हैं।। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 67,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Ravi has purchased an aquarium and was surprised to know that regular cleaning of aquariums is essential. Why does it have to be regularly cleaned?",
+   "hi": "रवि ने एक एक्वेरियम खरीदा है और उसे यह जानकर आश्चर्य हुआ कि एक्वेरियम की नियमित सफाई आवश्यक है। इसे नियमित रूप से साफ क्यों करना पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "Dead fish and plants may spoil the electric supply of the aquarium.",
+    "Dead fish and plants are decomposed by microorganisms and smell bad.",
+    "Dead fish and plants may spoil the aeration system of the aquarium.",
+    "Dead fish and plants should be disposed of in the soil, not in water."
+   ],
+   "hi": [
+    "मरी हुई मछलियाँ और पौधे एक्वेरियम की विद्युत आपूर्ति खराब कर सकते हैं।",
+    "मरी हुई मछलियाँ और पौधे सूक्ष्मजीवों द्वारा अपघटित होते हैं और बदबू देते हैं।",
+    "मरी हुई मछलियाँ और पौधे एक्वेरियम की वातन प्रणाली खराब कर सकते हैं।",
+    "मरी हुई मछलियों और पौधों को पानी में नहीं, मिट्टी में निपटाना चाहिए।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Dead fish and plants are decomposed by microorganisms and smell bad. Microbial decomposition of dead organisms makes the aquarium water dirty and foul-smelling, so regular cleaning is essential.",
+   "hi": "सही उत्तर: मृत मछलियों और पौधों का सूक्ष्मजीवों द्वारा अपघटन होता है और दुर्गंध आती है। मृत जीवों के अपघटन से एक्वेरियम का पानी गंदा और बदबूदार हो जाता है, इसलिए नियमित सफाई आवश्यक है।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 68,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Garden is an ecosystem because:",
+   "hi": "बगीचा एक पारिस्थितिकी तंत्र है क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "it has both plants, trees and animals like insects, frogs, birds, etc., as biotic components",
+    "the living organisms in it interact with each other and are not affected by abiotic components",
+    "the living organisms in it interact with each other and are affected by abiotic components",
+    "it has only biotic components like plants, trees and flowers"
+   ],
+   "hi": [
+    "इसमें जैविक घटकों के रूप में पौधे, पेड़ और कीट, मेंढक, पक्षी आदि जंतु दोनों हैं",
+    "इसमें जीवित जीव एक-दूसरे से परस्पर क्रिया करते हैं और अजैविक घटकों से प्रभावित नहीं होते",
+    "इसमें जीवित जीव एक-दूसरे से परस्पर क्रिया करते हैं और अजैविक घटकों से प्रभावित होते हैं",
+    "इसमें केवल पौधे, पेड़ और फूल जैसे जैविक घटक हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: the living organisms in it interact with each other and are affected by abiotic components. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: इसमें जीवित जीव एक-दूसरे से परस्पर क्रिया करते हैं और अजैविक घटकों से प्रभावित होते हैं। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 71,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "What impact does human activities have on the environment?",
+   "hi": "मानव गतिविधियों का पर्यावरण पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "They help in waste disposal",
+    "Only a positive impact",
+    "They contribute to environmental pollution",
+    "No impact"
+   ],
+   "hi": [
+    "वे अपशिष्ट निपटान में सहायता करती हैं",
+    "केवल सकारात्मक प्रभाव",
+    "वे पर्यावरण प्रदूषण में योगदान करती हैं",
+    "कोई प्रभाव नहीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: They contribute to environmental pollution. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: वे पर्यावरण प्रदूषण में योगदान करती हैं। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 73,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Rashi wants to make compost for her kitchen garden. She plans to use kitchen wastes. Which set of articles is best suited for her work?",
+   "hi": "राशि अपने किचन गाडन के लिए खाद बनाना चाहती है। वह रसोई के कचरे का उपयोग करने की योजना बना रही है। उसके काम के लिए कौन-से सामान सबसे उपयुक्त हैं?"
+  },
+  "options": {
+   "en": [
+    "Peels of fruits, leftover vegetables, paper, packing sheets.",
+    "Peels of fruits, leftover vegetables, plastic waste, old mobile phone.",
+    "Peels of fruits, leftover vegetables, paper, torn cotton clothes.",
+    "Peels of fruits, leftover vegetables, plastic waste, thermocol cups."
+   ],
+   "hi": [
+    "फलों के छिलके, बची हुई सब्जियाँ, कागज, पैकिंग शीट।",
+    "फलों के छिलके, बची हुई सब्जियाँ, प्लास्टिक कचरा, पुराना मोबाइल फोन।",
+    "फलों के छिलके, बची हुई सब्जियाँ, कागज, फटे सूती कपड़े।",
+    "फलों के छिलके, बची हुई सब्जियाँ, प्लास्टिक कचरा, थर्मोकोल कप।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Peels of fruits, leftover vegetables, paper, torn cotton clothes.. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: फलों के छिलके, बची हुई सब्जियाँ, कागज, फटे सूती कपड़े।। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Thermocol disposables are being widely used in parties and restaurants. By promoting this practice ________.",
+   "hi": "पार्टियों और रेस्तरां में थर्मोकोल डिस्पोज़ेबल का व्यापक उपयोग हो रहा है। इस प्रथा को बढ़ावा देकर ________।"
+  },
+  "options": {
+   "en": [
+    "we are reducing expenses; disposables are cheap to use",
+    "we are increasing the hygiene concern in us",
+    "we are making the waste biodegradable",
+    "we are increasing non-biodegradable waste"
+   ],
+   "hi": [
+    "हम खर्च घटा रहे हैं; डिस्पोज़ेबल सस्ते होते हैं",
+    "हम अपने अंदर स्वच्छता की चिंता बढ़ा रहे हैं",
+    "हम अपशिष्ट को जैव निम्नीकरणीय बना रहे हैं",
+    "हम गैर-जैव निम्नीकरणीय अपशिष्ट बढ़ा रहे हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: we are increasing non-biodegradable waste. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: हम गैर-जैव निम्नीकरणीय अपशिष्ट बढ़ा रहे हैं। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 75,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Which of the following is/are responsible for the depletion of the ozone layer in the atmosphere?",
+   "hi": "निम्नलिखित में से कौन, वायुमंडल में ओजोन परत के क्षीणता (depletion) का कारण है?"
+  },
+  "options": {
+   "en": [
+    "Ethane",
+    "Hydrofluorocarbons",
+    "Methane",
+    "Chlorofluorocarbons"
+   ],
+   "hi": [
+    "एथेन (Ethane)",
+    "हाइड्रोफ्लोरोकार्बन (Hydrofluorocarbons)",
+    "मेथेन (Methane)",
+    "क्लोरोफ्लोरोकार्बन (Chlorofluorocarbons)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Chlorofluorocarbons. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: क्लोरोफ्लोरोकार्बन (Chlorofluorocarbons)। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 78,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Mohan went to a cafe and ordered a soft drink. The waiter brought his order in a plastic glass with a plastic straw. Mohan, being environment friendly, is not happy as:",
+   "hi": "मोहन एक कैफ़े में गया और एक सॉफ्ट ड्रिंक का ऑडर दिया। वेटर उसका ऑडर एक प्लास्टिक के गिलास में प्लास्टिक के स्ट्रॉ के साथ लाया। पर्यावरण हितैषी होने के कारण मोहन संतुष्ट नहीं है क्योंकि________।"
+  },
+  "options": {
+   "en": [
+    "plastic glass and plastic straw is non biodegradable and persists in soil for a long time",
+    "a plastic glass and plastic straw does not add to the standard of the cafe",
+    "the plastic glass and plastic straw were not of his favourite colour",
+    "plastic glass and plastic straw spoils the taste of the drink"
+   ],
+   "hi": [
+    "प्लास्टिक के गिलास और प्लास्टिक के स्ट्रॉ जैव निम्नीकरणीय नहीं होते हैं और मृदा में लंबे समय तर्क बने रहते ह",
+    "प्लास्टिक के गिलास और प्लास्टिक के स्ट्रॉ कैफ़े के मानक को नहीं बढ़ाते ह",
+    "प्लास्टिक के गिलास और प्लास्टिक के स्ट्रॉ उसके पसंदीदा रंग के नहीं थे",
+    "प्लास्टिक के गिलास और प्लास्टिक के स्ट्रॉ पेय का स्वाद खराब कर देते है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Environment and Ecosystem.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: plastic glass and plastic straw is non biodegradable and persists in soil for a long time. Key concept: Environment and Ecosystem.",
+   "hi": "सही उत्तर: प्लास्टिक के गिलास और प्लास्टिक के स्ट्रॉ जैव निम्नीकरणीय नहीं होते हैं और मृदा में लंबे समय तर्क बने रहते ह। मुख्य अवधारणा: Environment and Ecosystem।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "An electric motor converts electrical energy into:",
+   "hi": "विद्युत मोटर, विद्युत ऊर्जा को __________ में रूपांतरित करती है।"
+  },
+  "options": {
+   "en": [
+    "electron energy",
+    "magnetic energy",
+    "mechanical energy",
+    "nuclear energy"
+   ],
+   "hi": [
+    "इलेक्ट्रॉन ऊर्जा",
+    "चुंबकीय ऊर्जा",
+    "यांत्रिक ऊर्जा",
+    "नाभिकीय ऊर्जा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: mechanical energy. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: यांत्रिक ऊर्जा। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "Consider a conductor in the plane of the paper with current going from bottom to the top. What will be the direction of the magnetic field lines to the left of the conductor?",
+   "hi": "कागज के तल में एक ऐसे चालक पर विचार कीजिए जिसमें धारा, नीचे से ऊपर की ओर प्रवाहित हो रही है। चालक के बाईं ओर चुंबकीय क्षेत्र रेखाओ की दिशा क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "Perpendicular to the plane of the paper and going in.",
+    "Opposite to the direction of the current.",
+    "In the direction of the current.",
+    "Perpendicular to the plane of the paper and coming out."
+   ],
+   "hi": [
+    "कागज के तल पर अभिलंबवत अंदर की ओर।",
+    "धारा की दिशा के विपरीत",
+    "धारा की दिशा म",
+    "कागज के तल पर अभिलंबवत बाहर की ओर।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: Perpendicular to the plane of the paper and coming out.. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: कागज के तल पर अभिलंबवत बाहर की ओर।। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Which ion reduces at the cathode during electrolysis of fresh brine solution?",
+   "hi": "ताज़ा लवण-जल (ब्राइन) के विद्युत-अपघटन के दौरान कैथोड पर कौन-सा आयन अपचयित होता है?"
+  },
+  "options": {
+   "en": [
+    "Na⁺",
+    "OH⁻",
+    "H⁺",
+    "Cl⁻"
+   ],
+   "hi": [
+    "Na⁺",
+    "OH⁻",
+    "H⁺",
+    "Cl⁻"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Chemistry — Reactions and Compounds.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: H⁺. Key concept: Chemistry — Reactions and Compounds.",
+   "hi": "सही उत्तर: H⁺। मुख्य अवधारणा: Chemistry — Reactions and Compounds।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "Which metal is placed at the top of the reactivity series?",
+   "hi": "कौन-सी धातु अभिक्रियाशीलता श्रेणी में सबसे ऊपर है?"
+  },
+  "options": {
+   "en": [
+    "Copper",
+    "Iron",
+    "Silver",
+    "Potassium"
+   ],
+   "hi": [
+    "कॉपर",
+    "आयरन",
+    "सिल्वर",
+    "पोटैशियम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: Potassium. Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "hi": "सही उत्तर: पोटैशियम। मुख्य अवधारणा: Chemistry — Periodic Table and Carbon Compounds।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "Which of the following best describes why ionic compounds like potassium bromide (KBr) do NOT conduct electricity in solid form but do in molten form?",
+   "hi": "निम्नलिखित में से कौन-सा सबसे अच्छी तरह बताता है कि पोटैशियम ब्रोमाइड (KBr) जैसे आयनिक यौगिक ठोस अवस्था में विद्युत का चालन क्यों नहीं करते, लेकिन गलित अवस्था में करते हैं?"
+  },
+  "options": {
+   "en": [
+    "Solid KBr consists of neutral atoms with no free electrons.",
+    "Solid KBr has weak ions that do not conduct electricity.",
+    "Ionic bonds prevent ion movement in solid KBr.",
+    "In molten form, KBr decomposes into gaseous atoms."
+   ],
+   "hi": [
+    "ठोस KBr में मुक्त इलेक्ट्रॉनों के बिना उदासीन परमाणु होते हैं।",
+    "ठोस KBr में दुर्बल आयन होते हैं जो विद्युत का चालन नहीं करते।",
+    "आयनिक आबंध ठोस KBr में आयनों की गति रोकते हैं।",
+    "गलित अवस्था में KBr उदासीन परमाणुओं में विघटित हो जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: Ionic bonds prevent ion movement in solid KBr.. Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "hi": "सही उत्तर: आयनिक आबंध ठोस KBr में आयनों की गति रोकते हैं।। मुख्य अवधारणा: Chemistry — Periodic Table and Carbon Compounds।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Acids, Bases and Salts",
+  "question": {
+   "en": "What industrial method is most typically used to produce sodium hydroxide (NaOH)?",
+   "hi": "सोडियम हाइड्रॉक्साइड (NaOH) बनाने के लिए सामान्यतः कौन-सी औद्योगिक विधि उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Electrolysis of brine",
+    "Castner-Kellner process",
+    "Contact process",
+    "Haber process"
+   ],
+   "hi": [
+    "ब्राइन का विद्युत-अपघटन",
+    "कास्टनर-केल्नर प्रक्रिया",
+    "संपर्क प्रक्रिया",
+    "हैबर प्रक्रिया"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Chemistry — Acids, Bases and Salts.",
+   "keyConcept": "Chemistry — Acids, Bases and Salts • General Science",
+   "en": "Correct answer: Electrolysis of brine. Key concept: Chemistry — Acids, Bases and Salts.",
+   "hi": "सही उत्तर: ब्राइन का विद्युत-अपघटन। मुख्य अवधारणा: Chemistry — Acids, Bases and Salts।"
+  },
+  "chapter": "Chemistry — Acids, Bases and Salts"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Which of the following options represents the correct Lewis structure for methane (CH₄)?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प मीथेन (CH₄) की सही लुईस संरचना दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "A carbon atom bonded to two hydrogen atoms with double bonds",
+    "A carbon atom bonded to four hydrogen atoms with single bonds",
+    "A carbon atom bonded to one hydrogen atom with a double bond",
+    "A carbon atom bonded to four hydrogen atoms with triple bonds"
+   ],
+   "hi": [
+    "द्वि-आबंधों से दो हाइड्रोजन परमाणुओं से जुड़ा कार्बन परमाणु",
+    "एकल आबंधों से चार हाइड्रोजन परमाणुओं से जुड़ा कार्बन परमाणु",
+    "द्वि-आबंध से एक हाइड्रोजन परमाणु से जुड़ा कार्बन परमाणु",
+    "त्रि-आबंधों से चार हाइड्रोजन परमाणुओं से जुड़ा कार्बन परमाणु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Chemistry — Reactions and Compounds.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: A carbon atom bonded to four hydrogen atoms with single bonds. Key concept: Chemistry — Reactions and Compounds.",
+   "hi": "सही उत्तर: एकल आबंधों से चार हाइड्रोजन परमाणुओं से जुड़ा कार्बन परमाणु। मुख्य अवधारणा: Chemistry — Reactions and Compounds।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "If a conductor follows the Ohm’s law, then the graph between current and voltage will be a/an _______.",
+   "hi": "यदि कोई चालक, ओम के नियम का पालन करता है, तो विद्युत-धारा और वोल्टता के बीच का ग्राफ, एक ___________ होगी/होगा।"
+  },
+  "options": {
+   "en": [
+    "ellipse",
+    "hyperbola",
+    "parabola",
+    "straight line"
+   ],
+   "hi": [
+    "दीघवृत्त (ellipse)",
+    "अतिपरवलय (hyperbola)",
+    "परवलय (parabola)",
+    "सरल रेखा (straight line)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: straight line. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: सरल रेखा (straight line)। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "A wire has a resistance of R. If its length is increased by a factor of 8 and its cross-sectional area is decreased by a factor of 4, what is its new resistance (R')?",
+   "hi": "एक तार का प्रतिरोध R है। यदि इसकी लम्बाई 8 गुनी कर दी जाए तथा इसके अनुप्रस्थ काट क्षेत्रफल को चौथाई (1/4) कर दिया जाए, तो इसका नया प्रतिरोध (R) क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "R' = 2 R",
+    "R' = 8 R",
+    "R' = 32 R",
+    "R' = 16 R"
+   ],
+   "hi": [
+    "R' = 2 R",
+    "R' = 8 R",
+    "R' = 32 R",
+    "R' = 16 R"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: R' = 32 R. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: R' = 32 R। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "What is formed when ammonium dichromate is heated?",
+   "hi": "अमोनियम डाइक्रोमेट को गर्म करने पर क्या बनता है?"
+  },
+  "options": {
+   "en": [
+    "Chromium oxide and water",
+    "Chromium and oxygen",
+    "Chromium oxide and nitrogen",
+    "Nitrogen, oxygen and chromium oxide"
+   ],
+   "hi": [
+    "क्रोमियम ऑक्साइड और जल",
+    "क्रोमियम और ऑक्सीजन",
+    "क्रोमियम ऑक्साइड और नाइट्रोजन",
+    "नाइट्रोजन, ऑक्सीजन और क्रोमियम ऑक्साइड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Chemistry — Reactions and Compounds.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: Nitrogen, oxygen and chromium oxide. Key concept: Chemistry — Reactions and Compounds.",
+   "hi": "सही उत्तर: नाइट्रोजन, ऑक्सीजन और क्रोमियम ऑक्साइड। मुख्य अवधारणा: Chemistry — Reactions and Compounds।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Combination reaction can be represented as:",
+   "hi": "संयोजन अभिक्रिया को इस प्रकार दर्शाया जा सकता है:"
+  },
+  "options": {
+   "en": [
+    "AB + C → ABC",
+    "ABC → AB + C",
+    "AB + CD → AD + CB",
+    "AB + C → CB + A"
+   ],
+   "hi": [
+    "AB + C → ABC",
+    "ABC → AB + C",
+    "AB + CD → AD + CB",
+    "AB + C → CB + A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Chemistry — Reactions and Compounds.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: AB + C → ABC. Key concept: Chemistry — Reactions and Compounds.",
+   "hi": "सही उत्तर: AB + C → ABC। मुख्य अवधारणा: Chemistry — Reactions and Compounds।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Acids, Bases and Salts",
+  "question": {
+   "en": "What is the pH value of pure water at 25°C?",
+   "hi": "25°C पर शुद्ध जल का pH मान कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "5",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "7",
+    "5",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Chemistry — Acids, Bases and Salts.",
+   "keyConcept": "Chemistry — Acids, Bases and Salts • General Science",
+   "en": "Correct answer: 7. Key concept: Chemistry — Acids, Bases and Salts.",
+   "hi": "सही उत्तर: 7। मुख्य अवधारणा: Chemistry — Acids, Bases and Salts।"
+  },
+  "chapter": "Chemistry — Acids, Bases and Salts"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "If a resistor of 15 Ω carries a current of 2.5 A for 12 seconds, the heat produced is _____ joules.",
+   "hi": "यदि 15 Ω का एक प्रतिरोधक 12 सेकंड के लिए 2.5 A की धारा वहन करता है, तो उत्पन्न ऊष्मा _____ जूल होगी।"
+  },
+  "options": {
+   "en": [
+    "900",
+    "1125",
+    "1800",
+    "450"
+   ],
+   "hi": [
+    "900",
+    "1125",
+    "1800",
+    "450"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: 1125. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: 1125। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "A conductor has a current of 150 mA flowing through it with a resistance of 0.8 Ω. Find the potential difference across the conductor.",
+   "hi": "एक चालक में 0.8 Ω के प्रतिरोध के साथ 150 mA धारा प्रवाहित हो रही है। चालक के सिरों पर विभवान्तर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "120 V",
+    "0.12 V",
+    "18.75 V",
+    "5.3 V"
+   ],
+   "hi": [
+    "120 V",
+    "0.12 V",
+    "18.75 V",
+    "5.3 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: 0.12 V. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: 0.12 V। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "If a wire is stretched to quadruple its length without changing its area, what will happen to its resistivity?",
+   "hi": "यदि किसी तार को उसका क्षेत्रफल बदले बिना चार गुना लंबा खींचा जाए, तो उसकी प्रतिरोधकता का क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It doubles.",
+    "It halves.",
+    "It quadruples."
+   ],
+   "hi": [
+    "वही रहेगी।",
+    "दोगुनी हो जाएगी।",
+    "आधी हो जाएगी।",
+    "चार गुनी हो जाएगी।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: It remains the same.. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: वही रहेगी।। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "Which of the following is the correct definition of a homologous series?",
+   "hi": "निम्नलिखित में से कौन-सी सजातीय श्रेणी की सही परिभाषा है?"
+  },
+  "options": {
+   "en": [
+    "A series of compounds having different functional groups",
+    "A series of compounds having the same functional group and similar chemical properties",
+    "A series of compounds having identical physical properties",
+    "A series of compounds with the same molecular mass"
+   ],
+   "hi": [
+    "भिन्न क्रियात्मक समूहों वाले यौगिकों की श्रेणी",
+    "समान क्रियात्मक समूह और समान रासायनिक गुणों वाले यौगिकों की श्रेणी",
+    "समान भौतिक गुणों वाले यौगिकों की श्रेणी",
+    "समान आणविक द्रव्यमान वाले यौगिकों की श्रेणी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: A series of compounds having the same functional group and similar chemical properties. Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "hi": "सही उत्तर: समान क्रियात्मक समूह और समान रासायनिक गुणों वाले यौगिकों की श्रेणी। मुख्य अवधारणा: Chemistry — Periodic Table and Carbon Compounds।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "What do the magnetic field lines around a bar magnet represent?",
+   "hi": "एक छड़ चुंबक के चारों ओर चुंबकीय क्षेत्र रेखाएं क्या दर्शाती हैं?"
+  },
+  "options": {
+   "en": [
+    "The gravitational field",
+    "The flow of air around the magnet",
+    "The direction and strength of the magnetic field",
+    "The movement of electrons around the magnet"
+   ],
+   "hi": [
+    "गुरुत्वाकर्षण क्षेत्र",
+    "चुंबक के चारों ओर वायु का प्रवाह",
+    "चुंबकीय क्षेत्र की दिशा और सामर्थ्य",
+    "चुंबक के चारों ओर इलेक्ट्रॉनों की गति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: The direction and strength of the magnetic field. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: चुंबकीय क्षेत्र की दिशा और सामर्थ्य। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "The Fleming’s right hand rule is used to find the:",
+   "hi": "फ्लेमिंग के दाएं हाथ के नियम का उपयोग ___________ ज्ञात करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "direction of the magnetic field associated with a current carrying conductor",
+    "direction of the gravitational field",
+    "direction of the current of a current carrying conductor",
+    "direction of the motion of the current carrying conductor"
+   ],
+   "hi": [
+    "धारावाही चालक से संबद्ध चुंबकीय क्षेत्र की दिशा",
+    "गुरुत्वाकर्षण क्षेत्र की दिशा",
+    "धारावाही चालक में धारा की दिशा",
+    "धारावाही चालक की गति की दिशा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: direction of the current of a current carrying conductor. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: धारावाही चालक में धारा की दिशा। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "In a redox reaction, reduction can be described as:",
+   "hi": "रेडॉक्स अभिक्रिया में अपचयन को इस प्रकार वर्णित किया जा सकता है:"
+  },
+  "options": {
+   "en": [
+    "loss of electrons",
+    "addition of an electronegative element",
+    "addition of oxygen",
+    "addition of hydrogen"
+   ],
+   "hi": [
+    "इलेक्ट्रॉनों की हानि",
+    "विद्युत-ऋणात्मक तत्व का योग",
+    "ऑक्सीजन का योग",
+    "हाइड्रोजन का योग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: addition of hydrogen. Key concept: Chemistry — Periodic Table and Carbon Compounds.",
+   "hi": "सही उत्तर: हाइड्रोजन का योग। मुख्य अवधारणा: Chemistry — Periodic Table and Carbon Compounds।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "The potential difference, V, across the ends of a given metallic wire in an electric circuit is directly proportional to the current flowing through it, provided its temperature remains the same. This is known as:",
+   "hi": "किसी विद्युत परिपथ में दिए गए धात्विक तार के सिरों के बीच विभवांतर V, उसमें प्रवाहित धारा के अनुक्रमानुपाती होता है, बशर्ते उसका तापमान समान रहे। इसे कहते हैं:"
+  },
+  "options": {
+   "en": [
+    "Ohm's law",
+    "Ampere's law",
+    "Newton's law",
+    "Resistance law"
+   ],
+   "hi": [
+    "ओम का नियम",
+    "एम्पीयर का नियम",
+    "न्यूटन का नियम",
+    "प्रतिरोध का नियम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: Ohm's law. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: ओम का नियम। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ }
+]
