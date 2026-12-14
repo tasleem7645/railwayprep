@@ -1,0 +1,2348 @@
+[
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘PINK’ is coded as ‘2319’ and ‘PICK’ is coded as ‘5129’. What is the code for ‘C’ in that language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘PINK’ को ‘2319’ के रूप में कूटबद्ध किया जाता है और ‘PICK’ को ‘5129’ के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में ‘C’ के लिए कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "9",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "9",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Compare letters/positions between the given words and codes to find the shift or substitution pattern.",
+   "en": "Compare letters/positions between the given words and codes to find the shift or substitution pattern. Hence, '5' is correct.",
+   "hi": "दिए शब्दों और कूटों के अक्षरों/स्थानों की तुलना से स्थानांतरण या प्रतिस्थापन पैटर्न खोजें। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 1457326, what will be difference between the highest and lowest digits in the new number thus formed?",
+   "hi": "यदि संख्या 1457326 में प्रत्येक विषम अंक में 1 जोड़ाा जाए तथा प्रत्येक सम अंक में से 2 घटाया जाए, तो इस प्रकार बनी नई संख्या में सबसे बड़ेे अंक तथा सबसे छोटे अंक के बीच अंतर कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "9",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "7",
+    "9",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, '8' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy / Classification",
+  "chapter": "Analogy / Classification",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 569 458 547 438 591 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 569 458 547 438 591 (दाएं) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएं बाएं से दाएं की जानी हैं। यदि सबसे बड़ीी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक म जोड़ दिया जाए तो परिणाम ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Find the property shared by three options; the odd one does not share it.",
+   "en": "Find the property shared by three options; the odd one does not share it. Hence, '4' is correct.",
+   "hi": "तीन विकल्पों का साझा गुण खोजें; विषम विकल्प में वह नहीं होता। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "P, Q, R, S, U, V and W are sitting around a circular table facing the centre of the table. Only two people sit between P and S when counted from the right of P. Only two people sit between S and R. Only three people sit between P and Q. U sits to the immediate left of W. Who sits third to the left of V?",
+   "hi": "P, Q, R, S, U, V और W, एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं। P के दाएं से गिनती करने पर P और S के बीच केवल दो व्यक्ति बैठे हैं। S और R के बीच केवल दो व्यक्ति बैठे हैं। P और Q के बीच केवल तीन व्यक्ति बैठे हैं। U, W के ठीक बाएं पड़ोस में बैठा है। V के बाएं से तीसरे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "P",
+    "W",
+    "Q",
+    "U"
+   ],
+   "hi": [
+    "P",
+    "W",
+    "Q",
+    "U"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'W' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'W' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "Raj ranked 29th from the top and 37th from the bottom in his class. How many students are there in his class?",
+   "hi": "राज अपनी कक्षा में ऊपर से 29वें और नीचे से 37वें स्थान पर है। उसकी कक्षा में कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "66",
+    "67",
+    "65",
+    "64"
+   ],
+   "hi": [
+    "66",
+    "67",
+    "65",
+    "64"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, '65' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः '65' सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "A is the mother of B. G is the sister of B's father C. K is the son of G. How is A related to K?",
+   "hi": "A, B की माता है। G, B के पिता C की बहन है। K, G का पुत्र है। A का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's brother's wife",
+    "Mother's brother's son",
+    "Mother's brother's daughter",
+    "Mother's father"
+   ],
+   "hi": [
+    "माता के भाई की पत्नी",
+    "माता के भाई का पुत्र",
+    "माता के भाई की पुत्री",
+    "माता के पिता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw a family tree generation by generation and mark gender where given.",
+   "en": "Draw a family tree generation by generation and mark gender where given. Hence, 'Mother's brother's wife' is correct.",
+   "hi": "पीढ़ी-दर-पीढ़ी वंश वृक्ष बनाएँ और जहाँ दिया हो लिंग चिह्नित करें। अतः 'माता के भाई की पत्नी' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "NFLQ is related to RCPN in a certain way based on the English alphabetical order. In the same way, VZTK is related to ZWXH. To which of the given options is DTBE related to, following the same logic?",
+   "hi": "NFLQ अंग्रेजी वणमाला क्रम के आधार पर RCPN से एक निश्चित तरीके से संबंधित है। उसी तरह, VZTK, ZWXH से संबंधित है। समान तक का पालन करते हुए, दिए गए विकल्पों में से DTBE किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "IPDB",
+    "HQFB",
+    "GPEC",
+    "IRGA"
+   ],
+   "hi": [
+    "IPDB",
+    "HQFB",
+    "GPEC",
+    "IRGA"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw a family tree generation by generation and mark gender where given.",
+   "en": "Draw a family tree generation by generation and mark gender where given. Hence, 'HQFB' is correct.",
+   "hi": "पीढ़ी-दर-पीढ़ी वंश वृक्ष बनाएँ और जहाँ दिया हो लिंग चिह्नित करें। अतः 'HQFB' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series / Odd Figure",
+  "chapter": "Figure Series / Odd Figure",
+  "question": {
+   "en": "Select the figure that will come next in the following figure series. (Sun-like figure with rays; rays decrease/rotate each step.)",
+   "hi": "निम्नलिखित आकृति श्रृंखला में आगे आने वाली आकृति चुनिए।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern.",
+   "en": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern. Hence, 'Sun figure with 5 rays (next in series)' is correct.",
+   "hi": "आकृतियों में तत्वों का घूर्णन, गति, वृद्धि/कमी देखें; विषम आकृति पैटर्न तोड़ती है। अतः 'सूर्य figure with 5 rays (next in series)' सही है।"
+  },
+  "image": "/images/rpf2024/si-set15-q68.svg",
+  "image_hi": "/images/rpf2024/si-set15-q68.svg"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series / Odd Figure",
+  "chapter": "Figure Series / Odd Figure",
+  "question": {
+   "en": "Select the figure that belongs to the same group as the given figures (shapes divided into 4 equal parts).",
+   "hi": "उस आकृति को चुनिए जो दी गई आकृतियों के समूह से संबंधित है।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern.",
+   "en": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern. Hence, 'Square divided into 4 equal squares' is correct.",
+   "hi": "आकृतियों में तत्वों का घूर्णन, गति, वृद्धि/कमी देखें; विषम आकृति पैटर्न तोड़ती है। अतः 'वर्ग divided into 4 equal squares' सही है।"
+  },
+  "image": "/images/rpf2024/si-set15-q69.svg",
+  "image_hi": "/images/rpf2024/si-set15-q69.svg"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series / Odd Figure",
+  "chapter": "Figure Series / Odd Figure",
+  "question": {
+   "en": "Select the correct mirror image of the given figure (GgKLTy) when the mirror is placed vertically to its right (mirror line MN).",
+   "hi": "दी गई आकृति (GgKLTy) का सही दर्पण प्रतिबिंब चुनिए, जब दर्पण इसके दाईं ओर ऊर्ध्वाधर रखा गया हो (दर्पण रेखा MN)。"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern.",
+   "en": "Track how elements rotate, move, increase or decrease across figures; the odd one breaks the pattern. Hence, 'Correct mirror image of GgKLTy' is correct.",
+   "hi": "आकृतियों में तत्वों का घूर्णन, गति, वृद्धि/कमी देखें; विषम आकृति पैटर्न तोड़ती है। अतः 'का सही दर्पण प्रतिबिंब GgKLTy' सही है।"
+  },
+  "image": "/images/rpf2024/si-set15-q70.svg",
+  "image_hi": "/images/rpf2024/si-set15-q70.svg"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "In a federal country, disputes regarding federal matters are resolved by which of the following?",
+   "hi": "किसी संघीय देश में, संघीय मामलों से संबंधित विवादों का समाधान किसके द्वाारा किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Union Government",
+    "Lower courts",
+    "High Courts",
+    "Supreme Court"
+   ],
+   "hi": [
+    "संघ सरकार द्वाारा",
+    "निचले न्यायालय द्वाारा",
+    "उच्च न्यायालय द्वाारा",
+    "सर्वोच्च न्यायालय द्वाारा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Supreme Court' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'सर्वोच्च न्यायालय द्वाारा' सही है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Bolgatty Palace in Kochi, Kerala, India was built in the __________ architectural style.",
+   "hi": "भारत के केरल राज्य के कोच्चि शहर में बोलगट्टी पैलेस, _____________ स्थापत्य शैली में बनाया गया था।"
+  },
+  "options": {
+   "en": [
+    "British",
+    "Dutch",
+    "French",
+    "Portuguese"
+   ],
+   "hi": [
+    "ब्रिटिश",
+    "डच",
+    "फ्रांांसीसी",
+    "पुतगाली"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Dutch' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'डच' सही है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "Who among the following was appointed as the new Executive Director of the Reserve Bank of India with effect from 1 July 2024?",
+   "hi": "निम्नलिखित में से किसे 1 जुलाई 2024 से भारतीय रिजव बैंक का नया कायकारी निदेशक नियुक्त किया गया?"
+  },
+  "options": {
+   "en": [
+    "Charulatha S Kar",
+    "SC Murmu",
+    "Rajiv Ranjan",
+    "Aviral Jain"
+   ],
+   "hi": [
+    "चारुलता एस कर",
+    "एससी मुमू",
+    "राजीव रंजन",
+    "अविरल जैन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Charulatha S Kar' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'चारुलता एस कर' सही है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Books, Awards & Culture",
+  "chapter": "Books, Awards & Culture",
+  "question": {
+   "en": "Who among the following wrote the ‘Ganesha's Sweet Tooth’?",
+   "hi": "निम्नलिखित में से किसने 'गणेशाज़ स्वीट टूथ (Ganesha's Sweet Tooth)' लिखी है?"
+  },
+  "options": {
+   "en": [
+    "Kiran Desai",
+    "Sanjay Patel and Emily Haynes",
+    "Amitav Ghosh",
+    "Alka Joshi"
+   ],
+   "hi": [
+    "किरण देसाई (Kiran Desai)",
+    "संजय पटेल और एमिली हेन्स (Emily Haynes)",
+    "अमिताव घोष (Amitav Ghosh)",
+    "अलका जोशी (Alka Joshi)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Sanjay Patel and Emily Haynes' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'संजय पटेल और एमिली हेन्स (Emily Haynes)' सही है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Who among the following social reformers of Bengal earnestly fought for widow remarriages and girl education?",
+   "hi": "बंगाल के किस समाज सुधारक ने दृढता से विधवा पुनर्विवाह और बालिका शिक्षा के लिए लड़ााई लड़ीी?"
+  },
+  "options": {
+   "en": [
+    "Debendranath Tagore",
+    "Ishwarchandra Vidyasagar",
+    "Nabinchandra Sen",
+    "Bankim Chandra Chattopadhyay"
+   ],
+   "hi": [
+    "देबेंद्रनाथ टैगोर",
+    "ईश्वरचंद्र विद्यासागर",
+    "नबीनचंद्र सेन",
+    "बंकिम चंद्र चट्टोपाध्याय"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Ishwarchandra Vidyasagar' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'ईश्वरचंद्र विद्यासागर' सही है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science (Biology)",
+  "chapter": "General Science (Biology)",
+  "question": {
+   "en": "The successor organisation to the General Agreement on Trade and Tariff (GATT) was established in _________.",
+   "hi": "प्रशुल्‍क और व्‍यापार संबंधी सामान्‍य करार (GATT) के उत्तराधिकारी संगठन की स्‍थापना ________ में की गई थी।"
+  },
+  "options": {
+   "en": [
+    "1991",
+    "1948",
+    "1981",
+    "1995"
+   ],
+   "hi": [
+    "1991",
+    "1948",
+    "1981",
+    "1995"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '1995' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '1995' सही है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science (Physics)",
+  "chapter": "General Science (Physics)",
+  "question": {
+   "en": "Air Fest 2022, an annual show showcasing manoeuvres of planes and helicopters in the arsenal of the Indian Air Force (IAF), was organised at which of the following places in 2022?",
+   "hi": "भारतीय वायु सेना (IAF) के शस्त्रागार में विमानों और हेलीकॉप्टरों के युद्धाभ्यास को प्रदर्शित करने वाले एक वार्षिक शो, एयर फेस्ट 2022, का आयोजन 2022 में निम्नलिखित में से किस स्थान पर हुआ था?"
+  },
+  "options": {
+   "en": [
+    "Jodhpur",
+    "Patiala",
+    "Nagpur",
+    "Pune"
+   ],
+   "hi": [
+    "जोधपुर",
+    "पटियाला",
+    "नागपुर",
+    "पुणे"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Nagpur' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'नागपुर' सही है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which of the following experiences a unique 'chillai-kalan' winter season?",
+   "hi": "निम्नलिखित में से किस राज्य में अद्वितीय 'चिल्ला-ए-कलां' (chillai- kalan) शीत ऋतु का अनुभव होता है?"
+  },
+  "options": {
+   "en": [
+    "Kashmir",
+    "Kerala",
+    "Assam",
+    "Tamil Nadu"
+   ],
+   "hi": [
+    "कश्मीर",
+    "केरल",
+    "असम",
+    "तमिलनाडु"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Kashmir' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'कश्मीर' सही है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Books, Awards & Culture",
+  "chapter": "Books, Awards & Culture",
+  "question": {
+   "en": "Which of the following states is known for Bihu music?",
+   "hi": "निम्नलिखित में से कौन-सा राज्य बिहु संगीत के लिए जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Tamil Nadu",
+    "Assam",
+    "Rajasthan",
+    "Punjab"
+   ],
+   "hi": [
+    "तमिलनाडु",
+    "असम",
+    "राजस्थान",
+    "पंजाब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Assam' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'असम' सही है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which of the following commercially important trees is found in the Tropical Evergreen Forests?",
+   "hi": "उष्णकटिबंधीय सदाबहार वनों में, व्यावसायिक रूप से महत्वपूण कौन-सा पेड़ पाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Ebony",
+    "Pine",
+    "Teak",
+    "Oak"
+   ],
+   "hi": [
+    "आबनूस (Ebony)",
+    "देवदार (Pine)",
+    "सागवान (Teak)",
+    "बलूत (Oak)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Ebony' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'आबनूस (Ebony)' सही है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "The 2nd top layers of a rainforest, formed by the thick leaves of tall trees is known as:",
+   "hi": "लम्‍बे वृक्षों की मोटी पत्तियों द्वाारा निर्मित वषावन की दूसरी शीष परत को ______कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "canopy layer",
+    "emergent layer",
+    "understory layer",
+    "forest floor"
+   ],
+   "hi": [
+    "वितानावरण परत (canopy layer)",
+    "निगत परत (emergent layer)",
+    "निम्‍नस्‍थ वन-वितान परत (understory layer)",
+    "वन तल (forest floor)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'canopy layer' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'वितानावरण परत (canopy layer)' सही है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Government Schemes",
+  "question": {
+   "en": "Subject to the provisions of Article ____, there shall be a Public Service Commission for the Union and a Public Service Commission for each State.",
+   "hi": "अनुच्छेद ____ के उपबंधों के विषयाधीन, संघ के लिए एक लोक सेवा आयोग और प्रत्येक राज्य के लिए एक लोक सेवा आयोग होगा।"
+  },
+  "options": {
+   "en": [
+    "315",
+    "318",
+    "317",
+    "316"
+   ],
+   "hi": [
+    "315",
+    "318",
+    "317",
+    "316"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '315' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '315' सही है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity & Constitution",
+  "chapter": "Indian Polity & Constitution",
+  "question": {
+   "en": "What provision of the Indian Constitution guarantees the independence of the judiciary?",
+   "hi": "भारतीय संविधान का कौन सा उपबंध न्यायपालिका की स्वतंत्रता की गारंटी देता है?"
+  },
+  "options": {
+   "en": [
+    "Preamble",
+    "Fundamental Rights",
+    "Judicial Review",
+    "Directive Principles of State Policy"
+   ],
+   "hi": [
+    "उद्देेशिका",
+    "मौलिक अधिकार",
+    "न्यायिक पुनर्विलोकन",
+    "राज्य के नीति निदेशक सिद्धांत"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Judicial Review' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'न्यायिक पुनर्विलोकन' सही है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "Select the INCORRECT option with respect to joint military exercises of India with other nations.",
+   "hi": "अन्य देशों के साथ भारत के संयुक्त सैन्य अभ्यास के संबंध में गलत विकल्प का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "USA - Tiger Triumph",
+    "Uzbekistan - Dustlik",
+    "UAE - Dharma Guardian",
+    "UK - Ajeya Warrior"
+   ],
+   "hi": [
+    "यूएसए - टाइगर ट्रायम्फ (USA - Tiger Triumph)",
+    "उज़्बेकिस्तान - डस्टलिक (Uzbekistan - Dustlik)",
+    "यूएई - धम गार्जियन (UAE - Dharma Guardian)",
+    "यूके - अजेय वारियर (UK - Ajeya Warrior)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'UAE - Dharma Guardian' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'यूएई - धम गार्जियन (UAE - Dharma Guardian)' सही है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "As on 30 September 2024, the Asian Development Bank (ADB) has how many members in total?",
+   "hi": "30 सितंबर 2024 तक की स्थिति के अनुसार, एशियाई विकास बैंक (ADB) के कुल कितने सदस्य हैं?"
+  },
+  "options": {
+   "en": [
+    "69",
+    "31",
+    "19",
+    "49"
+   ],
+   "hi": [
+    "69",
+    "31",
+    "19",
+    "49"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '69' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '69' सही है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "In September 2023, Kerala received recognition from the Indian Council of Medical Research (ICMR) for conducting TrueNat tests to detect infected cases of which of the following viruses?",
+   "hi": "सितंबर 2023 में, केरल को निम्नलिखित में से किस वायरस से संक्रमित मामलों का पता लगाने के लिए ट्रूनैट (TrueNat) परीक्षण आयोजित करने के लिए भारतीय चिकित्सा अनुसंधान परिषद (ICMR) द्वाारा मान्यता प्राप्त हुई?"
+  },
+  "options": {
+   "en": [
+    "Nipah",
+    "Tilapia",
+    "Chandipura",
+    "Zika"
+   ],
+   "hi": [
+    "नीपा (Nipah)",
+    "तिलापिया (Tilapia)",
+    "चांदीपुरा (Chandipura)",
+    "ज़ीका (Zika)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Nipah' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'नीपा (Nipah)' सही है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Which of the following is Disinvestment?",
+   "hi": "विनिवेश क्या है?"
+  },
+  "options": {
+   "en": [
+    "Privatisation of the public sector undertakings by selling off the part of the equity of PSUs to the public is known as disinvestment.",
+    "Liberalisation of the private sector undertakings by selling off the part of the equity of PSUs to the public is known as disinvestment.",
+    "Liberalisation of the public sector undertakings by selling off the part of the equity of PSUs to the public is known as disinvestment.",
+    "Globalisation of the public sector undertakings by selling off the part of the equity of PSUs to the public is known as disinvestment."
+   ],
+   "hi": [
+    "किसी सावजनिक क्षेत्रक के उपक्रमों द्वाारा जनसामान्य को इक्विटी की बिक्री के माध्यम से उनका निजीकरण करना विनिवेश के रूप में जाना जाता है।",
+    "किसी सावजनिक क्षेत्रक के उपक्रमों द्वाारा जनसामान्य को इक्विटी की बिक्री के माध्यम से निजी क्षेत्र के उपक्रमों का उदारीकरण करना विनिवेश के रूप में जाना जाता है।",
+    "किसी सावजनिक क्षेत्रक के उपक्रमों द्वाारा जनसामान्य को इक्विटी की बिक्री के माध्यम से उनका उदारीकरण करना विनिवेश के रूप म जाना जाता है।",
+    "किसी सावजनिक क्षेत्रक के उपक्रमों द्वाारा जनसामान्य को इक्विटी की बिक्री के माध्यम से उनका वैश्वीकरण करना विनिवेश के रूप म जाना जाता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Privatisation of the public sector undertakings by selling off the part of the equity of PSUs to the public is known as disinvestment.' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'किसी सावजनिक क्षेत्रक के उपक्रमों द्वाारा जनसामान्य को इक्विटी की बिक्री के माध्यम से उनका निजीकरण करना विनिवेश के रूप में जाना जाता है।' सही है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "The mother of Jahangir was a Kachhwaha princess, a daughter of Rajput ruler of ___________.",
+   "hi": "जहाँगीर की माता एक कछवाहा राजकुमारी (Kachhwaha princess) थी, जो ___________ के राजपूत शासक की पुत्री थी।"
+  },
+  "options": {
+   "en": [
+    "Amber",
+    "Marwar",
+    "Mewar",
+    "Berar"
+   ],
+   "hi": [
+    "अंबेर (Amber)",
+    "मारवाड़ (Marwar)",
+    "मेवाड़ (Mewar)",
+    "बरार (Berar)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Amber' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'अंबेर (Amber)' सही है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "According to the Census of India 2011, what was the percentage increase in female literacy in India during 2001- 2011?",
+   "hi": "भारत की जनगणना 2011 के अनुसार, 2001-2011 के दौरान भारत म महिला साक्षरता में कितने प्रतिशत की वृद हुई?"
+  },
+  "options": {
+   "en": [
+    "22%",
+    "9%",
+    "14%",
+    "5%"
+   ],
+   "hi": [
+    "22%",
+    "9%",
+    "14%",
+    "5%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '22%' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '22%' सही है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Select the correct statement about refractive index from among the following.",
+   "hi": "अपवतनांक के संदभ में, निम्नलिखित में से सही कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "The ratio of the speed of light in a specific medium to the speed of light in vacuum is called the refractive index.",
+    "Refractive index is the sum of the angle of incidence and the angle of refraction.",
+    "Refractive index and reflection are the same phenomenon.",
+    "The ratio of the speed of light in vacuum to its speed in a specific medium is called the refractive index."
+   ],
+   "hi": [
+    "किसी विशिष्ट माध्यम में प्रकाश की चाल और निवात में प्रकाश की गति के अनुपात को अपवतनांक कहा जाता है।",
+    "अपवतनांक, आपतन कोण और अपवतन कोण का योग होता है।",
+    "अपवतनांक और परावतन समान ही परिघटना है।",
+    "निवात में प्रकाश की चाल और किसी विशिष्ट माध्यम में इसकी गति के अनुपात को अपवतनांक कहा जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'The ratio of the speed of light in vacuum to its speed in a specific medium is called the refractive index.' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'निवात में प्रकाश की चाल और किसी विशिष्ट माध्यम में इसकी गति के अनुपात को अपवतनांक कहा जाता है।' सही है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "CH Vijayashankar, who was appointed as Governor of Meghalaya in July 2024, was the former minister of the state of _____.",
+   "hi": "जुलाई 2024 में मेघालय के राज्यपाल नियुक्त किए गए सीएच विजयशंकर, _______ राज्य के पूव मंत्री थे।"
+  },
+  "options": {
+   "en": [
+    "Bihar",
+    "Rajasthan",
+    "Gujarat",
+    "Karnataka"
+   ],
+   "hi": [
+    "बिहार",
+    "राजस्थान",
+    "गुजरात",
+    "कनाटक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Karnataka' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'कनाटक' सही है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Books, Awards & Culture",
+  "chapter": "Books, Awards & Culture",
+  "question": {
+   "en": "Which of the following is NOT a Gharana of classical Hindustani music?",
+   "hi": "निम्नलिखित में से कौन-सा, शास्त्रीय हिंदुस्तानी संगीत का घराना नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Kirana Gharana",
+    "Agra Gharana",
+    "Gwalior Gharana",
+    "Thanjavur Gharana"
+   ],
+   "hi": [
+    "किराना घराना (Kirana Gharana)",
+    "आगरा घराना (Agra Gharana)",
+    "ग्वालियर घराना (Gwalior Gharana)",
+    "तंजावुर घराना (Thanjavur Gharana)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Thanjavur Gharana' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'तंजावुर घराना (Thanjavur Gharana)' सही है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "In September 2024, a team of the National Institute of Mountaineering and Adventure Sports (NIMAS), under the Ministry of Defence, scaled an unnamed and uncharted peak in Arunachal Pradesh and named it after the 6th Dalai Lama, Tsangyang Gyatso. This expedition was led by whom among the following?",
+   "hi": "सितंबर 2024 में, रक्षा मंत्रालय के अंतगत राष्ट्रीीय पवतारोहण और साहसिक खेल संस्थान (NIMAS) की एक टीम ने अरुणाचल प्रदेश में एक अनाम और अज्ञात चोटी पर चढ़ााई की और इसका नाम 6वें दलाई लामा, त्सांगयांग ग्यात्सो (Tsangyang Gyatso) के नाम पर रखा। इस अभियान का नेतृत्व निम्नलिखित में से किसके द्वाारा किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Colonel Narendra Kumar",
+    "Colonel Ashok Abbey",
+    "Major SS Shekhawat",
+    "Colonel Ranveer Singh Jamwal"
+   ],
+   "hi": [
+    "कनल नरेंद्र कुमार",
+    "कनल अशोक अभय",
+    "मेजर एस.एस. शेखावत",
+    "कनल रणवीर सिंह जामवाल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Colonel Ranveer Singh Jamwal' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'कनल रणवीर सिंह जामवाल' सही है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity & Constitution",
+  "chapter": "Indian Polity & Constitution",
+  "question": {
+   "en": "Under which part of the Indian Constitution are the Fundamental Duties placed?",
+   "hi": "भारतीय संविधान के किस भाग के अंतगत मौलिक कतव्य रखे गए हैं?"
+  },
+  "options": {
+   "en": [
+    "Part I",
+    "Part IVA",
+    "Part III",
+    "Part IV"
+   ],
+   "hi": [
+    "भाग I",
+    "भाग IVA",
+    "भाग III",
+    "भाग IV"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Part IVA' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'भाग IVA' सही है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "What is the name of India's first private launchpad and mission control centre located at Satish Dhawan Space Launch Centre from where ‘Agnibaan – SorTeD’ was launched in May 2024?",
+   "hi": "सतीश धवन अंतरिक्ष प्रक्षेपण केंद्र में स्थित भारत के उस प्रथम निजी लॉन्चपैड और मिशन नियंत्रण केंद्र का नाम क्या है, जहां से मई 2024 म 'अग्निबाण - सोर्टेड' (‘Agnibaan – SorTeD’) लॉन्च किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Dhanush",
+    "Agnisthal",
+    "Dhara",
+    "Agnikul"
+   ],
+   "hi": [
+    "धनुष",
+    "अग्निस्थल",
+    "धरा",
+    "अग्निकुल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Agnikul' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'अग्निकुल' सही है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Which of the following types of farming is largely confined to the regions having annual rainfall less than 75 cm in India?",
+   "hi": "भारत में, निम्नलिखित में से मुख्यत: किस प्रकार की खेती 75 cm से कम वार्षिक वषा वाले क्षेत्रों तक ही सीमित है?"
+  },
+  "options": {
+   "en": [
+    "Plantation Agriculture",
+    "Dryland Farming",
+    "Wetland Farming",
+    "Moist Farming"
+   ],
+   "hi": [
+    "रोपण कृषि (Plantation Agriculture)",
+    "शुष्कभूमि कृषि (Dryland Farming)",
+    "आर्द्रभूमि कृषि (Wetland Farming)",
+    "आर्द्र कृषि (Moist Farming)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Dryland Farming' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'शुष्कभूमि कृषि (Dryland Farming)' सही है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economics",
+  "chapter": "Economics",
+  "question": {
+   "en": "Which economic system has exclusive public ownership to the forces/means of production?",
+   "hi": "किस आर्थिक प्रणाली में उत्पादन की शक्तियों/साधनों पर विशेष सावजनिक स्वामित्व होता है?"
+  },
+  "options": {
+   "en": [
+    "Totalitarianism",
+    "Socialism",
+    "Capitalism",
+    "Mixed economy"
+   ],
+   "hi": [
+    "सवसत्तावाद",
+    "समाजवाद",
+    "पूंजीवाद",
+    "मिश्रित अथव्यवस्था"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Socialism' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'समाजवाद' सही है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity & Constitution",
+  "chapter": "Indian Polity & Constitution",
+  "question": {
+   "en": "Which Article of the Indian Constitution provides that 'It shall be the duty of the Union and the State Public Service Commissions to conduct examinations for appointments to the services of the Union and the services of the State, respectively'?",
+   "hi": "भारतीय संविधान के किस अनुच्छेद में यह प्रावधान किया गया है कि 'संघ और राज्य लोक सेवा आयोगों का यह कतव्य होगा कि वे क्रमशः संघ की सेवाओं और राज्य की सेवाओं में नियुक्तियों के लिए परीक्षाएं आयोजित करें'?"
+  },
+  "options": {
+   "en": [
+    "Article 319",
+    "Article 318",
+    "Article 322",
+    "Article 320"
+   ],
+   "hi": [
+    "अनुच्‍छेद 319",
+    "अनुच्‍छेद 318",
+    "अनुच्‍छेद 322",
+    "अनुच्‍छेद 320"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Article 320' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'अनुच्‍छेद 320' सही है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "How many sporting disciplines were conducted during the 37th National Games 2023?",
+   "hi": "37वें नेशनल गेम्‍स 2023 के दौरान कितने खेल (sporting disciplines) आयोजित किए गए?"
+  },
+  "options": {
+   "en": [
+    "23",
+    "30",
+    "43",
+    "55"
+   ],
+   "hi": [
+    "23",
+    "30",
+    "43",
+    "55"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '43' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '43' सही है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Books, Awards & Culture",
+  "chapter": "Books, Awards & Culture",
+  "question": {
+   "en": "Angkor Vat temple, which is dedicated to the god Vishnu, was built in the 12th century by __________, the king of Kambuja (Cambodia).",
+   "hi": "अंगकोर वाट मंदिर (Angkor Vat temple), जो भगवान विष्णु को समर्पित है, 12वीं शताब्दी में कंबुजा (कंबोडिया) के राजा __________ द्वाारा बनाया गया था।"
+  },
+  "options": {
+   "en": [
+    "Surya Varman II",
+    "Yasovarman I",
+    "Jayavarman II",
+    "Indravarman I"
+   ],
+   "hi": [
+    "सूय वमन द्वितीय",
+    "यशोवमन प्रथम",
+    "जयवमन द्वितीय",
+    "इंद्रवमन प्रथम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Surya Varman II' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'सूय वमन द्वितीय' सही है।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 101,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "In December 2023, scientists from the International Advanced Research Centre for Powder Metallurgy & New Materials (ARCI), Hyderabad, developed an ecofriendly solar cell material by replacing lead in perovskite with which of the following metals?",
+   "hi": "दिसंबर 2023 में, हैदराबाद स्थित इंटरनेशनल एडवांस्ड रिसच सेंटर फॉर पाउडर मेटलर्जी एंड न्यू मैटेरियल्स (ARCI) के वैज्ञानिकों ने पेरोवस्काइट (perovskite) में सीसे को किस धातु से प्रतिस्थापित करके एक पयावरण अनुकूल सौर सेल पदाथ विकसित किया है?"
+  },
+  "options": {
+   "en": [
+    "Gallium",
+    "Lithium",
+    "Magnesium",
+    "Cerium"
+   ],
+   "hi": [
+    "गैलियम (Gallium)",
+    "लीथियम (Lithium)",
+    "मैग्नीशियम (Magnesium)",
+    "सीरियम (Cerium)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Magnesium' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'मैग्नीशियम (Magnesium)' सही है।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 102,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "The Government of India launched the Smart Cities Mission on:",
+   "hi": "भारत सरकार ने स्माट सिटी मिशन की शुरुआत की:"
+  },
+  "options": {
+   "en": [
+    "26-06-2014",
+    "25-06-2016",
+    "26-06-2017",
+    "25-06-2015"
+   ],
+   "hi": [
+    "26-06-2014",
+    "25-06-2016",
+    "26-06-2017",
+    "25-06-2015"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '25-06-2015' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '25-06-2015' सही है।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 103,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Government Schemes",
+  "question": {
+   "en": "With which of the following is the Pradhan Mantri Jeevan Jyoti Bima Yojana related?",
+   "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना निम्नलिखित में से किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "An insurance scheme offering education for girls.",
+    "An insurance scheme offering life insurance cover for death due to any reason.",
+    "An insurance scheme offering vehicle insurance cover for accidents due to any reason.",
+    "An insurance scheme offering home insurance cover for accidents due to any reason."
+   ],
+   "hi": [
+    "लड़कियों के लिए शिक्षा प्रदान करने वाली एक बीमा योजना।",
+    "किसी भी कारण से मृत्यु होने पर जीवन बीमा कवर प्रदान करने वाली बीमा योजना।",
+    "किसी भी कारण से हुई दुघटना के लिए वाहन बीमा कवर प्रदान करने वाली एक बीमा योजना।",
+    "किसी भी कारण से होने वाली दुघटना के लिए गृह बीमा कवर प्रदान करने वाली एक बीमा योजना।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'An insurance scheme offering life insurance cover for death due to any reason.' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'किसी भी कारण से मृत्यु होने पर जीवन बीमा कवर प्रदान करने वाली बीमा योजना।' सही है।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 104,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Which of the following is the oldest landmass of India?",
+   "hi": "भारत का निम्नलिखित में से कौन-सा सबसे पुराना भू-भाग है?"
+  },
+  "options": {
+   "en": [
+    "The Indus - Ganga plains",
+    "The Peninsula Plateau",
+    "Indian Island",
+    "The Indian Desert"
+   ],
+   "hi": [
+    "सिंधु - गंगा का मैदान",
+    "प्रायद्वीीपीय पठार",
+    "भारतीय द्वीीप",
+    "भारतीय रेगिस्तान"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'The Peninsula Plateau' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'प्रायद्वीीपीय पठार' सही है।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 105,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Which of the following is NOT the function of Money?",
+   "hi": "निम्नलिखित में से कौन-सा मुद्रा का काय नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Eradicate Poverty",
+    "Unit of account",
+    "Medium of exchange",
+    "Store of Value"
+   ],
+   "hi": [
+    "गरीबी उन्मूलन (Eradicate Poverty)",
+    "लेखा इकाई (Unit of account)",
+    "विनिमय माध्यम (Medium of exchange)",
+    "मूल्य का संचय (Store of Value)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Eradicate Poverty' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'गरीबी उन्मूलन (Eradicate Poverty)' सही है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 106,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "What is the correct definition of ‘head count ratio’?",
+   "hi": "'हेड काउंट रेशियो' (Head Count Ratio) की सही परिभाषा क्या है?"
+  },
+  "options": {
+   "en": [
+    "The number of the people below the poverty line",
+    "The proportion of the poorest people in the country",
+    "The proportion of population below the poverty line",
+    "The proportion of the marginal poor in the economy"
+   ],
+   "hi": [
+    "गरीबी रेखा से नीचे रह रहे लोगों की संख्या",
+    "देश के सबसे गरीब लोगों का अनुपात",
+    "गरीबी रेखा से नीचे रहने वाली जनसंख्या का अनुपात",
+    "अथव्यवस्था में सीमांत गरीबों का अनुपात"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'The proportion of population below the poverty line' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'गरीबी रेखा से नीचे रहने वाली जनसंख्या का अनुपात' सही है।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 107,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "An Indian woman Social reformer, _____________ is credited with the establishment of ‘Bharat Stree Mandal’ in 1910.",
+   "hi": "एक भारतीय महिला समाज सुधारक, _____________ को 1910 में 'भारत स्त्री मंडल' (Bharat Stree Mandal) की स्थापना का श्रेय दिया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Sarojini Naidu",
+    "Sarlabala Devi Chaudhrani",
+    "Usha Mehta",
+    "Savitri Bai Phule"
+   ],
+   "hi": [
+    "सरोजिनी नायडू",
+    "सरलाबाला देवी चौधरानी",
+    "उषा मेहता",
+    "सावित्री बाई फुले"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Sarlabala Devi Chaudhrani' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'सरलाबाला देवी चौधरानी' सही है।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 108,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science (Physics)",
+  "chapter": "General Science (Physics)",
+  "question": {
+   "en": "The SI unit of electric charge is:",
+   "hi": "विद्युत आवेश की एस. आई. (SI) इकाई क्या है?"
+  },
+  "options": {
+   "en": [
+    "coulomb",
+    "ampere",
+    "hertz",
+    "ohm"
+   ],
+   "hi": [
+    "कूलॉम",
+    "एम्पियर",
+    "हट्ज़",
+    "ओम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'coulomb' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'कूलॉम' सही है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 109,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science (Biology)",
+  "chapter": "General Science (Biology)",
+  "question": {
+   "en": "Name the blood disorder which reduces the production of hemoglobin.",
+   "hi": "उस रक्त विकार का नाम बताइए जो हीमोग्लोबिन के उत्पादन को कम कर देता है।"
+  },
+  "options": {
+   "en": [
+    "Myeloma",
+    "Thalassemia",
+    "Hemochromatosis",
+    "Polycythemia Vera"
+   ],
+   "hi": [
+    "मज्जाबुद (Myeloma)",
+    "थैलेसीमिया (Thalassemia)",
+    "रक्तवणकता (Hemochromatosis)",
+    "पॉलीसिथिमिया वेरा (Polycythemia Vera)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Thalassemia' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'थैलेसीमिया (Thalassemia)' सही है।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 110,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Science (Biology)",
+  "chapter": "General Science (Biology)",
+  "question": {
+   "en": "The approximate number of protein coding genes present on 23 pairs of chromosomes (human) is _______.",
+   "hi": "23 युग्म गुणसूत्रों (मानव) पर मौजूद प्रोटीन कोडिंग जीन (protein coding genes) की अनुमानित संख्या _______ होती है।"
+  },
+  "options": {
+   "en": [
+    "40,000 to 45,000",
+    "30,000 to 35,000",
+    "10,000 to 15,000",
+    "20,000 to 25,000"
+   ],
+   "hi": [
+    "40,000से45,000",
+    "30,000से35,000",
+    "10,000 से 15,000",
+    "20,000से25,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '20,000 to 25,000' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '20,000से25,000' सही है।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 111,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "NASA astronaut Sunita Williams arrived at the International Space Station in June 2024 with which other astronaut from NASA?",
+   "hi": "नासा अंतरिक्ष यात्री सुनीता विलियम्स जून 2024 में नासा के किस अन्य अंतरिक्ष यात्री के साथ अंतर्रााष्ट्रीीय अंतरिक्ष स्टेशन पर पहुंची?"
+  },
+  "options": {
+   "en": [
+    "Bob Hines",
+    "Barry Wilmore",
+    "Frank Rubio",
+    "Christopher Williams"
+   ],
+   "hi": [
+    "बॉब हाइन्स (Bob Hines)",
+    "बैरी विल्मोर (Barry Wilmore)",
+    "फ्रैंक रुबियो (Frank Rubio)",
+    "क्रिस्टोफर विलियम्स (Christopher Williams)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Barry Wilmore' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'बैरी विल्मोर (Barry Wilmore)' सही है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 112,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian History",
+  "chapter": "Indian History",
+  "question": {
+   "en": "Who among the following was the successor of Sultan Iltutmish in Delhi Sultanate?",
+   "hi": "दिल्ली सल्तनत में सुल्तान इल्तुतमिश का उत्तराधिकारी निम्नलिखित में से कौन था?"
+  },
+  "options": {
+   "en": [
+    "Raziya",
+    "Alauddin Khilji",
+    "Alptekin",
+    "Feroz Tughlaq"
+   ],
+   "hi": [
+    "रजिया",
+    "अलाउद्दीीन खिलजी",
+    "अल्पटेकिन",
+    "फिरोज तुगलक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Raziya' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'रजिया' सही है।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 113,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity & Constitution",
+  "chapter": "Indian Polity & Constitution",
+  "question": {
+   "en": "Which of the following articles of the Indian Constitution facilitates people to move freely throughout the territory of India?",
+   "hi": "भारतीय संविधान का निम्नलिखित में से कौन-सा अनुच्छेद, लोगों को भारत के संपूण राज्य क्षेत्र में स्वतंत्र रूप से घूमने का अधिकार सुनिश्चित करता है।"
+  },
+  "options": {
+   "en": [
+    "Article 19(1)(a)",
+    "Article (19)(1)(c)",
+    "Article (19)(1)(d)",
+    "Article 19(1)(b)"
+   ],
+   "hi": [
+    "अनुच्छेद 19(1)(a)",
+    "अनुच्छेद (19)(1)(c)",
+    "अनुच्छेद (19)(1)(d)",
+    "अनुच्छेद 19(1)(b)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Article (19)(1)(d)' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'अनुच्छेद (19)(1)(d)' सही है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 114,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economics",
+  "chapter": "Economics",
+  "question": {
+   "en": "How does the Reserve Bank of India (RBI) utilise the repo rate to control inflation?",
+   "hi": "मुद्रास्फीति को नियंत्रित करने के लिए, भारतीय रिज़व बैंक (RBI) रेपो दर का उपयोग किस प्रकार करता है?"
+  },
+  "options": {
+   "en": [
+    "By increasing the repo rate to make borrowing more expensive for banks",
+    "By offering subsidies on loans for small and medium enterprises",
+    "By increasing the supply of money in the economy",
+    "By decreasing the repo rate to encourage consumer spending"
+   ],
+   "hi": [
+    "बैंकों के लिए उधारी (borrowing) अधिक महंगा बनाने के लिए रेपो दर में वृद करके",
+    "लघु और मध्यम उद्यमों के लिए ऋण पर सब्सिडी देकर",
+    "अथव्यवस्था में धन की आपूर्ति बढ़ााकर",
+    "उपभोक्ता खच को प्रोत्साहित करने के लिए रेपो दर को कम करके"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'By increasing the repo rate to make borrowing more expensive for banks' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'बैंकों के लिए उधारी (borrowing) अधिक महंगा बनाने के लिए रेपो दर में वृद करके' सही है।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 115,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography",
+  "question": {
+   "en": "Which of the following states has the highest literacy rate among females in India according to Census 2011?",
+   "hi": "2011 की जनगणना के अनुसार, भारत में निम्नलिखित में से किस राज्य म महिलाओं के बीच साक्षरता दर सवाधिक है?"
+  },
+  "options": {
+   "en": [
+    "Kerala",
+    "Mizoram",
+    "Goa",
+    "Himachal Pradesh"
+   ],
+   "hi": [
+    "केरल",
+    "मिजोरम",
+    "गोवा",
+    "हिमाचल प्रदेश"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Kerala' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'केरल' सही है।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 116,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity & Constitution",
+  "chapter": "Indian Polity & Constitution",
+  "question": {
+   "en": "Which of the following cases established the Right to Privacy as a fundamental right in the Constitution of India?",
+   "hi": "निम्नलिखित में से किस मामले ने निजता के अधिकार को भारत के संविधान में मौलिक अधिकार के रूप में स्थापित किया?"
+  },
+  "options": {
+   "en": [
+    "Golaknath vs State Of Punjab",
+    "Justice KS Puttaswamy (Retd) vs the Union of India",
+    "SR Bommai vs Union of India",
+    "Minerva Mills Ltd. vs Union Of India"
+   ],
+   "hi": [
+    "गोलकनाथ बनाम पंजाब राज्य",
+    "न्यायमूर्ति केएस पुट्टास्वामी (सेवानिवृत्त) बनाम भारत संघ",
+    "एसआर बोम्मई बनाम भारत संघ",
+    "मिनवा मिल्स लिमिटेड बनाम भारत संघ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Justice KS Puttaswamy (Retd) vs the Union of India' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'न्यायमूर्ति केएस पुट्टास्वामी (सेवानिवृत्त) बनाम भारत संघ' सही है।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 117,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "The Khilafat Movement (Group) was launched to protest against which of the following?",
+   "hi": "खिलाफ़त आंदोलन निम्नलिखित में से किसके विरोध में शुरू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Rowlatt Act",
+    "Partition of Bengal",
+    "Jallianwala Bagh massacre",
+    "Dissolution of the Ottoman Empire"
+   ],
+   "hi": [
+    "रौलट एक्ट",
+    "बंगाल का विभाजन",
+    "जलियांवाला बाग हत्याकांड",
+    "ओटोमन साम्राज्य का विघटन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Dissolution of the Ottoman Empire' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'ओटोमन साम्राज्य का विघटन' सही है।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 118,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "General Awareness (Miscellaneous)",
+  "chapter": "General Awareness (Miscellaneous)",
+  "question": {
+   "en": "Which of the following can be considered an example of an olfactory indicator?",
+   "hi": "निम्नलिखित में से किसे घ्रााण सूचक का उदाहरण माना जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Turmeric",
+    "Onion",
+    "China rose",
+    "Methyl orange"
+   ],
+   "hi": [
+    "हल्दी",
+    "प्याज",
+    "चाइना रोज",
+    "मेथिल ऑरेंज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Onion' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'प्याज' सही है।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 119,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs (2023-24)",
+  "chapter": "Current Affairs (2023-24)",
+  "question": {
+   "en": "Which of the following hosted the 'Arogya Manthan' event in 2023?",
+   "hi": "निम्नलिखित में से किसने 2023 में 'आरोग्य मंथन' कायक्रम की मेजबानी की?"
+  },
+  "options": {
+   "en": [
+    "Vigyan Bhawan, New Delhi",
+    "Pragati Maidan, New Delhi",
+    "Taj Hotel, Mumbai",
+    "Bharat Mandapam, New Delhi"
+   ],
+   "hi": [
+    "विज्ञाान भवन, नई दिल्ली",
+    "प्रगति मैदान, नई दिल्ली",
+    "ताज होटल, मुंबई",
+    "भारत मंडपम, नई दिल्ली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'Vigyan Bhawan, New Delhi' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'विज्ञाान भवन, नई दिल्ली' सही है।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 120,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian History",
+  "chapter": "Indian History",
+  "question": {
+   "en": "Match the following correctly. Set-I: a. Tarikh-i-Sindh, b. Tarikh-i-Kashmir, c. Tabaqat-i-Akbari, d. Tarikh-i-Akbari. Set-II: 1. Nizamuddin Bakshi, 2. Arif kandhari, 3. Mirza Masoom, 4. Mirza Haider.",
+   "hi": "निम्नलिखित का सही मिलान कीजिए। सेट-I: a. तारीख-ए-सिंध, b. तारीख-ए-कश्मीर, c. तबकात-ए-अकबरी, d. तारीख-ए-अकबरी। सेट-II: 1. निज़ामुद्दीन बख्शी, 2. आरिफ कंधारी, 3. मिर्ज़ा मासूम, 4. मिर्ज़ा हैदर।"
+  },
+  "options": {
+   "en": [
+    "a - 4; b - 3; c - 2; d - 1",
+    "a -3; b - 4; c - 2; d - 1",
+    "a - 2; b - 3; c - 4; d - 1",
+    "a - 3; b - 4; c - 1; d - 2"
+   ],
+   "hi": [
+    "a - 4; b - 3; c - 2; d - 1",
+    "a -3; b - 4; c - 2; d - 1",
+    "a - 2; b - 3; c - 4; d - 1",
+    "a - 3; b - 4; c - 1; d - 2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, 'a - 3; b - 4; c - 1; d - 2' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः 'a - 3; b - 4; c - 1; d - 2' सही है।"
+  }
+ }
+]
