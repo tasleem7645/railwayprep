@@ -17,6 +17,8 @@ export const SECTION_LABELS = {
   ga: { label: 'General Awareness', short: 'General Awareness' },
   ca: { label: 'Current Affairs Express', short: 'Current Affairs' },
   general: { label: 'General Sectional', short: 'Sectional' },
+  'general-abilities': { label: 'General Abilities', short: 'General Abilities' },
+  technical: { label: 'Technical Abilities', short: 'Technical' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -191,7 +193,7 @@ export const EXAM_CATALOG_DEFS = [
     title: 'RRB JE (Junior Engineer)',
     shortTitle: 'RRB JE',
     badge: 'CEN 05/2025 & 03/2024',
-    sublabel: 'CBT-1 2025 & 2024: Full Shifts, Sectionals & Chapter-wise Sets',
+    sublabel: 'CBT-1 2025 & 2024 + CBT-2 2024 Branch-wise: Full, Sectional & Chapter-wise Sets',
     forceStageStep: true,
     forceYearStep: true,
     stages: [
@@ -201,6 +203,15 @@ export const EXAM_CATALOG_DEFS = [
         shortLabel: 'CBT-1',
         patternInfo: '100 Qs • 90 Mins • Maths 30 • Reasoning 25 • GA 15 • Science 30',
         years: ['2025', '2024'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'cbt2',
+        label: 'CBT-2 (Stage 2 · Branch-wise)',
+        shortLabel: 'CBT-2',
+        patternInfo: '150 Qs • 120 Mins • General Abilities 50 • Technical 100 (Branch)',
+        years: ['2024'],
+        branchStage: true,
         modes: ['full', 'sectional', 'chapter'],
       },
     ],
@@ -215,7 +226,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2024',
         label: '2024 Exam Cycle (CEN 03/2024)',
         shortLabel: '2024 (CEN 03/24)',
-        subtitle: 'CBT-1 held 16-18 Dec 2024 • 9 Full Shifts + Sectionals + Chapter-wise Sets',
+        subtitle: 'CBT-1 Dec 2024 + CBT-2 Branch-wise (Apr-Jun 2025) • Full + Sectional + Chapter-wise',
       },
     ],
   },
@@ -242,6 +253,8 @@ export function resolveSectionKey(test) {
     if (s.includes('math')) return 'maths';
     if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
     if (s.includes('general awareness')) return 'ga';
+    if (s.includes('general abilities')) return 'general-abilities';
+    if (s.includes('technical')) return 'technical';
     if (s.includes('science')) return 'science';
   }
   const title = String(test.title || '').toLowerCase();
@@ -268,6 +281,11 @@ export function classifyCatalogTest(test) {
   // RRB JE 2025 CBT-1 (CEN 05/2025, held Feb 2026) stays in the 2025 cycle.
   if (ey === 'je-2025-cbt1' || String(test.id || '').startsWith('rrb-je-2025-cbt1-')) {
     return { examKey: 'je', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
+
+  // RRB JE 2024 CBT-2 (CEN 03/2024, branch-wise, held Apr-Jun 2025).
+  if (ey === 'je-2024-cbt2' || String(test.id || '').startsWith('rrb-je-2024-cbt2-')) {
+    return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt2', modeKey, sectionKey };
   }
 
   // RRB JE 2024 CBT-1 (CEN 03/2024) — explicit, checked before any generic
@@ -412,6 +430,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'je-2025' || k === 'je-2025-cbt1') {
     return { examKey: 'je', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'je-2024-cbt2') {
+    return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'je-2024' || k === 'je-2024-cbt1') {
     return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -478,6 +499,9 @@ export function normalizeSelection(raw) {
     // No All-Years combined Part B: years/trades must never mix.
     yearKey = null;
   }
+  if (def.key === 'je' && cbtKey === 'cbt2' && yearKey && yearKey !== '2024') {
+    yearKey = null;
+  }
   if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
     yearKey = null;
   }
@@ -498,7 +522,7 @@ export function normalizeSelection(raw) {
     cbtKey,
     yearKey,
     modeKey,
-    sectionKey: (!stageObj?.isTradeStage && (modeKey === 'sectional' || modeKey === 'chapter' || modeKey === 'all')) ? raw.sectionKey || null : null,
-    tradeKey: (stageObj?.isTradeStage || cbtKey === 'cbt2-b') ? raw.tradeKey || null : null,
+    sectionKey: ((!stageObj?.isTradeStage || stageObj?.branchStage) && (modeKey === 'sectional' || modeKey === 'chapter' || modeKey === 'all')) ? raw.sectionKey || null : null,
+    tradeKey: (stageObj?.isTradeStage || stageObj?.branchStage || cbtKey === 'cbt2-b') ? raw.tradeKey || null : null,
   };
 }

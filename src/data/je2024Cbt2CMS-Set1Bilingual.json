@@ -1,0 +1,5110 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Electricity production is categorised under which of the following economic sectors?",
+   "hi": "विद्युत उत्पादन को निम्नलिखित में से किस आर्थिक क्षेत्र के अंतर्गत वर्गीकृत किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Primary sector",
+    "Secondary sector",
+    "Quaternary sector",
+    "Tertiary sector"
+   ],
+   "hi": [
+    "प्राथमिक क्षेत्र",
+    "द्वितीयक क्षेत्र",
+    "चतुर्थक क्षेत्र",
+    "तृतीयक क्षेत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Economy), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Economy",
+   "en": "Key concept — Indian Economy: the option that satisfies the fact/condition asked is 'Secondary sector'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Indian Economy: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'द्वितीयक क्षेत्र' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Environment & Movements",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The people of ___________ were famously involved in execution of the Chipko movement.",
+   "hi": "चिपको आंदोलन में __________ के लोग प्रमुख रूप से शामिल थे।"
+  },
+  "options": {
+   "en": [
+    "Garhwal Himalayas",
+    "Delhi",
+    "Gujarat",
+    "Assam"
+   ],
+   "hi": [
+    "गढ़वाल हिमालय",
+    "दिल्ली",
+    "गुजरात",
+    "असम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Environment & Movements), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environment & Movements",
+   "en": "Key concept — Environment & Movements: the option that satisfies the fact/condition asked is 'Garhwal Himalayas'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Environment & Movements: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'गढ़वाल हिमालय' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Mixtures & Compounds",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "Which of the following correctly differentiates mixtures and compounds? Feature Mixture Compound A) Separation Can be separated by physical methods Requires chemical methods B) Composition Fixed ratio Variable ratio C) Properties Always the same as constituents Different from constituents D) Formation By chemical reaction By simple mixing",
+   "hi": "निम्नलिखित में से कौन-सा, मिश्रण और यौगिकों में सही अंतर करता है? विशेषता मिश्रण यौगिक A) पृथक्करण भौतिक विधियों द्वारा पृथक किया जा सकता है रासायनिक विधियों की आवश्यकता होती है B) संघटन निश्चित अनुपात में होता है परिवर्ती अनुपात में होता है C) गुण सदैव संघटक के समान होते हैं संघटकों से भिन्न होते हैं D) निर्माण रासायनिक अभिक्रिया द्वारा होता है सरल मिश्रण द्वारा होता है"
+  },
+  "options": {
+   "en": [
+    "Option C (Properties) is correct",
+    "Option B (Composition) is correct",
+    "Option A (Separation) is correct",
+    "Option D (Formation) is correct"
+   ],
+   "hi": [
+    "विकल्प C (गुण) सही है",
+    "विकल्प B (संघटन) सही है",
+    "विकल्प A (पृथक्करण) सही है",
+    "विकल्प D (निर्माण) सही है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Mixtures & Compounds), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Mixtures & Compounds",
+   "en": "Key concept — Mixtures & Compounds: the option that satisfies the fact/condition asked is 'Option A (Separation) is correct'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Mixtures & Compounds: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'विकल्प A (पृथक्करण) सही है' है। अतः विकल्प C सही है।"
+  },
+  "visual": {
+   "type": "table",
+   "desc": "Mixture vs compound feature table transcribed in stem"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Kinetic Energy",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A ball of mass 50 grams is moving with a velocity of 15 m/s. What is its kinetic energy?",
+   "hi": "50 ग्राम द्रव्यमान की एक गेंद 15 m/s के वेग से गतिमान रही है। इसकी गतिज ऊर्जा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "7.500 J",
+    "3.750 J",
+    "5.625 J",
+    "1.875 J"
+   ],
+   "hi": [
+    "7.500 J",
+    "3.750 J",
+    "5.625 J",
+    "1.875 J"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Kinetic Energy), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Kinetic Energy",
+   "en": "Key concept — Kinetic Energy: the option that satisfies the fact/condition asked is '5.625 J'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Kinetic Energy: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '5.625 J' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Human Biology",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The main reason for which we are dependent on air is our _____.",
+   "hi": "हम वायु पर निर्भर हैं, इसका मुख्य कारण हमारा _____ है।"
+  },
+  "options": {
+   "en": [
+    "respiration",
+    "excretion",
+    "osmoregulation",
+    "digestion"
+   ],
+   "hi": [
+    "श्वसन",
+    "उत्सर्जन",
+    "परासरणनियमन",
+    "पाचन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Human Biology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Human Biology",
+   "en": "Key concept — Human Biology: the option that satisfies the fact/condition asked is 'respiration'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Human Biology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'श्वसन' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Sports",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In which of the following events did Deepthi Jeevanji set a world record at the 2024 World Para Athletics Championships?",
+   "hi": "दीप्ति जीवनजी ने 2024 विश्व पैरा एथलेटिक्स चैंपियनशिप में निम्नलिखित में से किस स्पर्धा में विश्व रिकॉर्ड बनाया?"
+  },
+  "options": {
+   "en": [
+    "100 metres T20",
+    "600 metres T20",
+    "400 metres T20",
+    "200 metres T20"
+   ],
+   "hi": [
+    "100 मीटर टी20",
+    "600 मीटर टी20",
+    "400 मीटर टी20",
+    "200 मीटर टी20"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Sports), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Sports",
+   "en": "Key concept — Sports: the option that satisfies the fact/condition asked is '400 metres T20'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Sports: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '400 मीटर टी20' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Constitution",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Who among the following referred to the Directive Principles as the 'life-giving provisions' of the Constitution of India?",
+   "hi": "निम्नलिखित में से किसने निदेशक सिद्धांांतों को भारतीय संविधान के 'जीवनदायी प्रावधान' के रूप में संदर्भित किया?"
+  },
+  "options": {
+   "en": [
+    "BR Ambedkar",
+    "Ivor Jennings",
+    "LM Singhvi",
+    "HM Seervai"
+   ],
+   "hi": [
+    "बी.आर. अंबेडकर",
+    "आइवर जेनिंग्स",
+    "एल.एम. सिंघवी",
+    "एच.एम. सीरवई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Constitution), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Constitution",
+   "en": "Key concept — Indian Constitution: the option that satisfies the fact/condition asked is 'LM Singhvi'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Indian Constitution: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'एल.एम. सिंघवी' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Space & Satellites",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "In January 2025, India launched the NVS-02 satellite to strengthen which of the following navigation systems?",
+   "hi": "जनवरी 2025 में, भारत द्वारा निम्नलिखित में से किस नौसंचालन तंत्र को प्रबल बनाने के लिए NVS-02 उपग्रह लॉन्च किया गया?"
+  },
+  "options": {
+   "en": [
+    "Navigation with Indian Constellation (NavIC)",
+    "Global Navigation Satellite System (GLONASS)",
+    "Global Positioning System (GPS)",
+    "Galileo"
+   ],
+   "hi": [
+    "नेविगेशन विद इंडियन कांस्टेलेशन (NavIC)",
+    "ग्लोबल नेविगेशन सैटेलाइट सिस्टम (GLONASS)",
+    "ग्लोबल पोजिशनिंग सिस्टम (GPS)",
+    "गैलीलियो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Space & Satellites), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Space & Satellites",
+   "en": "Key concept — Space & Satellites: the option that satisfies the fact/condition asked is 'Navigation with Indian Constellation (NavIC)'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Space & Satellites: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'नेविगेशन विद इंडियन कांस्टेलेशन (NavIC)' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Constitution",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The power to issue an ordinance when Parliament is NOT in session is given to the President under which Article?",
+   "hi": "जब संसद सत्र नहीं चल रहा हो तो अध्यादेश जारी करने की शक्ति राष्ट्रपति को किस अनुच्छेद के तहत प्रदान की गई है?"
+  },
+  "options": {
+   "en": [
+    "Article 123",
+    "Article 72",
+    "Article 356",
+    "Article 110"
+   ],
+   "hi": [
+    "अनुच्छेद 123",
+    "अनुच्छेद 72",
+    "अनुच्छेद 356",
+    "अनुच्छेद 110"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Constitution), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Constitution",
+   "en": "Key concept — Indian Constitution: the option that satisfies the fact/condition asked is 'Article 123'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Indian Constitution: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अनुच्छेद 123' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Network Security",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "What is the primary function of a computer firewall?",
+   "hi": "कंप्यूटर फ़ायरवॉल का मुख्य कार्य (फंक्शन) क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To detect and remove computer viruses",
+    "To prevent unauthorised access to a private network",
+    "To speed up internet connectivity",
+    "To store user passwords securely"
+   ],
+   "hi": [
+    "कंप्यूटर वायरस को डिटेक्ट करना और रिमूव करना",
+    "प्राइवेट नेटवर्क को किसी अनऑथराइज्ड एक्सेस को रोकना",
+    "इंटरनेट कनेक्टिविटी को तेज़ करना",
+    "यूजर पासवर्ड को सुरक्षित रूप से स्टोर करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Network Security), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Network Security",
+   "en": "Key concept — Network Security: the option that satisfies the fact/condition asked is 'To prevent unauthorised access to a private network'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Network Security: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'प्राइवेट नेटवर्क को किसी अनऑथराइज्ड एक्सेस को रोकना' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Agriculture History",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Who is known as the leader of the Green Revolution in India?",
+   "hi": "भारत में हरित क्रांांति का लीडर (नेता) किसे कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "C Subramaniam",
+    "Dr. Rajendra Prasad",
+    "Prof. MS Swaminathan",
+    "Tribhuvandas Kishibhai Patel"
+   ],
+   "hi": [
+    "सी सुब्रमण्यम",
+    "डॉ. राजेंद्र प्रसाद",
+    "प्रो. एमएस स्वामीनाथन",
+    "त्रिभुवनदास किशीभाई पटेल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Agriculture History), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Agriculture History",
+   "en": "Key concept — Indian Agriculture History: the option that satisfies the fact/condition asked is 'Prof. MS Swaminathan'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Indian Agriculture History: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'प्रो. एमएस स्वामीनाथन' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Mixtures & Compounds",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "An alloy is considered a homogeneous mixture because:",
+   "hi": "किसी मिश्रधातु को समांगी मिश्रण माना जाता है क्योंोंकि __________________।"
+  },
+  "options": {
+   "en": [
+    "it exhibits uniform composition throughout",
+    "it contains two or more phases",
+    "its components can be separated by filtration",
+    "its components are chemically combined in fixed proportions"
+   ],
+   "hi": [
+    "यह संपूर्ण रूप से एकसमान संघटन प्रदर्शित करता है",
+    "इसमें दो या अधिक प्रावस्थाएँ होती हैं",
+    "इसके घटकों को निस्यंदन द्वारा पृथक किया जा सकता है",
+    "इसके घटक रासायनिक रूप से निश्चित अनुपात में संयोजित होते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Mixtures & Compounds), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Mixtures & Compounds",
+   "en": "Key concept — Mixtures & Compounds: the option that satisfies the fact/condition asked is 'it exhibits uniform composition throughout'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Mixtures & Compounds: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह संपूर्ण रूप से एकसमान संघटन प्रदर्शित करता है' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "MS Excel",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Which formula should be entered in cell C2 to multiply the values of cells A2 and B2 in Excel?",
+   "hi": "एक्सेल में सेल A2 और B2 के वैल्यू को गुणा करने के लिए, सेल C2 में कौन-सा फॉर्मूला दर्ज किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "=MULTIPLY(A2,B2)",
+    "=A2-B2",
+    "=A2*B2",
+    "=A2+B2"
+   ],
+   "hi": [
+    "=MULTIPLY(A2,B2)",
+    "=A2-B2",
+    "=A2*B2",
+    "=A2+B2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (MS Excel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "MS Excel",
+   "en": "Key concept — MS Excel: the option that satisfies the fact/condition asked is '=A2*B2'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — MS Excel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '=A2*B2' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Lenses & Power",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A concave lens has a focal length of −2 cm. What is its power?",
+   "hi": "एक अवतल लेंस की फोकस दूरी -2 cm है। इसकी क्षमता ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "−50 D",
+    "−0.5 D",
+    "0.5 D",
+    "25 D"
+   ],
+   "hi": [
+    "−50 D",
+    "0.5 D",
+    "0.5 D",
+    "25 D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Lenses & Power), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Lenses & Power",
+   "en": "Key concept — Lenses & Power: the option that satisfies the fact/condition asked is '−50 D'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Lenses & Power: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '−50 D' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Computer Memory",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Which type of RAM is faster and DOES NOT require refreshing?",
+   "hi": "किस प्रकार की RAM अधिक तेज़ होती है तथा उसे रिफ्रेश करने की आवश्यकता नहीं होती?"
+  },
+  "options": {
+   "en": [
+    "ROM",
+    "DRAM",
+    "SRAM",
+    "Flash Memory"
+   ],
+   "hi": [
+    "ROM",
+    "DRAM",
+    "SRAM",
+    "फ्लैश मेमोरी (Flash Memory)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Memory), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Memory",
+   "en": "Key concept — Computer Memory: the option that satisfies the fact/condition asked is 'SRAM'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Computer Memory: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'SRAM' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Equations of Motion",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "The kinetic energy of an object is derived using which of the following equations of motion?",
+   "hi": "किसी वस्तु की गतिज ऊर्जा ज्ञात करने के लिए निम्नलिखित में से किस गति समीकरण का उपयोग किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "v = u + at",
+    "v² – u² = 2as",
+    "a = (v – u) / t",
+    "s = ut + ½ at²"
+   ],
+   "hi": [
+    "v = u + at",
+    "v2 – u2 = 2as",
+    "a = (v – u) / t",
+    "s = ut + ½ at2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Equations of Motion), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Equations of Motion",
+   "en": "Key concept — Equations of Motion: the option that satisfies the fact/condition asked is 'v² – u² = 2as'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Equations of Motion: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'v2 – u2 = 2as' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Ultraviolet Radiation",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "The wavelength of ultraviolet radiations which is most powerful and causes damage to the DNA is _____.",
+   "hi": "पराबैंगनी विकिरणों की सबसे अधिक शक्ति शाली तरंगदैर्घ्य कौन-सी है, जो DNA को क्षति पहुंचाती है?"
+  },
+  "options": {
+   "en": [
+    "UV-A",
+    "UV-C",
+    "UV-B",
+    "UV-D"
+   ],
+   "hi": [
+    "UV-A",
+    "UV-C",
+    "UV-B",
+    "UV-D"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Ultraviolet Radiation), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Ultraviolet Radiation",
+   "en": "Key concept — Ultraviolet Radiation: the option that satisfies the fact/condition asked is 'UV-B'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Ultraviolet Radiation: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'UV-B' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Geography",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following bridges is constructed over the Brahmaputra River in India?",
+   "hi": "भारत में ब्रह्मपुत्र नदी पर निम्नलिखित में से कौन-सा सेतु (ब्रिज) बनाया गया है?"
+  },
+  "options": {
+   "en": [
+    "Howrah Bridge",
+    "Mahatma Gandhi Setu",
+    "Pamban Bridge",
+    "Dhola-Sadiya Bridge"
+   ],
+   "hi": [
+    "हावड़ा ब्रिज",
+    "महात्मा गांधी सेतु",
+    "पम्बन ब्रिज",
+    "ढोला-सादिया ब्रिज"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Geography), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Geography",
+   "en": "Key concept — Indian Geography: the option that satisfies the fact/condition asked is 'Dhola-Sadiya Bridge'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Indian Geography: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ढोला-सादिया ब्रिज' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Soil Pollution",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Which of the following is NOT toxic to non-target organisms in the soil?",
+   "hi": "निम्नलिखित में से क्या, मृदा में गैर-लक्षि त जीवों के लिए विषाक्त नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Organic fertilisers",
+    "Pesticides",
+    "Herbicides",
+    "Fungicides"
+   ],
+   "hi": [
+    "जैविक उर्वरक",
+    "पीड़कनाशी",
+    "शाकनाशी",
+    "कवकनाशी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Soil Pollution), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Soil Pollution",
+   "en": "Key concept — Soil Pollution: the option that satisfies the fact/condition asked is 'Organic fertilisers'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Soil Pollution: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'जैविक उर्वरक' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Environmental Conferences",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Which country proposed the idea of holding a United Nations conference on human interactions with the environment in 1968?",
+   "hi": "1968 में किस देश ने पर्यावरण के साथ मानव परस्पर क्रि या पर संयुक्त राष्ट्र सम्मेलन आयोजित करने का विचार प्रस्तावित किया था?"
+  },
+  "options": {
+   "en": [
+    "United States",
+    "France",
+    "Canada",
+    "Sweden"
+   ],
+   "hi": [
+    "संयुक्त राज्य",
+    "फ्रांांस",
+    "कनाडा",
+    "स्वीडन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Environmental Conferences), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environmental Conferences",
+   "en": "Key concept — Environmental Conferences: the option that satisfies the fact/condition asked is 'Sweden'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Environmental Conferences: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'स्वीडन' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Computer Networks",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "What does LAN stand for?",
+   "hi": "LAN का पूर्ण रूप क्या है?"
+  },
+  "options": {
+   "en": [
+    "Large Area Network",
+    "Limited Access Node",
+    "Linked Access Network",
+    "Local Area Network"
+   ],
+   "hi": [
+    "Large Area Network (लार्ज एरिया नेटवर्क)",
+    "Limited Access Node (लिमिटेड एक्सेस नोड)",
+    "Linked Access Network (लिंक्ड एक्सेस नेटवर्क)",
+    "Local Area Network (लोकल एरिया नेटवर्क)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Networks), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Networks",
+   "en": "Key concept — Computer Networks: the option that satisfies the fact/condition asked is 'Local Area Network'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Computer Networks: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'Local Area Network (लोकल एरिया नेटवर्क)' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Sound",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A sound wave with a low frequency will have _______.",
+   "hi": "निम्न आवृत्ति वाली ध्वनि तरंग में _______ होगी/होगा।"
+  },
+  "options": {
+   "en": [
+    "a low amplitude",
+    "a high pitch",
+    "a short wavelength",
+    "a low pitch"
+   ],
+   "hi": [
+    "निम्न आयाम",
+    "उच्च तारत्व",
+    "लघु तरंगदैर्घ्य",
+    "निम्न तारत्व"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Sound), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Sound",
+   "en": "Key concept — Sound: the option that satisfies the fact/condition asked is 'a low pitch'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Sound: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'निम्न तारत्व' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Ancient Indian History",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which of the following was NOT an artisan guild during the Mauryan period?",
+   "hi": "मौर्य काल के दौरान निम्नलिखित में से कौन-सा शिल्पकार संघ नहीं था?"
+  },
+  "options": {
+   "en": [
+    "Bankers and Merchants",
+    "Potters",
+    "Astrologers",
+    "Carpenters"
+   ],
+   "hi": [
+    "साहूकार और व्यापारी",
+    "कुम्हार",
+    "ज्योतिषी",
+    "बढ़ई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Ancient Indian History), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Ancient Indian History",
+   "en": "Key concept — Ancient Indian History: the option that satisfies the fact/condition asked is 'Astrologers'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Ancient Indian History: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ज्योतिषी' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Music",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Who among the following developed the notation system for Hindustani classical music?",
+   "hi": "निम्नलिखित में से किसके द्वारा हिंदुस्तानी शास्त्रीय संगीत के लिए स्वरांकन प्रणाली (notation system) विकसित की गई?"
+  },
+  "options": {
+   "en": [
+    "Ustad Bismillah Khan",
+    "Pandit Vishnu Narayan Bhatkhande",
+    "Ustad Amjad Ali Khan",
+    "Pandit Ravi Shankar"
+   ],
+   "hi": [
+    "उस्ताद बिस्मिल्लाह खान",
+    "पंडित विष्णु नारायण भातखंडे",
+    "उस्ताद अमजद अली खान",
+    "पंडित रविशंकर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Music), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Music",
+   "en": "Key concept — Indian Music: the option that satisfies the fact/condition asked is 'Pandit Vishnu Narayan Bhatkhande'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Indian Music: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'पंडित विष्णु नारायण भातखंडे' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "MS Excel",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Which of the following MS Excel functions is used to convert a numeric value into a text with a specific format?",
+   "hi": "निम्नलिखित में से किस एमएस एक्सेल फ़ंक्शन का उपयोग संख्यात्मक मान (numeric value) को एक विशिष्ट फॉर्मेट वाले टेक्स्ट में परिवर्तित करने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "TEXT()",
+    "FORMAT()",
+    "VALUE()",
+    "NUMBERTOTEXT()"
+   ],
+   "hi": [
+    "TEXT()",
+    "FORMAT()",
+    "VALUE()",
+    "NUMBERTOTEXT()"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (MS Excel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "MS Excel",
+   "en": "Key concept — MS Excel: the option that satisfies the fact/condition asked is 'TEXT()'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — MS Excel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'TEXT()' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Waste Management",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Which of the following is NOT a source of collection of municipal solid waste?",
+   "hi": "निम्नलिखित में से कौन-सा, नगरपालिका ठोस अपशिष्ट के संग्रह का स्रोत नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Waste from homes",
+    "Radioactive waste",
+    "Waste from schools",
+    "Waste from hospitals"
+   ],
+   "hi": [
+    "घरों से निकलने वाला अपशिष्ट",
+    "रेडियोसक्रि य अपशिष्ट",
+    "स्कूलों से निकलने वाला अपशिष्ट",
+    "अस्पतालों से निकलने वाला अपशिष्ट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Waste Management), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Waste Management",
+   "en": "Key concept — Waste Management: the option that satisfies the fact/condition asked is 'Radioactive waste'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Waste Management: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'रेडियोसक्रि य अपशिष्ट' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Acids, Bases & pH",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "What happens to the pH of pure water when a few drops of lemon juice are added?",
+   "hi": "जब शुद्ध जल में नींबू के रस की कुछ बूंदें डाली जाती हैं, तो उसके pH पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "The pH becomes neutral",
+    "The pH increases",
+    "The pH decreases",
+    "The pH remains the same"
+   ],
+   "hi": [
+    "pH उदासीन हो जाता है",
+    "pH में वृद्धि हो जाती है",
+    "pH कम हो जाता है",
+    "pH अपरिवर्तित रहता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Acids, Bases & pH), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Acids, Bases & pH",
+   "en": "Key concept — Acids, Bases & pH: the option that satisfies the fact/condition asked is 'The pH decreases'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Acids, Bases & pH: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'pH कम हो जाता है' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "MS PowerPoint",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Where can one find the option to change a PowerPoint template?",
+   "hi": "पॉवरपॉइंट टेम्पलेट बदलने का ऑप्शन कहां मिल सकता है?"
+  },
+  "options": {
+   "en": [
+    "Home → Layout",
+    "Design → Themes",
+    "Insert → Themes",
+    "View → Slide Master"
+   ],
+   "hi": [
+    "Home → Layout",
+    "Design → Themes",
+    "Insert → Themes",
+    "View → Slide Master"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (MS PowerPoint), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "MS PowerPoint",
+   "en": "Key concept — MS PowerPoint: the option that satisfies the fact/condition asked is 'Design → Themes'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — MS PowerPoint: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'Design → Themes' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Chemical Bonding",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "Why do covalent compounds generally have low melting and boiling points?",
+   "hi": "सहसंयोजक यौगिकों का गलनांक और क्वथनांक सामान्यतः कम क्योंों होता है?"
+  },
+  "options": {
+   "en": [
+    "They have weak intermolecular forces.",
+    "They have a rigid lattice structure.",
+    "They have strong electrostatic forces.",
+    "They contain metallic bonds."
+   ],
+   "hi": [
+    "इनमें दुर्बल अंतरा-आणविक बल होते हैं।",
+    "इनकी संरचना दृढ़ जालीदार होती है।",
+    "इनमें प्रबल स्थि र वैद्युत बल होते हैं।",
+    "इनमें धात्वि क बंध होते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical Bonding), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical Bonding",
+   "en": "Key concept — Chemical Bonding: the option that satisfies the fact/condition asked is 'They have weak intermolecular forces.'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Chemical Bonding: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इनमें दुर्बल अंतरा-आणविक बल होते हैं।' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Parliament",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "The President has the power to dissolve which house of Parliament?",
+   "hi": "राष्ट्रपति के पास संसद के किस सदन को भंग करने की शक्ति होती है?"
+  },
+  "options": {
+   "en": [
+    "Legislative Assembly",
+    "Both Rajya Sabha and Lok Sabha",
+    "Lok Sabha only",
+    "Rajya Sabha only"
+   ],
+   "hi": [
+    "विधानसभा",
+    "राज्यसभा और लोकसभा दोनों",
+    "केवल लोकसभा",
+    "केवल राज्यसभा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Parliament), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Parliament",
+   "en": "Key concept — Indian Parliament: the option that satisfies the fact/condition asked is 'Lok Sabha only'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Indian Parliament: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'केवल लोकसभा' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Current Affairs 2024",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Which German optical technology firm inaugurated its first Global Capability Centre in Bengaluru in November 2024, with plans to double its workforce within three years?",
+   "hi": "नवंबर 2024 में, निम्नलिखित में से किस जर्मन ऑप्टिकल प्रौद्योगिकी फर्म द्वारा बेंगलुरु में अपने प्रथम ग्लोबल कैपेबिलिटी सेंटर का उद्घाटन किया गया, जिसकी योजना तीन वर्षों में अपने कर्मचारियों की संख्या को दोगुना करने की है?"
+  },
+  "options": {
+   "en": [
+    "Carl Zeiss AG",
+    "Jenoptik",
+    "Leica",
+    "Schneider Kreuznach"
+   ],
+   "hi": [
+    "कार्ल ज़ीस एजी (Carl Zeiss AG)",
+    "जेनोप्टिक (Jenoptik)",
+    "लेईका (Leica)",
+    "श्नाइडर-क्रेज़्नाच (Schneider Kreuznach)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Current Affairs 2024), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Current Affairs 2024",
+   "en": "Key concept — Current Affairs 2024: the option that satisfies the fact/condition asked is 'Carl Zeiss AG'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Current Affairs 2024: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कार्ल ज़ीस एजी (Carl Zeiss AG)' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "MS Word",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Which function key is used to move text or graphics in a document?",
+   "hi": "किसी डॉक्यूमेंट में टेक्स्ट या ग्राफ़ि क्स को मूव करने के लिए किस फ़ंक्शन कुंजी का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "F5",
+    "F1",
+    "F2",
+    "F12"
+   ],
+   "hi": [
+    "F5",
+    "F1",
+    "F2",
+    "F12"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (MS Word), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "MS Word",
+   "en": "Key concept — MS Word: the option that satisfies the fact/condition asked is 'F2'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — MS Word: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'F2' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Properties of Materials",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A metal wire is stretched, but it does not break easily. This property is known as:",
+   "hi": "एक धातु के तार को तानित (stretched) किया जाता है, लेकिन यह आसानी से नहीं टूटता है। इस गुण को निम्नलिखित में से किस रूप में जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "hardness",
+    "ductility",
+    "malleability",
+    "brittleness"
+   ],
+   "hi": [
+    "कठोरता",
+    "तन्यता",
+    "आघातवर्धनीयता",
+    "भंगुरता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Properties of Materials), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Properties of Materials",
+   "en": "Key concept — Properties of Materials: the option that satisfies the fact/condition asked is 'ductility'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Properties of Materials: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'तन्यता' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Modern Indian History",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Who among the following established the Bengal Chemical Swadeshi Stores?",
+   "hi": "निम्नलिखित में से किसने बंगाल केमिकल स्वदेशी स्टोर्स की स्थापना की?"
+  },
+  "options": {
+   "en": [
+    "Acharya PC Ray",
+    "BG Tilak",
+    "Dadabhai Naoroji",
+    "Surendranath Banerjee"
+   ],
+   "hi": [
+    "आचार्य पी.सी. राय",
+    "बी.जी. तिलक",
+    "दादाभाई नौरोजी",
+    "सुरेंद्रनाथ बनर्जी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Modern Indian History), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Modern Indian History",
+   "en": "Key concept — Modern Indian History: the option that satisfies the fact/condition asked is 'Acharya PC Ray'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Modern Indian History: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'आचार्य पी.सी. राय' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Lenses",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "An object is placed 15 cm in front of a convex lens of focal length 25 cm. The image distance will be ______.",
+   "hi": "एक बिंब को 25 cm फोकस दूरी के उत्तल लेंस के सामने 15 cm दूरी पर रखा गया है। प्रतिबिंब की दूरी ______ होगी।"
+  },
+  "options": {
+   "en": [
+    "17.5 cm",
+    "−9.37 cm",
+    "−37.5 cm",
+    "−10.0 cm"
+   ],
+   "hi": [
+    "17.5 cm",
+    "−9.37 cm",
+    "−37.5 cm",
+    "−10.0 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Lenses), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Lenses",
+   "en": "Key concept — Lenses: the option that satisfies the fact/condition asked is '−37.5 cm'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Lenses: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '−37.5 cm' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Network Security",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "What is the primary function of a firewall tool in a computer network?",
+   "hi": "कंप्यूटर नेटवर्क में फ़ायरवॉल टूल का प्राथमिक कार्य (फंक्शन) क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To speed up internet connections",
+    "To monitor and control incoming and outgoing network traffic",
+    "To store data securely",
+    "To detect and remove viruses"
+   ],
+   "hi": [
+    "इंटरनेट कनेक्शन की स्पीड बढ़ाना",
+    "इनकमिंग और आउटगोइंग नेटवर्क ट्रैफ़ि क को मॉनिटर और कंट्रोल करना",
+    "डेटा को सुरक्षित रूप से स्टोर करना",
+    "वायरस डिटेक्ट करना और रिमूव करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Network Security), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Network Security",
+   "en": "Key concept — Network Security: the option that satisfies the fact/condition asked is 'To monitor and control incoming and outgoing network traffic'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Network Security: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इनकमिंग और आउटगोइंग नेटवर्क ट्रैफ़ि क को मॉनिटर और कंट्रोल करना' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Atomic Number",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "Which of the following elements has an atomic number of 8?",
+   "hi": "निम्नलिखित में से किस तत्व का परमाणु क्रमांक 8 है?"
+  },
+  "options": {
+   "en": [
+    "Carbon",
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "hi": [
+    "कार्बन",
+    "ऑक्सीजन",
+    "नाइट्रोजन",
+    "हाइड्रोजन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Atomic Number), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Atomic Number",
+   "en": "Key concept — Atomic Number: the option that satisfies the fact/condition asked is 'Oxygen'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Atomic Number: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ऑक्सीजन' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Sports Awards",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "Who among the following Indian female cricketers won the Best International Cricketer Award (Women) at the BCCI Naman Awards 2025?",
+   "hi": "निम्नलिखित में से किस भारतीय महिला क्रि केटर ने बीसीसीआई नमन पुरस्कार 2025 में सर्वश्रेष्ठ अंतर्राष्ट्रीय क्रि केटर पुरस्कार (महिला) जीता?"
+  },
+  "options": {
+   "en": [
+    "Harmanpreet Kaur",
+    "Smriti Mandhana",
+    "Jhulan Goswami",
+    "Mithali Raj"
+   ],
+   "hi": [
+    "हरमनप्रीत कौर",
+    "स्मृृति मंधाना",
+    "झूलन गोस्वामी",
+    "मिताली राज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Sports Awards), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Sports Awards",
+   "en": "Key concept — Sports Awards: the option that satisfies the fact/condition asked is 'Smriti Mandhana'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Sports Awards: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'स्मृृति मंधाना' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Nuclear Waste",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Radiations that are emitted from nuclear wastes are known to cause ________ at a high rate.",
+   "hi": "नाभिकीय अपशिष्टों से उत्सर्जित विकिरण, उच्च दर पर ____________ उत्पन्न करने के लिए जाने जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "diseases",
+    "mutations",
+    "emotional defects",
+    "syndromes"
+   ],
+   "hi": [
+    "रोग",
+    "उत्परिवर्तन",
+    "संवेगात्मक दोष",
+    "संलक्षण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Nuclear Waste), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Nuclear Waste",
+   "en": "Key concept — Nuclear Waste: the option that satisfies the fact/condition asked is 'mutations'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Nuclear Waste: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उत्परिवर्तन' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Greenhouse Gases",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Which of the following options is NOT a greenhouse gas?",
+   "hi": "निम्नलिखित में से कौन-सी एक ग्रीनहाउस गैस नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Carbon dioxide",
+    "Nitrous oxide",
+    "Methane",
+    "Carbon tetrachloride"
+   ],
+   "hi": [
+    "कार्बन डाइऑक्साइड",
+    "नाइट्रस ऑक्साइड",
+    "मेथेन",
+    "कार्बन टेट्राक्लोराइड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Greenhouse Gases), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Greenhouse Gases",
+   "en": "Key concept — Greenhouse Gases: the option that satisfies the fact/condition asked is 'Carbon tetrachloride'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Greenhouse Gases: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कार्बन टेट्राक्लोराइड' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Environmental Laws",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "For the protection and improvement of the environmental quality, the Environment Protection Act came into force in the year _________.",
+   "hi": "पर्यावरण की गुणवत्ता के संरक्षण एवं सुधार के लिए पर्यावरण संरक्षण अधिनियम (Environment Protection Act) वर्ष ________ में लागू हुआ।"
+  },
+  "options": {
+   "en": [
+    "1984",
+    "1992",
+    "1986",
+    "1972"
+   ],
+   "hi": [
+    "1984",
+    "1992",
+    "1986",
+    "1972"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Environmental Laws), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environmental Laws",
+   "en": "Key concept — Environmental Laws: the option that satisfies the fact/condition asked is '1986'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Environmental Laws: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '1986' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Solutions & Concentration",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A solution is prepared by dissolving 40 g of NaCl in 200 g of water. What is the mass per cent of NaCl in the solution?",
+   "hi": "40 g NaCl को 200 g जल में घोलकर एक विलयन तैयार किया जाता है। विलयन में NaCl का द्रव्यमान प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "45%",
+    "16.67%",
+    "20%"
+   ],
+   "hi": [
+    "25%",
+    "45%",
+    "16.67%",
+    "20%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Solutions & Concentration), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Solutions & Concentration",
+   "en": "Key concept — Solutions & Concentration: the option that satisfies the fact/condition asked is '16.67%'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Solutions & Concentration: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '16.67%' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Abilities",
+  "subject": "General Awareness",
+  "topic": "Indian Geography",
+  "chapter": "General Awareness",
+  "question": {
+   "en": "What is the general orientation of the Himalayan ranges in the northwestern part of India?",
+   "hi": "भारत के उत्तर-पश्चिमी भाग में हिमालय पर्वतमाला का सामान्य अभिविन्यास क्या है?"
+  },
+  "options": {
+   "en": [
+    "East-South",
+    "Northeast to Southwest",
+    "South-North",
+    "Northwest to Southeast"
+   ],
+   "hi": [
+    "पूर्व-दक्षिण",
+    "उत्तर-पूर्व से दक्षिण-पश्चिम",
+    "दक्षिण-उत्तर",
+    "उत्तर-पश्चिम से दक्षिण-पूर्व"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Indian Geography), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Indian Geography",
+   "en": "Key concept — Indian Geography: the option that satisfies the fact/condition asked is 'Northwest to Southeast'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Indian Geography: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उत्तर-पश्चिम से दक्षिण-पूर्व' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Email",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "What happens when you click on the 'Forward' button in an email?",
+   "hi": "जब किसी ईमेल में 'फ़ॉॉरवड (Forward)' बटन पर क्लिक करते हैं, तो क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "A blank email opens.",
+    "The email is automatically sent to all contacts.",
+    "The email is permanently deleted.",
+    "The original message is copied into a new email draft."
+   ],
+   "hi": [
+    "एक ब्लेंक ईमेल ओपन होता है।",
+    "ईमेल ऑटोमेटिक रूप से सभी कॉन्टेक्ट्स को प्रेषित हो जाता है।",
+    "ईमेल स्थायी रूप से डिलीट हो जाता है।",
+    "ओरिजिनल मैसेज एक नए ईमेल ड्राफ़्ट में कॉपी हो जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Email), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Email",
+   "en": "Key concept — Email: the option that satisfies the fact/condition asked is 'The original message is copied into a new email draft.'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Email: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ओरिजिनल मैसेज एक नए ईमेल ड्राफ़्ट में कॉपी हो जाता है।' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Atomic & Molecular Mass",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "The atomic mass of sulphur is 32 u, and sulphur exists as S₈ molecules. What is the molecular mass of sulphur?",
+   "hi": "सल्फर का परमाणु द्रव्यमान 32 u है, और सल्फर S₈ अणुओं के रूप में विद्यमान है। सल्फर का आणविक द्रव्यमान कितना है?"
+  },
+  "options": {
+   "en": [
+    "256 u",
+    "128 u",
+    "32 u",
+    "64 u"
+   ],
+   "hi": [
+    "256 u",
+    "128 u",
+    "32 u",
+    "64 u"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Atomic & Molecular Mass), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Atomic & Molecular Mass",
+   "en": "Key concept — Atomic & Molecular Mass: the option that satisfies the fact/condition asked is '256 u'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Atomic & Molecular Mass: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '256 u' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Motion",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "A car moving at a constant speed of 123 km/hr along a straight road is an example of ________.",
+   "hi": "सीधी सड़क पर 123 km/hr की नियत चाल से गतिमान कार ________ का उदाहरण है।"
+  },
+  "options": {
+   "en": [
+    "random motion",
+    "uniform motion",
+    "rotational motion",
+    "non-uniform motion"
+   ],
+   "hi": [
+    "यादृच्छिक गति",
+    "एकसमान गति",
+    "घूर्णी गति",
+    "असमान गति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Motion), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Motion",
+   "en": "Key concept — Motion: the option that satisfies the fact/condition asked is 'uniform motion'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Motion: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'एकसमान गति' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Biomagnification",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "In an aquatic ecosystem, the phenomenon of biomagnification can best be studied in the case of _________.",
+   "hi": "जलीय पारितंत्र में, जैव आवर्धन की घटना का सर्वोत्तम अध्ययन _________ के मामले में किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "chlorine",
+    "organochlorine",
+    "phosphates",
+    "DDT"
+   ],
+   "hi": [
+    "क्लोरीन",
+    "ऑर्गेनोक्लोरीन",
+    "फॉस्फेट",
+    "DDT"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Biomagnification), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Biomagnification",
+   "en": "Key concept — Biomagnification: the option that satisfies the fact/condition asked is 'DDT'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Biomagnification: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'DDT' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Abilities",
+  "subject": "Computer Applications",
+  "topic": "Operating Systems",
+  "chapter": "Computer Applications",
+  "question": {
+   "en": "Which operating system is known for its open-source nature and community-driven development for desktops and laptops?",
+   "hi": "कौन-सा ऑपरेटिंग सिस्टम, डेस्कटॉप और लैपटॉप के लिए अपने ओपन-सोर्स नेचर और कम्युनिटी- ड्रिवेन डेवलपमेंट के लिए जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Linux"
+   ],
+   "hi": [
+    "विंडोज (Windows)",
+    "मैकओएस (macOS)",
+    "आईओएस (iOS)",
+    "लिनक्स (Linux)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Operating Systems), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Operating Systems",
+   "en": "Key concept — Operating Systems: the option that satisfies the fact/condition asked is 'Linux'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Operating Systems: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'लिनक्स (Linux)' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Abilities",
+  "subject": "Environment & Pollution",
+  "topic": "Global Warming",
+  "chapter": "Environment & Pollution",
+  "question": {
+   "en": "Due to global warming, the temperature of the earth has increased by ________",
+   "hi": "भूमंडलीय ऊष्मण (global warming) के कारण पृथ्वी का तापमान _____________ बढ़ गया है।"
+  },
+  "options": {
+   "en": [
+    "0.5°C",
+    "0.8°C",
+    "0.6°C",
+    "0.7°C"
+   ],
+   "hi": [
+    "0.5°C",
+    "0.8°C",
+    "0.6°C",
+    "0.7°C"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Global Warming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Global Warming",
+   "en": "Key concept — Global Warming: the option that satisfies the fact/condition asked is '0.6°C'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Global Warming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '0.6°C' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Abilities",
+  "subject": "Physics & Chemistry",
+  "topic": "Heating Effect of Current",
+  "chapter": "Physics & Chemistry",
+  "question": {
+   "en": "Which of the following will increase the heat produced by a heating element?",
+   "hi": "निम्नलिखित में से क्या करने पर तापन एलीमेंट द्वारा उत्पादित ऊष्मा बढ़ जाएगी?"
+  },
+  "options": {
+   "en": [
+    "Increasing the current flowing through the wire",
+    "Using a material with high conductivity",
+    "Using a wire of lower resistance",
+    "Decreasing the applied voltage"
+   ],
+   "hi": [
+    "तार के माध्यम से प्रवाहित धारा को बढ़ाना",
+    "उच्च चालकता वाली सामग्री का उपयोग करना",
+    "कम प्रतिरोध वाले तार का उपयोग करना",
+    "अनुप्रयुक्त वोल्टता को कम करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Heating Effect of Current), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Heating Effect of Current",
+   "en": "Key concept — Heating Effect of Current: the option that satisfies the fact/condition asked is 'Increasing the current flowing through the wire'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Heating Effect of Current: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'तार के माध्यम से प्रवाहित धारा को बढ़ाना' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Refrigeration",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "The cycle on which an air refrigerator works is known as ________.",
+   "hi": "वह चक्र जिस पर वायु प्रशीतक कार्य करता है, ________ के नाम से जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "Carnot cycle",
+    "Bell Coleman cycle",
+    "Stirling cycle",
+    "Ericson cycle"
+   ],
+   "hi": [
+    "कार्नो चक्र (Carnot cycle)",
+    "बेल कोलमैन चक्र (Bell Coleman cycle)",
+    "स्टर्ल‍िंग चक्र (Stirling cycle)",
+    "एरिक्सन चक्र (Ericson cycle)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Refrigeration), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Refrigeration",
+   "en": "Key concept — Refrigeration: the option that satisfies the fact/condition asked is 'Bell Coleman cycle'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Refrigeration: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'बेल कोलमैन चक्र (Bell Coleman cycle)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Crystallography",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following are the Miller Indices of a close packed plane in the FCC crystal?",
+   "hi": "FCC क्रिस्टल में सुसंकुलित समतल (close packed plane) का मिलर सूचकांक (Miller Indices) निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "(110)",
+    "(111)",
+    "(100)",
+    "(112)"
+   ],
+   "hi": [
+    "(110)",
+    "(111)",
+    "(100)",
+    "(112)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Crystallography), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Crystallography",
+   "en": "Key concept — Crystallography: the option that satisfies the fact/condition asked is '(111)'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Crystallography: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '(111)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Environment & Ecology",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Why is biodiversity important for agriculture?",
+   "hi": "कृषि के लिए जैव विविधता क्योंों महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "Because it reduces the need for pollination",
+    "Because it decreases the nutritional value of crops",
+    "Because it promotes the use of monoculture farming",
+    "Because it supports pollinators and maintains healthy soil"
+   ],
+   "hi": [
+    "क्योंोंकि यह परागण की आवश्यकता को कम करती है।",
+    "क्योंोंकि यह फसलों के पोषण मूल्य को कम करती है।",
+    "क्योंोंकि यह एकधासस्यन (मोनोकल्चर) कृषि के उपयोग को बढ़ावा देती है।",
+    "क्योंोंकि यह परागणकों का समर्थन करती है और स्वस्थ मृदा को बनाए रखती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Environment & Ecology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environment & Ecology",
+   "en": "Key concept — Environment & Ecology: the option that satisfies the fact/condition asked is 'Because it supports pollinators and maintains healthy soil'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Environment & Ecology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'क्योंोंकि यह परागणकों का समर्थन करती है और स्वस्थ मृदा को बनाए रखती है।' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Fuels & Propulsion",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "In the context of space exploration, what is the primary reason for using cryogenic liquid fuels like liquid hydrogen and liquid oxygen in rocket propulsion systems?",
+   "hi": "अंतरिक्ष अन्वेषण के संदर्भ में, रॉकेट प्रणोदक प्रणालियों में द्रव हाइड्रोजन और द्रव ऑक्सीजन जैसे क्रायोजेनिक द्रव ईंधन का उपयोग करने का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "They are cheaper to produce than solid fuels.",
+    "They produce minimal greenhouse gas emissions.",
+    "They provide the highest specific impulse among chemical propellants.",
+    "They are easier to store and handle than other fuels."
+   ],
+   "hi": [
+    "ठोस ईंधन की तुलना में इनका उत्पादन सस्ता होता है।",
+    "वे न्यूनतम ग्रीनहाउस गैस उत्सर्जन करते हैं।",
+    "वे रासायनिक प्रणोदकों के बीच उच्चतम विशिष्ट आवेग प्रदान करते हैं।",
+    "उन्हें अन्य ईंधनों की तुलना में संग्रहीत करना और रखरखाव करना आसान होता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Fuels & Propulsion), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Fuels & Propulsion",
+   "en": "Key concept — Fuels & Propulsion: the option that satisfies the fact/condition asked is 'They provide the highest specific impulse among chemical propellants.'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Fuels & Propulsion: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'वे रासायनिक प्रणोदकों के बीच उच्चतम विशिष्ट आवेग प्रदान करते हैं।' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Gears",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "In a compound gear train, the 'Train Value' is:",
+   "hi": "एक मिश्रित गियर माला में, 'माला मान' _____________।"
+  },
+  "options": {
+   "en": [
+    "the ratio of the speed of the driving gear to the speed of the driven gear",
+    "the ratio of the number of teeth on the driven gear to the driver gear",
+    "the product of the gear ratios in all stages",
+    "the reciprocal of the velocity ratio"
+   ],
+   "hi": [
+    "चालक गियर की चाल का परिचालित गियर की चाल से अनुपात है",
+    "परिचालित गियर पर दांतों की संख्या का परिचालक गियर पर दांतों की संख्या से अनुपात है",
+    "सभी चरणों में गियर अनुपात का गुणनफल है",
+    "वेग अनुपात का व्युत्क्रम है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Gears), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Gears",
+   "en": "Key concept — Gears: the option that satisfies the fact/condition asked is 'the reciprocal of the velocity ratio'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Gears: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'वेग अनुपात का व्युत्क्रम है' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Coal & Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "Which of the following correctly depicts the progressive metamorphism of coal and its effect on the increase in rank?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प कोयले के प्रगामी कायांतरण और उसके श्रेणी में वृद्धि पर पड़ने वाले प्रभाव को सही ढंग से दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Peat → Lignite → Anthracite → Bituminous coal → Graphite",
+    "Peat → Lignite → Bituminous coal → Anthracite → Graphite",
+    "Lignite → Peat → Bituminous coal → Anthracite → Graphite",
+    "Lignite → Bituminous coal → Peat → Anthracite → Graphite"
+   ],
+   "hi": [
+    "पीट → लिग्नाइट → एन्थ्रेसाइट → बिटुमिनस कोयला → ग्रेफाइट",
+    "पीट → लिग्नाइट → बिटुमिनस कोयला → एन्थ्रेसाइट → ग्रेफाइट",
+    "लिग्नाइट → पीट → बिटुमिनस कोयला → एन्थ्रेसाइट → ग्रेफाइट",
+    "लिग्नाइट → बिटुमिनस कोयला → पीट → एन्थ्रेसाइट → ग्रेफाइट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Coal & Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Coal & Fuels",
+   "en": "Key concept — Coal & Fuels: the option that satisfies the fact/condition asked is 'Peat → Lignite → Bituminous coal → Anthracite → Graphite'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Coal & Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'पीट → लिग्नाइट → बिटुमिनस कोयला → एन्थ्रेसाइट → ग्रेफाइट' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Cement & Concrete",
+  "chapter": "Cement, Concrete & Construction",
+  "question": {
+   "en": "Select the correct option based on the given statements about the soundness test of cement. Statement 1: The soundness test ensures that cement does not undergo excessive expansion after setting. Statement 2: Excess magnesia (MgO) and free lime (CaO) in cement cause volume expansion.",
+   "hi": "सीमेंट की दृढता परीक्षण (soundness test) के संबंध में दिए गए कथनों के आधार पर सही विकल्प का चयन कीजिए। कथन 1: दृढता परीक्षण यह सुनिश्चित करता है कि सीमेंट जमने के बाद अत्यधिक प्रसार से न गुजरे। कथन 2: सीमेंट में अतिरिक्त मैग्नेशिया (MgO) और मुक्त चूने (CaO) के कारण आयतन प्रसार होता है।"
+  },
+  "options": {
+   "en": [
+    "Statement 1 is true, but Statement 2 is false.",
+    "Both statements are true, and Statement 2 explains Statement 1.",
+    "Both statements are true, but Statement 2 does not explain Statement 1.",
+    "Statement 1 is false, but Statement 2 is true."
+   ],
+   "hi": [
+    "कथन 1 सत्य है, लेकिन कथन 2 असत्य है।",
+    "दोनों कथन सत्य हैं, और कथन 2 कथन 1 की व्याख्या करता है।",
+    "दोनों कथन सत्य हैं, लेकिन कथन 2 कथन 1 की व्याख्या नहीं करता है।",
+    "कथन 1 असत्य है, लेकिन कथन 2 सत्य है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Cement & Concrete), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Cement & Concrete",
+   "en": "Key concept — Cement & Concrete: the option that satisfies the fact/condition asked is 'Both statements are true, and Statement 2 explains Statement 1.'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Cement & Concrete: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'दोनों कथन सत्य हैं, और कथन 2 कथन 1 की व्याख्या करता है।' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Semiconductors",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "For semiconductor the energy (Eg) band gap (at room temperature) between valence band and conduction band is ______.",
+   "hi": "अर्धचालक के लिए संयोजकता बैंड और चालन बैंड के बीच ऊर्जा (Eg) बैंड अंतराल (कक्ष तापमान पर) ______ है।"
+  },
+  "options": {
+   "en": [
+    "Eg < 3eV",
+    "Eg > 3eV",
+    "Eg = 0 eV",
+    "Eg = 7eV"
+   ],
+   "hi": [
+    "Eg < 3eV",
+    "Eg > 3eV",
+    "Eg = 0 eV",
+    "Eg = 7eV"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Semiconductors), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Semiconductors",
+   "en": "Key concept — Semiconductors: the option that satisfies the fact/condition asked is 'Eg < 3eV'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Semiconductors: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'Eg < 3eV' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Operating Systems",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "The architecture of an operating system consists of:",
+   "hi": "ऑपरेटिंग सिस्टम के आर्किटेक्चर में ____________शामिल हैं।"
+  },
+  "options": {
+   "en": [
+    "Kernel and Shell",
+    "Hardware only",
+    "CPU and Memory",
+    "Kernel only"
+   ],
+   "hi": [
+    "कर्नेल और शेल",
+    "केवल हार्डवेयर",
+    "CPU और मेमोरी",
+    "केवल कर्नेल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Operating Systems), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Operating Systems",
+   "en": "Key concept — Operating Systems: the option that satisfies the fact/condition asked is 'Kernel and Shell'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Operating Systems: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कर्नेल और शेल' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "What makes biodiesel a sustainable alternative to traditional diesel?",
+   "hi": "बायोडीजल को पारंपरिक डीजल का संधारणीय विकल्प क्योंों माना जाता है?"
+  },
+  "options": {
+   "en": [
+    "It is produced from renewable sources like vegetable oils.",
+    "It is derived from crude oil.",
+    "It has a higher energy density.",
+    "It is cheaper to produce."
+   ],
+   "hi": [
+    "इसे वनस्पति तेलों जैसे नवीकरणीय स्रोतों से उत्पादित किया जाता है।",
+    "यह कच्चे तेल से प्राप्त होता है।",
+    "इसका ऊर्जा घनत्व उच्च होता है।",
+    "इसका उत्पादन करना सस्ता होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Fuels",
+   "en": "Key concept — Fuels: the option that satisfies the fact/condition asked is 'It is produced from renewable sources like vegetable oils.'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इसे वनस्पति तेलों जैसे नवीकरणीय स्रोतों से उत्पादित किया जाता है।' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Surveying",
+  "chapter": "Cement, Concrete & Construction",
+  "question": {
+   "en": "Which of the following is the most fundamental principle of surveying?",
+   "hi": "सर्वेक्षण का सबसे मौलिक सिद्धांत निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Avoiding triangulation methods",
+    "Measuring distances accurately only when required",
+    "Taking measurements without reference to control points",
+    "Working from whole to part"
+   ],
+   "hi": [
+    "त्रिकोणमिति विधियों से बचना",
+    "केवल आवश्यकता पड़ने पर दूरियों को सटीक रूप से मापना",
+    "नियंत्रण बिंदुओं के संदर्भ के बिना मापन करना",
+    "संपूर्ण से भाग की ओर कार्य करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Surveying), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Surveying",
+   "en": "Key concept — Surveying: the option that satisfies the fact/condition asked is 'Working from whole to part'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Surveying: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'संपूर्ण से भाग की ओर कार्य करना' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Cement & Concrete",
+  "chapter": "Cement, Concrete & Construction",
+  "question": {
+   "en": "Which of the following is the primary source of calcium in Portland cement production?",
+   "hi": "पोर्टलैंड सीमेंट उत्पादन के लिए कैल्शियम का प्राथमिक स्रोत निम्नलिखित में से क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Limestone",
+    "Shale",
+    "Clay",
+    "Iron ore"
+   ],
+   "hi": [
+    "चूना पत्थर",
+    "सेलखड़ी",
+    "मृदा",
+    "लौह अयस्क"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Cement & Concrete), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Cement & Concrete",
+   "en": "Key concept — Cement & Concrete: the option that satisfies the fact/condition asked is 'Limestone'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Cement & Concrete: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'चूना पत्थर' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Metals & Alloys",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which property of copper makes it ideal for electrical wiring?",
+   "hi": "तांबे का वह कौन-सा गुणधर्म है, जो इसे विद्युत वायरिंग के लिए आदर्श बनाता है?"
+  },
+  "options": {
+   "en": [
+    "High electrical conductivity",
+    "High density",
+    "Low thermal conductivity",
+    "Low ductility"
+   ],
+   "hi": [
+    "उच्च विद्युत चालकता",
+    "उच्च घनत्व",
+    "निम्न ऊष्मा चालकता",
+    "निम्न तन्यता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Metals & Alloys), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Metals & Alloys",
+   "en": "Key concept — Metals & Alloys: the option that satisfies the fact/condition asked is 'High electrical conductivity'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Metals & Alloys: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उच्च विद्युत चालकता' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Refrigeration",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "In a cascade refrigeration system:",
+   "hi": "कैस्केड रेफ्रि जरेशन सिस्टम में, ___________।"
+  },
+  "options": {
+   "en": [
+    "refrigeration effect is obtained using a single refrigerant",
+    "two different refrigerants are used, refrigerant with low NBP is placed in the evaporator and refrigerant with high NBP is placed in condenser",
+    "two different refrigerants are used, either of the refrigerants can be placed in the evaporator or condenser side",
+    "two different refrigerants are used, refrigerant with high NBP is placed in evaporator and refrigerant with low NBP is placed in condenser"
+   ],
+   "hi": [
+    "प्रशीतन प्रभाव एक एकल प्रशीतक का उपयोग करके प्राप्त किया जाता है।",
+    "दो अलग-अलग प्रशीतकों का उपयोग किया जाता है, निम्न NBP वाले प्रशीतक को वाष्पित्र में रखा जाता है और उच्च NBP वाले प्रशीतक को संघनित्र में रखा जाता है।",
+    "दो अलग-अलग प्रशीतकों का उपयोग किया जाता है, प्रशीतकों में से कोई भी वाष्पित्र या संघनित्र साइड में रखा जा सकता है।",
+    "दो अलग-अलग प्रशीतकों का उपयोग किया जाता है, उच्च NBP वाले प्रशीतक को वाष्पित्र में रखा जाता है और निम्न NBP वाले प्रशीतक को संघनित्र में रखा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Refrigeration), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Refrigeration",
+   "en": "Key concept — Refrigeration: the option that satisfies the fact/condition asked is 'two different refrigerants are used, refrigerant with low NBP is placed in the evaporator and refrigerant with high NBP is placed in condenser'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Refrigeration: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'दो अलग-अलग प्रशीतकों का उपयोग किया जाता है, निम्न NBP वाले प्रशीतक को वाष्पित्र में रखा जाता है और उच्च NBP वाले प्रशीतक को संघनित्र में रखा जाता है।' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel Making",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following raw materials in blast furnace iron making acts as a fuel source to provide the heat, acts as a reducing agent, and provides an open permeable bed through which slag and metal pass down into the hearth and hot reducing gases pass upwards?",
+   "hi": "ब्लास्ट फर्नेस लौह निर्माण में निम्नलिखित में से कौन-सा कच्चा माल ऊष्मा प्रदान करने के लिए ईंधन स्रोत के रूप में कार्य करता है, अपचायक के रूप में कार्य करता है, तथा एक खुला पारगम्य संस्तर प्रदान करता है, जिसके माध्यम से धातुमल और धातु चूल्हे में नीचे जाते हैं तथा गर्म अपचायक गैसें ऊपर की ओर जाती हैं?"
+  },
+  "options": {
+   "en": [
+    "Coal",
+    "Dolomite",
+    "Limestone",
+    "Coke"
+   ],
+   "hi": [
+    "कोयला",
+    "डोलोमाइट",
+    "चूना पत्थर",
+    "कोक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel Making), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel Making",
+   "en": "Key concept — Iron & Steel Making: the option that satisfies the fact/condition asked is 'Coke'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel Making: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कोक' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "The expression ∮dQ = ∮dW is valid when _______.",
+   "hi": "व्यंजक ∮dQ = ∮dW तब मान्य होता है, जब ___________।"
+  },
+  "options": {
+   "en": [
+    "the second law of thermodynamics is applied to an open system in a flow process",
+    "the first law of thermodynamics is applied to an open system in a flow process",
+    "the first law of thermodynamics is applied to a closed system for a cyclic process",
+    "the second law of thermodynamics is applied to a closed system for a cyclic process"
+   ],
+   "hi": [
+    "ऊष्मागतिकी का द्वितीय नियम, प्रवाह प्रक्रम में खुले निकार्य पर लागू होता है",
+    "ऊष्मागतिकी का प्रथम नियम, प्रवाह प्रक्रम में खुले निकार्य पर लागू होता है",
+    "ऊष्मागतिकी का प्रथम नियम, चक्रीय प्रक्रम के लिए बंद निकार्य पर लागू होता है",
+    "ऊष्मागतिकी का द्वितीय नियम, चक्रीय प्रक्रम के लिए बंद निकार्य पर लागू होता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'the first law of thermodynamics is applied to a closed system for a cyclic process'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ऊष्मागतिकी का प्रथम नियम, चक्रीय प्रक्रम के लिए बंद निकार्य पर लागू होता है' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "C Programming",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What will be the output of the following C code? void main() { int result=1; if (++result >1 ) printf(\"%d\",result+=3); else printf(\"%d\",result+=5); }",
+   "hi": "निम्नलिखित C कोड का आउटपुट क्या होगा? void main() { int result=1; if (++result >1 ) printf(\"%d\",result+=3); else printf(\"%d\",result+=5); }"
+  },
+  "options": {
+   "en": [
+    "5",
+    "6",
+    "4",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "6",
+    "4",
+    "7"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (C Programming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "C Programming",
+   "en": "Key concept — C Programming: the option that satisfies the fact/condition asked is '5'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — C Programming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '5' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "Which of the following polymers soften when heated and harden when cooled?",
+   "hi": "निम्नलिखित में से कौन-सा बहुलक गर्म करने पर नरम हो जाता है और ठंडा करने पर कठोर हो जाता है?"
+  },
+  "options": {
+   "en": [
+    "Crosslinked polymers",
+    "Thermoplastic polymers",
+    "Thermosetting polymers",
+    "Network polymers"
+   ],
+   "hi": [
+    "तिर्यकबद्ध बहुलक (Crosslinked polymers)",
+    "तापसुघट्य बहुलक (Thermoplastic polymers)",
+    "तापदृढ़ बहुलक (Thermosetting polymers)",
+    "जालक्रम बहुलक (Network polymers)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Thermoplastic polymers'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'तापसुघट्य बहुलक (Thermoplastic polymers)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Organic Chemistry",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "What is the boiling point of ethyl alcohol (ethanol) at standard atmospheric pressure?",
+   "hi": "मानक वायुमंडलीय दाब पर एथिल ऐल्कोहॉल (इथेनॉल) का क्वथनांक कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "120 °C",
+    "78.2 °C",
+    "51.2 °C",
+    "100 °C"
+   ],
+   "hi": [
+    "120 °C",
+    "78.2 °C",
+    "51.2 °C",
+    "100 °C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Organic Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Organic Chemistry",
+   "en": "Key concept — Organic Chemistry: the option that satisfies the fact/condition asked is '78.2 °C'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Organic Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '78.2 °C' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Water Treatment",
+  "chapter": "Water & Environmental Chemistry",
+  "question": {
+   "en": "How does hard water affect the lifespan of boiler components?",
+   "hi": "कठोर जल, बॉयलर घटकों की जीवन अवधि को किस प्रकार प्रभावित करता है?"
+  },
+  "options": {
+   "en": [
+    "It has no effect on lifespan",
+    "It extends the lifespan due to better heat retention",
+    "It improves the efficiency of components",
+    "It accelerates wear and tear on components"
+   ],
+   "hi": [
+    "इसका जीवन अवधि पर कोई प्रभाव नहीं पड़ता",
+    "यह बेहतर ऊष्मा अवधारण के कारण जीवन अवधि को बढ़ाता है",
+    "यह घटकों की दक्षता में सुधार करता है",
+    "यह घटकों पर टूट-फूट (wear and tear) को त्वरित करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Water Treatment), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Water Treatment",
+   "en": "Key concept — Water Treatment: the option that satisfies the fact/condition asked is 'It accelerates wear and tear on components'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Water Treatment: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह घटकों पर टूट-फूट (wear and tear) को त्वरित करता है' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Environment & Ecology",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following is a consequence of climate change that threatens biodiversity?",
+   "hi": "जलवायु परिवर्तन का कौन-सा परिणाम जैव विविधता के लिए खतरे का संकेतक है?"
+  },
+  "options": {
+   "en": [
+    "Increased agricultural yields",
+    "Melting ice caps affecting polar habitats",
+    "Expansion of natural habitats",
+    "Decrease in human population"
+   ],
+   "hi": [
+    "कृषि उपज में वृद्धि",
+    "ध्रुवीय बस्तियों को प्रभावित कर रहे पिघलते हिम छत्रक",
+    "प्राकृतिक आवासों का विस्तार",
+    "मानव जनसंख्या में गिरावट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Environment & Ecology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environment & Ecology",
+   "en": "Key concept — Environment & Ecology: the option that satisfies the fact/condition asked is 'Melting ice caps affecting polar habitats'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Environment & Ecology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ध्रुवीय बस्तियों को प्रभावित कर रहे पिघलते हिम छत्रक' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "C Programming",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What will be the output of the following C code? #include <stdio.h> void main() { int Array[5]={12,32,56,78}; printf(\"%d\",Array[4]); }",
+   "hi": "निम्नलिखित C कोड का आउटपुट क्या होगा? #include <stdio.h> void main() { int Array[5]={12,32,56,78}; printf(\"%d\",Array[4]); }"
+  },
+  "options": {
+   "en": [
+    "78",
+    "0",
+    "4",
+    "Error"
+   ],
+   "hi": [
+    "78",
+    "0",
+    "4",
+    "Error"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (C Programming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "C Programming",
+   "en": "Key concept — C Programming: the option that satisfies the fact/condition asked is '0'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — C Programming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '0' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Building Fittings",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following pairs is correctly matched regarding door fittings?",
+   "hi": "निम्नलिखित में से कौन-सा युग्म दरवाज़े की फिटिंग के संबंध में सुमेलित है?"
+  },
+  "options": {
+   "en": [
+    "Door Stopper-Used to hold the door at an angle",
+    "Tower Bolt-Used to open the door automatically",
+    "Hinges-Used to lock the door",
+    "Aldrop-Used for sliding doors"
+   ],
+   "hi": [
+    "डोर स्टॉॉपर (Door Stopper) - दरवाज़े को एक एंगल पर रखने के लिए उपयोग किया जाता है",
+    "टावर बोल्ट (Tower Bolt) - दरवाज़ा स्वतः खुलने के लिए उपयोग किया जाता है",
+    "हिंज (Hinges) - दरवाज़े को लॉक करने के लिए उपयोग किया जाता है",
+    "एल्ड्रोप (Aldrop) - स्लाइडिंग दरवाज़ोंों के लिए उपयोग किया जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Building Fittings), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Building Fittings",
+   "en": "Key concept — Building Fittings: the option that satisfies the fact/condition asked is 'Door Stopper-Used to hold the door at an angle'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Building Fittings: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'डोर स्टॉॉपर (Door Stopper) - दरवाज़े को एक एंगल पर रखने के लिए उपयोग किया जाता है' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Explosives",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "What is the function of an oxidiser in an explosive material?",
+   "hi": "विस्फोटक पदार्थ में ऑक्सीकारक का क्या कार्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To control the rate of reaction",
+    "To decrease the sensitivity of the explosive",
+    "To contribute atoms of oxidising elements for the fuel to burn",
+    "To absorb heat and prevent explosion"
+   ],
+   "hi": [
+    "अभिक्रिया की दर को नियंत्रित करना",
+    "विस्फोटक की संवेदनशीलता को कम करना",
+    "ईंधन को जलाने के लिए ऑक्सीकरण तत्वोंों के परमाणुओं का योगदान करना",
+    "ऊष्मा को अवशोषित करना और विस्फोट को रोकना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Explosives), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Explosives",
+   "en": "Key concept — Explosives: the option that satisfies the fact/condition asked is 'To contribute atoms of oxidising elements for the fuel to burn'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Explosives: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ईंधन को जलाने के लिए ऑक्सीकरण तत्वोंों के परमाणुओं का योगदान करना' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Crystallography",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "What is the number of the nearest neighbour atoms in contact with any atom in the BCC crystal?",
+   "hi": "BCC क्रिस्टल में किसी भी परमाणु के संपर्क में रहने वाले निकटतम पड़ोसी परमाणुओं की संख्या कितनी होती है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "4",
+    "12",
+    "8"
+   ],
+   "hi": [
+    "6",
+    "4",
+    "12",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Crystallography), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Crystallography",
+   "en": "Key concept — Crystallography: the option that satisfies the fact/condition asked is '8'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Crystallography: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '8' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Materials Science",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following is the deformation behaviour of glassy thermoplastics below their glass transition temperatures?",
+   "hi": "निम्नलिखित में से कौन-सा, कांचीय तापसुघट्य (glassy thermoplastics) द्वारा उनके कांच संक्रमण ताप से निम्न ताप पर दर्शाया जाने वाला विरूपण व्यवहार है?"
+  },
+  "options": {
+   "en": [
+    "Brittle",
+    "Ductile",
+    "Flexible",
+    "Soft"
+   ],
+   "hi": [
+    "भंगुर",
+    "तन्य",
+    "लचीला",
+    "मृदु"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Materials Science), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Materials Science",
+   "en": "Key concept — Materials Science: the option that satisfies the fact/condition asked is 'Brittle'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Materials Science: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'भंगुर' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Select the correct statement.",
+   "hi": "सही कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Stefan-Boltzmann Law is obtained by integrating Wien's Displacement Law over all wavelengths.",
+    "Stefan-Boltzmann Law is obtained by integrating Wien's Displacement Law over all frequencies.",
+    "Stefan-Boltzmann Law is obtained by integrating Planck's Law over all wavelengths.",
+    "Stefan-Boltzmann Law is obtained by integrating Planck's Law over all frequencies"
+   ],
+   "hi": [
+    "स्टीफन-बोल्ट््जमैन नियम सभी तरंगदैर्घ्यों पर वीन के विस्थापन नियम को एकीकृत करके प्राप्त किया जाता है।",
+    "स्टीफन-बोल्ट््ज़मैन नियम सभी आवृत्तियों पर वीन के विस्थापन नियम को एकीकृत करके प्राप्त किया जाता है।",
+    "स्टीफन-बोल्ट््जमैन नियम सभी तरंगदैर्घ्यों पर प्लैंक के नियम को एकीकृत करके प्राप्त किया जाता है।",
+    "स्टीफन-बोल्ट््ज़मैन नियम सभी आवृत्तियों पर प्लैंक के नियम को एकीकृत करके प्राप्त किया जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'Stefan-Boltzmann Law is obtained by integrating Planck's Law over all wavelengths.'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'स्टीफन-बोल्ट््जमैन नियम सभी तरंगदैर्घ्यों पर प्लैंक के नियम को एकीकृत करके प्राप्त किया जाता है।' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Computer Architecture",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What is the primary advantage of using a multi-level cache hierarchy?",
+   "hi": "मल्टी-लेवल कैश पदानुक्रम (hierarchy) का उपयोग करने का प्राथमिक लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Increased main memory capacity",
+    "Reduced power consumption",
+    "Improved disk read/write speeds",
+    "Decreased memory access latency"
+   ],
+   "hi": [
+    "मुख्य मेमोरी क्षमता में वृद्धि",
+    "बिजली की कम खपत",
+    "डिस्क रीड/राइट (read/write) करने की बेहतर गति",
+    "मेमोरी एक्सेस विलंबता में कमी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Architecture), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Architecture",
+   "en": "Key concept — Computer Architecture: the option that satisfies the fact/condition asked is 'Decreased memory access latency'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Computer Architecture: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'मेमोरी एक्सेस विलंबता में कमी' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Industrial Chemistry",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following methods is commonly NOT used for the commercial preparation of ammonium chloride?",
+   "hi": "अमोनियम क्लोराइड को व्यावसायिक रूप से तैयार करने के लिए समान्यतः निम्नलिखित में से किस विधि का उपयोग नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Reacting ammonium sulphate with sodium chloride, involving heating, evaporation and cooling",
+    "Reacting ammonia with hydrogen chloride gas or hydrochloric acid",
+    "Reacting sodium chloride with carbon dioxide and ammonia in the Solvay process",
+    "Electrolysis of ammonium salts"
+   ],
+   "hi": [
+    "अमोनियम सल्फेट की सोडियम क्लोराइड के साथ अभिक्रिया करना, जिसमें तापन, वाष्पीकरण और शीतलन शामिल है",
+    "अमोनिया की हाइड्रोजन क्लोराइड गैस या हाइड्रोक्लोरिक अम्ल के साथ अभिक्रिया",
+    "सॉल्वे प्रक्रम में कार्बन डाइऑक्साइड और अमोनिया के साथ सोडियम क्लोराइड की अभिक्रिया",
+    "अमोनियम लवणों का विद्युत अपघटन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Industrial Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Industrial Chemistry",
+   "en": "Key concept — Industrial Chemistry: the option that satisfies the fact/condition asked is 'Electrolysis of ammonium salts'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Industrial Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अमोनियम लवणों का विद्युत अपघटन' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Electrical Machines",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Transformers work on the principle of ______.",
+   "hi": "ट्रांांसफार्मर, ___________ के सिद्धांांत पर काम करते हैं।"
+  },
+  "options": {
+   "en": [
+    "displacement current",
+    "self induction",
+    "mutual induction",
+    "conservation of charge"
+   ],
+   "hi": [
+    "विस्थापन धारा",
+    "स्वप्रेरण",
+    "अन्योन्य प्रेरण",
+    "आवेश संरक्षण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Electrical Machines), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Electrical Machines",
+   "en": "Key concept — Electrical Machines: the option that satisfies the fact/condition asked is 'mutual induction'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Electrical Machines: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अन्योन्य प्रेरण' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Friction",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "Which of the following statements describes the relationship between rolling friction and static friction?",
+   "hi": "निम्नलिखित में से कौन-सा कथन बेल्लन घर्षण और स्थैतिक घर्षण के बीच संबंध वर्णित करता है?"
+  },
+  "options": {
+   "en": [
+    "Rolling friction is always equal to static friction",
+    "Rolling friction is much smaller than static friction",
+    "Rolling friction is much greater than static friction",
+    "Rolling friction is slightly greater than static friction"
+   ],
+   "hi": [
+    "बेल्लन घर्षण, हमेशा स्थैतिक घर्षण के बराबर होता है",
+    "बेल्लन घर्षण, स्थैतिक घर्षण से बहुत कम होता है",
+    "बेल्लन घर्षण, स्थैतिक घर्षण से बहुत अधिक होता है",
+    "बेल्लन घर्षण, स्थैतिक घर्षण से थोड़ा अधिक होता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Friction), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Friction",
+   "en": "Key concept — Friction: the option that satisfies the fact/condition asked is 'Rolling friction is much smaller than static friction'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Friction: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'बेल्लन घर्षण, स्थैतिक घर्षण से बहुत कम होता है' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Water Treatment",
+  "chapter": "Water & Environmental Chemistry",
+  "question": {
+   "en": "How does hard water affect energy consumption in boilers?",
+   "hi": "कठोर जल, बॉयलर में ऊर्जा खपत को किस प्रकार प्रभावित करता है?"
+  },
+  "options": {
+   "en": [
+    "Stabilises energy consumption",
+    "Increases energy consumption",
+    "Decreases energy consumption",
+    "No effect on energy consumption"
+   ],
+   "hi": [
+    "यह ऊर्जा खपत को स्थि र करता है",
+    "यह ऊर्जा खपत बढ़ाता है",
+    "यह ऊर्जा खपत कम करता है",
+    "यह ऊर्जा खपत पर कोई प्रभाव नहीं डालता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Water Treatment), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Water Treatment",
+   "en": "Key concept — Water Treatment: the option that satisfies the fact/condition asked is 'Increases energy consumption'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Water Treatment: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह ऊर्जा खपत बढ़ाता है' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Transducers",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following ceramics exhibits piezoelectricity?",
+   "hi": "निम्नलिखित में से कौन-सा सिरेमिक, दाबविद्युत (piezoelectricity) प्रदर् शित करता है?"
+  },
+  "options": {
+   "en": [
+    "BaTiO3",
+    "MgO",
+    "ZrO2",
+    "Al2O3"
+   ],
+   "hi": [
+    "BaTiO3",
+    "MgO",
+    "ZrO2",
+    "Al2O3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Transducers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Transducers",
+   "en": "Key concept — Transducers: the option that satisfies the fact/condition asked is 'BaTiO3'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Transducers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'BaTiO3' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Coal & Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "Which of the following impurities is commonly found in Coal Oven Gas (COG) and must be removed before its use?",
+   "hi": "निम्नलिखित में से कौन-सी अशुद्धियाँ सामान्यतः कोल-अवन गैस (COG) में पाई जाती हैं और इसको उपयोग से पहले इन अशुद्धियों को हटा दिया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Argon (Ar)",
+    "Oxygen (O2)",
+    "Ammonia (NH3)",
+    "Helium (He)"
+   ],
+   "hi": [
+    "आर्गन (Ar)",
+    "ऑक्सीजन (O2)",
+    "अमोनिया (NH3)",
+    "हीलियम (He)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Coal & Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Coal & Fuels",
+   "en": "Key concept — Coal & Fuels: the option that satisfies the fact/condition asked is 'Ammonia (NH3)'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Coal & Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अमोनिया (NH3)' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "_______ type of flame is commonly used for welding mild steel.",
+   "hi": "_______ प्रकार की ज्वाला का उपयोग सामान्यतः मृदु इस्पात की वेल्डिं ग के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Carburising",
+    "Neutral",
+    "Oxidising",
+    "Reducing"
+   ],
+   "hi": [
+    "कार्बुराइजिंग",
+    "उदासीन",
+    "ऑक्सीकरण",
+    "अपचायी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel",
+   "en": "Key concept — Iron & Steel: the option that satisfies the fact/condition asked is 'Neutral'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उदासीन' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "Which of the following polymers are composed of extended, rod-shaped and rigid molecules and in the liquid condition the molecules can become aligned in highly ordered configurations?",
+   "hi": "निम्नलिखित में से कौन-से बहुलक, विस्तारित, छड़ के आकार के और कठोर अणुओं से बने होते हैं तथा तरल अवस्था में ये अणु अत्यधिक व्यवस्थित विन्यास में संरेखित हो सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "Ultrahigh Molecular Weight Polyethylene",
+    "Thermoplastic Elastomers",
+    "Liquid Crystal Polymers",
+    "Foams"
+   ],
+   "hi": [
+    "अल्ट्राहाई मॉलिक्यूलर वेट पॉलिएथिलीन (Ultrahigh Molecular Weight Polyethylene)",
+    "तापसुघट्य प्रत्यास्थलक (Thermoplastic Elastomers)",
+    "द्रव क्रिस्टल बहुलक (Liquid Crystal Polymers)",
+    "फोम (Foams)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Liquid Crystal Polymers'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'द्रव क्रिस्टल बहुलक (Liquid Crystal Polymers)' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Environment & Ecology",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following is an example of an abiotic factor in an ecosystem?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प, पारिस्थितिकी तंत्र में अजैविक कारक का एक उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "A community of bacteria",
+    "A forest of pine trees",
+    "The amount of sunlight",
+    "A population of deer"
+   ],
+   "hi": [
+    "जीवाणुओं का समुदाय",
+    "चीड़ के पेड़ोंों का जंगल",
+    "सूर्य के प्रकाश की मात्रा",
+    "हिरणों की आबादी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Environment & Ecology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environment & Ecology",
+   "en": "Key concept — Environment & Ecology: the option that satisfies the fact/condition asked is 'The amount of sunlight'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Environment & Ecology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'सूर्य के प्रकाश की मात्रा' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Instrumentation",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "A thermocouple vacuum gauge operates on the principle that at low pressures, the thermal conductivity of a gas is the function of ______.",
+   "hi": "तापवैद्युतयुग्म निर्वात गेज इस सिद्धांांत पर कार्य करता है कि कम दाब पर, किसी गैस की तापीय चालकता ______ का कार्य होती है।"
+  },
+  "options": {
+   "en": [
+    "temperature",
+    "pressure",
+    "density",
+    "resistivity"
+   ],
+   "hi": [
+    "तापमान",
+    "दाब",
+    "घनत्व",
+    "प्रतिरोधकता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Instrumentation), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Instrumentation",
+   "en": "Key concept — Instrumentation: the option that satisfies the fact/condition asked is 'pressure'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Instrumentation: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'दाब' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Industrial Chemistry",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about ammonium nitrate?",
+   "hi": "अमोनियम नाइट्रेट के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "It is hygroscopic in nature.",
+    "It is highly soluble in water.",
+    "It has pH more than 7.5.",
+    "It decomposes at the temperature 210°C-260°C."
+   ],
+   "hi": [
+    "यह प्रकृति में आर्द्रताग्राही होता है।",
+    "यह जल में अत्यधिक विलेय होता है।",
+    "इसका pH 7.5 से अधिक होता है।",
+    "यह 210°C-260°C के तापमान पर अपघटित हो जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Industrial Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Industrial Chemistry",
+   "en": "Key concept — Industrial Chemistry: the option that satisfies the fact/condition asked is 'It has pH more than 7.5.'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Industrial Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इसका pH 7.5 से अधिक होता है।' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel Making",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following raw materials is the chief source of sulphur in the blast furnace pig iron?",
+   "hi": "निम्नलिखित में से कौन-सा कच्चा माल, ब्लास्ट फर्नेस पिग आयरन में सल्फर का मुख्य स्रोत है?"
+  },
+  "options": {
+   "en": [
+    "Haematite",
+    "Limestone",
+    "Dolomite",
+    "Coke"
+   ],
+   "hi": [
+    "हेमेटाइट",
+    "चूना पत्थर",
+    "डोलोमाइट",
+    "कोक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel Making), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel Making",
+   "en": "Key concept — Iron & Steel Making: the option that satisfies the fact/condition asked is 'Coke'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel Making: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कोक' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "Which of the following is a major application of liquefied natural gas (LNG)?",
+   "hi": "निम्नलिखित में से कौन-सा अनुप्रयोग, द्रवित प्राकृतिक गैस (LNG) का प्रमुख अनुप्रयोग है?"
+  },
+  "options": {
+   "en": [
+    "Raw material for fertiliser production",
+    "Coolant in industrial processes",
+    "Fuel for power generation",
+    "Feedstock for plastic production"
+   ],
+   "hi": [
+    "उर्वरक उत्पादन के लिए कच्चा माल",
+    "औद्योगिक प्रक्रमों में शीतलक",
+    "विद्युत उत्पादन के लिए ईंधन",
+    "प्लास्टि क उत्पादन के लिए फीडस्टॉॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Fuels",
+   "en": "Key concept — Fuels: the option that satisfies the fact/condition asked is 'Fuel for power generation'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'विद्युत उत्पादन के लिए ईंधन' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Electronics",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "By reverse biasing the PN junction diode, the width of depletion layer _____.",
+   "hi": "PN जंक्शन डायोड को पश्चदिशिक बायसित करने से, अवक्षय परत की चौड़ाई _______________।"
+  },
+  "options": {
+   "en": [
+    "remains same as that of in forward bias PN junction",
+    "decreases",
+    "increases",
+    "is independent of bias"
+   ],
+   "hi": [
+    "अग्रदिशिक बायसित PN जंक्शन के समान ही रहती है",
+    "घट जाती है",
+    "बढ़ जाती है",
+    "बायसित से स्वतंत्र होती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Electronics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Electronics",
+   "en": "Key concept — Electronics: the option that satisfies the fact/condition asked is 'increases'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Electronics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'बढ़ जाती है' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Surveying",
+  "chapter": "Cement, Concrete & Construction",
+  "question": {
+   "en": "Match the Plane Table Methods with their Characteristics. Method Characteristic P) Radiation 1) Uses two known points to locate an unknown point Q) Intersection 2) Involves connecting several stations in sequence R) Resection 3) Used when a single point is fixed and multiple points are determined S) Traversing 4) Determines the position of the instrument station",
+   "hi": "प्लेन टेबल विधियों (Plane Table Methods) को उनकी विशेषताओं से सुमेलित कीजिए। विधि विशेषता P) विकिरण (Radiation) 1) एक अज्ञात बिंदु का पता लगाने के लिए दो ज्ञात बिंदुओं का उपयोग करता है Q) प्रतिच्छेदन (Intersection) 2) इसमें कई स्टेशनों को अनुक्रम से जोड़ना शामिल है R) पुनर्परिच्छेदन (Resection) 3) इसका उपयोग तब किया जाता है जब एक बिंदु निश्चित होता है और एकाधिक बिंदु निर्धारित किए जाते हैं S) चंक्रमण (Traversing) 4) यंत्र स्टेशन की स्थिति निर्धारित करता है"
+  },
+  "options": {
+   "en": [
+    "P-2, Q-4, R-3, S-1",
+    "P-4, Q-2, R-1, S-3",
+    "P-1, Q-3, R-2, S-4",
+    "P-3, Q-1, R-4, S-2"
+   ],
+   "hi": [
+    "P-2, Q-4, R-3, S-1",
+    "P-4, Q-2, R-1, S-3",
+    "P-1, Q-3, R-2, S-4",
+    "P-3, Q-1, R-4, S-2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Surveying), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Surveying",
+   "en": "Key concept — Surveying: the option that satisfies the fact/condition asked is 'P-3, Q-1, R-4, S-2'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Surveying: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'P-3, Q-1, R-4, S-2' है। अतः विकल्प D सही है।"
+  },
+  "visual": {
+   "type": "table",
+   "desc": "Plane-table method/characteristic match table transcribed in stem"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "In an energy diagram of P-N junction, when the junction is at equilibrium ______.",
+   "hi": "P-N जंक्शन के ऊर्जा आरेख में, जब जंक्शन साम्यावस्था में होता है तो _______________।"
+  },
+  "options": {
+   "en": [
+    "an energy gradient exists across the depletion region",
+    "no energy gradient exists across the depletion region",
+    "an energy gap between the conduction and valence bands decreases",
+    "an energy gap between the conduction and valence bands increases"
+   ],
+   "hi": [
+    "अवक्षय क्षेत्र में ऊर्जा प्रवणता विद्यमान रहती है",
+    "अवक्षय क्षेत्र में कोई ऊर्जा प्रवणता विद्यमान नहीं रहती है",
+    "चालन और संयोजकता बैंडों के बीच ऊर्जा अंतराल कम हो जाता है",
+    "चालन और संयोजकता बैंडों के बीच ऊर्जा अंतराल बढ़ जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'an energy gradient exists across the depletion region'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अवक्षय क्षेत्र में ऊर्जा प्रवणता विद्यमान रहती है' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Coal & Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "Which process is used to produce coal oven gas?",
+   "hi": "कोयला अवन गैस का उत्पादन करने के लिए किस प्रक्रम का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Destructive distillation of coal",
+    "Fractional distillation",
+    "Electrolysis",
+    "Steam reforming"
+   ],
+   "hi": [
+    "कोयले का भंजकी आसवन",
+    "प्रभाजी आसवन",
+    "विद्युत अपघटन",
+    "ऊष्मा संशोधन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Coal & Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Coal & Fuels",
+   "en": "Key concept — Coal & Fuels: the option that satisfies the fact/condition asked is 'Destructive distillation of coal'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Coal & Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कोयले का भंजकी आसवन' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Metal Forming",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "What is the drawback of hot forging compared to cold forging?",
+   "hi": "अतप्त फोर्जिंग की तुलना में तप्त फोर्जिंग का दोष क्या है?"
+  },
+  "options": {
+   "en": [
+    "Poor surface finish and lower dimensional accuracy",
+    "Reduced ductility of the material",
+    "Increased residual stresses",
+    "Increased hardness of the final product"
+   ],
+   "hi": [
+    "खराब पृष्ठ परिष्कृृति और निम्नतर आयामी सटीकता",
+    "पदार्थ की तन्यता में कमी",
+    "अवशिष्ट प्रतिबलों में वृद्धि",
+    "अंतिम उत्पाद की कठोरता में वृद्धि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Metal Forming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Metal Forming",
+   "en": "Key concept — Metal Forming: the option that satisfies the fact/condition asked is 'Poor surface finish and lower dimensional accuracy'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Metal Forming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'खराब पृष्ठ परिष्कृृति और निम्नतर आयामी सटीकता' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following is a technique used to control gaseous pollutants by transferring them into a liquid?",
+   "hi": "निम्नलिखित में से कौन-सी तकनीक गैसीय प्रदूषकों को तरल में अंतरित करके उन्हें नियंत्रित करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Filtration",
+    "Adsorption",
+    "Absorption",
+    "Incineration"
+   ],
+   "hi": [
+    "निस्यंदन",
+    "अधिशोषण",
+    "अवशोषण",
+    "भस्मीकरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'Absorption'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अवशोषण' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Computer Networks",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "In a full mesh topology with 7 nodes, how many direct connections are required?",
+   "hi": "7 नोड्स वाली फुल मेष टोपोलॉजी में, कितने डायरेक्ट कनेक्शनों की आवश्यकता होती है?"
+  },
+  "options": {
+   "en": [
+    "14",
+    "21",
+    "7",
+    "11"
+   ],
+   "hi": [
+    "14",
+    "21",
+    "7",
+    "11"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Networks), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Networks",
+   "en": "Key concept — Computer Networks: the option that satisfies the fact/condition asked is '21'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Computer Networks: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '21' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Semiconductors",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "In a p-type semiconductor, the acceptor energy level is located:",
+   "hi": "p-प्रकार के अर्धचालक में, ग्राही ऊर्जा स्तर (acceptor energy level), _____________ स्थित होता है।"
+  },
+  "options": {
+   "en": [
+    "slightly above the valence band",
+    "in the middle of conduction band and valence band",
+    "slightly below the conduction band",
+    "slightly below the valence band"
+   ],
+   "hi": [
+    "संयोजकता बैंड से थोड़ा ऊपर",
+    "चालन बैंड और संयोजकता बैंड के बीच में",
+    "चालन बैंड से थोड़ा नीचे",
+    "संयोजकता बैंड से थोड़ा नीचे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Semiconductors), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Semiconductors",
+   "en": "Key concept — Semiconductors: the option that satisfies the fact/condition asked is 'slightly above the valence band'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Semiconductors: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'संयोजकता बैंड से थोड़ा ऊपर' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "The refrigerant enters in the evaporator as ________ in the ideal vapour compression cycle.",
+   "hi": "आदर्श वाष्प संपीड़न चक्र में रेफ़्रि न्जेंट ______ के रूप में वाष्पित्र में प्रवेश करता है।"
+  },
+  "options": {
+   "en": [
+    "low-pressure liquid-vapor mixture",
+    "low-pressure vapor",
+    "high-pressure liquid",
+    "low-pressure liquid"
+   ],
+   "hi": [
+    "निम्न दाब वाले द्रव-वाष्प मिश्रण (low-pressure liquid-vapor mixture)",
+    "निम्न दाब वाली वाष्प (low-pressure vapor)",
+    "उच्च दाब वाले द्रव (high-pressure liquid)",
+    "निम्न दाब वाले द्रव (low-pressure liquid)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'low-pressure liquid-vapor mixture'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'निम्न दाब वाले द्रव-वाष्प मिश्रण (low-pressure liquid-vapor mixture)' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 101,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Transducers",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following is true for a hydraulic load cell?",
+   "hi": "द्रव-चालित लोड सेल के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "This technology is cheaper than all other types of load cells.",
+    "These type of load cells are not effective devices in outdoor environments.",
+    "The load cell is completely filled with oil.",
+    "The piston does actually come in contact with the load cell."
+   ],
+   "hi": [
+    "यह तकनीक अन्य सभी प्रकार के लोड सेलों की तुलना में सस्ती है।",
+    "इस प्रकार के लोड सेल वाह्य वातावरण में प्रभावी उपकरण नहीं होते हैं।",
+    "लोड सेल पूर्णत: तेल से भरा होता है।",
+    "पिस्टन वास्तव में लोड सेल के संपर्क में आता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Transducers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Transducers",
+   "en": "Key concept — Transducers: the option that satisfies the fact/condition asked is 'The load cell is completely filled with oil.'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Transducers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'लोड सेल पूर्णत: तेल से भरा होता है।' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 102,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Noise Measurement",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "What is the purpose of using A-weighting in noise measurement?",
+   "hi": "रव मापन (noise measurement) में A-भारण का उपयोग करने का उद्देश्य क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To measure peak sound pressure from machinery",
+    "To mirror the range of human hearing sensitivity",
+    "To measure low-frequency components of sound",
+    "To represent noise levels without any frequency weights"
+   ],
+   "hi": [
+    "मशीनरी से अधिकतम ध्वनि दाब को मापना",
+    "मानव श्रवण संवेदनशीलता की सीमा को प्रतिबिंबित करना",
+    "ध्वनि के निम्न-आवृत्ति घटकों को मापना",
+    "बिना किसी आवृत्ति भार के शोर के स्तर को दर्शाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Noise Measurement), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Noise Measurement",
+   "en": "Key concept — Noise Measurement: the option that satisfies the fact/condition asked is 'To mirror the range of human hearing sensitivity'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Noise Measurement: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'मानव श्रवण संवेदनशीलता की सीमा को प्रतिबिंबित करना' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 103,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Industrial Chemistry",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following steps is typically NOT involved in the preparation of glycerine for injection?",
+   "hi": "अंतःक्षेपण के लिए ग्लिसरीन के विरचन में सामान्यतः निम्नलिखित में से कौन-सा चरण शामिल नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Coarse filtration",
+    "Ultra-filtration",
+    "Decolorisation using activated carbon",
+    "Fermentation"
+   ],
+   "hi": [
+    "अपरिष्कृृत निस्यंदन",
+    "अतिसूक्ष्म निस्यंदन",
+    "सक्रि य कार्बन का उपयोग करके विरंजीकरण",
+    "किण्वन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Industrial Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Industrial Chemistry",
+   "en": "Key concept — Industrial Chemistry: the option that satisfies the fact/condition asked is 'Fermentation'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Industrial Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'किण्वन' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 104,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "Which of the following characteristics is primarily responsible for most polymeric materials being poor conductors of electricity?",
+   "hi": "अधिकांश बहुलकी पदार्थों के विद्युत के कुचालक होने के लिए प्राथमिक रूप से उत्तरदाई विशेषता निम्नलिखित में से कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Low tensile strength",
+    "Unavailability of free electrons",
+    "Weak bonding",
+    "Low melting temperature"
+   ],
+   "hi": [
+    "निम्न तनन सामर्थ्य",
+    "मुक्त इलेक्ट्रॉॉनों की अनुपलब्धता",
+    "दुर्बल आबंधन",
+    "निम्न गलनांक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Unavailability of free electrons'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'मुक्त इलेक्ट्रॉॉनों की अनुपलब्धता' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 105,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "Which of the following polymers have extensive covalent crosslinks between adjacent molecular chains?",
+   "hi": "निम्नलिखित में से किस बहुलक में आसन्न आणविक श्रृंृंखलाओं के बीच व्यापक सहसंयोजक तिर्यक बंध (covalent crosslinks) हैं?"
+  },
+  "options": {
+   "en": [
+    "Thermoplastic polymers",
+    "Linear polymers",
+    "Polyethylene",
+    "Network polymers"
+   ],
+   "hi": [
+    "तापसुघट्य बहुलक (Thermoplastic polymers)",
+    "रैखिक बहुलक (Linear polymers)",
+    "पॉलिएथिलीन (Polyethylene)",
+    "जालक्रम बहुलक (Network polymers)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Network polymers'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'जालक्रम बहुलक (Network polymers)' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 106,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "What is the lowest temperature at which rubber-like behaviour persists for many of the common elastomers and below which an elastomer becomes brittle?",
+   "hi": "उस न्यूनतम ताप को क्या कहा जाता है, जिस पर कई सामान्य प्रत्यास्थलकों (elastomers) के लिए रबर जैसा व्यवहार बना रहता है तथा जिसके नीचे प्रत्यास्थलक भंगुर हो जाता है?"
+  },
+  "options": {
+   "en": [
+    "Neel temperature",
+    "Glass transition temperature",
+    "Curie temperature",
+    "Critical temperature"
+   ],
+   "hi": [
+    "नील ताप (Neel temperature)",
+    "कांच संक्रमण ताप (Glass transition temperature)",
+    "क्यूरी ताप (Curie temperature)",
+    "क्रांतिक ताप (Critical temperature)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Glass transition temperature'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कांच संक्रमण ताप (Glass transition temperature)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 107,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Casting",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "For mass production of small components, which of the following is the most suitable pattern?",
+   "hi": "छोटे घटकों के बड़े पैमाने पर उत्पादन के लिए, निम्नलिखित में से कौन-सा पैटर्न सबसे उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Sweep pattern",
+    "Skeleton pattern",
+    "Match plate pattern",
+    "Loose piece pattern"
+   ],
+   "hi": [
+    "स्वीप पैटर्न (Sweep pattern)",
+    "स्केलेटन पैटर्न (Skeleton pattern)",
+    "मैच प्लेट पैटर्न (Match plate pattern)",
+    "लूज पीस पैटर्न (Loose piece pattern)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Casting), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Casting",
+   "en": "Key concept — Casting: the option that satisfies the fact/condition asked is 'Match plate pattern'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Casting: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'मैच प्लेट पैटर्न (Match plate pattern)' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 108,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Transducers",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following materials is commonly used in piezoelectric transducers?",
+   "hi": "निम्नलिखित में से कौन-सी सामग्री सामान्यतः दाबवैद्युत ट्रांांसड्यूसर में उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Silicon",
+    "Quartz",
+    "Aluminium",
+    "Copper"
+   ],
+   "hi": [
+    "सिलिकॉन",
+    "क्वार्ट्ज",
+    "एल्युमीनियम",
+    "कॉपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Transducers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Transducers",
+   "en": "Key concept — Transducers: the option that satisfies the fact/condition asked is 'Quartz'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Transducers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'क्वार्ट्ज' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 109,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Web Technology",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What is the correct way to create a hyperlink in HTML?",
+   "hi": "HTML में हाइपरलिंक बनाने का सही तरीका क्या है?"
+  },
+  "options": {
+   "en": [
+    "<url>www.xyz.com</url>",
+    "<a>www.xyz.com</a>",
+    "<link href=\"www.zyx.com\">Click Here</link>",
+    "<a href=\"www.xyz.com\">Click Here</a>"
+   ],
+   "hi": [
+    "<url>www.xyz.com</url>",
+    "<link href=\"www.zyx.com\">Click Here</link>",
+    "<a>www.xyz.com</a>",
+    "<a href=\"www.xyz.com\">Click Here</a>"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Web Technology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Web Technology",
+   "en": "Key concept — Web Technology: the option that satisfies the fact/condition asked is '<a href=\"www.xyz.com\">Click Here</a>'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Web Technology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '<a href=\"www.xyz.com\">Click Here</a>' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 110,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "C Programming",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What will be the output of the following C code? #include <stdio.h> int main() { int a = 10, b = 20; if (a = b > 15) printf(\"True\"); else printf(\"False\"); return 0; }",
+   "hi": "निम्नलिखित C कोड का आउटपुट क्या होगा? #include <stdio.h> int main() { int a = 10, b = 20; if (a = b > 15) printf(\"True\"); else printf(\"False\"); return 0; }"
+  },
+  "options": {
+   "en": [
+    "Compile-time error",
+    "TrueFalse",
+    "False",
+    "True"
+   ],
+   "hi": [
+    "Compile-time error",
+    "TrueFalse",
+    "False",
+    "True"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (C Programming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "C Programming",
+   "en": "Key concept — C Programming: the option that satisfies the fact/condition asked is 'True'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — C Programming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'True' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 111,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Transducers",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following equations represents the voltage- pressure relationship in a piezoelectric transducer?",
+   "hi": "दाबवैद्युत ट्रांांसड्यूसर में, निम्नलिखित में से कौन-सा समीकरण वोल्टेज-दाब संबंध को निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "V = gP/t",
+    "V = P/gt",
+    "V = gPt",
+    "V = g/Pt"
+   ],
+   "hi": [
+    "V = gP/t",
+    "V = P/gt",
+    "V = gPt",
+    "V = g/Pt"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Transducers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Transducers",
+   "en": "Key concept — Transducers: the option that satisfies the fact/condition asked is 'V = gPt'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Transducers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'V = gPt' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 112,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Heat Transfer",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "The emissive power of certain black bodies is P. If the temperature of the black body is tripled, the emissive power will become _______.",
+   "hi": "कुछ कृष्णि का पिंडों की उत्सर्जक शक्ति P है। यदि कृष्णि का (black body) पिंड का तापमान तीन गुना कर दिया जाए, तो उत्सर्जक शक्ति ___________ हो जाएगी।"
+  },
+  "options": {
+   "en": [
+    "3P",
+    "81P",
+    "9P",
+    "27P"
+   ],
+   "hi": [
+    "3P",
+    "81P",
+    "9P",
+    "27P"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Heat Transfer), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Heat Transfer",
+   "en": "Key concept — Heat Transfer: the option that satisfies the fact/condition asked is '81P'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Heat Transfer: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '81P' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 113,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Coal & Fuels",
+  "chapter": "Fuels & Energy",
+  "question": {
+   "en": "Which of the following components has the highest percentage in coal oven gas?",
+   "hi": "कोयला अवन गैस में, निम्नलिखित में से किस घटक का प्रतिशत सबसे अधिक होता है?"
+  },
+  "options": {
+   "en": [
+    "Methane (CH4)",
+    "Carbon dioxide (CO2)",
+    "Carbon monoxide (CO)",
+    "Hydrogen (H2)"
+   ],
+   "hi": [
+    "मेथेन (CH4)",
+    "कार्बन डाइऑक्साइड (CO2)",
+    "कार्बन मोनोऑक्साइड (CO)",
+    "हाइड्रोजन (H2)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Coal & Fuels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Coal & Fuels",
+   "en": "Key concept — Coal & Fuels: the option that satisfies the fact/condition asked is 'Hydrogen (H2)'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Coal & Fuels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'हाइड्रोजन (H2)' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 114,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Ceramics",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "What is the mechanism of plastic deformation in non- crystalline ceramics?",
+   "hi": "अक्रिस्टलीय सिरेमिक में सुघट्य विरूपण की क्रि याविधि क्या है?"
+  },
+  "options": {
+   "en": [
+    "Viscous flow",
+    "Cross-slip",
+    "Slip",
+    "Twinning"
+   ],
+   "hi": [
+    "श्यान प्रवाह (Viscous flow)",
+    "क्रॉॉस-सर्पण (Cross-slip)",
+    "सर्पण (Slip)",
+    "यमलन (Twinning)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Ceramics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Ceramics",
+   "en": "Key concept — Ceramics: the option that satisfies the fact/condition asked is 'Viscous flow'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Ceramics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'श्यान प्रवाह (Viscous flow)' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 115,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Water Quality",
+  "chapter": "Water & Environmental Chemistry",
+  "question": {
+   "en": "What is the primary indicator of the biological health of a water body?",
+   "hi": "किसी जल निकाय के जैविक स्वास्थ्य का प्राथमिक सूचक निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "pH",
+    "Turbidity",
+    "Dissolved oxygen",
+    "Electrical conductivity"
+   ],
+   "hi": [
+    "pH",
+    "आविलता (Turbidity)",
+    "घुलित ऑक्सीजन",
+    "विद्युत चालकता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Water Quality), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Water Quality",
+   "en": "Key concept — Water Quality: the option that satisfies the fact/condition asked is 'Dissolved oxygen'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Water Quality: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'घुलित ऑक्सीजन' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 116,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Fluid Mechanics",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "The 'Moody’s Chart' is used to determine the ______.",
+   "hi": "'मूडी चार्ट (Moody Chart)' का उपयोग ______ निर्धारित करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "velocity of flow",
+    "Reynolds number",
+    "friction factor in pipe flow",
+    "hydraulic radius"
+   ],
+   "hi": [
+    "प्रवाह का वेग",
+    "रेनॉल्ड््स संख्या",
+    "पाइप प्रवाह में घर्षण गुणक",
+    "हाइड्रोलिक त्रिज्या"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Fluid Mechanics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Fluid Mechanics",
+   "en": "Key concept — Fluid Mechanics: the option that satisfies the fact/condition asked is 'friction factor in pipe flow'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Fluid Mechanics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'पाइप प्रवाह में घर्षण गुणक' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 117,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Databases",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following statements removes a primary key constraint from an existing table whose name is BookStore?",
+   "hi": "निम्नलिखित में से कौन-सा कथन, विद्यमान टेबल से प्राइमरी की कॉन्सट्रेंट (primary key constraint) को रिमूव करता है, जिसका नाम बुकस्टोर (BookStore) है?"
+  },
+  "options": {
+   "en": [
+    "DROP PRIMARY KEY FROM BookStore;",
+    "ALTER TABLE BookStore DROP PRIMARY KEY;",
+    "ALTER TABLE BookStore REMOVE PRIMARY KEY;",
+    "DELETE PRIMARY KEY FROM BookStore;"
+   ],
+   "hi": [
+    "DROP PRIMARY KEY FROM BookStore;",
+    "ALTER TABLE BookStore DROP PRIMARY KEY;",
+    "ALTER TABLE BookStore REMOVE PRIMARY KEY;",
+    "DELETE PRIMARY KEY FROM BookStore;"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Databases), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Databases",
+   "en": "Key concept — Databases: the option that satisfies the fact/condition asked is 'ALTER TABLE BookStore DROP PRIMARY KEY;'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Databases: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ALTER TABLE BookStore DROP PRIMARY KEY;' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 118,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Heat Transfer",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "For a certain material, the values of transmissivity and reflectivity are specified as 0.88 and 0.07, respectively. The absorptivity of that material is ________.",
+   "hi": "एक निश्चित पदार्थ के लिए, पारगम्यता और परावर्तकता के मान क्रमशः 0.88 और 0.07 के रूप में निर्दिष्ट किए गए हैं। उस पदार्थ की अवशोषकता ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.07",
+    "0.88",
+    "0.05",
+    "1"
+   ],
+   "hi": [
+    "0.07",
+    "0.88",
+    "0.05",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Heat Transfer), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Heat Transfer",
+   "en": "Key concept — Heat Transfer: the option that satisfies the fact/condition asked is '0.05'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Heat Transfer: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '0.05' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 119,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Environment & Ecology",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following is NOT a way that sulfur is released into the atmosphere?",
+   "hi": "निम्नलिखित में से किस प्रक्रि या में सल्फर, वायुमंडल में विमोचित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Burning of fossil fuels",
+    "Volcanic activity",
+    "Photosynthesis",
+    "Decomposition of organic molecules"
+   ],
+   "hi": [
+    "जीवाश्म ईंधन का जलना",
+    "ज्वालामुखी गतिविधि",
+    "प्रकाश संश्लेषण",
+    "कार्बनिक अणुओं का अपघटन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Environment & Ecology), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environment & Ecology",
+   "en": "Key concept — Environment & Ecology: the option that satisfies the fact/condition asked is 'Photosynthesis'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Environment & Ecology: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'प्रकाश संश्लेषण' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 120,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Metals & Alloys",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which property of brass makes it suitable for musical instruments?",
+   "hi": "पीतल का कौन-सा गुण, इसे संगीत वाद्ययंत्रोंों के लिए उपयुक्त बनाता है?"
+  },
+  "options": {
+   "en": [
+    "High melting point",
+    "High electrical conductivity",
+    "Excellent acoustic properties",
+    "Low density"
+   ],
+   "hi": [
+    "उच्च गलनांक",
+    "उच्च विद्युत चालकता",
+    "उत्कृृष्ट ध्वानिक गुण",
+    "निम्न घनत्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Metals & Alloys), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Metals & Alloys",
+   "en": "Key concept — Metals & Alloys: the option that satisfies the fact/condition asked is 'Excellent acoustic properties'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Metals & Alloys: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उत्कृृष्ट ध्वानिक गुण' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 121,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following statements is NOT true?",
+   "hi": "निम्नलिखित में से कौन-सा कथन सत्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "In total internal reflection no transmission of light take place",
+    "For total internal reflection light ray must travel from denser medium to rarer medium",
+    "Incidence angle must be greater than critical angle",
+    "At critical angle incident angle is 90°"
+   ],
+   "hi": [
+    "पूर्ण आंतरिक परावर्तन में प्रकाश का संचरण नहीं होता है",
+    "पूर्ण आंतरिक परावर्तन के लिए प्रकाश किरण को सघन माध्यम से विरल माध्यम की ओर जाना चाहिए",
+    "आपतन कोण, क्रांतिक कोण से बड़ा होना चाहिए",
+    "क्रांतिक कोण पर आपतन कोण 90° होता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'At critical angle incident angle is 90°'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'क्रांतिक कोण पर आपतन कोण 90° होता है' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 122,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Electrical Machines",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which material is used to insulate the commutator segments in a DC generator?",
+   "hi": "DC जेनरेटर में दिक्परिवर्तक खंडों को रोधित करने के लिए किस पदार्थ का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Plastic",
+    "Rubber",
+    "Fiberglass",
+    "Mica"
+   ],
+   "hi": [
+    "प्लास्टि क",
+    "रबर",
+    "फाइबरग्लास",
+    "अभ्रक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Electrical Machines), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Electrical Machines",
+   "en": "Key concept — Electrical Machines: the option that satisfies the fact/condition asked is 'Mica'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Electrical Machines: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'अभ्रक' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 123,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Computer Networks",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "A router determines the best path between source and destination for sending data using:",
+   "hi": "राउटर, ______________ का उपयोग करके डेटा भेजने के लिए सोर्स और डेस्टि नेशन के बीच सर्वोत्तम पथ निर्धारित करता है।"
+  },
+  "options": {
+   "en": [
+    "MAC addresses",
+    "data packets",
+    "port numbers",
+    "IP addresses"
+   ],
+   "hi": [
+    "MAC एड्रेस",
+    "डेटा पैकेट",
+    "पोर्ट नंबर",
+    "IP एड्रेस"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Networks), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Networks",
+   "en": "Key concept — Computer Networks: the option that satisfies the fact/condition asked is 'IP addresses'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Computer Networks: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'IP एड्रेस' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 124,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "C Programming",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What does the %d format specifier represent in scanf()?",
+   "hi": "scanf() में %d फ़ॉॉर्मेट स्पेसिफायर क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Floating-point input",
+    "Integer input",
+    "String input",
+    "Character input"
+   ],
+   "hi": [
+    "फ़्लोटिंग-पॉइंट इनपुट (Floating-point input)",
+    "इंटीजर इनपुट (Integer input)",
+    "स् ट्रिंग इनपुट (String input)",
+    "कैरेक्टर इनपुट (Character input)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (C Programming), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "C Programming",
+   "en": "Key concept — C Programming: the option that satisfies the fact/condition asked is 'Integer input'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — C Programming: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इंटीजर इनपुट (Integer input)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 125,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Machine Design",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "A solid shaft is replaced by a hollow shaft of the same material and weight. To achieve the same strength in torsion, the outer diameter of the hollow shaft should be:",
+   "hi": "एक ठोस शाफ्ट को समान पदार्थ और वजन वाले खोखले शाफ्ट से बदला जाता है। विमोटन में समान सामर्थ्य प्राप्त करने के लिए, खोखले शाफ्ट का बाहरी व्यास __________________ होना चाहिए।"
+  },
+  "options": {
+   "en": [
+    "equal to the diameter of the solid shaft",
+    "greater than the diameter of the solid shaft",
+    "less than the diameter of the solid shaft",
+    "independent of the diameter of the solid shaft"
+   ],
+   "hi": [
+    "ठोस शाफ्ट के व्यास के बराबर",
+    "ठोस शाफ्ट के व्यास से अधिक",
+    "ठोस शाफ्ट के व्यास से कम",
+    "ठोस शाफ्ट के व्यास से स्वतंत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Machine Design), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Machine Design",
+   "en": "Key concept — Machine Design: the option that satisfies the fact/condition asked is 'greater than the diameter of the solid shaft'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Machine Design: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ठोस शाफ्ट के व्यास से अधिक' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 126,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Alloys",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which of the following is a disadvantage of Monel?",
+   "hi": "निम्नलिखित में से कौन-सी एक मोनल (Monel) की हानि है?"
+  },
+  "options": {
+   "en": [
+    "Susceptibility to corrosion",
+    "Poor machinability",
+    "High cost",
+    "Low strength"
+   ],
+   "hi": [
+    "संक्षारण के प्रति सुग्राहिता",
+    "खराब मशीननीयता",
+    "उच्च लागत",
+    "निम्न सामर्थ्य"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Alloys), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Alloys",
+   "en": "Key concept — Alloys: the option that satisfies the fact/condition asked is 'High cost'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Alloys: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उच्च लागत' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 127,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Water Treatment",
+  "chapter": "Water & Environmental Chemistry",
+  "question": {
+   "en": "What is the purpose of dechlorination in tertiary wastewater treatment?",
+   "hi": "तृतीयक अपशिष्ट जल उपचार में वि-क्लोरीनन का उद्देश्य क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "To add chlorine to kill bacteria and viruses",
+    "To remove the chlorine that was used to disinfect the water",
+    "To filter out large solid contaminants",
+    "To purify wastewater through oxidation"
+   ],
+   "hi": [
+    "बैक्टीरिया और वायरस को नष्ट के लिए क्लोरीन का योजन",
+    "जल को कीटाणुरहित करने के लिए इस्तेमाल किए गए क्लोरीन को हटाना",
+    "बृहत ठोस संदूषकों को छानना",
+    "ऑक्सीकरण के माध्यम से अपशिष्ट जल को शुद्ध करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Water Treatment), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Water Treatment",
+   "en": "Key concept — Water Treatment: the option that satisfies the fact/condition asked is 'To remove the chlorine that was used to disinfect the water'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Water Treatment: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'जल को कीटाणुरहित करने के लिए इस्तेमाल किए गए क्लोरीन को हटाना' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 128,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Alloy Steels",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Molybdenum is commonly used in _______.",
+   "hi": "मोलिब्डेनम का उपयोग सामान्यतः _______________ में किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "high carbon steel",
+    "stainless steel",
+    "high-speed steel",
+    "low carbon steel"
+   ],
+   "hi": [
+    "उच्च कार्बन इस्पात",
+    "मोलिब्डेनम इस्पात",
+    "उच्च-चाल इस्पात",
+    "निम्न कार्बन इस्पात"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Alloy Steels), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Alloy Steels",
+   "en": "Key concept — Alloy Steels: the option that satisfies the fact/condition asked is 'high-speed steel'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Alloy Steels: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'उच्च-चाल इस्पात' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 129,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Nuclear Physics",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Which of the following is NOT a property of nuclear force?",
+   "hi": "निम्नलिखित में से कौन-सा, नाभिकीय बल का गुण नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It depends on charge.",
+    "It has saturation property.",
+    "Nuclear force is much stronger than Coulomb’s force.",
+    "It is attractive in nature."
+   ],
+   "hi": [
+    "यह आवेश पर निर्भर रहता है।",
+    "इसमें संतृप्ति गुण होता है।",
+    "नाभिकीय बल, कूलॉम बल से अधिक प्रबल होता है।",
+    "यह प्रकृति में आकर्षक होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Nuclear Physics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Nuclear Physics",
+   "en": "Key concept — Nuclear Physics: the option that satisfies the fact/condition asked is 'It depends on charge.'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Nuclear Physics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह आवेश पर निर्भर रहता है।' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 130,
+  "shiftQuestionNo": 130,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which property of zinc makes it suitable for galvanising steel?",
+   "hi": "जिंक का कौन-सा गुणधर्म, जिंक को स्टील पर यशद-लेपन (galvanising) के लिए उपयुक्त बनाता है?"
+  },
+  "options": {
+   "en": [
+    "High density",
+    "Corrosion resistance",
+    "High melting point",
+    "High electrical conductivity"
+   ],
+   "hi": [
+    "उच्च घनत्व",
+    "संक्षारण प्रतिरोध",
+    "उच्च गलनांक",
+    "उच्च विद्युत चालकता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel",
+   "en": "Key concept — Iron & Steel: the option that satisfies the fact/condition asked is 'Corrosion resistance'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'संक्षारण प्रतिरोध' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 131,
+  "shiftQuestionNo": 131,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Nuclear Physics",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "Calculate the mass defect of the Helium nucleus which consists of 2 proton and 2 neutrons. The masses of the individual particle are: Mass of proton – 1.007276 u Mass of neutron – 1.008665 u Mass of helium nucleus – 4.001503 u",
+   "hi": "हीलियम नाभिक, जिसमें 2 प्रोटॉन और 2 न्यूट्रॉॉन होते हैं, के द्रव्यमान दोष की गणना कीजिए। प्रत्येक कण का द्रव्यमान इस प्रकार है: प्रोटॉन का द्रव्यमान – 1.007276 u न्यूट्रॉॉन का द्रव्यमान – 1.008665 u हीलियम नाभिक का द्रव्यमान – 4.001503 u"
+  },
+  "options": {
+   "en": [
+    "0.048377 u",
+    "0.040377 u",
+    "0.038377 u",
+    "0.030379 u"
+   ],
+   "hi": [
+    "0.048377 u",
+    "0.040377 u",
+    "0.038377 u",
+    "0.030379 u"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Nuclear Physics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Nuclear Physics",
+   "en": "Key concept — Nuclear Physics: the option that satisfies the fact/condition asked is '0.030379 u'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Nuclear Physics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '0.030379 u' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 132,
+  "shiftQuestionNo": 132,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Databases",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "There are two tables: Professor and Department. In order to retrieve all employees and their department names, even if some employees are not assigned to a department, which JOIN should be used?",
+   "hi": "दो टेबल हैं: प्रोफेसर और डिपार्टमेंट। सभी कर्मचारियों और उनके डिपार्टमेंट के नामों को पुनः प्राप्त करने के लिए, भले ही कुछ कर्मचारियों को किसी डिपार्टमेंट में नियुक्त न किया गया हो, निम्नलिखित में से किस JOIN का उपयोग किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "FULL JOIN",
+    "INNER JOIN",
+    "LEFT JOIN",
+    "RIGHT JOIN"
+   ],
+   "hi": [
+    "FULL JOIN",
+    "INNER JOIN",
+    "LEFT JOIN",
+    "RIGHT JOIN"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Databases), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Databases",
+   "en": "Key concept — Databases: the option that satisfies the fact/condition asked is 'LEFT JOIN'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Databases: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'LEFT JOIN' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 133,
+  "shiftQuestionNo": 133,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Molybdenum is added to steel to _______.",
+   "hi": "____________________, इस्पात में मोलिब्डेनम मिलाया जाता है।"
+  },
+  "options": {
+   "en": [
+    "improve ductility",
+    "increase corrosion resistance",
+    "reduce weight",
+    "improve hardness and strength"
+   ],
+   "hi": [
+    "तन्यता बढ़ाने के लिए",
+    "संक्षारण प्रतिरोध बढ़ाने के लिए",
+    "भार को कम करने के लिए",
+    "कठोरता और सामर्थ्य बढ़ाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel",
+   "en": "Key concept — Iron & Steel: the option that satisfies the fact/condition asked is 'improve hardness and strength'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कठोरता और सामर्थ्य बढ़ाने के लिए' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 134,
+  "shiftQuestionNo": 134,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Electrical Machines",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which type of winding is commonly used in core-type transformers?",
+   "hi": "क्रोड-प्ररूप ट्रांांसफार्मर (core-type transformers) में सामान्यतः किस प्रकार के कुंडलन (winding) का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Helical winding",
+    "Cylindrical winding",
+    "Disk winding",
+    "Sandwich winding"
+   ],
+   "hi": [
+    "कुंडलिनी कुंडलन (Helical winding)",
+    "बेलनाकार कुंडलन (Cylindrical winding)",
+    "डिस्क कुंडलन (Disk winding)",
+    "सैंडविच कुंडलन (Sandwich winding)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Electrical Machines), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Electrical Machines",
+   "en": "Key concept — Electrical Machines: the option that satisfies the fact/condition asked is 'Cylindrical winding'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Electrical Machines: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'बेलनाकार कुंडलन (Cylindrical winding)' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 135,
+  "shiftQuestionNo": 135,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Optics",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "A light incidence on a mirror at an angle 30°, calculate the angle of reflection.",
+   "hi": "एक दर्पण पर प्रकाश 30° के कोण पर आपतित होता है, परावर्तन कोण की गणना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "90°",
+    "30°",
+    "45°"
+   ],
+   "hi": [
+    "60°",
+    "90°",
+    "30°",
+    "45°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Optics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Optics",
+   "en": "Key concept — Optics: the option that satisfies the fact/condition asked is '30°'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Optics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '30°' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 136,
+  "shiftQuestionNo": 136,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Computer Networks",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following statements about a hub in a star topology is true?",
+   "hi": "किसी स्टार टोपोलॉजी में हब के संबंध में, निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "It prevents collisions.",
+    "It forwards data to all connected devices.",
+    "It improves network security.",
+    "It filters traffic based on MAC addresses."
+   ],
+   "hi": [
+    "यह कोलेजन (collision) को रोकता है।",
+    "यह सभी कनेक्टेड डिवाइस को डेटा फ़ॉॉरवर्ड करता है।",
+    "यह नेटवर्क सुरक्षा में सुधार करता है।",
+    "यह MAC एड्रेस के आधार पर ट्रैफ़ि क को फ़ि ल्टर करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Computer Networks), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Computer Networks",
+   "en": "Key concept — Computer Networks: the option that satisfies the fact/condition asked is 'It forwards data to all connected devices.'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Computer Networks: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह सभी कनेक्टेड डिवाइस को डेटा फ़ॉॉरवर्ड करता है।' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 137,
+  "shiftQuestionNo": 137,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Cement & Concrete",
+  "chapter": "Cement, Concrete & Construction",
+  "question": {
+   "en": "Select the correct option based on the given statements regarding bamboo reinforcement in concrete structures. Statement 1: Bamboo can be used as reinforcement in concrete structures. Statement 2: Bamboo reinforcement provides strength equal to steel in all conditions.",
+   "hi": "कंक्रीट संरचनाओं में बांस प्रबलन के संबंध में दिए गए कथनों के आधार पर सही विकल्प का चयन कीजिए। कथन 1: बांस का उपयोग कंक्रीट संरचनाओं में प्रबलन के रूप में किया जा सकता है। कथन 2: बांस प्रबलन सभी स्थितियों में स्टील के बराबर सामर्थ्य प्रदान करता है।"
+  },
+  "options": {
+   "en": [
+    "Statement 1 is false, but Statement 2 is true.",
+    "Both Statements 1 and 2 are false.",
+    "Statement 1 is true, but Statement 2 is false.",
+    "Both Statements 1 and 2 are true."
+   ],
+   "hi": [
+    "कथन 1 असत्य है, लेकिन कथन 2 सत्य है।",
+    "कथन 1 और 2 दोनों असत्य हैं।",
+    "कथन 1 सत्य है, लेकिन कथन 2 असत्य है।",
+    "कथन 1 और 2 दोनों सत्य हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Cement & Concrete), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Cement & Concrete",
+   "en": "Key concept — Cement & Concrete: the option that satisfies the fact/condition asked is 'Statement 1 is true, but Statement 2 is false.'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Cement & Concrete: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'कथन 1 सत्य है, लेकिन कथन 2 असत्य है।' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 138,
+  "shiftQuestionNo": 138,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Heat Transfer",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "A grey body (ε = 0.8) emits the same amount of heat as the black body at 1075 K. The required temperature of the grey body will be _______.",
+   "hi": "एक धूसर पिंड, (ε = 0.8) 1075 K पर काले पिंड के बराबर ही ऊष्मा उत्सर्जित करता है। धूसर पिंड का अभीष्ट ताप कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "113.672oC",
+    "113.672 K",
+    "1136.72 K",
+    "1136.72oC"
+   ],
+   "hi": [
+    "113.672oC",
+    "113.672 K",
+    "1136.72 K",
+    "1136.72oC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Heat Transfer), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Heat Transfer",
+   "en": "Key concept — Heat Transfer: the option that satisfies the fact/condition asked is '1136.72 K'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Heat Transfer: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '1136.72 K' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 139,
+  "shiftQuestionNo": 139,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Environmental Chemistry",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Why has carbon tetrachloride production and use been restricted in the UK?",
+   "hi": "UK में कार्बन टेट्राक्लोराइड का उत्पादन और उपयोग प्रतिबंधित क्योंों किया गया है?"
+  },
+  "options": {
+   "en": [
+    "It is a known carcinogen",
+    "It depletes the ozone layer",
+    "It causes respiratory issues",
+    "It is a highly flammable substance"
+   ],
+   "hi": [
+    "यह एक ज्ञात कैंसरजन है",
+    "इससे ओजोन परत का क्षरण होता है",
+    "यह श्वसन संबंधी समस्याओं का कारण बनता है",
+    "यह एक अत्यधिक ज्वलनशील पदार्थ है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Environmental Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Environmental Chemistry",
+   "en": "Key concept — Environmental Chemistry: the option that satisfies the fact/condition asked is 'It depletes the ozone layer'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Environmental Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'इससे ओजोन परत का क्षरण होता है' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 140,
+  "shiftQuestionNo": 140,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Strength of Materials",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "What is the dimension of strain?",
+   "hi": "विकृति (strain) की विमा क्या है?"
+  },
+  "options": {
+   "en": [
+    "[M0L3T0]",
+    "[M1L1T1]",
+    "[M0L0T0]",
+    "[M1L2T−2]"
+   ],
+   "hi": [
+    "[M0L3T0]",
+    "[M1L1T1]",
+    "[M0L0T0]",
+    "[M1L2T−2]"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Strength of Materials), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Strength of Materials",
+   "en": "Key concept — Strength of Materials: the option that satisfies the fact/condition asked is '[M0L0T0]'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Strength of Materials: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '[M0L0T0]' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 141,
+  "shiftQuestionNo": 141,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Chemical & Metallurgical Engineering",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "Which liquid fuel is most commonly used in automobiles worldwide?",
+   "hi": "विश्व भर में ऑटोमोबाइल में किस द्रव ईंधन का उपयोग सर्वाधिक किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Gasoline",
+    "Kerosene",
+    "Natural gas",
+    "Ethanol"
+   ],
+   "hi": [
+    "गैसोलीन",
+    "केरोसीन",
+    "प्राकृतिक गैस",
+    "ऐथेनॉल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Chemical & Metallurgical Engineering), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Chemical & Metallurgical Engineering",
+   "en": "Key concept — Chemical & Metallurgical Engineering: the option that satisfies the fact/condition asked is 'Gasoline'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Chemical & Metallurgical Engineering: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'गैसोलीन' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 142,
+  "shiftQuestionNo": 142,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Electronics",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "In a common emitter transistor, the collector current (Ic) is 10 mA and the base current (IB) is 0.1 mA. Calculate the current gain of the transistor.",
+   "hi": "एक उभयनिष्ठ उत्सर्जक ट्रांांजिस्टर में, संग्राहक धारा (Ic) 10 mA है और आधार धारा (IB) 0.1 mA है। ट्रांांजिस्टर की धारा लब्धि की गणना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.1",
+    "100",
+    "1",
+    "10"
+   ],
+   "hi": [
+    "0.1",
+    "100",
+    "1",
+    "10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Electronics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Electronics",
+   "en": "Key concept — Electronics: the option that satisfies the fact/condition asked is '100'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Electronics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '100' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 143,
+  "shiftQuestionNo": 143,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Polymers",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "By which of the following methods do the conducting polymers which have an electron energy band structure characteristic of that for an electrical insulator at 0 K become conductive?",
+   "hi": "निम्नलिखित में से किस विधि द्वारा वे चालक बहुलक, जिनकी इलेक्ट्रॉॉन ऊर्जा बैंड संरचना 0 K पर विद्युत रोधी के समान होती है, चालकीय बन जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Annealing",
+    "Crazing",
+    "Doping",
+    "Heat treatment"
+   ],
+   "hi": [
+    "अनीलन (Annealing)",
+    "क्रेजन (Crazing)",
+    "डोपन (Doping)",
+    "ऊष्मा उपचार (Heat treatment)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Polymers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Polymers",
+   "en": "Key concept — Polymers: the option that satisfies the fact/condition asked is 'Doping'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Polymers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'डोपन (Doping)' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 144,
+  "shiftQuestionNo": 144,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Iron & Steel",
+  "chapter": "Metallurgy & Materials",
+  "question": {
+   "en": "What is the typical carbon content range in high carbon steel?",
+   "hi": "उच्च कार्बन इस्पात में विशिष्ट कार्बन अंश परास कितनी होती है?"
+  },
+  "options": {
+   "en": [
+    "0.01% to 0.1%",
+    "2.0% to 4.0%",
+    "0.1% to 0.3%",
+    "0.6% to 1.5%"
+   ],
+   "hi": [
+    "0.01% से 0.1%",
+    "2.0% से 4.0%",
+    "0.1% से 0.3%",
+    "0.6% से 1.5%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Iron & Steel), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Iron & Steel",
+   "en": "Key concept — Iron & Steel: the option that satisfies the fact/condition asked is '0.6% to 1.5%'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Iron & Steel: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '0.6% से 1.5%' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 145,
+  "shiftQuestionNo": 145,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Lubrication",
+  "chapter": "Thermal & Fluid Engineering",
+  "question": {
+   "en": "Which of the following is an example of a solid lubricant?",
+   "hi": "निम्नलिखित में से कौन-सा, ठोस स्नेहक का एक उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "Silicone grease",
+    "Calcium grease",
+    "Lithium grease",
+    "Graphite"
+   ],
+   "hi": [
+    "सिलिकॉन ग्रीस",
+    "कैल्शियम ग्रीस",
+    "लिथियम ग्रीस",
+    "ग्रेफाइट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Lubrication), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Lubrication",
+   "en": "Key concept — Lubrication: the option that satisfies the fact/condition asked is 'Graphite'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Lubrication: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ग्रेफाइट' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 146,
+  "shiftQuestionNo": 146,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Transducers",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "Which of the following are the various types of load cells used to convert slowly varying forces into electrical signals?",
+   "hi": "निम्नलिखित में से कौन-से विभिन्न प्रकार के लोड सेल, मंद परिवर्ती बलों को विद्युत संकेतों में परिवर्तित करने के लिए उपयोग किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Dynamic load cells, hydraulic load cells and pneumatic load cells",
+    "Dynamic load cells, hydraulic load cells and strain gauge load cells",
+    "Hydraulic load cells, pneumatic load cells and strain gauge load cells",
+    "Dynamic load cells, pneumatic load cells and strain gauge load cells"
+   ],
+   "hi": [
+    "गतिक लोड सेल, द्रव-चालित लोड सेल और वायवीय लोड सेल",
+    "गतिक लोड सेल, द्रव-चालित लोड सेल और विकृति मापी लोड सेल",
+    "द्रव-चालित लोड सेल, वायवीय लोड सेल और विकृति मापी लोड सेल",
+    "गतिक लोड सेल, वायवीय लोड सेल और विकृति मापी लोड सेल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Transducers), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Transducers",
+   "en": "Key concept — Transducers: the option that satisfies the fact/condition asked is 'Hydraulic load cells, pneumatic load cells and strain gauge load cells'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Transducers: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'द्रव-चालित लोड सेल, वायवीय लोड सेल और विकृति मापी लोड सेल' है। अतः विकल्प C सही है।"
+  }
+ },
+ {
+  "id": 147,
+  "shiftQuestionNo": 147,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Machine Design",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "What is the difference between armature torque (Ta) and shaft torque (Ts) called?",
+   "hi": "आर्मेचर बल-आघूर्ण (Ta) और शैफ्ट बल-आघूर्ण (Ts) के बीच का अंतर क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "Electrical torque",
+    "Rotor resistance torque",
+    "Eddy current torque",
+    "Loss torque"
+   ],
+   "hi": [
+    "वैद्युत बल-आघूर्ण (Electrical torque)",
+    "रोटर प्रतिरोध बल-आघूर्ण (Rotor resistance torque)",
+    "भंवर धारा बल-आघूर्ण (Eddy current torque)",
+    "ह्रास बल-आघूर्ण (Loss torque)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the concept tested (Machine Design), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Machine Design",
+   "en": "Key concept — Machine Design: the option that satisfies the fact/condition asked is 'Loss torque'. Hence option D is correct.",
+   "hi": "मुख्य अवधारणा — Machine Design: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'ह्रास बल-आघूर्ण (Loss torque)' है। अतः विकल्प D सही है।"
+  }
+ },
+ {
+  "id": 148,
+  "shiftQuestionNo": 148,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Instrumentation",
+  "chapter": "Instrumentation & Electronics",
+  "question": {
+   "en": "What is the primary reason platinum metal is preferred over other metals for Resistance Temperature Detector (RTD) construction?",
+   "hi": "प्रतिरोध तापमान डिटेक्टर (RTD) निर्माण के लिए प्लैटिनम धातु को अन्य धातुओं की तुलना में प्राथमिकता दिए जाने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "It exhibits a perfectly linear resistance- temperature relationship.",
+    "It is the most cost-effective metal for temperature sensing.",
+    "It has a high thermal conductivity.",
+    "It has a stable and non linear relation ship between temperature and resistance."
+   ],
+   "hi": [
+    "यह एक पूर्णतः रैखिक प्रतिरोध-तापमान संबंध प्रदर्शित करता है।",
+    "यह तापमान संवेदन के लिए सबसे अधिक लागत प्रभावी धातु है।",
+    "इसकी ऊष्मीय चालकता बहुत अधिक है।",
+    "इसमें तापमान और प्रतिरोध के बीच एक स्थि र और गैर-रैखिक संबंध होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the concept tested (Instrumentation), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Instrumentation",
+   "en": "Key concept — Instrumentation: the option that satisfies the fact/condition asked is 'It exhibits a perfectly linear resistance- temperature relationship.'. Hence option A is correct.",
+   "hi": "मुख्य अवधारणा — Instrumentation: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह एक पूर्णतः रैखिक प्रतिरोध-तापमान संबंध प्रदर्शित करता है।' है। अतः विकल्प A सही है।"
+  }
+ },
+ {
+  "id": 149,
+  "shiftQuestionNo": 149,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Organic Chemistry",
+  "chapter": "Organic & Polymer Chemistry",
+  "question": {
+   "en": "Which of the following is a physical property of benzene?",
+   "hi": "निम्नलिखित में से कौन-सा, बेंजीन का एक भौतिक गुण है?"
+  },
+  "options": {
+   "en": [
+    "It reacts vigorously with water",
+    "It is a colourless liquid with a sweet odour",
+    "It is denser than water",
+    "It is highly reactive due to the presence of double bonds"
+   ],
+   "hi": [
+    "यह जल के साथ तीव्रता से अभिक्रिया करता है",
+    "यह एक वर्णहीन तरल है जिसकी गंध मीठी होती है",
+    "यह जल से अधिक सघन होता है",
+    "यह द्विआबंधों की उपस्थिति के कारण अत्यधिक अभिक्रियाशील होता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the concept tested (Organic Chemistry), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Organic Chemistry",
+   "en": "Key concept — Organic Chemistry: the option that satisfies the fact/condition asked is 'It is a colourless liquid with a sweet odour'. Hence option B is correct.",
+   "hi": "मुख्य अवधारणा — Organic Chemistry: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प 'यह एक वर्णहीन तरल है जिसकी गंध मीठी होती है' है। अतः विकल्प B सही है।"
+  }
+ },
+ {
+  "id": 150,
+  "shiftQuestionNo": 150,
+  "section": "Technical Abilities",
+  "subject": "Chemical & Metallurgical",
+  "topic": "Optics",
+  "chapter": "Chemistry & Physics (Technical)",
+  "question": {
+   "en": "A concave lens forms an image at a distance of 20 cm from the lens when an object is placed at a distance of 30 cm from the lens. Calculate the power of the lens.",
+   "hi": "जब कोई वस्तु लेंस से 30 cm की दूरी पर रखी जाती है, तो एक अवतल लेंस, लेंस से 20 cm की दूरी पर एक प्रतिबिंब बनाता है। लेंस की पॉवर की गणना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5 D",
+    "−3/5 D",
+    "−5/3 D",
+    "5/3 D"
+   ],
+   "hi": [
+    "3/5 D",
+    "−3/5 D",
+    "−5/3 D",
+    "5/3 D"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the concept tested (Optics), recall its defining fact or formula, and match it against the four options.",
+   "keyConcept": "Optics",
+   "en": "Key concept — Optics: the option that satisfies the fact/condition asked is '−5/3 D'. Hence option C is correct.",
+   "hi": "मुख्य अवधारणा — Optics: पूछे गए तथ्य/शर्त को संतुष्ट करने वाला विकल्प '−5/3 D' है। अतः विकल्प C सही है।"
+  }
+ }
+]

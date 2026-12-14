@@ -40,6 +40,15 @@ import {
   normalizeSelection,
 } from '../utils/testSeriesHierarchy';
 
+const JE_CBT2_BRANCHES = [
+  { key: 'civil', name: 'Civil Engineering', nameHi: 'सिविल इंजीनियरिंग' },
+  { key: 'electrical', name: 'Electrical Engineering', nameHi: 'इलेक्ट्रिकल इंजीनियरिंग' },
+  { key: 'electronics', name: 'Electronics Engineering', nameHi: 'इलेक्ट्रॉनिक्स इंजीनियरिंग' },
+  { key: 'mechanical', name: 'Mechanical Engineering', nameHi: 'मैकेनिकल इंजीनियरिंग' },
+  { key: 'cma', name: 'CMA (Chemical & Metallurgical Assistant)', nameHi: 'CMA' },
+  { key: 'cms', name: 'CMS (Chemical & Metallurgical Supervisor)', nameHi: 'CMS' },
+];
+
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
 
 const dedupeItems = (items) => {
@@ -74,6 +83,7 @@ const STAGE_TILE_META = {
   'cbt2-a': { icon: GraduationCap, tint: TILE_TINTS[3] },
   'cbt2-b': { icon: Wrench, tint: TILE_TINTS[1] },
   cbat: { icon: Brain, tint: TILE_TINTS[3] },
+  cbt2: { icon: Cog, tint: TILE_TINTS[2] },
   level1: { icon: HardHat, tint: TILE_TINTS[2] },
   'gr3-cbt': { icon: Wrench, tint: TILE_TINTS[3] },
 };
@@ -248,17 +258,23 @@ export default function TestSeriesExplorer({
     return examStageItems.filter((i) => i.meta?.yearKey === currentSel.yearKey);
   }, [currentSel.examKey, currentSel.yearKey, examStageItems]);
 
+  const branchScopedItems = useMemo(
+    () => (selectedStage?.branchStage && currentSel.tradeKey && currentSel.tradeKey !== 'all'
+      ? scopedItems.filter((i) => i.test?.tradeKey === currentSel.tradeKey)
+      : scopedItems),
+    [scopedItems, selectedStage, currentSel.tradeKey]
+  );
   const fullItems = useMemo(
-    () => scopedItems.filter((i) => i.meta?.modeKey === 'full'),
-    [scopedItems]
+    () => branchScopedItems.filter((i) => i.meta?.modeKey === 'full'),
+    [branchScopedItems]
   );
   const sectionalItems = useMemo(
-    () => scopedItems.filter((i) => i.meta?.modeKey === 'sectional'),
-    [scopedItems]
+    () => branchScopedItems.filter((i) => i.meta?.modeKey === 'sectional'),
+    [branchScopedItems]
   );
   const chapterItems = useMemo(
-    () => scopedItems.filter((i) => i.meta?.modeKey === 'chapter'),
-    [scopedItems]
+    () => branchScopedItems.filter((i) => i.meta?.modeKey === 'chapter'),
+    [branchScopedItems]
   );
   const subjectFilterItems = currentSel.modeKey === 'chapter' ? chapterItems : sectionalItems;
   const tradeItems = useMemo(
@@ -267,8 +283,8 @@ export default function TestSeriesExplorer({
   );
   // Trade-stage items for the chosen format (full trade papers vs chapter-wise)
   const tradeModeItems = useMemo(
-    () => (currentSel.modeKey === 'chapter' ? chapterItems : fullItems).filter((i) => i.test?.tradeKey),
-    [currentSel.modeKey, chapterItems, fullItems]
+    () => (currentSel.modeKey === 'chapter' ? chapterItems : currentSel.modeKey === 'sectional' ? sectionalItems : fullItems).filter((i) => i.test?.tradeKey),
+    [currentSel.modeKey, chapterItems, sectionalItems, fullItems]
   );
 
   // Available subjects inside sectionalTests
@@ -293,9 +309,11 @@ export default function TestSeriesExplorer({
 
   // Trade options inside CBT-2 Part B
   const availableTrades = useMemo(() => {
-    if (!selectedStage?.isTradeStage) return [];
-    return CBT2_PART_B_TRADES.map((tr) => {
-      const items = tradeModeItems.filter((i) => i.test?.tradeKey === tr.key);
+    if (!selectedStage?.isTradeStage && !selectedStage?.branchStage) return [];
+    const list = selectedStage?.branchStage ? JE_CBT2_BRANCHES : CBT2_PART_B_TRADES;
+    const pool = selectedStage?.branchStage ? scopedItems : tradeModeItems;
+    return list.map((tr) => {
+      const items = pool.filter((i) => i.test?.tradeKey === tr.key);
       return {
         ...tr,
         count: items.length,
@@ -304,7 +322,7 @@ export default function TestSeriesExplorer({
       };
     }).filter((tr) => tr.count > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedStage, tradeModeItems, attemptSummaries]);
+  }, [selectedStage, tradeModeItems, scopedItems, attemptSummaries]);
 
   // Exact current step derived strictly from currentSel:
   //   exam -> stage -> year -> type -> (subject | trade) -> content
@@ -313,6 +331,12 @@ export default function TestSeriesExplorer({
     if (selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep) && !currentSel.cbtKey) return 'stage';
     if (selectedStage?.isCbatSimulator) return 'content';
     if ((yearOptions.length > 1 || selectedExam?.forceYearStep) && !currentSel.yearKey) return 'year';
+    if (selectedStage?.branchStage) {
+      if (!currentSel.tradeKey) return 'trade';
+      if (!currentSel.modeKey) return 'type';
+      if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1 && !currentSel.sectionKey) return 'subject';
+      return 'content';
+    }
     if (selectedStage?.isTradeStage || tradeItems.length > 0) {
       // Years with chapter-wise sets (2024 Part B) choose format before trade;
       // full-only years (2025 Part B) keep the direct trade step.
@@ -344,6 +368,12 @@ export default function TestSeriesExplorer({
   const baseContentItems = useMemo(() => {
     if (step !== 'content') return [];
     if (selectedStage?.isCbatSimulator || currentSel.modeKey === 'subject') return [];
+    if (selectedStage?.branchStage) {
+      const modeItems = currentSel.modeKey === 'full' ? fullItems : subjectFilterItems;
+      if (currentSel.modeKey === 'full') return modeItems;
+      if (!currentSel.sectionKey || currentSel.sectionKey === 'all') return modeItems;
+      return modeItems.filter((i) => i.meta?.sectionKey === currentSel.sectionKey);
+    }
     if (selectedStage?.isTradeStage || tradeItems.length > 0) {
       if (!currentSel.tradeKey || currentSel.tradeKey === 'all') return tradeModeItems;
       return tradeModeItems.filter((i) => i.test?.tradeKey === currentSel.tradeKey);
@@ -410,6 +440,14 @@ export default function TestSeriesExplorer({
         updateSel({ cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
         return;
       }
+      if (selectedStage?.branchStage) {
+        if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1 && currentSel.sectionKey) {
+          updateSel({ sectionKey: null });
+        } else {
+          updateSel({ modeKey: null, sectionKey: null });
+        }
+        return;
+      }
       if (selectedStage?.isTradeStage || tradeItems.length > 0) {
         updateSel({ tradeKey: null });
         return;
@@ -426,6 +464,10 @@ export default function TestSeriesExplorer({
       return;
     }
     if (step === 'trade') {
+      if (selectedStage?.branchStage) {
+        updateSel({ yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
+        return;
+      }
       if (chapterItems.length > 0 && currentSel.modeKey) {
         updateSel({ modeKey: null, tradeKey: null });
         return;
@@ -438,6 +480,10 @@ export default function TestSeriesExplorer({
       return;
     }
     if (step === 'type') {
+      if (selectedStage?.branchStage) {
+        updateSel({ modeKey: null, sectionKey: null, tradeKey: null });
+        return;
+      }
       if (yearOptions.length > 1 || selectedExam?.forceYearStep) {
         updateSel({ yearKey: null, modeKey: null, sectionKey: null });
         return;
@@ -466,10 +512,12 @@ export default function TestSeriesExplorer({
     if (step === 'stage') return 'All Exams';
     if (step === 'year') return selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep) ? 'Select Stage' : 'All Exams';
     if (step === 'trade') {
+      if (selectedStage?.branchStage) return 'Select Year';
       if (chapterItems.length > 0 && currentSel.modeKey) return 'Select Test Type';
       return selectedExam && selectedExam.stages.length > 1 ? 'Select Stage' : 'All Exams';
     }
     if (step === 'type') {
+      if (selectedStage?.branchStage) return 'Select Branch';
       if (yearOptions.length > 1 || selectedExam?.forceYearStep) return 'Select Year';
       if (selectedExam && selectedExam.stages.length > 1) return 'Select Stage';
       return 'All Exams';
@@ -477,7 +525,9 @@ export default function TestSeriesExplorer({
     if (step === 'subject') return 'Select Test Type';
     if (step === 'content') {
       if (selectedStage?.isCbatSimulator) return 'Select Stage';
-      if (selectedStage?.isTradeStage || tradeItems.length > 0) return 'Select Trade';
+      if (selectedStage?.branchStage) return 'Select Test Type';
+      if (selectedStage?.branchStage) return 'Select Branch';
+    if (selectedStage?.isTradeStage || tradeItems.length > 0) return 'Select Trade';
       if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1) return 'Select Subject';
       return 'Select Test Type';
     }
@@ -497,9 +547,9 @@ export default function TestSeriesExplorer({
     else if (currentSel.modeKey === 'subject') parts.push('Subject / Chapter Practice');
     if (currentSel.sectionKey === 'all') parts.push('All Subjects');
     else if (currentSel.sectionKey) parts.push(SECTION_LABELS[currentSel.sectionKey]?.label || currentSel.sectionKey);
-    if (currentSel.tradeKey === 'all') parts.push('All 15 Trades');
+    if (currentSel.tradeKey === 'all') parts.push(selectedStage?.branchStage ? 'All Branches' : 'All 15 Trades');
     else if (currentSel.tradeKey) {
-      parts.push(CBT2_PART_B_TRADES.find((t) => t.key === currentSel.tradeKey)?.name || currentSel.tradeKey);
+      parts.push([...JE_CBT2_BRANCHES, ...CBT2_PART_B_TRADES].find((t) => t.key === currentSel.tradeKey)?.name || currentSel.tradeKey);
     }
     return parts.join(' › ');
   }, [isAllExams, selectedExam, selectedStage, currentSel, yearOptions.length, selectedYear]);
@@ -653,10 +703,10 @@ export default function TestSeriesExplorer({
               count: fullItems.length,
               countLabel: 'full papers',
               freeCount: freeCountOf(fullItems),
-              detail: selectedStage?.isTradeStage ? 'Complete 75-Q qualifying trade papers' : 'Complete timed CBT exam shifts',
+              detail: selectedStage?.branchStage ? 'Complete 150-Q branch papers' : selectedStage?.isTradeStage ? 'Complete 75-Q qualifying trade papers' : 'Complete timed CBT exam shifts',
             }),
         progress: bucketProgress(fullItems),
-        onClick: () => updateSel({ modeKey: 'full', sectionKey: null, tradeKey: null }),
+        onClick: () => updateSel({ modeKey: 'full', sectionKey: null, tradeKey: selectedStage?.branchStage ? currentSel.tradeKey : null }),
       });
     }
 
@@ -671,7 +721,7 @@ export default function TestSeriesExplorer({
               count: sectionalItems.length,
               countLabel: 'sectional tests',
               freeCount: freeCountOf(sectionalItems),
-              detail: 'Choose Maths, Reasoning, Science or GK',
+              detail: selectedStage?.branchStage ? 'General Abilities or Technical Abilities' : 'Choose Maths, Reasoning, Science or GK',
             }),
         progress: bucketProgress(sectionalItems),
         onClick: () => updateSel({
@@ -690,13 +740,13 @@ export default function TestSeriesExplorer({
           count: chapterItems.length,
           countLabel: 'chapter-wise sets',
           freeCount: freeCountOf(chapterItems),
-          detail: selectedStage?.isTradeStage ? 'Chapter-wise sets inside your own trade only' : 'Chapter-wise practice from every shift',
+          detail: selectedStage?.branchStage ? 'Chapter-wise sets inside your own branch only' : selectedStage?.isTradeStage ? 'Chapter-wise sets inside your own trade only' : 'Chapter-wise practice from every shift',
         }),
         progress: bucketProgress(chapterItems),
         onClick: () => updateSel({
           modeKey: 'chapter',
           sectionKey: null,
-          tradeKey: null,
+          tradeKey: selectedStage?.branchStage ? currentSel.tradeKey : null,
         }),
       });
     }
@@ -773,17 +823,19 @@ export default function TestSeriesExplorer({
   const tradeHubGroups = useMemo(() => {
     const groups = [
       {
-        label: `Select ITI Trade (${availableTrades.length} Trades)`,
-        desc: currentSel.modeKey === 'chapter'
-          ? 'Chapter-wise sets are built only from your own trade papers.'
-          : 'Qualifying Part-B technical papers (75 Qs • 60 Mins).',
+        label: selectedStage?.branchStage ? `Select Your Branch (${availableTrades.length} Branches)` : `Select ITI Trade (${availableTrades.length} Trades)`,
+        desc: selectedStage?.branchStage
+          ? 'Jo jis branch ka hai, wahi usi branch mein — full, sectional & chapter-wise sets.'
+          : currentSel.modeKey === 'chapter'
+            ? 'Chapter-wise sets are built only from your own trade papers.'
+            : 'Qualifying Part-B technical papers (75 Qs • 60 Mins).',
         tiles: availableTrades.map((tr, i) => ({
           icon: Wrench,
           tint: TILE_TINTS[i % TILE_TINTS.length],
           title: tr.name,
           desc: tileDesc({
             count: tr.count,
-            countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'trade papers',
+            countLabel: selectedStage?.branchStage ? 'tests' : currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'trade papers',
             freeCount: tr.freeCount,
             detail: lang === 'hi' ? tr.nameHi : null,
           }),
@@ -799,13 +851,13 @@ export default function TestSeriesExplorer({
           {
             icon: LayoutGrid,
             tint: TILE_TINTS[0],
-            title: 'All 15 ITI Trades',
+            title: selectedStage?.branchStage ? 'All Branches' : 'All 15 ITI Trades',
             desc: tileDesc({
-              count: tradeModeItems.length,
+              count: selectedStage?.branchStage ? scopedItems.length : tradeModeItems.length,
               countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'trade papers',
-              freeCount: freeCountOf(tradeModeItems),
+              freeCount: freeCountOf(selectedStage?.branchStage ? scopedItems : tradeModeItems),
             }),
-            progress: bucketProgress(tradeModeItems),
+            progress: bucketProgress(selectedStage?.branchStage ? scopedItems : tradeModeItems),
             onClick: () => updateSel({ tradeKey: 'all' }),
           },
         ],
@@ -994,8 +1046,8 @@ export default function TestSeriesExplorer({
 
             {step === 'trade' && (
               <ServiceHub
-                title="Select ITI Trade"
-                subtitle="CBT-2 Part B qualifying technical papers (15 Official ITI Trades)."
+                title={selectedStage?.branchStage ? "Select Your Branch" : "Select ITI Trade"}
+                subtitle={selectedStage?.branchStage ? "JE CBT-2 branch papers — jo jis branch ka hai, wahi usi branch mein." : "CBT-2 Part B qualifying technical papers (15 Official ITI Trades)."}
                 ariaLabel="Select ITI trade"
                 groups={tradeHubGroups}
               />
