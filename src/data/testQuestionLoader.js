@@ -48,6 +48,9 @@ function applySourceFilters(raw, spec, rootOverrideSection = null) {
   if (spec.sectionFilter) {
     derived = derived.filter((q) => q.section === spec.sectionFilter);
   }
+  if (spec.chapterFilter) {
+    derived = derived.filter((q) => q.chapter === spec.chapterFilter);
+  }
   if (spec.subSectionFilter) {
     derived = derived.filter((q) => q.subSection === spec.subSectionFilter);
   }
@@ -92,6 +95,15 @@ export async function loadTestQuestions(test) {
     derived = applySourceFilters(raw, source, source.overrideSection || null);
   }
 
+  if (source.dedupe) {
+    const seen = new Set();
+    derived = derived.filter((q) => {
+      const key = String(q.question?.en || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
   if (source.reindex || Array.isArray(source.files)) {
     derived = derived.map((q, idx) => ({ ...q, id: idx + 1, shiftQuestionNo: idx + 1, originalId: q.id }));
   }
@@ -102,17 +114,9 @@ export async function loadTestQuestions(test) {
 
 export async function hydrateTest(test) {
   if (!test) return null;
-  let questions = Array.isArray(test.questions) ? test.questions : await loadTestQuestions(test);
-  try {
-    const overridePromise = Promise.all([
-      import('../lib/supabaseClient'),
-      import('../utils/cmsBridge'),
-    ]).then(async ([{ supabase }, { fetchQuestionOverrides, applyQuestionOverridesToList }]) => {
-      const overrides = await fetchQuestionOverrides(supabase);
-      return applyQuestionOverridesToList(test.id, questions, overrides);
-    });
-    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(questions), 800));
-    questions = await Promise.race([overridePromise, timeoutPromise]);
-  } catch {}
+  if (Array.isArray(test.questions)) {
+    return test;
+  }
+  const questions = await loadTestQuestions(test);
   return { ...test, questions };
 }

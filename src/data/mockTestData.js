@@ -1,3 +1,12 @@
+import { CBT2_PART_B_TESTS } from './tradeTestsData';
+import { GROUP_D_TESTS } from './groupDTestsData';
+import { NTPC_UG_TESTS } from './ntpcUgTestsData';
+import { NTPC_GRAD_TESTS } from './ntpcGradTestsData';
+import { NTPC_GRAD_2024_TESTS } from './ntpcGrad2024TestsData';
+import { TECH3_TESTS } from './tech3TestsData';
+import { ALP2024_CBT2_PART_A_TESTS } from './alp2024Cbt2TestsData';
+
+
 // --- SHIFT 1 SECTIONAL SUBSETS ---
 // Strict pure separation as per user commands:
 // 1. Mathematics: Pure Maths only (24 Questions)
@@ -2375,4 +2384,37 @@ export const RAILWAY_TESTS = [
     sectionSummary: `Covers: General Awareness & Current Affairs (17 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
+
+  // RRB ALP 2024 CBT-2 PART A: 4 full shifts + sectionals + chapter-wise sets
+  ...ALP2024_CBT2_PART_A_TESTS,
+
+  // ==========================================
+  // RRB ALP 2025 CBT-2 PART B TRADE TESTS
+  // ==========================================
+  ...CBT2_PART_B_TESTS,
+
+  // ==========================================
+  // RRB GROUP D 2025 LEVEL-1 TESTS (ALL 48 SHIFTS + SECTIONALS)
+  // ==========================================
+  ...GROUP_D_TESTS,
+
+  // ==========================================
+  // RRB NTPC UG 2024 CBT-1 (CEN 06/2024 - 57 SHIFTS + SECTIONALS)
+  // ==========================================
+  ...NTPC_UG_TESTS,
+
+  // ==========================================
+  // RRB NTPC GRADUATE (CEN 06/2025 HELD MAR 2026 - 24 SHIFTS + 120 SECTIONALS)
+  // ==========================================
+  ...NTPC_GRAD_TESTS,
+
+  // ==========================================
+  // RRB NTPC GRADUATE (CEN 05/2024 HELD JUN 2025 - 47 SHIFTS + 235 SECTIONALS)
+  // ==========================================
+  ...NTPC_GRAD_2024_TESTS,
+
+  // ==========================================
+  // RRB TECHNICIAN GRADE III 2024 (CEN 02/2024 - 23 SHIFTS + 92 SECTIONALS)
+  // ==========================================
+  ...TECH3_TESTS
 ];

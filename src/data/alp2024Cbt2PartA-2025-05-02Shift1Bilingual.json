@@ -1,0 +1,3403 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Gravitation — Weight on the Moon",
+    "question": {
+      "en": "The weight of an object on Earth is 60 N. What is its weight on the surface of the moon?",
+      "hi": "पृथ्वी पर किसी वस्तु का भार 60 N है। चंद्रमा के पृष्ठ पर इसका भार कितना होगा?"
+    },
+    "options": {
+      "en": [
+        "10 N",
+        "60 N",
+        "600 N",
+        "6 N"
+      ],
+      "hi": [
+        "600 N",
+        "10 N",
+        "6 N",
+        "60 N"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Gravitation — Weight on the Moon • Basic Science & Engineering",
+      "en": "Correct answer: 10 N. Answer key verified.",
+      "hi": "सही उत्तर: 10 N। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work — Negative Work",
+    "question": {
+      "en": "Which of the following statements is correct about negative work done?",
+      "hi": "ऋणात्मक कार्य के संबंध में, निम्नलिखित में से कौन-सा कथन सही है?"
+    },
+    "options": {
+      "en": [
+        "Work done is negative when the force and displacement are in the same direction.",
+        "Work done cannot be negative.",
+        "Work done is negative when the force is perpendicular to the displacement.",
+        "Work done is negative when the force acts opposite to the direction of displacement."
+      ],
+      "hi": [
+        "किया गया कार्य ऋणात्मक नहीं हो सकता।",
+        "जब बल, विस्थापन के लंबवत होता है, तो किया गया कार्य ऋणात्मक होता है।",
+        "जब बल, विस्थापन की दिशा के विपरीत कार्य करता है, तो किया गया कार्य ऋणात्मक होता है।",
+        "जब बल और विस्थापन एक ही दिशा में हों, तो किया गया कार्य ऋणात्मक होता है।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Work — Negative Work • Basic Science & Engineering",
+      "en": "Correct answer: Work done is negative when the force acts opposite to the direction of displacement.. Answer key verified.",
+      "hi": "सही उत्तर: जब बल, विस्थापन की दिशा के विपरीत कार्य करता है, तो किया गया कार्य ऋणात्मक होता है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Power — Rate of Doing Work",
+    "question": {
+      "en": "The rate of doing work is known as _______.",
+      "hi": "कार्य करने की दर को ______ के रूप में जाना जाता है।"
+    },
+    "options": {
+      "en": [
+        "kinetic energy",
+        "potential energy",
+        "power",
+        "force"
+      ],
+      "hi": [
+        "स्थितिज ऊर्जा",
+        "शक्ति",
+        "गतिज ऊर्जा",
+        "बल"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Power — Rate of Doing Work • Basic Science & Engineering",
+      "en": "Correct answer: power. Answer key verified.",
+      "hi": "सही उत्तर: शक्ति। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "SI Units — Base Quantities",
+    "question": {
+      "en": "In the SI system, which of the following options best describes the base quantities?",
+      "hi": "SI पद्धति में, निम्नलिखित में से कौन-सा विकल्प मूल राशियों का सर्वोत्तम वर्णन करता है?"
+    },
+    "options": {
+      "en": [
+        "Length, mass, time",
+        "Distance, speed, acceleration",
+        "Force, power, energy",
+        "Temperature, pressure, volume"
+      ],
+      "hi": [
+        "लंबाई, द्रव्यमान, समय",
+        "तापमान, दाब, आयतन",
+        "दूरी, चाल, त्वरण",
+        "बल, शक्ति, ऊर्जा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "SI Units — Base Quantities • Basic Science & Engineering",
+      "en": "Correct answer: Length, mass, time. Answer key verified.",
+      "hi": "सही उत्तर: लंबाई, द्रव्यमान, समय। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Compound Interest",
+    "question": {
+      "en": "Jaspreet deposited a sum of ₹58,550 at 20% rate of interest per annum, compounded annually. The total amount (in ₹) received by Jaspreet after 2 years will be:",
+      "hi": "जसप्रीत ने वार्षिक रूप से संयोजित होने वाली 20% वार्षिक ब्याज दर पर ₹58,550 जमा किए। 2 वर्ष बाद जसप्रीत को कुल कितनी धनराशि (₹ में) प्राप्त होगी?"
+    },
+    "options": {
+      "en": [
+        "84,312",
+        "83,876",
+        "84,735",
+        "84,700"
+      ],
+      "hi": [
+        "84,700",
+        "84,312",
+        "84,735",
+        "83,876"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Compound Interest • Mathematics",
+      "en": "Correct answer: 84,312. Answer key verified.",
+      "hi": "सही उत्तर: 84,312। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Simple and Compound Interest"
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alphanumeric Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given alpha-numeric series? G5, I10, L15, N20, Q25, S30, ?",
+      "hi": "दी गई अक्षरांकीय शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? G5, I10, L15, N20, Q25, S30, ?"
+    },
+    "options": {
+      "en": [
+        "W35",
+        "V40",
+        "U35",
+        "V35"
+      ],
+      "hi": [
+        "V35",
+        "V40",
+        "U35",
+        "W35"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Alphanumeric Series • General Intelligence & Reasoning",
+      "en": "Correct answer: V35. Answer key verified.",
+      "hi": "सही उत्तर: V35। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electrical Resistivity",
+    "question": {
+      "en": "On which of the following factors does the resistivity of a conductor depend?",
+      "hi": "किसी चालक की प्रतिरोधकता निम्नलिखित में से किस कारक पर निर्भर करती है?"
+    },
+    "options": {
+      "en": [
+        "Diameter of the conductor",
+        "Area of the conductor",
+        "Mass of the conductor",
+        "Nature of the conductor"
+      ],
+      "hi": [
+        "चालक का व्यास",
+        "चालक का क्षेत्रफल",
+        "चालक का द्रव्यमान",
+        "चालक की प्रकृति"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Electrical Resistivity • Basic Science & Engineering",
+      "en": "Correct answer: Nature of the conductor. Answer key verified.",
+      "hi": "सही उत्तर: चालक की प्रकृति। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio and Proportion — Mean Proportional",
+    "question": {
+      "en": "If 50 : x :: x : 32, and x > 0, then find the value of x.",
+      "hi": "यदि 50 : x :: x : 32, और x > 0 है, तो x का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "45.8",
+        "40.6",
+        "40",
+        "38.7"
+      ],
+      "hi": [
+        "40",
+        "45.8",
+        "38.7",
+        "40.6"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Ratio and Proportion — Mean Proportional • Mathematics",
+      "en": "Correct answer: 40. Answer key verified.",
+      "hi": "सही उत्तर: 40। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Ratio and Proportion"
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Internet and E-mail — MIME Protocol",
+    "question": {
+      "en": "Which of the following is a supplementary protocol that allows non-ASCII data to be sent through e-mail?",
+      "hi": "निम्नलिखित में से कौन-सा पूरक प्रोटोकॉल है जो गैर-ASCII डेटा को ई-मेल के माध्यम से भेजने की सुविधा देता है?"
+    },
+    "options": {
+      "en": [
+        "Multipurpose Internet Mail Extensions (MIME)",
+        "Mailing Lists",
+        "DNS",
+        "HTTPS"
+      ],
+      "hi": [
+        "मल्टीपर्पस इंटरनेट मेल एक्सटेंशन (MIME)",
+        "मेलिंग लिस्टस (Mailing Lists)",
+        "DNS",
+        "HTTPS"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Internet and E-mail — MIME Protocol • General Awareness",
+      "en": "Correct answer: Multipurpose Internet Mail Extensions (MIME). Answer key verified.",
+      "hi": "सही उत्तर: मल्टीपर्पस इंटरनेट मेल एक्सटेंशन (MIME)। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given series? 185 174 163 152 ? 130",
+      "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 185 174 163 152 ? 130"
+    },
+    "options": {
+      "en": [
+        "143",
+        "144",
+        "142",
+        "141"
+      ],
+      "hi": [
+        "141",
+        "144",
+        "143",
+        "142"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Number Series • General Intelligence & Reasoning",
+      "en": "Correct answer: 141. Answer key verified.",
+      "hi": "सही उत्तर: 141। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given series? 893 891 889 887 ? 883",
+      "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 893 891 889 887 ? 883"
+    },
+    "options": {
+      "en": [
+        "886",
+        "986",
+        "885",
+        "985"
+      ],
+      "hi": [
+        "986",
+        "885",
+        "886",
+        "985"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Number Series • General Intelligence & Reasoning",
+      "en": "Correct answer: 885. Answer key verified.",
+      "hi": "सही उत्तर: 885। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relations — Coded Relations",
+    "question": {
+      "en": "In a certain code language, ‘A + B’ means ‘A is the mother of B’, ‘A − B’ means ‘A is the brother of B’, ‘A × B’ means ‘A is the wife of B’ and ‘A & B’ means ‘A is the father of B’. How is E related to T if ‘E & F + G − H × T’?",
+      "hi": "किसी निश्चित कूट भाषा में, ‘A + B’ का अर्थ है कि ‘A, B की माता है’, ‘A − B’ का अर्थ है कि ‘A, B का भाई है’, ‘A × B’ का अर्थ है कि ‘A, B की पत्नी है’ तथा ‘A & B’ का अर्थ है कि ‘A, B का पिता है’। यदि ‘E & F + G − H × T’ है, तो E का T से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Wife’s mother’s father",
+        "Wife’s brother",
+        "Wife’s mother’s brother",
+        "Wife’s father"
+      ],
+      "hi": [
+        "पत्नी का पिता",
+        "पत्नी की माता का भाई",
+        "पत्नी की माता का पिता",
+        "पत्नी का भाई"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Blood Relations — Coded Relations • General Intelligence & Reasoning",
+      "en": "Correct answer: Wife’s mother’s father. Answer key verified.",
+      "hi": "सही उत्तर: पत्नी की माता का पिता। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Floor Arrangement",
+    "question": {
+      "en": "A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it is numbered 2 and so on till the topmost floor is numbered 6. D lives on an odd-numbered floor but not 3. The sum of floors on which D and E live is 7. A lives immediately below C. F lives on the top floor. How many people live between E and F?",
+      "hi": "A, B, C, D, E और F एक ही इमारत की छह अलग-अलग तलों पर रहते हैं। इमारत में सबसे निचले तल का क्रमांक 1 है, उसके ठीक ऊपर वाले तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। D विषम क्रमांक वाले तल पर रहता है, लेकिन क्रमांक 3 नहीं। D और E जिन तलों पर रहते हैं उनका योगफल 7 है। A, C के ठीक नीचे वाले तल पर रहता है। F सबसे ऊपरी तल पर रहता है। E और F के बीच कितने व्यक्ति रहते हैं?"
+    },
+    "options": {
+      "en": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "hi": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Floor Arrangement • General Intelligence & Reasoning",
+      "en": "Correct answer: 3. Answer key verified.",
+      "hi": "सही उत्तर: 3। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Geometrical Figures",
+    "question": {
+      "en": "Which of the following statements about geometric figures is/are true? 1. Geometric shapes are enclosed figures made by joining two or more points, lines, or curves. 2. Geometric shapes are always open-ended and made up of only straight lines.",
+      "hi": "ज्यामितीय आकृतियों के बारे में निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं? 1. ज्यामितीय आकृतियाँ दो या दो से अधिक बिंदुओं, रेखाओं या वक्रों को जोड़कर बनाई गई परिबद्ध (enclosed) आकृतियाँ होती हैं। 2. ज्यामितीय आकृतियाँ सदैव खुले सिरे वाली होती हैं और केवल सरल रेखाओं से बनी होती हैं।"
+    },
+    "options": {
+      "en": [
+        "Both statements 1 and 2 are true",
+        "Only statement 2 is true",
+        "Neither statement 1 nor 2 is true",
+        "Only statement 1 is true"
+      ],
+      "hi": [
+        "केवल कथन 2 सत्य हैं",
+        "न तो कथन 1 और न ही 2 सत्य है",
+        "कथन 1 और 2 दोनों सत्य हैं",
+        "केवल कथन 1 सत्य है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Engineering Drawing — Geometrical Figures • Basic Science & Engineering",
+      "en": "Correct answer: Only statement 1 is true. Answer key verified.",
+      "hi": "सही उत्तर: केवल कथन 1 सत्य है। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration — Volume of a Cuboid",
+    "question": {
+      "en": "The areas of three adjacent faces of a solid cuboid are 216 cm², 114 cm² and 19 cm². What is the volume (in cm³) of the cuboid?",
+      "hi": "एक ठोस घनाभ के तीन आसन्न फलकों का क्षेत्रफल 216 cm², 114 cm² और 19 cm² है। घनाभ का आयतन (cm³ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "955",
+        "532",
+        "684",
+        "880"
+      ],
+      "hi": [
+        "955",
+        "532",
+        "684",
+        "880"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Mensuration — Volume of a Cuboid • Mathematics",
+      "en": "Correct answer: 684. Answer key verified.",
+      "hi": "सही उत्तर: 684। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Series Resistors — Ohm's Law",
+    "question": {
+      "en": "Two resistors of resistance 20 Ω and 30 Ω are connected in series in a circuit. What is the current flow in the circuit if the voltage given is 250 V?",
+      "hi": "20 Ω और 30 Ω प्रतिरोध के दो प्रतिरोधक एक परिपथ में श्रेणी क्रम में संयोजित हैं। यदि दिया गया वोल्टेज 250 V है, तो परिपथ में प्रवाहित धारा कितनी होगी?"
+    },
+    "options": {
+      "en": [
+        "5 A",
+        "20 A",
+        "8 A",
+        "12 A"
+      ],
+      "hi": [
+        "5 A",
+        "12 A",
+        "20 A",
+        "8 A"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Series Resistors — Ohm's Law • Basic Science & Engineering",
+      "en": "Correct answer: 5 A. Answer key verified.",
+      "hi": "सही उत्तर: 5 A। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Energy Units — Kilowatt-hour to Joule",
+    "question": {
+      "en": "Convert 1 kilowatt hour (kW h) into joule.",
+      "hi": "1 किलोवाट घंटे (kW h) को जूल (joule) में परिवर्तित कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1 kW h = 3.6 × 10³ J",
+        "1 kW h = 3.6 × 10⁷ J",
+        "1 kW h = 3.6 × 10⁵ J",
+        "1 kW h = 3.6 × 10⁶ J"
+      ],
+      "hi": [
+        "1 kW h = 3.6 × 10³ J",
+        "1 kW h = 3.6 × 10⁶ J",
+        "1 kW h = 3.6 × 10⁷ J",
+        "1 kW h = 3.6 × 10⁵ J"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Energy Units — Kilowatt-hour to Joule • Basic Science & Engineering",
+      "en": "Correct answer: 1 kW h = 3.6 × 10⁶ J. Answer key verified.",
+      "hi": "सही उत्तर: 1 kW h = 3.6 × 10⁶ J। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Venn Diagram",
+    "question": {
+      "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of children preferring different desserts. Chocolates only: 30; Pastries only: 40; Ice creams only: 25; Chocolates and Pastries only: 9; Chocolates and Ice creams only: 7; Pastries and Ice creams only: 8; all three desserts: 6. How many children prefer both pastries and ice creams but NOT chocolates?",
+      "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। विभिन्न वर्गों में संख्याएँ अलग-अलग डेज़र्ट पसंद करने वाले बच्चों की संख्या दर्शाती हैं। केवल चॉकलेट: 30; केवल पेस्ट्री: 40; केवल आइसक्रीम: 25; केवल चॉकलेट और पेस्ट्री: 9; केवल चॉकलेट और आइसक्रीम: 7; केवल पेस्ट्री और आइसक्रीम: 8; तीनों डेज़र्ट: 6। कितने बच्चों को पेस्ट्री और आइसक्रीम दोनों पसंद हैं, लेकिन चॉकलेट नहीं?"
+    },
+    "options": {
+      "en": [
+        "8",
+        "7",
+        "6",
+        "9"
+      ],
+      "hi": [
+        "8",
+        "6",
+        "9",
+        "7"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Venn Diagram • General Intelligence & Reasoning",
+      "en": "Correct answer: 8. Answer key verified.",
+      "hi": "सही उत्तर: 8। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: I. Some desks are tables. II. All tables are cabinets. III. All cabinets are beds. Conclusions: I. Some beds are tables. II. All cabinets are desks.",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: I. कुछ डेस्क, टेबल हैं। II. सभी टेबल, कैबिनेट हैं। III. सभी कैबिनेट, बेड हैं। निष्कर्ष: I. कुछ बेड, टेबल हैं। II. सभी कैबिनेट, डेस्क हैं।"
+    },
+    "options": {
+      "en": [
+        "Neither conclusion I nor conclusion II follows.",
+        "Both conclusions I and II follow.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows."
+      ],
+      "hi": [
+        "निष्कर्ष I और II दोनों अनुसरण करते हैं।",
+        "न तो निष्कर्ष I और न ही निष्कर्ष II अनुसरण करता है।",
+        "केवल निष्कर्ष II अनुसरण करता है।",
+        "केवल निष्कर्ष I अनुसरण करता है।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Syllogism • General Intelligence & Reasoning",
+      "en": "Correct answer: Only conclusion I follows.. Answer key verified.",
+      "hi": "सही उत्तर: केवल निष्कर्ष I अनुसरण करता है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Syllogism and Statements"
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Speed, Distance and Time",
+    "question": {
+      "en": "Rinku riding his car covers 136 metres in 17 seconds. What is his speed (in km/hr)?",
+      "hi": "रिंकू अपनी कार से 17 सेकंड में 136 मीटर की दूरी तय करता है। उसकी चाल (km/hr में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "11.6",
+        "17",
+        "26",
+        "28.8"
+      ],
+      "hi": [
+        "26",
+        "28.8",
+        "17",
+        "11.6"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Speed, Distance and Time • Mathematics",
+      "en": "Correct answer: 28.8. Answer key verified.",
+      "hi": "सही उत्तर: 28.8। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Time, Speed and Distance"
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter-Cluster Odd One Out",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+      "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "GN – PV",
+        "AH – JR",
+        "JQ – SY",
+        "HO – QW"
+      ],
+      "hi": [
+        "HO – QW",
+        "AH – JR",
+        "JQ – SY",
+        "GN – PV"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter-Cluster Odd One Out • General Intelligence & Reasoning",
+      "en": "Correct answer: AH – JR. Answer key verified.",
+      "hi": "सही उत्तर: AH – JR। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage — Remaining Quantity",
+    "question": {
+      "en": "A fruit seller initially had some apples. He sold 40% of those and still had 300 apples. How many apples did he initially have?",
+      "hi": "एक फल विक्रेता के पास शुरू में कुछ सेब थे। उनमें से 40% सेब उसने बेच दिए और फिर भी उसके पास 300 सेब बच गए। शुरू में उसके पास कितने सेब थे?"
+    },
+    "options": {
+      "en": [
+        "450",
+        "750",
+        "600",
+        "500"
+      ],
+      "hi": [
+        "600",
+        "450",
+        "750",
+        "500"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Percentage — Remaining Quantity • Mathematics",
+      "en": "Correct answer: 500. Answer key verified.",
+      "hi": "सही उत्तर: 500। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Day Arrangement",
+    "question": {
+      "en": "Each of Preeti, Kiran, Grace, Ankit, Deepak, Nitin and Neelam has an exam on a different day of a week, starting from Monday and ending on Sunday of the same week. Preeti has an exam on Thursday. Only one person has an exam between Preeti and Nitin. Grace has exam on the day immediately before Nitin but not on a Monday. Only two people have exams between Grace and Deepak. Neelam’s exam is on one of the days before Ankit's but on one of the days after Kiran's. Who among the following has an exam on Monday?",
+      "hi": "प्रीति, किरण, ग्रेस, अंकित, दीपक, नितिन और नीलम में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होती है। प्रीति की परीक्षा गुरुवार को है। प्रीति और नितिन के बीच केवल एक व्यक्ति की परीक्षा है। ग्रेस की परीक्षा नितिन से ठीक पहले दिन है लेकिन सोमवार को नहीं है। ग्रेस और दीपक के बीच केवल दो व्यक्तियों की परीक्षा है। नीलम की परीक्षा अंकित से पहले किसी दिन लेकिन किरण के बाद किसी दिन है। निम्नलिखित में से किसकी परीक्षा सोमवार को है?"
+    },
+    "options": {
+      "en": [
+        "Deepak",
+        "Nitin",
+        "Kiran",
+        "Neelam"
+      ],
+      "hi": [
+        "किरण",
+        "नितिन",
+        "नीलम",
+        "दीपक"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Day Arrangement • General Intelligence & Reasoning",
+      "en": "Correct answer: Kiran. Answer key verified.",
+      "hi": "सही उत्तर: किरण। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Occupational Safety — Slips and Falls",
+    "question": {
+      "en": "Which of the following actions can help prevent slip and fall injuries?",
+      "hi": "निम्नलिखित में से कौन-सी क्रियाएं, फिसलने और गिरने से होने वाली चोटों को रोकने में सहायता करती हैं?"
+    },
+    "options": {
+      "en": [
+        "Walking on wet floors carefully",
+        "Ignoring clutter in walkways",
+        "Cleaning up spills immediately and using warning signs",
+        "Wearing loose footwear for comfort"
+      ],
+      "hi": [
+        "गीले फर्श पर सावधानी से चलना",
+        "छलकन (spills) को तुरंत साफ़ करना और चेतावनी संकेतों का उपयोग करना",
+        "पैदल पथ में अव्यवस्था की उपेक्षा करना",
+        "सुविधा के लिए ढीले जूते पहनना"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Occupational Safety — Slips and Falls • Basic Science & Engineering",
+      "en": "Correct answer: Cleaning up spills immediately and using warning signs. Answer key verified.",
+      "hi": "सही उत्तर: छलकन (spills) को तुरंत साफ़ करना और चेतावनी संकेतों का उपयोग करना। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Functional Dimensions",
+    "question": {
+      "en": "Which of the following statements is/are true about Functional Dimensions (F) in engineering drawing? Statement 1: Functional Dimensions are essential to the function of the component or space. Statement 2: Functional Dimensions are typically shown without limits. Statement 3: Functional Dimensions are only shown for reference purposes.",
+      "hi": "इंजीनियरिंग ड्राइंग में कार्यात्मक विमाओं (Functional Dimensions, F) के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं? कथन 1: कार्यात्मक विमाएं, घटक या स्थान के कार्य (function) के लिए आवश्यक हैं। कथन 2: कार्यात्मक विमाएं, आमतौर पर बिना किसी सीमा के दर्शाईं जाती हैं। कथन 3: कार्यात्मक विमाएं, केवल संदर्भ उद्देश्यों के लिए दर्शाईं जाती हैं।"
+    },
+    "options": {
+      "en": [
+        "Only statement 3 is true",
+        "Only statement 1 is true",
+        "Only statements 2 and 3 are true",
+        "Only statements 1 and 2 are true"
+      ],
+      "hi": [
+        "केवल कथन 1 और 2 सत्य हैं",
+        "केवल कथन 3 सत्य है",
+        "केवल कथन 2 और 3 सत्य हैं",
+        "केवल कथन 1 सत्य है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Engineering Drawing — Functional Dimensions • Basic Science & Engineering",
+      "en": "Correct answer: Only statement 1 is true. Answer key verified.",
+      "hi": "सही उत्तर: केवल कथन 1 सत्य है। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ages",
+    "question": {
+      "en": "The sum of the ages of Yash and his father is 90 years. When Yash is as old as his father's present age, he will be five times as old as his son Suraj's present age. Suraj will be 12 years older than Yash's present age, when Yash is as old as his father at present. How old is Suraj at present?",
+      "hi": "यश और उसके पिता की आयु का योग 90 वर्ष है। जब यश की आयु उसके पिता की वर्तमान आयु के बराबर होगी, तब उसकी आयु अपने पुत्र सूरज की वर्तमान आयु की पांच गुनी होगी। जब यश की आयु उसके पिता की वर्तमान आयु के बराबर होगी, तब सूरज की आयु, यश की वर्तमान आयु से 12 वर्ष अधिक होगी। सूरज की वर्तमान आयु ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "15 years",
+        "18 years",
+        "12 years",
+        "16 years"
+      ],
+      "hi": [
+        "18 वर्ष",
+        "16 वर्ष",
+        "12 वर्ष",
+        "15 वर्ष"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Ages • Mathematics",
+      "en": "Correct answer: 12 years. Answer key verified.",
+      "hi": "सही उत्तर: 12 वर्ष। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Average, Ages and Statistics"
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Environment — Source of Energy in Ecosystems",
+    "question": {
+      "en": "What is the primary source of energy for most of the ecosystems?",
+      "hi": "अधिकांश पारिस्थितिक तंत्रों के लिए ऊर्जा का प्राथमिक स्रोत क्या है?"
+    },
+    "options": {
+      "en": [
+        "Water",
+        "Soil",
+        "Wind",
+        "Sunlight"
+      ],
+      "hi": [
+        "मृदा",
+        "जल",
+        "सूर्य का प्रकाश",
+        "पवन"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Environment — Source of Energy in Ecosystems • General Awareness",
+      "en": "Correct answer: Sunlight. Answer key verified.",
+      "hi": "सही उत्तर: सूर्य का प्रकाश। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter-Cluster Series — Incorrect Term",
+    "question": {
+      "en": "In the following series, only one letter-cluster is incorrect. Select the INCORRECT letter-cluster. PCO MEM JGK GIJ DKG AME",
+      "hi": "निम्नलिखित श्रृंखला में से, केवल एक अक्षर-समूह गलत है। गलत अक्षर-समूह का चयन कीजिए। PCO MEM JGK GIJ DKG AME"
+    },
+    "options": {
+      "en": [
+        "AME",
+        "JGK",
+        "GIJ",
+        "DKG"
+      ],
+      "hi": [
+        "DKG",
+        "GIJ",
+        "AME",
+        "JGK"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter-Cluster Series — Incorrect Term • General Intelligence & Reasoning",
+      "en": "Correct answer: GIJ. Answer key verified.",
+      "hi": "सही उत्तर: GIJ। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Simplification — Distributive Property",
+    "question": {
+      "en": "Simplify 976 ⨯ 265 + 976 ⨯ 735.",
+      "hi": "976 ⨯ 265 + 976 ⨯ 735 को सरल कीजिए।"
+    },
+    "options": {
+      "en": [
+        "752800",
+        "976000",
+        "658200",
+        "876000"
+      ],
+      "hi": [
+        "752800",
+        "876000",
+        "976000",
+        "658200"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Simplification — Distributive Property • Mathematics",
+      "en": "Correct answer: 976000. Answer key verified.",
+      "hi": "सही उत्तर: 976000। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Number System and Simplification"
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Governance and ICT — Mobile Governance",
+    "question": {
+      "en": "Which of the following is NOT a benefit of use of mobile governance using ICT?",
+      "hi": "ICT का उपयोग करके मोबाइल गवर्नेंस के उपयोग का निम्नलिखित में से कौन-सा लाभ नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Increased transparency and accountability in the government",
+        "Increased efficiency in government processes",
+        "Reduced costs for the government",
+        "Improved access to government services for citizens"
+      ],
+      "hi": [
+        "सरकार में पारदर्शिता और उत्तरदायित्वता में वृद्धि",
+        "नागरिकों के लिए सरकारी सेवाओं तक बेहतर पहुँच",
+        "सरकारी प्रक्रियाओं की दक्षता में वृद्धि",
+        "सरकार के लिए लागत में कमी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Governance and ICT — Mobile Governance • General Awareness",
+      "en": "Correct answer: Reduced costs for the government. Answer key verified.",
+      "hi": "सही उत्तर: सरकार के लिए लागत में कमी। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat and Radiation — Colour of Walls",
+    "question": {
+      "en": "In hot climate regions, the outer walls of the house are preferred to be white in colour because _______.",
+      "hi": "गर्म जलवायु वाले क्षेत्रों में, घर की बाह्य दीवारों का रंग सफेद रखना पसंद किया जाता है क्योंकि _______________"
+    },
+    "options": {
+      "en": [
+        "white colour reflects sunlight to make the interior of the house cool",
+        "white colour looks good",
+        "white colour absorbs more sunlight to make the house bright",
+        "white colour makes the wall more durable"
+      ],
+      "hi": [
+        "सफेद रंग दीवार को अधिक टिकाऊ बनाता है।",
+        "सफेद रंग अच्छा दिखता है।",
+        "सफेद रंग सूर्य के प्रकाश को परावर्तित करके घर का आंतरिक वातावरण ठंडा रखता है।",
+        "सफेद रंग अधिक सूर्य का प्रकाश अवशोषित करके घर को उज्ज्वल बनाता है।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Heat and Radiation — Colour of Walls • Basic Science & Engineering",
+      "en": "Correct answer: white colour reflects sunlight to make the interior of the house cool. Answer key verified.",
+      "hi": "सही उत्तर: सफेद रंग सूर्य के प्रकाश को परावर्तित करके घर का आंतरिक वातावरण ठंडा रखता है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "SI Units — Number of Base Units",
+    "question": {
+      "en": "How many base units are used to measure the physical quantities, according to SI units system?",
+      "hi": "SI मात्रक पद्धति के अनुसार, भौतिक राशियों को मापने के लिए प्रयुक्त किए जाने वाले मूल मात्रक कितने हैं?"
+    },
+    "options": {
+      "en": [
+        "5",
+        "7",
+        "10",
+        "4"
+      ],
+      "hi": [
+        "10",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "SI Units — Number of Base Units • Basic Science & Engineering",
+      "en": "Correct answer: 7. Answer key verified.",
+      "hi": "सही उत्तर: 7। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electric Power — Formulae",
+    "question": {
+      "en": "Which of the following is NOT a valid representation of electrical power P in a circuit? (The current, potential difference and resistance are written symbolically as I, V and R, respectively.)",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प, किसी परिपथ में विद्युत शक्ति P का उचित निरूपण नहीं करता है? (धारा, विभवांतर और प्रतिरोध को प्रतीकात्मक रूप से क्रमशः I, V और R के रूप में लिखा जाता है।)"
+    },
+    "options": {
+      "en": [
+        "P = I R²",
+        "P = V²/R",
+        "P = I²R",
+        "P = VI"
+      ],
+      "hi": [
+        "P = V²/R",
+        "P = I²R",
+        "P = I R²",
+        "P = VI"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Electric Power — Formulae • Basic Science & Engineering",
+      "en": "Correct answer: P = I R². Answer key verified.",
+      "hi": "सही उत्तर: P = I R²। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — ISO-A Sheet Sizes",
+    "question": {
+      "en": "According to the ISO-A size series, what is the designation of a trimmed sheet with dimensions 297 mm × 420 mm?",
+      "hi": "ISO-A आकार श्रृंखला के अनुसार, 297 mm × 420 mm विमा वाली ट्रिम की गई शीट का नाम (designation) क्या है?"
+    },
+    "options": {
+      "en": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "hi": [
+        "A1",
+        "A3",
+        "A4",
+        "A2"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Engineering Drawing — ISO-A Sheet Sizes • Basic Science & Engineering",
+      "en": "Correct answer: A3. Answer key verified.",
+      "hi": "सही उत्तर: A3। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Trains — Length of Platform",
+    "question": {
+      "en": "A 280 m long train running at a speed of 72 km/hr passes a platform in 30 seconds. Find the length of the platform (in m).",
+      "hi": "72 km/hr की चाल से चलने वाली 280 m लंबी ट्रेन एक प्लेटफॉर्म को 30 सेकंड में पार करती है। प्लेटफॉर्म की लंबाई (m में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "320",
+        "335",
+        "300",
+        "280"
+      ],
+      "hi": [
+        "300",
+        "320",
+        "335",
+        "280"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Trains — Length of Platform • Mathematics",
+      "en": "Correct answer: 320. Answer key verified.",
+      "hi": "सही उत्तर: 320। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Time, Speed and Distance"
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat Conduction — Conductors",
+    "question": {
+      "en": "Which of the following is true?",
+      "hi": "निम्नलिखित में से कौन-सा कथन सत्य है?"
+    },
+    "options": {
+      "en": [
+        "Both insulators and conductors allow heat to pass through them easily.",
+        "Wood is a good conductor of heat.",
+        "In a kitchen, aluminium vessels are used because aluminium is a good conductor of heat.",
+        "Plastic is a good conductor of heat."
+      ],
+      "hi": [
+        "ऊष्मारोधी और चालक दोनों ऊष्मा को अपने से आसानी से गुजरने देते हैं।",
+        "प्लास्टिक ऊष्मा का सुचालक है।",
+        "लकड़ी ऊष्मा की सुचालक है।",
+        "रसोईघर में, ऐलुमिनियम के बर्तनों का उपयोग किया जाता है क्योंकि ऐलुमिनियम ऊष्मा का सुचालक है।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Heat Conduction — Conductors • Basic Science & Engineering",
+      "en": "Correct answer: In a kitchen, aluminium vessels are used because aluminium is a good conductor of heat.. Answer key verified.",
+      "hi": "सही उत्तर: रसोईघर में, ऐलुमिनियम के बर्तनों का उपयोग किया जाता है क्योंकि ऐलुमिनियम ऊष्मा का सुचालक है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter-Cluster Analogy",
+    "question": {
+      "en": "Which of the following letter-clusters should replace # and % so that the pattern and relationship followed between the letter-cluster pair on the left side of :: is the same as that on the right side of ::? # : HDI :: MIN : %",
+      "hi": "निम्नलिखित में से किस अक्षर-समूह को # और % को प्रतिस्थापित किया जाना चाहिए ताकि :: के बाईं ओर के अक्षर-समूह युग्म के बीच अनुसरण किया गया पैटर्न और संबंध, :: के दाईं ओर के अक्षर-समूह युग्म के बीच अनुसरण किए गए पैटर्न और संबंध के समान हो? # : HDI :: MIN : %"
+    },
+    "options": {
+      "en": [
+        "# = JFK, % = KGL",
+        "# = JFI, % = KGL",
+        "# = JFK, % = KHL",
+        "# = JFK, % = KGM"
+      ],
+      "hi": [
+        "# = JFI, % = KGL",
+        "# = JFK, % = KGM",
+        "# = JFK, % = KGL",
+        "# = JFK, % = KHL"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter-Cluster Analogy • General Intelligence & Reasoning",
+      "en": "Correct answer: # = JFK, % = KGL. Answer key verified.",
+      "hi": "सही उत्तर: # = JFK, % = KGL। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Environment and Health — Noise Levels",
+    "question": {
+      "en": "Which of the following noise levels is considered potentially harmful to human health if experienced over extended periods?",
+      "hi": "निम्नलिखित में से कौन-सा शोर स्तर (noise level), दीर्घकालिक समय तक अनुभव किए जाने पर मानव स्वास्थ्य के लिए संभावित रूप से हानिकारक माना जाता है?"
+    },
+    "options": {
+      "en": [
+        "30 dB",
+        "70 dB",
+        "90 dB",
+        "50 dB"
+      ],
+      "hi": [
+        "50 dB",
+        "30 dB",
+        "90 dB",
+        "70 dB"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Environment and Health — Noise Levels • General Awareness",
+      "en": "Correct answer: 90 dB. Answer key verified.",
+      "hi": "सही उत्तर: 90 dB। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Fire Safety — Fire Extinguisher",
+    "question": {
+      "en": "Which of the following statements regarding the use of a fire extinguisher is/are correct? Statement 1: It is safe to attempt to extinguish any fire regardless of the presence of toxic smoke. Statement 2: The P.A.S.S. technique, which stands for Pull, Aim, Squeeze and Sweep, is recommended for the effective use of a fire extinguisher.",
+      "hi": "अग्निशामक यंत्र के उपयोग के संबंध में निम्नलिखित में से कौन से कथन सही हैं? कथन 1: जहरीले धुएं की उपस्थिति की परवाह किए बिना किसी भी प्रकार के आग को बुझाने का प्रयास करना सुरक्षित है। कथन 2: P.A.S.S. तकनीक, जिसका अर्थ है पुल, ऐम, स्क्वीज़ और स्वीप, अग्निशामक यंत्र के प्रभावी उपयोग के लिए अनुशंसित है।"
+    },
+    "options": {
+      "en": [
+        "Only Statement 2 is correct.",
+        "Neither Statement 1 nor 2 is correct.",
+        "Only Statement 1 is correct.",
+        "Both Statements 1 and 2 are correct."
+      ],
+      "hi": [
+        "केवल कथन 1 सही है।",
+        "कथन 1 और 2 दोनों सही हैं।",
+        "न तो कथन 1 और न ही 2 सही है।",
+        "केवल कथन 2 सही है।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Fire Safety — Fire Extinguisher • Basic Science & Engineering",
+      "en": "Correct answer: Only Statement 2 is correct.. Answer key verified.",
+      "hi": "सही उत्तर: केवल कथन 2 सही है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Digital Technology — Digital Signature",
+    "question": {
+      "en": "Which of the following best describes the primary function of a digital signature in electronic communication?",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प, इलेक्ट्रॉनिक संचार में डिजिटल हस्ताक्षर के प्राथमिक कार्य का सर्वोत्तम वर्णन करता है?"
+    },
+    "options": {
+      "en": [
+        "It allows the recipient to edit the document before signing.",
+        "It verifies the identity of the sender and ensures the integrity of the message.",
+        "It automatically archives all electronic documents for future reference.",
+        "It encrypts the entire message content to ensure privacy."
+      ],
+      "hi": [
+        "यह गोपनीयता सुनिश्चित करने के लिए संपूर्ण संदेश के कंटेंट को एन्क्रिप्ट करता है।",
+        "यह प्राप्तकर्ता (recipient) को हस्ताक्षर ऐड करने से पहले डॉक्यूमेंट को एडिट करने की सुविधा देता है।",
+        "यह प्रेषक (sender) की पहचान सत्यापित करता है और संदेश की अखंडता सुनिश्चित करता है।",
+        "यह भविष्य के संदर्भ के लिए सभी इलेक्ट्रॉनिक डॉक्यूमेंटों को स्वचालित रूप से संग्रहीत करता है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Digital Technology — Digital Signature • General Awareness",
+      "en": "Correct answer: It verifies the identity of the sender and ensures the integrity of the message.. Answer key verified.",
+      "hi": "सही उत्तर: यह प्रेषक (sender) की पहचान सत्यापित करता है और संदेश की अखंडता सुनिश्चित करता है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Workshop Safety — Fuel Spillage",
+    "question": {
+      "en": "What should be done immediately after a fuel spillage in a workshop?",
+      "hi": "किसी वर्कशॉप में ईंधन अधिप्लवन (fuel spillage) के तुरंत बाद क्या किया जाना चाहिए?"
+    },
+    "options": {
+      "en": [
+        "Use water to wash it away",
+        "Evacuate the area and contain the spill using absorbent materials",
+        "Leave it unattended and inform the supervisor later",
+        "Cover it with plastic to prevent evaporation"
+      ],
+      "hi": [
+        "जगह को खाली कर दें और अवशोषक पदार्थों का उपयोग करके अधिप्लवन को नियंत्रित करें",
+        "वाष्पीकरण को रोकने के लिए इसे प्लास्टिक से ढक दें",
+        "इसे धोने के लिए पानी का उपयोग करें",
+        "इसे ऐसे ही छोड़ दें और बाद में पर्यवेक्षक को सूचित करें"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Workshop Safety — Fuel Spillage • Basic Science & Engineering",
+      "en": "Correct answer: Evacuate the area and contain the spill using absorbent materials. Answer key verified.",
+      "hi": "सही उत्तर: जगह को खाली कर दें और अवशोषक पदार्थों का उपयोग करके अधिप्लवन को नियंत्रित करें। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra — Value of xy",
+    "question": {
+      "en": "If x³ + y³ = 16 and x + y = 4, what is the value of xy?",
+      "hi": "यदि x³ + y³ = 16 और x + y = 4 है, तो xy का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "hi": [
+        "4",
+        "0",
+        "3",
+        "2"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Use x³+y³=(x+y)³−3xy(x+y).",
+      "keyConcept": "Algebra — Algebraic Identities",
+      "en": "16 = 64 − 12xy, so xy = 4. Correct answer: 4.",
+      "hi": "16 = 64 − 12xy, इसलिए xy = 4 है। सही उत्तर: 4।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter-Cluster Odd One Out",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन अक्षर-समूह एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। दिए गए विकल्पों में से कौन-सा अक्षर-समूह उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, व्यंजनों/स्वरों की संख्या या अक्षर-समूह में उनकी स्थिति पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "GMOT",
+        "LRTY",
+        "FLNS",
+        "NTVB"
+      ],
+      "hi": [
+        "GMOT",
+        "NTVB",
+        "FLNS",
+        "LRTY"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter-Cluster Odd One Out • General Intelligence & Reasoning",
+      "en": "Correct answer: NTVB. Answer key verified.",
+      "hi": "सही उत्तर: NTVB। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work Done by Gravitational Force",
+    "question": {
+      "en": "Which of the following is the work done by the gravitational force on the object of mass 50 kg when the object is moved from one point to another point along a horizontal line (g = 10 m/s²)?",
+      "hi": "जब 50 kg द्रव्यमान की वस्तु को क्षैतिज रेखा के अनुदिश एक बिंदु से अन्य बिंदु तक ले जाया जाता है, तो वस्तु पर गुरुत्वाकर्षण बल द्वारा किया गया कार्य कितना है? (g = 10 m/s²)"
+    },
+    "options": {
+      "en": [
+        "Zero",
+        "500 J",
+        "50 J",
+        "−500 J"
+      ],
+      "hi": [
+        "50 J",
+        "−500 J",
+        "शून्य",
+        "500 J"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Work Done by Gravitational Force • Basic Science & Engineering",
+      "en": "Correct answer: Zero. Answer key verified.",
+      "hi": "सही उत्तर: शून्य। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra — Surds",
+    "question": {
+      "en": "Find the value of x² + y², given x = 7 + √5, y = 7 − √5.",
+      "hi": "यदि x = 7 + √5, y = 7 − √5 है, तो x² + y² का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "96",
+        "108",
+        "124",
+        "137"
+      ],
+      "hi": [
+        "124",
+        "96",
+        "108",
+        "137"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Algebra — Surds • Mathematics",
+      "en": "Correct answer: 108. Answer key verified.",
+      "hi": "सही उत्तर: 108। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units — Speed in SI Units",
+    "question": {
+      "en": "What is the value of 10 km/hr in SI units?",
+      "hi": "10 km/hr का मान SI मात्रक में क्या होगा?"
+    },
+    "options": {
+      "en": [
+        "2.7 m/s",
+        "1000 m/s",
+        "10 m/s",
+        "0.16 m/s"
+      ],
+      "hi": [
+        "10 m/s",
+        "0.16 m/s",
+        "2.7 m/s",
+        "1000 m/s"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Units — Speed in SI Units • Basic Science & Engineering",
+      "en": "Correct answer: 2.7 m/s. Answer key verified.",
+      "hi": "सही उत्तर: 2.7 m/s। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding — Letter Codes",
+    "question": {
+      "en": "In a certain code language, ‘BARE’ is coded as ‘8264’ and ‘RIDS’ is coded as ‘3587’. What is the code for ‘R’ in the given code language?",
+      "hi": "एक निश्चित कूट भाषा में, ‘BARE’ को ‘8264’ के रूप में कूटबद्ध किया गया है और ‘RIDS’ को ‘3587’ के रूप में कूटबद्ध किया गया है। दी गई कूट भाषा में ‘R’ के लिए कूट क्या है?"
+    },
+    "options": {
+      "en": [
+        "6",
+        "3",
+        "5",
+        "8"
+      ],
+      "hi": [
+        "3",
+        "6",
+        "5",
+        "8"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Common letter R has common code digit.",
+      "keyConcept": "Coding-Decoding — Letter Codes",
+      "en": "R is common to BARE and RIDS; 8 is the common digit. Correct answer: 8.",
+      "hi": "BARE और RIDS में R समान अक्षर है; 8 समान अंक है। सही उत्तर: 8।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Geometrical Solids — Cuboid",
+    "question": {
+      "en": "Which of the following is a geometrical figure with a three-dimensional geometry that has eight vertices and six rectangular faces?",
+      "hi": "निम्नलिखित में से कौन-सी त्रिविमीय ज्यामितीय आकृति में आठ शीर्ष और छह आयताकार फलक होते हैं?"
+    },
+    "options": {
+      "en": [
+        "Cylinder",
+        "Cuboid",
+        "Parallelogram",
+        "Pyramid"
+      ],
+      "hi": [
+        "बेलन (Cylinder)",
+        "घनाभ (Cuboid)",
+        "पिरामिड (Pyramid)",
+        "समांतर चतुर्भुज (Parallelogram)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Geometrical Solids — Cuboid • Basic Science & Engineering",
+      "en": "Correct answer: Cuboid. Answer key verified.",
+      "hi": "सही उत्तर: घनाभ (Cuboid)। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electrical Measurement — Least Count of Ammeter",
+    "question": {
+      "en": "An ammeter has 20 divisions between 0 A and 2 A. The least count of ammeter is ______.",
+      "hi": "एक ऐमीटर में 0 A से 2 A के बीच 20 विभाजन होते हैं। ऐमीटर का अल्पतमांक ______ है।"
+    },
+    "options": {
+      "en": [
+        "0.2 A",
+        "1 A",
+        "0.1 A",
+        "2 A"
+      ],
+      "hi": [
+        "0.1 A",
+        "1 A",
+        "2 A",
+        "0.2 A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Electrical Measurement — Least Count of Ammeter • Basic Science & Engineering",
+      "en": "Correct answer: 0.1 A. Answer key verified.",
+      "hi": "सही उत्तर: 0.1 A। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat Conduction",
+    "question": {
+      "en": "Which of the following statements is/are true? Statement 1: Heat conductors allow heat to pass through them easily. Statement 2: All plastics are good conductors of heat.",
+      "hi": "निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं? कथन 1: ऊष्मा चालक ऊष्मा को आसानी से अपने से गुजरने देते हैं। कथन 2: सभी प्लास्टिक ऊष्मा के सुचालक होते हैं।"
+    },
+    "options": {
+      "en": [
+        "Neither statement 1 nor 2",
+        "Both statements 1 and 2",
+        "Only statement 2",
+        "Only statement 1"
+      ],
+      "hi": [
+        "केवल कथन 2",
+        "कथन 1 और कथन 2 दोनों",
+        "न तो कथन 1 और न ही कथन 2",
+        "केवल कथन 1"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Heat Conduction • Basic Science & Engineering",
+      "en": "Correct answer: Only statement 1. Answer key verified.",
+      "hi": "सही उत्तर: केवल कथन 1। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter Triad Pattern",
+    "question": {
+      "en": "In the following triad, each group of letters is related to the subsequent one following a certain logic. Select from the given options, the one which follows the same logic. TERM–ERTM–TMRE",
+      "hi": "निम्नांकित त्रिक में, अक्षरों का प्रत्येक समूह एक निश्चित तर्क का अनुसरण करते हुए अगले समूह से संबंधित है। दिए गए विकल्पों में से उस विकल्प का चयन कीजिए जो समान तर्क का अनुसरण करता हो। TERM–ERTM–TMRE"
+    },
+    "options": {
+      "en": [
+        "ZERO–EZRO–ZREO",
+        "WHEN–HWEN–WENH",
+        "USER–RESU–REUS",
+        "VICE–ICVE–VECI"
+      ],
+      "hi": [
+        "WHEN–HWEN–WENH",
+        "ZERO–EZRO–ZREO",
+        "USER–RESU–REUS",
+        "VICE–ICVE–VECI"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter Triad Pattern • General Intelligence & Reasoning",
+      "en": "Correct answer: VICE–ICVE–VECI. Answer key verified.",
+      "hi": "सही उत्तर: VICE–ICVE–VECI। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Government Schemes — National Scholarship Portal",
+    "question": {
+      "en": "Which of the following will verify the credentials and documents of applicants uploaded on National Scholarship Portal?",
+      "hi": "निम्नलिखित में से कौन, राष्ट्रीय छात्रवृत्ति पोर्टल पर अपलोड किए गए आवेदकों के क्रेडेंशियल और दस्तावेजों का सत्यापन करेगा?"
+    },
+    "options": {
+      "en": [
+        "Third party",
+        "National Scholarship Portal",
+        "Government",
+        "University/Institute in which applicant is studying"
+      ],
+      "hi": [
+        "वह विश्वविद्यालय/संस्थान जिसमें आवेदक अध्ययन कर रहा है।",
+        "सरकार",
+        "राष्ट्रीय छात्रवृत्ति पोर्टल",
+        "तृतीय पक्ष (थर्ड पार्टी)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Government Schemes — National Scholarship Portal • General Awareness",
+      "en": "Correct answer: University/Institute in which applicant is studying. Answer key verified.",
+      "hi": "सही उत्तर: वह विश्वविद्यालय/संस्थान जिसमें आवेदक अध्ययन कर रहा है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration — Area of Square and Circles",
+    "question": {
+      "en": "From a rectangular cardboard sheet of length 46 m and breadth 8 m, three circular plates of radii 3 m, 2 m and 1 m are cut out. If the area of the remaining part of the cardboard sheet is equal to the area of a square, then find the length of each side of the square (use π = 22/7).",
+      "hi": "46 m लंबाई और 8 m चौड़ाई वाली एक आयताकार कार्ड-बोर्ड शीट से 3 m, 2 m और 1 m त्रिज्या की तीन वृत्ताकार प्लेटें काटी जाती हैं। यदि कार्ड-बोर्ड शीट के शेष भाग का क्षेत्रफल, एक वर्ग के क्षेत्रफल के बराबर है, तो वर्ग की प्रत्येक भुजा की लंबाई ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+    },
+    "options": {
+      "en": [
+        "16 m",
+        "20 m",
+        "18 m",
+        "14 m"
+      ],
+      "hi": [
+        "14 m",
+        "20 m",
+        "16 m",
+        "18 m"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Mensuration — Area of Square and Circles • Mathematics",
+      "en": "Correct answer: 18 m. Answer key verified.",
+      "hi": "सही उत्तर: 18 m। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Temperature Measurement — Laboratory Thermometer",
+    "question": {
+      "en": "Which type of thermometer is used for measuring the internal temperature of ice?",
+      "hi": "बर्फ का आंतरिक तापमान मापने के लिए किस प्रकार के थर्मामीटर का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Digital thermometer",
+        "Laboratory thermometer",
+        "Clinical thermometer",
+        "Infrared thermometer"
+      ],
+      "hi": [
+        "प्रयोगशाला थर्मामीटर",
+        "इंफ्रारेड थर्मामीटर",
+        "डॉक्टरी थर्मामीटर",
+        "डिजिटल थर्मामीटर"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Temperature Measurement — Laboratory Thermometer • Basic Science & Engineering",
+      "en": "Correct answer: Laboratory thermometer. Answer key verified.",
+      "hi": "सही उत्तर: प्रयोगशाला थर्मामीटर। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Temperature Measurement — Instruments",
+    "question": {
+      "en": "Which of the following devices is used to measure temperature?",
+      "hi": "तापमान मापने के लिए निम्नलिखित में से किस उपकरण का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Thermometer",
+        "Hygrometer",
+        "Odometer",
+        "Voltmeter"
+      ],
+      "hi": [
+        "थर्मामीटर",
+        "ओडोमीटर",
+        "हाइग्रोमीटर",
+        "वोल्टमीटर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Temperature Measurement — Instruments • Basic Science & Engineering",
+      "en": "Correct answer: Thermometer. Answer key verified.",
+      "hi": "सही उत्तर: थर्मामीटर। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio and Proportion",
+    "question": {
+      "en": "In a hospital, the ratio between the number of doctors and the number of nurses was 1 : 3. When 12 new doctors joined the hospital and 24 nurses left the hospital, the ratio became 3 : 4. After the resignation of k more nurses from the hospital, the ratio becomes 1 : 1. Find the value of k.",
+      "hi": "एक अस्पताल में, डॉक्टरों की संख्या और नर्सों की संख्या के बीच अनुपात 1 : 3 था। अस्पताल में 12 नए डॉक्टर के शामिल होने और 24 नर्सों के अस्पताल छोड़कर जाने से उनके बीच अनुपात 3 : 4 हो जाता है। अस्पताल से k और अधिक नर्सों के इस्तीफे के बाद, अनुपात 1 : 1 हो जाता है। k का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "28",
+        "26",
+        "12",
+        "24"
+      ],
+      "hi": [
+        "26",
+        "24",
+        "28",
+        "12"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Ratio and Proportion • Mathematics",
+      "en": "Correct answer: 12. Answer key verified.",
+      "hi": "सही उत्तर: 12। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Ratio and Proportion"
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit Percentage",
+    "question": {
+      "en": "A man purchased two varieties of pens at the rates of ₹8 for 9 pens and ₹8 per pen. If he purchased an equal number of pens of each of the two varieties and then sold all his pens at ₹6 per pen, what was his profit percentage?",
+      "hi": "एक व्यक्ति ने ₹8 प्रति 9 पेन तथा ₹8 प्रति पेन की दर से दो प्रकार के पेन खरीदे। यदि उसने दोनों प्रकार के पेन को बराबर संख्या में खरीदा और फिर उसने सभी पेन ₹6 प्रति पेन की दर से बेच दिए, तो उसका लाभ प्रतिशत कितना था?"
+    },
+    "options": {
+      "en": [
+        "32%",
+        "33%",
+        "35%",
+        "45%"
+      ],
+      "hi": [
+        "45%",
+        "33%",
+        "32%",
+        "35%"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Profit Percentage • Mathematics",
+      "en": "Correct answer: 35%. Answer key verified.",
+      "hi": "सही उत्तर: 35%। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Pipes and Cistern — Inlets",
+    "question": {
+      "en": "A cistern has two inlets I₁ and I₂. I₁ alone can fill it in 8 hours and I₂ in 4 hours. If both the inlets are open, what will be the time required to fill the cistern?",
+      "hi": "एक टंकी में दो इनलेट I₁ और I₂ हैं। I₁ अकेले इसे 8 घंटे में और I₂ अकेले इसे 4 घंटे में भर सकता है। यदि दोनों इनलेट खुले हैं, तो टंकी को भरने में कितना समय लगेगा?"
+    },
+    "options": {
+      "en": [
+        "2 hours",
+        "4 2/3 hours",
+        "2 2/3 hours",
+        "3 2/3 hours"
+      ],
+      "hi": [
+        "2 2/3 घंटे",
+        "4 2/3 घंटे",
+        "2 घंटे",
+        "3 2/3 घंटे"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Pipes and Cistern — Inlets • Mathematics",
+      "en": "Correct answer: 2 2/3 hours. Answer key verified.",
+      "hi": "सही उत्तर: 2 2/3 घंटे। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Time and Work"
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Distance and Path Length",
+    "question": {
+      "en": "Vijay rides a bicycle 10 m from home to his tuition, then 5 m to a shop. He travels back home the same way, covering the same distance. What is his total path length?",
+      "hi": "विजय घर से ट्यूशन तक 10 m साइकिल चलाते हुए जाता है, फिर 5 m दुकान तक साइकिल चलाते हुए जाता है। वह उसी प्रकार, समान दूरी तय करते हुए घर वापस जाता है। पथ की कुल लंबाई ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "20 m",
+        "15 m",
+        "30 m",
+        "Zero"
+      ],
+      "hi": [
+        "30 m",
+        "शून्य",
+        "15 m",
+        "20 m"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Distance and Path Length • Basic Science & Engineering",
+      "en": "Correct answer: 30 m. Answer key verified.",
+      "hi": "सही उत्तर: 30 m। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage — Annual Increment",
+    "question": {
+      "en": "Amit's income in 2019 was ₹27,000. He gets an increment of 10% every year. What was his income (in ₹) in 2021?",
+      "hi": "2019 में अमित की आय ₹27,000 थी। उसकी आय में प्रत्येक वर्ष 10% की वृद्धि होती है। 2021 में उसकी आय (₹ में) कितनी थी?"
+    },
+    "options": {
+      "en": [
+        "27,000",
+        "29,700",
+        "32,400",
+        "32,670"
+      ],
+      "hi": [
+        "29,700",
+        "32,670",
+        "32,400",
+        "27,000"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Percentage — Annual Increment • Mathematics",
+      "en": "Correct answer: 32,670. Answer key verified.",
+      "hi": "सही उत्तर: 32,670। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Measurement — Relative Error",
+    "question": {
+      "en": "An ammeter of range 0 to 10 A shows a current of 7.5 A. If its true value is 6.2 A, the relative error is ______.",
+      "hi": "0 से 10 A परास का एक ऐमीटर 7.5 A की धारा निरूपित करता है। यदि इसका वास्तविक मान 6.2 A है, तो आपेक्षिक त्रुटि ______ है।"
+    },
+    "options": {
+      "en": [
+        "17.33%",
+        "13%",
+        "20.96%",
+        "4.8%"
+      ],
+      "hi": [
+        "13%",
+        "17.33%",
+        "4.8%",
+        "20.96%"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Measurement — Relative Error • Basic Science & Engineering",
+      "en": "Correct answer: 20.96%. Answer key verified.",
+      "hi": "सही उत्तर: 20.96%। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electric Power — Formulae",
+    "question": {
+      "en": "Which of the following expressions is NOT correct for electric power?",
+      "hi": "निम्नलिखित में से कौन-सा व्यंजक, विद्युत शक्ति के लिए सही नहीं है?"
+    },
+    "options": {
+      "en": [
+        "P = V²/R",
+        "P = VI",
+        "P = I²/R",
+        "P = I²R"
+      ],
+      "hi": [
+        "P = V²/R",
+        "P = I²/R",
+        "P = VI",
+        "P = I²R"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Electric Power — Formulae • Basic Science & Engineering",
+      "en": "Correct answer: P = I²/R. Answer key verified.",
+      "hi": "सही उत्तर: P = I²/R। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "General Science — Human Body Temperature",
+    "question": {
+      "en": "What is the average human body temperature?",
+      "hi": "मानव शरीर का औसत तापमान कितना होता है?"
+    },
+    "options": {
+      "en": [
+        "42°C",
+        "40°C",
+        "37°C",
+        "32°C"
+      ],
+      "hi": [
+        "42°C",
+        "37°C",
+        "40°C",
+        "32°C"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "General Science — Human Body Temperature • General Awareness",
+      "en": "Correct answer: 37°C. Answer key verified.",
+      "hi": "सही उत्तर: 37°C। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Workplace Safety — Hazard Identification",
+    "question": {
+      "en": "Which of the following is the best way to identify workplace hazards?",
+      "hi": "कार्यस्थल (workplace) पर संकटों की पहचान करने का सर्वोत्तम तरीका निम्नलिखित में से कौन-सा है?"
+    },
+    "options": {
+      "en": [
+        "Ignoring small risks",
+        "Waiting for an incident to occur",
+        "Conducting regular safety inspections",
+        "Relying on employees to report accidents"
+      ],
+      "hi": [
+        "नियमित सुरक्षा निरीक्षण करना",
+        "दुर्घटनाओं की रिपोर्ट करने के लिए कर्मचारियों पर निर्भर रहना",
+        "किसी घटना के घटित होने की प्रतीक्षा करना",
+        "छोटे जोखिमों की उपेक्षा करना"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Workplace Safety — Hazard Identification • Basic Science & Engineering",
+      "en": "Correct answer: Conducting regular safety inspections. Answer key verified.",
+      "hi": "सही उत्तर: नियमित सुरक्षा निरीक्षण करना। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat Conduction",
+    "question": {
+      "en": "A copper spoon is dipped in hot water. What happens to its other end?",
+      "hi": "एक तांबे के चम्मच को गर्म जल में डुबोया जाता है। इसके दूसरे सिरे पर क्या प्रभाव पड़ता है?"
+    },
+    "options": {
+      "en": [
+        "It becomes hot by conduction.",
+        "It becomes cold by convection.",
+        "It becomes cold by conduction.",
+        "It becomes hot by convection."
+      ],
+      "hi": [
+        "यह चालन द्वारा गर्म हो जाता है।",
+        "यह संवहन द्वारा ठंडा हो जाता है।",
+        "यह संवहन द्वारा गर्म हो जाता है।",
+        "यह चालन द्वारा ठंडा हो जाता है।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Heat Conduction • Basic Science & Engineering",
+      "en": "Correct answer: It becomes hot by conduction.. Answer key verified.",
+      "hi": "सही उत्तर: यह चालन द्वारा गर्म हो जाता है।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number-Pair Pattern",
+    "question": {
+      "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 85 :: 36 : Y",
+      "hi": "निम्नलिखित संख्या-युग्मों में, पहली संख्या पर निश्चित गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की जाती है। X और Y को किस संख्या से प्रतिस्थापित किया जाना चाहिए ताकि :: के बाईं ओर की दो संख्याओं द्वारा अनुसरण किया जाने वाला पैटर्न, :: के दाईं ओर की दो संख्याओं द्वारा अनुसरण किए जाने वाले पैटर्न के समान हो जाए? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएँ जैसे कि 13 में जोड़ना/घटाना/गुणा करना किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएँ करना अनुमत नहीं है।) X : 85 :: 36 : Y"
+    },
+    "options": {
+      "en": [
+        "X = 42, Y = 71",
+        "X = 43, Y = 77",
+        "X = 42, Y = 73",
+        "X = 44, Y = 73"
+      ],
+      "hi": [
+        "X = 44, Y = 73",
+        "X = 42, Y = 73",
+        "X = 43, Y = 77",
+        "X = 42, Y = 71"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Number-Pair Pattern • General Intelligence & Reasoning",
+      "en": "Correct answer: X = 42, Y = 73. Answer key verified.",
+      "hi": "सही उत्तर: X = 42, Y = 73। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Discount — Marked Price",
+    "question": {
+      "en": "Megha bought a bag for ₹1,271 after getting a discount of 18% on its marked price. Find the marked price of the bag.",
+      "hi": "मेघा ने अंकित मूल्य पर 18% की छूट पाने के बाद ₹1,271 में एक बैग खरीदा। बैग का अंकित मूल्य ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "₹1,550",
+        "₹1,650",
+        "₹1,350",
+        "₹1,450"
+      ],
+      "hi": [
+        "₹1,450",
+        "₹1,350",
+        "₹1,650",
+        "₹1,550"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Discount — Marked Price • Mathematics",
+      "en": "Correct answer: ₹1,550. Answer key verified.",
+      "hi": "सही उत्तर: ₹1,550। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding — Letter Codes",
+    "question": {
+      "en": "In a certain code language, ‘CARD’ is coded as ‘8674’ and ‘MICE’ is coded as ‘3517’. What is the code for ‘C’ in the given code language?",
+      "hi": "किसी निश्चित कूट भाषा में, ‘CARD’ को ‘8674’ के रूप में कूटबद्ध किया जाता है और ‘MICE’ को ‘3517’ के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में ‘C’ के लिए कूट क्या है?"
+    },
+    "options": {
+      "en": [
+        "7",
+        "1",
+        "8",
+        "6"
+      ],
+      "hi": [
+        "7",
+        "6",
+        "1",
+        "8"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Coding-Decoding — Letter Codes • General Intelligence & Reasoning",
+      "en": "Correct answer: 7. Answer key verified.",
+      "hi": "सही उत्तर: 7। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Fractions — Equation",
+    "question": {
+      "en": "If 5/9 of a number is 6 more than 1/2 of the number, then what is the number?",
+      "hi": "यदि किसी संख्या का 5/9 उस संख्या के 1/2 से 6 अधिक है, तो वह संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "102",
+        "104",
+        "108",
+        "106"
+      ],
+      "hi": [
+        "108",
+        "104",
+        "106",
+        "102"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Fractions — Equation • Mathematics",
+      "en": "Correct answer: 108. Answer key verified.",
+      "hi": "सही उत्तर: 108। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism — Possibility",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some bananas are litchis. All litchis are kiwis. Some kiwis are strawberries. Conclusions: 1. All bananas being kiwis is a possibility. 2. All kiwis are litchis.",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, निश्चय कीजिए कि दिए गए निष्कर्षों में से कौन-सा निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है। कथन: कुछ केले, लीची हैं। सभी लीची, कीवी हैं। कुछ कीवी, स्ट्रॉबेरी हैं। निष्कर्ष: 1. सभी केलों के कीवी होने की संभावना है। 2. सभी कीवी, लीची हैं।"
+    },
+    "options": {
+      "en": [
+        "Neither conclusion 1 nor 2 follows",
+        "Only conclusion 1 follows",
+        "Only conclusion 2 follows",
+        "Both conclusions 1 and 2 follow"
+      ],
+      "hi": [
+        "केवल निष्कर्ष 2 अनुसरण करता है",
+        "केवल निष्कर्ष 1 अनुसरण करता है",
+        "न तो निष्कर्ष 1 और न ही 2 अनुसरण करता है",
+        "निष्कर्ष 1 और 2 दोनों अनुसरण करते हैं"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Syllogism — Possibility • General Intelligence & Reasoning",
+      "en": "Correct answer: Only conclusion 1 follows. Answer key verified.",
+      "hi": "सही उत्तर: केवल निष्कर्ष 1 अनुसरण करता है। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Syllogism and Statements"
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement — Two Rows",
+    "question": {
+      "en": "Ten people are sitting in two parallel rows with five people each in such a way that there is equal distance between adjacent persons. In row I, A, B, C, D and E are seated and all of them are facing south. In row II, R, S, T, U and V are seated and all of them are facing north. Thus each person faces another person from the other row. A sits at the extreme right end of their row and is facing U. R sits at the centre of their row and is facing C. E sits between C and D and is facing T. S sits at the extreme right end of their row. Who sits exactly opposite B?",
+      "hi": "दस व्यक्ति दो समानांतर पंक्तियों में, प्रत्येक पंक्ति में पाँच व्यक्ति इस प्रकार बैठे हैं कि आसन्न व्यक्तियों के बीच समान दूरी है। पंक्ति I में A, B, C, D और E बैठे हैं और वे सभी दक्षिण की ओर अभिमुख है। पंक्ति II में R, S, T, U और V बैठे हैं और वे सभी उत्तर की ओर अभिमुख है। इस प्रकार प्रत्येक व्यक्ति, दूसरी पंक्ति के किसी एक व्यक्ति के सम्मुख बैठा है। A अपनी पंक्ति के दाहिने छोर पर बैठा है और U के सम्मुख है। R अपनी पंक्ति के मध्य में बैठा है और C के सम्मुख है। C और D के बीच में E बैठा है और वह T के सम्मुख है। S अपनी पंक्ति के दाहिने छोर पर बैठा है। B के ठीक सम्मुख कौन बैठा है?"
+    },
+    "options": {
+      "en": [
+        "U",
+        "V",
+        "R",
+        "T"
+      ],
+      "hi": [
+        "R",
+        "T",
+        "U",
+        "V"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Seating Arrangement — Two Rows • General Intelligence & Reasoning",
+      "en": "Correct answer: V. Answer key verified.",
+      "hi": "सही उत्तर: V। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Types of Drawings",
+    "question": {
+      "en": "Match the columns.\nEngineering Applications — Type of Engineering Drawings\nA) Plan, front elevation of homes to be built, foundation drawings — P) Mechanical Engineering Drawings\nB) Circuit diagrams and Electrical installation drawings — Q) Electronics Engineering drawings\nC) PCB tracks drawings — R) Electrical Engineering drawings\nD) Riveted joints and Welded joints — S) Civil Engineering drawings",
+      "hi": "स्तंभों का मिलान कीजिए।\nइंजीनियरिंग अनुप्रयोग — इंजीनियरिंग ड्राइंग के प्रकार\nA) योजना, बनाए जाने वाले घरों के अग्रभाग की ऊँचाई, नींव की ड्राइंग — P) मैकेनिकल इंजीनियरिंग ड्राइंग\nB) परिपथ आरेख और विद्युत संस्थापन ड्राइंग — Q) इलेक्ट्रॉनिक्स इंजीनियरिंग ड्राइंग\nC) PCB ट्रैक ड्राइंग — R) इलेक्ट्रिकल इंजीनियरिंग ड्राइंग\nD) कीलित जोड़ और वेल्डित जोड़ — S) सिविल इंजीनियरिंग ड्राइंग"
+    },
+    "options": {
+      "en": [
+        "A-S ; B-R ; C-Q ; D-P",
+        "A-S ; B-R ; C-P ; D-Q",
+        "A-P ; B-R ; C-Q ; D-S",
+        "A-S ; B-P ; C-Q ; D-R"
+      ],
+      "hi": [
+        "A-S ; B-P ; C-Q ; D-R",
+        "A-S ; B-R ; C-P ; D-Q",
+        "A-S ; B-R ; C-Q ; D-P",
+        "A-P ; B-R ; C-Q ; D-S"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Engineering Drawing — Types of Drawings • Basic Science & Engineering",
+      "en": "Correct answer: A-S ; B-R ; C-Q ; D-P. Answer key verified.",
+      "hi": "सही उत्तर: A-S ; B-R ; C-Q ; D-P। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration — Area of a Regular Polygon",
+    "question": {
+      "en": "The area of a regular polygon with a side of 8 cm is 112 cm². If the perpendicular distance from the centre to the side of the polygon is 7 cm, then the number of sides of the polygon is:",
+      "hi": "8 cm भुजा वाले एक सम बहुभुज का क्षेत्रफल 112 cm² है। यदि केंद्र से बहुभुज की भुजा तक की लंबवत दूरी 7 cm है, तो बहुभुज की भुजाओं की संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "hi": [
+        "6",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Mensuration — Area of a Regular Polygon • Mathematics",
+      "en": "Correct answer: 4. Answer key verified.",
+      "hi": "सही उत्तर: 4। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Circuit Symbols — Variable Resistor",
+    "question": {
+      "en": "A circuit symbol shows a zigzag resistor line with a diagonal arrow through it. What does this symbol denote in a circuit diagram?",
+      "hi": "एक परिपथ प्रतीक में तिरछे तीर सहित ज़िग-ज़ैग प्रतिरोधक रेखा दिखाई गई है। परिपथ आरेख में यह प्रतीक क्या दर्शाता है?"
+    },
+    "options": {
+      "en": [
+        "Variable resistor",
+        "Resistor",
+        "Voltmeter",
+        "Voltage source"
+      ],
+      "hi": [
+        "प्रतिरोधक",
+        "वोल्टमीटर",
+        "परिवर्ती प्रतिरोधक",
+        "वोल्टता स्रोत"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Circuit Symbols — Variable Resistor • Basic Science & Engineering",
+      "en": "Correct answer: Variable resistor. Answer key verified.",
+      "hi": "सही उत्तर: परिवर्ती प्रतिरोधक। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Occupational Safety — Toxic Dust Disposal",
+    "question": {
+      "en": "Which of the following is the safest method for disposing of toxic dust?",
+      "hi": "निम्नलिखित में से कौन-सी विधि, विषाक्त धूल के निपटान के लिए सबसे सुरक्षित विधि है?"
+    },
+    "options": {
+      "en": [
+        "Sweeping it into open areas",
+        "Releasing it into the air for dilution",
+        "Using specialised hazardous waste disposal containers",
+        "Dumping it in regular trash bins"
+      ],
+      "hi": [
+        "इसे तनुकरण के लिए वायु में छोड़ देना।",
+        "इसे नियमित कूड़ेदानों में डालना।",
+        "इसे खुले क्षेत्रों में झाड़ना।",
+        "विशेष खतरनाक अपशिष्ट निपटान कंटेनरों का उपयोग करना।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Occupational Safety — Toxic Dust Disposal • Basic Science & Engineering",
+      "en": "Correct answer: Using specialised hazardous waste disposal containers. Answer key verified.",
+      "hi": "सही उत्तर: विशेष खतरनाक अपशिष्ट निपटान कंटेनरों का उपयोग करना।। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 76,
+    "shiftQuestionNo": 76,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Energy — Potential Energy",
+    "question": {
+      "en": "Potential energy belongs to which of the following categories of energy?",
+      "hi": "स्थितिज ऊर्जा, ऊर्जा की निम्नलिखित में से किस श्रेणी में आती है?"
+    },
+    "options": {
+      "en": [
+        "Heat energy",
+        "Light energy",
+        "Mechanical energy",
+        "Chemical energy"
+      ],
+      "hi": [
+        "ऊष्मीय ऊर्जा",
+        "रासायनिक ऊर्जा",
+        "प्रकाश ऊर्जा",
+        "यांत्रिक ऊर्जा"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Energy — Potential Energy • Basic Science & Engineering",
+      "en": "Correct answer: Mechanical energy. Answer key verified.",
+      "hi": "सही उत्तर: यांत्रिक ऊर्जा। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 77,
+    "shiftQuestionNo": 77,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number-Set Operations Pattern",
+    "question": {
+      "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number result(s) in the second number. Similarly, certain mathematical operation(s) on the second number result(s) in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 3 - 9 - 12 - 24; 4 - 16 - 20 - 40",
+      "hi": "नीचे संख्याओं के दो समुच्चय दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर निश्चित गणितीय संक्रियाएँ करने पर दूसरी संख्या प्राप्त होती है। इसी तरह, दूसरी संख्या पर निश्चित गणितीय संक्रियाएँ करने पर तीसरी संख्या प्राप्त होती है और इसी तरह आगे की संख्याएँ प्राप्त की जाती है। दिए गए विकल्पों में से कौन-सा विकल्प, संक्रियाओं के समान समुच्चय का अनुसरण करता है जो दिए गए सेटों में हैं? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 लीजिए - 13 पर संक्रियाएँ जैसे 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करना अनुमत नहीं है।) 3 - 9 - 12 - 24; 4 - 16 - 20 - 40"
+    },
+    "options": {
+      "en": [
+        "1 - 1 - 2 - 4",
+        "9 - 2 - 11 - 24",
+        "6 - 12 - 18 - 34",
+        "7 - 49 - 56 - 122"
+      ],
+      "hi": [
+        "6 - 12 - 18 - 34",
+        "7 - 49 - 56 - 122",
+        "9 - 2 - 11 - 24",
+        "1 - 1 - 2 - 4"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Number-Set Operations Pattern • General Intelligence & Reasoning",
+      "en": "Correct answer: 1 - 1 - 2 - 4. Answer key verified.",
+      "hi": "सही उत्तर: 1 - 1 - 2 - 4। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 78,
+    "shiftQuestionNo": 78,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement — Two Rows",
+    "question": {
+      "en": "Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons. In row 1, A, B, C and D are seated, and all of them are facing south. In row 2, P, Q, R and S are seated, and all of them are facing north. Thus, each person faces another person from the other row. Only two people sit between P and Q. A faces the person sitting to the immediate left of P. R sits to the immediate left of S. D sits to the immediate right of C. Who among the following faces P?",
+      "hi": "आठ व्यक्ति दो समांतर पंक्तियों में बैठे हैं जिनमें से प्रत्येक पंक्ति में 4 व्यक्ति इस प्रकार बैठे हैं कि आसन्न व्यक्तियों के बीच समान दूरी है। पंक्ति 1 में A, B, C और D बैठे हैं, और वे सभी दक्षिण की ओर अभिमुख हैं। पंक्ति 2 में P, Q, R और S बैठे हैं, और वे सभी उत्तर की ओर अभिमुख हैं। इस प्रकार, प्रत्येक व्यक्ति दूसरी पंक्ति के किसी अन्य व्यक्ति की ओर अभिमुख होकर बैठा है। P और Q के बीच केवल दो व्यक्ति बैठे हैं। A, P के ठीक बाएं पड़ोस में बैठे व्यक्ति के अभिमुख है। R, S के ठीक बाएं पड़ोस में बैठा है। D, C के ठीक दाएं पड़ोस में बैठा है। निम्नलिखित में से कौन, P के अभिमुख है?"
+    },
+    "options": {
+      "en": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "hi": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Seating Arrangement — Two Rows • General Intelligence & Reasoning",
+      "en": "Correct answer: B. Answer key verified.",
+      "hi": "सही उत्तर: B। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 79,
+    "shiftQuestionNo": 79,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Environment and Energy — Energy-Efficient Machinery",
+    "question": {
+      "en": "Use of energy-efficient machineries in industrial settings primarily helps _____.",
+      "hi": "औद्योगिक व्यवस्थापन (industrial settings) में ऊर्जा-दक्ष मशीनरी का उपयोग मुख्य रूप से ____________ में सहायता करता है।"
+    },
+    "options": {
+      "en": [
+        "reduce industrial energy requirement and improve products' competitiveness.",
+        "decrease operational efficiency",
+        "increase energy consumption and thereby product cost",
+        "extend the lifespan of outdated equipment"
+      ],
+      "hi": [
+        "ऊर्जा की खपत और उसके परिणामस्वरूप उत्पाद की लागत में वृद्धि करने",
+        "पुराने उपकरणों का जीवनकाल बढ़ाने",
+        "औद्योगिक ऊर्जा की आवश्यकता में कमी और उत्पादों की प्रतिस्पर्धात्मकता में सुधार करने",
+        "प्रचालन दक्षता में कमी करने"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Environment and Energy — Energy-Efficient Machinery • General Awareness",
+      "en": "Correct answer: reduce industrial energy requirement and improve products' competitiveness.. Answer key verified.",
+      "hi": "सही उत्तर: औद्योगिक ऊर्जा की आवश्यकता में कमी और उत्पादों की प्रतिस्पर्धात्मकता में सुधार करने। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 80,
+    "shiftQuestionNo": 80,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Environment — Producers in an Ecosystem",
+    "question": {
+      "en": "What is the term used to describe organisms that produce their own food in an ecosystem?",
+      "hi": "किसी पारिस्थितिकी तंत्र में अपना भोजन स्वयं उत्पादित करने वाले जीवों का वर्णन करने के लिए किस शब्द का प्रयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Herbivores",
+        "Consumers",
+        "Producers",
+        "Decomposers"
+      ],
+      "hi": [
+        "उत्पादक",
+        "अपघटक",
+        "शाकाहारी",
+        "उपभोक्ता"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Environment — Producers in an Ecosystem • General Awareness",
+      "en": "Correct answer: Producers. Answer key verified.",
+      "hi": "सही उत्तर: उत्पादक। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 81,
+    "shiftQuestionNo": 81,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Computer Hardware — CPU, ROM, RAM and PCB",
+    "question": {
+      "en": "Which of the following orders of components is primarily responsible for executing instructions, storing permanent firmware, temporarily storing data during program execution and providing a platform for interconnecting hardware components on a computer motherboard?",
+      "hi": "निम्नलिखित में से घटकों का कौन-सा अनुक्रम, मुख्य रूप से निर्देशों को निष्पादित करने, स्थायी फर्मवेयर को संग्रहीत करने, प्रोग्राम निष्पादन के दौरान अस्थायी रूप से डेटा संग्रहीत करने और कंप्यूटर मदरबोर्ड पर हार्डवेयर घटकों को आपस में जोड़ने के लिए एक मंच प्रदान करने के लिए होता है?"
+    },
+    "options": {
+      "en": [
+        "RAM - ROM - CPU - PCB",
+        "CPU - ROM - RAM - PCB",
+        "CPU - RAM - ROM - PCB",
+        "PCB - ROM - CPU - RAM"
+      ],
+      "hi": [
+        "CPU - RAM - ROM - PCB",
+        "PCB - ROM - CPU - RAM",
+        "RAM - ROM - CPU - PCB",
+        "CPU - ROM - RAM - PCB"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Computer Hardware — CPU, ROM, RAM and PCB • Basic Science & Engineering",
+      "en": "Correct answer: CPU - ROM - RAM - PCB. Answer key verified.",
+      "hi": "सही उत्तर: CPU - ROM - RAM - PCB। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 82,
+    "shiftQuestionNo": 82,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Density and Significant Figures",
+    "question": {
+      "en": "A cube with a mass of 5.74 g occupies a volume of 1.2 cm³. The density (in g/cm³) expressed with the correct number of significant figures is _______.",
+      "hi": "5.74 g द्रव्यमान का एक घन, 1.2 cm³ आयतन घेरता है। सार्थक अंकों की सही संख्या के साथ व्यक्त किया गया घनत्व (g/cm³ में) _______ है।"
+    },
+    "options": {
+      "en": [
+        "4.8",
+        "4.7833",
+        "4.78",
+        "4.783"
+      ],
+      "hi": [
+        "4.78",
+        "4.8",
+        "4.7833",
+        "4.783"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Density and Significant Figures • Basic Science & Engineering",
+      "en": "Correct answer: 4.8. Answer key verified.",
+      "hi": "सही उत्तर: 4.8। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 83,
+    "shiftQuestionNo": 83,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Fractions — Length of a Rod Piece",
+    "question": {
+      "en": "A piece of rod 8/9 metre long is broken into two pieces. If one piece is 1/3 metre long, find the length (in m) of the other piece.",
+      "hi": "8/9 मीटर लंबी छड़ के एक टुकड़े को दो टुकड़ों में तोड़ा जाता है। यदि एक टुकड़ा 1/3 मीटर लंबा है, तो दूसरे टुकड़े की लंबाई (m में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "7/9",
+        "5/9",
+        "2/9",
+        "4/9"
+      ],
+      "hi": [
+        "7/9",
+        "2/9",
+        "4/9",
+        "5/9"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Fractions — Length of a Rod Piece • Mathematics",
+      "en": "Correct answer: 5/9. Answer key verified.",
+      "hi": "सही उत्तर: 5/9। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 84,
+    "shiftQuestionNo": 84,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Trigonometry — Trigonometric Identities",
+    "question": {
+      "en": "Practice replacement question: If p = sec A + tan A and n = sec A − tan A, then what is (p² − n²)/(pn) equal to?",
+      "hi": "अभ्यास हेतु प्रतिस्थापन प्रश्न: यदि p = sec A + tan A और n = sec A − tan A है, तो (p² − n²)/(pn) किसके बराबर है?"
+    },
+    "options": {
+      "en": [
+        "2 sec A tan A",
+        "4 sec A tan A",
+        "4 sin A cos A",
+        "tan A/sec A"
+      ],
+      "hi": [
+        "4 sin A cos A",
+        "tan A/sec A",
+        "2 sec A tan A",
+        "4 sec A tan A"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Practice replacement question: use sec²A − tan²A = 1.",
+      "keyConcept": "Trigonometry — Trigonometric Identities • Mathematics",
+      "en": "Correct answer: 4 sec A tan A. Here pn = sec²A − tan²A = 1 and p² − n² = (p − n)(p + n) = (2 tan A)(2 sec A) = 4 sec A tan A, so (p² − n²)/(pn) = 4 sec A tan A.",
+      "hi": "सही उत्तर: 4 sec A tan A। यहाँ pn = sec²A − tan²A = 1 और p² − n² = (p − n)(p + n) = (2 tan A)(2 sec A) = 4 sec A tan A है, इसलिए (p² − n²)/(pn) = 4 sec A tan A।"
+    },
+    "_replacement": true,
+    "chapter": "Trigonometry"
+  },
+  {
+    "id": 85,
+    "shiftQuestionNo": 85,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations — Symbol Substitution",
+    "question": {
+      "en": "If 'A' stands for '÷', 'B' stands for '×', 'C' stands for '+' and 'D' stands for '−', what will come in place of the question mark (?) in the following equation? 38 C 32 A 4 D 5 B 7 = ?",
+      "hi": "यदि 'A' का अर्थ '÷' है, 'B' का अर्थ '×' है, 'C' का अर्थ '+' है और 'D' का अर्थ '−' है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 38 C 32 A 4 D 5 B 7 = ?"
+    },
+    "options": {
+      "en": [
+        "10",
+        "11",
+        "8",
+        "9"
+      ],
+      "hi": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Mathematical Operations — Symbol Substitution • General Intelligence & Reasoning",
+      "en": "Correct answer: 11. Answer key verified.",
+      "hi": "सही उत्तर: 11। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 86,
+    "shiftQuestionNo": 86,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work — Definition",
+    "question": {
+      "en": "Work done is defined in science as _______.",
+      "hi": "विज्ञान में, किये गये कार्य (Work done) को _______ के रूप में परिभाषित किया जाता है।"
+    },
+    "options": {
+      "en": [
+        "force × distance",
+        "force/distance",
+        "force × displacement",
+        "force/displacement"
+      ],
+      "hi": [
+        "बल × विस्थापन",
+        "बल/दूरी",
+        "बल × दूरी",
+        "बल/विस्थापन"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Work — Definition • Basic Science & Engineering",
+      "en": "Correct answer: force × displacement. Answer key verified.",
+      "hi": "सही उत्तर: बल × विस्थापन। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 87,
+    "shiftQuestionNo": 87,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Mechanical Energy",
+    "question": {
+      "en": "Kinetic energy and potential energy together are called which form of energy?",
+      "hi": "गतिज ऊर्जा और स्थितिज ऊर्जा को संयुक्त रूप से ऊर्जा का कौन-सा रूप कहा जाता है?"
+    },
+    "options": {
+      "en": [
+        "Thermal",
+        "Mechanical",
+        "Nuclear",
+        "Chemical"
+      ],
+      "hi": [
+        "रासायनिक",
+        "ऊष्मीय",
+        "यांत्रिक",
+        "नाभिकीय"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Mechanical Energy • Basic Science & Engineering",
+      "en": "Correct answer: Mechanical. Answer key verified.",
+      "hi": "सही उत्तर: यांत्रिक। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 88,
+    "shiftQuestionNo": 88,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Direction and Distance",
+    "question": {
+      "en": "Ganpat starts from Point A and walks 18 m towards west. He takes a left turn, walks 32 m, takes a left turn, walks 26 m, turns left, walks 61 m and stops at Point B. Meena starts from Point Z, which is 22 m towards the east of Point A. She walks 42 m towards north, takes a right turn, walks 35 m, turns right and walks 13 m and stops at Point Y. What is the shortest distance between Point B and Point Y? (All turns are 90-degree turns only.)",
+      "hi": "गणपत बिंदु A से चलना शुरू करता है और पश्चिम की ओर 18 m चलता है। वह बाएं मुड़ता है, 32 m चलता है, फिर बाएं मुड़ता है, 26 m चलता है, फिर बाएं मुड़ता है, 61 m चलता है और बिंदु B पर रुक जाता है। मीना बिंदु Z से चलना शुरू करती है, जो बिंदु A के पूर्व में 22 m की दूरी पर है। वह उत्तर की ओर 42 m चलती है, दाएं मुड़ती है, 35 m चलती है, दाएं मुड़ती है और 13 m चलती है और बिंदु Y पर रुक जाती है। बिंदु B और बिंदु Y के बीच न्यूनतम दूरी ज्ञात कीजिए। (सभी मोड़ केवल 90-डिग्री के मोड़ हैं।)"
+    },
+    "options": {
+      "en": [
+        "52 m",
+        "57 m",
+        "49 m",
+        "43 m"
+      ],
+      "hi": [
+        "49 m",
+        "57 m",
+        "43 m",
+        "52 m"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Direction and Distance • General Intelligence & Reasoning",
+      "en": "Correct answer: 49 m. Answer key verified.",
+      "hi": "सही उत्तर: 49 m। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 89,
+    "shiftQuestionNo": 89,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average",
+    "question": {
+      "en": "The average of 5 results is 51 and that of the first 4 is 50. The 5th result is _____.",
+      "hi": "5 परिणामों का औसत 51 है और उनमें से पहले 4 परिणामों का औसत 50 है। 5वां परिणाम _____ है।"
+    },
+    "options": {
+      "en": [
+        "55",
+        "51",
+        "50",
+        "54"
+      ],
+      "hi": [
+        "55",
+        "54",
+        "50",
+        "51"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Average • Mathematics",
+      "en": "Correct answer: 55. Answer key verified.",
+      "hi": "सही उत्तर: 55। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Average, Ages and Statistics"
+  },
+  {
+    "id": 90,
+    "shiftQuestionNo": 90,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Resistors in Parallel and Series",
+    "question": {
+      "en": "Four resistors of 4 ohm each are connected in parallel. Four such parallel combinations are then connected in series. The equivalent resistance is ________.",
+      "hi": "4 ओम के चार प्रतिरोधक समांतर क्रम में संयोजित हैं। इसके बाद चार ऐसे समांतर क्रम संयोजनों को श्रेणीक्रम में संयोजित किया जाता है। समतुल्य प्रतिरोध ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1 ohm",
+        "2 ohm",
+        "3 ohm",
+        "4 ohm"
+      ],
+      "hi": [
+        "1 ओम",
+        "3 ओम",
+        "4 ओम",
+        "2 ओम"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Resistors in Parallel and Series • Basic Science & Engineering",
+      "en": "Correct answer: 4 ohm. Answer key verified.",
+      "hi": "सही उत्तर: 4 ओम। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 91,
+    "shiftQuestionNo": 91,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average",
+    "question": {
+      "en": "The average of three numbers is 20. If two numbers are 16 and 24, the third number is:",
+      "hi": "तीन संख्याओं का औसत 20 है। यदि दो संख्याएं 16 और 24 हैं, तो तीसरी संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "22",
+        "19",
+        "21",
+        "20"
+      ],
+      "hi": [
+        "21",
+        "19",
+        "22",
+        "20"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Average • Mathematics",
+      "en": "Correct answer: 20. Answer key verified.",
+      "hi": "सही उत्तर: 20। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Average, Ages and Statistics"
+  },
+  {
+    "id": 92,
+    "shiftQuestionNo": 92,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Data Interpretation — Bar Graph",
+    "question": {
+      "en": "Study the given bar graph and answer the question that follows. The bar graph indicates the number of flats sold by a builder in five different cities in 2020 — Jaipur: 30,000; Delhi: 55,000; Kolkata: 18,000; Bengaluru: 36,000; Mumbai: 22,000. The number of flats sold in Delhi is what percentage more than the number of flats sold in Mumbai?",
+      "hi": "दिए गए बार-ग्राफ का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। ग्राफ में 2020 में पाँच शहरों में बेचे गए फ्लैटों की संख्या दर्शाई गई है — जयपुर: 30,000; दिल्ली: 55,000; कोलकाता: 18,000; बेंगलुरु: 36,000; मुंबई: 22,000। दिल्ली में बेचे गए फ्लैटों की संख्या मुंबई में बेचे गए फ्लैटों की संख्या से कितने प्रतिशत अधिक है?"
+    },
+    "options": {
+      "en": [
+        "120%",
+        "75%",
+        "125%",
+        "150%"
+      ],
+      "hi": [
+        "75%",
+        "120%",
+        "150%",
+        "125%"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Data Interpretation — Bar Graph • General Intelligence & Reasoning",
+      "en": "Correct answer: 150%. Answer key verified.",
+      "hi": "सही उत्तर: 150%। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 93,
+    "shiftQuestionNo": 93,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time and Work",
+    "question": {
+      "en": "6 men or 5 women can complete a job in 7 days. 6 men work for 5 days and leave. The number of women required to complete the remaining work in 5 days is:",
+      "hi": "6 पुरुष या 5 महिलाएं किसी कार्य को 7 दिनों में पूरा कर सकते हैं। 6 पुरुष 5 दिनों तक कार्य करते हैं और उसके बाद कार्य करना छोड़ देते हैं। शेष कार्य को 5 दिनों में पूरा करने के लिए आवश्यक महिलाओं की संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "hi": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Time and Work • Mathematics",
+      "en": "Correct answer: 2. Answer key verified.",
+      "hi": "सही उत्तर: 2। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Time and Work"
+  },
+  {
+    "id": 94,
+    "shiftQuestionNo": 94,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter and Symbol Series — Counting",
+    "question": {
+      "en": "Refer to the following letter and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) ^ T J # * £ B L R Ω Y # E % S U $ K Q & (Right) How many such letters are there, each of which is immediately preceded by a letter and also immediately followed by a symbol?",
+      "hi": "निम्नलिखित अक्षर और प्रतीक श्रृंखला का संदर्भ लें और उसके बाद आने वाले प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी है। (बाएं) ^ T J # * £ B L R Ω Y # E % S U $ K Q & (दाएं) ऐसे कितने अक्षर हैं, जिनमें से प्रत्येक के ठीक पहले एक अक्षर है और ठीक बाद में एक प्रतीक भी है?"
+    },
+    "options": {
+      "en": [
+        "Three",
+        "One",
+        "Four",
+        "Two"
+      ],
+      "hi": [
+        "दो",
+        "चार",
+        "तीन",
+        "एक"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter and Symbol Series — Counting • General Intelligence & Reasoning",
+      "en": "Correct answer: Four. Answer key verified.",
+      "hi": "सही उत्तर: चार। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 95,
+    "shiftQuestionNo": 95,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Discount",
+    "question": {
+      "en": "A dozen pairs of jeans quoted at ₹3,520 are available at a discount of 35%. How many pairs of jeans can be bought for ₹572?",
+      "hi": "₹3,520 मूल्य की एक दर्जन जोड़ी जींस 35% की छूट पर उपलब्ध हैं। ₹572 में कितनी जोड़ी जींस खरीदी जा सकती है?"
+    },
+    "options": {
+      "en": [
+        "1",
+        "3",
+        "5",
+        "2"
+      ],
+      "hi": [
+        "1",
+        "5",
+        "3",
+        "2"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Discount • Mathematics",
+      "en": "Correct answer: 3. Answer key verified.",
+      "hi": "सही उत्तर: 3। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 96,
+    "shiftQuestionNo": 96,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electric Power — Relations",
+    "question": {
+      "en": "Which of the following relations is NOT correct?",
+      "hi": "निम्नलिखित में से कौन-सा संबंध सही नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Electric Power = (Voltage)² / Resistance",
+        "Electric Power = Voltage / Current",
+        "Electric Power = Voltage × Current",
+        "Electric Power = (Current)² × Resistance"
+      ],
+      "hi": [
+        "विद्युत शक्ति = वोल्टता × धारा",
+        "विद्युत शक्ति = वोल्टता / धारा",
+        "विद्युत शक्ति = (धारा)² × प्रतिरोध",
+        "विद्युत शक्ति = (वोल्टता)² / प्रतिरोध"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Electric Power — Relations • Basic Science & Engineering",
+      "en": "Correct answer: Electric Power = Voltage / Current. Answer key verified.",
+      "hi": "सही उत्तर: विद्युत शक्ति = वोल्टता / धारा। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 97,
+    "shiftQuestionNo": 97,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Parallel Resistors — Equivalent Resistance",
+    "question": {
+      "en": "What is the total circuit resistance if it contains resistors 10 Ω, 20 Ω and 60 Ω, connected in parallel?",
+      "hi": "यदि किसी परिपथ में 10 Ω, 20 Ω और 60 Ω के प्रतिरोधक समांतरक्रम में संयोजित हैं, तो परिपथ का कुल प्रतिरोध ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "60 Ω",
+        "90 Ω",
+        "20 Ω",
+        "6 Ω"
+      ],
+      "hi": [
+        "90 Ω",
+        "20 Ω",
+        "60 Ω",
+        "6 Ω"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Parallel Resistors — Equivalent Resistance • Basic Science & Engineering",
+      "en": "Correct answer: 6 Ω. Answer key verified.",
+      "hi": "सही उत्तर: 6 Ω। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 98,
+    "shiftQuestionNo": 98,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter and Symbol Series — Counting",
+    "question": {
+      "en": "Refer to the following letter and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) L R Ω Y A $ K ^ T J # Q & # E % S U * £ B (Right) How many such symbols are there, each of which is immediately preceded by a vowel and also immediately followed by a letter?",
+      "hi": "निम्नलिखित अक्षर और प्रतीक श्रृंखला का संदर्भ लें और उसके बाद आने वाले प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी है। (बाएं) L R Ω Y A $ K ^ T J # Q & # E % S U * £ B (दाएं) ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक स्वर है और ठीक बाद में एक अक्षर भी है?"
+    },
+    "options": {
+      "en": [
+        "Four",
+        "One",
+        "Two",
+        "Three"
+      ],
+      "hi": [
+        "दो",
+        "एक",
+        "तीन",
+        "चार"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Letter and Symbol Series — Counting • General Intelligence & Reasoning",
+      "en": "Correct answer: Two. Answer key verified.",
+      "hi": "सही उत्तर: दो। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 99,
+    "shiftQuestionNo": 99,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage — Wages",
+    "question": {
+      "en": "Two plumbers, X and Y, are paid a total of ₹770 per day by their employer. If X is paid 140% of the sum paid to Y, then how much is Y paid (in ₹, rounded off to two decimal places) per day?",
+      "hi": "दो प्लंबर, X और Y को उनके नियोक्ता द्वारा प्रतिदिन कुल ₹770 का भुगतान किया जाता है। यदि X को Y को भुगतान की गई राशि का 140% भुगतान किया जाता है, तो Y को प्रतिदिन कितना भुगतान (₹ में, दशमलव के दो स्थानों तक पूर्णांकित) किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "320.83",
+        "220.83",
+        "270.83",
+        "370.83"
+      ],
+      "hi": [
+        "370.83",
+        "320.83",
+        "270.83",
+        "220.83"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Percentage — Wages • Mathematics",
+      "en": "Correct answer: 320.83. Answer key verified.",
+      "hi": "सही उत्तर: 320.83। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 100,
+    "shiftQuestionNo": 100,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Environment — Tundra Ecosystem",
+    "question": {
+      "en": "Which of the following ecosystems has very low temperatures and frozen soil?",
+      "hi": "निम्नलिखित में से किस पारिस्थितिक तंत्र में तापमान बहुत कम और हिमीभूत मृदा पायी जाती है?"
+    },
+    "options": {
+      "en": [
+        "Grassland",
+        "Tropical rainforest",
+        "Desert",
+        "Tundra"
+      ],
+      "hi": [
+        "मरुस्थल",
+        "टुंड्रा",
+        "उष्णकटिबंधीय वर्षावन",
+        "चरागाह"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Answer key verified.",
+      "keyConcept": "Environment — Tundra Ecosystem • General Awareness",
+      "en": "Correct answer: Tundra. Answer key verified.",
+      "hi": "सही उत्तर: टुंड्रा। उत्तर कुंजी द्वारा सत्यापित।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  }
+]
