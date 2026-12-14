@@ -5,6 +5,7 @@
 
 import { mergeTopicStats } from './topicPerformance.js';
 import { mergeSpeedProfiles } from './speedAnalytics.js';
+import { mergeChapterMastery } from './chapterMastery.js';
 
 export function mergeMistakes(localList = [], cloudList = []) {
   const localArr = Array.isArray(localList) ? localList : [];
@@ -76,6 +77,7 @@ export function mergeStreakState(localRaw = {}, cloudRaw = {}) {
     speedProfiles: mergeSpeedProfiles(loc.speedProfiles || {}, cld.speedProfiles || {}),
     readingProgress: mergeReadingProgressMaps(loc.readingProgress || {}, cld.readingProgress || {}),
     importantPoints: mergeReadingProgressMaps(loc.importantPoints || {}, cld.importantPoints || {}),
+    chapterMastery2024: mergeChapterMastery(loc.chapterMastery2024, cld.chapterMastery2024),
   };
 }
 

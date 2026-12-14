@@ -8,8 +8,10 @@
  * Tier 3: everything else is Pass Pro (decided in App.jsx getTestAccess).
  *
  * Group D (both 2025 CEN 09/2025 and 2024 CEN 08/2024 cycles) is decided
- * ONLY by the exact numeric groupDShiftNo + category:
- *  - chapter-wise sets are always Pass Pro (they carry no groupDShiftNo);
+ * ONLY by the exact numeric groupDShiftNo / chapterPartNo + category:
+ *  - Group D 2024 chapter Part 1 (chapterPartNo === 1) is guest-free;
+ *    chapter Parts 2+ and Continue Practice smart sets are Pass Pro;
+ *  - other chapter-wise sets are always Pass Pro;
  *  - id substring checks like includes('shift1') must never be used here —
  *    'rrb-groupd-2024-shift10'..'shift19'/'shift100'/'shift101' all contain
  *    'shift1' and would silently become guest-free.
@@ -31,9 +33,12 @@ export function isGuestDemoTest(test) {
   if (test.accessTier === 'free') return true;
   if (test.accessTier === 'pass' || test.accessTier === 'login') return false;
   if (isGroupDTest(test)) {
-    // Exact shift number only; chapter-wise sets are Pass Pro even if a
-    // future id/title happens to contain a Shift-1-looking pattern.
-    if (test.category === 'chapter-wise') return false;
+    // Exact numbers only; chapter-wise sets are Pass Pro even if a future
+    // id/title happens to contain a Shift-1-looking pattern — except Group
+    // D 2024 Chapter Mastery Part 1, guest-free by exact chapterPartNo.
+    if (test.category === 'chapter-wise') {
+      return test.examYear === 'groupd-2024' && test.chapterPartNo === 1 && !test.isContinuePractice;
+    }
     return test.groupDShiftNo === 1;
   }
   if (test.isFreeDemo) return true;

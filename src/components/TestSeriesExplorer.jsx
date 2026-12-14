@@ -41,6 +41,7 @@ import {
 } from '../utils/testSeriesHierarchy';
 
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
+const ChapterMasteryPanel = lazyWithRetry(() => import('./ChapterMasteryPanel'), lazy);
 
 const dedupeItems = (items) => {
   const seen = new Set();
@@ -283,6 +284,7 @@ export default function TestSeriesExplorer({
       return {
         key,
         count,
+        chapterCount: new Set(subItems.map((i) => i.test?.chapterSlug).filter(Boolean)).size,
         freeCount: freeCountOf(subItems),
         progress: bucketProgress(subItems),
         ...(SECTION_LABELS[key] || { label: key, short: key }),
@@ -682,16 +684,20 @@ export default function TestSeriesExplorer({
     }
 
     if (allowed.includes('chapter') && chapterItems.length > 0) {
+      const chapterSlugs = new Set(chapterItems.map((i) => i.test?.chapterSlug).filter(Boolean));
+      const isChapterMastery = chapterSlugs.size > 0;
       tiles.push({
         icon: TYPE_TILE_META.chapter.icon,
         tint: TYPE_TILE_META.chapter.tint,
-        title: 'Chapter-wise Sets',
-        desc: tileDesc({
-          count: chapterItems.length,
-          countLabel: 'chapter-wise sets',
-          freeCount: freeCountOf(chapterItems),
-          detail: selectedStage?.isTradeStage ? 'Chapter-wise sets inside your own trade only' : 'Chapter-wise practice from every shift',
-        }),
+        title: isChapterMastery ? 'Chapter Mastery' : 'Chapter-wise Sets',
+        desc: isChapterMastery
+          ? `${chapterSlugs.size} chapters • ${chapterItems.length} part tests + Continue Practice • Part 1 of each chapter free`
+          : tileDesc({
+              count: chapterItems.length,
+              countLabel: 'chapter-wise sets',
+              freeCount: freeCountOf(chapterItems),
+              detail: selectedStage?.isTradeStage ? 'Chapter-wise sets inside your own trade only' : 'Chapter-wise practice from every shift',
+            }),
         progress: bucketProgress(chapterItems),
         onClick: () => updateSel({
           modeKey: 'chapter',
@@ -736,11 +742,13 @@ export default function TestSeriesExplorer({
           icon: (SUBJECT_TILE_META[sec.key] || SUBJECT_TILE_META.general).icon,
           tint: (SUBJECT_TILE_META[sec.key] || SUBJECT_TILE_META.general).tint,
           title: sec.label,
-          desc: tileDesc({
-            count: sec.count,
-            countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
-            freeCount: sec.freeCount,
-          }),
+          desc: currentSel.modeKey === 'chapter' && sec.chapterCount > 0
+            ? `${sec.chapterCount} chapters • ${sec.count} part tests + Continue Practice`
+            : tileDesc({
+                count: sec.count,
+                countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
+                freeCount: sec.freeCount,
+              }),
           progress: sec.progress,
           onClick: () => updateSel({ sectionKey: sec.key }),
         })),
@@ -754,11 +762,13 @@ export default function TestSeriesExplorer({
             icon: SUBJECT_TILE_META.all.icon,
             tint: SUBJECT_TILE_META.all.tint,
             title: currentSel.modeKey === 'chapter' ? 'All Chapter-wise Subjects' : 'All Sectional Subjects',
-            desc: tileDesc({
-              count: subjectFilterItems.length,
-              countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
-              freeCount: freeCountOf(subjectFilterItems),
-            }),
+            desc: currentSel.modeKey === 'chapter' && subjectFilterItems.some((i) => i.test?.chapterSlug)
+              ? `${new Set(subjectFilterItems.map((i) => i.test?.chapterSlug).filter(Boolean)).size} chapters • ${subjectFilterItems.length} part tests + Continue Practice`
+              : tileDesc({
+                  count: subjectFilterItems.length,
+                  countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
+                  freeCount: freeCountOf(subjectFilterItems),
+                }),
             progress: bucketProgress(subjectFilterItems),
             onClick: () => updateSel({ sectionKey: 'all' }),
           },
@@ -1045,6 +1055,30 @@ export default function TestSeriesExplorer({
                       onOpenNcertNotes={onOpenNcertNotes}
                       onOpenPassPro={onOpenPassPro}
                       lang={lang}
+                    />
+                  </Suspense>
+                ) : currentSel.modeKey === 'chapter' && baseContentItems.some((i) => i.test?.chapterSlug) ? (
+                  <Suspense
+                    fallback={
+                      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-8 text-center text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                        Loading Chapter Mastery…
+                      </div>
+                    }
+                  >
+                    <ChapterMasteryPanel
+                      partTests={baseContentItems.map((i) => i.test)}
+                      getTestAccess={getTestAccess}
+                      isGuestDemoTest={isGuestDemoTest}
+                      savedSessions={savedSessions}
+                      attemptSummaries={attemptSummaries}
+                      participantsCounts={participantsCounts}
+                      loadingTestId={loadingTestId}
+                      onStartMock={onStartMock}
+                      onResumeTest={onResumeTest}
+                      onDiscardSavedSession={onDiscardSavedSession}
+                      onViewAttemptResult={onViewAttemptResult}
+                      onOpenPassPro={onOpenPassPro}
+                      isPaidPro={isPaidPro}
                     />
                   </Suspense>
                 ) : (

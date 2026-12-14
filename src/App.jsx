@@ -1495,6 +1495,19 @@ export default function App() {
     }
     trackEvent('submit_mock_test', { test_id: test.id, raw_score: rawScore, accuracy });
 
+    // Chapter Mastery (Group D 2024): record per-question latest status for
+    // Continue Practice smart sets and Part Tests, then cloud-sync via the
+    // existing study-state push (guests keep localStorage progress).
+    if (test.examYear === 'groupd-2024' && test.category === 'chapter-wise' && test.chapterSlug) {
+      import('./utils/chapterMastery')
+        .then((m) => {
+          const next = m.recordChapterAttempt(m.loadChapterMastery(), test.chapterSlug, test.questions, answers);
+          m.saveChapterMastery(next);
+          notifyStudyStateChanged();
+        })
+        .catch(() => {});
+    }
+
     // Record per-topic accuracy for Smart Weak-Topic Radar & Cloud Sync
     import('./utils/topicPerformance')
       .then((m) => m.recordMockTopicStats(test.questions, answers))

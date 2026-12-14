@@ -20,12 +20,16 @@
  * Only tests whose question file actually exists are emitted, so catalog
  * counts stay honest at every stage (empty array until data lands).
  * Every shift also emits its 4 subject sectionals (Science 25 / Maths 25 /
- * Reasoning 30 / GA 20, sliced from that shift's own file), so the full
- * catalog is 101 full + 404 sectional + chapter-wise sets.
- * Access (enforced in src/utils/testAccess.js by exact groupDShiftNo):
- *   Set 1 full + its 4 sectionals = guest-free, Sets 2-3 full + their
- *   8 sectionals = login-free, Sets 4-101 (full + sectionals) + all
- *   chapter-wise sets = Pass Pro.
+ * Reasoning 30 / GA 20, sliced from that shift's own file). Each chapter
+ * pool emits fixed 50-question Part Tests (last part smaller) sliced from
+ * the chapter JSON — no question duplication — so the full catalog is
+ * 101 full + 404 sectional + 34 chapters (218 part tests + Continue
+ * Practice smart sets generated client-side, see utils/chapterMastery.js).
+ * Access (enforced in src/utils/testAccess.js by exact groupDShiftNo /
+ * chapterPartNo):
+ *   Set 1 full + its 4 sectionals + every chapter's Part 1 = guest-free,
+ *   Sets 2-3 full + their 8 sectionals = login-free, Sets 4-101 (full +
+ *   sectionals) + chapter Parts 2+ + Continue Practice = Pass Pro.
  * No accessTier field is emitted (it would kill the login-free tier).
  */
 import fs from 'node:fs';
@@ -163,13 +167,14 @@ function chapterEntries() {
     for (const item of list) manifest[item.file] = item;
   }
   const files = fs.readdirSync(CHAPTER_DIR).filter((f) => f.endsWith('.json') && f !== 'manifest.json').sort();
-  return files.map((file) => {
+  const partTests = [];
+  for (const file of files) {
     const slug = file.replace(/\.json$/, '');
-    const id = `rrb-groupd-2024-chapter-${slug}`;
-    // Chapter sets are Pass Pro; an id containing an exact Shift-1 pattern
-    // risks being treated as a free demo by legacy substring checks.
-    if (/(^|-)s1(-|$)/.test(id) || /shift1(?!\d)/.test(id)) {
-      throw new Error(`${file}: chapter id "${id}" contains a Shift-1 pattern; rename the file`);
+    const chapterId = `rrb-groupd-2024-chapter-${slug}`;
+    // Chapter Part 1 is guest-free by exact chapterPartNo; an id containing
+    // an exact Shift-1 pattern risks legacy substring checks elsewhere.
+    if (/(^|-)s1(-|$)/.test(chapterId) || /shift1(?!\d)/.test(chapterId)) {
+      throw new Error(`${file}: chapter id "${chapterId}" contains a Shift-1 pattern; rename the file`);
     }
     const questions = readQuestions(path.join(CHAPTER_DIR, file));
     if (questions.length === 0) throw new Error(`${file}: chapter file has 0 questions`);
@@ -184,29 +189,43 @@ function chapterEntries() {
     }
     const chapter = meta.chapter || questions.find((q) => q.chapter)?.chapter
       || slug.replace(/^(science|maths|reasoning|ga)-/, '').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const chapterHi = meta.chapterHi || chapter;
     const count = questions.length;
-    return {
-      id,
-      examYear: 'groupd-2024', examCycle: '2024', cen: 'CEN 08/2024',
-      stage: 'Level-1', category: 'chapter-wise',
-      // No groupDShiftNo: chapter-wise sets are Pass Pro (see testAccess.js).
-      title: `RRB Group D 2024: ${chapter} Chapter-wise Set`,
-      titleHi: `आरआरबी ग्रुप डी 2024: ${meta.chapterHi || chapter} अध्याय-वार सेट`,
-      subTitle: `${count} Questions • All Shifts • ${section} • Bilingual with solutions`,
-      exam: 'RRB Group D 2024 Level-1',
-      badge: `Chapter-wise • ${chapter} (PRO)`, badgeColor: 'blue',
-      isFreeDemo: false,
-      shiftName: 'All Shifts',
-      chapter,
-      durationMinutes: Math.max(5, Math.ceil(count * 0.9)),
-      totalQuestions: count, maxMarks: count,
-      positiveMarks: 1.0, negativeMarks: 0.33,
-      sections: [section],
-      sectionDistribution: { [section]: count },
-      sectionSummary: `Chapter-wise practice from all shifts (${count} Questions)`,
-      questionSource: { file: `./groupd/chapters2024/${file}`, reindex: true },
-    };
-  });
+    const partCount = Math.ceil(count / 50);
+    for (let part = 1; part <= partCount; part += 1) {
+      const start = (part - 1) * 50;
+      const partQuestions = Math.min(50, count - start);
+      partTests.push({
+        id: `${chapterId}-part${part}`,
+        examYear: 'groupd-2024', examCycle: '2024', cen: 'CEN 08/2024',
+        stage: 'Level-1', category: 'chapter-wise',
+        // No groupDShiftNo: chapter access is by exact chapterPartNo
+        // (Part 1 guest-free, Parts 2+ Pass Pro; see testAccess.js).
+        chapterSlug: slug,
+        chapterPartNo: part,
+        chapterPartCount: partCount,
+        chapterTotalQuestions: count,
+        title: `RRB Group D 2024: ${chapter} — Part ${part} of ${partCount}`,
+        titleHi: `आरआरबी ग्रुप डी 2024: ${chapterHi} — भाग ${part}/${partCount}`,
+        subTitle: `${partQuestions} Qs • ${Math.max(5, Math.round(partQuestions * 0.9))} Mins • ${section} • Chapter pool ${count} Qs • Bilingual with solutions`,
+        exam: 'RRB Group D 2024 Level-1',
+        badge: part === 1 ? `Chapter Part 1/${partCount} • ${chapter} (FREE)` : `Chapter Part ${part}/${partCount} • ${chapter} (PRO)`,
+        badgeColor: part === 1 ? 'emerald' : 'blue',
+        isFreeDemo: part === 1,
+        shiftName: 'All Shifts',
+        chapter,
+        chapterHi,
+        durationMinutes: Math.max(5, Math.round(partQuestions * 0.9)),
+        totalQuestions: partQuestions, maxMarks: partQuestions,
+        positiveMarks: 1.0, negativeMarks: 0.33,
+        sections: [section],
+        sectionDistribution: { [section]: partQuestions },
+        sectionSummary: `Chapter-wise Part ${part} of ${partCount} (${partQuestions} of ${count} chapter questions)`,
+        questionSource: { file: `./groupd/chapters2024/${file}`, slice: [start, start + partQuestions], reindex: true },
+      });
+    }
+  }
+  return partTests;
 }
 
 const entries = [];
@@ -231,6 +250,7 @@ for (const set of sets) {
 }
 const chapters = chapterEntries();
 entries.push(...chapters);
+const chapterCount = new Set(chapters.map((c) => c.chapterSlug)).size;
 
 const ids = new Set();
 for (const e of entries) {
@@ -242,13 +262,14 @@ const fullCount = entries.filter((e) => e.category === 'full-mock').length;
 const sectionalCount = entries.filter((e) => e.category === 'sectional').length;
 const header = `// GENERATED by scripts/generateGroupD2024Metadata.mjs — do not edit by hand.
 // RRB Group D 2024 (CEN 08/2024, held 27 Nov 2025 - 10 Feb 2026):
-// ${fullCount} full shifts + ${sectionalCount} sectionals (4 per shift) + ${chapters.length} chapter-wise sets.
+// ${fullCount} full shifts + ${sectionalCount} sectionals (4 per shift) + ${chapterCount} chapters (${chapters.length} part tests of 50 Qs + Continue Practice).
 // Only tests whose question JSON exists on disk are emitted, so counts stay
 // honest. After dropping data files in, re-run:
 //   node scripts/generateGroupD2024Metadata.mjs
-// Access: Set 1 full + sectionals guest-free, Sets 2-3 full + sectionals
-// login-free, Sets 4-101 full + sectionals + chapters
-// Pass Pro (exact groupDShiftNo in src/utils/testAccess.js; no accessTier).
+// Access: Set 1 full + sectionals + every chapter Part 1 guest-free,
+// Sets 2-3 full + sectionals login-free, Sets 4-101 + chapter Parts 2+
+// + Continue Practice Pass Pro (exact groupDShiftNo / chapterPartNo in
+// src/utils/testAccess.js; no accessTier).
 `;
 fs.writeFileSync(OUT_FILE, `${header}export const GROUP_D_2024_TESTS = ${JSON.stringify(entries, null, 2)};\n`);
 
@@ -266,5 +287,5 @@ if (PATCH_COUNTS) {
   console.log(`Homepage seed counts patched (delta ${delta >= 0 ? '+' : ''}${delta}).`);
 }
 
-console.log(`GROUP_D_2024_TESTS: ${entries.length} tests (${fullCount} full + ${sectionalCount} sectional + ${chapters.length} chapter-wise) -> ${path.relative(ROOT, OUT_FILE)}`);
+console.log(`GROUP_D_2024_TESTS: ${entries.length} tests (${fullCount} full + ${sectionalCount} sectional + ${chapterCount} chapters/${chapters.length} part tests) -> ${path.relative(ROOT, OUT_FILE)}`);
 if (missing.length) console.log(`Shift files not present yet (${missing.length}): ${missing.join(', ')}`);
