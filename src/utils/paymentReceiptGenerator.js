@@ -216,7 +216,7 @@ export function downloadPaymentReceiptPng(opts) {
 
   ctx.fillStyle = '#CBD5E1';
   ctx.font = '19px system-ui, sans-serif';
-  ctx.fillText('Includes All 2,410+ Mock Tests, 26 NCERT SVG Labs & PDF Exports.', 316, 1038);
+  ctx.fillText('Includes All 2,640+ Mock Tests, 26 NCERT SVG Labs & PDF Exports.', 316, 1038);
   ctx.fillText(`Support: support@railwayprep.com  |  Portal: ${d.websiteUrl}`, 316, 1076);
 
   ctx.fillStyle = '#5EEAD4';

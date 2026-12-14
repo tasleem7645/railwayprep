@@ -89,9 +89,15 @@ export const EXAM_HIERARCHY = [
   },
   {
     key: 'ntpc-ug',
-    label: 'RRB NTPC UG 12th Level (CEN 06/2024)',
+    label: 'RRB NTPC UG 12th Level (CEN 07/2025 & CEN 06/2024)',
     shortLabel: 'RRB NTPC UG',
     years: [
+      {
+        key: 'ntpc-ug-2025',
+        label: '2025 CBT-1 (CEN 07/2025) • Held in May–Jun 2026 (32 Shifts)',
+        shortLabel: '2025 (CEN 07/25)',
+        filter: (t) => t.examYear === 'ntpc-ug-2025' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
       {
         key: 'ntpc-ug-2024',
         label: '2024 CBT-1 (CEN 06/2024) • Held in Aug–Sep 2025 (57 Shifts)',

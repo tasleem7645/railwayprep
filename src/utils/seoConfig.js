@@ -908,7 +908,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 2,410+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 2,640+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway',
     changefreq: 'daily',
@@ -918,9 +918,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Mock Tests (2,410+ Free): ALP, NTPC & Group D',
+    title: 'Railway CBT Mock Tests (2,640+ Free): ALP, NTPC & Group D',
     description:
-      'Attempt 2,410+ bilingual TCS iON pattern mock tests, shift papers, subject sectionals & 15 ITI Trades for RRB ALP, NTPC, Group D & Technician. Shift-1 free.',
+      'Attempt 2,640+ bilingual TCS iON pattern mock tests, shift papers, subject sectionals & 15 ITI Trades for RRB ALP, NTPC, Group D & Technician. Shift-1 free.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -1316,7 +1316,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — ₹49/Year Unlimited Mocks',
     description:
-      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 2,410+ CBT mock tests, 21,483+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
+      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 2,640+ CBT mock tests, 21,483+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series pass 49',
     changefreq: 'weekly',
     priority: '0.9',

@@ -8,6 +8,7 @@ export const TEST_CYCLE_META = {
   'ntpc-grad-2024': { cen: 'CEN 05/2024', heldIn: 'Jun 2025' },
   'ntpc-grad-2025': { cen: 'CEN 06/2025', heldIn: 'Mar 2026' },
   'ntpc-ug-2024': { cen: 'CEN 06/2024', heldIn: 'Aug–Sep 2025' },
+  'ntpc-ug-2025': { cen: 'CEN 07/2025', heldIn: 'May–Jun 2026' },
   'alp-2024-cbt1': { cen: 'CEN 01/2024', heldIn: 'Nov 2024' },
   'alp-2024-cbt2': { cen: 'CEN 01/2024', heldIn: 'May 2025' },
   'alp-2024-cbt2-part-b': { cen: 'CEN 01/2024', heldIn: 'May 2025' },
