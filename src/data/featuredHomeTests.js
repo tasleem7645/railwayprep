@@ -2,7 +2,7 @@
 // Full 1,077-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 1272,
+  total: 1565,
   '2026': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -13,13 +13,13 @@ export const HOME_CATALOG_COUNTS = {
   'cbt2-part-b': 77,
 };
 
-// Real per-exam counts from the full catalog (RAILWAY_TESTS in mockTestData.js):
-// NTPC = grad 2025 (144) + grad 2024 (282) + UG 2025 (368); ALP = inline (86)
-// + CBT-2 Part B trades (30); Group D = 52; Technician = 115. RPF/JE have no
-// dedicated mock track yet (PYQ practice sets only), so no count is claimed.
+// Real per-exam counts recounted from the full catalog (loadFullRailwayTests
+// sources) on 2026-12-14 after adding ALP 2024 CBT-1 (104 tests):
+// total 1565; ALP 459 (incl. CBT-1 2024: 15 full + 60 sectional + 29 chapter).
+// Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 794,
-  alp: 311,
+  alp: 459,
   groupd: 52,
   technician: 115,
 };
