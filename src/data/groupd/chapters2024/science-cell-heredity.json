@@ -1,0 +1,5909 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 10,
+  "setNo": 1,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Through which method of cell division are the diploid chromosomes divided into haploid gametes?",
+   "hi": "कोशिका विभाजन की किस विधि द्वारा द्विगुणित गुणसूत्रों को अगुणित युग्मकों में विभाजित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Binary Fission",
+    "Meiosis",
+    "Amitosis",
+    "Mitosis"
+   ],
+   "hi": [
+    "द्वि-खंडन (Binary Fission)",
+    "अर्धसूत्री विभाजन (Meiosis)",
+    "असूत्रीविभाजन (Amitosis)",
+    "सूत्रीविभाजन (Mitosis)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall reduction division",
+   "keyConcept": "Meiosis halves chromosome number",
+   "en": "Meiosis is the reduction division that converts diploid germ cells into haploid gametes, halving the chromosome number.",
+   "hi": "अर्धसूत्री विभाजन वह न्यूनकारी विभाजन है जो द्विगुणित जनन कोशिकाओं को अगुणित युग्मकों में बदलकर गुणसूत्र संख्या आधी करता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 3,
+  "setNo": 2,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The splitting of a unicellular organism into two equal daughter cells containing identical genetic material is termed as which of the following?",
+   "hi": "एककोशिकीय जीव का समान आनुवंशिक सामग्री वाले दो बराबर संतति कोशिकाओं में विभाजन को निम्नलिखित में से क्या कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "Binary fission",
+    "Budding",
+    "Spore formation",
+    "Conjugation"
+   ],
+   "hi": [
+    "बाइनरी विखंडन",
+    "मुकुलन",
+    "बीजाणु निर्माण",
+    "संयुग्मन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Identify division into two equal cells",
+   "keyConcept": "Binary fission",
+   "en": "In binary fission a unicellular organism splits into two equal daughter cells with identical genetic material.",
+   "hi": "द्विखंडन में एककोशिकीय जीव समान आनुवंशिक सामग्री वाली दो बराबर संतति कोशिकाओं में बँटता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 6,
+  "setNo": 2,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which one of the following correctly represents Mendel's conclusion about inheritance?",
+   "hi": "निम्नलिखित में से कौन-सा, वंशागति के संबंध में मेन्डल के निष्कर्ष को सही रूप से दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Each trait is controlled by two factors.",
+    "Each traits is controlled by one factor.",
+    "Each trait is controlled by one chromosome.",
+    "Each trait is controlled by three genes."
+   ],
+   "hi": [
+    "प्रत्येक विशेषक दो कारकों द्वारा नियंत्रित होते है।",
+    "प्रत्येक विशेषक एक कारक द्वारा नियंत्रित होते है।",
+    "प्रत्येक विशेषक एक गुणसूत्र द्वारा नियंत्रित होते है।",
+    "प्रत्येक विशेषक तीन जीनों द्वारा नियंत्रित होते है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Mendel's factor concept",
+   "keyConcept": "Each trait controlled by a pair of factors (alleles)",
+   "en": "Mendel concluded each trait is controlled by two factors, one inherited from each parent.",
+   "hi": "मेंडल ने निष्कर्ष निकाला कि प्रत्येक लक्षण दो कारकों द्वारा नियंत्रित होता है, एक प्रत्येक जनक से मिलता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 2,
+  "setNo": 3,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles have enough surface area for ATP-generating chemical reactions?",
+   "hi": "निम्नलिखित में से किस कोशिका अंगक में ATP-जनरेटिंग रासायनिक अभिक्रियाओं हेतु पर्याप्त पृष्ठीय क्षेत्रफल होता है?"
+  },
+  "options": {
+   "en": [
+    "Vacuoles",
+    "Mitochondria",
+    "Lysosomes",
+    "Cell wall"
+   ],
+   "hi": [
+    "रसधानी (Vacuoles)",
+    "सूत्रकणिका (Mitochondria)",
+    "लयनकाय (Lysosomes)",
+    "कोशिका भित्ति (Cell wall)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall ATP-producing organelle",
+   "keyConcept": "Mitochondria: folded inner membrane, large surface area",
+   "en": "Mitochondria have a highly folded inner membrane giving large surface area for ATP-generating reactions.",
+   "hi": "माइटोकॉन्ड्रिया की अत्यधिक वलित आंतरिक झिल्ली ATP बनाने वाली अभिक्रियाओं के लिए बड़ा पृष्ठ क्षेत्रफल देती है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 20,
+  "setNo": 3,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Mitochondria are special because they have their own DNA and ribosomes. What can they do on this basis?",
+   "hi": "माइटोकॉन्ड्रिया इसलिए विशेष हैं क्योंकि उनमें स्वयं का DNA और राइबोसोम पाए जाते हैं। इस आधार पर उसके क्या कार्य हैं?"
+  },
+  "options": {
+   "en": [
+    "Digest materials like lysosomes do",
+    "Make some of their own proteins",
+    "Make food using sunlight like plants do",
+    "Move around the cell on their own"
+   ],
+   "hi": [
+    "लाइसोसोम की तरह सामग्रियों का पाचन करना",
+    "अपने स्वयं के कुछ प्रोटीन बनाना",
+    "पौधों के समान सूर्य के प्रकाश का उपयोग करके भोजन बनाना",
+    "कोशिका में स्वयं विचरण करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use own DNA and ribosomes",
+   "keyConcept": "Mitochondria make some own proteins",
+   "en": "With their own DNA and ribosomes, mitochondria can synthesise some of their own proteins.",
+   "hi": "अपने DNA और राइबोसोम से माइटोकॉन्ड्रिया अपने कुछ प्रोटीन स्वयं बना सकते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 24,
+  "setNo": 3,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Why can tiny molecules like oxygen easily pass through the cell membrane, but not the big ones like starch or proteins?",
+   "hi": "ऑक्सीजन जैसे सूक्ष्म अणु, कोशिका झिल्ली से आसानी से क्यों गुजर सकते हैं, लेकिन स्टार्च या प्रोटीन जैसे बड़े अणु नहीं गुजर सकते?"
+  },
+  "options": {
+   "en": [
+    "The cell membrane is completely solid.",
+    "Small molecules have special energy to push through.",
+    "Big molecules have to break down for entry.",
+    "The cell membrane is permeable to selective substances."
+   ],
+   "hi": [
+    "कोशिका झिल्ली पूरी तरह से ठोस होती है।",
+    "छोटे अणुओं में आगे बढ़नेके लिए विशेष ऊर्जा होती है।",
+    "प्रवेश के लिए बड़े अणुओं को टूटना पड़ता है।",
+    "कोशिका झिल्ली, चयनात्मक पदार्थों के लिए पारगम्य होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Selective permeability of membrane",
+   "keyConcept": "Cell membrane is selectively permeable",
+   "en": "The cell membrane is selectively permeable, letting small molecules like oxygen pass but blocking large ones like starch.",
+   "hi": "कोशिका झिल्ली चयनात्मक पारगम्य होती है, ऑक्सीजन जैसे छोटे अणुओं को जाने देती है परंतु स्टार्च जैसे बड़े अणुओं को रोकती है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 3,
+  "setNo": 4,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The process of swelling or shrinking in plant cells, leading to changes in shape and movement, is directly caused by which factor?",
+   "hi": "पौधों की कोशिकाओं में सूजन या सिकुड़न की प्रक्रिया, जिसके कारण आकार और गति में परिवर्तन होता है, सीधे तौर पर किस कारक के कारण होती है?"
+  },
+  "options": {
+   "en": [
+    "The stiffening of their cell walls.",
+    "The alteration of their internal water content.",
+    "The formation of new protein structures.",
+    "The rapid breakdown of cellulose."
+   ],
+   "hi": [
+    "उनकी कोशिका भित्ति का कठोर होना।",
+    "उनके आंतरिक जलांश में परिवर्तन।",
+    "नई प्रोटीन संरचनाओं का निर्माण।",
+    "सेलूलोज का तेजी से टूटना।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cause of plant cell swelling/shrinking",
+   "keyConcept": "Water content change (turgidity) drives movement",
+   "en": "Gain or loss of water changes cell turgidity, causing plant cells to swell or shrink and produce movement.",
+   "hi": "जल की वृद्धि या हानि कोशिका स्फीति बदलती है, जिससे पादप कोशिकाएँ फूलती या सिकुड़ती हैं और गति उत्पन्न होती है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "setNo": 4,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "How many daughter cells are formed during binary fission?",
+   "hi": "द्वि-खंडन के दौरान कितनी संतति कोशिकाएं बनती हैं?"
+  },
+  "options": {
+   "en": [
+    "Zero",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "एक भी नहीं",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Daughter cells in binary fission",
+   "keyConcept": "Binary fission ⇒ two daughter cells",
+   "en": "Binary fission splits one cell into two daughter cells.",
+   "hi": "द्विखंडन एक कोशिका को दो संतति कोशिकाओं में बाँटता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 15,
+  "setNo": 4,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the main function of the nucleus in an eukaryotic cell?",
+   "hi": "सुकेंद्रकी कोशिका (eukaryotic cell) में केंद्रक का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Digesting waste",
+    "Directing life processes of the cell",
+    "Acting as a storage unit for food",
+    "Producing energy"
+   ],
+   "hi": [
+    "अपशिष्ट का पाचन",
+    "कोशिका की जीवन प्रक्रियाओं को निर्देशित करना",
+    "भोजन के भंडारण इकाई के रूप में कार्य करना",
+    "ऊर्जा उत्पादन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Main function of nucleus",
+   "keyConcept": "Nucleus controls/directs cell activities",
+   "en": "The nucleus contains DNA and directs the life processes and activities of the cell.",
+   "hi": "केंद्रक में DNA होता है और यह कोशिका की जीवन प्रक्रियाओं व गतिविधियों का निर्देशन करता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 12,
+  "setNo": 5,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The plant cell wall is primarily composed of:",
+   "hi": "पादप कोशिका भित्ति मुख्य रूप से __________ से बनी होती है।"
+  },
+  "options": {
+   "en": [
+    "cellulose",
+    "chitin",
+    "suberin",
+    "N-Acetyl glucosamine"
+   ],
+   "hi": [
+    "सैलुलोज़",
+    "काईटिन",
+    "सबेरिन",
+    "N-ऐसीटिल ग्लूकोसैमीन (N-Acetyl glucosamine)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Composition of plant cell wall",
+   "keyConcept": "Cell wall mainly cellulose",
+   "en": "The plant cell wall is primarily composed of cellulose.",
+   "hi": "पादप कोशिका भित्ति मुख्यतः सेलुलोज़ से बनी होती है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 22,
+  "setNo": 6,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which organelle is called the 'suicidal bag' of the cell?",
+   "hi": "किस कोशिकांग को, कोशिका की 'आत्मघाती थैली' कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "Golgi body",
+    "Lysosome",
+    "Ribosome",
+    "Mitochondria"
+   ],
+   "hi": [
+    "गोल्जी पिंड",
+    "लाइसोसोम",
+    "राइबोसोम",
+    "माइटोकॉन्ड्रिया"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cell organelles",
+   "keyConcept": "Lysosome = suicidal bag",
+   "en": "Lysosomes contain digestive enzymes that can digest the cell itself, hence 'suicidal bags'.",
+   "hi": "लाइसोसोम में पाचक एंजाइम होते हैं जो कोशिका को ही पचा सकते हैं, इसलिए इन्हें 'आत्मघाती थैली' कहते हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 23,
+  "setNo": 6,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements about cell size is correct?",
+   "hi": "कोशिका आकार के संबंध में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Cell size is related to its function, not the size of the organism.",
+    "Cell size depends on the number of nuclei.",
+    "Cell size is always large in multicellular organisms.",
+    "All cells are of the same size in all organisms."
+   ],
+   "hi": [
+    "कोशिका का आकार उसकेकार्य से संबंधित होता है, जीव के आकार से संबंधित नहीं होता है।",
+    "कोशिका का आकार केन्द्रकों की संख्या पर निर्भर करता है।",
+    "बहुकोशिकीय जीवों में कोशिका का आकार हमेशा बड़ा होता है।",
+    "सभी जीवों में सभी कोशिकाएँ एक ही आकार की होती हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall cell size fact",
+   "keyConcept": "Cell size depends on function",
+   "en": "Cell size is related to its function, not to the size of the organism.",
+   "hi": "कोशिका का आकार उसके कार्य से जुड़ा होता है, जीव के आकार से नहीं।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 24,
+  "setNo": 6,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In Mendel’s experiment, what did he observe in the F1 generation when he crossed a tall (TT) and a short pea (tt) plant?",
+   "hi": "मेंडल के प्रयोग में, जब उन्होंने एक लंबे (TT) और एक बौने मटर (tt) पौधे का संकरण किया तो F1 पीढ़ी में उन्होंने क्या देखा?"
+  },
+  "options": {
+   "en": [
+    "All were medium height",
+    "Half were tall, half was short",
+    "All were short",
+    "All were tall"
+   ],
+   "hi": [
+    "सभी मध्यम लंबाई के थे",
+    "आधे लंबे थे, आधे बौने थे",
+    "सभी बौने थे",
+    "सभी लंबे थे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply Mendel monohybrid cross",
+   "keyConcept": "TT × tt → all Tt (tall, dominant)",
+   "en": "All F1 plants are Tt; tallness is dominant, so all appear tall.",
+   "hi": "सभी F1 पौधे Tt होते हैं; लंबापन प्रभावी है, इसलिए सभी लंबे दिखते हैं।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 3,
+  "setNo": 7,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which plastids contain pigments that give plants their yellow, orange or red colours?",
+   "hi": "निम्नलिखित में से कौन-से प्लास्टिड वाले वर्णक, पौधों को पीला, नारंगी या लाल रंग प्रदान करते हैं?"
+  },
+  "options": {
+   "en": [
+    "Leucoplasts",
+    "Chloroplasts",
+    "Chromoplasts",
+    "Amyloplasts"
+   ],
+   "hi": [
+    "ल्यूकोप्लास्ट (Leucoplasts)",
+    "क्लोरोप्लास्ट (Chloroplasts)",
+    "क्रोमोप्लास्ट (Chromoplasts)",
+    "एमाइलोप्लास्ट (Amyloplasts)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall plastid types",
+   "keyConcept": "Chromoplasts hold coloured pigments",
+   "en": "Chromoplasts contain yellow, orange and red pigments in plants.",
+   "hi": "क्रोमोप्लास्ट में पीले, नारंगी व लाल वर्णक होते हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 11,
+  "setNo": 7,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the role of lysosomes in a cell?",
+   "hi": "कोशिका में लाइसोसोम (lysosomes) की क्या भूमिका होती है?"
+  },
+  "options": {
+   "en": [
+    "To transport products",
+    "To digest foreign material",
+    "To produce ATP",
+    "To store proteins"
+   ],
+   "hi": [
+    "उत्पादों का परिवहन करना",
+    "विजातीय पदार्थों का पाचन करना",
+    "ATP का उत्पादन करना",
+    "प्रोटीन को संग्रहित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall lysosome function",
+   "keyConcept": "Lysosomes digest foreign/worn material",
+   "en": "Lysosomal enzymes digest foreign material and worn-out cell parts.",
+   "hi": "लाइसोसोम के एंजाइम बाहरी पदार्थ व खराब कोशिका भागों को पचाते हैं।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 12,
+  "setNo": 8,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT a part of the structural organisation of a cell?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिका के संरचनात्मक संगठन का एक भाग नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Heart",
+    "Cell wall",
+    "Cytoplasm",
+    "Mitochondria"
+   ],
+   "hi": [
+    "हृदय",
+    "कोशिका भित्ति",
+    "कोशिका द्रव्य",
+    "माइटोकॉन्ड्रिया"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Identify cell parts",
+   "keyConcept": "Heart is an organ, not cell part",
+   "en": "Cell wall, cytoplasm and mitochondria are cell structures; the heart is an organ.",
+   "hi": "कोशिका भित्ति, कोशिकाद्रव्य, माइटोकॉन्ड्रिया कोशिका भाग हैं; हृदय अंग है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 20,
+  "setNo": 8,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Due to presence of which particle, does Rough Endoplasmic Reticulum (RER) look rough under a microscope?",
+   "hi": "निम्नलिखित में से किस कण की उपस्थिति के कारण रूक्ष अंतर्द्रव्यी जालिका (Rough Endoplasmic Reticulum- RER) सूक्ष्मदर्शी से देखने पर रूक्ष दिखाई देती है?"
+  },
+  "options": {
+   "en": [
+    "Centrosome",
+    "Lysosome",
+    "Ribosome",
+    "Peroxisome"
+   ],
+   "hi": [
+    "तारककाय (Centrosome)",
+    "लयनकाय (Lysosome)",
+    "राइबोसोम (Ribosome)",
+    "पेरॉक्सीकाय (Peroxisome)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall RER structure",
+   "keyConcept": "Ribosomes on RER make it rough",
+   "en": "Ribosomes attached to rough endoplasmic reticulum give it a rough appearance.",
+   "hi": "RER पर लगे राइबोसोम उसे खुरदरा दिखाते हैं।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 11,
+  "setNo": 9,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The Golgi apparatus is associated with which of the following organelles?",
+   "hi": "गॉल्जी उपकरण निम्नलिखित में से किस अंगक से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Endoplasmic reticulum",
+    "Nucleus",
+    "Mitochondria",
+    "Plastids"
+   ],
+   "hi": [
+    "अंतर्द्रव्यी जालिका (Endoplasmic reticulum)",
+    "केन्द्रक (Nucleus)",
+    "सूत्रकणिका (Mitochondria)",
+    "लवक (Plastids)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cell organelle association",
+   "keyConcept": "Golgi apparatus works with endoplasmic reticulum",
+   "en": "The Golgi apparatus receives and packages materials from the endoplasmic reticulum.",
+   "hi": "गॉल्जी उपकरण अंतर्द्रव्यी जालिका से पदार्थ लेकर पैक करता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 7,
+  "setNo": 11,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which part of the neuron contains the nucleus and the cytoplasm?",
+   "hi": "न्यूरॉन के किस भाग में केंद्रक और कोशिका द्रव्य होता है?"
+  },
+  "options": {
+   "en": [
+    "Cell body",
+    "Nerve endings",
+    "Axon",
+    "Dendrites"
+   ],
+   "hi": [
+    "कोशिका काय (Cell body)",
+    "तंत्रिका अंतों (Nerve endings)",
+    "तंत्रिकाक्ष (Axon)",
+    "द्रुमिकाओं (Dendrites)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Identify neuron parts",
+   "keyConcept": "Cell body (cyton)",
+   "en": "The cell body or cyton contains the nucleus and cytoplasm and maintains the neuron. Axon and dendrites mainly conduct impulses.",
+   "hi": "कोशिका काय (साइटॉन) में केंद्रक और कोशिकाद्रव्य होता है और यह न्यूरॉन को बनाए रखता है। ऐक्सॉन और डेंड्राइट मुख्यतः आवेग ले जाते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 15,
+  "setNo": 11,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The DNA in the cell nucleus is the information source for the making of which of the following substances?",
+   "hi": "कोशिका केंद्रक में DNA निम्नलिखित में से किस पदार्थ के निर्माण के लिए सूचना स्रोत है?"
+  },
+  "options": {
+   "en": [
+    "Glucose",
+    "Protein",
+    "Lipid",
+    "Fructose"
+   ],
+   "hi": [
+    "ग्लूकोज",
+    "प्रोटीन",
+    "लिपिड",
+    "फ्रक्टोज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "DNA → protein synthesis",
+   "keyConcept": "DNA and protein synthesis",
+   "en": "DNA carries coded instructions (genes) that are transcribed and translated to make specific proteins.",
+   "hi": "DNA में कोडित निर्देश (जीन) होते हैं, जिनसे अनुलेखन और अनुवाद द्वारा विशिष्ट प्रोटीन बनते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 22,
+  "setNo": 11,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is a function of the Smooth Endoplasmic Reticulum (SER)?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प, चिकनी अंतर्द्रव्यी जालिका (SER) के कार्य को संदर्भित करता है?"
+  },
+  "options": {
+   "en": [
+    "Assembly of ribosomes",
+    "Synthesis of proteins",
+    "Modification of sugars",
+    "Manufacture of lipids"
+   ],
+   "hi": [
+    "राइबोसोम का संयोजन",
+    "प्रोटीन का संश्लेषण",
+    "शर्करा का आपरिवर्तन",
+    "लिपिड का निर्माण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall SER function",
+   "keyConcept": "Smooth endoplasmic reticulum",
+   "en": "SER manufactures lipids/fats and helps detoxify drugs and poisons; protein synthesis is done by ribosomes/RER.",
+   "hi": "SER लिपिड/वसा बनाता है और दवाओं व विषों को निर्विष करने में मदद करता है; प्रोटीन संश्लेषण राइबोसोम/RER का कार्य है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 21,
+  "setNo": 13,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In eukaryotic cells, the smooth endoplasmic reticulum is mainly responsible for:",
+   "hi": "यूकेरियोटिक कोशिकाओं में, चिकनी अंतर्द्रव्यी जालिका मुख्य रूप से _______ के लिए होता है।"
+  },
+  "options": {
+   "en": [
+    "Lipid synthesis and detoxification",
+    "Protein synthesis",
+    "Sugar breakdown",
+    "Genetic information storage"
+   ],
+   "hi": [
+    "लिपिड संश्लेषण और विषहरण",
+    "प्रोटीन संश्लेषण",
+    "शर्करा विघटन (Sugar breakdown)",
+    "आनुवंशिक जानकारी भंडारण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall SER functions",
+   "keyConcept": "Smooth endoplasmic reticulum",
+   "en": "SER synthesises lipids and detoxifies drugs/poisons in the cell.",
+   "hi": "SER कोशिका में लिपिड बनाता है और दवाओं/विषों को निर्विष करता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "setNo": 13,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "A cell divides to form two identical daughter cells, each having the same chromosome number as the parent cell. What type of cell division is this called?",
+   "hi": "एक कोशिका विभाजित होकर दो समान संतति कोशिकाएँ बनाती है, जिनमें से प्रत्येक में गुणसूत्र संख्या जनक कोशिका के समान होती है। इसे किस प्रकार का कोशिका विभाजन कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Meiosis",
+    "Cytokinesis",
+    "Budding",
+    "Mitosis"
+   ],
+   "hi": [
+    "अर्धसूत्रीविभाजन (Meiosis)",
+    "कोशिकाद्रव्य-विभाजन (Cytokinesis)",
+    "मुकुलन (Budding)",
+    "समसूत्री विभाजन (Mitosis)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Same chromosome number daughters",
+   "keyConcept": "Mitosis",
+   "en": "Mitosis produces two genetically identical daughter cells with the same chromosome number as parent.",
+   "hi": "समसूत्री विभाजन जनक के समान गुणसूत्र संख्या वाली दो आनुवंशिक रूप से समान संतति कोशिकाएँ बनाता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 13,
+  "setNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Cells of the meristematic tissue lack vacuoles because:",
+   "hi": "मेरिस्टेमेटिक ऊतक की कोशिकाओं में रिक्तिकाओं का अभाव होता है क्योंकि _________________________।"
+  },
+  "options": {
+   "en": [
+    "Meristematic cells are dead and do not need vacuoles",
+    "Meristematic cells are actively dividing and need a dense cytoplasm",
+    "Vacuoles block respiratory enzymes",
+    "Vacuoles cause cell death"
+   ],
+   "hi": [
+    "मेरिस्टेमेटिक कोशिकाएं मृत होती हैं और उन्हें रिक्तिकाओं की आवश्यकता नहीं होती",
+    "मेरिस्टेमेटिक कोशिकाएं सक्रिय रूप से विभाजित होती हैं और उन्हें सघन कोशिकाद्रव्य की आवश्यकता होती है",
+    "रिक्तिकाएँ श्वसन एंजाइमों को अवरुद्ध करती हैं",
+    "रिक्तिकाएँ कोशिका मृत्यु का कारण बनती हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Dividing cells need dense cytoplasm",
+   "keyConcept": "Meristematic tissue",
+   "en": "Meristematic cells divide actively, have dense cytoplasm and thin walls, and generally lack large vacuoles.",
+   "hi": "विभज्योतकी कोशिकाएँ सक्रिय रूप से विभाजित होती हैं, सघन कोशिकाद्रव्य और पतली भित्ति होती है, सामान्यतः बड़ी रिक्तिकाएँ नहीं होतीं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 15,
+  "setNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the main function of leucoplasts in plant cells?",
+   "hi": "पादप कोशिकाओं में ल्यूकोप्लास्ट का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Breaking down waste materials",
+    "Storing materials like starch, oils, and proteins",
+    "Absorbing sunlight",
+    "Giving colour to flowers"
+   ],
+   "hi": [
+    "अपशिष्ट पदार्थों का विभंजन",
+    "स्टार्च, तेल और प्रोटीन जैसी सामग्रियों का भंडारण",
+    "सूर्य के प्रकाश को अवशोषित करना",
+    "फूलों को रंग देना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Colourless plastids store food",
+   "keyConcept": "Leucoplasts",
+   "en": "Leucoplasts are colourless plastids storing starch, oils and proteins.",
+   "hi": "ल्यूकोप्लास्ट रंगहीन लवक हैं जो स्टार्च, तेल और प्रोटीन संचित करते हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 16,
+  "setNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following was the scientist who blended his knowledge of science and mathematics to arrive at the laws of inheritance?",
+   "hi": "निम्नलिखित में से किस वैज्ञानिक ने वंशागति के नियमों पर पहुंचने के लिए विज्ञान और गणित के अपने ज्ञान को मिश्रित किया?"
+  },
+  "options": {
+   "en": [
+    "Gregor Johann Mendel",
+    "E Rutherford",
+    "Camillo Golgi",
+    "John Dalton"
+   ],
+   "hi": [
+    "ग्रेगर जोहान मेंडल (Gregor Johann Mendel)",
+    "ई. रदरफोर्ड (E Rutherford)",
+    "कैमिलो गोल्गी (Camillo Golgi)",
+    "जॉन डाल्टन (John Dalton)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Father of genetics",
+   "keyConcept": "Mendel",
+   "en": "Gregor Johann Mendel used mathematics/statistics on pea crosses to frame laws of inheritance.",
+   "hi": "ग्रेगर जॉन मेंडल ने मटर संकरणों पर गणित/सांख्यिकी प्रयोग कर वंशागति के नियम दिए।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 22,
+  "setNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about DNA copies produced during the process of reproduction?",
+   "hi": "प्रजनन की प्रक्रिया के दौरान उत्पादित DNA प्रतिलिपिकरण के बारे में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "DNA copies are single stranded.",
+    "DNA copying is a completely error-free process.",
+    "Copying of DNA is a pre-requisite for reproduction.",
+    "DNA copies generated are similar but not identical."
+   ],
+   "hi": [
+    "DNA प्रतिलिपियां एकल-रज्जुक होती हैं।",
+    "DNA प्रतिलिपिकरण पूर्णतः त्रुटि-रहित प्रक्रिया है।",
+    "प्रजनन के लिए DNA की प्रतिलिपि बनना एक पूर्वापेक्षा है।",
+    "उत्पन्न DNA प्रतिलिपियां समान होती हैं लेकिन समरूप नहीं होती हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "DNA copying has variations/errors",
+   "keyConcept": "DNA copying",
+   "en": "DNA copying is not completely error-free; small variations arise. Note statement A is also false—DNA copies are double-stranded—so question is ambiguous.",
+   "hi": "DNA प्रतिलिपि पूरी तरह त्रुटिरहित नहीं होती; छोटे परिवर्तन आते हैं। ध्यान दें कथन A भी गलत है—DNA प्रतियाँ द्वि-रज्जुक होती हैं—अतः प्रश्न अस्पष्ट है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 25,
+  "setNo": 15,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In a genetic lab, a fertilised human embryo is found to have XX chromosomes. Which of the following is true?",
+   "hi": "एक आनुवंशिक प्रयोगशाला में, एक निषेचित मानव भ्रूण में XX गुणसूत्र पाए जाते हैं। निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "The embryo lacks sex chromosomes.",
+    "The embryo will become a human female.",
+    "The embryo will become a human male.",
+    "The embryo has an extra Y chromosome."
+   ],
+   "hi": [
+    "भ्रूण में लिंग गुणसूत्रों का अभाव होता है।",
+    "भ्रूण मानव मादा बन जाएगा।",
+    "भ्रूण मानव नर बन जायेगा।",
+    "भ्रूण में एक अतिरिक्त Y गुणसूत्र होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "XX = female",
+   "keyConcept": "Sex determination",
+   "en": "XX sex chromosomes make a human female; XY makes a male.",
+   "hi": "XX लिंग गुणसूत्र मानव मादा बनाते हैं; XY नर बनाता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 22,
+  "setNo": 16,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In the connective tissue, what is the relative position of the cells with respect to each other?",
+   "hi": "संयोजी ऊतक में कोशिकाओं की एक-दूसरे के सापेक्ष संबन्धित स्थिति क्या होती है?"
+  },
+  "options": {
+   "en": [
+    "Tightly packed",
+    "Far away from each other",
+    "Loosely packed",
+    "One above the other"
+   ],
+   "hi": [
+    "कसकर भरा हुआ (Tightly packed)",
+    "एक दूसरे से बहुत दूर (Far away from each other)",
+    "ढीला बंधा हुआ (Loosely packed)",
+    "एक के ऊपर एक (One above the other)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall the structure of connective tissue.",
+   "keyConcept": "Connective tissue",
+   "en": "In connective tissue, cells are widely separated from each other and embedded in a large amount of intercellular matrix.",
+   "hi": "संयोजी ऊतक में कोशिकाएँ एक-दूसरे से काफी दूर होती हैं और बड़ी मात्रा में अंतरकोशिकीय मैट्रिक्स में धँसी होती हैं।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 5,
+  "setNo": 17,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cells has dendrite on one end?",
+   "hi": "निम्नलिखित कोशिकाओं में से किस कोशिका को एक छोर पर पार्श्वतन्तु (Dendrite) होता है?"
+  },
+  "options": {
+   "en": [
+    "Neuron",
+    "Monocyte",
+    "Red blood cell",
+    "Platelet"
+   ],
+   "hi": [
+    "न्यूरॉन",
+    "एककेंद्रक श्वेतकोशिका (मोनोसाइट)",
+    "लाल रक्त कोशिका",
+    "बिंबाणु (प्लेटलेट)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall the structure of a nerve cell.",
+   "keyConcept": "Neuron",
+   "en": "A neuron (nerve cell) has branched dendrites at one end that receive impulses and pass them to the cell body.",
+   "hi": "न्यूरॉन (तंत्रिका कोशिका) के एक सिरे पर शाखित डेंड्राइट होते हैं जो आवेग ग्रहण करके कोशिका काय को भेजते हैं।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 18,
+  "setNo": 17,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which incident was responsible for the beginning of the Chipko Movement in the village of Reni?",
+   "hi": "रैणी गांव में चिपको आंदोलन की शुरुआत के लिए कौन-सी घटना उत्तरदायी थी?"
+  },
+  "options": {
+   "en": [
+    "Sale of forest by local residents",
+    "Approval given to a contractor to fell trees near the village",
+    "Industrial development planned by villagers",
+    "Government decision to use forest land for farming"
+   ],
+   "hi": [
+    "स्थानीय निवासियों द्वारा वन भूमि की बिक्री",
+    "गांव के निकट पेड़ों की कटाई हेतु ठेकेदार को स्वीकृति",
+    "ग्रामीणों द्वारा औद्योगिक विकास की योजना",
+    "खेती के लिए वन भूमि का उपयोग करने का सरकारी निर्णय"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall the Reni village incident, 1974.",
+   "keyConcept": "Chipko Movement",
+   "en": "The Chipko Movement began at Reni when a contractor was allowed to fell trees near the village and women hugged the trees to protect them.",
+   "hi": "चिपको आंदोलन रेनी से शुरू हुआ जब एक ठेकेदार को गाँव के पास पेड़ काटने की अनुमति मिली और महिलाओं ने पेड़ों से चिपककर उनकी रक्षा की।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 9,
+  "setNo": 19,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following functions is NOT associated with Golgi Complex?",
+   "hi": "निम्नलिखित में से कौन-सा कार्य, गॉल्जी कॉम्प्लेक्स से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It permits entries and exits of substances from the cell.",
+    "It modifies and packages proteins received from the endoplasmic reticulum.",
+    "It forms lysosomes that help in intracellular digestion.",
+    "It transports and secretes materials outside the cell."
+   ],
+   "hi": [
+    "यह कोशिका से पदार्थों के प्रवेश और निकास की अनुमति देता है।",
+    "यह अंतर्द्रव्यी जालिका से प्राप्त प्रोटीन को संशोधित और संकुलित करता है।",
+    "यह लाइसोसोम का निर्माण करता है जो कोशिका के भीतर पाचन में सहायता करते हैं।",
+    "यह कोशिका के बाहर पदार्थों का परिवहन और स्राव करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Entry/exit is controlled by the cell membrane.",
+   "keyConcept": "Golgi complex",
+   "en": "The Golgi complex modifies, packages and secretes materials and forms lysosomes; entry and exit of substances is controlled by the cell membrane, not Golgi.",
+   "hi": "गॉल्जी सम्मिश्र पदार्थों का रूपांतरण, पैकेजिंग और स्राव करता है तथा लाइसोसोम बनाता है; पदार्थों का प्रवेश-निकास कोशिका झिल्ली द्वारा नियंत्रित होता है, गॉल्जी द्वारा नहीं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 12,
+  "setNo": 21,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Why is the plasma membrane called selectively permeable?",
+   "hi": "प्लाज़्मा झिल्ली को वरणतः पारगम्य (selectively permeable) क्यों कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "It allows only certain substances to pass in or out.",
+    "It dissolves unwanted materials.",
+    "It blocks all substances from entering.",
+    "It allows all substances to pass freely."
+   ],
+   "hi": [
+    "यह केवल कुछ पदार्थों को ही भीतर या बाहर जाने देती है।",
+    "यह अवांछित पदार्थों को विलीन कर देती है।",
+    "यह सभी पदार्थों को प्रवेश करने से रोकती है।",
+    "यह सभी पदार्थों को स्वतंत्र रूप से गुजरने देती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Selective permeability",
+   "en": "The plasma membrane lets only selected substances pass in or out.",
+   "hi": "प्लाज्मा झिल्ली केवल चयनित पदार्थों को अंदर-बाहर जाने देती है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 20,
+  "setNo": 22,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following can be considered a reason for Mendel's success in formulating laws of inheritance?",
+   "hi": "निम्नलिखित में से किस विकल्प को, वंशागति के नियमों के निर्माण में मेंडल की सफलता का कारण माना जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "He was a well-trained scientist.",
+    "He had supernatural power.",
+    "He had knowledge of mathmatics.",
+    "He was a monk."
+   ],
+   "hi": [
+    "वह एक सुप्रशिक्षित वैज्ञानिक थे।",
+    "उनके पास अलौकिक शक्तियाँ थीं।",
+    "उन्हें गणित का ज्ञान था।",
+    "वह एक भिक्षु थे।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Mendel's success",
+   "en": "Mendel's knowledge and use of mathematics (counting and ratios over large samples) was a key reason for his success in formulating the laws of inheritance.",
+   "hi": "मेंडल का गणित का ज्ञान और प्रयोग (बड़े नमूनों पर गिनती और अनुपात) वंशागति के नियमों के निर्माण में उनकी सफलता का प्रमुख कारण था।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 13,
+  "setNo": 23,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT present in animal cells?",
+   "hi": "निम्नलिखित में से क्या जंतु कोशिकाओं में उपस्थित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Cytoplasm",
+    "Nucleus",
+    "Plasma membrane",
+    "Chloroplast"
+   ],
+   "hi": [
+    "साइटोप्लाज्म",
+    "न्यूक्लियस",
+    "प्लाज्मा झिल्ली",
+    "क्लोरोप्लास्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Animal cell organelles",
+   "en": "Chloroplasts are plant-cell organelles, absent in animal cells.",
+   "hi": "क्लोरोप्लास्ट पादप कोशिका का अंगक है, जंतु कोशिका में नहीं होता।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 20,
+  "setNo": 23,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following features is seen in every cell under a microscope?",
+   "hi": "सूक्ष्मदर्शी से देखने पर प्रत्येक कोशिका में इनमें से कौन-सी आकृति दिखाई देती है?"
+  },
+  "options": {
+   "en": [
+    "Mitochondria",
+    "Cell membrane",
+    "Chromosome",
+    "Lysosome"
+   ],
+   "hi": [
+    "सूत्रकणिका (Mitochondria)",
+    "कोशिका झिल्ली (Cell membrane)",
+    "गुणसूत्र (Chromosome)",
+    "लाइसोसोम (Lysosome)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Universal cell feature",
+   "en": "Every cell has a cell (plasma) membrane.",
+   "hi": "प्रत्येक कोशिका में कोशिका (प्लाज्मा) झिल्ली होती है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 21,
+  "setNo": 23,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following pairs of human male chromosome is mismatched in size?",
+   "hi": "मानव नर गुणसूत्र का निम्नलिखित में से कौन-सा युग्म, आमाप में बेमेल होता है?"
+  },
+  "options": {
+   "en": [
+    "Twentieth pair autosomes",
+    "First pair autosomes",
+    "Sex chromosomes",
+    "Thirteenth pair autosomes"
+   ],
+   "hi": [
+    "अलिंगसूत्र का बीसवां युग्म",
+    "अलिंगसूत्र का प्रथम युग्म",
+    "लिंग गुणसूत्र",
+    "अलिंगसूत्र का तेरहवां युग्म"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Sex chromosomes X and Y",
+   "en": "In human males the X and Y sex chromosomes are mismatched in size; autosome pairs match.",
+   "hi": "मानव पुरुष में X और Y लिंग गुणसूत्र आकार में असमान हैं; ऑटोसोम जोड़े समान होते हैं।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 13,
+  "setNo": 24,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Mendel conducted his experiments on which plant?",
+   "hi": "मेंडल ने किस पौधे पर अपने प्रयोग किए?"
+  },
+  "options": {
+   "en": [
+    "Bean plant",
+    "Tomato",
+    "Pea plant",
+    "Sunflower"
+   ],
+   "hi": [
+    "सेम का पौधा",
+    "टमाटर",
+    "मटर का पौधा",
+    "सूर्यमुखी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Mendel's plant",
+   "en": "Mendel experimented on pea plants.",
+   "hi": "मेंडल ने मटर के पौधों पर प्रयोग किए।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 18,
+  "setNo": 24,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The mode of cell division by which germ cells get half the amount of DNA as compared to non-reproductive cells is called ______.",
+   "hi": "कोशिका विभाजन की वह विधि जिसके द्वारा जनन कोशिकाओं को गैर- प्रजनन कोशिकाओं की तुलना में DNA की आधी मात्रा प्राप्त होती है, ______ कहलाती है।"
+  },
+  "options": {
+   "en": [
+    "Amitosis",
+    "Meiosis",
+    "Budding",
+    "Mitosis"
+   ],
+   "hi": [
+    "असूत्रीविभाजन (Amitosis)",
+    "अर्धसूत्रीविभाजन (Meiosis)",
+    "मुकुलन (Budding)",
+    "सूत्रीविभाजन (Mitosis)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Meiosis halves DNA",
+   "en": "Meiosis produces germ cells with half the DNA/chromosome number.",
+   "hi": "अर्धसूत्री विभाजन से युग्मक कोशिकाओं में DNA/गुणसूत्र संख्या आधी हो जाती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 22,
+  "setNo": 24,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles help(s) in cellular reproduction?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिकांग कोशिकीय प्रजनन में मदद करता है?"
+  },
+  "options": {
+   "en": [
+    "Plastids",
+    "Endoplasmic Reticulum",
+    "Lysosomes",
+    "Nucleus"
+   ],
+   "hi": [
+    "प्लास्टिड्स (Plastids)",
+    "एंडोप्लाज्मिक रेटिकुलम (Endoplasmic Reticulum)",
+    "लाइसोसोम (Lysosomes)",
+    "नाभिक (Nucleus)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Nucleus and reproduction",
+   "en": "The nucleus controls cellular reproduction by carrying genetic material.",
+   "hi": "नाभिक आनुवंशिक पदार्थ धारण कर कोशिकीय जनन नियंत्रित करता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 2,
+  "setNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The key difference between rough endoplasmic reticulum and smooth endoplasmic reticulum is the presence of:",
+   "hi": "खुरदुरी अंतर्द्रव्यी जालिका और चिकनी अंतर्द्रव्यी जालिका के बीच मुख्य अंतर निम्नलिखित में से किसकी उपस्थिति के कारण होता है?"
+  },
+  "options": {
+   "en": [
+    "ribosomes",
+    "cytosol",
+    "centrosomes",
+    "mitochondria"
+   ],
+   "hi": [
+    "राइबोसोम (ribosomes)",
+    "साइटोसोल (cytosol)",
+    "सेंट्रोसोम (centrosomes)",
+    "माइटोकॉन्ड्रिया (mitochondria)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Rough ER ribosomes",
+   "en": "Rough endoplasmic reticulum has ribosomes on its surface; smooth ER does not.",
+   "hi": "रूक्ष अंतःप्रद्रव्यी जालिका की सतह पर राइबोसोम होते हैं; चिकनी में नहीं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 4,
+  "setNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles stores starch, oil and protein granules?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिका अंगक स्टार्च, तेल और प्रोटीन कणिकाओं का भंडारण करता है?"
+  },
+  "options": {
+   "en": [
+    "Chromoplast",
+    "All plastids",
+    "Leucoplast",
+    "Chloroplast"
+   ],
+   "hi": [
+    "वर्णलवक (Chromoplast)",
+    "सभी लवक (plastids)",
+    "अवर्णी लवक (Leucoplast)",
+    "हरितलवक (Chloroplast)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Leucoplast storage",
+   "en": "Leucoplasts store starch, oils and protein granules.",
+   "hi": "ल्यूकोप्लास्ट स्टार्च, तेल और प्रोटीन कणिकाएँ संग्रहित करते हैं।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 12,
+  "setNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT a trait Mendel studied in pea plants?",
+   "hi": "निम्नलिखित में से कौन-से लक्षण का अध्ययन मेंडल ने मटर के पौधों में नहीं किया?"
+  },
+  "options": {
+   "en": [
+    "Seed shape",
+    "Leaf size",
+    "Plant height",
+    "Flower position"
+   ],
+   "hi": [
+    "बीज की आकृति",
+    "पत्ती का आकार",
+    "पौधे की ऊँ चाई",
+    "फूलों की स्थिति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fact recall",
+   "keyConcept": "Mendel's traits",
+   "en": "Mendel studied seed shape, plant height and flower position, not leaf size.",
+   "hi": "मेंडल ने बीज आकार, पौधे की ऊँचाई और पुष्प स्थिति का अध्ययन किया, पत्ती आकार का नहीं।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 19,
+  "setNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Why do recessive traits like 't' for dwarfness in pea plants only show up when both alleles are recessive?",
+   "hi": "मटर के पौधों में बौनेपन के लिए 't' जैसे अप्रभावी विशेषक (recessive traits) केवल तभी क्यों दिखाई देते हैं जब दोनों ऐलील (alleles) अप्रभावी होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Dominant alleles mask recessive alleles.",
+    "Recessive alleles are stronger.",
+    "Recessive alleles cannot be passed on.",
+    "Recessive alleles are never expressed."
+   ],
+   "hi": [
+    "प्रभावी ऐलील, अप्रभावी ऐलील को ढक लेते हैं।",
+    "अप्रभावी ऐलील अधिक प्रबल होते हैं।",
+    "अप्रभावी ऐलील को आगे नहीं बढ़ाया जा सकता है।",
+    "अप्रभावी ऐलील कभी व्यक्त नहीं होते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Dominant masks recessive",
+   "en": "Dominant allele masks recessive, so 't' shows only in tt (both recessive).",
+   "hi": "प्रभावी युग्मविकल्पी अप्रभावी को ढकता है, अतः 't' केवल tt में प्रकट होता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 9,
+  "setNo": 26,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Leucoplasts have which of the following colours?",
+   "hi": "अवर्णीलवक (ल्यूकोप्लास्ट) निम्नलिखित में से किस रंग का होता है?"
+  },
+  "options": {
+   "en": [
+    "Orange",
+    "Indigo",
+    "Purple",
+    "White"
+   ],
+   "hi": [
+    "नारंगी",
+    "इंडिगो",
+    "बैंगनी",
+    "सफेद"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall plastid colour",
+   "keyConcept": "Leucoplasts",
+   "en": "Leucoplasts are colourless (white) plastids that store food such as starch.",
+   "hi": "ल्यूकोप्लास्ट रंगहीन (सफेद) लवक हैं जो स्टार्च जैसा भोजन संचित करते हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 24,
+  "setNo": 26,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "How does the Mimosa pudica (touch-me-not) plant transmit the touch stimulus from the point of contact to the motor cells responsible for movement?",
+   "hi": "मिमोसा पुडिका (छुई-मुई) का पौधा स्पर्श उद्दीपन को सम्पर्क बिंदु से संचलन के लिए उत्तरदायी प्रेरक कोशिकाओं तक किस प्रकार प्रसारित करता है?"
+  },
+  "options": {
+   "en": [
+    "Through specialised nerve tissues connecting the points",
+    "Through electrical and chemical signals passed between general plant cells",
+    "By releasing hormones that travel through specialised tubes",
+    "Through growth of new supportive cells at the touch site"
+   ],
+   "hi": [
+    "बिंदुओं को जोड़ने वाले विशिष्ट तंत्रिका ऊतकों के माध्यम से",
+    "सामान्य पादप कोशिकाओं के बीच पारित विद्युत और रासायनिक संकेतों के माध्यम से",
+    "विशिष्ट नलिकाओं से होकर गमन करने वाले हार्मोनों के स्राव द्वारा",
+    "स्पर्श स्थल पर नई सहायककोशिकाओं के विकास के माध्यम से"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Plant signal transmission",
+   "keyConcept": "Plant movements",
+   "en": "Plants have no nerves; touch signals travel as electrical-chemical signals through general cells to motor cells.",
+   "hi": "पौधों में तंत्रिकाएँ नहीं होतीं; स्पर्श संकेत विद्युत-रासायनिक संकेतों के रूप में सामान्य कोशिकाओं से मोटर कोशिकाओं तक जाते हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 4,
+  "setNo": 27,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The plasma membrane is composed of _____________.",
+   "hi": "प्लाज्मा झिल्ली _____________ से बनी होती है।"
+  },
+  "options": {
+   "en": [
+    "proteins and sugars",
+    "DNA and lipids",
+    "lipids and proteins",
+    "sugars and lipids"
+   ],
+   "hi": [
+    "प्रोटीन और शर्करा",
+    "DNA और लिपिड",
+    "लिपिड और प्रोटीन",
+    "शर्करा और लिपिड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Membrane composition",
+   "keyConcept": "Plasma membrane",
+   "en": "The plasma membrane is a lipid bilayer with embedded proteins.",
+   "hi": "प्लाज्मा झिल्ली लिपिड की दोहरी परत है जिसमें प्रोटीन धँसे होते हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 5,
+  "setNo": 28,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT a cell organelle?",
+   "hi": "निम्नलिखित विकल्पों में से कौन-सा, कोशिका अंगक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Endoplasmic Reticulum",
+    "Cytoplasm",
+    "Mitochondria",
+    "Golgi Apparatus"
+   ],
+   "hi": [
+    "अंतर्द्रव्यी जालिका",
+    "कोशिका द्रव्य",
+    "माइटोकॉन्ड्रिया",
+    "गॉल्जी उपकरण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Organelle vs medium",
+   "keyConcept": "Cell organelles",
+   "en": "Cytoplasm is the cell medium, not an organelle; ER, mitochondria and Golgi are organelles.",
+   "hi": "साइटोप्लाज्म कोशिका माध्यम है, अंगक नहीं; ER, माइटोकॉन्ड्रिया और गॉल्जी अंगक हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 9,
+  "setNo": 28,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements is INCORRECT regarding cell type and shape?",
+   "hi": "कोशिका के प्रकार और आकृति के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "The white blood cell (WBC) has a round and fixed shape.",
+    "The muscle cell is spindle-shaped.",
+    "The red blood cell (RBC) is disc-shaped with a central depression.",
+    "The nerve cell is long and branched in shape."
+   ],
+   "hi": [
+    "श्वेत रक्त कोशिका (WBC), गोल एवं स्थिर (round and fixed) रूपी होती है।",
+    "पेशी कोशिका, तर्कुरूपी (spindle-shaped) होती है।",
+    "लाल रक्त कोशिका (RBC), डिस्क रूपी (disc-shaped) होती है जिसमें एक केन्द्रीय गर्त होता है।",
+    "तंत्रिका कोशिका, लम्बी और शाखित रूपी होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "WBC shape",
+   "keyConcept": "Cell shapes",
+   "en": "WBCs change shape (amoeboid), so 'round and fixed shape' is incorrect.",
+   "hi": "WBC आकार बदलते हैं (अमीबीय), इसलिए 'गोल और निश्चित आकार' गलत है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 5,
+  "setNo": 29,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Read the given statements as select the most appropriate option. Statements: A: Small bulb like projection from yeast cell is bud. B: Chain of bud formation is found in the budding process of yeast.",
+   "hi": "दिए गए कथनों को पढ़कर सबसे उपयुक्त विकल्प का चयन कीजिए। कथन: A: यीस्ट कोशिका से निकलने वाला छोटा बल्ब जैसा प्रक्षेपण मुकुल कहलाता है। B: मुकुल निर्माण की श्रृंखला यीस्ट की मुकुलन प्रक्रिया में पाई जाती है।"
+  },
+  "options": {
+   "en": [
+    "Both Statement A and Statement B are correct",
+    "Statement B is correct and Statement A is incorrect",
+    "Both Statement A and Statement B are incorrect",
+    "Statement A is correct and Statement B is incorrect"
+   ],
+   "hi": [
+    "कथन A और कथन B दोनों सही हैं",
+    "कथन B सही है और कथन A गलत है",
+    "कथन A और कथन B दोनों गलत हैं",
+    "कथन A सही है और कथन B गलत है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Yeast budding statements",
+   "keyConcept": "Budding in yeast",
+   "en": "Yeast forms a small bud projection and chains of buds; both statements are correct.",
+   "hi": "यीस्ट में छोटी कली उभार और कलियों की श्रृंखला बनती है; दोनों कथन सही हैं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 10,
+  "setNo": 29,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the network of tiny tubular structures found in the cytoplasm of eukaryotic cells called?",
+   "hi": "यूकेरियोटिक कोशिकाओं के कोशिकाद्रव्य में पाए जाने वाले सूक्ष्म नलिकाकार संरचनाओं के नेटवर्क को क्या कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Mitochondria",
+    "Golgi apparatus",
+    "Endoplasmic reticulum",
+    "Lysosome"
+   ],
+   "hi": [
+    "माइटोकॉन्ड्रिया",
+    "गॉल्जी उपकरण",
+    "अंतर्द्रव्यी जालिका",
+    "लाइसोसोम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Tubular network",
+   "keyConcept": "Endoplasmic reticulum",
+   "en": "The network of tiny tubes in cytoplasm is the endoplasmic reticulum.",
+   "hi": "साइटोप्लाज्म में सूक्ष्म नलिकाओं का जाल अंतर्द्रव्यी जालिका है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 10,
+  "setNo": 32,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In a multicellular organism, how does each cell support the survival of the organism?",
+   "hi": "एक बहुकोशिकीय जीव में, प्रत्येक कोशिका जीव की उत्तरजीविता में कैसे सहायक होती है?"
+  },
+  "options": {
+   "en": [
+    "By following division of labour",
+    "By converting itself into a complete organ",
+    "By trying to carry out all life functions by itself",
+    "By working independently without interacting with other cells"
+   ],
+   "hi": [
+    "श्रम विभाजन का पालन करके",
+    "स्वयं को एक पूर्ण अंग में परिवर्तित करके",
+    "सभी जीवन कार्यों को स्वयं करने का प्रयास करके",
+    "अन्य कोशिकाओं के साथ परस्पर क्रिया किए बिना स्वतंत्र रूप से कार्य करके"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Division of labour",
+   "en": "In multicellular organisms different cells perform specialised functions through division of labour.",
+   "hi": "बहुकोशिकीय जीवों में विभिन्न कोशिकाएँ श्रम विभाजन द्वारा विशेष कार्य करती हैं।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 10,
+  "setNo": 33,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which primary feature allows mitochondria to be called the 'powerhouse of the cell'?",
+   "hi": "कौन-सी प्राथमिक विशेषता माइटोकॉन्ड्रिया को 'कोशिका का पावरहाउस' कहलाने की अनुमति देती है?"
+  },
+  "options": {
+   "en": [
+    "They synthesise energy as ATP",
+    "They store calcium ions",
+    "They control protein synthesis",
+    "They contain digestive enzymes"
+   ],
+   "hi": [
+    "ये ऊर्जा को ATP के रूप में संश्लेषित करते हैं",
+    "ये कैल्शियम आयन संग्रहित करते हैं",
+    "वे प्रोटीन संश्लेषण को नियंत्रित करते हैं।",
+    "इनमें पाचन एंजाइम होते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Mitochondria ATP",
+   "en": "Mitochondria synthesise ATP, the energy currency, hence called powerhouse of cell.",
+   "hi": "माइटोकॉन्ड्रिया ऊर्जा मुद्रा ATP का संश्लेषण करते हैं, इसलिए कोशिका का पावरहाउस कहलाते हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 23,
+  "setNo": 33,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the name of the semiconservative process in which DNA duplicates into two identical molecules?",
+   "hi": "उस अर्ध-संरक्षी प्रक्रिया का नाम क्या है जिसमें DNA,दो समरूप अणुओं में द्विगुणित होता है?"
+  },
+  "options": {
+   "en": [
+    "Mutation",
+    "Translation",
+    "Transcription",
+    "Replication"
+   ],
+   "hi": [
+    "उत्परिवर्तन (Mutation)",
+    "ट्रांस्लेशन (Translation)",
+    "अनुलेखन (Transcription)",
+    "प्रतिकृति (Replication)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Definition",
+   "keyConcept": "DNA replication",
+   "en": "Semiconservative duplication of DNA into two identical molecules is replication.",
+   "hi": "DNA का दो समान अणुओं में अर्धसंरक्षी द्विगुणन प्रतिकृति कहलाता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 13,
+  "setNo": 34,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements about vacuoles is INCORRECT?",
+   "hi": "रिक्तिकाओं (Vacuoles) के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Vacuoles in plant cells are filled with cell sap, which helps provide turgidity and rigidity.",
+    "Plant cells usually have a large central vacuole.",
+    "Vacuoles are responsible for protein synthesis in the cell.",
+    "Vacuoles store important substances such as amino acids, sugars, organic acids and proteins."
+   ],
+   "hi": [
+    "पादप की कोशिकाओं में रिक्तिकाएं, कोशिका रस से भरी होती हैं, जो स्फीति और कठोरता प्रदान करने में सहायक होती हैं।",
+    "पादप कोशिकाओं में आमतौर पर एक बृहत्केन्द्रीय रिक्तिका होता है।",
+    "रिक्तिकाएँ, कोशिका में प्रोटीन संश्लेषण के लिए होती हैं।",
+    "रिक्तिकाएं, अमीनो एसिड, शर्करा, कार्बनिक एसिड और प्रोटीन जैसे महत्वपूर्ण पदार्थों का भंडारण करती हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Elimination",
+   "keyConcept": "Vacuole function",
+   "en": "Protein synthesis occurs on ribosomes, not vacuoles, so C is incorrect.",
+   "hi": "प्रोटीन संश्लेषण राइबोसोम पर होता है, रसधानी में नहीं, इसलिए C गलत है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 15,
+  "setNo": 34,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements is correct regarding the mitochondria in a plant cell?",
+   "hi": "पादप कोशिका में सूत्रकणिका (mitochondria) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The mitochondrial inner membrane is deeply folded.",
+    "Mitochondria performs photosynthesis.",
+    "Mitochondria has a single membranous covering.",
+    "Mitochondria does not have its own DNA."
+   ],
+   "hi": [
+    "सूत्रकणिकीय आन्तरिक-झिल्ली (mitochondrial inner membrane) अत्यधिक वलित होती है।",
+    "सूत्रकणिका प्रकाश संश्लेषण करती है।",
+    "सूत्रकणिका में एक ही झिल्लीमय आवरण (membranous covering) होता है।",
+    "सूत्रकणिका का अपना DNA नहीं होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Direct fact",
+   "keyConcept": "Mitochondria structure",
+   "en": "Inner mitochondrial membrane is deeply folded into cristae to increase surface area.",
+   "hi": "आंतरिक माइटोकॉन्ड्रियल झिल्ली सतह क्षेत्र बढ़ाने के लिए क्रिस्टी में गहराई से मुड़ी होती है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 21,
+  "setNo": 34,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "A mother who is malnourished during pregnancy is likely to:",
+   "hi": "सगर्भता के दौरान कुपोषित माता में, ______________।"
+  },
+  "options": {
+   "en": [
+    "have a faster delivery",
+    "produce more milk",
+    "give birth to an underweight baby",
+    "have a stronger immune system"
+   ],
+   "hi": [
+    "प्रसव शीघ्रता से होने की संभावना होती है",
+    "अधिक दुग्ध का उत्पादन होने की संभावना होती है",
+    "कम वजन वाले बच्चे का जन्म होने की संभावना होती है",
+    "प्रतिरक्षा प्रणाली मजबूत होने की संभावना होती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "Maternal malnutrition",
+   "en": "Malnourished mother is likely to give birth to underweight baby.",
+   "hi": "कुपोषित माँ के कम वजन वाले शिशु को जन्म देने की संभावना होती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 13,
+  "setNo": 35,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements is INCORRECT regarding the shape and function of different cell types?",
+   "hi": "विभिन्न प्रकार की कोशिकाओं की आकृति और कार्य के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "White blood cells can change shape to move through tissues.",
+    "Red blood cells are biconcave to increase oxygen- carrying capacity.",
+    "Muscle cells are flat and circular to help them flow in blood.",
+    "Nerve cells are long and branched to carry messages across the body."
+   ],
+   "hi": [
+    "श्वेत रक्त कोशिकाएं, ऊतकों में गति करने के लिए अपनी आकृति बदल सकती हैं।",
+    "लाल रक्त कोशिकाएं, ऑक्सीजन-वहन क्षमता बढ़ाने के लिए उभयावतल होती हैं।",
+    "पेशी कोशिकाएं, रक्त में प्रवाह में सहायता के लिए चपटी और गोलाकार होती हैं।",
+    "तंत्रिका कोशिकाएं, लंबी और शाखित होती हैं जो शरीर के विभिन्न भागों में संदेश पहुंचाती हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Elimination",
+   "keyConcept": "Cell shapes",
+   "en": "Muscle cells are elongated/spindle, not flat circular for flowing in blood; C incorrect.",
+   "hi": "मांसपेशी कोशिकाएँ लंबी/तर्कुरूपी होती हैं, रक्त में बहने के लिए चपटी गोल नहीं; C गलत है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 15,
+  "setNo": 35,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles is filled with digestive enzymes and helps to keep the cell clean by digesting any foreign material as well as worn out cell organelles?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिका अंगक, पाचक एंजाइम से भरा होता है जो खराब हुए कोशिका अंगकों कोठीक करने एवं किसी भी बाहरी पदार्थ का पाचन करके कोशिका को स्वच्छ बनाए रखने में सहायता करता है?"
+  },
+  "options": {
+   "en": [
+    "Ribosome",
+    "Chromoplast",
+    "Chloroplast",
+    "Lysosomes"
+   ],
+   "hi": [
+    "राइबोसोम (Ribosome)",
+    "वर्णलवक (Chromoplast)",
+    "हरितलवक (Chloroplast)",
+    "लयनकाय (Lysosomes)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Direct fact",
+   "keyConcept": "Lysosomes",
+   "en": "Lysosomes contain digestive enzymes and clean cell by digesting foreign/worn-out material.",
+   "hi": "लाइसोसोम में पाचक एंजाइम होते हैं और बाहरी/घिसी सामग्री पचाकर कोशिका साफ करते हैं।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 20,
+  "setNo": 35,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Small changes in DNA copies during reproduction are important because they ________.",
+   "hi": "प्रजनन के दौरान DNA प्रतिकृतियों में लघु परिवर्तन महत्वपूर्ण होते हैं, क्योंकि वे ________।"
+  },
+  "options": {
+   "en": [
+    "always cause harmful effects",
+    "provide variations which may help in survival",
+    "prevent fertilisation from happening",
+    "stop reproduction in the next generation"
+   ],
+   "hi": [
+    "सदैव हानिकारक प्रभाव डालते हैं",
+    "ऐसी विविधताएँ प्रदान करते हैं, जो जीवित रहने में सहायता कर सकती हैं",
+    "निषेचन होने से रोकते हैं",
+    "अगली पीढ़ी में प्रजनन को रोकते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Concept",
+   "keyConcept": "DNA variation",
+   "en": "Small DNA changes create variations that may help survival/adaptation.",
+   "hi": "DNA में छोटे परिवर्तन विविधताएँ देते हैं जो उत्तरजीविता/अनुकूलन में मदद कर सकती हैं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 9,
+  "setNo": 37,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The process of fission in an amoeba results in the formation of ____________.",
+   "hi": "अमीबा में विखंडन (fission) की प्रक्रिया के परिणामस्वरूप ____________ का निर्माण होता है।"
+  },
+  "options": {
+   "en": [
+    "four genetically different daughter cells",
+    "a small daughter cell and a large mother cell that are genetically different",
+    "a large number of small, genetically identical daughter cells",
+    "two similar sized, genetically identical daughter cells"
+   ],
+   "hi": [
+    "चार आनुवंशिक रूप से भिन्न संतति कोशिकाओं",
+    "आनुवंशिक रूप से भिन्न एक छोटी संतति कोशिका तथा एक बड़ी मातृ कोशिका",
+    "बड़ी संख्या में छोटी, आनुवंशिक रूप से समान संतति कोशिकाओं",
+    "दो समान आकार की, आनुवंशिक रूप से समान संतति कोशिकाओं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall binary fission",
+   "keyConcept": "Fission in Amoeba",
+   "en": "Binary fission in Amoeba produces two similar-sized, genetically identical daughter cells.",
+   "hi": "अमीबा में द्विखंडन से दो समान आकार की, आनुवंशिक रूप से समान संतति कोशिकाएँ बनती हैं।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 22,
+  "setNo": 37,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following correctly compares the cell wall and cell membrane in plant and animal cells?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प, पादप और जन्तु कोशिकाओं में कोशिका भित्ति एवं कोशिका झिल्ली की सही तुलना करता है?"
+  },
+  "options": {
+   "en": [
+    "Both plant and animal cells have a cell wall but only plant cells have a cell membrane.",
+    "Neither plant nor animal cells have a cell wall, but both have a cell membrane.",
+    "Plant cells have both a rigid cell wall and a cell membrane, while animal cells only have a flexible cell membrane.",
+    "Animal cells have both a rigid cell wall and a cell membrane, while plant cells only have a flexible cell membrane."
+   ],
+   "hi": [
+    "पादप और जन्तु दोनों कोशिकाओं में कोशिका भित्ति होती है लेकिन केवल पादप कोशिकाओं में कोशिका झिल्ली होती है।",
+    "न तो पादप और न ही जन्तु कोशिकाओं में कोशिका भित्ति होती है, लेकिन दोनों में कोशिका झिल्ली होती है।",
+    "पादप कोशिकाओं में कोशिका भित्ति और कोशिका झिल्ली दोनों दृढ़ होती हैं, जबकि जन्तु कोशिकाओं में केवल नम्य कोशिका झिल्ली होती है।",
+    "जन्तु कोशिकाओं में कोशिका भित्ति और कोशिका झिल्ली दोनों दृढ़ होती हैं, जबकि पादप कोशिकाओं में केवल नम्य कोशिका झिल्ली होती है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compare plant and animal cells",
+   "keyConcept": "Cell wall vs cell membrane",
+   "en": "Plant cells have a rigid cell wall plus a cell membrane, while animal cells have only a flexible cell membrane.",
+   "hi": "पादप कोशिकाओं में दृढ़ कोशिका भित्ति और कोशिका झिल्ली दोनों होती हैं, जबकि जन्तु कोशिकाओं में केवल नम्य कोशिका झिल्ली होती है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 23,
+  "setNo": 37,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which cell organelle is responsible for packaging and dispatching materials within or outside the cell?",
+   "hi": "कौन-सा कोशिकांग कोशिका के भीतर या बाहर द्रव्य को संवेष्टित करने (packaging) तथा प्रेषण (dispatching) के लिए उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "Ribosome",
+    "Mitochondria",
+    "Golgi apparatus",
+    "Nucleus"
+   ],
+   "hi": [
+    "राइबोसोम",
+    "माइटोकॉन्ड्रिया",
+    "गॉल्जी उपकरण",
+    "नाभिक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall organelle function",
+   "keyConcept": "Golgi apparatus",
+   "en": "The Golgi apparatus packages and dispatches materials within and outside the cell.",
+   "hi": "गॉल्जी उपकरण कोशिका के भीतर और बाहर द्रव्य का संवेष्टन और प्रेषण करता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 2,
+  "setNo": 38,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles do NOT have their own DNA?",
+   "hi": "निम्नलिखित में से किस कोशिका अंगक का अपना स्वयं का DNA नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Plastids",
+    "Mitochondria",
+    "Nucleus",
+    "Lysosomes"
+   ],
+   "hi": [
+    "प्लास्टिड",
+    "माइटोकॉन्ड्रिया",
+    "न्यूक्लियस",
+    "लाइसोसोम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall organelles with own DNA",
+   "keyConcept": "Organelle DNA",
+   "en": "Mitochondria, plastids and nucleus have DNA, but lysosomes do not have their own DNA.",
+   "hi": "माइटोकॉन्ड्रिया, प्लास्टिड और न्यूक्लियस में DNA होता है, पर लाइसोसोम का अपना DNA नहीं होता।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 15,
+  "setNo": 39,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is a crop variety improvement method by introducing a gene that would provide the desired characteristics?",
+   "hi": "निम्नलिखित में से कौन-सी एक ऐसी फसल किस्म सुधार विधि है, जिसमें वांछित अभिलक्षण प्रदान करने वाले जीन को समाविष्ट किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Genetically modified crops",
+    "Budding",
+    "Natural vegetative reproduction",
+    "Grafting"
+   ],
+   "hi": [
+    "आनुवंशिकत: विकसित फसलें (Genetically modified crops)",
+    "मुकुलन (Budding)",
+    "प्राकृतिक कायिक जनन (Natural vegetative reproduction)",
+    "कलम बांधना (Grafting)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Identify gene-introduction method",
+   "keyConcept": "Genetically modified crops",
+   "en": "Introducing a desired gene into a crop produces genetically modified crops.",
+   "hi": "फसल में वांछित जीन समाविष्ट करने से आनुवंशिकत: विकसित फसलें बनती हैं।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 15,
+  "setNo": 41,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the percentage of having a male child if the sex chromosomes of the father are XY and those of the mother are XX?",
+   "hi": "यदि पिता के लिंग गुणसूत्र XY हैं और माता के लिंग गुणसूत्र XX हैं तो पुत्र होने की संभावना कितने प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "50%",
+    "75%",
+    "100%",
+    "25%"
+   ],
+   "hi": [
+    "50%",
+    "75%",
+    "100%",
+    "25%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Probability cross",
+   "keyConcept": "XX × XY cross",
+   "en": "The father gives X or Y with equal chance, so half the children are expected to be XY (male): 50%.",
+   "hi": "पिता समान संभावना से X या Y देता है, इसलिए आधे बच्चे XY (पुत्र) होने की संभावना है: 50%।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 23,
+  "setNo": 41,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The fluid content inside the plasma membrane, which also contains many specialised cell organelles, is called:",
+   "hi": "प्लाज्मा झिल्ली के भीतर तरल पदार्थ सामग्री को क्या कहा जाता है, जिसमें कई विशिष्ट कोशिकांग भी होते हैं?"
+  },
+  "options": {
+   "en": [
+    "vacuoplasm",
+    "cytoplasm",
+    "plasmin",
+    "nucleoplasm"
+   ],
+   "hi": [
+    "वैक्यूओप्लाज्म (vacuoplasm)",
+    "कोशिकाद्रव्य (cytoplasm)",
+    "प्लाज़्मिन (plasmin)",
+    "केंद्रकद्रव्य (nucleoplasm)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall cell part",
+   "keyConcept": "Cytoplasm",
+   "en": "The jelly-like fluid inside the plasma membrane containing cell organelles is the cytoplasm.",
+   "hi": "प्लाज्मा झिल्ली के भीतर कोशिकांगों वाला जेली जैसा तरल कोशिकाद्रव्य कहलाता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 14,
+  "setNo": 42,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following simple permanent tissues have its cell walls lignified?",
+   "hi": "निम्नलिखित में से किस सरल स्थायी ऊतक में कोशिका भित्तियां, लिग्निफाइड (lignified) होती है?"
+  },
+  "options": {
+   "en": [
+    "Sclerenchyma",
+    "Phloem",
+    "Parenchyma",
+    "Collenchyma"
+   ],
+   "hi": [
+    "दृढ़ोतक (Sclerenchyma)",
+    "फ्लोएम (Phloem)",
+    "मृदूतक (Parenchyma)",
+    "श्लेषोतक (Collenchyma)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Classify tissue",
+   "keyConcept": "Sclerenchyma",
+   "en": "Sclerenchyma cells have thick lignified walls that provide mechanical strength and make the tissue hard.",
+   "hi": "दृढ़ोतक की कोशिकाओं की भित्तियाँ मोटी और लिग्निनयुक्त होती हैं, जो यांत्रिक शक्ति देती हैं और ऊतक को कठोर बनाती हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 2,
+  "setNo": 43,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The discovery of which subatomic particle led to the development of Thomson's model?",
+   "hi": "किस अवपरमाण्विक कण की खोज ने थॉमसन के मॉडल का विकास किया?"
+  },
+  "options": {
+   "en": [
+    "Electron",
+    "Neutron",
+    "Positron",
+    "Proton"
+   ],
+   "hi": [
+    "इलेक्ट्रॉन",
+    "न्यूट्रॉन",
+    "पॉजिट्रान",
+    "प्रोटॉन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall discovery",
+   "keyConcept": "Electron and Thomson model",
+   "en": "Thomson's plum-pudding model followed his discovery of the electron in 1897.",
+   "hi": "थॉमसन का प्लम-पुडिंग मॉडल 1897 में इलेक्ट्रॉन की उनकी खोज के बाद आया।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 5,
+  "setNo": 43,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT a membrane bound organelle in eukaryotic cells?",
+   "hi": "निम्नलिखित में से कौन-सा, यूकेरियोटिक कोशिकाओं में झिल्ली परिबद्ध अंगक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Lysosome",
+    "Chromoplast",
+    "Vacuole",
+    "Ribosome"
+   ],
+   "hi": [
+    "लाइसोसोम (Lysosome)",
+    "क्रोमोप्लास्ट (Chromoplast)",
+    "वैकुओल (Vacuole)",
+    "राइबोसोम (Ribosome)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Classify organelle",
+   "keyConcept": "Ribosome has no membrane",
+   "en": "Ribosomes are not membrane-bound; lysosomes, chromoplasts and vacuoles are surrounded by membranes.",
+   "hi": "राइबोसोम झिल्ली से घिरे नहीं होते; लाइसोसोम, क्रोमोप्लास्ट और रिक्तिका झिल्ली से घिरे होते हैं।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 9,
+  "setNo": 43,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cells change shape by changing the amount of water in them?",
+   "hi": "निम्नलिखित में से कौन-सी कोशिकाएँ जलांश में परिवर्तन करके अपना आकार बदलती हैं?"
+  },
+  "options": {
+   "en": [
+    "Smooth muscle cell",
+    "Cardiac muscle cell",
+    "Striated muscle cell",
+    "Plant cell"
+   ],
+   "hi": [
+    "चिकनी मांसपेशीय कोशिका",
+    "हृदय की मांसपेशीय कोशिका",
+    "स्ट्राइटेड मांसपेशीय कोशिका",
+    "पादप कोशिका"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall cell behaviour",
+   "keyConcept": "Water and cell shape",
+   "en": "Plant cells (e.g. guard cells) change shape as water enters or leaves, becoming turgid or flaccid.",
+   "hi": "पादप कोशिकाएँ (जैसे द्वार कोशिकाएँ) जल के आने या जाने से आकार बदलती हैं, स्फीत या शिथिल हो जाती हैं।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 12,
+  "setNo": 43,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "During inheritance studies, how many copies of the factor was proposed by Mendel, which was controlling traits present in sexually reproducing organisms?",
+   "hi": "वंशानुक्रम अध्ययनों के दौरान, मेंडल ने उस कारक की कितनी प्रतियां (copies) प्रस्तावित कीं, जो लैंगिक रूप से प्रजनन करने वाले जीवों में मौजूद विशेषकों (traits) को नियंत्रित करता था?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall Mendel's proposal",
+   "keyConcept": "Two copies of a factor",
+   "en": "Mendel proposed that each trait is controlled by two copies (alleles) of a factor, one from each parent.",
+   "hi": "मेंडल ने प्रस्तावित किया कि प्रत्येक विशेषक एक कारक की दो प्रतियों (युग्मविकल्पियों) से नियंत्रित होता है, एक-एक प्रत्येक जनक से।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 7,
+  "setNo": 44,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following explains the absence of recessive traits in the F₁ generation and their reappearance in the F₂ generation in Mendal’s experiment?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प मेंडल के प्रयोग में F₁ पीढ़ी में अप्रभावी लक्षणों की अनुपस्थिति और F₂पीढ़ी में उनकी पुनः उपस्थिति की व्याख्या करता है?"
+  },
+  "options": {
+   "en": [
+    "Recessive alleles are hidden in F₁ but reappear in F₂ due to segregation.",
+    "Recessive traits skip generations randomly",
+    "Recessive traits become dominant in F₂ generation.",
+    "Recessive traits are completely destroyed in the F₁ generation"
+   ],
+   "hi": [
+    "अप्रभावी ऐलील F₁ में छिपे रहते हैं, लेकिन पृथक्करण के कारण F₂ में पुनः प्रकट हो जाते हैं।",
+    "अप्रभावी विशेषक अनियमित रूप से पीढ़ियों को छोड़ देते हैं।",
+    "अप्रभावी विशेषक F₂ पीढ़ी में प्रभावी हो जाते हैं।",
+    "F₁ पीढ़ी में अप्रभावी विशेषक पूर्ण रूप से नष्ट हो जाते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Mendel cross",
+   "keyConcept": "Segregation of alleles",
+   "en": "In F₁ the dominant allele masks the recessive one; segregation during gamete formation lets recessive alleles reunite and reappear in F₂.",
+   "hi": "F₁ में प्रभावी ऐलील अप्रभावी को छिपा देता है; युग्मक निर्माण में पृथक्करण से अप्रभावी ऐलील पुनः मिलकर F₂ में प्रकट होते हैं।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 14,
+  "setNo": 44,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following structures is present at the surface of the rough endoplasmic reticulum membrane?",
+   "hi": "निम्नलिखित में से कौन-सी संरचना, रूक्ष अंतःप्रद्रव्यी जालिका झिल्ली की पृष्ठ पर उपस्थित होती है?"
+  },
+  "options": {
+   "en": [
+    "Plasma membrane",
+    "Chromosome",
+    "Ribosome",
+    "Cell wall"
+   ],
+   "hi": [
+    "प्लाज्मा झिल्ली",
+    "क्रोमोसोम",
+    "राइबोसोम",
+    "कोशिका भित्ति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall cell structure",
+   "keyConcept": "Rough endoplasmic reticulum",
+   "en": "Ribosomes stud the surface of rough endoplasmic reticulum, giving it a rough appearance and aiding protein synthesis.",
+   "hi": "राइबोसोम रूक्ष अंतःप्रद्रव्यी जालिका की सतह पर लगे होते हैं, जिससे वह रूक्ष दिखती है और प्रोटीन संश्लेषण में सहायता मिलती है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 16,
+  "setNo": 44,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements is FALSE regarding cells?",
+   "hi": "कोशिकाओं के संबंध में निम्नलिखित में से कौन-सा कथन असत्य है?"
+  },
+  "options": {
+   "en": [
+    "Cells can be round, oval, spindle-shaped or branched.",
+    "Nerve cells are long to help in the conduction of impulses.",
+    "Cell shape is often related to its function.",
+    "All cells are of the same size and shape."
+   ],
+   "hi": [
+    "कोशिकाएँ गोल, अंडाकार, तर्कुरूपी या शाखित हो सकती हैं।",
+    "तंत्रिका कोशिकाएं आवेगों के चालन में सहायता करने के लिए लंबी होती हैं।",
+    "कोशिका की आकृति प्राय: उसके कार्य से संबंधित होती है।",
+    "सभी कोशिकाएँ समान आकारऔर आकृति की होती हैं।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Identify false statement",
+   "keyConcept": "Cell size and shape",
+   "en": "Cells vary widely in size and shape according to function; they are not all the same.",
+   "hi": "कोशिकाएँ कार्य के अनुसार आकार और आकृति में बहुत भिन्न होती हैं; सभी समान नहीं होतीं।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 1,
+  "setNo": 46,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following characteristics of pea was a dominant trait, used by Mendel in his experiments?",
+   "hi": "मटर का निम्नलिखित में से कौन-सा लक्षण एक प्रभावी विशेषक था, जिसका उपयोग मेंडल द्वारा अपने प्रयोगों में किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Green Seeds",
+    "Wrinkled Seeds",
+    "Dwarf Plants",
+    "Tall Plants"
+   ],
+   "hi": [
+    "हरे बीज (Green Seeds)",
+    "झुर्रीदार बीज (Wrinkled Seeds)",
+    "छोटे पादप (Dwarf Plants)",
+    "लंबे पादप (Tall Plants)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Mendel traits",
+   "keyConcept": "Dominant trait",
+   "en": "In Mendel pea experiments, tallness was dominant over dwarfness, so tall plants is the dominant trait.",
+   "hi": "मेंडल के मटर प्रयोगों में लंबापन बौनेपन पर प्रभावी था, इसलिए लंबे पादप प्रभावी लक्षण हैं।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 21,
+  "setNo": 46,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The dense structure inside the nucleus that produces ribosomes is called the _____.",
+   "hi": "नाभिक के अंदर की सघन संरचना जो राइबोसोम का निर्माण करती है उसे _____ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "mitochondria",
+    "lysosome",
+    "centrosome",
+    "nucleolus"
+   ],
+   "hi": [
+    "माइटोकॉन्ड्रिया (nucleolus)",
+    "लाइसोसोम (lysosome)",
+    "सेंट्रोसोम (centrosome)",
+    "न्यूक्लियस (nucleolus)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cell structure",
+   "keyConcept": "Nucleolus",
+   "en": "The nucleolus inside the nucleus produces ribosomal components.",
+   "hi": "केंद्रक के अंदर स्थित केंद्रिका राइबोसोम के घटक बनाती है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 25,
+  "setNo": 46,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the primary function of the structure 'A' attached to the rough endoplasmic reticulum in the given diagram?",
+   "hi": "दिए गए चित्र में रूक्ष अंतर्द्रव्यी जालिका (rough endoplasmic reticulum) से जुड़ी संरचना 'A' का प्राथमिक कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Digestion of food particles",
+    "Storing genetic material",
+    "Production of fat molecules",
+    "Manufacturing proteins"
+   ],
+   "hi": [
+    "भोजन कणों का पाचन",
+    "आनुवंशिक पदार्थ का भंडारण",
+    "वसा अणुओं का उत्पादन",
+    "प्रोटीन निर्माण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Identify diagram structure",
+   "keyConcept": "Ribosomes on rough ER",
+   "en": "Structure A is ribosomes on rough endoplasmic reticulum, which manufacture proteins.",
+   "hi": "संरचना A खुरदरी अंतर्द्रव्यी जालिका पर स्थित राइबोसोम है, जो प्रोटीन बनाते हैं।"
+  },
+  "image": "/images/groupd2024/s46-q25-er-en.svg",
+  "image_hi": "/images/groupd2024/s46-q25-er-hi.svg",
+  "image_en": "/images/groupd2024/s46-q25-er-en.svg"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 2,
+  "setNo": 47,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the primary component of the plant cell wall?",
+   "hi": "पादप कोशिका भित्ति का प्राथमिक अवयव क्या है?"
+  },
+  "options": {
+   "en": [
+    "Cutin",
+    "Suberin",
+    "Cellulose",
+    "Lignin"
+   ],
+   "hi": [
+    "क्यूटिन (Cutin)",
+    "सुबेरिन (Suberin)",
+    "सेल्यूलोज (Cellulose)",
+    "लिग्निन (Lignin)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall cell wall",
+   "keyConcept": "Cellulose",
+   "en": "Plant cell walls are mainly made of cellulose.",
+   "hi": "पादप कोशिका भित्ति मुख्यतः सेलुलोज़ से बनी होती है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 15,
+  "setNo": 49,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "According to Mendel, when a tall pea plant (TT) is crossed with a short pea plant (tt), the F1 offspring will be:",
+   "hi": "मेंडल के अनुसार, जब एक लंबे मटर के पौधे (TT) का संकरण एक बौने मटर के पौधे (tt) के साथ किया जाता है, तो F1 संतति में ____________ होगें।"
+  },
+  "options": {
+   "en": [
+    "50% tall (Tt), 50% short (tt)",
+    "all tall (Tt)",
+    "all short (tt)",
+    "75% tall (TT/Tt), 25% short (tt)"
+   ],
+   "hi": [
+    "50% लंबे (Tt), 50% बौने (tt)",
+    "सभी लंबे (Tt)",
+    "सभी बौने (tt)",
+    "75% लंबे (TT/Tt), 25% बौने (tt)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Mendel cross",
+   "keyConcept": "TT x tt cross",
+   "en": "TT × tt gives all Tt offspring, all tall.",
+   "hi": "TT × tt से सभी Tt संतानें मिलती हैं, सभी लंबी होती हैं।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 17,
+  "setNo": 49,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements about lysosomes is correct?",
+   "hi": "लाइसोसोम के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Lysosomes contain digestive enzymes.",
+    "Lysosomes synthesise fats.",
+    "Lysosomes contain growth hormones.",
+    "Lysosomes synthesise proteins."
+   ],
+   "hi": [
+    "लाइसोसोम में पाचक एंजाइम होते हैं।",
+    "लाइसोसोम वसा का संश्लेषण करते हैं।",
+    "लाइसोसोम में वृद्धिकर हार्मोन होते हैं।",
+    "लाइसोसोम प्रोटीन का संश्लेषण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Lysosome function",
+   "keyConcept": "Digestive enzymes",
+   "en": "Lysosomes contain digestive enzymes.",
+   "hi": "लाइसोसोम में पाचक एंजाइम होते हैं।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 3,
+  "setNo": 51,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is the correct function of the Golgi body in a plant cell?",
+   "hi": "निम्नलिखित में से कौन-सा, पादप कोशिका में गॉल्जी काय का सही कार्य है?"
+  },
+  "options": {
+   "en": [
+    "Providing protection to the cell.",
+    "Helping in the synthesis of proteins.",
+    "Maintaining the shape of the cell.",
+    "Supporting the formation of lysosomes."
+   ],
+   "hi": [
+    "कोशिका को सुरक्षा प्रदान करना",
+    "प्रोटीन के संश्लेषण में सहायता करना",
+    "कोशिका का आकार बनाए रखना",
+    "लाइसोसोम के निर्माण में सहायता करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall Golgi function",
+   "keyConcept": "Golgi body packages materials and helps form lysosomes",
+   "en": "The Golgi apparatus modifies and packages substances and supports lysosome formation.",
+   "hi": "गॉल्जी काय पदार्थों को संशोधित व पैक करता है और लाइसोसोम बनने में सहायता करता है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 17,
+  "setNo": 51,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements about variations is INCORRECT?",
+   "hi": "विविधताओं के बारे में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Ensures species survival during disasters",
+    "Provides resilience against diseases",
+    "Variation makes species prone to extinction.",
+    "Variation enables adaptation to changing environments."
+   ],
+   "hi": [
+    "आपदाओं के दौरान प्रजातियों के अस्तित्व को सुनिश्चित करता है।",
+    "रोगों के प्रति लचीलापन प्रदान करता है।",
+    "विविधता के कारण प्रजातियाँ विलुप्त होने की ओर अग्रसर होती हैं।",
+    "विविधता बदलते वातावरण के अनुकूल ढलने में सक्षम बनाती है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Check each statement",
+   "keyConcept": "Variation aids survival, adaptation and disease resilience",
+   "en": "Variation helps survival and adaptation; saying it makes species prone to extinction is incorrect.",
+   "hi": "विभिन्नता उत्तरजीविता और अनुकूलन में मदद करती है; यह कहना कि इससे विलुप्ति का खतरा बढ़ता है, गलत है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 19,
+  "setNo": 51,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following ensures that the DNA amount is NOT doubled in every generation?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प यह सुनिश्चित करता है, कि प्रत्येक पीढ़ी में DNA की मात्रा दोगुनी न हो?"
+  },
+  "options": {
+   "en": [
+    "Reduction of DNA in gametes",
+    "Division of neurons",
+    "Division of body cells",
+    "Consistency of DNA in gametes"
+   ],
+   "hi": [
+    "DNA का युग्मकों में अपचयन (Reduction)",
+    "न्यूरॉन्स का विभाजन",
+    "देह कोशिकाओं का विभाजन",
+    "DNA की युग्मकों में संगति (Consistency)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall meiosis in gametes",
+   "keyConcept": "Gametes carry half DNA; fertilisation restores amount",
+   "en": "Reduction of DNA in gametes prevents doubling every generation, as fusion restores the normal amount.",
+   "hi": "युग्मकों में DNA की कमी हर पीढ़ी में दोगुना होने से रोकती है, क्योंकि संलयन से सामान्य मात्रा बहाल हो जाती है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 3,
+  "setNo": 52,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The smooth endoplasmic reticulum (SER) helps in the manufacture of ___________.",
+   "hi": "चिकनी अंतःप्रद्रव्यी जालिका (SER) ___________ के निर्माण में सहायक होती है।"
+  },
+  "options": {
+   "en": [
+    "lipids (fats)",
+    "starch",
+    "DNA",
+    "proteins"
+   ],
+   "hi": [
+    "लिपिड (वसा)",
+    "स्टार्च",
+    "डीएनए",
+    "प्रोटीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall SER function",
+   "keyConcept": "Smooth ER makes lipids; rough ER makes proteins",
+   "en": "Smooth endoplasmic reticulum helps manufacture lipids (fats).",
+   "hi": "चिकनी अंतर्द्रव्यी जालिका लिपिड (वसा) बनाने में सहायता करती है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 10,
+  "setNo": 52,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What conclusion can be drawn from the microscopic observation of onion peel cells?",
+   "hi": "प्याज के छिलके की कोशिकाओं के सूक्ष्म अवलोकन से क्या निष्कर्ष निकाला जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "All onions are made up of similar small structures called cells",
+    "The size of the onion decides the shape of its individual cells",
+    "Each onion peel contains cells of different composition",
+    "Onion bulbs contain different cell types for different functions"
+   ],
+   "hi": [
+    "सभी प्याज समान लघु संरचनाओं से बने होते हैं, जिन्हें कोशिकाएं कहते हैं",
+    "प्याज की आकृति उसकी कोशिकाओं के आकार को निर्धारित करता है",
+    "प्रत्येक प्याज के छिलके में भिन्न संघटन वाली कोशिकाएं होती हैं",
+    "प्याज शल्ककंदों में भिन्न कार्यों के लिए भिन्न प्रकार की कोशिकाएं होती हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Interpret microscopic observation",
+   "keyConcept": "Onion peel shows many similar cells",
+   "en": "Onion peel under microscope shows similar small structures called cells making up the onion.",
+   "hi": "सूक्ष्मदर्शी में प्याज़ की झिल्ली समान छोटी संरचनाएँ दिखाती है जिन्हें कोशिकाएँ कहते हैं।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 18,
+  "setNo": 52,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "How many contrasting characters were used by Mendel to formulate the laws of inheritance?",
+   "hi": "मेंडल ने वंशानुक्रम के नियमों को प्रतिपादित करने के लिए कितने विपरीत लक्षणों का उपयोग किया?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "8",
+    "4",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "8",
+    "4",
+    "7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall Mendel's traits",
+   "keyConcept": "Mendel studied 7 contrasting characters",
+   "en": "Mendel used seven pairs of contrasting characters in pea plants.",
+   "hi": "मेंडल ने मटर में सात युग्म विपरीत लक्षणों का अध्ययन किया।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 8,
+  "setNo": 53,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelles have cisterns and is involved in the formation of lysosomes?",
+   "hi": "निम्नलिखित में से किस कोशिका अंगक में कुंडिका होते हैं और लयनकाय के निर्माण में शामिल होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Golgi apparatus",
+    "Leucoplast",
+    "Chromoplast",
+    "Mitochondria"
+   ],
+   "hi": [
+    "गॉल्जी उपकरण (Golgi apparatus)",
+    "अवर्णीलवक (Leucoplast)",
+    "वर्णलवक (Chromoplast)",
+    "सूत्रकणिका (Mitochondria)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall Golgi structure/function",
+   "keyConcept": "Golgi has cisternae, forms lysosomes",
+   "en": "Golgi apparatus has cisterns (cisternae) and is involved in lysosome formation.",
+   "hi": "गॉल्जी उपकरण में कुंड (सिस्टर्नी) होते हैं और यह लाइसोसोम निर्माण में शामिल है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 23,
+  "setNo": 57,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the immediate result of the fusion between the male and female germ cells in plants?",
+   "hi": "पौधों में नर और मादा जनन कोशिकाओं के बीच संलयन का तत्काल परिणाम क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Pollen tube",
+    "Zygote",
+    "Ovule",
+    "Seed coat"
+   ],
+   "hi": [
+    "पराग नली",
+    "युग्मनज",
+    "बीजांड",
+    "बीज आवरण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fusion of gametes",
+   "keyConcept": "Fertilisation in plants",
+   "en": "Fusion of male and female germ cells immediately forms the zygote.",
+   "hi": "नर और मादा युग्मकों के संलयन से तुरंत युग्मनज बनता है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 12,
+  "setNo": 58,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the function of the nuclear membrane in a cell?",
+   "hi": "कोशिका में केन्द्रक झिल्ली का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "It stores digestive enzymes for chromosomal activities.",
+    "It prevents the entry of gases and water molecules into the nucleus.",
+    "It regulates the transfer of material between nucleus and cytoplasm.",
+    "It provides energy for nuclear division during mitosis."
+   ],
+   "hi": [
+    "यह गुणसूत्रीय गतिविधियों के लिए पाचक एंजाइमों का भंडारण करता है।",
+    "यह केंद्रक में गैसों और जल के अणुओं के प्रवेश को रोकता है।",
+    "यह केंद्रक और कोशिकाद्रव्य के बीच पदार्थ के स्थानांतरण को नियंत्रित करता है।",
+    "यह समसूत्रण के दौरान केंद्रक विभाजन के लिए ऊर्जा प्रदान करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Nuclear membrane role",
+   "keyConcept": "Cell nucleus",
+   "en": "It regulates transfer of material between nucleus and cytoplasm.",
+   "hi": "यह केंद्रक और कोशिकाद्रव्य के बीच पदार्थों के स्थानांतरण को नियंत्रित करती है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 19,
+  "setNo": 58,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the primary function of lysosomes in a cell?",
+   "hi": "कोशिका में लाइसोसोम का प्राथमिक कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Regulation of water and mineral balance within the cytoplasm",
+    "Production of energy in the form of ATP molecules",
+    "Digestion of foreign materials and worn-out organelles",
+    "Synthesis of proteins and lipids for cell membranes"
+   ],
+   "hi": [
+    "कोशिकाद्रव्य में जल और खनिज संतुलन का नियमन",
+    "ATP अणुओं के रूप में ऊर्जा का उत्पादन",
+    "बाहरी पदार्थों और घिसे हुए कोशिकांगों का पाचन",
+    "कोशिका झिल्लियों के लिए प्रोटीन और लिपिड का संश्लेषण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Lysosome function",
+   "keyConcept": "Lysosomes",
+   "en": "Lysosomes digest foreign materials and worn-out organelles ('suicide bags').",
+   "hi": "लाइसोसोम बाहरी पदार्थों और जीर्ण अंगकों का पाचन करते हैं ('आत्मघाती थैली')।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 24,
+  "setNo": 58,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following correctly distinguishes binary fission from multiple fission in unicellular organisms?",
+   "hi": "निम्नलिखित में से कौन-सा कथन, एककोशिकीय जीवों में द्वि-खंडन और बहु-खंडन के बीच सही अंतर करता है?"
+  },
+  "options": {
+   "en": [
+    "Binary fission produces two daughter cells, whereas multiple fission produces many daughter cells at once.",
+    "Binary fission occurs only in multicellular organisms, while multiple fission occurs in unicellular ones.",
+    "Binary fission results in many daughter cells, while multiple fission forms only two.",
+    "Binary fission requires spores, but multiple fission does not."
+   ],
+   "hi": [
+    "द्वि-खंडन से दो संतति कोशिकाओं का निर्माण होता हैं, जबकि बहु खंडन से एक साथ कईसंतति कोशिकाओं का निर्माण होता है।",
+    "द्वि-खंडन केवल बहुकोशिकीय जीवों में होता है, जबकि बहु खंडन एककोशिकीय जीवों में होता है।",
+    "द्वि-खंडन के परिणामस्वरूप कई संतति कोशिकाएं बनती हैं, जबकि बहु खंडन से केवल दो संतति कोशिकाएं बनती हैं।",
+    "द्वि-खंडन के लिए बीजाणुओं की आवश्यकता होती है, लेकिन बहु खंडन के लिए बीजाणुओं की आवश्यकता नहीं होती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Two vs many daughters",
+   "keyConcept": "Binary and multiple fission",
+   "en": "Binary fission gives two daughter cells; multiple fission gives many at once.",
+   "hi": "द्विखंडन से दो संतति कोशिकाएँ और बहुखंडन से एक साथ अनेक बनती हैं।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 5,
+  "setNo": 60,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Who first described the nucleus as a cell organelle in 1831?",
+   "hi": "1831 में किसने पहली बार केन्द्रक (nucleus) को कोशिका अंगक के रूप में वर्णित किया था?"
+  },
+  "options": {
+   "en": [
+    "Robert Brown",
+    "Rudolf Virchow",
+    "Anton van Leeuwenhoek",
+    "Robert Hooke"
+   ],
+   "hi": [
+    "रॉबर्ट ब्राउन (Robert Brown)",
+    "रुडोल्फ विरचो (Rudolf Virchow)",
+    "एंटोन वैन लीउवेनहॉक (Anton van Leeuwenhoek)",
+    "रॉबर्ट हुक (Robert Hooke)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "History of nucleus",
+   "keyConcept": "Cell discovery",
+   "en": "Robert Brown first described the nucleus in 1831.",
+   "hi": "रॉबर्ट ब्राउन ने 1831 में केंद्रक का वर्णन किया।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 10,
+  "setNo": 60,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What determines the sex of a child in humans?",
+   "hi": "मनुष्य में बच्चे का लिंग (sex) निर्धारण किससे होता है?"
+  },
+  "options": {
+   "en": [
+    "Number of autosomes",
+    "Mitochondrial DNA",
+    "Father’s sperm",
+    "Mother’s ovum"
+   ],
+   "hi": [
+    "ऑटोसोम की संख्या",
+    "माइटोकॉन्ड्रियल DNA",
+    "पिता का शुक्राणु",
+    "माता का अंडाणु"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "X or Y sperm",
+   "keyConcept": "Sex determination",
+   "en": "Father's sperm carries X or Y chromosome, determining child's sex.",
+   "hi": "पिता के शुक्राणु में X या Y गुणसूत्र होता है, जो बच्चे का लिंग तय करता है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 1,
+  "setNo": 61,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following best describes the relation between a cell’s shape and its role?",
+   "hi": "निम्नलिखित में से कौन-सा कथन, कोशिका की आकृति और उसकी भूमिका के बीच संबंध का सर्वोत्तम रूप से वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "Cell shape is random.",
+    "Cell shape supports its specific function.",
+    "All cells are round regardless of function.",
+    "All cells have the same function."
+   ],
+   "hi": [
+    "कोशिका की आकृति यादृच्छिक होती है।",
+    "कोशिका की आकृति उसके विशिष्ट कार्य में सहायता करती है।",
+    "सभी कोशिकाएं गोल होती हैं चाहे उनका कार्य कुछ भी हो।",
+    "सभी कोशिकाओं का कार्य समान होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cell structure-function relation",
+   "keyConcept": "Cell shape and function",
+   "en": "A cell's shape is adapted to its job, e.g. long nerve cells carry signals and RBCs' disc shape helps carry oxygen. So shape supports its specific function (B).",
+   "hi": "कोशिका का आकार उसके कार्य के अनुकूल होता है, जैसे लंबी तंत्रिका कोशिकाएँ संकेत ले जाती हैं और RBC की तश्तरी-आकृति ऑक्सीजन वहन में मदद करती है। अतः आकार उसके विशिष्ट कार्य का समर्थन करता है (B)।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 7,
+  "setNo": 61,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the name of the fluid present inside a plant cell vacuole?",
+   "hi": "पादप कोशिका रिक्तिका (vacuole) के अंदर उपस्थित तरल का नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Cytoplasm",
+    "Protoplasm",
+    "Nucleoplasm",
+    "Cell sap"
+   ],
+   "hi": [
+    "कोशिकाद्रव्य (Cytoplasm)",
+    "जीवद्रव्य (Protoplasm)",
+    "केन्द्रकद्रव्य (Nucleoplasm)",
+    "कोशिका रस (Cell sap)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall plant cell vacuole",
+   "keyConcept": "Cell sap",
+   "en": "The large central vacuole of a plant cell is filled with cell sap containing water, salts and other substances (D).",
+   "hi": "पादप कोशिका की बड़ी केंद्रीय रसधानी कोशिका रस से भरी होती है जिसमें जल, लवण आदि होते हैं (D)।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 25,
+  "setNo": 61,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following features are displayed by all cells under a microscope?",
+   "hi": "निम्नलिखित में से कौन-सी विशेषताएं, सूक्ष्मदर्शी के नीचे सभी कोशिकाओं द्वारा प्रदर्शित होती हैं?"
+  },
+  "options": {
+   "en": [
+    "Only plasma membrane and nucleus",
+    "Plasma membrane, nucleus and cytoplasm",
+    "Only plasma membrane and cytoplasm",
+    "Only nucleus and cytoplasm"
+   ],
+   "hi": [
+    "केवल प्लाज्मा झिल्ली और नाभिक",
+    "प्लाज्मा झिल्ली, नाभिक और कोशिकाद्रव्य",
+    "केवल प्लाज्मा झिल्ली और कोशिकाद्रव्य",
+    "केवल केन्द्रक और कोशिकाद्रव्य"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall common cell features",
+   "keyConcept": "Common cell components",
+   "en": "All cells have a plasma membrane and cytoplasm; a true nucleus is absent in prokaryotes, so only C is displayed by all cells (C).",
+   "hi": "सभी कोशिकाओं में प्लाज़्मा झिल्ली और कोशिकाद्रव्य होता है; प्रोकैरियोट में वास्तविक केंद्रक नहीं होता, अतः केवल C सभी में पाया जाता है (C)।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 23,
+  "setNo": 62,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is a characteristic feature of meristematic cells?",
+   "hi": "निम्नलिखित में से कौन-सा मेरिस्टेमेटिक कोशिकाओं का एक विशिष्ट लक्षण है?"
+  },
+  "options": {
+   "en": [
+    "Thick walls and large vacuoles",
+    "Thin walls with lignin deposits",
+    "Dead cells with empty spaces",
+    "Dense cytoplasm and lack of vacuoles"
+   ],
+   "hi": [
+    "स्थूल भित्ति और बड़ी रसधानी",
+    "लिग्निन युक्त पतली भित्ति",
+    "रिक्त स्थानों वाली मृत कोशिकाएं",
+    "घना कोशिकाद्रव्य और रसधानी का अभाव"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall meristematic cells",
+   "keyConcept": "Meristematic tissue",
+   "en": "Meristematic cells are actively dividing, with dense cytoplasm, thin walls and no/few vacuoles (D).",
+   "hi": "विभज्योतकी कोशिकाएँ सक्रिय रूप से विभाजित होती हैं, उनमें घना कोशिकाद्रव्य, पतली भित्ति और रसधानी नहीं/बहुत कम होती है (D)।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 8,
+  "setNo": 63,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which process must accompany DNA copying to ensure the formation of functional daughter cells?",
+   "hi": "कार्यात्मक संतति कोशिकाओं के निर्माण को सुनिश्चित करने के लिए DNA प्रतिलिपीयन के साथ कौन-सी प्रक्रिया होनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Chromosomal mutation",
+    "Creation of additional cellular apparatus",
+    "Protein synthesis only",
+    "RNA transcription only"
+   ],
+   "hi": [
+    "गुणसूत्र उत्परिवर्तन",
+    "अतिरिक्त सेलुलर उपकरण का निर्माण",
+    "केवल प्रोटीन संश्लेषण",
+    "केवल RNA अनुलेखन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall cell division requirements",
+   "keyConcept": "DNA copying and cell apparatus",
+   "en": "Along with DNA copying, additional cellular apparatus/organelles must be created so daughter cells can function (B).",
+   "hi": "DNA प्रतिलिपि के साथ अतिरिक्त कोशिकीय उपकरण/अंगक भी बनने चाहिए ताकि संतति कोशिकाएँ कार्य कर सकें (B)।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 23,
+  "setNo": 63,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements correctly describes plastids in plant cells?",
+   "hi": "निम्नलिखित में से कौन-सा कथन पादप कोशिकाओं में लवक का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "They are found in prokaryotic cells like bacteria for photosynthesis",
+    "They are present in both plant and animal cells in equal amount",
+    "They are present only in plant cells and absent in animal cells",
+    "They are present only in animal cells and absent in plant cells"
+   ],
+   "hi": [
+    "वे प्रकाश संश्लेषण के लिए बैक्टीरिया जैसी प्रोकैरियोटिक कोशिकाओं में पाए जाते हैं।",
+    "वे पौधे और जंतु कोशिकाओं दोनों में समान मात्रा में मौजूद होते हैं।",
+    "वे केवल पादप कोशिकाओं में मौजूद होते हैं और जंतु कोशिकाओं में अनुपस्थित होते हैं।",
+    "वे केवल जंतु कोशिकाओं में मौजूद होते हैं और पादप कोशिकाओं में अनुपस्थित होते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall plastid occurrence",
+   "keyConcept": "Plastids",
+   "en": "Plastids occur only in plant cells (and some algae), absent in animal cells (C).",
+   "hi": "लवक केवल पादप कोशिकाओं (और कुछ शैवालों) में होते हैं, जंतु कोशिकाओं में नहीं (C)।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 15,
+  "setNo": 64,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cellular organelles performs the function of storage, modification and packaging of products in vesicles?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिकीयअंगक पुटिकाओं में उत्पादों के भंडारण, संशोधन और पैकेजिंग का कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Chloroplast",
+    "Ribosomes",
+    "Vacuoles",
+    "Golgi Complex"
+   ],
+   "hi": [
+    "क्लोरोप्लास्ट (Chloroplast)",
+    "राइबोसोम (Ribosomes)",
+    "रसधानी (Vacuoles)",
+    "गॉल्जी सम्मिश्र (Golgi Complex)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Golgi function",
+   "keyConcept": "Golgi complex",
+   "en": "Golgi complex stores, modifies and packages products in vesicles for dispatch (D).",
+   "hi": "गॉल्जी सम्मिश्र उत्पादों को पुटिकाओं में संग्रहित, संशोधित और पैक करता है (D)।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 18,
+  "setNo": 64,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Muscle cells show higher mitochondrial activity after exercise. The result indicates which of the following?",
+   "hi": "व्यायाम के बाद पेशी कोशिकाएँ अधिक माइटोकॉन्ड्रियल सक्रियता प्रदर्शित करती हैं। परिणाम निम्नलिखित में से किसका संकेत देते हैं?"
+  },
+  "options": {
+   "en": [
+    "Cell division stops.",
+    "Cells are becoming larger.",
+    "Mitochondria cause fatigue.",
+    "More energy is required during activity."
+   ],
+   "hi": [
+    "कोशिका विभाजन रुक जाता है।",
+    "कोशिकाएँ बड़ी हो जाती हैं।",
+    "माइटोकॉन्ड्रिया थकान का कारण बनती हैं।",
+    "सक्रियता के दौरान अधिक ऊर्जा की आवश्यकता होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Interpret mitochondrial activity",
+   "keyConcept": "Mitochondria and energy",
+   "en": "Higher mitochondrial activity after exercise indicates more energy (ATP) is required during activity (D).",
+   "hi": "व्यायाम के बाद अधिक माइटोकॉन्ड्रियल गतिविधि दर्शाती है कि गतिविधि के दौरान अधिक ऊर्जा (ATP) चाहिए (D)।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 5,
+  "setNo": 65,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements correctly explains the variety in the shape and size of cells?",
+   "hi": "निम्नलिखित में से कौन-सा कथन कोशिकाओं की आकृति और आकार में विविधता की सही व्याख्या करता है?"
+  },
+  "options": {
+   "en": [
+    "The shape and size of cells are related to the specific function they perform.",
+    "The shape and size of cells are identical in plants and animals.",
+    "The shape and size of all cells remain constant in every organism.",
+    "The shape and size of cells depend only on the availability of water."
+   ],
+   "hi": [
+    "कोशिकाओं की आकृति और आकार उनके द्वारा किए जाने वाले विशिष्ट कार्य से संबंधित होते हैं।",
+    "पादपों और जंतुओं में कोशिकाओं की आकृति और आकार एक समान होता है।",
+    "सभी कोशिकाओं की आकृति और आकार प्रत्येक जीव में स्थिर रहता है।",
+    "कोशिकाओं की आकृति और आकार केवल जल की उपलब्धता पर निर्भर करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Relate cell shape to function",
+   "keyConcept": "Cell shape and size",
+   "en": "Shape and size of cells relate to the specific function they perform (A).",
+   "hi": "कोशिकाओं का आकार और माप उनके विशिष्ट कार्य से संबंधित होता है (A)।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 17,
+  "setNo": 65,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following contrasting visible characters of garden peas are NOT used by Mendel?",
+   "hi": "मटर (garden peas) के निम्नलिखित विपर्यासी दृश्य लक्षणों में से किसका उपयोग मेंडल द्वारा नहीं किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Green/white seeds",
+    "Tall/short plants",
+    "White/violet flowers",
+    "Round/wrinkled seeds"
+   ],
+   "hi": [
+    "हरे/सफेद बीज",
+    "लंबे/बौने पौधे",
+    "सफेद/बैंगनी पुष्प",
+    "गोल/झुर्रीदार बीज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall Mendel's pea characters",
+   "keyConcept": "Mendel's experiments",
+   "en": "Mendel used yellow/green seeds, tall/short, violet/white flowers, round/wrinkled seeds. Green/white seeds was not a pair used (A).",
+   "hi": "मेंडल ने पीले/हरे बीज, लंबे/बौने, बैंगनी/सफेद फूल, गोल/झुर्रीदार बीज उपयोग किए। हरे/सफेद बीज युग्म उपयोग नहीं हुआ (A)।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 25,
+  "setNo": 66,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following processes represents the most specific purpose of meiotic cell division?",
+   "hi": "निम्नलिखित में से कौन-सी प्रक्रिया, अर्धसूत्री (meiotic) कोशिका विभाजन के सबसे विशिष्ट उद्देश्य का निरूपण करती है?"
+  },
+  "options": {
+   "en": [
+    "Excretion",
+    "Respiration",
+    "Digestion",
+    "Reproduction"
+   ],
+   "hi": [
+    "उत्सर्जन",
+    "श्वसन",
+    "पाचन",
+    "प्रजनन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Purpose of meiosis",
+   "keyConcept": "Meiosis forms gametes for reproduction",
+   "en": "Meiotic division halves chromosome number to form gametes, serving reproduction.",
+   "hi": "अर्धसूत्री विभाजन गुणसूत्र संख्या आधी करके युग्मक बनाता है, जो जनन के लिए है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 6,
+  "setNo": 67,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following statements correctly compares vacuoles in plant and animal cells?",
+   "hi": "निम्नलिखित में से कौन-सा कथन पादप और जंतु कोशिकाओं में रिक्तिकाओं की सही तुलना करता है?"
+  },
+  "options": {
+   "en": [
+    "Plant cells have large vacuoles, animal cells have small ones",
+    "Both plant and animal cells have equal-sized vacuoles",
+    "Vacuoles are absent in both plant and animal cells",
+    "Animal cells have larger vacuoles than plant cells"
+   ],
+   "hi": [
+    "पादप कोशिकाओं में बड़ी रिक्तिकाएँ होती हैं, जबकि जंतु कोशिकाओं में छोटी रिक्तिकाएँ होती हैं",
+    "पादप और जंतु कोशिकाओं दोनों में समान आकार के रिक्तिकाएँ होती हैं",
+    "रिक्तिकाएँ पादप और जंतु दोनों कोशिकाओं में अनुपस्थित होती हैं",
+    "जंतु कोशिकाओं में पादप कोशिकाओं की तुलना में बड़ी रिक्तिकाएँ होती हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Vacuoles",
+   "keyConcept": "Plant large central vacuole; animal small",
+   "en": "Plant cells have large vacuoles, animal cells have small ones.",
+   "hi": "पादप कोशिकाओं में बड़ी रिक्तिकाएँ होती हैं, जंतु कोशिकाओं में छोटी।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 11,
+  "setNo": 67,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the meaning of the phrase “the DNA copies generated will be similar, but may not be identical”?",
+   "hi": "वाक्यांश \"बनने वाली DNA प्रतिकृतियाँ एकसमान तो होंगी, परंतु मौलिक DNA के समरूप नहीं होंगी\" का क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "All DNA copies are identical clones.",
+    "The original DNA is destroyed after copying.",
+    "DNA copies may have slight differences.",
+    "Each DNA copy is totally unrelated."
+   ],
+   "hi": [
+    "सभी DNA प्रतिकृतियाँ समरूप क्लोन हैं।",
+    "प्रतिकृति बनने के बाद मौलिक DNA नष्ट हो जाता है।",
+    "DNA प्रतिकृतियों में थोड़ा अंतर हो सकता है।",
+    "प्रत्येक DNA प्रतिकृति पूरी तरह से असंबंधित होती है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "DNA copying",
+   "keyConcept": "Copies similar but may differ slightly",
+   "en": "DNA copies may have slight differences due to copying variations.",
+   "hi": "प्रतिलिपि भिन्नताओं के कारण DNA प्रतियों में मामूली अंतर हो सकते हैं।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 16,
+  "setNo": 67,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In humans, which parent determines the sex of the child?",
+   "hi": "मनुष्यों में, माता-पिता में से कौन बच्चे का लिंग निर्धारित करता है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Mother",
+    "Child’s own choice",
+    "Both equally"
+   ],
+   "hi": [
+    "पिता",
+    "माता",
+    "बच्चे की अपनी पसंद",
+    "दोनों समान रूप से"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sex determination",
+   "keyConcept": "Father's X/Y sperm determines sex",
+   "en": "The father determines the child's sex through X or Y sperm.",
+   "hi": "पिता X या Y शुक्राणु द्वारा बच्चे का लिंग निर्धारित करता है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 4,
+  "setNo": 69,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Why is the plasma membrane called a selectively permeable membrane?",
+   "hi": "प्लाज्मा झिल्ली को वरणात्मक पारगम्य झिल्ली (selectively permeable membrane) क्यों कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "It allows free and equal movement of all substances.",
+    "It allows only certain substances to pass through while restricting others.",
+    "It prevents all materials from entering or leaving the cell.",
+    "It controls energy production for the entire cell."
+   ],
+   "hi": [
+    "यह सभी पदार्थों को मुक्त और समान संचलन करने देती है।",
+    "यह केवल कुछ पदार्थों को ही पार करने देती है और कुछ को रोकती है।",
+    "यह सभी पदार्थों को कोशिका में प्रवेश करने या बाहर निकलने से रोकती है।",
+    "यह संपूर्ण कोशिका के लिए ऊर्जा उत्पादन को नियंत्रित करती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Plasma membrane",
+   "keyConcept": "Selectively permeable: allows some substances only",
+   "en": "It allows only certain substances to pass while restricting others.",
+   "hi": "यह केवल कुछ पदार्थों को गुजरने देती है और अन्य को रोकती है।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 15,
+  "setNo": 69,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Movement of gases such as CO₂ or O₂ across the cell membrane occurs by __________, from ________ concentration to ________ concentration.",
+   "hi": "कोशिका झिल्ली के आर-पार CO₂ या O₂ जैसी गैसों का पारगमन__________ द्वारा होता है, जो ________ सांद्रता से ________ सांद्रता की ओर होता है।"
+  },
+  "options": {
+   "en": [
+    "diffusion; high; low",
+    "osmosis; low; high",
+    "endocytosis; equal; equal",
+    "active transport; low; high"
+   ],
+   "hi": [
+    "विसरण; उच्च; निम्न",
+    "परासरण; कम; उच्च",
+    "एंडोसाइटोसिस; बराबर; बराबर",
+    "सक्रिय परिवहन; कम; उच्च"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Gas exchange",
+   "keyConcept": "Diffusion high→low concentration",
+   "en": "CO₂ and O₂ move by diffusion from high to low concentration.",
+   "hi": "CO₂ और O₂ विसरण द्वारा उच्च से निम्न सांद्रता की ओर जाते हैं।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 1,
+  "setNo": 70,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The unicellular organism amoeba has a __________ shape.",
+   "hi": "एककोशिकीय जीव अमीबा की आकृति __________ होती है।"
+  },
+  "options": {
+   "en": [
+    "fixed",
+    "sleeper",
+    "changing",
+    "star"
+   ],
+   "hi": [
+    "निश्चित",
+    "चप्पल (स्लीपर) जैसी",
+    "परिवर्तनीय",
+    "स्टार जैसी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Amoeba shape",
+   "keyConcept": "Changing (irregular) shape",
+   "en": "Amoeba has a constantly changing, irregular shape.",
+   "hi": "अमीबा का आकार लगातार बदलता, अनियमित होता है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 18,
+  "setNo": 70,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which description best defines cytoplasm?",
+   "hi": "कौन-सा विवरण कोशिकाद्रव्य को सर्वोत्तम रूप से परिभाषित करता है?"
+  },
+  "options": {
+   "en": [
+    "Genetic material present in the form of chromatin",
+    "Rigid layer outside the plasma membrane providing support",
+    "Fluid content inside the plasma membrane containing organelles",
+    "Network of tubes involved in protein transport within the cell"
+   ],
+   "hi": [
+    "क्रोमैटिन के रूप में उपस्थित आनुवंशिक पदार्थ",
+    "प्लाज्मा झिल्ली के बाहर दृढ़ परत जो आलंब प्रदान करती है",
+    "प्लाज्मा झिल्ली के अंदर तरल पदार्थ की मात्रा जिसमें कोशिकांग होते हैं",
+    "कोशिका के भीतर प्रोटीन परिवहन में शामिल नलिकाओं का जाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cytoplasm",
+   "keyConcept": "Fluid inside membrane containing organelles",
+   "en": "Cytoplasm is the fluid content inside the plasma membrane containing organelles.",
+   "hi": "कोशिकाद्रव्य प्लाज़्मा झिल्ली के अंदर का द्रव है जिसमें कोशिकांग होते हैं।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 24,
+  "setNo": 70,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "If a cell lacks a functional Golgi complex, it would mainly fail in __________.",
+   "hi": "यदि किसी कोशिका में प्रकार्यात्मक गॉल्जी कॉम्प्लेक्स का अभाव है, तो यह मुख्यत:................में विफल होगा।"
+  },
+  "options": {
+   "en": [
+    "controlling cell division",
+    "protein synthesis only",
+    "packaging and secretion",
+    "formation of ATP"
+   ],
+   "hi": [
+    "कोशिका विभाजन नियंत्रण(controlling cell division)",
+    "केवल प्रोटीन संश्लेषण (protein synthesis only)",
+    "पैकेजिंग और स्राव (packaging and secretion)",
+    "ATP का निर्माण (formation of ATP)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Golgi complex",
+   "keyConcept": "Packaging and secretion",
+   "en": "Without Golgi complex the cell fails in packaging and secretion.",
+   "hi": "गॉल्जी सम्मिश्र के बिना कोशिका पैकेजिंग और स्राव में असफल रहती है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 9,
+  "setNo": 72,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Why are vesicles important in the functioning of the Golgi apparatus?",
+   "hi": "गॉल्जी उपकरण के कार्य में पुटिकाएं क्यों महत्वपूर्ण हैं?"
+  },
+  "options": {
+   "en": [
+    "They digest waste materials",
+    "They help in forming the nucleus",
+    "They carry materials to and from the Golgi apparatus",
+    "They generate energy needed for packaging in Golgi apparatus"
+   ],
+   "hi": [
+    "वे अपशिष्ट पदार्थों को पचाते हैं",
+    "वे नाभिक बनाने में मदद करते हैं",
+    "वे गॉल्जी उपकरण से पदार्थों को लाते और ले जाते हैं",
+    "वे गॉल्जी उपकरण में पैकेजिंग के लिए आवश्यक ऊर्जा उत्पन्न करते हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall Golgi function",
+   "keyConcept": "Vesicles transport materials to/from Golgi",
+   "en": "Vesicles carry materials to and from the Golgi apparatus for packaging and dispatch.",
+   "hi": "पुटिकाएँ गॉल्जी उपकरण तक व वहाँ से पदार्थ ले जाती हैं।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 11,
+  "setNo": 72,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What name is given to the flat, stacked sacs that make up the Golgi apparatus?",
+   "hi": "गॉल्जी उपकरण को बनाने वाली चपटी, ढेर किए गए थैलियों (flat, stacked sacs) को क्या नाम दिया गया है?"
+  },
+  "options": {
+   "en": [
+    "Cristae",
+    "Thylakoids",
+    "Cisternae",
+    "Vesicles"
+   ],
+   "hi": [
+    "क्रिस्टे (Cristae)",
+    "थायलाकोइड्स (Thylakoids)",
+    "सिस्टर्नी (Cisternae)",
+    "पुटिकाओं (Vesicles)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Golgi structure",
+   "keyConcept": "Flat stacked sacs = cisternae",
+   "en": "The flat stacked sacs of Golgi apparatus are called cisternae.",
+   "hi": "गॉल्जी के चपटे थैलों को सिस्टर्नी कहते हैं।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 1,
+  "setNo": 73,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is an INCORRECT statement about the endoplasmic reticulum?",
+   "hi": "निम्नलिखित में से कौन-सा कथन अंतःप्रद्रव्यी जालिका के बारे में गलत है?"
+  },
+  "options": {
+   "en": [
+    "The endoplasmic reticulum helps in the transport of materials within the cell, especially between the cytoplasm and the nucleus.",
+    "The endoplasmic reticulum stores genetic material in it.",
+    "The rough endoplasmic reticulum (RER) has ribosomes attached to its surface, which help in protein synthesis.",
+    "The smooth endoplasmic reticulum (SER) is involved in the synthesis of lipids (fat molecules)."
+   ],
+   "hi": [
+    "अंतःप्रद्रव्यी जालिका कोशिका के भीतर पदार्थों के परिवहन में मदद करती है, विशेष रूप से कोशिकाद्रव्य और केंद्रक के बीच।",
+    "अंतःप्रद्रव्यी जालिका अपने अन्दर आनुवंशिक सामग्री संग्रहित करती है।",
+    "रुक्ष अंतःप्रद्रव्यी जालिका (RER) की सतह पर राइबोसोम लगे होते हैं, जो प्रोटीन संश्लेषण में मदद करते हैं।",
+    "चिकनी अंतःप्रद्रव्यी जालिका (SER) लिपिड (वसा अणु) के संश्लेषण में शामिल होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall ER functions",
+   "keyConcept": "Genetic material is in nucleus, not ER",
+   "en": "ER transports materials, RER makes proteins and SER lipids; genetic material is stored in nucleus.",
+   "hi": "आनुवंशिक पदार्थ केंद्रक में होता है, ER में नहीं।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 18,
+  "setNo": 73,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT true about binary fission?",
+   "hi": "द्वि-खंडन (binary fission) के बारे में निम्नलिखित में से कौन-सा कथन सत्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It occurs in unicellular organisms",
+    "It leads to population increase",
+    "It needs two parents",
+    "It is fast and efficient"
+   ],
+   "hi": [
+    "यह एककोशिकीय जीवों में पाया जाता है",
+    "इससे आबादी में वृद्धि होती है",
+    "इसके लिए दो जनक की आवश्यकता है",
+    "यह तीव्र और कुशल है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall binary fission",
+   "keyConcept": "Asexual, one parent only",
+   "en": "Binary fission needs only one parent, so needing two parents is false.",
+   "hi": "द्विखंडन में केवल एक जनक चाहिए।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 21,
+  "setNo": 73,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which law did Mendel derive from his monohybrid cross?",
+   "hi": "मेन्डेल (Mendel) ने अपने एकसंकर संकरण (monohybrid cross) से कौन-सा नियम व्युत्पन्न किया?"
+  },
+  "options": {
+   "en": [
+    "Law of Segregation",
+    "Law of Constant Proportion",
+    "Law of Evolution",
+    "Law of Independent Assortment"
+   ],
+   "hi": [
+    "संपृथकन नियम (Law of Segregation)",
+    "नियत अनुपात का नियम (Law of Constant Proportion)",
+    "विकास का नियम (Law of Evolution)",
+    "स्वतंत्र अपव्यूहन नियम (Law of Independent Assortment)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall Mendel laws",
+   "keyConcept": "Monohybrid cross: Law of Segregation",
+   "en": "Mendel derived Law of Segregation from monohybrid cross.",
+   "hi": "एकसंकर क्रॉस से पृथक्करण नियम मिला।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 10,
+  "setNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What was Mendel’s contribution to genetics?",
+   "hi": "आनुवंशिकी में मेंडल का क्या योगदान था?"
+  },
+  "options": {
+   "en": [
+    "Laws of Inheritance",
+    "Inheritance of Acquired Traits",
+    "Theory of Evolution",
+    "Discovery of DNA"
+   ],
+   "hi": [
+    "वंशागति के नियम",
+    "उपार्जित लक्षणों की वंशागति",
+    "विकास का सिद्धांत",
+    "DNA की खोज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall Mendel contribution",
+   "keyConcept": "Laws of Inheritance",
+   "en": "Mendel gave Laws of Inheritance.",
+   "hi": "मेंडल ने वंशागति के नियम दिए।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 13,
+  "setNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "During an experiment, a cell is damaged and its lysosomes burst, releasing digestive enzymes into the cytoplasm. What is most likely to happen next?",
+   "hi": "एक प्रयोग के दौरान, एक कोशिका क्षतिग्रस्त हो जाती है और उसके लाइसोसोम फट जाते हैं, जिससे पाचक एंजाइम कोशिकाद्रव्य में मुक्त हो जाते हैं। आगे क्या होने की सबसे अधिक संभावना है?"
+  },
+  "options": {
+   "en": [
+    "The cell will grow in size.",
+    "The nucleus will divide rapidly.",
+    "The cell will destroy itself and die.",
+    "The mitochondria will produce more energy."
+   ],
+   "hi": [
+    "कोशिका का आकार बढ़ेगा।",
+    "केंद्रक तेज़ी से विभाजित होगा।",
+    "कोशिका स्वयं नष्ट हो जाएगी और मर जाएगी।",
+    "माइटोकॉन्ड्रिया अधिक ऊर्जा उत्पन्न करेगा।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall lysosome enzymes",
+   "keyConcept": "Burst lysosomes digest cell",
+   "en": "Released digestive enzymes destroy the cell itself.",
+   "hi": "लाइसोसोम फटने से कोशिका स्वयं नष्ट हो जाती है।"
+  }
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 14,
+  "setNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The __________ is a dark, spherical structure in the cell, surrounded by a __________ membrane with pores for material exchange.",
+   "hi": "__________ कोशिका में एक गहरी, गोलाकार संरचना है, जो पदार्थ विनिमय के लिए छिद्रों वाली __________ झिल्ली से घिरी होती है/घिरा होता है।"
+  },
+  "options": {
+   "en": [
+    "nucleoid; single",
+    "nucleus; double",
+    "nucleoid; double",
+    "vacuole; single"
+   ],
+   "hi": [
+    "केंद्रकाभ; एकल",
+    "केंद्रक; दोहरी",
+    "केंद्रकाभ; दोहरी",
+    "रसधानी; एकल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall nucleus structure",
+   "keyConcept": "Nucleus with double membrane",
+   "en": "Nucleus is dark spherical structure surrounded by double membrane with pores.",
+   "hi": "केंद्रक दोहरी झिल्ली से घिरा होता है।"
+  }
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 24,
+  "setNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Select the statement regarding cell organelles that is INCORRECT.",
+   "hi": "कोशिका अंगकों के संबंध में उस कथन का चयन करें, जो गलत है।"
+  },
+  "options": {
+   "en": [
+    "They are membrane-bound structures.",
+    "Each cell organelle performs a special function.",
+    "They are found in Prokaryotic cells.",
+    "They are found in Eukaryotic cells."
+   ],
+   "hi": [
+    "वे झिल्ली-बद्ध संरचनाएं हैं।",
+    "प्रत्येक कोशिका अंगक एकविशेष कार्य करता है।",
+    "वे प्राक्केंद्रकी (prokaryotic) कोशिकाओं में पाए जाते हैं।",
+    "वे सुकेंद्रकी (Eukaryotic) कोशिकाओं में पाए जाते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall organelles",
+   "keyConcept": "Membrane-bound organelles in eukaryotes",
+   "en": "Membrane-bound organelles are found in eukaryotic, not prokaryotic cells.",
+   "hi": "झिल्ली-बद्ध कोशिकांग यूकैरियोटिक कोशिकाओं में होते हैं।"
+  }
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 17,
+  "setNo": 75,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Who first observed the densely stained reticular structures near the nucleus, now known as Golgi bodies?",
+   "hi": "नाभिक के निकट सघन अभिरंजित जालीदार संरचनाओं को सर्वप्रथम किसने देखा था, जिन्हें अब गॉल्जी काय के रूप में जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Anton van Leeuwenhoek",
+    "Robert Hooke",
+    "Camillo Golgi",
+    "Matthias Schleiden"
+   ],
+   "hi": [
+    "एंटोनी वॉन ल्यूवेनहॉक (Anton van Leeuwenhoek)",
+    "रॉबर्ट हुक (Robert Hooke)",
+    "कैमिलो गोल्गी (Camillo Golgi)",
+    "मैथियास श्लाइडेन (Matthias Schleiden)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall Golgi discovery",
+   "keyConcept": "Camillo Golgi observed Golgi bodies",
+   "en": "Camillo Golgi first observed Golgi bodies.",
+   "hi": "कैमिलो गॉल्जी ने गॉल्जी काय देखे।"
+  }
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 23,
+  "setNo": 76,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the main structural component of the plant cell wall?",
+   "hi": "पादप कोशिका भित्ति का मुख्य संरचनात्मक घटक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Cellulose",
+    "Collagen",
+    "Peptidoglycan",
+    "Chitin"
+   ],
+   "hi": [
+    "सेल्यूलोज (Cellulose)",
+    "कोलैजन (Collagen)",
+    "पेप्टीडोग्लाइकन (Peptidoglycan)",
+    "काइटिन (Chitin)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall cell wall material",
+   "keyConcept": "Plant cell wall",
+   "en": "Cellulose is the main structural component of the plant cell wall.",
+   "hi": "सेलुलोज़ पादप कोशिका भित्ति का मुख्य संरचनात्मक घटक है।"
+  }
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 15,
+  "setNo": 77,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Match the following statements about respiration with their correct features.\n\n| a. Aerobic respiration | i. Does not require oxygen |\n| b. Anaerobic respiration | ii. Mitochondria |\n| c. Pyruvate breakdown in the presence of oxygen takes place in the | iii. Cytoplasm |\n| d. Glucose breakdown in the absence of oxygen takes place in the | iv. Requires oxygen |",
+   "hi": "श्वसन के बारे में निम्नलिखित कथनों का उनकी सही विशेषताओं से मिलान करें।\n\n| a. वायवीय श्वसन | i. ऑक्सीजन की आवश्यकता नहीं होती है |\n| b. अवायवीय श्वसन | ii. माइटोकॉन्ड्रिया |\n| c. ऑक्सीजन की उपस्थिति में पाइरूवेट का विघटन होता है | iii. कोशिका द्रव्य |\n| d. ऑक्सीजन की अनुपस्थिति में ग्लूकोज का विघटन होता है | iv. ऑक्सीजन की आवश्यकता होती है |"
+  },
+  "options": {
+   "en": [
+    "a - iv, b - i, c - iii, d - ii",
+    "a - iv, b - i, c - ii, d - iii",
+    "a - i, b - iii, c - ii, d - iv",
+    "a - i, b - iv, c - ii, d - iii"
+   ],
+   "hi": [
+    "a - iv, b - i, c - iii, d - ii",
+    "a - iv, b - i, c - ii, d - iii",
+    "a - i, b - iii, c - ii, d - iv",
+    "a - i, b - iv, c - ii, d - iii"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Match each pair",
+   "keyConcept": "Respiration",
+   "en": "Aerobic needs oxygen (a-iv), anaerobic does not (b-i); pyruvate breakdown with oxygen is in mitochondria (c-ii) and glucose breakdown without oxygen in cytoplasm (d-iii).",
+   "hi": "वायवीय को ऑक्सीजन चाहिए (a-iv), अवायवीय को नहीं (b-i); ऑक्सीजन सहित पाइरुवेट विखंडन माइटोकॉन्ड्रिया में (c-ii) और ऑक्सीजन रहित ग्लूकोज़ विखंडन कोशिकाद्रव्य में (d-iii) होता है।"
+  }
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 14,
+  "setNo": 78,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In a eukaryotic cell observed under a microscope, the three main components visible are:",
+   "hi": "सूक्ष्मदर्शी द्वारा अवलोकन की गई यूकैरियोटिक कोशिका में, दिखाई देने वाले तीन मुख्य घटक कौन-से हैं?"
+  },
+  "options": {
+   "en": [
+    "endoplasmic reticulum, Golgi body and nucleoid",
+    "capsule, nucleoid and cytoplasm",
+    "plasma membrane, nucleus and cytoplasm",
+    "cell wall, ribosome and vacuole"
+   ],
+   "hi": [
+    "अंतर्द्रव्यी जालिका, गॉल्जी काय और केंद्रकाभ",
+    "संपुट, केंद्रकाभ और कोशिकाद्रव्य",
+    "प्लाज्मा झिल्ली, केंद्रक और कोशिकाद्रव्य",
+    "कोशिका भित्ति, राइबोसोम और रिक्तिका"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall visible cell parts",
+   "keyConcept": "Eukaryotic cell",
+   "en": "The three main components visible are plasma membrane, nucleus and cytoplasm.",
+   "hi": "दिखने वाले तीन मुख्य घटक प्लाज्मा झिल्ली, केंद्रक और कोशिकाद्रव्य हैं।"
+  }
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 21,
+  "setNo": 78,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Cytoplasm is made up of an aqueous ground substance called:",
+   "hi": "कोशिकाद्रव्य जिस जलीय भरण पदार्थ से बना होता है, क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "chromoplasm",
+    "cytosol",
+    "lysosomal fluid",
+    "nucleoplasm"
+   ],
+   "hi": [
+    "वर्णद्रव्य (chromoplasm)",
+    "साइटोसोल (cytosol)",
+    "लयनकाय तरल (lysosomal fluid)",
+    "केंद्रकद्रव्य (nucleoplasm)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cytoplasm ground substance",
+   "keyConcept": "Cytosol",
+   "en": "The aqueous ground substance of cytoplasm is cytosol.",
+   "hi": "कोशिकाद्रव्य का जलीय आधार पदार्थ साइटोसोल है।"
+  }
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 22,
+  "setNo": 78,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In which of the following cases is pregnancy least likely to occur?",
+   "hi": "निम्नलिखित में से किस मामले में गर्भधारण की संभावना सबसे कम है?"
+  },
+  "options": {
+   "en": [
+    "Egg not released from ovary",
+    "Fertilisation happens in the oviduct",
+    "Embryo implants in the uterus",
+    "Sperm meets egg in the uterus"
+   ],
+   "hi": [
+    "अंडाशय से अंडाणु मुक्त नहीं होता",
+    "निषेचन अंडवाहिनी में होता है",
+    "भ्रूण गर्भाशय में प्रत्यारोपित होता है",
+    "शुक्राणु गर्भाशय में अंडे से मिलता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "No egg means no fertilisation",
+   "keyConcept": "Pregnancy",
+   "en": "If no egg is released from the ovary, fertilisation cannot occur, so pregnancy is least likely.",
+   "hi": "यदि अंडाशय से अंडा न निकले तो निषेचन नहीं हो सकता, अतः गर्भधारण की संभावना सबसे कम है।"
+  }
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 5,
+  "setNo": 79,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which phenomenon shows the role of the cell wall in osmosis?",
+   "hi": "कौन-सी घटना परासरण में कोशिका भित्ति की भूमिका को दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Diffusion of gases through cell membrane",
+    "Plasmolysis observed when living plant cells lose water",
+    "Exchange of gases through stomata of leaves",
+    "Absorption of light by chlorophyll during photosynthesis"
+   ],
+   "hi": [
+    "कोशिका झिल्ली के माध्यम से गैसों का विसरण",
+    "जीवित पादप कोशिकाओं द्वारा जल त्यागने पर देखा जाने वाला जीवद्रव्यकुंचन",
+    "पत्तियों के रंध्रों द्वारा गैसों का विनिमय",
+    "प्रकाश संश्लेषण के दौरान पर्णहरित द्वारा प्रकाश का अवशोषण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall osmosis demonstration",
+   "keyConcept": "Plasmolysis",
+   "en": "Plasmolysis, when plant cells lose water, shows the cell wall's role in osmosis.",
+   "hi": "जीवद्रव्यकुंचन, जब पादप कोशिकाएँ जल खोती हैं, परासरण में कोशिका भित्ति की भूमिका दिखाता है।"
+  }
+ },
+ {
+  "id": 130,
+  "shiftQuestionNo": 11,
+  "setNo": 79,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following crosses will produce all heterozygous offspring in the F1 generation?",
+   "hi": "निम्नलिखित में से कौन-सा क्रॉस, F1 पीढ़ी में सभी विषमयुग्मजी संतानें उत्पन्न करेगा?"
+  },
+  "options": {
+   "en": [
+    "Tt × Tt",
+    "TT × tt",
+    "tt × tt",
+    "TT × TT"
+   ],
+   "hi": [
+    "Tt × Tt",
+    "TT × tt",
+    "tt × tt",
+    "TT × TT"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Punnett square",
+   "keyConcept": "Monohybrid cross",
+   "en": "TT × tt gives all Tt, i.e. all heterozygous offspring.",
+   "hi": "TT × tt से सभी Tt, अर्थात सभी विषमयुग्मजी संतानें मिलती हैं।"
+  }
+ },
+ {
+  "id": 131,
+  "shiftQuestionNo": 17,
+  "setNo": 79,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Plastids are absent in which of the following cells?",
+   "hi": "निम्नलिखित में से किन कोशिकाओं में लवक (Plastids) अनुपस्थित होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Leaf cells",
+    "Stem cells",
+    "Root cells",
+    "Muscle cells"
+   ],
+   "hi": [
+    "पत्ती कोशिका",
+    "स्टेम कोशिका",
+    "मूल कोशिका",
+    "पेशी कोशिका"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Plastids are plant organelles",
+   "keyConcept": "Plastids",
+   "en": "Plastids occur in plant cells, not in animal muscle cells.",
+   "hi": "लवक पादप कोशिकाओं में होते हैं, जंतु पेशी कोशिकाओं में नहीं।"
+  }
+ },
+ {
+  "id": 132,
+  "shiftQuestionNo": 10,
+  "setNo": 80,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The number of mitochondria in a cell varies depending on which of the following?",
+   "hi": "किसी कोशिका में सूत्रकणिका की संख्या निम्नलिखित में से किस पर निर्भर करती है?"
+  },
+  "options": {
+   "en": [
+    "The size of the nucleus",
+    "The physiological activity of the cell",
+    "The age of the organism",
+    "The amount of DNA present in the cell"
+   ],
+   "hi": [
+    "केंद्रक के आकार",
+    "कोशिका की कार्यिकी सक्रियता",
+    "जीव की आयु",
+    "कोशिका में उपस्थित DNA की मात्रा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Recall energy demand link",
+   "keyConcept": "Mitochondria number",
+   "en": "Mitochondria number varies with the physiological (energy) activity of the cell.",
+   "hi": "माइटोकॉन्ड्रिया की संख्या कोशिका की शारीरिक (ऊर्जा) क्रियाशीलता के अनुसार बदलती है।"
+  }
+ },
+ {
+  "id": 133,
+  "shiftQuestionNo": 11,
+  "setNo": 81,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In a lab, a student sees a large transparent sac filling most of a plant cell. What percentage of the cell’s volume does the vacuole occupy?",
+   "hi": "प्रयोगशाला में, एक विद्यार्थी एक पादप कोशिका के अधिकांश भाग में एक बड़ा पारदर्शी कोष (transparent sac) देखता है। यह रिक्तिका (vacuole) कोशिका के आयतन का कितना प्रतिशत भाग घेरती है?"
+  },
+  "options": {
+   "en": [
+    "50–90%",
+    "100%",
+    "20–30%",
+    "5–15%"
+   ],
+   "hi": [
+    "50–90%",
+    "100%",
+    "20–30%",
+    "5–15%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall plant cell vacuole",
+   "keyConcept": "Central vacuole 50–90% volume",
+   "en": "The large central vacuole of a mature plant cell occupies about 50–90% of cell volume.",
+   "hi": "परिपक्व पादप कोशिका की बड़ी केंद्रीय रसधानी कोशिका आयतन का लगभग 50–90% घेरती है।"
+  }
+ },
+ {
+  "id": 134,
+  "shiftQuestionNo": 13,
+  "setNo": 81,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In multicellular organisms, a lot of variation in the shape and size of cells makes an organism _______.",
+   "hi": "बहुकोशिकीय जीवों में, कोशिकाओं के आकार और आमाप में बहुत अधिक भिन्नता होती है, जिससे जीव ____________।"
+  },
+  "options": {
+   "en": [
+    "more efficient with different cells performing different functions",
+    "prone to infection and death",
+    "less efficient with no division of labour among the cells",
+    "perform poorly in adverse conditions"
+   ],
+   "hi": [
+    "विभिन्न कोशिकाओं द्वारा भिन्न कार्य करने पर अधिक कुशल हो जाता है",
+    "संक्रमण और मृत्यु के प्रति संवेदनशील हो जाता है",
+    "कम कुशल हो जाता है और कोशिकाओं के बीच श्रम का कोई विभाजन नहीं होता है",
+    "प्रतिकूल परिस्थितियों में खराब प्रदर्शन करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Relate cell variety to function",
+   "keyConcept": "Division of labour",
+   "en": "Different cell shapes/sizes suit different functions, making the organism more efficient.",
+   "hi": "भिन्न कोशिका आकार/आकृति भिन्न कार्यों के अनुकूल होते हैं, जिससे जीव अधिक दक्ष होता है।"
+  }
+ },
+ {
+  "id": 135,
+  "shiftQuestionNo": 12,
+  "setNo": 82,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Select the correct function of the smooth endoplasmic reticulum.",
+   "hi": "चिकनी अंतःप्रद्रव्यी जालिका के सही कार्य का चयन करें।"
+  },
+  "options": {
+   "en": [
+    "Carbohydrate synthesis",
+    "Lipid synthesis",
+    "Nucleic acid synthesis",
+    "Protein synthesis"
+   ],
+   "hi": [
+    "कार्बोहाइड्रेट संश्लेषण (Carbohydrate synthesis)",
+    "लिपिड संश्लेषण (Lipid synthesis)",
+    "न्यूक्लिक एसिड संश्लेषण (Nucleic acid synthesis)",
+    "प्रोटीन संश्लेषण (Protein synthesis)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall SER function",
+   "keyConcept": "Smooth ER: lipid synthesis",
+   "en": "Smooth endoplasmic reticulum synthesises lipids/fats; rough ER makes proteins.",
+   "hi": "चिकनी अंतर्द्रव्यी जालिका लिपिड/वसा बनाती है; खुरदरी ER प्रोटीन बनाती है।"
+  }
+ },
+ {
+  "id": 136,
+  "shiftQuestionNo": 24,
+  "setNo": 82,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following processes results in the formation of two identical daughter cells?",
+   "hi": "निम्नलिखित में से किस प्रक्रिया के परिणामस्वरूप दो समान संतति कोशिकाओं का निर्माण होता है?"
+  },
+  "options": {
+   "en": [
+    "Cytokinesis without karyokinesis",
+    "Meiosis",
+    "Mitosis",
+    "Fertilisation"
+   ],
+   "hi": [
+    "सूत्रीविभाजन के बिना कोशिका द्रव्य विभाजन",
+    "अर्धसूत्रीविभाजन",
+    "समसूत्रीविभाजन",
+    "निषेचन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall cell division types",
+   "keyConcept": "Mitosis: two identical cells",
+   "en": "Mitosis produces two genetically identical daughter cells.",
+   "hi": "समसूत्री विभाजन से दो आनुवंशिक रूप से समान संतति कोशिकाएँ बनती हैं।"
+  }
+ },
+ {
+  "id": 137,
+  "shiftQuestionNo": 11,
+  "setNo": 84,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Plastids have their own __________ and __________, similar to mitochondria.",
+   "hi": "माइटोकॉन्ड्रिया के समान प्लास्टिडों में भी स्वयं के /की __________ और __________होती/होते हैं।"
+  },
+  "options": {
+   "en": [
+    "DNA; ribosomes",
+    "nucleus; chromosomes",
+    "vesicles; proteins",
+    "enzymes; vacuoles"
+   ],
+   "hi": [
+    "DNA; राइबोसोम",
+    "न्यूक्लियस; गुणसूत्र",
+    "पुटिकाएं; प्रोटीन",
+    "एंजाइम; रसधानी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Plastid contents",
+   "keyConcept": "Own DNA and ribosomes",
+   "en": "Like mitochondria, plastids have their own DNA and ribosomes.",
+   "hi": "माइटोकॉन्ड्रिया की तरह लवकों में अपना DNA और राइबोसोम होते हैं।"
+  }
+ },
+ {
+  "id": 138,
+  "shiftQuestionNo": 12,
+  "setNo": 84,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Prokaryotic cells differ from eukaryotic cells in having which of the following?",
+   "hi": "प्रोकैरियोटिक कोशिकाएं, यूकेरियोटिक कोशिकाओं से निम्नलिखित में से किसमें भिन्न होती हैं?"
+  },
+  "options": {
+   "en": [
+    "Membrane-bound organelles",
+    "A true nucleus",
+    "Ribosomes",
+    "No membrane-bound nucleus"
+   ],
+   "hi": [
+    "झिल्लीयुक्त अंगक",
+    "एक वास्तविक केंद्रक",
+    "राइबोसोम",
+    "झिल्लीयुक्त केंद्रक का अभाव"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Prokaryote feature",
+   "keyConcept": "No membrane-bound nucleus",
+   "en": "Prokaryotic cells lack a membrane-bound nucleus (and organelles).",
+   "hi": "प्रोकैरियोटिक कोशिकाओं में झिल्ली-बद्ध केंद्रक (और अंगक) नहीं होते।"
+  }
+ },
+ {
+  "id": 139,
+  "shiftQuestionNo": 21,
+  "setNo": 86,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In multicellular organisms, why can't simple diffusion alone meet the requirements of all cells?",
+   "hi": "बहुकोशिकीय जीवों में, केवल सरल विसरण (simple diffusion) ही सभी कोशिकाओं की आवश्यकताओं को पूर्ण क्यों नहीं कर सकता?"
+  },
+  "options": {
+   "en": [
+    "Because diffusion only transports oxygen",
+    "Because all cells are directly exposed to air",
+    "Because body size and complexity increase",
+    "Because diffusion requires light"
+   ],
+   "hi": [
+    "क्योंकि विसरण केवल ऑक्सीजन का परिवहन करता है",
+    "क्योंकि सभी कोशिकाएं प्रत्यक्ष रूप से वायु के संपर्क में होती हैं",
+    "क्योंकि शरीर का आकार और जटिलता बढ़ जाती है",
+    "क्योंकि विसरण के लिए प्रकाश की आवश्यकता होती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Diffusion limits",
+   "keyConcept": "Transport in organisms",
+   "en": "Large, complex bodies have cells far from the surface, so diffusion alone is too slow. Answer: option C.",
+   "hi": "बड़े जटिल शरीर में कोशिकाएँ सतह से दूर होती हैं, इसलिए केवल विसरण पर्याप्त नहीं। उत्तर: विकल्प C।"
+  }
+ },
+ {
+  "id": 140,
+  "shiftQuestionNo": 23,
+  "setNo": 86,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is NOT a function of the cell wall?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिका भित्ति का एक कार्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Synthesising proteins for the cell",
+    "Protecting the cell from mechanical damage",
+    "Providing shape to the cell",
+    "Helping in cell-to-cell interaction"
+   ],
+   "hi": [
+    "कोशिका के लिए प्रोटीन का संश्लेषण करना",
+    "कोशिका को यांत्रिक क्षति से बचाना",
+    "कोशिका को आकार प्रदान करना",
+    "कोशिका-से-कोशिका अन्योन्यक्रिया में सहायता करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cell wall functions",
+   "keyConcept": "Cell wall",
+   "en": "Protein synthesis is done by ribosomes, not the cell wall. Answer: Synthesising proteins.",
+   "hi": "प्रोटीन संश्लेषण राइबोसोम करते हैं, कोशिका भित्ति नहीं। उत्तर: प्रोटीन संश्लेषण।"
+  }
+ },
+ {
+  "id": 141,
+  "shiftQuestionNo": 16,
+  "setNo": 87,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following organelles is the first to divide during binary fission in Amoeba?",
+   "hi": "अमीबा में द्वि-खंडन के दौरान निम्नलिखित में से कौन-सा अंगक सबसे पहले विभाजित होता है?"
+  },
+  "options": {
+   "en": [
+    "Vacuole",
+    "Nucleus",
+    "Cell wall",
+    "Cytoplasm"
+   ],
+   "hi": [
+    "रसधानी",
+    "केंद्रक",
+    "कोशिका भित्ति",
+    "कोशिकाद्रव्य"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Amoeba fission order",
+   "keyConcept": "Binary fission",
+   "en": "In Amoeba the nucleus divides first, then the cytoplasm.",
+   "hi": "अमीबा में पहले केंद्रक, फिर कोशिकाद्रव्य विभाजित होता है।"
+  }
+ },
+ {
+  "id": 142,
+  "shiftQuestionNo": 19,
+  "setNo": 87,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the main purpose of cell division in multicellular organisms?",
+   "hi": "बहुकोशिकीय जीवों में कोशिका विभाजन का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Transport of substances through the cell membrane",
+    "Absorption of nutrients and release of wastes",
+    "Formation of vacuoles and maintenance of turgidity",
+    "Growth, repair, and replacement of damaged or old cells"
+   ],
+   "hi": [
+    "कोशिका झिल्ली के माध्यम से पदार्थों का परिवहन",
+    "पोषक तत्वों का अवशोषण और अपशिष्टों का उत्सर्जन",
+    "रिक्तिकाओं का निर्माण और स्फीति बनाए रखना",
+    "क्षतिग्रस्त या पुरानी कोशिकाओं की वृद्धि, मरम्मत और प्रतिस्थापन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Purpose of cell division",
+   "keyConcept": "Cell division",
+   "en": "Cell division enables growth, repair and replacement of old/damaged cells.",
+   "hi": "कोशिका विभाजन वृद्धि, मरम्मत व पुरानी/क्षतिग्रस्त कोशिकाओं के प्रतिस्थापन के लिए है।"
+  }
+ },
+ {
+  "id": 143,
+  "shiftQuestionNo": 23,
+  "setNo": 88,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell organelle is present ONLY in animal cells but not in plant cells?",
+   "hi": "निम्नलिखित में से कौन-सा कोशिकांग के वल जंतु कोशिकाओं में उपस्थित होता है, किंतु पादप कोशिकाओं में नहीं?"
+  },
+  "options": {
+   "en": [
+    "Golgi apparatus",
+    "Vacuole",
+    "Mitochondria",
+    "Centrosome"
+   ],
+   "hi": [
+    "गॉल्जी उपकरण (Golgi apparatus)",
+    "रिक्तिका (Vacuole)",
+    "माइटोकॉन्ड्रिया (Mitochondria)",
+    "तारककाय (Centrosome)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Animal-only organelle",
+   "keyConcept": "Cell organelles",
+   "en": "Centrosome is present in animal cells, generally absent in plant cells.",
+   "hi": "तारककाय जंतु कोशिकाओं में होता है, पादप कोशिकाओं में सामान्यतः नहीं।"
+  }
+ },
+ {
+  "id": 144,
+  "shiftQuestionNo": 19,
+  "setNo": 89,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "If two daughter cells produced by cell division show minor differences in their structure, which process during DNA copying most likely caused these variations?",
+   "hi": "यदि कोशिका विभाजन द्वारा उत्पादित दो संतति कोशिकाओं की संरचना में मामूली अंतर दिखाई देता हैं, तो DNA प्रतिलिपीयन की प्रक्रिया के दौरान कौन-सी प्रक्रिया इन भिन्नताओं का सबसे संभावित कारण है?"
+  },
+  "options": {
+   "en": [
+    "The absence of DNA blueprints in the nucleus",
+    "Minor variations occur during DNA copying due to the inherent unreliability of biochemical reactions",
+    "Errors in protein synthesis after DNA copying",
+    "The separation of DNA copies into new cells is incomplete"
+   ],
+   "hi": [
+    "केंद्रक में DNA ब्लूप्रिंट की अनुपस्थिति",
+    "जैव रासायनिक अभिक्रियाओं की अंतर्निहित अविश्वसनीयता के कारण DNA प्रतिलिपीयन के दौरान मामूली भिन्नताएं",
+    "DNA प्रतिलिपीयन के बाद प्रोटीन संश्लेषण में त्रुटियां",
+    "DNA प्रतिलिपी का नई कोशिकाओं में अपूर्ण पृथक्करण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "DNA copying variation",
+   "keyConcept": "Variation",
+   "en": "Minor DNA copying variations arise from unreliability of biochemical reactions.",
+   "hi": "DNA प्रतिलिपि में छोटे परिवर्तन जैव-रासायनिक अभिक्रियाओं की अविश्वसनीयता से होते हैं।"
+  }
+ },
+ {
+  "id": 145,
+  "shiftQuestionNo": 5,
+  "setNo": 90,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What does variation within a species ensure?",
+   "hi": "किसी प्रजाति के भीतर विविधता क्या सुनिश्चित करती है?"
+  },
+  "options": {
+   "en": [
+    "Better adaptability and chances of survival",
+    "Similar response to environmental changes",
+    "No mutations",
+    "No evolution"
+   ],
+   "hi": [
+    "बेहतर अनुकूलनशीलता और जीवित रहने की संभावना",
+    "पर्यावरणीय परिवर्तनों के प्रति समान अनुक्रिया",
+    "कोई उत्परिवर्तन नहीं",
+    "कोई विकास नहीं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Variation benefit",
+   "keyConcept": "Variation",
+   "en": "Variation ensures better adaptability and survival chances.",
+   "hi": "विभिन्नता बेहतर अनुकूलन व जीवित रहने की संभावना देती है।"
+  }
+ },
+ {
+  "id": 146,
+  "shiftQuestionNo": 7,
+  "setNo": 90,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Rough endoplasmic reticulum (RER) bears _____ for protein synthesis, while smooth endoplasmic reticulum (SER) synthesizes _____.",
+   "hi": "रूक्ष अंतःप्रद्रव्यी जालिका (RER) प्रोटीन संश्लेषण के लिए _______ धारण करती है, जबकि चिकनी अंतःप्रद्रव्यी जालिका (SER) _______ का संश्लेषण करती है।"
+  },
+  "options": {
+   "en": [
+    "pores; RNA",
+    "ribosomes; lipids",
+    "enzymes; sugars",
+    "lysosomes; DNA"
+   ],
+   "hi": [
+    "छिद्र; RNA​",
+    "राइबोसोम; लिपिड",
+    "एंजाइम; शर्करा​",
+    "लाइसोसोम; DNA​"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "RER and SER functions",
+   "keyConcept": "Endoplasmic reticulum",
+   "en": "RER bears ribosomes for protein synthesis; SER synthesises lipids.",
+   "hi": "RER पर प्रोटीन संश्लेषण हेतु राइबोसोम होते हैं; SER लिपिड बनाता है।"
+  }
+ },
+ {
+  "id": 147,
+  "shiftQuestionNo": 22,
+  "setNo": 91,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Plastids are easily observed under a microscope because:",
+   "hi": "लवकों (Plastids) को सूक्ष्मदर्शी से आसानी से देखा जा सकता है क्योंकि ________________।"
+  },
+  "options": {
+   "en": [
+    "they contain DNA",
+    "they are large and contain pigments",
+    "they are colourless",
+    "they are very small"
+   ],
+   "hi": [
+    "इनमें DNA होता है",
+    "ये बड़े होते हैं और इनमें वर्णक होते हैं",
+    "ये रंगहीन होते हैं",
+    "ये बहुत छोटे होते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Visibility of plastids",
+   "keyConcept": "Large pigmented organelles",
+   "en": "Plastids are relatively large and contain pigments, so they are easily seen under a microscope.",
+   "hi": "लवक अपेक्षाकृत बड़े होते हैं और उनमें वर्णक होते हैं, इसलिए सूक्ष्मदर्शी में आसानी से दिखते हैं।"
+  }
+ },
+ {
+  "id": 148,
+  "shiftQuestionNo": 6,
+  "setNo": 92,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following outcomes identifies meiosis rather than mitosis?",
+   "hi": "निम्नलिखित में से कौन-सा परिणाम समसूत्री विभाजन के बजाय अर्धसूत्री विभाजन को दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Four cells, half number",
+    "One larger cell, double number",
+    "Two identical cells, same number",
+    "Many cells, same number"
+   ],
+   "hi": [
+    "चार कोशिकाएँ, आधी संख्या",
+    "एक बड़ी कोशिका, दुगुनी संख्या",
+    "दो समान कोशिकाएँ, समान संख्या",
+    "कई कोशिकाएँ, समान संख्या"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Reduction division outcome",
+   "keyConcept": "Meiosis",
+   "en": "Meiosis produces four cells with half the chromosome number.",
+   "hi": "अर्धसूत्री विभाजन से आधी गुणसूत्र संख्या वाली चार कोशिकाएँ बनती हैं।"
+  }
+ },
+ {
+  "id": 149,
+  "shiftQuestionNo": 9,
+  "setNo": 93,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the term used for the division of cytoplasm following nuclear division?",
+   "hi": "केन्द्रकीय विभाजन के बाद कोशिकाद्रव्य के विभाजन के लिए प्रयुक्त शब्द क्या है?"
+  },
+  "options": {
+   "en": [
+    "Karyokinesis",
+    "Cytokinesis",
+    "Interphase",
+    "Chromatin condensation"
+   ],
+   "hi": [
+    "कैरियोकिनेसिस (Karyokinesis)",
+    "साइटोकाइनेसिस (Cytokinesis)",
+    "इंटरफ़ेज़ (interphase)",
+    "क्रोमेटिन कंडेंसेशन (Chromatin condensation)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cytoplasm division term",
+   "keyConcept": "Cytokinesis",
+   "en": "Division of cytoplasm after nuclear division is cytokinesis.",
+   "hi": "केंद्रक विभाजन के बाद कोशिकाद्रव्य का विभाजन साइटोकाइनेसिस है।"
+  }
+ },
+ {
+  "id": 150,
+  "shiftQuestionNo": 13,
+  "setNo": 93,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In terms of chromosome contribution, which of the following is correct?",
+   "hi": "गुणसूत्र योगदान (chromosome contribution) के संदर्भ में, निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Both parents contribute either X or Y",
+    "Mother can contribute X or Y",
+    "Mother always contributes X, father contributes X or Y",
+    "Father contributes only X chromosome"
+   ],
+   "hi": [
+    "माता-पिता दोनों या तो X या Y का योगदान देते हैं",
+    "माता X या Y का योगदान दे सकती है",
+    "माता सदैव X का योगदान देती है, पिता X या Y का योगदान देता है",
+    "पिता केवल X गुणसूत्र का योगदान देता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Mother XX, father XY",
+   "keyConcept": "Sex chromosomes",
+   "en": "Mother always contributes X; father contributes X or Y.",
+   "hi": "माँ सदैव X देती है; पिता X या Y देता है।"
+  }
+ },
+ {
+  "id": 151,
+  "shiftQuestionNo": 22,
+  "setNo": 93,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "In mitosis, how do the chromosomes in daughter cells compare with those in the parent cell?",
+   "hi": "समसूत्री विभाजन में, संतति कोशिकाओं के गुणसूत्रों की तुलना जनक कोशिका के गुणसूत्रों से किस प्रकार की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Daughter cells have half the number of chromosomes as the parent cell.",
+    "Daughter cells contain twice the number of chromosomes as the parent cell.",
+    "Daughter cells have the same number of chromosomes as the parent cell.",
+    "Daughter cells lose all chromosomes during division."
+   ],
+   "hi": [
+    "संतति कोशिकाओं में गुणसूत्रों की संख्या जनक कोशिका की तुलना में आधी होती है।",
+    "संतति कोशिकाओं में गुणसूत्रों की संख्या जनक कोशिका की तुलना में दोगुनी होती है।",
+    "संतति कोशिकाओं में गुणसूत्रों की संख्या जनक कोशिका के समान होती है।",
+    "संतति कोशिकाएँ विभाजन के दौरान सभी गुणसूत्रों का त्याग कर देती हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Equational division",
+   "keyConcept": "Mitosis chromosome number",
+   "en": "Daughter cells in mitosis have the same chromosome number as the parent cell.",
+   "hi": "समसूत्री विभाजन में संतति कोशिकाओं में जनक कोशिका के समान गुणसूत्र संख्या होती है।"
+  }
+ },
+ {
+  "id": 152,
+  "shiftQuestionNo": 6,
+  "setNo": 94,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which component of blood serves as the fluid matrix in which cells are suspended?",
+   "hi": "रुधिर का कौन-सा घटक तरल आव्यूह (fluid matrix) के रूप में कार्य करता है जिसमें कोशिकाओं का निलंबन होता हैं?"
+  },
+  "options": {
+   "en": [
+    "Plasma",
+    "White blood cells",
+    "Platelets",
+    "Red blood cells"
+   ],
+   "hi": [
+    "प्लाज्मा",
+    "श्वेत रूधिर कोशिकाएं",
+    "बिंबाणु",
+    "लाल रूधिर कोशिकाएं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Fluid matrix of blood",
+   "keyConcept": "Plasma",
+   "en": "Plasma is the fluid matrix in which blood cells are suspended.",
+   "hi": "प्लाज्मा वह द्रव माध्यम है जिसमें रक्त कोशिकाएँ निलंबित रहती हैं।"
+  }
+ },
+ {
+  "id": 153,
+  "shiftQuestionNo": 15,
+  "setNo": 94,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The cellular organelles are suspended in a jelly called _________.",
+   "hi": "कोशिकीय अंगक एक जेली (jelly) में निलंबित होते हैं, जिसे _________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "Cytoplasm",
+    "Stroma",
+    "Nucleoplasm",
+    "Lumen"
+   ],
+   "hi": [
+    "साइटोप्लाज्म (Cytoplasm)",
+    "स्ट्रोमा (Stroma)",
+    "न्यूक्लियोप्लाज्म (Nucleoplasm)",
+    "ल्यूमेन (Lumen)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Jelly inside cell",
+   "keyConcept": "Cytoplasm",
+   "en": "Cell organelles are suspended in the jelly-like cytoplasm.",
+   "hi": "कोशिकांग जेली जैसे कोशिकाद्रव्य में निलंबित रहते हैं।"
+  }
+ },
+ {
+  "id": 154,
+  "shiftQuestionNo": 11,
+  "setNo": 95,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following is true for mitosis but not for meiosis?",
+   "hi": "निम्नलिखित में से कौन-सा कथन, सूत्रीविभाजन के लिए सत्य है लेकिन अर्धसूत्री विभाजन के लिए सत्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Promotes genetic variation",
+    "Produces identical daughter cells",
+    "Results in haploid cells",
+    "Occurs in reproductive cells"
+   ],
+   "hi": [
+    "यह आनुवंशिक विविधता को बढ़ावा देता है।",
+    "यह समान संतति कोशिकाएँ उत्पन्न करता है।",
+    "इसके परिणामस्वरूप अगुणित कोशिकाएँ बनती हैं।",
+    "यह जनन कोशिकाओं में होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Identical daughter cells",
+   "keyConcept": "Mitosis vs meiosis",
+   "en": "Mitosis produces identical daughter cells, unlike meiosis.",
+   "hi": "समसूत्री विभाजन समान संतति कोशिकाएँ बनाता है, अर्धसूत्री विभाजन से भिन्न।"
+  }
+ },
+ {
+  "id": 155,
+  "shiftQuestionNo": 18,
+  "setNo": 95,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which process occurring in the Golgi apparatus shows its role in synthesis?",
+   "hi": "गॉल्जी उपकरण में होने वाली कौन-सी प्रक्रिया संश्लेषण में अपनी भूमिका दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Formation of complex sugars from simple sugars",
+    "Synthesis of nucleic acids from ribosomes",
+    "Conversion of proteins into amino acids",
+    "Absorption of water through osmosis"
+   ],
+   "hi": [
+    "सरल शर्करा से जटिल शर्करा का निर्माण",
+    "राइबोसोम से न्यूक्लिक एसिड का संश्लेषण",
+    "प्रोटीन का अमीनो एसिड में रूपांतरण",
+    "परासरण के माध्यम से जल का अवशोषण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Golgi makes complex sugars",
+   "keyConcept": "Golgi apparatus synthesis",
+   "en": "The Golgi apparatus forms complex sugars from simple sugars.",
+   "hi": "गॉल्जी उपकरण सरल शर्कराओं से जटिल शर्कराएँ बनाता है।"
+  }
+ },
+ {
+  "id": 156,
+  "shiftQuestionNo": 16,
+  "setNo": 96,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Two children of the same parents resemble each other but are not exactly alike because ___________.",
+   "hi": "एक ही जनक (parents) के दो बच्चे एक दूसरे के समरूप होते हैं परंतु बिल्कुल एक जैसे नहीं होते क्योंकि ___________।"
+  },
+  "options": {
+   "en": [
+    "each of them shows variation in their DNA copying mechanisms",
+    "they show different combinations of the genetic variation existing in their parents",
+    "each of them inherits all genetic characters from one parent only",
+    "their parents show very little genetic variation"
+   ],
+   "hi": [
+    "उनमें से प्रत्येक अपने DNA प्रतिलिपिकरण प्रक्रिया में भिन्नता दर्शाता है।",
+    "वे अपने माता-पिता में विद्यमान आनुवंशिक भिन्नता के विभिन्न संयोजन दर्शाते हैं।",
+    "उनमें से प्रत्येक को सभी आनुवंशिकलक्षण केवल एक ही जनक से प्राप्त होते हैं।",
+    "उनके माता-पिता अति निम्न आनुवंशिक भिन्नता दर्शाते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Recall inheritance variation",
+   "keyConcept": "Different combinations of parental genes",
+   "en": "Siblings inherit different combinations of genetic variation from both parents, so they resemble but are not identical.",
+   "hi": "भाई-बहन माता-पिता दोनों से आनुवंशिक भिन्नता के अलग संयोजन पाते हैं, इसलिए मिलते-जुलते होते हैं पर एक समान नहीं।"
+  }
+ },
+ {
+  "id": 157,
+  "shiftQuestionNo": 19,
+  "setNo": 97,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Imagine a country continues to use CFCs despite the global agreement. What could be the consequences for that country and the world?",
+   "hi": "कल्पना कीजिए कि कोई देश वैश्विक समझौते के बावजूद CFC का उपयोग जारी रखता है। उस देश और विश्व के लिए इसके क्या परिणाम हो सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "Environmental harm and global criticism",
+    "Faster industrial development",
+    "Increase in rainfall",
+    "No effect, as other countries have stopped using CFCs"
+   ],
+   "hi": [
+    "पर्यावरणीय क्षति और वैश्विक आलोचना",
+    "तीव्र औद्योगिक विकास",
+    "वर्षा में वृद्धि",
+    "कोई प्रभाव नहीं, क्योंकि अन्य देशों ने CFC का उपयोग बंद कर दिया है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall CFC harm",
+   "keyConcept": "CFCs deplete ozone layer",
+   "en": "Continued CFC use harms the ozone layer and environment and invites global criticism.",
+   "hi": "CFC का निरंतर उपयोग ओज़ोन परत व पर्यावरण को हानि पहुँचाता है और वैश्विक आलोचना लाता है।"
+  }
+ },
+ {
+  "id": 158,
+  "shiftQuestionNo": 12,
+  "setNo": 98,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "During a nerve impulse transmission, neurotransmitters are released from one neuron and received by another. Which part of neurons are primarily involved in this chemical communication?",
+   "hi": "तंत्रिका आवेग संचरण के दौरान, न्यूरोट्रांसमीटर एक तंत्रिकोशिका से निकलते हैं और दूसरी तंत्रिकोशिका द्वारा ग्रहण किए जाते हैं। तंत्रिकोशिका का कौन-सा भाग मुख्यतः इस रासायनिक संचार में शामिल होता है?"
+  },
+  "options": {
+   "en": [
+    "Axon → Myelin sheath of nerve",
+    "Cell body → Axon of same neuron",
+    "Axon terminal → Dendrite of another neuron",
+    "Dendrite → Axon terminal of same neuron"
+   ],
+   "hi": [
+    "तंत्रिकाक्ष → तंत्रिका की माइलिन आच्छद",
+    "कोशिका काय→ समान तंत्रिकोशिका का तंत्रिकाक्ष",
+    "तंत्रिकाक्ष टर्मिनल → अन्य तंत्रिकोशिका की द्रुमाकृति",
+    "द्रुमाकृति → समान तंत्रिकोशिका का तंत्रिकाक्ष टर्मिनल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Trace nerve impulse",
+   "keyConcept": "Axon terminal → dendrite of next neuron",
+   "en": "Neurotransmitters are released from axon terminal and received by dendrite of another neuron.",
+   "hi": "न्यूरोट्रांसमीटर एक्सॉन सिरे से निकलकर दूसरे न्यूरॉन के डेंड्राइट द्वारा ग्रहण किए जाते हैं।"
+  }
+ },
+ {
+  "id": 159,
+  "shiftQuestionNo": 3,
+  "setNo": 99,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "What is the advantage of combining DNA from two different individuals in sexually reproducing animals?",
+   "hi": "लैंगिक जनन करने वाले प्राणियों में दो अलग-अलग व्यष्टियों (individuals) के DNA के संयोजन का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "It increases genetic variation within the population.",
+    "It speeds up the reproduction process.",
+    "It reduces the need for specialized reproductive organs.",
+    "It eliminates errors in DNA copying."
+   ],
+   "hi": [
+    "यह समष्टि के भीतर आनुवंशिक विभेद को बढ़ाता है।",
+    "यह जनन प्रक्रिया को तीव्र करता है।",
+    "यह विशेषीकृत जननांगों की आवश्यकता को कम करता है।",
+    "यह DNA प्रतिलीपीयन में त्रुटियों को समाप्त करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall sexual reproduction benefit",
+   "keyConcept": "Combining DNA increases variation",
+   "en": "Combining DNA from two individuals increases genetic variation in population.",
+   "hi": "दो व्यक्तियों के DNA संयोजन से जनसंख्या में आनुवंशिक भिन्नता बढ़ती है।"
+  }
+ },
+ {
+  "id": 160,
+  "shiftQuestionNo": 1,
+  "setNo": 100,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "A child is born with one X chromosome from the mother and one Y chromosome from the father. Which statement accurately describes the consequence of this chromosomal combination?",
+   "hi": "एक बच्चा माता से एक X गुणसूत्र और पिता से एक Y गुणसूत्र लेकर जन्म लेता है। कौन-सा कथन इस गुणसूत्र संयोजन के परिणाम का सटीक वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "The child will develop as a female because X chromosome is always dominant over Y chromosome.",
+    "The child will develop as a male due to the presence of the Y chromosome.",
+    "The child will not develop male characteristics without two Y chromosomes.",
+    "The child’s sex is determined by the mother, as she provides the X chromosome."
+   ],
+   "hi": [
+    "बच्चा लड़की होगा क्योंकि X गुणसूत्र हमेशा Y गुणसूत्र पर प्रभावी होता है।",
+    "Y गुणसूत्र की उपस्थिति के कारण बच्चा लड़का होगा।",
+    "दो Y गुणसूत्रों के बिना बच्चे में पुरुष लक्षण विकसित नहीं होंगे।",
+    "बच्चे का लिंग माता द्वारा निर्धारित होता है, क्योंकि वह X गुणसूत्र प्रदान करती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall sex determination",
+   "keyConcept": "XY → male due to Y chromosome",
+   "en": "Child with X from mother and Y from father develops as male due to Y chromosome.",
+   "hi": "माँ से X और पिता से Y पाने वाला बच्चा Y गुणसूत्र के कारण पुरुष बनता है।"
+  }
+ },
+ {
+  "id": 161,
+  "shiftQuestionNo": 2,
+  "setNo": 100,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Select the statement regarding the cytoplasm of a cell that is INCORRECT.",
+   "hi": "कोशिका के कोशिकाद्रव्य के संबंध में उस कथन का चयन करें, जो गलत है।"
+  },
+  "options": {
+   "en": [
+    "In a plant cell, cytoplasm is found between cell wall and plasma membrane.",
+    "Cytoplasm contains many cell organelles.",
+    "Cytoplasm is the fluid-filled region inside plasma membrane.",
+    "Cytoplasm is present in both eukaryotic and prokaryotic cells."
+   ],
+   "hi": [
+    "पादप कोशिका में कोशिकाद्रव्य कोशिका भित्ति और प्लाज़्मा झिल्ली के बीच पाया जाता है।",
+    "कोशिकाद्रव्य में अनेक कोशिका अंगक होते हैं।",
+    "कोशिकाद्रव्य, प्लाज़्मा झिल्ली के अंदर तरल पदार्थ से भरा क्षेत्र होता है।",
+    "कोशिकाद्रव्य सुकेंद्रकी और प्राक्केंद्रकी दोनों कोशिकाओं में मौजूद होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Spot incorrect cytoplasm statement",
+   "keyConcept": "Cytoplasm inside plasma membrane, not between wall and membrane",
+   "en": "Cytoplasm is fluid region inside plasma membrane containing organelles; statement placing it between cell wall and plasma membrane is incorrect.",
+   "hi": "कोशिकाद्रव्य प्लाज़्मा झिल्ली के अंदर का द्रव क्षेत्र है; उसे कोशिका भित्ति व झिल्ली के बीच बताना गलत है।"
+  }
+ },
+ {
+  "id": 162,
+  "shiftQuestionNo": 23,
+  "setNo": 100,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "The Chipko Movement that took place in the Garhwal Himalayas in 1974 is an example of:",
+   "hi": "1974 में गढ़वाल हिमालय में हुआ चिपको आंदोलन __________ का एक उदाहरण है।"
+  },
+  "options": {
+   "en": [
+    "mining-based forest exploitation",
+    "community-led protection of trees",
+    "government-led reforestation",
+    "urban infrastructure development"
+   ],
+   "hi": [
+    "खनन आधारित वन दोहन",
+    "समुदाय के नेतृत्व में वृक्षों के संरक्षण",
+    "सरकार के नेतृत्व में पुनर्वनीकरण",
+    "शहरी बुनियादी ढांचे के विकास"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Recall Chipko Movement",
+   "keyConcept": "Community-led tree protection",
+   "en": "Chipko Movement 1974 was community-led protection of trees in Garhwal Himalayas.",
+   "hi": "चिपको आंदोलन 1974 गढ़वाल हिमालय में समुदाय-नेतृत्व वृक्ष संरक्षण था।"
+  }
+ },
+ {
+  "id": 163,
+  "shiftQuestionNo": 1,
+  "setNo": 101,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following cell structures helps amoeba to acquire its food material?",
+   "hi": "निम्नलिखित में से कौन-सी कोशिका संरचना, अमीबा को उसकी खाद्य सामग्री प्राप्त करने में सहायता करता है?"
+  },
+  "options": {
+   "en": [
+    "Nuclear membrane",
+    "Cilia",
+    "Flagella",
+    "Plasma membrane"
+   ],
+   "hi": [
+    "केंद्रकीय झिल्ली",
+    "पक्ष्माभिका",
+    "कशाभिका",
+    "प्लाज्मा झिल्ली"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Recall amoeba feeding",
+   "keyConcept": "Plasma membrane engulfs food (pseudopodia)",
+   "en": "Amoeba acquires food by plasma membrane forming pseudopodia around food particle.",
+   "hi": "अमीबा प्लाज़्मा झिल्ली से कूटपाद बनाकर भोजन ग्रहण करता है।"
+  }
+ },
+ {
+  "id": 164,
+  "shiftQuestionNo": 16,
+  "setNo": 101,
+  "section": "General Science",
+  "subject": "General Science",
+  "chapter": "Biology — Cell and Heredity",
+  "topic": "Cell Structure & Organelles",
+  "question": {
+   "en": "Which of the following represents a similarity between chloroplast and Mitochondria?",
+   "hi": "निम्नलिखित में से कौन-सा हरितलवक और माइटोकॉन्ड्रिया (Mitochondria) के बीच समानता को निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "Both posses their own DNA and 70S Ribosome.",
+    "Both perform photosynthesis.",
+    "Both perform respiration.",
+    "Both have chlorophyll."
+   ],
+   "hi": [
+    "दोनों में अपना स्वयं का DNA और 70S राइबोसोम होता है।",
+    "दोनों प्रकाश संश्लेषण करते हैं।",
+    "दोनों श्वसन करते हैं।",
+    "दोनों में क्लोरोफिल होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Chloroplast-mitochondria similarity",
+   "keyConcept": "Both have own DNA and 70S ribosomes",
+   "en": "Both chloroplast and mitochondria possess own DNA and 70S ribosomes.",
+   "hi": "क्लोरोप्लास्ट व माइटोकॉन्ड्रिया दोनों में अपना DNA व 70S राइबोसोम होते हैं।"
+  }
+ }
+]
