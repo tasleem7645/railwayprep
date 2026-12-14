@@ -2311,6 +2311,7 @@ export default function App() {
                   setActiveSavedSession(existing);
                   setActiveTest(existing?.testSnapshot || customQuiz);
                 }}
+                onNavigateTab={handleNavigateFromFooter}
               />
             </>
           )}
