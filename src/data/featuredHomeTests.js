@@ -1,8 +1,8 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 2,477-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 2,702-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 2477,
+  total: 2702,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -17,16 +17,17 @@ export const HOME_CATALOG_COUNTS = {
   'ntpc-ug-2025-cbt2': 6,
   'ntpc-grad-cbt2-pool': 15,
   'ntpc-ug-cbt2-pool': 15,
+  'ntpc-ug-2025': 225,
   'alp-cbt2-a': 54,
   'alp-cbt2-part-b': 77,
 };
 
-// Real per-exam counts from the full catalog (2,477 tests, verified 2026-12-14):
-// NTPC 854 (CBT-1 794 + CBT-2 60: Grad 33 + UG 27); ALP 459; Group D 775
+// Real per-exam counts from the full catalog (2,702 tests, verified 2026-12-14):
+// NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27); ALP 459; Group D 775
 // (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129).
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
-  ntpc: 854,
+  ntpc: 1079,
   alp: 459,
   groupd: 775,
   technician: 115,
@@ -176,18 +177,20 @@ export function loadFullRailwayTests() {
       import('./groupDTestsData'),
       import('./groupD2024TestsData'),
       import('./ntpcUgTestsData'),
+      import('./ntpcUg2025Cbt1TestsData'),
       import('./ntpcGradTestsData'),
       import('./ntpcGrad2024TestsData'),
       import('./ntpcCbt2TestsData'),
       import('./tech3TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, ntpcCbt2, tech3]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
         ...(gd.GROUP_D_TESTS || []),
         ...(gd2024.GROUP_D_2024_TESTS || []),
         ...(ug.NTPC_UG_TESTS || []),
+        ...(ug25.NTPC_UG_2025_CBT1_TESTS || []),
         ...(g25.NTPC_GRAD_TESTS || []),
         ...(g24.NTPC_GRAD_2024_TESTS || []),
         ...(ntpcCbt2.NTPC_CBT2_TESTS || []),

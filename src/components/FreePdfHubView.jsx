@@ -206,7 +206,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       <div className="rp-keep-dark p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] flex flex-wrap items-center justify-between gap-4 text-white">
         <div>
           <h3 className="text-base sm:text-lg font-extrabold text-white">Finished revising? Test yourself in a real CBT shift mock.</h3>
-          <p className="text-xs text-slate-300 mt-0.5">Check your preparation instantly with 2,470+ bilingual mock tests and 21,483+ solved PYQs.</p>
+          <p className="text-xs text-slate-300 mt-0.5">Check your preparation instantly with 2,700+ bilingual mock tests and 21,483+ solved PYQs.</p>
         </div>
         <button
           type="button"
