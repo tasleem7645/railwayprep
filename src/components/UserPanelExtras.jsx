@@ -7,12 +7,12 @@ import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import { passTypeFromKey } from '../utils/passType';
 
-const card = 'rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4';
-const title = 'text-base font-extrabold text-[#102A43]';
-const sub = 'text-[13px] text-[#5B6570] leading-relaxed';
-const btn = 'min-h-[44px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white text-sm font-bold cursor-pointer disabled:opacity-60';
-const ghost = 'min-h-[44px] px-4 rounded-xl bg-white border border-[#DFE3E8] text-sm font-bold text-[#102A43] cursor-pointer disabled:opacity-60';
-const input = 'w-full min-h-[44px] rounded-xl border border-[#DFE3E8] px-3 text-sm text-[#102A43] bg-white';
+const card = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-4 sm:p-5';
+const title = 'text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC]';
+const sub = 'text-[13px] text-[#5B6570] dark:text-slate-400 leading-relaxed';
+const btn = 'min-h-[44px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-bold cursor-pointer disabled:opacity-60 transition-colors';
+const ghost = 'min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer disabled:opacity-60 transition-colors';
+const input = 'w-full min-h-[44px] rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3 text-sm text-[#102A43] dark:text-[#F8FAFC] bg-white dark:bg-[#0B0E14] placeholder-[#7A8794]';
 
 export function ScoreGraph({ attempts = [] }) {
   const points = useMemo(() => [...attempts].reverse().slice(-12).map((a) => ({
@@ -27,14 +27,14 @@ export function ScoreGraph({ attempts = [] }) {
   const best = Math.round(Math.max(...points.map((p) => p.pct)));
   return (
     <div className={card} aria-label="Score graph">
-      <div className="flex items-center justify-between gap-2"><div className={title}>Score Graph</div><span className="text-xs font-bold text-[#C24E0A]">Last {points.length} tests</span></div>
-      <div className="mt-2 flex gap-4 text-[13px]"><span>Average <b>{avg}%</b></span><span>Best <b>{best}%</b></span><span>Latest <b>{Math.round(points[points.length - 1].pct)}%</b></span></div>
+      <div className="flex items-center justify-between gap-2"><div className={title}>Score Graph</div><span className="text-xs font-black text-[#EA580C]">Last {points.length} tests</span></div>
+      <div className="mt-2 flex flex-wrap gap-4 text-[13px] text-[#3D4A57] dark:text-slate-300"><span>Average <b className="text-[#102A43] dark:text-[#F8FAFC]">{avg}%</b></span><span>Best <b className="text-[#16A34A] dark:text-emerald-400">{best}%</b></span><span>Latest <b className="text-[#1D6FB8] dark:text-[#38BDF8]">{Math.round(points[points.length - 1].pct)}%</b></span></div>
       <svg viewBox="0 0 300 100" className="mt-3 w-full h-28" role="img" aria-label={`Score trend average ${avg} percent`}>
-        {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={90 - y * 0.8} y2={90 - y * 0.8} stroke="#E3EAF2" strokeDasharray="3 3" />)}
-        <polyline points={coords} fill="none" stroke="#C24E0A" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-        {points.map((p, i) => <circle key={i} cx={points.length === 1 ? 150 : (i / (points.length - 1)) * 300} cy={90 - (p.pct / max) * 80} r="4" fill="#102A43" />)}
+        {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={90 - y * 0.8} y2={90 - y * 0.8} className="stroke-[#E3EAF2] dark:stroke-[#252B3B]" strokeDasharray="3 3" />)}
+        <polyline points={coords} fill="none" className="stroke-[#EA580C]" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        {points.map((p, i) => <circle key={i} cx={points.length === 1 ? 150 : (i / (points.length - 1)) * 300} cy={90 - (p.pct / max) * 80} r="4.5" className="fill-[#181B22] dark:fill-[#F8FAFC] stroke-white dark:stroke-[#141822]" strokeWidth="1.5" />)}
       </svg>
-      <div className="flex justify-between text-[11px] text-[#5B6570]"><span>{points[0].date ? new Date(points[0].date).toLocaleDateString('en-IN') : ''}</span><span>{points[points.length - 1].date ? new Date(points[points.length - 1].date).toLocaleDateString('en-IN') : ''}</span></div>
+      <div className="flex justify-between text-[11px] text-[#5B6570] dark:text-slate-400"><span>{points[0].date ? new Date(points[0].date).toLocaleDateString('en-IN') : ''}</span><span>{points[points.length - 1].date ? new Date(points[points.length - 1].date).toLocaleDateString('en-IN') : ''}</span></div>
     </div>
   );
 }
@@ -55,9 +55,9 @@ export function FriendsPanel({ onNavigateTab, onClose }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2.5">
-        <div className={card}><Trophy className="w-5 h-5 text-[#C24E0A]" /><div className="mt-2 text-lg font-extrabold">{history === null ? '…' : wins}</div><div className="text-xs text-[#5B6570]">Group Wins</div></div>
-        <div className={card}><Users className="w-5 h-5 text-[#1D6FB8]" /><div className="mt-2 text-lg font-extrabold">{history === null ? '…' : history.length}</div><div className="text-xs text-[#5B6570]">Group Tests</div></div>
-        <div className={card}><TrendingUp className="w-5 h-5 text-[#1E7A46]" /><div className="mt-2 text-lg font-extrabold">{rank ? `#${rank.rank}` : '—'}</div><div className="text-xs text-[#5B6570]">My Weekly Rank</div></div>
+        <div className={card}><Trophy className="w-5 h-5 text-[#EA580C]" /><div className="mt-2 text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{history === null ? '…' : wins}</div><div className="text-xs text-[#5B6570] dark:text-slate-400">Group Wins</div></div>
+        <div className={card}><Users className="w-5 h-5 text-[#1D6FB8] dark:text-[#38BDF8]" /><div className="mt-2 text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{history === null ? '…' : history.length}</div><div className="text-xs text-[#5B6570] dark:text-slate-400">Group Tests</div></div>
+        <div className={card}><TrendingUp className="w-5 h-5 text-[#16A34A] dark:text-emerald-400" /><div className="mt-2 text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{rank ? `#${rank.rank}` : '—'}</div><div className="text-xs text-[#5B6570] dark:text-slate-400">My Weekly Rank</div></div>
       </div>
       <div className={card}>
         <div className={title}>Friends Group Test</div>
@@ -70,9 +70,9 @@ export function FriendsPanel({ onNavigateTab, onClose }) {
       {history?.length > 0 && (
         <div className={card}><div className={title}>Recent Group Results</div>
           <div className="mt-3 space-y-2">{history.slice(0, 5).map((h) => (
-            <div key={h.code} className="flex items-center justify-between gap-3 rounded-xl border border-[#EEF2F6] p-3">
-              <div className="min-w-0"><div className="truncate text-sm font-bold">{h.test_title}</div><div className="text-xs text-[#5B6570]">Winner: {h.winner_name || 'Pending'} · {h.submitted}/{h.members} submitted</div></div>
-              <span className="shrink-0 rounded-full bg-[#FFF3EA] px-2.5 py-1 text-xs font-black text-[#C24E0A]">{h.my_rank ? `Rank #${h.my_rank}` : 'Not attempted'}</span>
+            <div key={h.code} className="flex items-center justify-between gap-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
+              <div className="min-w-0"><div className="truncate text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">{h.test_title}</div><div className="text-xs text-[#5B6570] dark:text-slate-400">Winner: {h.winner_name || 'Pending'} · {h.submitted}/{h.members} submitted</div></div>
+              <span className="shrink-0 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 px-2.5 py-1 text-xs font-black text-[#EA580C] dark:text-[#FF8A3D]">{h.my_rank ? `Rank #${h.my_rank}` : 'Not attempted'}</span>
             </div>))}
           </div>
         </div>
@@ -148,10 +148,10 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
 }
 
 function Toggle({ label, desc, value, onChange }) {
-  return <div className="flex items-center justify-between gap-3 py-2.5 border-b border-[#EEF2F6] last:border-0">
-    <div><div className="text-sm font-bold">{label}</div><div className="text-xs text-[#5B6570]">{desc}</div></div>
+  return <div className="flex items-center justify-between gap-3 py-2.5 border-b border-[#DFE3E8] dark:border-[#252B3B] last:border-0">
+    <div><div className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">{label}</div><div className="text-xs text-[#5B6570] dark:text-slate-400">{desc}</div></div>
     <button type="button" role="switch" aria-checked={value} aria-label={label} onClick={() => onChange(!value)}
-      className={`relative shrink-0 w-12 h-7 rounded-full cursor-pointer ${value ? 'bg-[#C24E0A]' : 'bg-[#B9C4CE]'}`}>
+      className={`relative shrink-0 w-12 h-7 rounded-full cursor-pointer transition-colors ${value ? 'bg-[#EA580C]' : 'bg-[#B9C4CE] dark:bg-[#252B3B]'}`}>
       <span className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${value ? 'left-6' : 'left-1'}`} />
     </button></div>;
 }
@@ -197,7 +197,7 @@ export function SettingsExtras({ user, profile, onRefreshProfile }) {
         <p className={sub + ' mt-1'}>Questions to practise every day. Your streak grows when you study daily.</p>
         <div className="mt-3 grid grid-cols-4 gap-2">{[10, 20, 30, 50].map((g) => (
           <button key={g} type="button" aria-pressed={goal === g} onClick={() => { setGoal(g); saveProfile({ daily_goal_questions: g }, `Daily goal set to ${g} questions.`); }}
-            className={`min-h-[48px] rounded-xl border font-extrabold cursor-pointer ${goal === g ? 'bg-[#FFF3EA] border-[#C24E0A] text-[#C24E0A]' : 'bg-white border-[#DFE3E8]'}`}>{g}</button>))}
+            className={`min-h-[48px] rounded-xl border font-extrabold cursor-pointer transition-colors ${goal === g ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C] text-[#EA580C] dark:text-[#FF8A3D]' : 'bg-white dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-slate-200'}`}>{g}</button>))}
         </div>
       </div>
       <div className={card}><div className={title}><Bell className="inline w-5 h-5 text-[#C24E0A] mr-1" />Notifications</div>
@@ -217,12 +217,12 @@ export function SettingsExtras({ user, profile, onRefreshProfile }) {
         <textarea className={input + ' mt-2 py-3 min-h-[88px]'} value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="Describe your problem" aria-label="Support message" />
         <button type="button" className={btn + ' mt-2'} disabled={!support.subject.trim() || !support.message.trim()} onClick={submitSupport}>Send Support Request</button>
         {tickets.length > 0 && <div className="mt-4 space-y-2">{tickets.map((t) => (
-          <div key={t.id} className="rounded-xl border border-[#EEF2F6] p-3"><div className="flex justify-between gap-2"><b className="text-sm">{t.subject}</b><span className="text-xs font-black uppercase text-[#C24E0A]">{t.status}</span></div>
-          <p className="text-[13px] text-[#5B6570] mt-1">{t.message}</p>
-          {t.admin_reply && <p className="mt-2 rounded-lg bg-[#EEF5FC] p-2.5 text-[13px]"><b>Reply:</b> {t.admin_reply}</p>}</div>))}
+          <div key={t.id} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3"><div className="flex justify-between gap-2"><b className="text-sm text-[#102A43] dark:text-[#F8FAFC]">{t.subject}</b><span className="text-xs font-black uppercase text-[#EA580C]">{t.status}</span></div>
+          <p className="text-[13px] text-[#5B6570] dark:text-slate-400 mt-1">{t.message}</p>
+          {t.admin_reply && <p className="mt-2 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] p-2.5 text-[13px] text-[#102A43] dark:text-slate-200"><b>Reply:</b> {t.admin_reply}</p>}</div>))}
         </div>}
       </div>
-      {note && <p className="rounded-xl bg-[#EEF5FC] p-3 text-[13px] font-bold" role="status">{note}</p>}
+      {note && <p className="rounded-xl bg-[#EEF5FC] dark:bg-[#1B2230] p-3 text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]" role="status">{note}</p>}
     </div>
   );
 }
