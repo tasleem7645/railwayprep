@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, BarChart3, Bell, BookOpen, Bot, CalendarDays, CheckCircle2, ClipboardList, Crown,
   Download, Eye, Flag, Gift, Megaphone, Plus, Printer, RefreshCw, RotateCcw, Search, Send, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, X, XCircle,
+  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
@@ -24,18 +24,27 @@ const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] 
 
 const CRM_PAGE_SIZE = 30;
 
-function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, active = false, hint = '' }) {
+const DRILL_TITLES = {
+  total_users: 'Registered Students Directory',
+  tests_attempted: 'All Recent Test Attempts',
+  revenue_total: 'Approved Pass Pro Transactions',
+  points_balance: 'Points Ledger Activity',
+  exam_preferences: 'Students by Exam Preference',
+  answer_key_entries: 'Answer Key Shift Submissions',
+};
+
+function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, hint = '' }) {
   const Tag = onClick ? 'button' : 'div';
   return (
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick || undefined}
-      className={`${cardCls} text-left w-full ${onClick ? 'cursor-pointer transition-all hover:border-[#EA580C]' : ''} ${active ? 'border-2 !border-[#EA580C] ring-2 ring-[#EA580C]/20' : ''}`}
+      className={`${cardCls} text-left w-full ${onClick ? 'cursor-pointer transition-all hover:border-[#EA580C]' : ''}`}
     >
       <p className={`text-[11px] font-black uppercase tracking-wider ${accent}`}>{label}</p>
       <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">{sub}</p> : null}
-      {onClick ? <p className="mt-1 text-[11px] font-bold text-[#EA580C]">{active ? 'Window open' : (hint || 'Tap to open window →')}</p> : null}
+      {onClick ? <p className="mt-1 text-[11px] font-bold text-[#EA580C]">{hint || 'Open full view →'}</p> : null}
     </Tag>
   );
 }
@@ -100,10 +109,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
 
-  // Flexible Membership Customizer Window Modal + 360 Student Modal + Bulk CRM + Manual Payment state
+  // Flexible Membership View + 360 Student View + Drilldown Sub-View + Bulk CRM + Manual Payment state
   const [membershipModalUser, setMembershipModalUser] = useState(null);
   const [membershipDraft, setMembershipDraft] = useState({});
-  const [student360Id, setStudent360Id] = useState(null);
+  const [student360State, setStudent360State] = useState(null);
+  const [drilldownState, setDrilldownState] = useState(null);
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [bulkForm, setBulkForm] = useState({
     action: 'add_points',
@@ -133,10 +143,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     flashBadge: 'FLASH SALE',
   });
   const [maintenanceForm, setMaintenanceForm] = useState({ enabled: false, message: '' });
-
-  // Dashboard & AK Data clickable drill-down state
-  const [homeDrilldown, setHomeDrilldown] = useState(null);
-  const [akDrilldownFilter, setAkDrilldownFilter] = useState(null);
 
   // Error Queue -> QBank / Live Overrides fix prefill bridge
   const [prefillQbank, setPrefillQbank] = useState(null);
@@ -270,7 +276,28 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     );
   }
 
-  const open = (v) => { setView(v); window.scrollTo({ top: 0 }); };
+  const open = (v) => {
+    setDrilldownState(null);
+    setMembershipModalUser(null);
+    setStudent360State(null);
+    setView(v);
+    window.scrollTo({ top: 0 });
+  };
+  const openDrilldown = ({ metric, filter = '', title = '', backLabel = 'Admin Home' }) => {
+    const base = title || DRILL_TITLES[metric] || metric;
+    setDrilldownState({
+      metric,
+      filter,
+      title: filter ? `${base}: ${filter}` : base,
+      backLabel,
+    });
+    window.scrollTo({ top: 0 });
+  };
+  const open360 = (userId, backLabel = 'Back') => {
+    if (!userId) return;
+    setStudent360State({ userId, backLabel });
+    window.scrollTo({ top: 0 });
+  };
   const jumpToCrmUser = (queryStr = '') => {
     setCrmQuery(queryStr || '');
     setCrmFilter('all');
@@ -286,6 +313,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       note: '',
     });
     setMembershipModalUser(p);
+    window.scrollTo({ top: 0 });
   };
   const toggleSelectUser = (id) => {
     setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -347,6 +375,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   };
 
   const crmTotalPages = Math.max(1, Math.ceil(crmTotal / CRM_PAGE_SIZE));
+  const subViewOpen = Boolean(student360State || membershipModalUser || drilldownState);
 
   return (
     <main className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[75vh] pb-24">
@@ -377,7 +406,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </div>
         ) : null}
 
-        {!view && pending && (
+        {!view && !subViewOpen && pending && (
           Number(pending.total) > 0 ? (
             <section aria-label="Pending work needing attention" className={`rounded-2xl border-2 p-4 shadow-sm ${Number(pending.critical) > 0 ? 'border-[#DC2626] bg-[#FFF5F4] dark:bg-[#221214] ring-2 ring-[#FECACA] dark:ring-[#7F1D1D]' : 'border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1E1712] ring-2 ring-[#FED7AA] dark:ring-[#5C3218]'}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -418,72 +447,54 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           )
         )}
 
-        {!view && (
+        {!view && !subViewOpen && (
           <>
             <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <Stat
                 label="Total Users"
                 value={stats?.users}
                 sub={`${stats?.pass_pro_users ?? '—'} active Pass Pro`}
-                active={homeDrilldown?.metric === 'total_users'}
-                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'total_users' ? null : { metric: 'total_users' }))}
+                onClick={() => openDrilldown({ metric: 'total_users', backLabel: 'Admin Home' })}
               />
               <Stat
                 label="Tests Attempted"
                 value={stats?.tests_attempted}
                 sub={`${stats?.tests_today ?? '—'} today`}
                 accent="text-[#16A34A]"
-                active={homeDrilldown?.metric === 'tests_attempted'}
-                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'tests_attempted' ? null : { metric: 'tests_attempted' }))}
+                onClick={() => openDrilldown({ metric: 'tests_attempted', backLabel: 'Admin Home' })}
               />
               <Stat
                 label="Pass Pro Sales"
                 value={stats ? `₹${Number(stats.sales_inr || 0).toLocaleString('en-IN')}` : null}
                 sub={`${stats?.pending_payments ?? '—'} payments pending`}
                 accent="text-[#1D6FB8]"
-                active={homeDrilldown?.metric === 'revenue_total'}
-                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'revenue_total' ? null : { metric: 'revenue_total' }))}
+                onClick={() => openDrilldown({ metric: 'revenue_total', backLabel: 'Admin Home' })}
               />
               <Stat
                 label="Points Balance"
                 value={stats?.points_balance_total}
                 sub={`${stats?.points_issued ?? '—'} points issued`}
                 accent="text-[#7C3AED]"
-                active={homeDrilldown?.metric === 'points_balance'}
-                onClick={() => setHomeDrilldown((prev) => (prev?.metric === 'points_balance' ? null : { metric: 'points_balance' }))}
+                onClick={() => openDrilldown({ metric: 'points_balance', backLabel: 'Admin Home' })}
               />
             </section>
-            {homeDrilldown && (
-              <AdminDrilldownPanel
-                metric={homeDrilldown.metric}
-                filter={homeDrilldown.filter}
-                onClose={() => setHomeDrilldown(null)}
-                onOpen360={(uid) => setStudent360Id(uid)}
-                onInspectUser={(email) => {
-                  setHomeDrilldown(null);
-                  jumpToCrmUser(email);
-                }}
-              />
-            )}
             <section className="grid md:grid-cols-2 gap-3">
               <div className={cardCls}>
                 <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Exam Preferences</h2>
-                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to view students targeting it.</p>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to open students targeting it.</p>
                 <Bars
                   data={stats?.exam_preferences}
                   empty="No exam preferences saved yet."
-                  activeKey={homeDrilldown?.metric === 'exam_preferences' ? homeDrilldown.filter : ''}
-                  onBarClick={(k) => setHomeDrilldown({ metric: 'exam_preferences', filter: k })}
+                  onBarClick={(k) => openDrilldown({ metric: 'exam_preferences', filter: k, backLabel: 'Admin Home' })}
                 />
               </div>
               <div className={cardCls}>
                 <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Answer Key Entries by Exam</h2>
-                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to inspect exact shift entries.</p>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to open exact shift entries.</p>
                 <Bars
                   data={stats?.answer_key_by_exam}
                   empty="No answer-key entries yet."
-                  activeKey={homeDrilldown?.metric === 'answer_key_entries' ? homeDrilldown.filter : ''}
-                  onBarClick={(k) => setHomeDrilldown({ metric: 'answer_key_entries', filter: k })}
+                  onBarClick={(k) => openDrilldown({ metric: 'answer_key_entries', filter: k, backLabel: 'Admin Home' })}
                 />
               </div>
             </section>
@@ -530,7 +541,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </>
         )}
 
-        {view && (
+        {view && !subViewOpen && (
           <ServiceBackBar
             title={{
               cms: 'CMS 2.0 Visual Builder',
@@ -563,7 +574,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           />
         )}
 
-        {view === 'cms' && (
+        {!subViewOpen && view === 'cms' && (
           <AdminCmsEditor
             cms={cms}
             user={user}
@@ -577,7 +588,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           />
         )}
 
-        {view === 'users' && (
+        {!subViewOpen && view === 'users' && (
           <section className="space-y-3">
             <div className={cardCls + ' space-y-3'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -735,7 +746,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => openMembershipCustom(p)}>
                         <SlidersHorizontal className="inline w-3.5 h-3.5 mr-1" />Custom Plan
                       </button>
-                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => setStudent360Id(p.id)}>
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => open360(p.id, 'Users CRM')}>
                         <Eye className="inline w-3.5 h-3.5 mr-1" />360° View
                       </button>
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_adjust_points', { p_user_id: p.id, p_delta: 100, p_reason: 'admin_bonus' }); if (error) throw error; }, '100 points added.')}>+100 Pts</button>
@@ -758,7 +769,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </section>
         )}
 
-        {view === 'payments' && (
+        {!subViewOpen && view === 'payments' && (
           <section className="space-y-3">
             <div className={cardCls + ' flex flex-wrap items-center justify-between gap-2'}>
               <div className="flex flex-wrap gap-1.5">
@@ -894,7 +905,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </section>
         )}
 
-        {(view === 'reports' || view === 'contributions') && (
+        {!subViewOpen && (view === 'reports' || view === 'contributions') && (
           <section className="space-y-3">
             {(view === 'reports' ? openReports : contributions).map((r) => (
               <div key={r.id} className={cardCls}>
@@ -940,43 +951,29 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </section>
         )}
 
-        {view === 'akdata' && (
+        {!subViewOpen && view === 'akdata' && (
           <section className="space-y-4">
             <div className="grid md:grid-cols-2 gap-3">
               <div className={cardCls}>
                 <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] mb-1">Entries by Exam</h2>
-                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to view individual entries.</p>
+                <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mb-3">Tap any exam bar to open individual entries.</p>
                 <Bars
                   data={stats?.answer_key_by_exam}
                   empty="No entries yet."
-                  activeKey={akDrilldownFilter ?? ''}
-                  onBarClick={(k) => setAkDrilldownFilter(k)}
+                  onBarClick={(k) => openDrilldown({ metric: 'answer_key_entries', filter: k, backLabel: 'Answer Key Data' })}
                 />
               </div>
               <Stat
                 label="Total Answer Key Entries"
                 value={stats?.answer_key_entries}
                 sub="Aggregate + anonymous shift score logs"
-                active={akDrilldownFilter === ''}
-                onClick={() => setAkDrilldownFilter('')}
+                onClick={() => openDrilldown({ metric: 'answer_key_entries', filter: '', backLabel: 'Answer Key Data' })}
               />
             </div>
-            {akDrilldownFilter !== null && (
-              <AdminDrilldownPanel
-                metric="answer_key_entries"
-                filter={akDrilldownFilter}
-                onClose={() => setAkDrilldownFilter(null)}
-                onOpen360={(uid) => setStudent360Id(uid)}
-                onInspectUser={(email) => {
-                  setAkDrilldownFilter(null);
-                  jumpToCrmUser(email);
-                }}
-              />
-            )}
           </section>
         )}
 
-        {view === 'settings' && (
+        {!subViewOpen && view === 'settings' && (
           <section className="grid lg:grid-cols-2 gap-4 items-start">
             <div className={cardCls + ' space-y-3'}>
               <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">Site Announcement Strip</h2>
@@ -1036,7 +1033,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </section>
         )}
 
-        {view === 'ledger' && (
+        {!subViewOpen && view === 'ledger' && (
           <section className="space-y-4">
             <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <Stat label="Settled Income" value={`₹${payments.filter((x) => x.status === 'approved').reduce((sum, x) => sum + Number(x.amount || 0), 0).toLocaleString('en-IN')}`} />
@@ -1058,9 +1055,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           </section>
         )}
 
-        {view === 'shiftquestions' && <ShiftQuestionAdmin setMsg={setMsg} />}
-        {view === 'roles' && <AdminRoleManagementPanel setMsg={setMsg} />}
-        {view === 'overrides' && (
+        {!subViewOpen && view === 'shiftquestions' && <ShiftQuestionAdmin setMsg={setMsg} />}
+        {!subViewOpen && view === 'roles' && <AdminRoleManagementPanel setMsg={setMsg} />}
+        {!subViewOpen && view === 'overrides' && (
           <AdminOverridesView
             user={user}
             prefill={prefillOverride}
@@ -1072,7 +1069,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             cardCls={cardCls}
           />
         )}
-        {view === 'funnel' && (
+        {!subViewOpen && view === 'funnel' && (
           <AdminGrowthFunnelView
             setMsg={setMsg}
             onInspectUser={jumpToCrmUser}
@@ -1081,7 +1078,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             ghostCls={ghostCls}
           />
         )}
-        {['notify', 'telegram', 'qbank', 'live', 'builder', 'banners', 'coupons', 'student', 'support', 'leaderboard', 'report', 'ai'].includes(view) && (
+        {!subViewOpen && ['notify', 'telegram', 'qbank', 'live', 'builder', 'banners', 'coupons', 'student', 'support', 'leaderboard', 'report', 'ai'].includes(view) && (
           <AdminAddons
             view={view}
             user={user}
@@ -1092,115 +1089,144 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             prefillQbank={prefillQbank}
             onClearPrefill={() => setPrefillQbank(null)}
             onInspectUser={jumpToCrmUser}
-            onOpen360={(uid) => setStudent360Id(uid)}
+            onOpen360={(uid, backLbl = 'Student Profiles') => open360(uid, backLbl)}
+            onOpenDrilldown={(cfg) => openDrilldown({ ...cfg, backLabel: cfg?.backLabel || 'Back' })}
           />
         )}
-      </div>
-      {membershipModalUser && (
-        <div
-          className="fixed inset-0 z-[65] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
-          onClick={(e) => { if (e.target === e.currentTarget) setMembershipModalUser(null); }}
-        >
-          <div role="dialog" aria-modal="true" aria-label="Flexible Membership & Ad-Free Override" className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-hidden my-auto">
-            <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex items-center justify-between gap-3">
-              <div className="min-w-0">
+
+        {student360State && (
+          <section className="space-y-4">
+            <ServiceBackBar
+              title="Student 360° Diagnostic"
+              backLabel={student360State.backLabel}
+              onBack={() => { setStudent360State(null); window.scrollTo({ top: 0 }); }}
+            />
+            <AdminStudent360Modal userId={student360State.userId} />
+          </section>
+        )}
+
+        {!student360State && membershipModalUser && (
+          <section aria-label="Flexible Membership & Ad-Free Override" className="space-y-4">
+            <ServiceBackBar
+              title="Flexible Membership & Ad-Free Override"
+              backLabel="Users CRM"
+              onBack={() => { setMembershipModalUser(null); window.scrollTo({ top: 0 }); }}
+            />
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm overflow-hidden">
+              <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white">
                 <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">Flexible Membership &amp; Ad-Free Override</p>
                 <h3 className="text-lg font-black truncate text-white">{membershipModalUser.full_name || 'Student'}</h3>
                 <p className="text-xs text-[#CBD5E1] truncate">{membershipModalUser.email}</p>
               </div>
-              <button type="button" onClick={() => setMembershipModalUser(null)} aria-label="Close membership window" className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer shrink-0">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-4 sm:p-5 space-y-4">
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">Plan Type</label>
-                  <select
-                    className={inputCls}
-                    value={membershipDraft.plan || 'admin_grant'}
-                    onChange={(e) => {
-                      const nextPlan = e.target.value;
-                      setMembershipDraft((s) => ({
-                        ...s,
-                        plan: nextPlan,
-                        adFree: nextPlan === 'paid' || nextPlan === 'maha_pack_vip',
-                      }));
-                    }}
+              <div className="p-4 sm:p-5 space-y-4">
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">Plan Type</label>
+                    <select
+                      className={inputCls}
+                      value={membershipDraft.plan || 'admin_grant'}
+                      onChange={(e) => {
+                        const nextPlan = e.target.value;
+                        setMembershipDraft((s) => ({
+                          ...s,
+                          plan: nextPlan,
+                          adFree: nextPlan === 'paid' || nextPlan === 'maha_pack_vip',
+                        }));
+                      }}
+                    >
+                      <option value="admin_grant">Admin Grant (With Ads Default)</option>
+                      <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
+                      <option value="maha_pack_vip">Maha Pack VIP (Ad-Free Default)</option>
+                      <option value="coupon">Coupon Pass (With Ads Default)</option>
+                      <option value="points">Points Pass (With Ads Default)</option>
+                      <option value="referral_trial">Referral Trial (With Ads Default)</option>
+                      <option value="free">Free (No Pass Pro)</option>
+                    </select>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Validity Days</label>
+                      <input
+                        type="number"
+                        className={inputCls}
+                        placeholder="Days (0 = keep current)"
+                        value={membershipDraft.days ?? 30}
+                        onChange={(e) => setMembershipDraft((s) => ({ ...s, days: Number(e.target.value) }))}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Admin Note (Optional)</label>
+                      <input
+                        className={inputCls}
+                        placeholder="Reason / note"
+                        value={membershipDraft.note || ''}
+                        onChange={(e) => setMembershipDraft((s) => ({ ...s, note: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[0, 7, 30, 90, 365].map((d) => (
+                      <button key={d} type="button" className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold cursor-pointer hover:border-[#EA580C]" onClick={() => setMembershipDraft((s) => ({ ...s, days: d }))}>
+                        {d === 0 ? 'Keep Expiry' : `${d}d`}
+                      </button>
+                    ))}
+                  </div>
+                  <label className="flex items-center gap-2 rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-3 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="accent-[#EA580C] w-4 h-4"
+                      checked={Boolean(membershipDraft.adFree)}
+                      onChange={(e) => setMembershipDraft((s) => ({ ...s, adFree: e.target.checked }))}
+                    />
+                    Ad-Free Experience (Hide All Ads for this user)
+                  </label>
+                </div>
+                <div className="flex justify-end gap-2 pt-1">
+                  <button type="button" className={ghostCls} onClick={() => setMembershipModalUser(null)}>Cancel</button>
+                  <button
+                    type="button"
+                    className={btnCls}
+                    disabled={busy === `custom-${membershipModalUser.id}`}
+                    onClick={() => act(`custom-${membershipModalUser.id}`, async () => {
+                      const { error } = await supabase.rpc('admin_set_membership', {
+                        p_user_id: membershipModalUser.id,
+                        p_days: Number(membershipDraft.days || 0),
+                        p_plan: membershipDraft.plan || 'admin_grant',
+                        p_ad_free: Boolean(membershipDraft.adFree),
+                        p_note: membershipDraft.note || 'custom_admin',
+                      });
+                      if (error) throw error;
+                      setMembershipModalUser(null);
+                    }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
                   >
-                    <option value="admin_grant">Admin Grant (With Ads Default)</option>
-                    <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
-                    <option value="maha_pack_vip">Maha Pack VIP (Ad-Free Default)</option>
-                    <option value="coupon">Coupon Pass (With Ads Default)</option>
-                    <option value="points">Points Pass (With Ads Default)</option>
-                    <option value="referral_trial">Referral Trial (With Ads Default)</option>
-                    <option value="free">Free (No Pass Pro)</option>
-                  </select>
+                    Apply Membership
+                  </button>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Validity Days</label>
-                    <input
-                      type="number"
-                      className={inputCls}
-                      placeholder="Days (0 = keep current)"
-                      value={membershipDraft.days ?? 30}
-                      onChange={(e) => setMembershipDraft((s) => ({ ...s, days: Number(e.target.value) }))}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Admin Note (Optional)</label>
-                    <input
-                      className={inputCls}
-                      placeholder="Reason / note"
-                      value={membershipDraft.note || ''}
-                      onChange={(e) => setMembershipDraft((s) => ({ ...s, note: e.target.value }))}
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[0, 7, 30, 90, 365].map((d) => (
-                    <button key={d} type="button" className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold cursor-pointer hover:border-[#EA580C]" onClick={() => setMembershipDraft((s) => ({ ...s, days: d }))}>
-                      {d === 0 ? 'Keep Expiry' : `${d}d`}
-                    </button>
-                  ))}
-                </div>
-                <label className="flex items-center gap-2 rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-3 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="accent-[#EA580C] w-4 h-4"
-                    checked={Boolean(membershipDraft.adFree)}
-                    onChange={(e) => setMembershipDraft((s) => ({ ...s, adFree: e.target.checked }))}
-                  />
-                  Ad-Free Experience (Hide All Ads for this user)
-                </label>
-              </div>
-              <div className="flex justify-end gap-2 pt-1">
-                <button type="button" className={ghostCls} onClick={() => setMembershipModalUser(null)}>Cancel</button>
-                <button
-                  type="button"
-                  className={btnCls}
-                  disabled={busy === `custom-${membershipModalUser.id}`}
-                  onClick={() => act(`custom-${membershipModalUser.id}`, async () => {
-                    const { error } = await supabase.rpc('admin_set_membership', {
-                      p_user_id: membershipModalUser.id,
-                      p_days: Number(membershipDraft.days || 0),
-                      p_plan: membershipDraft.plan || 'admin_grant',
-                      p_ad_free: Boolean(membershipDraft.adFree),
-                      p_note: membershipDraft.note || 'custom_admin',
-                    });
-                    if (error) throw error;
-                    setMembershipModalUser(null);
-                  }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
-                >
-                  Apply Membership
-                </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-      {student360Id && <AdminStudent360Modal userId={student360Id} onClose={() => setStudent360Id(null)} />}
+          </section>
+        )}
+
+        {!student360State && !membershipModalUser && drilldownState && (
+          <section className="space-y-4">
+            <ServiceBackBar
+              title={drilldownState.title}
+              backLabel={drilldownState.backLabel}
+              onBack={() => { setDrilldownState(null); window.scrollTo({ top: 0 }); }}
+            />
+            <AdminDrilldownPanel
+              metric={drilldownState.metric}
+              filter={drilldownState.filter}
+              onClose={() => setDrilldownState(null)}
+              onOpen360={(uid) => open360(uid, drilldownState.title)}
+              onInspectUser={(email) => {
+                setDrilldownState(null);
+                jumpToCrmUser(email);
+              }}
+            />
+          </section>
+        )}
+      </div>
     </main>
   );
 }

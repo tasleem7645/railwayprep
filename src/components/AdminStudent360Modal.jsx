@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Activity, AlertCircle, Award, BookmarkCheck, Clock, Crown, RefreshCw, ShieldAlert, Wallet, X,
+  Activity, AlertCircle, Award, BookmarkCheck, Clock, Crown, RefreshCw, ShieldAlert, Wallet,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser, resolvePassType } from '../utils/passType';
 
-export default function AdminStudent360Modal({ userId, onClose }) {
+export default function AdminStudent360Modal({ userId }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
@@ -37,25 +37,19 @@ export default function AdminStudent360Modal({ userId, onClose }) {
   const pres = data?.presence || null;
 
   return (
-    <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-        <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">Admin 360° Diagnostic • View As Student</p>
-            <h2 className="text-lg font-black truncate">{p.full_name || 'Student Profile'}</h2>
-            <p className="text-xs text-[#CBD5E1] truncate">{p.email}</p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button type="button" onClick={load} disabled={loading} className="rounded-lg bg-white/10 hover:bg-white/20 p-2 cursor-pointer" title="Refresh">
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            </button>
-            <button type="button" onClick={onClose} aria-label="Close 360 profile" className="rounded-lg bg-white/10 hover:bg-white/20 p-2 cursor-pointer">
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+    <section aria-label="Admin 360 Student Diagnostic" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm overflow-hidden">
+      <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">Admin 360° Diagnostic • View As Student</p>
+          <h2 className="text-lg sm:text-xl font-black truncate">{p.full_name || 'Student Profile'}</h2>
+          <p className="text-xs text-[#CBD5E1] truncate">{p.email}</p>
         </div>
+        <button type="button" onClick={load} disabled={loading} className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1.5 shrink-0" title="Refresh">
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh
+        </button>
+      </div>
 
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
+      <div className="p-4 sm:p-5 space-y-4">
           {loading && <p className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading 360° diagnostics…</p>}
           {err && <p className="text-sm font-bold text-[#DC2626]">{err}</p>}
 
@@ -113,7 +107,7 @@ export default function AdminStudent360Modal({ userId, onClose }) {
               </div>
 
               {tab === 'attempts' && (
-                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <div className="space-y-2">
                   {(data.recent_attempts || []).map((a, i) => (
                     <div key={a.id || i} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs flex flex-wrap justify-between gap-2">
                       <div>
@@ -131,7 +125,7 @@ export default function AdminStudent360Modal({ userId, onClose }) {
               )}
 
               {tab === 'ledger' && (
-                <div className="grid sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto pr-1">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <p className="text-[11px] font-black uppercase text-[#EA580C]">Points Ledger</p>
                     {(data.recent_points || []).map((pt, i) => (
@@ -156,7 +150,7 @@ export default function AdminStudent360Modal({ userId, onClose }) {
               )}
 
               {tab === 'payments' && (
-                <div className="grid sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto pr-1">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <p className="text-[11px] font-black uppercase text-[#EA580C]">Payments</p>
                     {(data.payments || []).map((pay, i) => (
@@ -181,7 +175,7 @@ export default function AdminStudent360Modal({ userId, onClose }) {
               )}
 
               {tab === 'activity' && (
-                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <div className="space-y-2">
                   <p className="text-[11px] font-black uppercase text-[#EA580C] flex items-center gap-1">
                     <BookmarkCheck className="w-3.5 h-3.5" />Incomplete Cloud Tests ({(data.saved_sessions || []).length})
                   </p>
@@ -210,8 +204,7 @@ export default function AdminStudent360Modal({ userId, onClose }) {
               )}
             </>
           )}
-        </div>
       </div>
-    </div>
+    </section>
   );
 }

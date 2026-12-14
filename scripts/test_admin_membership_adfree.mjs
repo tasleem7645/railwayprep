@@ -113,19 +113,24 @@ test('Admin Full Access V3 SQL migration, views, and live pricing/maintenance ho
   assert.ok(wf.includes('20261214_admin_full_access_v3.sql'));
 });
 
-test('Admin Drilldown and Custom Membership render as isolated modal windows instead of inline page blocks', () => {
+test('Admin Drilldown, 360 Diagnostic, and Custom Membership render as dedicated full-screen views (no popups or inline dumps)', () => {
   const drill = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminDrilldownPanel.jsx'), 'utf8');
-  assert.ok(drill.includes('aria-modal="true"'));
-  assert.ok(drill.includes('fixed inset-0'));
+  assert.ok(!drill.includes('fixed inset-0'));
+  assert.ok(!drill.includes('aria-modal="true"'));
   assert.ok(drill.includes('onOpen360'));
+
+  const modal360 = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminStudent360Modal.jsx'), 'utf8');
+  assert.ok(!modal360.includes('fixed inset-0'));
 
   const panel = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminPanel.jsx'), 'utf8');
   assert.ok(!panel.includes('Viewing details below'));
+  assert.ok(!panel.includes('fixed inset-0'));
+  assert.ok(panel.includes('student360State'));
+  assert.ok(panel.includes('drilldownState'));
   assert.ok(panel.includes('membershipModalUser'));
-  assert.ok(panel.includes('aria-label="Close membership window"'));
 
   const addons = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminAddons.jsx'), 'utf8');
   assert.ok(!addons.includes('Showing details below'));
-  assert.ok(addons.includes('useState(null)'));
+  assert.ok(addons.includes('onOpenDrilldown'));
   assert.ok(addons.includes('onOpen360'));
 });
