@@ -1,6 +1,21 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, CalendarDays, CalendarRange, ClipboardList, Crown, Download, Info, LogIn, MapPin, Radio, Trophy, Users } from 'lucide-react';
-import { ServiceHub, ServiceBackBar } from './ServiceHub';
+import {
+  Award,
+  ClipboardList,
+  Crown,
+  Download,
+  FileCheck2,
+  Filter,
+  Info,
+  Layers,
+  LogIn,
+  MapPin,
+  Radio,
+  Search,
+  Trophy,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
 import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
 import ContributorRoleBadge, { ContributorRoleLegend } from './ContributorRoleBadge';
@@ -11,17 +26,14 @@ import {
   zoneLabel,
   isSharedValue,
 } from '../utils/profileLeaderboardOptions';
-
-/**
- * /leaderboard — Stitch Option A design.
- *
- * Data: `get_leaderboard(p_period, p_limit, p_zone, p_category, p_gender)`
- * (rank, first name, target exam, best score %, best accuracy, attempts,
- * zone/category when the student chose to share them, is_me). Filtering is
- * done by the RPC; null filter = All India. No sample rows: an empty
- * selection shows an honest empty state. Zone/Category tabs default to the
- * signed-in student's own profile values when set.
- */
+import {
+  DEFAULT_LEADERBOARD_REWARDS_CONFIG,
+  LEADERBOARD_PERIOD_OPTIONS,
+  fetchLeaderboardRewardsConfig,
+  formatLeaderboardCycleTag,
+  formatLeaderboardPeriodLabel,
+  getRankRewardBadge,
+} from '../utils/leaderboardRewardsConfig';
 
 const CATEGORIES = PROFILE_CATEGORY_OPTIONS.map((c) => c.value);
 
@@ -41,6 +53,7 @@ function normalizeRow(r) {
     name: r.display_name || 'Student',
     sub: subParts.join(' · '),
     zone: r.rrb_zone || null,
+    zoneLabelText: zone || '',
     category: r.category || null,
     score: pct,
     scoreDisplay: pct != null ? `${pct.toFixed(1)}%` : '—',
@@ -54,47 +67,74 @@ function normalizeRow(r) {
   };
 }
 
-function PodiumCard({ row, first = false }) {
+function PodiumCard({ row, first = false, rewardsCfg }) {
+  const rankNum = row.rank;
+  const prize = getRankRewardBadge(rankNum, rewardsCfg);
+
   return (
     <div
-      className={`rounded-3xl text-center px-2 py-4 sm:px-4 sm:py-5 min-w-0 border ${row.passType.rowClass} ${
-        first ? 'border-2 shadow-[0_10px_28px_rgba(194,78,10,0.16)] -mt-3 sm:-mt-5' : 'shadow-[0_2px_10px_rgba(16,42,67,0.05)]'
+      className={`rounded-2xl text-center px-2.5 py-4 sm:px-4 sm:py-5 min-w-0 border transition ${
+        first
+          ? 'bg-white dark:bg-[#141822] border-2 border-[#EA580C]/70 shadow-md -mt-2 sm:-mt-4'
+          : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] shadow-xs'
       }`}
     >
-      {first ? (
-        <span className="mx-auto mb-2 flex w-9 h-9 items-center justify-center rounded-full bg-[#FDEBDD] text-[#C24E0A]">
-          <Award className="w-5 h-5" aria-hidden="true" />
-        </span>
-      ) : (
-        <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#33506E] text-[12px] font-extrabold tabular-nums">
-          #{row.rank}
-        </span>
-      )}
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        {first ? (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 text-[#B45309] dark:text-[#FBBF24] text-[11px] font-black">
+            <Crown className="w-3.5 h-3.5" aria-hidden="true" />
+            #1 Topper
+          </span>
+        ) : (
+          <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-[#252B3B] text-[#334155] dark:text-[#CBD5E1] text-[11px] font-black tabular-nums">
+            #{rankNum}
+          </span>
+        )}
+      </div>
+
       <div
-        className={`mx-auto mt-2.5 flex items-center justify-center rounded-full font-extrabold ${
+        className={`mx-auto mt-3 flex items-center justify-center rounded-full font-black ${
           first
-            ? `w-16 h-16 sm:w-[72px] sm:h-[72px] text-[22px] ${row.passType.key === 'free' ? 'bg-[#C24E0A] text-white' : row.passType.avatarClass}`
-            : `w-14 h-14 sm:w-16 sm:h-16 text-[19px] ${row.passType.key === 'free' ? 'bg-[#DCEBFA] text-[#102A43]' : row.passType.avatarClass}`
+            ? 'w-14 h-14 sm:w-16 sm:h-16 text-[20px] bg-[#EA580C] text-white shadow-sm'
+            : 'w-12 h-12 sm:w-14 sm:h-14 text-[17px] bg-[#E2E8F0] dark:bg-[#252B3B] text-[#111827] dark:text-[#F8FAFC]'
         }`}
         aria-hidden="true"
       >
         {initials(row.name)}
       </div>
-      <p className="mt-2.5 flex items-center justify-center gap-1 text-[15px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
-        {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}{row.name}
+
+      <p className="mt-2.5 flex items-center justify-center gap-1 text-[14px] sm:text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC] truncate">
+        {row.passType.vip && <Crown className="h-3.5 w-3.5 shrink-0 text-[#D97706]" aria-label="VIP pass" />}
+        <span className="truncate">{row.name}</span>
       </p>
-      <div className="mt-1.5 flex flex-wrap justify-center gap-1"><PassTypeBadge passType={row.passType.key} short /><ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short /></div>
-      <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#5B6B7C] truncate">{row.sub}</p>
-      <div className="my-3 border-t border-[#DCE6F0]" aria-hidden="true" />
+
+      <div className="mt-1.5 flex flex-wrap justify-center gap-1">
+        <PassTypeBadge passType={row.passType.key} short />
+        <ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short />
+      </div>
+
+      {prize && (
+        <div className="mt-2 flex justify-center">
+          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border ${prize.tone}`}>
+            <Award className="w-3 h-3 shrink-0" aria-hidden="true" />
+            {prize.label}
+          </span>
+        </div>
+      )}
+
+      <p className="mt-1.5 text-[11.5px] sm:text-[12.5px] text-[#64748B] dark:text-[#94A3B8] truncate">{row.sub}</p>
+
+      <div className="my-2.5 border-t border-[#ECEFF4] dark:border-[#232938]" aria-hidden="true" />
+
       <p
-        className={`text-[16px] sm:text-[19px] font-extrabold tabular-nums ${
-          first ? 'text-[#C24E0A]' : 'text-[#102A43]'
+        className={`text-[16px] sm:text-[19px] font-black tabular-nums ${
+          first ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'
         }`}
       >
         {row.scoreDisplay}
       </p>
       {row.accuracy != null && (
-        <p className="text-[12.5px] sm:text-[13.5px] font-semibold text-[#1E7A46] tabular-nums">
+        <p className="text-[12px] font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
           {Number(row.accuracy).toFixed(0)}% acc
         </p>
       )}
@@ -102,37 +142,55 @@ function PodiumCard({ row, first = false }) {
   );
 }
 
-function RankRow({ row }) {
+function RankRow({ row, rewardsCfg }) {
+  const prize = getRankRewardBadge(row.rank, rewardsCfg);
+
   return (
-    <li className={`flex items-center gap-3 sm:gap-4 rounded-3xl border shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 py-3.5 sm:px-5 ${row.passType.rowClass} ${row.isMe ? 'ring-2 ring-[#C24E0A] ring-offset-1' : ''}`}>
-      <span className="w-6 shrink-0 text-center text-[16px] font-extrabold text-[#5B6B7C] tabular-nums">
-        {row.rank}
+    <li
+      className={`flex items-center gap-3 sm:gap-4 rounded-2xl border px-4 py-3 transition ${
+        row.isMe
+          ? 'bg-orange-50/60 dark:bg-orange-950/30 border-[#EA580C] ring-1 ring-[#EA580C]/40'
+          : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/40'
+      }`}
+    >
+      <span className="w-7 shrink-0 text-center text-[15px] font-black text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+        #{row.rank}
       </span>
       <span
-        className={`flex w-11 h-11 sm:w-12 sm:h-12 shrink-0 items-center justify-center rounded-full text-[14px] font-extrabold ${row.passType.avatarClass}`}
+        className="flex w-10 h-10 sm:w-11 sm:h-11 shrink-0 items-center justify-center rounded-full bg-[#F1F5F9] dark:bg-[#252B3B] text-[13px] font-black text-[#111827] dark:text-[#F8FAFC]"
         aria-hidden="true"
       >
         {initials(row.name)}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-1.5 text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43]">
-          {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}
+        <span className="flex flex-wrap items-center gap-1.5 text-[14.5px] sm:text-[15.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+          {row.passType.vip && <Crown className="h-3.5 w-3.5 shrink-0 text-[#D97706]" aria-label="VIP pass" />}
           <span className="truncate">{row.name}</span>
           <PassTypeBadge passType={row.passType.key} short />
           <ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short />
-          {row.isMe && <span className="text-[11px] font-bold text-[#C24E0A]">YOU</span>}
+          {row.isMe && (
+            <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-black uppercase">
+              You
+            </span>
+          )}
+          {prize && (
+            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${prize.tone}`}>
+              <Award className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+              {prize.label}
+            </span>
+          )}
         </span>
-        <span className="block text-[12.5px] sm:text-[13.5px] text-[#5B6B7C] truncate">
+        <span className="block text-[12px] text-[#64748B] dark:text-[#94A3B8] truncate mt-0.5">
           {row.sub}
           {row.attempts != null ? ` · ${row.attempts} ${row.attempts === 1 ? 'test' : 'tests'}` : ''}
         </span>
       </span>
       <span className="shrink-0 text-right">
-        <span className="block text-[16px] sm:text-[18px] font-extrabold text-[#102A43] tabular-nums">
+        <span className="block text-[15.5px] sm:text-[17px] font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">
           {row.scoreDisplay}
         </span>
         {row.accuracy != null && (
-          <span className="block text-[12.5px] sm:text-[13.5px] font-semibold text-[#1E7A46] tabular-nums">
+          <span className="block text-[12px] font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
             {Number(row.accuracy).toFixed(0)}% acc
           </span>
         )}
@@ -141,69 +199,51 @@ function RankRow({ row }) {
   );
 }
 
-/**
- * Nested checker-style selectable tiles for leaderboard filters:
- * grouped tiles (icon, title, one line, badge); the selected tile
- * carries a check badge. Filtering stays one tap, as before.
- */
-function OptionTiles({ label, options, value, onChange, ariaLabel }) {
-  return (
-    <div className="space-y-2.5">
-      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">{label}</h4>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label={ariaLabel || label}>
-        {options.map((o) => {
-          const Icon = o.icon;
-          const selected = value === o.value;
-          return (
-            <button
-              key={o.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onChange(o.value)}
-              className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${selected ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
-            >
-              <span className="flex items-start justify-between gap-2">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${o.tint || 'bg-[#EEF5FC] text-[#1D6FB8]'}`}>
-                  {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
-                </span>
-                {selected ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span> : o.badge ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span> : null}
-              </span>
-              <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{o.title}</span>
-              <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{o.desc}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-export default function LeaderboardView({ user = null, profile = null, attemptSummaries = {}, onOpenAuth, onNavigateTab }) {
-  // Hub flow: landing shows leaderboard tiles; clicking one opens exactly
-  // that board, and the back bar returns to the hub. `view` is null on the
-  // hub, 'board' for an RPC-backed ranking, 'per-test' for the per-test
-  // leaderboard explainer (that board itself lives on each result screen).
-  const [view, setView] = useState(null);
-  const [tab, setTab] = useState('all-india');
-  const [period, setPeriod] = useState('weekly');
+export default function LeaderboardView({
+  user = null,
+  profile = null,
+  attemptSummaries = {},
+  onOpenAuth,
+  onNavigateTab,
+  embedded = false,
+}) {
+  const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
+  const [scope, setScope] = useState('all-india'); // 'all-india' | 'zone' | 'category' | 'per-test'
+  const [period, setPeriod] = useState('daily');
+  const [periodTouched, setPeriodTouched] = useState(false);
   const [rows, setRows] = useState(null); // null = loading
   const [failed, setFailed] = useState(false);
-  // Zone/Category tabs default to the student's own profile values.
   const [zoneFilter, setZoneFilter] = useState(() =>
     isSharedValue(profile?.rrb_zone) ? profile.rrb_zone : 'all'
   );
   const [categoryFilter, setCategoryFilter] = useState(() =>
     isSharedValue(profile?.category) ? profile.category : 'all'
   );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [prizeOnly, setPrizeOnly] = useState(false);
   const filtersTouchedRef = useRef(false);
   const [pdfNote, setPdfNote] = useState('');
-  // Your Rank sticks only after the podium has scrolled past, so it never
-  // covers the top-3 scores on first paint.
   const [rankStuck, setRankStuck] = useState(false);
   const podiumRef = useRef(null);
 
-  // Profile may load after first paint; adopt its zone/category as the
-  // default filters until the student changes a filter manually.
+  // Sync admin-configured flexible reward cycle (Daily / Weekly / Monthly / 1 Year)
+  useEffect(() => {
+    let cancelled = false;
+    import('../lib/supabaseClient')
+      .then(({ supabase }) => fetchLeaderboardRewardsConfig(supabase))
+      .then((cfg) => {
+        if (cancelled || !cfg) return;
+        setRewardsCfg(cfg);
+        if (!periodTouched && cfg.activePeriod) {
+          setPeriod(cfg.activePeriod);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [periodTouched]);
+
   useEffect(() => {
     if (filtersTouchedRef.current) return;
     if (isSharedValue(profile?.rrb_zone)) setZoneFilter(profile.rrb_zone);
@@ -218,16 +258,9 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     filtersTouchedRef.current = true;
     setCategoryFilter(value);
   };
-
-  const openBoard = (nextTab, nextPeriod) => {
-    setTab(nextTab);
-    if (nextPeriod) setPeriod(nextPeriod);
-    setView('board');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-  const backToHub = () => {
-    setView(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const choosePeriod = (nextPeriod) => {
+    setPeriodTouched(true);
+    setPeriod(nextPeriod);
   };
 
   useEffect(() => {
@@ -239,9 +272,10 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [rows, tab, view]);
+  }, [rows, scope]);
 
   useEffect(() => {
+    if (scope === 'per-test') return undefined;
     let cancelled = false;
     setRows(null);
     setFailed(false);
@@ -250,8 +284,8 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         supabase.rpc('get_leaderboard', {
           p_period: period,
           p_limit: 50,
-          p_zone: tab === 'zone' && zoneFilter !== 'all' ? zoneFilter : null,
-          p_category: tab === 'category' && categoryFilter !== 'all' ? categoryFilter : null,
+          p_zone: scope === 'zone' && zoneFilter !== 'all' ? zoneFilter : null,
+          p_category: scope === 'category' && categoryFilter !== 'all' ? categoryFilter : null,
           p_gender: null,
         })
       )
@@ -273,14 +307,31 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     return () => {
       cancelled = true;
     };
-  }, [period, tab, zoneFilter, categoryFilter]);
+  }, [period, scope, zoneFilter, categoryFilter]);
 
-  const loading = rows === null;
-  const visibleRows = rows || [];
-  const myRow = visibleRows.find((r) => r.isMe) || null;
+  const loading = rows === null && scope !== 'per-test';
+  const allRows = rows || [];
 
-  const podium = visibleRows.slice(0, 3);
-  const rest = visibleRows.slice(3);
+  const filteredRows = useMemo(() => {
+    let list = allRows;
+    if (prizeOnly) {
+      list = list.filter((r) => r.rank <= 10);
+    }
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (r) =>
+          r.name.toLowerCase().includes(q) ||
+          r.sub.toLowerCase().includes(q) ||
+          r.zoneLabelText.toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }, [allRows, prizeOnly, searchQuery]);
+
+  const myRow = allRows.find((r) => r.isMe) || null;
+  const podium = !searchQuery.trim() && !prizeOnly ? filteredRows.slice(0, 3) : [];
+  const rest = !searchQuery.trim() && !prizeOnly ? filteredRows.slice(3) : filteredRows;
 
   const myBest = useMemo(() => {
     const summaries = Object.values(attemptSummaries || {});
@@ -298,24 +349,24 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     return best;
   }, [attemptSummaries]);
 
-  const periodLabel = period === 'daily' ? 'Today' : 'This Week';
+  const periodLabel = formatLeaderboardPeriodLabel(period);
   const scopeLabel =
-    tab === 'zone'
+    scope === 'zone'
       ? zoneFilter === 'all'
         ? 'Zone-wise'
         : zoneLabel(zoneFilter) || zoneFilter
-      : tab === 'category'
+      : scope === 'category'
         ? categoryFilter === 'all'
           ? 'Category-wise'
           : `${categoryFilter} Category`
         : 'All India';
 
   const handleDownloadPdf = () => {
-    if (visibleRows.length === 0) {
+    if (filteredRows.length === 0) {
       setPdfNote('PDF download will be available once ranks are recorded for this selection.');
       return;
     }
-    const ok = exportLeaderboardPdf({ rows: visibleRows, scopeLabel, periodLabel });
+    const ok = exportLeaderboardPdf({ rows: filteredRows, scopeLabel, periodLabel });
     setPdfNote(
       ok
         ? 'Your printable leaderboard opened in a new tab — choose “Save as PDF” in the print dialog.'
@@ -324,306 +375,516 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-8">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="flex items-center gap-2.5 text-[30px] sm:text-[36px] leading-tight font-extrabold tracking-tight text-[#102A43]">
-            <Trophy className="w-7 h-7 text-[#C24E0A] shrink-0" aria-hidden="true" />
-            Leaderboard
-          </h1>
-          <p className="mt-1 text-[14.5px] sm:text-[16px] text-[#5B6B7C]">
-            {view === 'board'
-              ? `${scopeLabel} rank based on test scores`
-              : 'Choose a leaderboard to see real student ranks'}
-          </p>
-        </div>
-      </header>
-
-      {view === null && (
-        <div className="mt-5">
-          <ServiceHub
-            title="All Leaderboards"
-            subtitle="Every student is included automatically — only first name and score are shown."
-            ariaLabel="All leaderboards"
-            groups={[
-              {
-                label: 'Rankings',
-                tiles: [
-                  { icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All India', desc: 'Overall ranking across all RRB zones', badge: 'Live', onClick: () => openBoard('all-india', 'weekly') },
-                  { icon: MapPin, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Zone-wise', desc: 'Rank within your RRB zone', onClick: () => openBoard('zone') },
-                  { icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Category-wise', desc: 'UR, OBC, EWS, SC and ST rankings', onClick: () => openBoard('category') },
-                ],
-              },
-              {
-                label: 'By Period',
-                tiles: [
-                  { icon: CalendarRange, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Weekly', desc: 'Best scores in the last 7 days', onClick: () => openBoard('all-india', 'weekly') },
-                  { icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: "Today's Ranks", desc: 'Best scores recorded today', onClick: () => openBoard('all-india', 'daily') },
-                ],
-              },
-              {
-                label: 'More Ranks',
-                tiles: [
-                  { icon: ClipboardList, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Per-Test Leaderboard', desc: 'Rank for every mock and PYQ test', onClick: () => { setView('per-test'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-                  { icon: Radio, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Live Test Ranks', desc: 'Daily live test standings', badge: 'Live', onClick: () => onNavigateTab?.('live-tests') },
-                  { icon: Award, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Answer-Key Toppers', desc: 'Marks distribution and top 10, free PDF', badge: 'Free', onClick: () => onNavigateTab?.('cutoff-predictor') },
-                ],
-              },
-            ]}
-          />
-        </div>
-      )}
-
-      {view === 'per-test' && (
-        <div className="mt-5 space-y-4">
-          <ServiceBackBar backLabel="All Leaderboards" onBack={backToHub} />
-          <section aria-label="Per-test leaderboard" className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] px-5 py-7 text-center">
-            <p className="text-[17px] font-extrabold text-[#102A43]">Every test has its own leaderboard</p>
-            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#5B6B7C]">
-              Submit any mock test or PYQ paper and that test&rsquo;s leaderboard is shown right after
-              your result, with your rank among everyone who attempted the same test. Inclusion is
-              automatic — no opt-in needed.
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigateTab?.('mock-tests')}
-              className="mt-4 min-h-[44px] px-5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer"
-            >
-              Start a Mock Test
-            </button>
-          </section>
-        </div>
-      )}
-
-      {view === 'board' && (
-      <>
-      <div className="mt-5">
-        <ServiceBackBar backLabel="All Leaderboards" onBack={backToHub} />
-      </div>
-      <a
-        href="/cutoff-predictor#toppers"
-        onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('cutoff-predictor'); } }}
-        className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#E3EAF2] bg-white px-4 py-3 shadow-[0_2px_10px_rgba(16,42,67,0.05)]"
-      >
-        <span className="text-[14.5px] font-bold text-[#102A43]">
-          Answer-key toppers &amp; marks distribution
-          <span className="block text-[12.5px] font-semibold text-[#5B6B7C]">All India, zone and category top 10 — view and download free</span>
-        </span>
-        <span className="shrink-0 rounded-xl bg-[#C24E0A] px-3.5 py-2 text-[13px] font-extrabold text-white">View</span>
-      </a>
-
-      {/* Nested filter tiles: scope, period, then zone or category */}
-      <div className="mt-5 space-y-4">
-        <OptionTiles
-          label="Leaderboard Scope"
-          ariaLabel="Leaderboard scope"
-          value={tab}
-          onChange={setTab}
-          options={[
-            { value: 'all-india', icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All India', desc: 'Overall ranking across all RRB zones', badge: 'Live' },
-            { value: 'zone', icon: MapPin, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Zone-wise', desc: 'Rank within your RRB zone' },
-            { value: 'category', icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Category', desc: 'UR, OBC, EWS, SC and ST rankings' },
-          ]}
-        />
-        <OptionTiles
-          label="Period"
-          ariaLabel="Leaderboard period"
-          value={period}
-          onChange={setPeriod}
-          options={[
-            { value: 'daily', icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Today', desc: 'Best scores recorded today' },
-            { value: 'weekly', icon: CalendarRange, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'This Week', desc: 'Best scores in the last 7 days' },
-          ]}
-        />
-        {tab === 'zone' && (
-          <OptionTiles
-            label="RRB Zone"
-            ariaLabel="Zone filter"
-            value={zoneFilter}
-            onChange={chooseZone}
-            options={[
-              { value: 'all', icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All Zones', desc: 'Every RRB zone together' },
-              ...PROFILE_ZONE_OPTIONS.map((z) => ({
-                value: z.value,
-                icon: MapPin,
-                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                title: z.label,
-                desc: 'Zone-wise ranking',
-              })),
-            ]}
-          />
-        )}
-        {tab === 'category' && (
-          <OptionTiles
-            label="Category"
-            ariaLabel="Category filter"
-            value={categoryFilter}
-            onChange={chooseCategory}
-            options={[
-              { value: 'all', icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'All Categories', desc: 'Every category together' },
-              ...CATEGORIES.map((c) => ({
-                value: c,
-                icon: Users,
-                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                title: c,
-                desc: `${c} category ranking`,
-              })),
-            ]}
-          />
-        )}
-      </div>
-
-      {failed && !loading && (
-        <p className="mt-4 rounded-2xl bg-[#EAF2FB] border border-[#DCEBFA] px-4 py-3 text-[13.5px] leading-relaxed text-[#33506E]" role="status">
-          Live ranks could not be loaded right now. Please try again shortly.
-        </p>
-      )}
-
-      {loading ? (
-        <div className="mt-8 space-y-3" aria-busy="true" aria-label="Loading leaderboard">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="h-44 rounded-3xl rp-shimmer" />
-            <div className="h-44 rounded-3xl rp-shimmer" />
-            <div className="h-44 rounded-3xl rp-shimmer" />
-          </div>
-          <div className="h-[76px] rounded-3xl rp-shimmer" />
-          <div className="h-[76px] rounded-3xl rp-shimmer" />
-          <p className="text-center text-[13.5px] text-[#5B6B7C]">Loading leaderboard…</p>
-        </div>
-      ) : visibleRows.length === 0 ? (
-        <div className="mt-6 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] px-5 py-7 text-center">
-          <p className="text-[17px] font-extrabold text-[#102A43]">No ranks in this selection yet</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#5B6B7C]">
-            {failed
-              ? 'The leaderboard could not be loaded. Please check your connection and try again.'
-              : tab === 'zone' && zoneFilter !== 'all'
-                ? `No student from ${scopeLabel} has a scored attempt ${period === 'daily' ? 'today' : 'this week'} yet. Students appear here after setting their RRB zone in Dashboard settings and attempting a mock test.`
-                : tab === 'category' && categoryFilter !== 'all'
-                  ? `No ${categoryFilter} category student has a scored attempt ${period === 'daily' ? 'today' : 'this week'} yet. Students appear here after setting their category in Dashboard settings and attempting a mock test.`
-                  : `No scored attempts ${period === 'daily' ? 'today' : 'this week'} yet. Attempt a mock test and your real rank will appear here — every student is included automatically.`}
-          </p>
-          {(tab !== 'all-india') && (
-            <button
-              type="button"
-              onClick={() => setTab('all-india')}
-              className="mt-4 min-h-[44px] px-5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer"
-            >
-              View All India Leaderboard
-            </button>
-          )}
-        </div>
-      ) : (
-        <>
-          {/* Top-3 podium: #2, #1, #3 */}
-          <div ref={podiumRef} className="mt-9 grid grid-cols-3 gap-2.5 sm:gap-4 items-start">
-            {podium[1] ? <PodiumCard row={podium[1]} /> : <div aria-hidden="true" />}
-            {podium[0] && <PodiumCard row={podium[0]} first />}
-            {podium[2] ? <PodiumCard row={podium[2]} /> : <div aria-hidden="true" />}
-          </div>
-
-          {rest.length > 0 && (
-            <ol className="mt-4 space-y-3">
-              {rest.map((row) => (
-                <RankRow key={`${row.rank}-${row.name}`} row={row} />
-              ))}
-            </ol>
-          )}
-        </>
-      )}
-
-      <div className="mt-5 space-y-3"><ContributorRoleLegend /><PassTypeLegend compact /></div>
-      <p className="mt-4 flex items-start gap-2.5 rounded-2xl bg-[#EAF2FB] px-4 py-3.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#33506E]">
-        <Info className="mt-0.5 w-5 h-5 shrink-0 text-[#33506E]" aria-hidden="true" />
-        <span>
-          Every test also has its own leaderboard shown right after you submit. Ranks here are based on
-          your best mock test score {period === 'daily' ? 'today' : 'in the last 7 days'}. Set your RRB
-          zone and category in Dashboard settings to appear in those rankings — only your first name
-          and score are shown.
-        </span>
-      </p>
-
-      <button
-        type="button"
-        onClick={handleDownloadPdf}
-        className="mt-4 flex w-full min-h-[56px] items-center justify-center gap-2.5 rounded-2xl border-2 border-[#C24E0A] bg-white text-[16px] font-extrabold text-[#C24E0A] hover:bg-[#FFF3EC] cursor-pointer transition-colors"
-      >
-        <Download className="w-5 h-5" aria-hidden="true" />
-        Download PDF
-      </button>
-      {pdfNote && (
-        <p className="mt-2 text-center text-[13px] text-[#5B6B7C]" role="status">
-          {pdfNote}
-        </p>
-      )}
-
-      {/* Your Rank — sticky above the mobile bottom nav */}
-      <section
-        aria-label="Your rank"
-        className={`${rankStuck ? 'sticky bottom-[128px] md:bottom-[80px] z-30' : 'relative'} mt-4 rounded-3xl bg-[#102A43] text-white shadow-[0_14px_34px_rgba(16,42,67,0.32)] px-5 py-4`}
-      >
-        {user ? (
-          <div className="flex items-end justify-between gap-3">
+    <div className={embedded ? 'space-y-5' : 'max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5'}>
+      {/* Flagship Charcoal Hero Banner (unless embedded cleanly inside LiveTestsView Hero) */}
+      {!embedded && (
+        <section className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#242936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-2 text-[16px] font-bold">Your Rank {myRow && <PassTypeBadge passType={myRow.passType.key} short />}</p>
-              {myRow ? (
-                <p className="mt-0.5 text-[30px] leading-none font-extrabold text-[#FFB38A] tabular-nums">
-                  #{myRow.rank}
-                  <span className="ml-2 align-middle text-[13px] font-semibold text-[#C9DCEC]">{scopeLabel}</span>
-                </p>
-              ) : (
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#C9DCEC]">
-                  {tab === 'zone' && !isSharedValue(profile?.rrb_zone)
-                    ? 'Set your RRB zone in Dashboard settings to see your zone-wise rank.'
-                    : tab === 'category' && !isSharedValue(profile?.category)
-                      ? 'Set your category in Dashboard settings to see your category-wise rank.'
-                      : myBest
-                        ? 'You are included automatically — your rank appears here after a scored attempt in this selection.'
-                        : 'Attempt a mock test to appear on this leaderboard.'}
-                </p>
-              )}
-            </div>
-            {myRow || myBest ? (
-              <div className="text-right shrink-0">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#9FB8CC]">Your best score</p>
-                <p className="text-[22px] leading-tight font-extrabold tabular-nums">
-                  {myRow ? myRow.scoreDisplay : `${myBest.pct.toFixed(1)}%`}
-                </p>
-                {(myRow?.accuracy ?? myBest?.accuracy) != null && (
-                  <p className="text-[13px] font-semibold text-[#5EEAD4] tabular-nums">
-                    {Number(myRow?.accuracy ?? myBest.accuracy).toFixed(0)}% accuracy
-                  </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
+                  LIVE AIR RANKINGS
+                </span>
+                {rewardsCfg.active && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+                    <Wallet className="w-3 h-3" aria-hidden="true" />
+                    {formatLeaderboardCycleTag(rewardsCfg.activePeriod)}
+                  </span>
                 )}
               </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onNavigateTab?.('mock-tests')}
-                className="shrink-0 min-h-[44px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14px] font-bold cursor-pointer"
-              >
-                Start a Mock Test
-              </button>
-            )}
-          </div>
-        ) : (
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[16px] font-bold">Your Rank</p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-[#C9DCEC]">
-                Log in free so your test scores and rank are saved.
+
+              <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white">
+                All-India Railway Leaderboard &amp; Topper Rewards
+              </h1>
+              <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-2xl">
+                {rewardsCfg.active
+                  ? rewardsCfg.headline + ' — ' + rewardsCfg.subheadline
+                  : 'Compare live mock & PYQ scores across every RRB Zone and Category in real time.'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenAuth?.('Log in to save your test scores and see your rank:')}
-              className="shrink-0 flex min-h-[44px] items-center gap-2 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14px] font-bold cursor-pointer"
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {onNavigateTab && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab('live-tests')}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition"
+                >
+                  <Radio className="w-4 h-4" aria-hidden="true" />
+                  Attempt Today&rsquo;s Live Test
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                Export PDF
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3-Card Prize & Wallet Showcase Strip (Option 3 Highlight) */}
+      {rewardsCfg.active && (
+        <section aria-label="Leaderboard Wallet Cash & Pass Pro Prizes" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {rewardsCfg.tiers.map((tier, idx) => {
+            const accents = [
+              {
+                border: 'border-amber-200 dark:border-amber-800/70',
+                iconBg: 'bg-amber-50 dark:bg-amber-950/50 text-[#D97706] dark:text-[#FBBF24]',
+                pill: 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] border-emerald-200 dark:border-emerald-800/60',
+                tag: tier.walletInr > 0 ? 'Instant Wallet' : 'Champion',
+              },
+              {
+                border: 'border-orange-200 dark:border-orange-800/70',
+                iconBg: 'bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C]',
+                pill: 'bg-orange-50 dark:bg-orange-950/60 text-[#C24E0A] dark:text-[#FB923C] border-orange-200 dark:border-orange-800/60',
+                tag: tier.walletInr > 0 ? 'Wallet + Pass' : 'Runner-Up',
+              },
+              {
+                border: 'border-[#DFE3E8] dark:border-[#252B3B]',
+                iconBg: 'bg-sky-50 dark:bg-sky-950/50 text-[#1D6FB8] dark:text-[#38BDF8]',
+                pill: 'bg-sky-50 dark:bg-sky-950/60 text-[#1D6FB8] dark:text-[#38BDF8] border-sky-200 dark:border-sky-800/60',
+                tag: 'Top 10 Pool',
+              },
+            ][idx] || {};
+
+            return (
+              <div
+                key={tier.rankLabel}
+                className={`rounded-2xl bg-white dark:bg-[#141822] border ${accents.border} p-4 shadow-xs flex items-start gap-3`}
+              >
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${accents.iconBg}`}>
+                  {idx === 0 ? <Crown className="w-5 h-5" /> : idx === 1 ? <Wallet className="w-5 h-5" /> : <Award className="w-5 h-5" />}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                      {tier.rankLabel}
+                    </span>
+                    <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-black uppercase border ${accents.pill}`}>
+                      {accents.tag}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[14.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] leading-snug">
+                    {tier.bonusLabel}
+                  </p>
+                  <p className="mt-0.5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
+                    Active Cycle: <strong className="text-[#111827] dark:text-[#E2E8F0]">{formatLeaderboardPeriodLabel(rewardsCfg.activePeriod)}</strong>
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {/* Unified Period + Scope + Search Bar (Zero Nested Wizard Traps) */}
+      <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 shadow-xs space-y-4">
+        {/* Row 1: Flexible Period Selector */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="block text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">
+              Leaderboard Period (Flexible Cycle)
+            </span>
+            <p className="text-[12.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+              Switch between Daily, Weekly, Monthly, 1-Year Championship &amp; All-Time rankings.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-1" role="tablist" aria-label="Leaderboard timeframe">
+            {LEADERBOARD_PERIOD_OPTIONS.map((opt) => {
+              const active = period === opt.id;
+              const isReward = rewardsCfg.active && rewardsCfg.activePeriod === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => choosePeriod(opt.id)}
+                  className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[12.5px] font-bold cursor-pointer transition inline-flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-[#EA580C] text-white shadow-xs'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  {isReward && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${
+                        active ? 'bg-white/20 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'
+                      }`}
+                    >
+                      Prize
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Row 2: Scope Tabs + Quick Search + Prize Toggle */}
+        <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Leaderboard scope">
+            {[
+              { id: 'all-india', label: 'All India', icon: Trophy },
+              { id: 'zone', label: 'Zone-wise', icon: MapPin },
+              { id: 'category', label: 'Category-wise', icon: Users },
+              { id: 'per-test', label: 'Per-Test Ranks', icon: ClipboardList },
+            ].map((item) => {
+              const Icon = item.icon;
+              const active = scope === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setScope(item.id)}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold border cursor-pointer transition inline-flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-[#181B22] dark:bg-[#EA580C] border-[#181B22] dark:border-[#EA580C] text-white'
+                      : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#EA580C]/60'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {scope !== 'per-test' && (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 sm:flex-none sm:w-52">
+                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search name or RRB zone..."
+                  aria-label="Search aspirant or RRB zone"
+                  className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] text-[12.5px] text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#EA580C]"
+                />
+              </div>
+
+              <button
+                type="button"
+                aria-pressed={prizeOnly}
+                onClick={() => setPrizeOnly((v) => !v)}
+                className={`h-9 px-3 rounded-xl border text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition ${
+                  prizeOnly
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#15803D] dark:text-[#4ADE80]'
+                    : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#94A3B8]'
+                }`}
+              >
+                <Filter className="w-3.5 h-3.5" aria-hidden="true" />
+                Top 10 Prize Zone
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Conditional Sub-Filter: Clean RRB Zone Picker OR Category Chips */}
+        {scope === 'zone' && (
+          <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center gap-2.5">
+            <label htmlFor="lb-zone-select" className="text-[12px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+              RRB Zone:
+            </label>
+            <select
+              id="lb-zone-select"
+              value={zoneFilter}
+              onChange={(e) => chooseZone(e.target.value)}
+              className="h-9 px-3 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] text-[12.5px] font-bold text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:border-[#EA580C]"
             >
-              <LogIn className="w-4 h-4" aria-hidden="true" />
-              Login Free
-            </button>
+              <option value="all">All 21 RRB Zones</option>
+              {PROFILE_ZONE_OPTIONS.map((z) => (
+                <option key={z.value} value={z.value}>
+                  {z.label}
+                </option>
+              ))}
+            </select>
+            <span className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">
+              Defaults to your Dashboard profile zone when set.
+            </span>
+          </div>
+        )}
+
+        {scope === 'category' && (
+          <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center gap-2">
+            <span className="text-[12px] font-extrabold text-[#111827] dark:text-[#F8FAFC] mr-1">Category:</span>
+            {['all', ...CATEGORIES].map((cat) => {
+              const active = categoryFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => chooseCategory(cat)}
+                  className={`h-8 px-3 rounded-lg text-[12px] font-bold border cursor-pointer transition ${
+                    active
+                      ? 'bg-[#EA580C] border-[#EA580C] text-white'
+                      : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#94A3B8]'
+                  }`}
+                >
+                  {cat === 'all' ? 'All Categories' : cat}
+                </button>
+              );
+            })}
           </div>
         )}
       </section>
-      </>
+
+      {/* Per-Test Leaderboard Explainer Panel */}
+      {scope === 'per-test' ? (
+        <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-5 py-8 text-center shadow-xs">
+          <Trophy className="w-10 h-10 text-[#EA580C] mx-auto" aria-hidden="true" />
+          <h2 className="mt-3 text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+            Every Mock Test &amp; PYQ Shift Has Its Own Live Rank
+          </h2>
+          <p className="mx-auto mt-2 max-w-lg text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            Submit any full mock test, sectional test, or official PYQ paper to unlock that paper&rsquo;s instant
+            percentile &amp; topper table right on the result screen — no extra registration required.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigateTab?.('mock-tests')}
+              className="min-h-[42px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer transition"
+            >
+              Browse 2,700+ CBT Mocks →
+            </button>
+            <button
+              type="button"
+              onClick={() => setScope('all-india')}
+              className="min-h-[42px] px-5 rounded-xl bg-[#FAF9F6] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] text-[13.5px] font-bold cursor-pointer transition"
+            >
+              Back to All-India Board
+            </button>
+          </div>
+        </section>
+      ) : (
+        <>
+          {failed && !loading && (
+            <p className="rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 px-4 py-3 text-[13px] font-bold text-[#B91C1C] dark:text-[#FCA5A5]" role="status">
+              Live ranks could not be loaded right now. Please try again shortly.
+            </p>
+          )}
+
+          {loading ? (
+            <div className="space-y-3" aria-busy="true" aria-label="Loading leaderboard">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="h-44 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] animate-pulse" />
+                <div className="h-44 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] animate-pulse" />
+                <div className="h-44 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] animate-pulse" />
+              </div>
+              <div className="h-16 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] animate-pulse" />
+            </div>
+          ) : filteredRows.length === 0 ? (
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs px-5 py-8 text-center">
+              <p className="text-[17px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">No ranks in this selection yet</p>
+              <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                {searchQuery.trim()
+                  ? `No aspirant matched "${searchQuery}" in ${periodLabel}.`
+                  : scope === 'zone' && zoneFilter !== 'all'
+                    ? `No student from ${scopeLabel} has a scored attempt in ${periodLabel} yet.`
+                    : scope === 'category' && categoryFilter !== 'all'
+                      ? `No ${categoryFilter} student has a scored attempt in ${periodLabel} yet.`
+                      : `No scored attempts recorded in ${periodLabel} yet. Attempt a mock test today to claim #1 Rank!`}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+                {scope !== 'all-india' && (
+                  <button
+                    type="button"
+                    onClick={() => setScope('all-india')}
+                    className="min-h-[42px] px-4 rounded-xl bg-[#181B22] dark:bg-[#252B3B] text-white text-[13px] font-bold cursor-pointer"
+                  >
+                    View All India
+                  </button>
+                )}
+                {onNavigateTab && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab('live-tests')}
+                    className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold cursor-pointer"
+                  >
+                    Attempt Live Test →
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Top-3 Podium (#2 Left, #1 Center Elevated, #3 Right on sm+) */}
+              {podium.length > 0 && (
+                <div ref={podiumRef} className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-start">
+                  <div className="order-2 sm:order-1">
+                    {podium[1] ? <PodiumCard row={podium[1]} rewardsCfg={rewardsCfg} /> : <div aria-hidden="true" />}
+                  </div>
+                  <div className="order-1 sm:order-2">
+                    {podium[0] && <PodiumCard row={podium[0]} first rewardsCfg={rewardsCfg} />}
+                  </div>
+                  <div className="order-3">
+                    {podium[2] ? <PodiumCard row={podium[2]} rewardsCfg={rewardsCfg} /> : <div aria-hidden="true" />}
+                  </div>
+                </div>
+              )}
+
+              {rest.length > 0 && (
+                <ol className="space-y-2.5">
+                  {rest.map((row) => (
+                    <RankRow key={`${row.rank}-${row.name}`} row={row} rewardsCfg={rewardsCfg} />
+                  ))}
+                </ol>
+              )}
+            </>
+          )}
+
+          {/* Legends & Info Note */}
+          <div className="space-y-3">
+            <ContributorRoleLegend />
+            <PassTypeLegend compact />
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-4 py-3.5 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            <div className="flex items-start gap-2.5">
+              <Info className="mt-0.5 w-4 h-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+              <span>
+                Showing <strong>{scopeLabel}</strong> · <strong>{periodLabel}</strong> standings. Set your RRB Zone &amp;
+                Category in Dashboard settings to appear in Zone/Category leaderboards.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              className="shrink-0 min-h-[38px] px-3.5 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[12.5px] font-extrabold text-[#EA580C] dark:text-[#FB923C] inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              Download PDF
+            </button>
+          </div>
+          {pdfNote && (
+            <p className="text-center text-[12.5px] text-[#64748B] dark:text-[#94A3B8]" role="status">
+              {pdfNote}
+            </p>
+          )}
+
+          {/* Sticky Your Rank Bar */}
+          <section
+            aria-label="Your rank"
+            className={`rp-keep-dark ${rankStuck ? 'sticky bottom-[76px] md:bottom-4 z-30' : 'relative'} rounded-2xl bg-[#181B22] border border-[#2A303E] text-white shadow-lg px-5 py-4`}
+          >
+            {user ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-2 text-[14px] font-bold text-slate-300">
+                    Your Rank ({periodLabel})
+                    {myRow && <PassTypeBadge passType={myRow.passType.key} short />}
+                  </p>
+                  {myRow ? (
+                    <p className="mt-0.5 text-[28px] leading-none font-black text-[#FB923C] tabular-nums">
+                      #{myRow.rank}
+                      <span className="ml-2 align-middle text-[13px] font-semibold text-slate-300">{scopeLabel}</span>
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[13px] leading-relaxed text-slate-300">
+                      {scope === 'zone' && !isSharedValue(profile?.rrb_zone)
+                        ? 'Set your RRB Zone in Dashboard settings to appear in Zone rankings.'
+                        : scope === 'category' && !isSharedValue(profile?.category)
+                          ? 'Set your Category in Dashboard settings to appear in Category rankings.'
+                          : myBest
+                            ? `Attempt any scored mock during ${periodLabel} to rank on this board.`
+                            : 'Attempt a mock test free to see your All-India rank.'}
+                    </p>
+                  )}
+                </div>
+
+                {myRow || myBest ? (
+                  <div className="text-right shrink-0">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Your Best Score</p>
+                    <p className="text-[22px] leading-tight font-black tabular-nums text-white">
+                      {myRow ? myRow.scoreDisplay : `${myBest.pct.toFixed(1)}%`}
+                    </p>
+                    {(myRow?.accuracy ?? myBest?.accuracy) != null && (
+                      <p className="text-[12.5px] font-bold text-[#4ADE80] tabular-nums">
+                        {Number(myRow?.accuracy ?? myBest.accuracy).toFixed(0)}% accuracy
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab?.('mock-tests')}
+                    className="shrink-0 min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-extrabold cursor-pointer"
+                  >
+                    Start a Mock Test →
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-extrabold text-white">Track Your Rank &amp; Wallet Prizes</p>
+                  <p className="mt-0.5 text-[12.5px] text-slate-300">
+                    Log in free to save your All-India scores &amp; claim leaderboard wallet rewards.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('Log in free to save your test scores and see your rank:')}
+                  className="shrink-0 inline-flex min-h-[42px] items-center gap-2 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-extrabold cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" aria-hidden="true" />
+                  Login Free
+                </button>
+              </div>
+            )}
+          </section>
+        </>
+      )}
+
+      {/* Cross-Promotion Cards for Mocks & Digialm Answer Key Checker */}
+      {!embedded && onNavigateTab && (
+        <section aria-label="More preparation tools" className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+          <button
+            type="button"
+            onClick={() => onNavigateTab('mock-tests')}
+            className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
+          >
+            <div>
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
+              <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                2,700+ CBT Mock Tests
+              </div>
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                RRB ALP, NTPC, Group D &amp; Technician full &amp; sectional series.
+              </p>
+            </div>
+            <Layers className="w-6 h-6 text-[#EA580C] shrink-0" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('cutoff-predictor')}
+            className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#16A34A] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
+          >
+            <div>
+              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#16A34A]">Instant URL Parser</span>
+              <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                Digialm Answer Key Rank Checker
+              </div>
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                Paste your RRB response URL for instant normalized score &amp; cutoff.
+              </p>
+            </div>
+            <FileCheck2 className="w-6 h-6 text-[#16A34A] shrink-0" aria-hidden="true" />
+          </button>
+        </section>
       )}
     </div>
   );

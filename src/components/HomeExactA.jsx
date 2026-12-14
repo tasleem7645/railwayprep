@@ -16,6 +16,8 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  Trophy,
+  Wallet,
   Zap,
 } from 'lucide-react';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
@@ -29,7 +31,12 @@ import {
 import { useLiveCatalog } from './useLiveCatalog';
 import { useLiveRegistration } from './useLiveRegistration';
 import { examFromGoal } from './navigation/navData';
-import { fetchActiveHomepageCms, routeFromAdminLink } from '../utils/cmsBridge';
+import { fetchActiveHomepageCms } from '../utils/cmsBridge';
+import LeaderboardCard from './LeaderboardCard';
+import {
+  DEFAULT_LEADERBOARD_REWARDS_CONFIG,
+  formatLeaderboardCycleTag,
+} from '../utils/leaderboardRewardsConfig';
 
 function getProgressBarTone(pct) {
   if (pct >= 75) {
@@ -88,7 +95,11 @@ export default function HomeExactA({
   const [activeSlide, setActiveSlide] = useState(0);
   const [slidePaused, setSlidePaused] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [cmsHome, setCmsHome] = useState({ announcement: '', customSlides: [] });
+  const [cmsHome, setCmsHome] = useState({
+    announcement: '',
+    customSlides: [],
+    leaderboardRewards: DEFAULT_LEADERBOARD_REWARDS_CONFIG,
+  });
 
   useEffect(() => {
     let alive = true;
@@ -154,8 +165,23 @@ export default function HomeExactA({
           }
         },
       }));
+      const rewards = cmsHome.leaderboardRewards || DEFAULT_LEADERBOARD_REWARDS_CONFIG;
+      const rewardSlide =
+        rewards.active && rewards.highlightOnHome
+          ? [
+              {
+                pill: `TOPPER REWARDS • ${formatLeaderboardCycleTag(rewards.activePeriod).toUpperCase()}`,
+                title: rewards.headline,
+                desc: `${rewards.homeBadgeText} + Pass Pro bonuses. Climb Daily, Weekly, Monthly or 1-Year All-India standings!`,
+                cta: 'Open Leaderboard & Prizes',
+                icon: Trophy,
+                onClick: () => openAction('leaderboard'),
+              },
+            ]
+          : [];
       return [
         ...adminSlides,
+        ...rewardSlide,
         {
           pill: isPaidPro ? 'PASS PRO ACTIVE' : 'LIMITED OFFER · ₹49/YEAR',
           title: isPaidPro
@@ -185,7 +211,7 @@ export default function HomeExactA({
       ];
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isPaidPro, cmsHome.customSlides]
+    [isPaidPro, cmsHome.customSlides, cmsHome.leaderboardRewards]
   );
 
   useEffect(() => {
@@ -396,12 +422,15 @@ export default function HomeExactA({
       onClick: () => openAction('mock-tests', { search: '?exam=alp' }),
     },
     {
-      tag: 'TRENDING',
+      tag: cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome ? 'PRIZES LIVE' : 'TRENDING',
       tagClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
       iconBoxClass: 'bg-sky-50 text-[#2563EB] border-sky-200/80 dark:bg-sky-950/40 dark:text-[#38BDF8] dark:border-sky-800/40',
-      title: 'All-India Daily Live Mock + AIR',
+      title:
+        cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome
+          ? `All-India Live & 1-Yr Leaderboard (${cmsHome.leaderboardRewards.homeBadgeText})`
+          : 'All-India Daily Live Mock + AIR',
       icon: Award,
-      onClick: () => openAction('live-tests'),
+      onClick: () => openAction('leaderboard'),
     },
     {
       tag: 'NEW',
@@ -550,21 +579,33 @@ export default function HomeExactA({
           {/* Card 1: Today's Live Test */}
           <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs flex-1 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                {todaySlot?.state === 'live' ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
-                    LIVE NOW
-                  </span>
-                ) : todaySlot?.state === 'upcoming' ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60">
-                    UPCOMING LIVE
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
-                    DAILY LIVE CBT
-                  </span>
-                )}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {todaySlot?.state === 'live' ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
+                      LIVE NOW
+                    </span>
+                  ) : todaySlot?.state === 'upcoming' ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60">
+                      UPCOMING LIVE
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
+                      DAILY LIVE CBT
+                    </span>
+                  )}
+                  {cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome && (
+                    <button
+                      type="button"
+                      onClick={() => openAction('leaderboard')}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-emerald-50 text-[#15803D] border border-emerald-200 dark:bg-emerald-950/50 dark:text-[#4ADE80] dark:border-emerald-800/60 hover:border-emerald-400 cursor-pointer"
+                    >
+                      <Wallet className="w-3 h-3" aria-hidden="true" />
+                      {cmsHome.leaderboardRewards.homeBadgeText}
+                    </button>
+                  )}
+                </div>
 
                 <span className="text-[11.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
                   {liveReg.counts?.participants > 0
@@ -598,14 +639,23 @@ export default function HomeExactA({
               </div>
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-[#ECEFF4] dark:border-[#232938] flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => openAction('live-tests')}
-                className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
-              >
-                All Live Schedule →
-              </button>
+            <div className="mt-3 pt-2.5 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openAction('live-tests')}
+                  className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+                >
+                  All Live Schedule →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAction('leaderboard')}
+                  className="text-[12px] font-bold text-[#15803D] dark:text-[#4ADE80] hover:underline cursor-pointer"
+                >
+                  Prizes &amp; Ranks →
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={handleLivePrimaryAction}
@@ -958,6 +1008,17 @@ export default function HomeExactA({
           </div>
         </div>
       </section>
+
+      {/* 5b. Live Topper Leaderboard & Wallet Cash Spotlight */}
+      {cmsHome.leaderboardRewards?.highlightOnHome !== false && (
+        <section aria-label="All-India Leaderboard and Wallet Rewards">
+          <LeaderboardCard
+            limit={5}
+            onOpenLeaderboard={(tab) => openAction(tab)}
+            initialPeriod={cmsHome.leaderboardRewards?.activePeriod || 'daily'}
+          />
+        </section>
+      )}
 
       {/* 6. Explore All Services */}
       <section aria-label="Explore All Services">

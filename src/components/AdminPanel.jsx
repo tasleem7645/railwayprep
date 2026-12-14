@@ -528,7 +528,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   { icon: ShieldCheck, title: 'Contributor Roles', desc: 'Grant Trusted & Moderator Candidate badges', badge: 'ROLES', onClick: () => open('roles') },
                   { icon: Flag, title: 'Support Inbox', desc: 'Answer student support tickets', badge: Number(pc.support) > 0 ? `${pc.support} open` : undefined, urgency: urgencyOf('support'), onClick: () => open('support') },
                   { icon: Users, title: 'Student Profiles', desc: 'Deep-dive attempts, points & payments', onClick: () => open('student') },
-                  { icon: Crown, title: 'Leaderboard Control', desc: 'Exclude or restore student accounts', onClick: () => open('leaderboard') },
+                  { icon: Crown, title: 'Leaderboard & Wallet Prizes', desc: 'Daily/1-Yr cycles, ₹50/₹100 wallet payouts & exclusions', badge: 'REWARDS', onClick: () => open('leaderboard') },
                 ]},
                 { label: '5. Growth, Telegram & AI Tutor', color: 'text-[#7C3AED]', tiles: [
                   { icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Conversion funnel, top referrers & UTR/speed abuse', badge: 'FUNNEL', onClick: () => open('funnel') },

@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import AdminDrilldownPanel from './AdminDrilldownPanel';
+import AdminLeaderboardRewardsPanel from './AdminLeaderboardRewardsPanel';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -766,30 +767,22 @@ export default function AdminAddons({
   );
 
   if (view === 'leaderboard') return (
-    <section className="space-y-3">
-      <p className={subCls}>Exclude or restore students from public leaderboards. Currently excluded: {rows.length}.</p>
-      {profiles.slice(0, 80).map((p) => {
-        const ex = rows.some((r) => r.user_id === p.id);
-        return (
-          <div key={p.id} className={cardCls}>
-            <div className="flex flex-wrap justify-between gap-3">
-              <div>
-                <h3 className={titleCls}>{p.full_name || 'Student'}</h3>
-                <p className={subCls + ' !text-[13px]'}>{p.email}</p>
-              </div>
-              {ex ? (
-                <button className={ghostCls} onClick={() => act(async () => {
-                  const { error } = await supabase.from('leaderboard_exclusions').delete().eq('user_id', p.id);
-                  if (error) throw error;
-                }, 'Restored to leaderboard.', true)}>Restore</button>
-              ) : (
-                <button className={ghostCls} onClick={() => insert('leaderboard_exclusions', { user_id: p.id, reason: 'admin' }, 'Excluded from leaderboard.')}>Exclude</button>
-              )}
-            </div>
-          </div>
-        );
-      })}
-    </section>
+    <AdminLeaderboardRewardsPanel
+      supabase={supabase}
+      user={user}
+      exclusions={rows}
+      profiles={profiles}
+      onReload={load}
+      setMsg={setMsg}
+      onOpen360={onOpen360}
+      cardCls={cardCls}
+      btnCls={btnCls}
+      ghostCls={ghostCls}
+      inputCls={inputCls}
+      titleCls={titleCls}
+      subCls={subCls}
+      labelCls={labelCls}
+    />
   );
 
   if (view === 'report') return (

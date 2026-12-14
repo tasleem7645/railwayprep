@@ -4,6 +4,8 @@
  * Pure formatters run client/SSR cleanly and degrade silently if offline.
  */
 
+import { normalizeLeaderboardRewardsConfig } from './leaderboardRewardsConfig.js';
+
 function safeParseJson(val) {
   if (val && typeof val === 'object') return val;
   if (typeof val !== 'string') return null;
@@ -194,7 +196,7 @@ export async function fetchActiveHomepageCms(supabase) {
   try {
     const nowIso = new Date().toISOString();
     const [setRes, schedRes, cmsBannerRes] = await Promise.all([
-      supabase.from('site_settings').select('key,value').in('key', ['home_banner', 'announcement']),
+      supabase.from('site_settings').select('key,value').in('key', ['home_banner', 'announcement', 'leaderboard_rewards_config']),
       supabase
         .from('banner_schedule')
         .select('id,title,body,link,starts_at,ends_at,active')
@@ -255,9 +257,17 @@ export async function fetchActiveHomepageCms(supabase) {
       });
     });
 
-    return { announcement, customSlides: slides };
+    return {
+      announcement,
+      customSlides: slides,
+      leaderboardRewards: normalizeLeaderboardRewardsConfig(settingsMap.leaderboard_rewards_config),
+    };
   } catch {
-    return { announcement: '', customSlides: [] };
+    return {
+      announcement: '',
+      customSlides: [],
+      leaderboardRewards: normalizeLeaderboardRewardsConfig(null),
+    };
   }
 }
 
@@ -371,7 +381,15 @@ export async function fetchQuestionOverrides(supabase, { force = false } = {}) {
   }
 }
 
-let cachedSiteOverrides = { ts: 0, value: { pricingConfig: null, maintenance: null, featureFlags: null } };
+let cachedSiteOverrides = {
+  ts: 0,
+  value: {
+    pricingConfig: null,
+    maintenance: null,
+    featureFlags: null,
+    leaderboardRewards: normalizeLeaderboardRewardsConfig(null),
+  },
+};
 export async function fetchSiteOverrides(supabase, { force = false } = {}) {
   if (!supabase) return cachedSiteOverrides.value;
   if (!force && cachedSiteOverrides.ts > Date.now() - 60_000) return cachedSiteOverrides.value;
@@ -379,7 +397,7 @@ export async function fetchSiteOverrides(supabase, { force = false } = {}) {
     const { data, error } = await supabase
       .from('site_settings')
       .select('key,value')
-      .in('key', ['pricing_config', 'maintenance', 'feature_flags']);
+      .in('key', ['pricing_config', 'maintenance', 'feature_flags', 'leaderboard_rewards_config']);
     if (error || !Array.isArray(data)) return cachedSiteOverrides.value;
     const map = Object.fromEntries(data.map((x) => [x.key, x.value]));
     cachedSiteOverrides = {
@@ -388,6 +406,7 @@ export async function fetchSiteOverrides(supabase, { force = false } = {}) {
         pricingConfig: map.pricing_config || null,
         maintenance: map.maintenance || null,
         featureFlags: map.feature_flags || null,
+        leaderboardRewards: normalizeLeaderboardRewardsConfig(map.leaderboard_rewards_config),
       },
     };
     return cachedSiteOverrides.value;
