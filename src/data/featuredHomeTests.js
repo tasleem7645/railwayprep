@@ -1,37 +1,38 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 2,288-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 2,417-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 2288,
-  '2026': 36,
+  total: 2417,
+  'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
   // Patched by scripts/generateGroupD2024Metadata.mjs as 2024 data lands.
   'groupd-2024': 723,
   'tech3-2024': 115,
   'ntpc-grad-2024': 282,
-  'ntpc-ug-2025': 368,
-  cbt2: 54,
-  'cbt2-part-b': 77,
+  'ntpc-ug-2024': 368,
+  'alp-cbt2-a': 54,
+  'alp-cbt2-part-b': 77,
 };
 
-// Real per-exam counts from the full catalog (2,288 tests, verified 2026-12-14):
-// NTPC = grad 2025 (144) + grad 2024 (282) + UG 2025 (368) = 794; ALP = inline
-// (86) + 2024 CBT-2 Part A (44) + Part B trades (30) + 2024 Part B (195)
-// + 2024 CBT-1 (104: 15 full + 60 sectional + 29 chapter) = 459;
-// Group D = 52 (2025) + 723 (2024) = 775; Technician = 115; JE = 145.
+// Real per-exam counts from the full catalog (2,417 tests, verified 2026-12-14):
+// NTPC 794 (Grad 2025 144 + Grad 2024 282 + UG 2024 368); ALP 459; Group D 775
+// (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129).
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 794,
   alp: 459,
   groupd: 775,
   technician: 115,
-  je: 145,
+  je: 274,
 };
 
-export const FEATURED_HOME_TESTS = [
+import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';
+
+export const FEATURED_HOME_TESTS = enrichTestsWithCycleMeta([
   {
     id: 'rrb-alp-2026-cbt1-shift1',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 03 Nov Shift 1 Official Full Paper',
     subTitle: 'Original Bilingual Paper as per RRB TCS iON Official Answer Key',
     exam: 'RRB ALP 2026',
@@ -50,7 +51,7 @@ export const FEATURED_HOME_TESTS = [
     sections: ['All Sections', 'General Science', 'Mathematics', 'General Intelligence & Reasoning'],
     sectionDistribution: { 'General Science': 10, Mathematics: 24, 'General Intelligence & Reasoning': 41 },
     sectionSummary: 'Covers: General Science & GK (10), Maths (24), Reasoning (41)',
-    questionSource: { file: './alpShift1Bilingual.json' },
+    questionSource: { file: './alp2026Shift1Bilingual.json' },
   },
   {
     id: 'rrb-ntpc-grad-2025-shift1',
@@ -156,7 +157,7 @@ export const FEATURED_HOME_TESTS = [
     sectionSummary: 'General Science: 25 Qs | Mathematics: 25 Qs | Reasoning: 30 Qs | GA: 20 Qs',
     questionSource: { file: './groupd/rrbGroupD2025_shift1.json' },
   },
-];
+]);
 
 let catalogPromise = null;
 
@@ -173,7 +174,7 @@ export function loadFullRailwayTests() {
       import('./ntpcGrad2024TestsData'),
       import('./tech3TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, tech3]) => [
+      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, tech3]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -183,7 +184,7 @@ export function loadFullRailwayTests() {
         ...(g25.NTPC_GRAD_TESTS || []),
         ...(g24.NTPC_GRAD_2024_TESTS || []),
         ...(tech3.TECH3_TESTS || []),
-      ])
+      ]))
       .catch((err) => {
         catalogPromise = null;
         throw err;
