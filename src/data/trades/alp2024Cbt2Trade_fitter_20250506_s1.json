@@ -1,0 +1,2561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Four-jaw chuck",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "The main drawback of using a 4-jaw chuck compared to a 3-jaw chuck is:",
+   "hi": "3-जॉ चक की तुलना में 4-जॉ चक का उपयोग करने का मुख्य दोष क्या है?"
+  },
+  "options": {
+   "en": [
+    "it provides a less secure grip",
+    "it cannot grip work on the inside surface",
+    "it requires more setting time",
+    "it can only hold regular shaped jobs"
+   ],
+   "hi": [
+    "यह कम सुरक्षित पकड़ देता है",
+    "यह अंदर की सतह पर वर्क को नहीं पकड़ सकता",
+    "इसमें सेटिंग का समय अधिक लगता है",
+    "यह केवल नियमित आकार के जॉब पकड़ सकता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Four-jaw chuck",
+   "keyConcept": "Machine Tools • Fitter",
+   "en": "Each jaw of a 4-jaw independent chuck is adjusted separately, so centring takes longer than with a self-centring 3-jaw chuck.",
+   "hi": "4-जॉ स्वतंत्र चक का प्रत्येक जॉ अलग से समायोजित होता है, इसलिए 3-जॉ स्व-केंद्रण चक की तुलना में केंद्रण में अधिक समय लगता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Brinell hardness test",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which hardness test uses a hardened steel ball as an indenter?",
+   "hi": "निम्नलिखित में से किस कठोरता परीक्षण में कठोर इस्पात की गेंद को इंडेंटर के रूप में प्रयुक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Knoop Hardness Test",
+    "Vickers Hardness Test",
+    "Brinell Hardness Test",
+    "Rockwell Hardness Test"
+   ],
+   "hi": [
+    "नूप कठोरता परीक्षण",
+    "विकर्स कठोरता परीक्षण",
+    "ब्रिनेल कठोरता परीक्षण",
+    "रॉकवेल कठोरता परीक्षण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Brinell hardness test",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "The Brinell test presses a hardened steel (or carbide) ball into the surface and measures the impression diameter.",
+   "hi": "ब्रिनेल परीक्षण में कठोर इस्पात या कार्बाइड की गेंद सतह में दबाकर निशान का व्यास मापा जाता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Unit of stress",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of 'ultimate stress' is ________.",
+   "hi": "'चरम प्रतिबल' की SI मात्रक ________ है।"
+  },
+  "options": {
+   "en": [
+    "pascal (Pa)",
+    "newton (N)",
+    "newton per meter (N/m)",
+    "joule per square meter (J/m²)"
+   ],
+   "hi": [
+    "पास्कल (Pa)",
+    "न्यूटन (N)",
+    "न्यूटन प्रति मीटर (N/m)",
+    "जूल प्रति वर्ग मीटर (J/m²)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Unit of stress",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Stress is force per unit area, so its SI unit is the pascal (N/m²).",
+   "hi": "प्रतिबल बल प्रति इकाई क्षेत्रफल है, इसलिए इसका SI मात्रक पास्कल (N/m²) है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Taps for blind holes",
+  "chapter": "Threads, Drilling & Fasteners",
+  "question": {
+   "en": "Which type of tap is best suited for starting a thread in a blind hole?",
+   "hi": "अंधा छिद्र में चूड़ी शुरू करने के लिए किस प्रकार का टैप सबसे उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Taper Tap",
+    "Plug Tap",
+    "Spiral Point Tap",
+    "Bottoming Tap"
+   ],
+   "hi": [
+    "टेपर टैप",
+    "प्लग टैप",
+    "स्पाइरल-पॉइंट टैप",
+    "बॉटमिंग टैप"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Taps for blind holes",
+   "keyConcept": "Threads, Drilling & Fasteners • Fitter",
+   "en": "A taper tap has a long chamfer that starts easily and guides the tap squarely when beginning a thread.",
+   "hi": "टेपर टैप का लंबा चैम्फर चूड़ी शुरू करते समय आसानी से प्रवेश करता है और टैप को सीधा मार्गदर्शन देता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Preventive maintenance",
+  "chapter": "Maintenance & Hydraulics",
+  "question": {
+   "en": "What is the primary purpose of preventive maintenance?",
+   "hi": "निवारक रखरखाव का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the workload of employees",
+    "To reduce unexpected equipment failures",
+    "To delay repairs until breakdowns occur",
+    "To eliminate the need for regular inspections"
+   ],
+   "hi": [
+    "कर्मचारियों का कार्यभार बढ़ाना",
+    "अप्रत्याशित उपकरण विफलताओं को कम करना",
+    "ब्रेकडाउन होने तक मरम्मत टालना",
+    "नियमित निरीक्षण की आवश्यकता समाप्त करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Preventive maintenance",
+   "keyConcept": "Maintenance & Hydraulics • Fitter",
+   "en": "Planned inspection and servicing catch faults early and reduce unexpected breakdowns.",
+   "hi": "योजनाबद्ध निरीक्षण और सर्विसिंग से खराबियाँ पहले पकड़ में आती हैं और अप्रत्याशित ब्रेकडाउन कम होते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Try square accuracy",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "The accuracy of measurement by a try square is about:",
+   "hi": "ट्राई स्क्वायर द्वारा मापन की यथार्थता लगभग ____________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "0.02 mm per 10 mm length",
+    "0.001 mm per 10 mm length",
+    "0.004 mm per 10 mm length",
+    "0.002 mm per 10 mm length"
+   ],
+   "hi": [
+    "10 mm लंबाई पर 0.02 mm",
+    "10 mm लंबाई पर 0.001 mm",
+    "10 mm लंबाई पर 0.004 mm",
+    "10 mm लंबाई पर 0.002 mm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Try square accuracy",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "A good try square is accurate to about 0.002 mm per 10 mm of blade length.",
+   "hi": "अच्छा ट्राई स्क्वायर ब्लेड की 10 mm लंबाई पर लगभग 0.002 mm तक यथार्थ होता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Allowance and design size",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "A shaft with a basic size of 40 mm has an allowance of 0.06 mm for clearance. The design size of the shaft is _____.",
+   "hi": "40 mm के मूल आकार वाले शाफ़्ट में क्लीयरेंस के लिए 0.06 mm की छूट है। शाफ़्ट का डिज़ाइन आकार कितना है?"
+  },
+  "options": {
+   "en": [
+    "39.94 mm",
+    "40.00 mm",
+    "40.06 mm",
+    "39.04 mm"
+   ],
+   "hi": [
+    "39.94 mm",
+    "40.00 mm",
+    "40.06 mm",
+    "39.04 mm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Allowance and design size",
+   "keyConcept": "Limits, Fits & Tolerance • Fitter",
+   "en": "For clearance the shaft is made smaller than basic size: 40 − 0.06 = 39.94 mm.",
+   "hi": "क्लीयरेंस के लिए शाफ़्ट मूल आकार से छोटा बनाया जाता है: 40 − 0.06 = 39.94 mm।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Pneumatic control valves",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Which valve is used to control a double-acting cylinder?",
+   "hi": "द्वि-क्रिय सिलिंडर को नियंत्रित करने के लिए किस वाल्व का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "3/2 directional control valve",
+    "5/2 directional control valve",
+    "Pressure relief valve",
+    "2/2 directional control valve"
+   ],
+   "hi": [
+    "3/2 दिशा-नियंत्रण वाल्व",
+    "5/2 दिशा-नियंत्रण वाल्व",
+    "दाब-मोचन वाल्व",
+    "2/2 दिशा-नियंत्रण वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pneumatic control valves",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "A 5/2 valve alternately pressurises the two sides of a double-acting cylinder for extend and retract.",
+   "hi": "5/2 वाल्व द्वि-क्रिय सिलिंडर के दोनों पक्षों को बारी-बारी से दाब देकर आगे-पीछे गति कराता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Countersinking",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "What is the primary purpose of countersinking?",
+   "hi": "काउंटरसिंकिंग का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To make a hole deeper without changing its shape",
+    "To increase the depth of a drilled hole",
+    "To reduce the hole diameter",
+    "To create a conical recess at the entrance of the hole"
+   ],
+   "hi": [
+    "आकार बदले बिना छिद्र को गहरा करना",
+    "ड्रिल किए छिद्र की गहराई बढ़ाना",
+    "छिद्र का व्यास घटाना",
+    "छिद्र के प्रवेश पर शंक्वाकार गर्त बनाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Countersinking",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "Countersinking makes a conical seat at the hole mouth, e.g. for a flat-head screw.",
+   "hi": "काउंटरसिंकिंग छिद्र के मुँह पर शंक्वाकार सीट बनाती है, जैसे फ्लैट-हेड स्क्रू के लिए।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Foundry and joining terms",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Match Column I with Column II. Column I: (A) Hinge, (B) Welding, (C) Trowels, (D) Gaggers. Column II: (P) Reinforcing the downward projecting sand mass, (Q) Finishing flat surfaces and joints, (R) Permanent joint, (S) Movable joint.",
+   "hi": "स्तंभ I का स्तंभ II से मिलान कीजिए। स्तंभ I: (A) कब्ज़ा, (B) वेल्डिंग, (C) करनी, (D) गैगर। स्तंभ II: (P) नीचे की ओर निकले रेत द्रव्यमान का प्रबलन, (Q) सपाट सतहों और जोड़ों की फिनिशिंग, (R) स्थायी जोड़, (S) चल जोड़।"
+  },
+  "options": {
+   "en": [
+    "A-R, B-S, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ],
+   "hi": [
+    "A-R, B-S, C-Q, D-P",
+    "A-S, B-R, C-P, D-Q",
+    "A-S, B-R, C-Q, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Foundry and joining terms",
+   "keyConcept": "Welding & Joining • Fitter",
+   "en": "Hinge is a movable joint (S), welding a permanent joint (R), trowels finish surfaces (Q) and gaggers reinforce hanging sand (P).",
+   "hi": "कब्ज़ा चल जोड़ (S), वेल्डिंग स्थायी जोड़ (R), करनी सतह फिनिशिंग (Q) और गैगर लटकती रेत का प्रबलन (P) है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Malleability",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Which of the following materials is most malleable?",
+   "hi": "निम्नलिखित में से कौन-सा पदार्थ सबसे अधिक आघातवर्ध्य है?"
+  },
+  "options": {
+   "en": [
+    "Glass",
+    "Copper",
+    "Gold",
+    "Cast iron"
+   ],
+   "hi": [
+    "काँच",
+    "ताँबा",
+    "सोना",
+    "ढलवाँ लोहा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Malleability",
+   "keyConcept": "Materials & Heat Treatment • Fitter",
+   "en": "Gold is the most malleable metal and can be beaten into extremely thin sheets.",
+   "hi": "सोना सबसे अधिक आघातवर्ध्य धातु है और अत्यंत पतली चादर में पीटा जा सकता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Zero line",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "________ is the line of zero deviation and represents the basic size.",
+   "hi": "________ शून्य विचलन की रेखा है और मूल आकार को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "Zero line",
+    "Actual size",
+    "Nominal size",
+    "Tolerable size"
+   ],
+   "hi": [
+    "शून्य रेखा",
+    "वास्तविक आकार",
+    "नाममात्र आकार",
+    "सहनीय आकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Zero line",
+   "keyConcept": "Limits, Fits & Tolerance • Fitter",
+   "en": "The zero line is the line of zero deviation representing the basic size in limits-and-fits diagrams.",
+   "hi": "शून्य रेखा शून्य विचलन की रेखा है जो सीमा-फिट आरेख में मूल आकार दर्शाती है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Case sensitivity",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the term used to describe programs that distinguish between uppercase and lowercase letters, treating \"yes\" and \"YES\" as different inputs?",
+   "hi": "ऐसे प्रोग्राम का वर्णन करने के लिए किस शब्द का उपयोग किया जाता है जो अपरकेस और लोअरकेस अक्षरों के बीच भेद करते हैं, उदाहरण के लिए, \"yes\" और \"YES\" को अलग-अलग इनपुट मानते हैं?"
+  },
+  "options": {
+   "en": [
+    "Case-insensitive",
+    "Numerical",
+    "Case-sensitive",
+    "Alphabetical"
+   ],
+   "hi": [
+    "केस-इनसेंसिटिव",
+    "संख्यात्मक",
+    "केस-सेंसिटिव",
+    "वर्णमाला"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Case sensitivity",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "A case-sensitive program treats uppercase and lowercase letters as different characters.",
+   "hi": "केस-सेंसिटिव प्रोग्राम बड़े और छोटे अक्षरों को अलग-अलग वर्ण मानता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Electrical safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a key electrical safety tip in a workshop?",
+   "hi": "निम्नलिखित में से कौन-सा, कार्यशाला में प्रमुख विद्युत सुरक्षा सुझाव है?"
+  },
+  "options": {
+   "en": [
+    "Operate machines with wet hands",
+    "Ignore frayed wires if the device is still working",
+    "Use water to clean electrical panels",
+    "Ensure electrical equipment is properly grounded"
+   ],
+   "hi": [
+    "गीले हाथों से मशीन चलाना",
+    "डिवाइस चल रहा हो तो घिसे तारों की उपेक्षा करना",
+    "विद्युत पैनल पानी से साफ करना",
+    "विद्युत उपकरण ठीक से अर्थ किया गया हो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrical safety",
+   "keyConcept": "Safety • Fitter",
+   "en": "Proper earthing/grounding gives fault current a safe path and prevents electric shock.",
+   "hi": "सही अर्थिंग दोष धारा को सुरक्षित मार्ग देती है और बिजली के झटके से बचाती है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Digital vernier caliper",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "On a digital vernier caliper, the purpose of pressing the zero button is to:",
+   "hi": "डिजिटल वर्नियर कैलिपर पर ज़ीरो बटन दबाने का उद्देश्य _________________ होता है।"
+  },
+  "options": {
+   "en": [
+    "change the units of measurement",
+    "lock the jaws in a fixed position",
+    "set the reading to zero",
+    "turn the LCD display on or off"
+   ],
+   "hi": [
+    "मापन की इकाई बदलना",
+    "जॉ को निश्चित स्थिति में लॉक करना",
+    "रीडिंग को शून्य पर सेट करना",
+    "LCD डिस्प्ले चालू या बंद करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Digital vernier caliper",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "The zero button sets the current jaw position as the zero reference.",
+   "hi": "ज़ीरो बटन वर्तमान जॉ स्थिति को शून्य संदर्भ बना देता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Planer gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "How is the height of a planer gauge adjusted?",
+   "hi": "प्लानर गेज की ऊँचाई कैसे समायोजित की जाती है?"
+  },
+  "options": {
+   "en": [
+    "By rotating a vernier scale",
+    "By tightening a micrometer screw",
+    "By using slip gauges",
+    "By applying pressure manually"
+   ],
+   "hi": [
+    "वर्नियर स्केल घुमाकर",
+    "माइक्रोमीटर स्क्रू कसकर",
+    "स्लिप गेज का उपयोग करके",
+    "हाथ से दाब डालकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Planer gauge",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "A planer gauge is set to height by building up slip gauges under its adjustable block.",
+   "hi": "प्लानर गेज की ऊँचाई उसके समायोज्य ब्लॉक के नीचे स्लिप गेज लगाकर सेट की जाती है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Tube fittings",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "The primary function of 'ferrule' is _________ in tube fitting.",
+   "hi": "ट्यूब फिटिंग में 'फेरूल' का प्राथमिक कार्य _________ है।"
+  },
+  "options": {
+   "en": [
+    "to create a leak-proof seal between the tube and fitting",
+    "to prevent corrosion",
+    "to increase the flow rate in the tube",
+    "to reduce pressure losses"
+   ],
+   "hi": [
+    "ट्यूब और फिटिंग के बीच रिसाव-रोधी सील बनाना",
+    "संक्षारण रोकना",
+    "ट्यूब में प्रवाह दर बढ़ाना",
+    "दाब हानि घटाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Tube fittings",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "When tightened, the ferrule bites/seals on the tube to make a leak-proof compression joint.",
+   "hi": "कसने पर फेरूल ट्यूब पर सील बनाकर रिसाव-रोधी संपीड़न जोड़ बनाता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "5S concept",
+  "chapter": "Maintenance & Hydraulics",
+  "question": {
+   "en": "What is the primary goal of the 5S concept?",
+   "hi": "5S संकल्पना का प्राथमिक लक्ष्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To replace traditional safety measures",
+    "To increase the number of safety regulations",
+    "To improve workplace organisation and efficiency",
+    "To eliminate the need for maintenance"
+   ],
+   "hi": [
+    "पारंपरिक सुरक्षा उपायों को बदलना",
+    "सुरक्षा नियमों की संख्या बढ़ाना",
+    "कार्यस्थल व्यवस्था और दक्षता सुधारना",
+    "रखरखाव की आवश्यकता समाप्त करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "5S concept",
+   "keyConcept": "Maintenance & Hydraulics • Fitter",
+   "en": "5S organises the workplace (sort, set, shine, standardise, sustain) to improve efficiency and safety.",
+   "hi": "5S कार्यस्थल को व्यवस्थित करके दक्षता और सुरक्षा सुधारता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Pictorial drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A statement and conclusion for pictorial drawing are given below. Determine the logical relationship between them. Statement: Pictorial drawings are three-dimensional and provide a visual representation of an object. Conclusion: Therefore, pictorial drawings are useful for describing the shape of a piece part or component.",
+   "hi": "चित्रीय ड्राइंग के लिए एक कथन और निष्कर्ष नीचे दिया गया है। उनके बीच तार्किक संबंध निर्धारित कीजिए। कथन: चित्रीय ड्राइंग त्रि-आयामी होती हैं और किसी वस्तु का दृश्य निरूपण प्रदान करती हैं। निष्कर्ष: इसलिए, चित्रीय ड्राइंग किसी भाग या घटक की आकृति का वर्णन करने के लिए उपयोगी होती हैं।"
+  },
+  "options": {
+   "en": [
+    "The conclusion does not logically follow from the statement.",
+    "The conclusion is partially supported by the statement.",
+    "The conclusion is unrelated to the statement.",
+    "The conclusion logically follows from the statement."
+   ],
+   "hi": [
+    "निष्कर्ष कथन का तार्किक अनुसरण नहीं करता",
+    "निष्कर्ष आंशिक रूप से कथन से समर्थित है",
+    "निष्कर्ष कथन से असंबंधित है",
+    "निष्कर्ष कथन का तार्किक अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pictorial drawing",
+   "keyConcept": "Engineering Drawing • Fitter",
+   "en": "A 3-D pictorial view shows shape clearly, so the conclusion follows from the statement.",
+   "hi": "त्रि-आयामी चित्रीय दृश्य आकार स्पष्ट दिखाता है, इसलिए निष्कर्ष कथन से निकलता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Turning operation",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "When one side of a job with parallel diameter is cut turned completely or partially to reduce its diameter by the lathe machine, it is called _________.",
+   "hi": "जब समान व्यास वाले जॉब के एक भाग को लेथ मशीन द्वारा पूरी तरह या आंशिक रूप से टर्न करके उसका व्यास घटाया जाता है, तो इसे _________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "knurling",
+    "chamfering",
+    "taper turning",
+    "turning"
+   ],
+   "hi": [
+    "नर्लिंग",
+    "चैम्फरिंग",
+    "टेपर टर्निंग",
+    "टर्निंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Turning operation",
+   "keyConcept": "Machine Tools • Fitter",
+   "en": "Reducing the diameter of a parallel job on the lathe is plain turning.",
+   "hi": "लेथ पर समान व्यास वाले जॉब का व्यास घटाना साधारण टर्निंग है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements is/are true about Non-Functional Dimensions (NF) in engineering drawing? Statement 1: Non-functional dimensions are shown without limits, as they do not affect the functionality of the component or space. Statement 2: Non-functional dimensions are typically used for reference purposes only, and do not impact the assembly or performance of the component or space.",
+   "hi": "इंजीनियरिंग ड्राइंग में गैर-कार्यात्मक विमाओं (NF) के बारे में कौन-सा कथन सत्य है? कथन 1: गैर-कार्यात्मक विमाएँ बिना सीमा के दिखाई जाती हैं, क्योंकि वे घटक या स्थान की कार्यक्षमता को प्रभावित नहीं करतीं। कथन 2: गैर-कार्यात्मक विमाएँ सामान्यतः केवल संदर्भ के लिए होती हैं और घटक या स्थान की असेंबली या प्रदर्शन को प्रभावित नहीं करतीं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 2 is true",
+    "Only statement 1 is true",
+    "Both statements are true",
+    "Neither statement is true"
+   ],
+   "hi": [
+    "केवल कथन 2 सत्य है",
+    "केवल कथन 1 सत्य है",
+    "दोनों कथन सत्य हैं",
+    "कोई भी कथन सत्य नहीं है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Fitter",
+   "en": "Statement 1 is false: non-functional dimensions still carry limits/general tolerances (only auxiliary/reference dimensions are shown without limits). Statement 2 is true: they are for reference and do not affect assembly or performance.",
+   "hi": "कथन 1 असत्य है: गैर-कार्यात्मक विमाओं पर भी सीमा/सामान्य सहनशीलता लागू होती है (केवल सहायक/संदर्भ विमाएं बिना सीमा के दिखाई जाती हैं)। कथन 2 सत्य है: ये संदर्भ के लिए होती हैं और असेंबली या प्रदर्शन को प्रभावित नहीं करतीं।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Drawing sheet sizes",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the sheet designations with their trimmed sizes (length × breadth, mm). A) A0, B) A1, C) A2, D) A3; P) 297 × 420, Q) 420 × 594, R) 594 × 841, S) 841 × 1189.",
+   "hi": "शीट पदों का उनके समाकर्तित आकारों (लंबाई × चौड़ाई, mm) से मिलान कीजिए। A) A0, B) A1, C) A2, D) A3; P) 297 × 420, Q) 420 × 594, R) 594 × 841, S) 841 × 1189।"
+  },
+  "options": {
+   "en": [
+    "A-S ; B-R ; C-Q ; D-P",
+    "A-Q ; B-R ; C-S ; D-P",
+    "A-S ; B-P ; C-Q ; D-R",
+    "A-P ; B-R ; C-Q ; D-S"
+   ],
+   "hi": [
+    "A-S; B-R; C-Q; D-P",
+    "A-Q; B-R; C-S; D-P",
+    "A-S; B-P; C-Q; D-R",
+    "A-P; B-R; C-Q; D-S"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet sizes",
+   "keyConcept": "Engineering Drawing • Fitter",
+   "en": "A0 is 841×1189, A1 594×841, A2 420×594 and A3 297×420 mm.",
+   "hi": "A0 841×1189, A1 594×841, A2 420×594 और A3 297×420 mm होता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Sine bar",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Sine bars are used when a high degree of accuracy less than _________ is needed for measuring angles.",
+   "hi": "साइन बार का उपयोग तब किया जाता है जब कोण मापने के लिए _________ से कम उच्च कोटि की यथार्थता की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "1 degree",
+    "30 degrees",
+    "1 minute",
+    "30 minutes"
+   ],
+   "hi": [
+    "1 डिग्री",
+    "30 डिग्री",
+    "1 मिनट",
+    "30 मिनट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Sine bar",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Sine bars with slip gauges measure/set angles to an accuracy finer than 1 minute of arc.",
+   "hi": "स्लिप गेज के साथ साइन बार कोण को 1 मिनट से भी सूक्ष्म यथार्थता से मापता या सेट करता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Vulcanisation of rubber",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Natural rubber is soft at high temperatures and brittle at low temperatures; hence raw rubber is heated with sulphur and other additives at a temperature range between 373 – 415 K to make it strong. This process is called ______ of rubber.",
+   "hi": "प्राकृतिक रबर उच्च ताप पर नरम और निम्न ताप पर भंगुर होता है; इसलिए कच्चे रबर को प्रबल बनाने के लिए इसे 373 - 415 K के बीच के तापमान पर सल्फर और अन्य योजकों के साथ गर्म किया जाता है। इस प्रक्रिया को रबर का ________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "vulcanisation",
+    "molding",
+    "latex",
+    "extrusion"
+   ],
+   "hi": [
+    "वल्कनीकरण",
+    "मोल्डिंग",
+    "लेटेक्स",
+    "उत्सारण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Vulcanisation of rubber",
+   "keyConcept": "Materials & Heat Treatment • Fitter",
+   "en": "Heating raw rubber with sulphur (vulcanisation) cross-links it and makes it strong and elastic.",
+   "hi": "कच्चे रबर को सल्फर के साथ गर्म करना वल्कनीकरण है; इससे रबर मजबूत और लचीला बनता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Check valve",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "What type of valve is used to prevent backflow in a pneumatic system?",
+   "hi": "वायवीय प्रणाली में पश्च-प्रवाह को रोकने के लिए किस प्रकार के वाल्व का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flow control valve",
+    "Check valve",
+    "Directional control valve",
+    "Pressure relief valve"
+   ],
+   "hi": [
+    "प्रवाह-नियंत्रण वाल्व",
+    "चेक वाल्व",
+    "दिशा-नियंत्रण वाल्व",
+    "दाब-मोचन वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Check valve",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "A check (non-return) valve allows flow in one direction only and prevents backflow.",
+   "hi": "चेक वाल्व प्रवाह केवल एक दिशा में जाने देता है और पश्च-प्रवाह रोकता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Heating effect of current",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the primary reason for the heating effect in a conductor when an electric current passes through it?",
+   "hi": "जब किसी चालक से विद्युत धारा प्रवाहित होती है, तो उसमें ऊष्मीय प्रभाव उत्पन्न होने का प्राथमिक कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "The electric field in the conductor causes heat generation.",
+    "The movement of electrons causes heat generation.",
+    "The conductor absorbs heat from the surrounding environment.",
+    "The movement of protons causes heat generation."
+   ],
+   "hi": [
+    "चालक में विद्युत क्षेत्र ऊष्मा उत्पन्न करता है",
+    "इलेक्ट्रॉनों की गति से ऊष्मा उत्पन्न होती है",
+    "चालक आस-पास के वातावरण से ऊष्मा अवशोषित करता है",
+    "प्रोटॉनों की गति से ऊष्मा उत्पन्न होती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Heating effect of current",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Moving electrons collide with atoms of the conductor, converting electrical energy into heat (Joule heating).",
+   "hi": "गतिमान इलेक्ट्रॉन चालक के परमाणुओं से टकराते हैं और विद्युत ऊर्जा ऊष्मा में बदलती है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Temperature conversion",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which option shows the correct answer when 27°C is converted to the kelvin scale?",
+   "hi": "27°C को केल्विन पैमाने में परिवर्तित करने पर कौन-सा विकल्प सही होगा?"
+  },
+  "options": {
+   "en": [
+    "– 300 K",
+    "246 K",
+    "300 K",
+    "– 246 K"
+   ],
+   "hi": [
+    "−300 K",
+    "246 K",
+    "300 K",
+    "−246 K"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Temperature conversion",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Kelvin = °C + 273, so 27 + 273 = 300 K.",
+   "hi": "केल्विन = °C + 273, इसलिए 27 + 273 = 300 K।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Friction and tyres",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Why do cars have treaded tyres?",
+   "hi": "कारों में ट्रेड वाले टायर क्यों होते हैं?"
+  },
+  "options": {
+   "en": [
+    "To increase friction and grip on the road",
+    "To reduce weight",
+    "To decrease friction",
+    "To increase speed"
+   ],
+   "hi": [
+    "सड़क पर घर्षण और पकड़ बढ़ाना",
+    "भार घटाना",
+    "घर्षण घटाना",
+    "गति बढ़ाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Friction and tyres",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Tyre treads increase grip/friction with the road and channel water away.",
+   "hi": "टायर के ट्रेड सड़क से पकड़ और घर्षण बढ़ाते हैं तथा पानी हटाते हैं।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Case hardening",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Which of the following methods is NOT a case hardening process?",
+   "hi": "निम्नलिखित में से कौन-सी विधि, पृष्ठ-कठोरण प्रक्रम नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Nitriding",
+    "Carburising",
+    "Cyaniding",
+    "Tempering"
+   ],
+   "hi": [
+    "नाइट्राइडिंग",
+    "कार्बुराइज़िंग",
+    "सायनाइडिंग",
+    "टेम्परिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Case hardening",
+   "keyConcept": "Materials & Heat Treatment • Fitter",
+   "en": "Nitriding, carburising and cyaniding harden the case; tempering only reduces brittleness after hardening.",
+   "hi": "नाइट्राइडिंग, कार्बुराइज़िंग और सायनाइडिंग पृष्ठ कठोर करते हैं; टेम्परिंग केवल भंगुरता घटाती है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Three-jaw chuck",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "In a lathe machine with a 3-jaw chuck, the jaws are moved:",
+   "hi": "3-जबड़ा चक वाली लेथ मशीन में, जॉ किस प्रकार संचलित होते हैं?"
+  },
+  "options": {
+   "en": [
+    "by pneumatic pressure",
+    "by magnetic force",
+    "simultaneously in a radial direction by rotating a pinion",
+    "independently using individual levers"
+   ],
+   "hi": [
+    "वायवीय दाब द्वारा",
+    "चुंबकीय बल द्वारा",
+    "पिनियन घुमाकर एक साथ त्रिज्य दिशा में",
+    "अलग-अलग लीवरों से स्वतंत्र रूप से"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Three-jaw chuck",
+   "keyConcept": "Machine Tools • Fitter",
+   "en": "In a self-centring 3-jaw chuck a pinion/scroll moves all jaws together radially.",
+   "hi": "स्व-केंद्रण 3-जॉ चक में पिनियन या स्क्रॉल सभी जॉ को एक साथ त्रिज्य दिशा में चलाता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Area calculation",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A rectangular floor measuring 10 m × 8 m is to be tiled. If each tile covers 0.25 m², how many tiles are needed?",
+   "hi": "10 m × 8 m के आयताकार फर्श पर टाइल लगानी है। यदि प्रत्येक टाइल 0.25 m² क्षेत्र घेरती है, तो कितनी टाइलें चाहिए?"
+  },
+  "options": {
+   "en": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ],
+   "hi": [
+    "200",
+    "300",
+    "320",
+    "250"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Area calculation",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Floor area = 10×8 = 80 m²; tiles = 80 ÷ 0.25 = 320.",
+   "hi": "फर्श का क्षेत्रफल 10×8 = 80 m² है; टाइलें = 80 ÷ 0.25 = 320।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Drawing sheet margins",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "_________________ recommend(s) 20 mm wide margins for sheet sizes A0 and A1 in engineering drawings.",
+   "hi": "_________________ इंजीनियरिंग ड्राइंग में A0 और A1 शीट आकारों के लिए 20 mm चौड़े मार्जिन का सुझाव देता है।"
+  },
+  "options": {
+   "en": [
+    "Borders and frames: SP: 46 (2003)",
+    "Geographic coordinate systems",
+    "Custom grids",
+    "Grid reference system"
+   ],
+   "hi": [
+    "बॉर्डर और फ्रेम: SP: 46 (2003)",
+    "भौगोलिक निर्देशांक प्रणाली",
+    "कस्टम ग्रिड",
+    "ग्रिड संदर्भ प्रणाली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing sheet margins",
+   "keyConcept": "Engineering Drawing • Fitter",
+   "en": "SP: 46 (2003) on borders and frames recommends 20 mm margins for A0 and A1 sheets.",
+   "hi": "बॉर्डर और फ्रेम संबंधी SP: 46 (2003) A0 और A1 शीट के लिए 20 mm मार्जिन सुझाता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "TPM six big losses",
+  "chapter": "Maintenance & Hydraulics",
+  "question": {
+   "en": "In Total Productive Maintenance (TPM), what does the term 'Six Big Losses' refer to?",
+   "hi": "कुल उत्पादक रखरखाव (TPM) में, 'छह बड़ी हानियाँ' शब्द का क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "Categories of equipment-related inefficiencies",
+    "Losses due to defective raw materials",
+    "Reduced employee productivity due to training sessions",
+    "Major financial losses in maintenance costs"
+   ],
+   "hi": [
+    "उपकरण-संबंधी अदक्षताओं की श्रेणियाँ",
+    "दोषपूर्ण कच्चे माल के कारण हानि",
+    "प्रशिक्षण सत्रों से कर्मचारी उत्पादकता में कमी",
+    "रखरखाव लागत में बड़ी वित्तीय हानि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "TPM six big losses",
+   "keyConcept": "Maintenance & Hydraulics • Fitter",
+   "en": "The Six Big Losses are categories of equipment-related losses such as breakdowns, idling and defects.",
+   "hi": "छह बड़ी हानियाँ ब्रेकडाउन, निष्क्रिय समय और दोष जैसी उपकरण-संबंधी हानियों की श्रेणियाँ हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Try square",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which of the following instruments is used to draw mutually perpendicular lines over a plane surface?",
+   "hi": "समतल पृष्ठ पर परस्पर लंबवत रेखाएँ खींचने के लिए निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Bevel square",
+    "Try Square",
+    "Straight edge",
+    "Folding rule"
+   ],
+   "hi": [
+    "बेवेल स्क्वायर",
+    "ट्राई स्क्वायर",
+    "सीधी कोर",
+    "फोल्डिंग रूल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Try square",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "A try square has stock and blade at 90°, used to mark/check perpendicular lines.",
+   "hi": "ट्राई स्क्वायर का स्टॉक और ब्लेड 90° पर होते हैं; यह लंबवत रेखाएँ खींचने और जाँचने में काम आता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Volume units",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following conversions is correct?",
+   "hi": "निम्नलिखित में से कौन-से रूपांतरण, सही हैं?"
+  },
+  "options": {
+   "en": [
+    "1 L = 1000 dm³ and 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ and 1000 mL = 1 cm³",
+    "1 L = 1 dm³ and 1 mL = 1 cm³",
+    "1000 L = 1 dm³ and 1 mL = 1000 cm³"
+   ],
+   "hi": [
+    "1 L = 1000 dm³ और 1 mL = 1000 cm³",
+    "1000 L = 1 dm³ और 1000 mL = 1 cm³",
+    "1 L = 1 dm³ और 1 mL = 1 cm³",
+    "1000 L = 1 dm³ और 1 mL = 1000 cm³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Volume units",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "One litre equals one cubic decimetre and one millilitre equals one cubic centimetre.",
+   "hi": "एक लीटर एक घन डेसीमीटर और एक मिलीलीटर एक घन सेंटीमीटर के बराबर होता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Pipe fitting standards",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Which standard specifies dimensions and tolerances for butt-weld pipe fittings in India?",
+   "hi": "भारत में बट-वेल्ड पाइप फिटिंग के लिए विमा और सहिष्णुता को कौन-सा मानक निर्दिष्ट करता है?"
+  },
+  "options": {
+   "en": [
+    "IS 554",
+    "IS 6392",
+    "IS 1879",
+    "IS 1239"
+   ],
+   "hi": [
+    "IS 554",
+    "IS 6392",
+    "IS 1879",
+    "IS 1239"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pipe fitting standards",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "IS 6392 specifies dimensions and tolerances for butt-weld pipe fittings in India.",
+   "hi": "भारत में बट-वेल्ड पाइप फिटिंग की विमा और सहिष्णुता IS 6392 में दी गई है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Hardenability test",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "The _________ is commonly used to assess hardenability of steel.",
+   "hi": "_________ का उपयोग सामान्यतः स्टील की कठोरणीयता का आकलन करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Vickers hardness test",
+    "Rockwell hardness test",
+    "Brinell hardness test",
+    "Jominy end-quench test"
+   ],
+   "hi": [
+    "विकर्स कठोरता परीक्षण",
+    "रॉकवेल कठोरता परीक्षण",
+    "ब्रिनेल कठोरता परीक्षण",
+    "जॉमिनी एंड-क्वेंच परीक्षण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hardenability test",
+   "keyConcept": "Materials & Heat Treatment • Fitter",
+   "en": "The Jominy end-quench test measures how deeply steel hardens, i.e. its hardenability.",
+   "hi": "जॉमिनी एंड-क्वेंच परीक्षण मापता है कि इस्पात कितनी गहराई तक कठोर होता है, अर्थात उसकी कठोरणीयता।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Electrochemical cells",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Which of the following is a primary difference between a primary and a secondary electrochemical cell?",
+   "hi": "प्राथमिक और द्वितीयक विद्युतरासायनिक सेल के बीच मुख्य अंतर निम्नलिखित में क्या है?"
+  },
+  "options": {
+   "en": [
+    "A secondary cell produces more energy than a primary cell.",
+    "A primary cell can be recharged, while a secondary cell cannot be recharged.",
+    "A primary cell cannot be recharged, while a secondary cell can be recharged.",
+    "There is no difference between primary and secondary cells."
+   ],
+   "hi": [
+    "द्वितीयक सेल प्राथमिक सेल से अधिक ऊर्जा देता है",
+    "प्राथमिक सेल पुनः आवेशित हो सकता है, द्वितीयक नहीं",
+    "प्राथमिक सेल पुनः आवेशित नहीं हो सकता, द्वितीयक हो सकता है",
+    "प्राथमिक और द्वितीयक सेल में कोई अंतर नहीं है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electrochemical cells",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Primary cells are single-use; secondary cells can be recharged and reused.",
+   "hi": "प्राथमिक सेल एक बार उपयोग होते हैं; द्वितीयक सेल पुनः आवेशित करके फिर उपयोग किए जा सकते हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Environment management standard",
+  "chapter": "Maintenance & Hydraulics",
+  "question": {
+   "en": "As per BS standards, the Environment Management code is:",
+   "hi": "BS मानकों के अनुसार पर्यावरण प्रबंधन कोड क्या है?"
+  },
+  "options": {
+   "en": [
+    "BS ISO 45001",
+    "BS EN ISO 14001",
+    "BS EN ISO/IEC 27001",
+    "BS EN ISO 9001"
+   ],
+   "hi": [
+    "BS ISO 45001",
+    "BS EN ISO 14001",
+    "BS EN ISO/IEC 27001",
+    "BS EN ISO 9001"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Environment management standard",
+   "keyConcept": "Maintenance & Hydraulics • Fitter",
+   "en": "ISO 14001 is the environmental management system standard.",
+   "hi": "ISO 14001 पर्यावरण प्रबंधन प्रणाली का मानक है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Hacksaw blades",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "________ work best for cutting soft materials like wood and plastic.",
+   "hi": "__________ लकड़ी और प्लास्टिक जैसे मृदु पदार्थों को काटने के लिए सबसे उपयुक्त होते हैं।"
+  },
+  "options": {
+   "en": [
+    "Bi-metal blades",
+    "Coarse-toothed blades",
+    "Fine-toothed blades",
+    "High-carbon steel blades"
+   ],
+   "hi": [
+    "द्वि-धात्विक ब्लेड",
+    "मोटे दाँतों वाले ब्लेड",
+    "बारीक दाँतों वाले ब्लेड",
+    "उच्च-कार्बन इस्पात ब्लेड"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hacksaw blades",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "Coarse teeth clear chips well in soft materials like wood and plastic.",
+   "hi": "मोटे दाँत लकड़ी और प्लास्टिक जैसे मृदु पदार्थों में चिप आसानी से निकालते हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Radius gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What type of surfaces can be checked using a radius gauge?",
+   "hi": "रेडियस गेज का उपयोग करके किस प्रकार की पृष्ठों की जाँच की जा सकती है?"
+  },
+  "options": {
+   "en": [
+    "Both internal and external curved surfaces",
+    "Only flat surfaces",
+    "Only internal curved surfaces",
+    "Only external curved surfaces"
+   ],
+   "hi": [
+    "आंतरिक और बाहरी दोनों वक्रित पृष्ठ",
+    "केवल सपाट पृष्ठ",
+    "केवल आंतरिक वक्रित पृष्ठ",
+    "केवल बाहरी वक्रित पृष्ठ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Radius gauge",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Radius gauge leaves check both internal (concave) and external (convex) curved surfaces.",
+   "hi": "रेडियस गेज की पत्तियाँ आंतरिक और बाहरी दोनों वक्रित पृष्ठ जाँचती हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Emergency response",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following actions is a part of the emergency response team's responsibilities during an active emergency?",
+   "hi": "सक्रिय आपातकाल के दौरान आपातकालीन प्रतिक्रिया दल के दायित्वों में निम्नलिखित में से कौन-सी कार्यवाही शामिल है?"
+  },
+  "options": {
+   "en": [
+    "Preparing reports on emergency incidents",
+    "Rescuing persons in immediate danger",
+    "Conducting routine safety checks",
+    "Scheduling regular evacuation drills"
+   ],
+   "hi": [
+    "आपात घटनाओं की रिपोर्ट तैयार करना",
+    "तत्काल खतरे में पड़े व्यक्तियों को बचाना",
+    "नियमित सुरक्षा जाँच करना",
+    "नियमित निकासी अभ्यास तय करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Emergency response",
+   "keyConcept": "Safety • Fitter",
+   "en": "During an active emergency the first duty is rescuing persons in immediate danger.",
+   "hi": "सक्रिय आपातकाल में पहला कर्तव्य तत्काल खतरे में पड़े व्यक्तियों को बचाना है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fuel spillage risks",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is a major risk associated with fuel spillage?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प ईंधन उत्प्लाव से संबंधित प्रमुख जोखिम है?"
+  },
+  "options": {
+   "en": [
+    "Fire hazards and environmental contamination",
+    "Better lubrication for workshop floors",
+    "Increased productivity",
+    "Reduced need for ventilation"
+   ],
+   "hi": [
+    "अग्नि संकट और पर्यावरण प्रदूषण",
+    "कार्यशाला फर्श के लिए बेहतर स्नेहन",
+    "उत्पादकता में वृद्धि",
+    "वेंटिलेशन की कम आवश्यकता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fuel spillage risks",
+   "keyConcept": "Safety • Fitter",
+   "en": "Spilled fuel is flammable and contaminates soil and water.",
+   "hi": "गिरा ईंधन ज्वलनशील होता है और मिट्टी तथा पानी को प्रदूषित करता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Surface roughness grades",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Identify the roughness grade number for a roughness value of 0.025 µm.",
+   "hi": "0.025 µm के रूक्षता मान के लिए रूक्षता ग्रेड संख्या की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "N1",
+    "N4",
+    "N3",
+    "N2"
+   ],
+   "hi": [
+    "N1",
+    "N4",
+    "N3",
+    "N2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Surface roughness grades",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Roughness grade N1 corresponds to Ra 0.025 µm, the finest standard grade.",
+   "hi": "रूक्षता ग्रेड N1 का Ra मान 0.025 µm है, जो सबसे सूक्ष्म मानक ग्रेड है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Belt drives with idler pulleys",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Which of the following flat belt drives is provided to obtain high velocity ratio and when the required belt tension cannot be obtained by other means?",
+   "hi": "जब आवश्यक बेल्ट तनाव अन्य तरीकों से प्राप्त नहीं किया जा सकता है, तो उच्च वेग अनुपात प्राप्त करने के लिए निम्नलिखित में से कौन-सा फ्लैट बेल्ट ड्राइव प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Crossed or twist belt drive",
+    "Belt drive with idler pulleys",
+    "Quarter turn belt drive",
+    "Open belt drive"
+   ],
+   "hi": [
+    "क्रॉस्ड या ट्विस्ट बेल्ट ड्राइव",
+    "आइडलर पुलियों वाला बेल्ट ड्राइव",
+    "क्वार्टर-टर्न बेल्ट ड्राइव",
+    "ओपन बेल्ट ड्राइव"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Belt drives with idler pulleys",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "An idler pulley increases belt tension and arc of contact, helping high velocity ratio drives.",
+   "hi": "आइडलर पुली बेल्ट तनाव और संपर्क चाप बढ़ाती है, जिससे उच्च वेग अनुपात संभव होता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "NTC thermistor",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a circuit with an NTC thermistor and a fixed resistor connected in series to a DC power supply, the output voltage is taken across the fixed resistor. What will happen to the output voltage if there is a rise in temperature?",
+   "hi": "DC विद्युत प्रदाय से श्रेणी क्रम में जुड़े NTC थर्मिस्टर और एक अपरिवर्ती प्रतिरोधक वाले परिपथ में आउटपुट वोल्टता अपरिवर्ती प्रतिरोधक के सिरों पर ली जाती है। ताप में वृद्धि होने पर आउटपुट वोल्टता पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The output voltage will increase.",
+    "The output voltage will remain constant.",
+    "The output voltage will fluctuate depending on the resistor value.",
+    "The output voltage will decrease."
+   ],
+   "hi": [
+    "आउटपुट वोल्टेज बढ़ेगा",
+    "आउटपुट वोल्टेज नियत रहेगा",
+    "आउटपुट वोल्टेज प्रतिरोधक मान के अनुसार घटेगा-बढ़ेगा",
+    "आउटपुट वोल्टेज घटेगा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "NTC thermistor",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "On heating, the NTC resistance falls, circuit current rises, so the voltage across the fixed resistor (I × R) increases.",
+   "hi": "ताप बढ़ने पर NTC का प्रतिरोध घटता है, परिपथ धारा बढ़ती है, इसलिए अपरिवर्ती प्रतिरोधक के सिरों पर वोल्टता (I × R) बढ़ जाती है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Force fit allowance",
+  "chapter": "Limits, Fits & Tolerance",
+  "question": {
+   "en": "Force fit will give ______ type of allowance.",
+   "hi": "फोर्स फिट ______ प्रकार की छूट देता है।"
+  },
+  "options": {
+   "en": [
+    "positive",
+    "negative",
+    "neither positive nor negative",
+    "either positive or negative"
+   ],
+   "hi": [
+    "धनात्मक",
+    "ऋणात्मक",
+    "न धनात्मक न ऋणात्मक",
+    "धनात्मक या ऋणात्मक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Force fit allowance",
+   "keyConcept": "Limits, Fits & Tolerance • Fitter",
+   "en": "In a force/interference fit the shaft is larger than the hole, giving negative allowance.",
+   "hi": "फोर्स या इंटरफेरेंस फिट में शाफ़्ट छिद्र से बड़ा होता है, इसलिए छूट ऋणात्मक होती है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Cross-recess screwdriver",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which of the following screwdrivers has cross-shaped tips that are unlikely to slip from the cruciform slots in Philips recessed head screws?",
+   "hi": "निम्नलिखित में से किस स्क्रूड्राइवर में क्रॉस-आकृति की टिप होती हैं जिनके फिलिप्स रिसेस्ड-हेड स्क्रू में क्रूसिफॉर्म खाँचे से स्लिप होने की संभावना नहीं होती है?"
+  },
+  "options": {
+   "en": [
+    "Stumpy screwdriver",
+    "Offset screwdriver",
+    "Cross-recess screwdriver",
+    "Ratchet screwdriver"
+   ],
+   "hi": [
+    "स्टम्पी स्क्रूड्राइवर",
+    "ऑफ़सेट स्क्रूड्राइवर",
+    "क्रॉस-रिसेस स्क्रूड्राइवर",
+    "रैचेट स्क्रूड्राइवर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cross-recess screwdriver",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "The cross-shaped tip fits the cruciform Phillips recess and resists slipping.",
+   "hi": "क्रॉस आकार की टिप फिलिप्स के क्रूसिफॉर्म खाँचे में बैठती है और फिसलती नहीं है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Rivet diameter formula",
+  "chapter": "Threads, Drilling & Fasteners",
+  "question": {
+   "en": "In a riveted joint, the diameter (d) for a given thickness of the plates is given by _____, where t = thickness of plates in mm.",
+   "hi": "रिवेट किए गए जोड़ में प्लेटों की दी गई मोटाई के लिए व्यास (d) _________________ द्वारा दिया जाता है, जहाँ t = प्लेटों की मोटाई mm में है।"
+  },
+  "options": {
+   "en": [
+    "d = 6√t",
+    "d = 3.5√t",
+    "d = 15√t",
+    "d = 12√t"
+   ],
+   "hi": [
+    "d = 6√t",
+    "d = 3.5√t",
+    "d = 15√t",
+    "d = 12√t"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Rivet diameter formula",
+   "keyConcept": "Threads, Drilling & Fasteners • Fitter",
+   "en": "By Unwin's formula, rivet diameter d = 6√t (mm) for plate thickness t.",
+   "hi": "अनविन सूत्र से प्लेट मोटाई t के लिए रिवेट व्यास d = 6√t (mm) होता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Line standard",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following is INCORRECT about line standard?",
+   "hi": "रेखा मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "More accurate due to line thickness",
+    "Subject to parallax error",
+    "Quick measurements over a wide range",
+    "Used to measure the distance between two engraved lines"
+   ],
+   "hi": [
+    "रेखा की मोटाई के कारण अधिक परिशुद्ध",
+    "लंबन त्रुटि के अधीन",
+    "विस्तृत परास में त्वरित माप",
+    "दो उत्कीर्ण रेखाओं के बीच दूरी मापने में उपयोग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Line standard",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Line thickness and parallax make a line standard less accurate, not more.",
+   "hi": "रेखा की मोटाई और लंबन के कारण रेखा मानक अधिक नहीं, कम परिशुद्ध होता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Acetylene storage",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Why is acetylene gas not stored in its gaseous form under pressure above 1 kg/cm² in cylinders?",
+   "hi": "ऐसीटिलीन गैस को सिलिंडरों में 1 kg/cm² से अधिक दाब पर गैसीय रूप में क्यों नहीं रखा जाता?"
+  },
+  "options": {
+   "en": [
+    "Because it loses its flammability and becomes ineffective",
+    "Because it reacts with the cylinder's material and causes corrosion",
+    "Because it becomes unstable and may explode under high pressure",
+    "Because it condenses into a liquid and reduces efficiency"
+   ],
+   "hi": [
+    "यह ज्वलनशीलता खोकर अप्रभावी हो जाती है",
+    "यह सिलिंडर की सामग्री से अभिक्रिया कर संक्षारण करती है",
+    "यह अस्थिर होकर उच्च दाब पर विस्फोट कर सकती है",
+    "यह द्रव में संघनित होकर दक्षता घटाती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Acetylene storage",
+   "keyConcept": "Welding & Joining • Fitter",
+   "en": "Free acetylene under pressure can decompose explosively, so it is stored dissolved in acetone in a porous mass.",
+   "hi": "दाब पर मुक्त ऐसीटिलीन विस्फोटक रूप से विघटित हो सकती है, इसलिए इसे छिद्रयुक्त पदार्थ में एसीटोन में घोलकर रखा जाता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Roughness and tolerance",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What is the relationship between surface roughness and dimensional tolerance in machining?",
+   "hi": "मशीनिंग में पृष्ठ रूक्षता और विमीय सहिष्णुता के बीच क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Tighter tolerances require finer surface finishes.",
+    "Surface roughness does not affect dimensional tolerances.",
+    "Finer surface finish always leads to tighter tolerances.",
+    "Rougher surfaces always provide better tolerance control."
+   ],
+   "hi": [
+    "संकीर्ण सहिष्णुता के लिए सूक्ष्म पृष्ठ परिष्करण चाहिए",
+    "पृष्ठ रूक्षता विमीय सहिष्णुता को प्रभावित नहीं करती",
+    "सूक्ष्म परिष्करण से सदैव संकीर्ण सहिष्णुता मिलती है",
+    "खुरदरा पृष्ठ सदैव बेहतर सहिष्णुता नियंत्रण देता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Roughness and tolerance",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Tight dimensional tolerances can only be held with a correspondingly fine surface finish.",
+   "hi": "संकीर्ण विमीय सहिष्णुता तभी बनी रह सकती है जब पृष्ठ परिष्करण भी उतना सूक्ष्म हो।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Twist drill parts",
+  "chapter": "Threads, Drilling & Fasteners",
+  "question": {
+   "en": "Which of the following is NOT a component of a twist drill?",
+   "hi": "निम्नलिखित में से कौन-सा ट्विस्ट ड्रिल का घटक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Flutes",
+    "Shank",
+    "Body",
+    "Neck"
+   ],
+   "hi": [
+    "फ्लूट",
+    "शैंक",
+    "बॉडी",
+    "नेक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Twist drill parts",
+   "keyConcept": "Threads, Drilling & Fasteners • Fitter",
+   "en": "A twist drill has body, flutes, shank, point and tang; 'neck' is not a standard named component in this list.",
+   "hi": "ट्विस्ट ड्रिल में बॉडी, फ्लूट, शैंक और पॉइंट होते हैं; इस सूची में नेक उसका घटक नहीं है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Heavy belt drives",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Heavy belt drives are used to transmit large powers at belt speeds _______.",
+   "hi": "भारी बेल्ट ड्राइव का उपयोग ___________ की बेल्ट गति पर बड़ी शक्ति को संचारित करने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "between 15 m/s and 22 m/s",
+    "above 22 m/s",
+    "up to about 10 m/s",
+    "between 10 m/s and 15 m/s"
+   ],
+   "hi": [
+    "15 m/s से 22 m/s के बीच",
+    "22 m/s से ऊपर",
+    "लगभग 10 m/s तक",
+    "10 m/s से 15 m/s के बीच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Heavy belt drives",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "Heavy belt drives transmit large power at belt speeds above about 22 m/s.",
+   "hi": "भारी बेल्ट ड्राइव लगभग 22 m/s से अधिक बेल्ट गति पर बड़ी शक्ति संचरित करते हैं।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Centre punch",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "A 100-mm centre-punch could have a 10-mm diameter body and a 6-mm diameter point ground to an angle of _________.",
+   "hi": "100 mm के सेंटर पंच में 10 mm व्यास का बॉडी तथा __________ के कोण पर 6 mm व्यास का पॉइंट ग्राउंड हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ],
+   "hi": [
+    "120°",
+    "90°",
+    "60°",
+    "30°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Centre punch",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "A centre punch point is ground to 90° to make a seat for the drill.",
+   "hi": "सेंटर पंच का पॉइंट ड्रिल के लिए सीट बनाने हेतु 90° पर ग्राउंड किया जाता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Applications of malleability",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Malleability is most important for which type of industrial application?",
+   "hi": "आघातवर्धनीयता किस प्रकार के औद्योगिक अनुप्रयोग के लिए सर्वाधिक महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "Bearing production",
+    "Cutting tool manufacturing",
+    "Wire manufacturing",
+    "Sheet metal fabrication"
+   ],
+   "hi": [
+    "बेयरिंग उत्पादन",
+    "कटिंग टूल निर्माण",
+    "तार निर्माण",
+    "शीट-मेटल निर्माण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Applications of malleability",
+   "keyConcept": "Materials & Heat Treatment • Fitter",
+   "en": "Malleability lets metal be rolled/beaten into sheets, vital for sheet-metal fabrication.",
+   "hi": "आघातवर्धनीयता धातु को चादर में बदलने देती है, जो शीट-मेटल निर्माण के लिए आवश्यक है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Belt-pulley system",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Which of the following is an INCORRECT statement for belt-pulley system?",
+   "hi": "बेल्ट-पुली प्रणाली के लिए निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "Arc of contact on the smaller pulley may be as small as possible.",
+    "A long belt tends to swing from side to side, causing the belt to run out of the pulleys.",
+    "The pulleys should not be too far apart.",
+    "The pulleys should not be too close together."
+   ],
+   "hi": [
+    "छोटी पुली पर संपर्क चाप जितना संभव हो उतना छोटा हो सकता है",
+    "लंबी बेल्ट इधर-उधर झूलकर पुलियों से बाहर निकल सकती है",
+    "पुलियाँ एक-दूसरे से बहुत दूर नहीं होनी चाहिए",
+    "पुलियाँ एक-दूसरे के बहुत निकट नहीं होनी चाहिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Belt-pulley system",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "A small arc of contact reduces grip and causes slip, so it should not be as small as possible.",
+   "hi": "छोटा संपर्क चाप पकड़ घटाकर फिसलन कराता है, इसलिए वह यथासंभव छोटा नहीं होना चाहिए।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Planer gauge instruments",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following instruments is commonly used along with a planer gauge for precise height measurement?",
+   "hi": "परिशुद्ध ऊँचाई मापन के लिए प्लानर गेज के साथ प्रायः निम्नलिखित में से किस यंत्र का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Vernier caliper",
+    "Depth gauge",
+    "Micrometer",
+    "Dial indicator"
+   ],
+   "hi": [
+    "वर्नियर कैलिपर",
+    "डेप्थ गेज",
+    "माइक्रोमीटर",
+    "डायल इंडिकेटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Planer gauge instruments",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "A dial indicator used with a planer gauge detects small height differences precisely.",
+   "hi": "प्लानर गेज के साथ डायल इंडिकेटर ऊँचाई के छोटे अंतर परिशुद्धता से बताता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Sensitive measuring instruments",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "When is the use of a sensitive measuring instrument necessary?",
+   "hi": "संवेदनशील मापन यंत्र का उपयोग कब आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "When working with large surfaces",
+    "When machining soft materials",
+    "When comparing colours",
+    "When high accuracy is required"
+   ],
+   "hi": [
+    "बड़े पृष्ठों पर कार्य करते समय",
+    "नरम सामग्रियों की मशीनिंग करते समय",
+    "रंगों की तुलना करते समय",
+    "जब उच्च परिशुद्धता आवश्यक हो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sensitive measuring instruments",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Sensitive instruments are needed when high measuring accuracy is required.",
+   "hi": "संवेदनशील यंत्र तब आवश्यक हैं जब मापन में उच्च परिशुद्धता चाहिए।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Vehicle road test",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for conducting a vehicle road test?",
+   "hi": "वाहन सड़क परीक्षण कराने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To test how fast the vehicle can go",
+    "To avoid the need for inspections",
+    "To increase fuel efficiency",
+    "To ensure the vehicle is functioning safely and correctly"
+   ],
+   "hi": [
+    "वाहन कितनी तेज़ चल सकता है यह जाँचने के लिए",
+    "निरीक्षण की आवश्यकता टालने के लिए",
+    "ईंधन दक्षता बढ़ाने के लिए",
+    "वाहन सुरक्षित और सही ढंग से कार्य कर रहा है यह सुनिश्चित करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vehicle road test",
+   "keyConcept": "Safety • Fitter",
+   "en": "A road test confirms the vehicle runs safely and correctly under real conditions.",
+   "hi": "सड़क परीक्षण पुष्टि करता है कि वाहन वास्तविक परिस्थितियों में सुरक्षित और सही चलता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Reflex angle",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "An angle greater than 180 degrees is referred to as ________________.",
+   "hi": "180 डिग्री से अधिक के कोण को _______________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "a right angle",
+    "an acute angle",
+    "an obtuse angle",
+    "a reflex angle"
+   ],
+   "hi": [
+    "समकोण",
+    "न्यून कोण",
+    "अधिक कोण",
+    "प्रतिवर्त कोण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Reflex angle",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "An angle greater than 180° (and less than 360°) is a reflex angle.",
+   "hi": "180° से बड़ा और 360° से छोटा कोण प्रतिवर्त कोण कहलाता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Vernier caliper parts",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "Which of the following is NOT a component of a vernier caliper?",
+   "hi": "निम्नलिखित में से कौन-सा वर्नियर कैलिपर का घटक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Locking screw",
+    "Vernier scale",
+    "Anvil",
+    "Main scale"
+   ],
+   "hi": [
+    "लॉकिंग स्क्रू",
+    "वर्नियर स्केल",
+    "एनविल",
+    "मुख्य स्केल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Vernier caliper parts",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "An anvil is a micrometer part; a vernier caliper has main and vernier scales, jaws and a locking screw.",
+   "hi": "एनविल माइक्रोमीटर का भाग है; वर्नियर कैलिपर में मुख्य व वर्नियर स्केल, जॉ और लॉकिंग स्क्रू होते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Scraping and Prussian blue",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Why is Prussian blue applied to the surface plate before scraping?",
+   "hi": "स्क्रैपिंग से पहले सरफेस प्लेट पर प्रशियन ब्लू क्यों लगाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To lubricate the surface for easy movement",
+    "To protect the surface plate from scratches",
+    "To identify high spots on the workpiece for accurate scraping",
+    "To create a permanent marking on the job"
+   ],
+   "hi": [
+    "गति आसान करने के लिए सतह चिकनी करना",
+    "सरफेस प्लेट को खरोंच से बचाना",
+    "सटीक स्क्रैपिंग के लिए वर्कपीस के ऊँचे स्थान पहचानना",
+    "जॉब पर स्थायी चिह्न बनाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Scraping and Prussian blue",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "Prussian blue transfers onto high spots, showing where to scrape.",
+   "hi": "प्रशियन ब्लू ऊँचे स्थानों पर लग जाता है और बताता है कि कहाँ स्क्रैप करना है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Equipment failure causes",
+  "chapter": "Maintenance & Hydraulics",
+  "question": {
+   "en": "How can poor service conditions contribute to equipment failure?",
+   "hi": "खराब सेवा परिस्थितियाँ उपकरण विफलता में कैसे योगदान कर सकती हैं?"
+  },
+  "options": {
+   "en": [
+    "By improving material durability",
+    "By increasing compatibility between material and environment",
+    "By exposing components to extreme conditions, they were not designed for",
+    "By reducing the rate of loading on components"
+   ],
+   "hi": [
+    "सामग्री का टिकाऊपन सुधारकर",
+    "सामग्री और पर्यावरण की संगतता बढ़ाकर",
+    "घटकों को ऐसी चरम परिस्थितियों में रखकर जिनके लिए वे बने नहीं थे",
+    "घटकों पर भार की दर घटाकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Equipment failure causes",
+   "keyConcept": "Maintenance & Hydraulics • Fitter",
+   "en": "Service conditions beyond design limits overstress components and cause failure.",
+   "hi": "डिज़ाइन सीमा से बाहर की सेवा परिस्थितियाँ घटकों पर अत्यधिक भार डालकर विफलता कराती हैं।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Tapered roller bearing",
+  "chapter": "Power Transmission & Fluid Power",
+  "question": {
+   "en": "Which type of roller bearing is best suited for automobile application for carrying both radial and axial loads in a single direction?",
+   "hi": "एकल दिशा में रेडियल और अक्षीय दोनों भारों का वहन करने हेतु ऑटोमोबाइल अनुप्रयोग के लिए किस प्रकार का रोलर बेयरिंग सबसे उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Cylindrical roller bearing",
+    "Needle roller bearing",
+    "Tapered roller bearing",
+    "Spherical roller bearing"
+   ],
+   "hi": [
+    "बेलनाकार रोलर बेयरिंग",
+    "नीडल रोलर बेयरिंग",
+    "टेपर रोलर बेयरिंग",
+    "गोलाकार रोलर बेयरिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tapered roller bearing",
+   "keyConcept": "Power Transmission & Fluid Power • Fitter",
+   "en": "Tapered rollers carry combined radial and one-direction axial loads, as in automobile hubs.",
+   "hi": "टेपर रोलर संयुक्त रेडियल और एक दिशा का अक्षीय भार उठाते हैं, जैसे ऑटोमोबाइल हब में।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Logic gates with switches",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a logic circuit, three SPST (Single Pole Single Throw) switches are used to implement a logic gate. The switches are connected in series. What is the output of the circuit if all switches are closed?",
+   "hi": "एक तर्क परिपथ में तर्क गेट बनाने के लिए तीन SPST स्विच श्रेणी क्रम में जुड़े हैं। यदि सभी स्विच बंद हैं, तो परिपथ का आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "1",
+    "The output will depend on the type of gate used",
+    "0"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "1",
+    "आउटपुट उपयोग किए गेट के प्रकार पर निर्भर करेगा",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Logic gates with switches",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Series switches form an AND function; with all closed the circuit is complete and output is 1.",
+   "hi": "श्रेणी स्विच AND कार्य बनाते हैं; सभी बंद होने पर परिपथ पूर्ण होता है और आउटपुट 1 होता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Vernier principle",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "_____ is a measuring device that uses the difference between two separate measuring scales to determine a job's measurement.",
+   "hi": "_____ एक मापन युक्ति है जिसमें जॉब की माप ज्ञात करने के लिए दो अलग-अलग मापन स्केलों के अंतर का उपयोग होता है।"
+  },
+  "options": {
+   "en": [
+    "Either the principle of Vernier caliper or micrometer",
+    "The principle of the micrometer",
+    "Neither the principle of Vernier caliper nor micrometer",
+    "The principle of Vernier caliper"
+   ],
+   "hi": [
+    "वर्नियर कैलिपर या माइक्रोमीटर का सिद्धांत",
+    "माइक्रोमीटर का सिद्धांत",
+    "न वर्नियर कैलिपर का सिद्धांत न माइक्रोमीटर का",
+    "वर्नियर कैलिपर का सिद्धांत"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vernier principle",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "The vernier principle uses the difference between main-scale and vernier-scale divisions.",
+   "hi": "वर्नियर सिद्धांत मुख्य स्केल और वर्नियर स्केल के विभाजनों के अंतर का उपयोग करता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Oxy-fuel gas welding",
+  "chapter": "Welding & Joining",
+  "question": {
+   "en": "Which of the following statements best describes the application of oxy-other fuel gas welding?",
+   "hi": "निम्नलिखित में से कौन-सा कथन ऑक्सी-अन्य ईंधन गैस वेल्डिंग के अनुप्रयोग का सर्वोत्तम वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "It is used for welding metals requiring high heat input.",
+    "It is mainly used for welding thick steel plates.",
+    "It produces a higher flame temperature than oxy- acetylene welding.",
+    "It is preferred for welding metals with lower heat requirements."
+   ],
+   "hi": [
+    "उच्च ऊष्मा निवेश चाहने वाली धातुओं की वेल्डिंग में उपयोग",
+    "मुख्यतः मोटी स्टील प्लेटों की वेल्डिंग में उपयोग",
+    "ऑक्सी-ऐसीटिलीन से अधिक ज्वाला तापमान देता है",
+    "कम ऊष्मा चाहने वाली धातुओं की वेल्डिंग के लिए पसंद किया जाता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Oxy-fuel gas welding",
+   "keyConcept": "Welding & Joining • Fitter",
+   "en": "Other fuel gases give a cooler flame than acetylene, suiting metals with lower heat requirements.",
+   "hi": "अन्य ईंधन गैसें ऐसीटिलीन से ठंडी ज्वाला देती हैं, जो कम ऊष्मा चाहने वाली धातुओं के लिए उपयुक्त है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Marking table care",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which of the following care and maintenance of a marking table is INCORRECT?",
+   "hi": "मार्किंग टेबल के देखभाल और रखरखाव के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "The marking table should be protected from damage.",
+    "The marking table should be protected from rust.",
+    "After use, the marking table should be cleaned with a soft cloth.",
+    "The surface of the marking table should not be given a thin layer of oil."
+   ],
+   "hi": [
+    "मार्किंग टेबल को क्षति से बचाना चाहिए",
+    "मार्किंग टेबल को जंग से बचाना चाहिए",
+    "उपयोग के बाद मार्किंग टेबल मुलायम कपड़े से साफ करनी चाहिए",
+    "मार्किंग टेबल की सतह पर तेल की पतली परत नहीं लगानी चाहिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Marking table care",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "A thin oil film protects the marking table surface from rust, so saying it should not be applied is incorrect.",
+   "hi": "तेल की पतली परत मार्किंग टेबल को जंग से बचाती है, इसलिए उसे न लगाने का कथन गलत है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Spring joint calipers",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "For which of the following calipers, a screw and nut are provided for opening and closing the caliper legs?",
+   "hi": "निम्नलिखित में से किस कैलिपर के लिए, कैलिपर की टाँगों को खोलने और बंद करने के लिए एक स्क्रू और नट प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Firm joint calipers",
+    "Simple calipers",
+    "Leg and point calipers"
+   ],
+   "hi": [
+    "स्प्रिंग-जॉइंट कैलिपर",
+    "फर्म-जॉइंट कैलिपर",
+    "साधारण कैलिपर",
+    "लेग-एंड-पॉइंट कैलिपर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Spring joint calipers",
+   "keyConcept": "Measurement & Inspection • Fitter",
+   "en": "Spring joint calipers are opened and closed by a screw and nut against the spring.",
+   "hi": "स्प्रिंग-जॉइंट कैलिपर स्प्रिंग के विरुद्ध स्क्रू और नट से खुलते-बंद होते हैं।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Blue matching in scraping",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "_________ material is commonly used for blue matching in scraping.",
+   "hi": "स्क्रैपिंग में ब्लू मैचिंग के लिए सामान्यतः _________ सामग्री का उपयोग किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "Chalk powder",
+    "Graphite powder",
+    "Prussian blue",
+    "Sandpaper"
+   ],
+   "hi": [
+    "चाक पाउडर",
+    "ग्रेफाइट पाउडर",
+    "प्रशियन ब्लू",
+    "रेगमाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blue matching in scraping",
+   "keyConcept": "Hand Tools & Fitting • Fitter",
+   "en": "Prussian blue is the marking medium used for blue matching in scraping.",
+   "hi": "स्क्रैपिंग में ब्लू मैचिंग के लिए प्रशियन ब्लू चिह्नांकन माध्यम है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Cable shielding",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the primary purpose of shielding in electrical cables?",
+   "hi": "विद्युत केबलों में शील्डिंग का प्राथमिक उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the voltage capacity of the cable",
+    "To increase the current-carrying capacity of the cable",
+    "To protect the cable from external electromagnetic interference",
+    "To prevent heat loss from the cable"
+   ],
+   "hi": [
+    "केबल की वोल्टेज क्षमता बढ़ाना",
+    "केबल की धारा-वहन क्षमता बढ़ाना",
+    "केबल को बाहरी विद्युतचुंबकीय व्यतिकरण से बचाना",
+    "केबल से ऊष्मा हानि रोकना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cable shielding",
+   "keyConcept": "Workshop Calculation • Fitter",
+   "en": "Shielding blocks external electromagnetic interference from affecting signals in the cable.",
+   "hi": "शील्डिंग बाहरी विद्युतचुंबकीय व्यतिकरण को केबल के संकेतों को प्रभावित करने से रोकती है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "ACME thread profile",
+  "chapter": "Threads, Drilling & Fasteners",
+  "question": {
+   "en": "Identify the ACME thread from the thread profiles shown in the options.",
+   "hi": "विकल्पों में दिखाए गए चूड़ी प्रोफ़ाइलों में से ACME चूड़ी की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Rounded (wavy) thread profile",
+    "Trapezoidal profile with narrow flat crest and deep V-shaped grooves",
+    "Trapezoidal profile with broad flat crest and broad flat root",
+    "Saw-tooth (buttress-type) thread profile"
+   ],
+   "hi": [
+    "गोल (लहरदार) चूड़ी प्रोफ़ाइल",
+    "संकरे सपाट शिखर और गहरे V-आकार खांचों वाला समलंबाकार प्रोफ़ाइल",
+    "चौड़े सपाट शिखर और चौड़े सपाट मूल वाला समलंबाकार प्रोफ़ाइल",
+    "आरी-दाँत (बट्रेस-प्रकार) चूड़ी प्रोफ़ाइल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "ACME thread profile",
+   "keyConcept": "Threads, Drilling & Fasteners • Fitter",
+   "en": "An ACME thread has a trapezoidal profile with a 29° included angle and flat crest and root, as in option C.",
+   "hi": "ACME चूड़ी का प्रोफ़ाइल समलंबाकार होता है, सम्मिलित कोण 29° तथा शिखर और मूल सपाट होते हैं, जैसा विकल्प C में है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/fitter_20250506_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Thread cutting symbols",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "In a thread cutting operation, symbols 1 and 2 indicate _____ and _____.",
+   "hi": "चूड़ी कर्तन कार्य में, प्रतीक 1 और 2, _____ और ____ को इंगित करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Pull Off; Start Cut",
+    "Start Cut; Start Cut",
+    "Start Cut; Pull Off",
+    "Pull Off; Pull Off"
+   ],
+   "hi": [
+    "पुल-ऑफ; स्टार्ट कट",
+    "स्टार्ट कट; स्टार्ट कट",
+    "स्टार्ट कट; पुल-ऑफ",
+    "पुल-ऑफ; पुल-ऑफ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Thread cutting symbols",
+   "keyConcept": "Machine Tools • Fitter",
+   "en": "In the thread-cutting diagram symbol 1 marks start of cut and symbol 2 marks pull-off of the tool.",
+   "hi": "चूड़ी कर्तन आरेख में प्रतीक 1 कट की शुरुआत और प्रतीक 2 औजार का पुल-ऑफ दर्शाता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/fitter_20250506_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Taper angle formula",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "Select the correct relation for the taper angle (θ) in taper turning, where l = length of taper, D = large diameter and d = small diameter.",
+   "hi": "टेपर टर्निंग में टेपर कोण (θ) का सही संबंध चुनिए, जहाँ l = टेपर की लंबाई, D = बड़ा व्यास और d = छोटा व्यास है।"
+  },
+  "options": {
+   "en": [
+    "tanθ = (D − d)/(2l)",
+    "tanθ = (D + d)/(2l)",
+    "1/(2tanθ) = (D + d)/(2l)",
+    "1/(2tanθ) = (D − d)/(2l)"
+   ],
+   "hi": [
+    "tanθ = (D − d)/(2l)",
+    "tanθ = (D + d)/(2l)",
+    "1/(2tanθ) = (D + d)/(2l)",
+    "1/(2tanθ) = (D − d)/(2l)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Taper angle formula",
+   "keyConcept": "Machine Tools • Fitter",
+   "en": "For taper half-angle θ, tanθ = (D − d)/(2l), where D and d are large and small diameters and l is taper length.",
+   "hi": "टेपर अर्ध-कोण θ के लिए tanθ = (D − d)/(2l) होता है, जहाँ D व d बड़े व छोटे व्यास और l टेपर लंबाई है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/fitter_20250506_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/fitter_20250506_s1_q75.svg"
+ }
+]
