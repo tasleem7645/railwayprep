@@ -1,0 +1,104 @@
+[
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Daniel starts from Point A and drives 12 km towards west. He then takes a right turn, drives 8 km, turns right and drives 13 km. He then takes a right turn and drives 11 km. He takes a final right turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "डैनियल बिंदु A से ड्राइव करना शुरू करता है और पश्चिम की ओर 12 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 8 km ड्राइव करता है, दाए मुड़ता है और 13 km ड्राइव करता है। वह पुनः दाएं मुड़ता है और 11 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 1 km ड्राइव करता है और बिंदु P पर रुकता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूर (न्‍यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक कि निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं)"
+  },
+  "options": {
+   "en": [
+    "4 km to the north",
+    "4 km to the south",
+    "3 km to the north",
+    "3 km to the south"
+   ],
+   "hi": [
+    "4 km उत्तर की ओर",
+    "4 km दक्षिण की ओर",
+    "3 km उत्तर की ओर",
+    "3 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '3 km to the north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '3 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Kavish starts from Point A and drives 13 km towards East. He then takes a right turn, drives 7 km, turns right and drives 15 km. He then takes a right turn and drives 9 km. He takes a final right turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degree turns only unless specified.)",
+   "hi": "कविश बिंदु A से ड्राइव करना शुरू करते हुए 13 km पूर्व दिशा में ड्राइव करता है। फिर वह दाएं मुड़ता है और 7 km ड्राइव करता है फिर दाएं मुड़ता है और 15 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 9 km ड्राइव करता है। वह अंतिम बार दाएं मुड़ता है, 2 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km to the North",
+    "2 km to the North",
+    "3 km to the South",
+    "2 km to the South"
+   ],
+   "hi": [
+    "3 km उत्तर की ओर",
+    "2 km उत्तर की ओर",
+    "3 km दक्षिण की ओर",
+    "2 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km to the South' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statement(s). Statements: Some cats are dogs. Some dogs are elephants. All fishes are elephants. Conclusions: I. Some elephants may be cats. II. Atleast some fishes are dogs.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनो में दी गई जानकारी सत्य है, भले ही यह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन सा/से निष्कर्ष, कथनो का तार्किक रूप से अनुसरण करता है/करते हैं? कथन: कुछ बिल्लियाँ, कुत्ते हैं। कुछ कुत्ते, हाथी हैं। सभी मछलियाँ, हाथी हैं। निष्कर्ष: I. कुछ हाथी, बिल्लियाँ हो सकते हैं। II. कम से कम कुछ मछलियाँ, कुत्ते हैं।"
+  },
+  "options": {
+   "en": [
+    "Both I and II follow",
+    "Only I follows",
+    "Neither I nor II follows",
+    "Only II follows"
+   ],
+   "hi": [
+    "I और II, दोनों अनुसरण करते ह",
+    "केवल I अनुसरण करता है",
+    "न तो I और न ही II अनुसरण करता है",
+    "केवल II अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Only I follows' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'केवल I अनुसरण करता है' सही है।"
+  }
+ }
+]

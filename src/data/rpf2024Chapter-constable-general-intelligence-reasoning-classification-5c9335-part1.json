@@ -1,0 +1,444 @@
+[
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of T, A, B, L, E and S lives on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 6. T lives on the floor numbered 4. Only two people live between T and L. Only B lives between T and A. E lives immediately below T. Who lives on the floor numbered 2?",
+   "hi": "T, A, B, L, E और S में से प्रत्येक एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत के सबसे निचले तल का क्रमांक 1 है, उसके ऊपरी तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। T तल क्रमांक 4 पर रहता है। T और L के बीच केवल दो व्यक्ति रहते हैं। T और A के बीच केवल B रहता है। E, T के ठीक नीचे रहता है। तल क्रमांक 2 पर कौन रहता है?"
+  },
+  "options": {
+   "en": [
+    "T",
+    "L",
+    "B",
+    "S"
+   ],
+   "hi": [
+    "T",
+    "L",
+    "B",
+    "S"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'S' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'S' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "P, Q, R, S, X and Y live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 6. R lives on the topmost floor. Only three people live between R and Y. S lives on a floor below Y. X lives on an even numbered floor. Q lives on an odd numbered floor but not on floor number 5. How many people live between P and Y?",
+   "hi": "P, Q, R, S, X और Y एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत में सबसे निचले तल का क्रमांक 1 है, उसके ऊपर के तल का क्रमांक 2 है और इसी तरह सबसे ऊपर की तल का क्रमांक 6 है। R सबसे ऊपरी तल पर रहता है। R और Y के बीच केवल तीन व्यक्ति रहते हैं। S, Y से नीचे किसी तल पर रहता है। X, सम क्रमांक वाले तल पर रहता है। Q विषम क्रमांक वाले तल पर रहता है, लेकिन तल क्रमांक 5 पर नहीं। P और Y के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Four",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "चार",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "N, E, A, T, L and Y live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 6. L lives immediately above Y. Exactly two people live between Y and E, where E lives on an odd number floor below Y. A lives immediately below N. How many people live between T and N?",
+   "hi": "N, E, A, T, L और Y एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत में सबसे निचले तल का क्रमांक 1 है, इसके ऊपर के तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। L, Y के ठीक ऊपर रहता है। Y और E के बीच केवल दो व्यक्ति रहते हैं, जहां E, Y के नीचे विषम क्रमांक वाले तल पर रहता है। A, N के ठीक नीचे रहता है। T और N के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "One",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "चार",
+    "एक",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of B, E, Y, O, N, D and S has an interview on a different day of a week, starting from Monday and ending on Sunday of the same week. Only three people have an interview before D. E has an interview on one of the days after O and on one of the days before S. Y has an interview on one of the days after N and on one of the days before B. N has an interview on one of the days after D. How many people have an interview between Y and E?",
+   "hi": "B, E, Y, O, N, D और S में से प्रत्येक का साक्षात्कार सोमवार से प्रारंभ होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होता है। D से पहले केवल तीन व्यक्तियों का साक्षात्कार होता है। E का साक्षात्कार, O के बाद किसी एक दिन और S से पहले किसी एक दिन होता है। Y का साक्षात्कार, N के बाद किसी एक दिन और B के साक्षात्कार से पहले किसी एक दिन होता है। N का साक्षात्कार, D के साक्षात्कार के बाद किसी एक दिन होता है। Y और E के बीच कितने व्यक्तियों का साक्षात्कार होता है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Three",
+    "Two",
+    "Zero"
+   ],
+   "hi": [
+    "एक",
+    "तीन",
+    "दो",
+    "शून्य"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of C, O, M, I, N, G and S has an exam on a different day of a week, starting from Monday and ending on Sunday of the same week. G has exam on the first day of the week. Only five people have exam after S. Only three people have exam between C and M. Only three people have exam between I and S. O has exam on some day before M and on some day after N. How many people have exam before C?",
+   "hi": "C, O, M, I, N, G और S में से प्रत्येक की परीक्षा, सोमवार से प्रारंभ होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होती है। G की परीक्षा सप्ताह के पहले दिन होती है। S के बाद केवल पाँच व्यक्तियों की परीक्षा होती है। C और M के बीच केवल तीन व्यक्तियों की परीक्षा होती है। I और S के बीच केवल तीन व्यक्तियों की परीक्षा होती है। O की परीक्षा, M की परीक्षा से पहले किसी एक दिन और N की परीक्षा के बाद किसी एक दिन होती है। C से पहले कितने व्यक्तियों की परीक्षा होती है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "Four",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "चार",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "G, H, J, K, L and P live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. Only two people live between J and K. Only two people live between P and H. No one lives above P. K lives below H, but above L. How many people lives below G?",
+   "hi": "G, H, J, K, L और P, एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत के सबसे निचले तल का क्रमांक 1 है, उसके ऊपरी तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। J और K के बीच केवल दो व्यक्ति रहते हैं। P और H के बीच केवल दो व्यक्ति रहते हैं। P के ऊपर कोई नहीं रहता है। K, H के नीचे लेकिन L के ऊपर रहता है। G के नीचे कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "M, N, O, R, S and Z live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. N lives on the topmost floor. Only three people live between N and S. O lives on a floor below S. M lives on an even numbered floor. Z lives on an odd numbered floor but not on floor number 5. How many people live between R and S?",
+   "hi": "M, N, O, R, S और Z एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत में सबसे निचले तल की संख्या 1 है, उसके ठीक ऊपर वाले तल की संख्या 2 है और इसी क्रम में ऊपर बढ़ते हुए सबसे ऊपरी तल की संख्या 6 है। N सबसे ऊपरी तल पर रहता है। N और S के बीच केवल तीन व्यक्ति रहते हैं। O, S के नीचे वाले तल पर रहता है। M सम संख्या वाले तल पर रहता है। Z विषम संख्या वाले तल पर रहता है लेकिन तल संख्या 5 पर नहीं रहता है। R और S के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Four",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "एक",
+    "चार",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "V, A, L, U, E and S live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 6. L lives on an even numbered floor but not on floor number 4. Only two people live between L and V. U lives on an odd numbered floor but not on the lowermost floor. Only two people live between U and E. S lives immediately below U. How many people live between A and S?",
+   "hi": "V, A, L, U, E और S एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत के सबसे निचले तल का क्रमांक 1 है, उसके ऊपरी तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। L सम क्रमांक वाले तल पर रहता है लेकिन तल क्रमांक 4 पर नहीं रहता है। L और V के बीच केवल दो व्यक्ति रहते हैं। U विषम क्रमांक वाले तल पर रहता है लेकिन सबसे निचले तल पर नहीं रहता है। U और E के बीच केवल दो व्यक्ति रहते हैं। S, U के ठीक नीचे रहता है। A और S के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "R, A, D, I, U and S live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on, till the topmost floor is numbered 6. Only two people live between I and U. Only A lives above R. D lives on an even numbered floor. I lives on the lowermost floor. How many people live between S and A?",
+   "hi": "R, A, D, I, U और S एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत के सबसे निचले तल का क्रमांक 1 है, उसके ऊपरी तल का क्रमांक 2 है और इसी प्रकार सबसे ऊपरी तल का क्रमांक 6 है। I और U के बीच केवल दो व्यक्ति रहते हैं। R के ऊपर केवल A रहता है। D किसी सम संख्या वाले तल पर रहता है। I सबसे निचले तल पर रहता है। S और A के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Three",
+    "Two",
+    "Four"
+   ],
+   "hi": [
+    "एक",
+    "तीन",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of D, I, R, E, C, T and S has holidays on a different day of a week, starting from Monday and ending on Sunday of the same week. Only S has a holiday after T. Only three people have holidays between C and T. Only three people have holidays between D and S. E has a holiday on some day before I and on some day after R. How many people have a holiday before D?",
+   "hi": "D, I, R, E, C, T और S में से प्रत्येक को सोमवार से प्रारंभ होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन छुट्टी मिलती है। T के बाद केवल S को छुट्टी मिलती है। C और T के बीच केवल तीन व्यक्तियो को छुट्टी मिलती है। D और S के बीच केवल तीन व्यक्तियों को छुट्टी मिलती है। E को I से पहले किसी एक दिन और R के बाद किसी एक दिन छुट्टी मिलती है। D से पहले कितने व्यक्तियों को छुट्टी मिलती है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Zero",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "एक को भी नहीं",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of A, B, C, S, W, Y and Z has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. C has the exam on Friday. Only two people have the exam between Y and C. Only four people have the exam between W and Y. B has the exam immediately after Z. S doesn’t have the exam on Monday. How many people have the exam before S and after A?",
+   "hi": "A, B, C, S, W, Y और Z में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन है। C की परीक्षा शुक्रवार को है। Y और C के बीच केवल दो व्यक्तियों की परीक्षा है। W और Y के बीच केवल चार व्यक्तियों की परीक्षा है। B की परीक्षा Z के ठीक बाद है। S की परीक्षा सोमवार को नहीं है। S के पहले और A के बाद कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Four",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "चार",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Four' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'चार' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "A, F, J, K, P and Q live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. Only two people live between F and Q. Only two people live between K and P. No one lives above K. Q lives below P but above A. How many people live below J?",
+   "hi": "A, F, J, K, P और Q एक ही इमारत के छह अलग-अलग तलों पर रहते हैं। इमारत में सबसे निचले तल का क्रमांक 1 है, उसके ठीक ऊपर वाले तल का क्रमांक 2 है और इसी तरह सबसे ऊपरी तल का क्रमांक 6 है। F और Q के बीच केवल दो व्यक्ति रहते हैं। K और P के बीच केवल दो व्यक्ति रहते हैं। K के ऊपर कोई नहीं रहता है। Q, P के नीचे लेकिन A के ऊपर रहता है। J के नीचे कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Zero",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "एक",
+    "एक भी नहीं",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Classification",
+  "chapter": "Classification",
+  "question": {
+   "en": "Each of D, E, T, A, I, L and S has an interview on a different day of a week, starting from Monday and ending on Sunday of the same week. Only three people have an interview between T and S. S has an interview on the last day of the week. D has an interview on the second day after A. I has an interview immediately the day before L. E doesn't have an interview on Friday. How many people have an interview before E?",
+   "hi": "D, E, T, A, I, L और S में से प्रत्येक का साक्षात्कार, सोमवार से प्रारंभ होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होता है। T और S के बीच केवल तीन व्यक्तियों का साक्षात्कार होता है। S का साक्षात्कार सप्ताह के अंतिम दिन होता है। D का साक्षात्कार, A के साक्षात्कार के दूसरे दिन होता है। I का साक्षात्कार, L के साक्षात्कार से ठीक एक दिन पहले वाले दिन होता है। E का साक्षात्कार शुक्रवार को नहीं होता है। E से पहले कितने व्यक्तियों का साक्षात्कार होता है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Zero",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "शून्य",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "One option differs from the rest in property.",
+   "keyConcept": "Classification",
+   "en": "One option differs from the rest in property. Hence, 'Zero' is correct.",
+   "hi": "मुख्य अवधारणा: Classification। अतः 'शून्य' सही है।"
+  }
+ }
+]

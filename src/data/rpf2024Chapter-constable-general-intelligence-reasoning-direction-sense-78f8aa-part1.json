@@ -1,0 +1,1702 @@
+[
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Po starts from Point A and drives 3 km towards the east. He then takes a left turn, drives 15 km, turns left and drives 9 km. He then takes a left turn and drives 19 km. He takes a final left turn, drives 6 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मिस्टर Po, बिंदु A से ड्राइव करना शुरू करते हैं और पूर्व की ओर 3 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं और 15 km ड्राइव करते हैं, फिर वह बाएं मुड़ते हैं और 9 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं और 19 km ड्राइव करते हैं। वह अंतिम बार बाएं मुड़ते हैं और 6 km ड्राइव करते हैं और बिंदु P पर रुक जाते हैं। बिंदु A पर पुनः पहुँचने के लिए उन्हें कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "4 km towards the north",
+    "4 km towards the east",
+    "6 km towards the south",
+    "6 km towards the west"
+   ],
+   "hi": [
+    "4 km उत्तर की ओर",
+    "4 kmपूर्व की ओर",
+    "6 kmदक्षिण की ओर",
+    "6 km पश्चिमकी ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '4 km towards the north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '4 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Jogi starts from Point A and drives 12 km towards the north. He then takes a left turn, drives 15 km, turns left and drives 13 km. He then takes a left turn and drives 16 km. He takes a final left turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "जोगी बिंदु A से ड्राइव करना शुरू करते हुए उत्तर की ओर 12 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 15 km ड्राइव करता है और फिर बाएं मुड़ता है और 13 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 16 km ड्राइव करता है। वह अंतिम बार बाएं मुड़ता है, 1 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "4 km to the east",
+    "2 km to the west",
+    "1 km to the west",
+    "4. 7 km to the west"
+   ],
+   "hi": [
+    "पूर्व में 4 km",
+    "पश्चिम में 2 km",
+    "पश्चिम में 1 km",
+    "पश्चिम में 7 km"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '1 km to the west' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'पश्चिम में 1 km' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 768 712 783 825 874 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the second digit of the highest number is multiplied with the third digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 768 712 783 825 874 (दाएं) (उदाहरण- 697 – पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएँ बाएं से दाएं की जानी चाहिए। यदि सबसे बड़ी संख्या के दूसरे अंक को सबसे छोटी संख्या के तीसरे अंक से गुणा किया जाए, तो क्या परिणाम प्राप्त होगा?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "12",
+    "10",
+    "14"
+   ],
+   "hi": [
+    "16",
+    "12",
+    "10",
+    "14"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '14' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '14' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 568 329 746 183 275 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the third digit of the second highest number is added to the third digit of the second lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 568 329 746 183 275 (दाएं) (उदाहरण- 697 – पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएँ बाएं से दाएं की जानी चाहिए। यदि दूसरी सबसे बड़ी संख्या के तीसरे अंक को दूसरी सबसे छोटी संख्या के तीसरे अंक में जोड़ा जाए, तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "14",
+    "10",
+    "13"
+   ],
+   "hi": [
+    "12",
+    "14",
+    "10",
+    "13"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '13' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '13' सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, A, B, C, D, E, F and G, are sitting in a row, facing north. Only four people sit to the right of B. Only four people sit to the left of E. F sits to the right of D but left of B. C sits third to the left of G. How many people sit to the left of A?",
+   "hi": "सात व्यक्ति, A, B, C, D, E, F और G, उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। B के दाईं ओर केवल चार व्यक्ति बैठे हैं। E के बाईं ओर केवल चार व्यक्ति बैठे हैं। F, D के दाईं ओर लेकिन B के बाईं ओर बैठा है। C, G के बाईं ओर तीसरे स्थान पर बैठा है। A के बाईं ओर कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "Five",
+    "Three"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "पाँच",
+    "तीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Five' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'पाँच' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Dhruv starts from Point A and drives 6 km towards East. He then takes a right turn, drives 11 km, turns right and drives 21 km. He then takes a right turn and drives 11 km. He takes a final right turn, drives 5 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90- degree turns only unless specified.)",
+   "hi": "ध्रुव बिंदु A से ड्राइव करना शुरू करता है और पूर्व की ओर 6 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 11 km ड्राइव करता है, दाएं मुड़ता है और 21 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 11 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 5 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "11 km towards West",
+    "10 km towards East",
+    "10 km towards North",
+    "9 km towards West"
+   ],
+   "hi": [
+    "11 km, पश्चिम की ओर",
+    "10 km, पूर्व की ओर",
+    "10 km, उत्तर की ओर",
+    "9 km, पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '10 km towards East' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '10 km, पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. E starts from Point A and drives 2 km towards the west. He then takes a left turn, drives 8 km, turns right and drives 3 km. He then takes a right turn and drives 9 km, turns right drives 7 km. He takes a final right turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मिस्टर E, बिंदु A से ड्राइव करना शुरू करते हैं और पश्चिम की ओर 2 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं और 8 km ड्राइव करते हैं, फिर वह दाएं मुड़ते हैं और 3 km ड्राइव करते हैं। वह फिर से दाएं मुड़ते हैं और 9 km ड्राइव करते हैं, फिर दाएं मुड़ते हैं और 7 km ड्राइव करते हैं। वह अंत मे दाएं मुड़ते हैं, 1 km ड्राइव करते हैं और बिंदु P पर रुक जाते हैं। बिंदु A पर पुनः पहुंचने के लिए उन्हें कितनी दूरी (सबसे छोटी दूरी) और किस दिशा मे ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km towards the south",
+    "8 km towards the east",
+    "9 km towards the north",
+    "2 km towards the west"
+   ],
+   "hi": [
+    "3 km दक्षिणकी ओर",
+    "8 km पूर्वकी ओर",
+    "9 km उत्तरकी ओर",
+    "2 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km towards the west' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km पश्चिम की ओर' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "All 29 people are standing in a row facing North. Peter is 11^th from the right end while Robin is 9^th from the left end. How many people are there between Peter and Robin?",
+   "hi": "सभी 29 व्यक्ति, उत्तर की ओर अभिमुख होकर एक पंक्ति में खड़े हैं। पीटर दाएं छोर से 11वें स्थान पर है जबकि रॉबिन बाएं छोर से 9वें स्थान पर है। पीटर और रॉबिन के बीच कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "hi": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '9' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, L, M, N, O, P, Q, and R are sitting in a row, facing north. Only two people sit to the left of L. Only three people sit between L and P. M sits second to the right of L. Only two people sit between M and Q. R sits at some place to the right of O but at some place to the left of N. How many people sit to the right of R?",
+   "hi": "सात व्यक्ति, L, M, N, O, P, Q और R उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। L के बाईं ओर केवल दो व्यक्ति बैठे हैं। L और P के बीच केवल तीन व्यक्ति बैठे हैं। M, L के दाईं ओर दूसरे स्थान पर बैठा है। M और Q के बीच केवल दो व्यक्ति बैठे हैं। R, O के दाईं ओर किसी स्थान पर लेकिन N के बाईं ओर किसी स्थान पर बैठा है। R के दाईं ओर कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "One",
+    "Two",
+    "Three"
+   ],
+   "hi": [
+    "चार",
+    "एक",
+    "दो",
+    "तीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 7645238, what will be difference between the highest and second lowest digits in the number thus formed?",
+   "hi": "यदि संख्या 7645238 के प्रत्येक विषम अंक में 1 जोड़ा जाता है तथा प्रत्येक सम अंक में से 2 घटाया जाता है, तो इस प्रकार बनी संख्या में सबसे बड़े अंक और दूसरे सबसे छोटे अंक के बीच कितना अंतर होगा?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "6",
+    "8",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "6",
+    "8",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '6' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '6' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 254 236 287 896 814 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) (NOTE: All operations to be done from left to right.) What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई तीन-अंकीय पांच संख्याओं पर आधारित है। (बाएं) 254 236 287 896 814 (दाएं) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) (नोट: सभी संक्रियाएं बाएं से दाएं की जानी हैं।) यदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक मे जोड़ा जाए तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "7",
+    "9",
+    "8"
+   ],
+   "hi": [
+    "5",
+    "7",
+    "9",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '9' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Julian starts from Point A and drives 23 km towards east. He then takes a left turn, drives 18 km, turns left and drives 29 km. He then takes a left turn and drives 28 km. He takes a final left turn, drives 6 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "मिस्टर जूलियन बिंदु A से ड्राइव करना आरंभ करता है और पूर्व की ओर 23 km ड्राइव करता है। फिर वह बाएं मुड़ता है, और 18 km ड्राइव करता है, और फिर वह बाएं मुड़ता है और 29 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 28 km ड्राइव करता है। वह अंतिम बार बाएं मुड़ता है, और 6 km ड्राइव करके बिंदु P पर रुक जाता है। बिंदु A पर फिर से पहुँचने के लिए उसे कितनी दूरी (न्यूनतम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "10 km to the west",
+    "10 km to the east",
+    "10 km to the south",
+    "10 km to the north"
+   ],
+   "hi": [
+    "10 km पश्चिम की ओर",
+    "10 km पूर्व की ओर",
+    "10 km दक्षिण की ओर",
+    "10 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '10 km to the north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '10 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Arjun starts from Point A and drives 8 km towards the south. He then takes a left turn, drives 7 km, turns left and drives 3 km. He then takes a left turn and drives 15 km. He takes a final right turn, drives 5 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified.)",
+   "hi": "अर्जुन बिंदु A से ड्राइव करना शुरू करता है और दक्षिण की ओर 8 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 7 km ड्राइव करता है तथा फिर बाएं मुड़ता है और 3 km ड्राइव करता है। वह पुनः बाएं मुड़ता है और 15 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 5 km ड्राइव करता है और बिंदु P पर रुकता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "7 km towards the north",
+    "8 km towards the west",
+    "9 km towards the south",
+    "8 km towards the east"
+   ],
+   "hi": [
+    "7 km उत्तर की ओर",
+    "8 km पश्चिम की ओर",
+    "9 km दक्षिण की ओर",
+    "8 km पूर्व की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '8 km towards the east' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '8 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, L, M, N, O, P, Q and R, are sitting in a straight line facing north. P is sitting to the immediate right of M and immediate left of L. Q is sitting to the immediate right of O and immediate left of R. R is sitting at one of the ends of the line. N is sitting to the immediate left of O. L is sitting to the immediate left of N. Who is sitting between P and N?",
+   "hi": "सात व्यक्ति, L, M, N, O, P, Q और R, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। P, M के ठीक दाएं पड़ोस में और L के ठीक बाएं पड़ोस में बैठा है। Q, O के ठीक दाएं पड़ोस में और R के ठीक बाएं पड़ोस मे बैठा है। R पंक्ति के किसी एक छोर पर बैठा है। N, O के ठीक बाएं पड़ोस में बैठा है। L, N के ठीक बाएं पड़ोस में बैठा है। P और N के बीच कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "O",
+    "L",
+    "M",
+    "Q"
+   ],
+   "hi": [
+    "O",
+    "L",
+    "M",
+    "Q"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'L' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'L' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Binod starts from Point A and drives 13 km towards south. He then takes a left turn, drives 19 km, turns left and drives 22 km. He then takes a left turn and drives 24 km. He takes a final left turn, drives 9 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90- degree turns only unless specified.)",
+   "hi": "बिनोद बिंदु A से ड्राइव करना शुरू करता है और दक्षिण की ओर 13 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 19 km ड्राइव करता है, बाएं मुड़ता है और 22 km ड्राइव करता है। वह फिर से बाएं मुड़ता है और 24 km ड्राइव करता है। अंत में वह बाएं मुड़ता है और 9 km ड्राइव करके बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "6 km to the west",
+    "5 km to the east",
+    "3 km to the east",
+    "4 km to the west"
+   ],
+   "hi": [
+    "6 km पश्चिम की ओर",
+    "5 km पूर्व की ओर",
+    "3 km पूर्व की ओर",
+    "4 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '5 km to the east' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '5 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. F starts from Point A and drives 1 km towards the west. He then takes a left turn, drives 6 km, turns left and drives 3 km. He then takes a left turn and drives 9 km. He takes a final left turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मि. F, बिंदु A से ड्राइव करना शुरू करते हैं और पश्चिम की ओर 1 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं और 6 km ड्राइव करते हैं, फिर वह बाएं मुड़ते हैं और 3 km ड्राइव करते हैं। वह फिर से बाएं मुड़ते हैं और 9 km ड्राइव करते हैं। वह अंतिम बार बाएं मुड़ते हैं, 2 km ड्राइव करते हैं और बिंदु P पर रुक जाते हैं। बिंदु A पर पुनः पहुँचने के लिए उन्हें कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km towards the south",
+    "3 km towards the west",
+    "4 km towards the east",
+    "3 km towards the north"
+   ],
+   "hi": [
+    "3 km दक्षिण की ओर",
+    "3 km पश्चिम की ओर",
+    "4 km पूर्व की ओर",
+    "3 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '3 km towards the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '3 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 265 876 219 457 356 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the second digit of the second highest number is multiplied with the third digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 265 876 219 457 356 (दाएं) (उदाहरण- 697 – पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएँ बाएं से दाएं की जानी चाहिए। यदि दूसरी सबसे बड़ी संख्या के दूसरे अंक को सबसे छोटी संख्या के तीसरे अंक से गुणा किया जाए, तो क्या परिणाम प्राप्त होगा?"
+  },
+  "options": {
+   "en": [
+    "47",
+    "45",
+    "49",
+    "43"
+   ],
+   "hi": [
+    "47",
+    "45",
+    "49",
+    "43"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '45' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '45' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven friends C, D, E, P, Q, R and S are sitting in a straight line facing north. Only two people sits to the left of R. Only three people sit between D and R. Only two people sit between R and S. E sits third to the left of P. C sits to the immediate right of P. How many people sit between Q and S?",
+   "hi": "सात मित्र C, D, E, P, Q, R और S, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। R के बाएं केवल दो व्यक्ति बैठे हैं। D और R के बीच केवल तीन व्यक्ति बैठे हैं। R और S के बीच केवल दो व्यक्ति बैठे हैं। E, P के बाएं तीसरे स्थान पर बैठा है। C, P के ठीक दाएं पड़ोस में बैठा है। Q और S के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "None",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक भी नहीं",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, P, Q. R, S, T, U and V, are sitting in a straight line facing north. Only two people are sitting to the right of S. P is sitting to the immediate left of S. V is sitting to the immediate left of Q and immediate right of U. Q is sitting to the immediate left of P. T is not the immediate neighbour of S. Who is sitting to the immediate right of S?",
+   "hi": "सात व्यक्ति, P, Q, R, S, T, U और V, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। S के दाईं ओर केवल दो व्यक्ति बैठे हैं। P, S के ठीक बाईं ओर पड़ोस में बैठा है। V, Q के ठीक बाईं ओर पड़ोस में और U के ठीक दाईं ओर पड़ोस में बैठा है। Q, P के ठीक बाईं ओर पड़ोस में बैठा है। T, S का निकटतम पड़ोसी नहीं है। S के ठीक दाईं ओर पड़ोस में कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "U",
+    "Q",
+    "R",
+    "P"
+   ],
+   "hi": [
+    "U",
+    "Q",
+    "R",
+    "P"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'R' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'R' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Pritam starts from Point A and drives 14 km towards South. He then takes a right turn, drives 12 km, turns right and drives 6 km. He then takes a right turn and drives 6 km. He takes a final left turn, drives 8 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90- degree turns only unless specified.)",
+   "hi": "प्रीतम बिंदु A से ड्राइव करना शुरू करता है और दक्षिण की ओर 14 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 12 km ड्राइव करता है तथा दाएं मुड़ता है और 6 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 6 km ड्राइव करता है। वह अंत में बाएं मुड़ता है, 8 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "6 km towards South",
+    "8 km towards West",
+    "6 km towards East",
+    "8 km towards North"
+   ],
+   "hi": [
+    "6 km दक्षिण की ओर",
+    "8 km पश्चिम की ओर",
+    "6 km पूर्व की ओर",
+    "8 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '6 km towards East' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '6 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some sheep are crows. All crows are frogs. Some crows are bats. Conclusions: I. Some sheep may or may not be bats. II. At least some blankets are frogs.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही यह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, निर्णय लीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ भेड़ें कौवे हैं। सभी कौवे मेंढक हैं। कुछ कौवे चमगादड़ हैं। निष्कर्ष: I. कुछ भेड़ें चमगादड़ हो भी सकती हैं और नहीं भी। II. कम से कम कुछ कंबल मेंढक हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows",
+    "Both conclusions I and II follow",
+    "Neither conclusion I nor II follows",
+    "Only conclusion II follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "निष्कर्ष I और II दोनों अनुसरण करते है",
+    "न तो निष्कर्ष I और न ही निष्कर्ष II अनुसरण करता है",
+    "केवल निष्कर्ष II अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Both conclusions I and II follow' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'निष्कर्ष I और II दोनों अनुसरण करते है' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Prakhar starts from Point A and drives 9 km towards the east. He then takes a right turn, drives 10 km, turns right and drives 12 km. He then takes a right turn and drives 11 km. He takes a final right turn, drives 3 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "प्रखर बिंदु A से ड्राइव करना शुरू करता है और पूर्व की ओर 9 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 10 km ड्राइव करता है, फिर से दाएं मुड़ता है और 12 km ड्राइव करता है। वह फिर से दाएं मुड़ता है और 11 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 3 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर पुनः पहुंचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "1 km to the north",
+    "1 km to the south",
+    "2 km to the north",
+    "2 km to the south"
+   ],
+   "hi": [
+    "1 km उत्तर की ओर",
+    "1 km दक्षिण की ओर",
+    "2 km उत्तर की ओर",
+    "2 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '1 km to the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '1 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "In a row of people all facing North, Yash is 5^th from the right end. Mahesh is 6^th from the right end. Mahesh is exactly between Yash and Kushal. If Kushal is 9^th from the left end of the line, how many people are there in the row?",
+   "hi": "उत्तर दिशा की ओर अभिमुख होकर बैठे व्यक्तियों की एक पंक्ति में, यश दाएं छोर से 5वें स्थान पर है। महेश दाएं छोर से 6वें स्थान पर है। यश और कुशाल के ठीक बीच में महेश है। यदि कुशाल पंक्ति के बाएं छोर से 9वें स्थान पर है, तो पंक्ति में कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "14",
+    "13",
+    "12"
+   ],
+   "hi": [
+    "15",
+    "14",
+    "13",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '15' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '15' सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Devendra starts from Point Y and drives 21 km towards south. He then takes a left turn, drives 18 km, turns right and drives 61 km. He then takes a left turn and drives 33 km. He takes a left turn, drives 43 km. He then turns right, drives 25 km, turns left and drives 39 km to stop at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "देवेंद्र बिंदु Y से ड्राइव करना शुरू करते हुए दक्षिण की ओर 21 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 18 km ड्राइव करता है फिर दाएं मुड़ता है और 61 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 33 km ड्राइव करता है। वह बाएं मुड़ता है और 43 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 25 km ड्राइव करता है फिर बाएं मुड़ता है और 39 km ड्राइव करके बिंदु Z पर रुक जाता है। बिंदु Y पर वापस पहुंचने के लिए उसे कितनी दूर (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "87 km towards east",
+    "76 km towards west",
+    "71 km towards south",
+    "68 km towards east"
+   ],
+   "hi": [
+    "पूर्व की ओर 87 km",
+    "पश्चिम की ओर 76 km",
+    "दक्षिण की ओर 71 km",
+    "पूर्व की ओर 68 km"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '76 km towards west' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'पश्चिम की ओर 76 km' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 546 588 931 173 541 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the third digit of the highest number is added to the third digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पाँच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 546 588 931 173 541 (दाएं) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएं बाएं से दाएं की जानी हैं। यदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के तीसरे अंक में जोड़ा जाए, तो प्राप्त मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14",
+    "16",
+    "12",
+    "4"
+   ],
+   "hi": [
+    "14",
+    "16",
+    "12",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '4' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. S starts from Point A and drives 1 km towards the east. He then takes a left turn, drives 2 km, turns right and drives 9 km. He then takes a right turn and drives 3 km, turns right drives 11 km. He takes a final right turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मि. S, बिंदु A से ड्राइव करना शुरू करते हैं और पूर्व की ओर 1 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं और 2 km ड्राइव करते हैं, फिर वह दाएं मुड़ते हैं और 9 km ड्राइव करते हैं। फिर वह दाएं मुड़ते हैं और 3 km ड्राइव करते हैं, फिर दाएं मुड़ते हैं और 11 km ड्राइव करते हैं। वह अंत में दाएं मुड़ते हैं, 1 km ड्राइव करते हैं और बिंदु P पर रुक जाते हैं। बिंदु A पर पुनः पहुंचने के लिए उन्हें कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km towards the west",
+    "2 km towards the north",
+    "3 km towards the south",
+    "1 km towards the east"
+   ],
+   "hi": [
+    "3 km पश्चिमकी ओर",
+    "2 km उत्तर की ओर",
+    "3 km दक्षिणकी ओर",
+    "1 km पूर्वकी ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '1 km towards the east' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '1 km पूर्वकी ओर' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, A, B, C, D, E, F and G are sitting in a row, facing north. Only three people sit between C and F. A sits to the immediate left of F. No one sits to the right of E. Only two people sit between E and A. B sits to the immediate right of G. How many people sit between F and G?",
+   "hi": "सात व्यक्ति, A, B, C, D, E, F और G उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। C और F के बीच केवल तीन व्यक्ति बैठे हैं। A, F के ठीक बाईं ओर पड़ोस में बैठा है। E के दाईं ओर कोई नहीं बैठा है। E और A के बीच केवल दो व्यक्ति बैठे हैं। B, G के ठीक दाईं ओर पड़ोस में बैठा है। F और G के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2' सही है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Guru starts from Point A and drives 32 km towards the east. He then takes a right turn, drives 34 km, turns right and drives 35 km. He then takes a right turn and drives 36 km. He takes a final right turn, drives 3 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "गुरु बिंदु A से ड्राइव करना शुरू करते हुए पूर्व की ओर 32 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 34 km ड्राइव करता है फिर दाएं मुड़ता है और 35 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 36 km ड्राइव करता है। वह अंतिम बार दाएं मुड़ता है, 3 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km to the south",
+    "2 km to the north",
+    "2 km to the south",
+    "4 km to the north"
+   ],
+   "hi": [
+    "3 km दक्षिण की ओर",
+    "2 km उत्तर की ओर",
+    "2 km दक्षिण की ओर",
+    "4 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km to the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven friends C, D, E, P, Q, R and S are sitting in a straight line facing north. No one sits to the right of D. Only two people sits between Q and E. E sits immediately to the left of D. R sits third to the left of C. P sits to the immediate left of E. How many people sit between S and E?",
+   "hi": "सात मित्र C, D, E, P, Q, R और S, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति बैठे हैं। D के दाएं कोई नहीं बैठा है। Q और E के बीच केवल दो व्यक्ति बैठे हैं। E, D के ठीक बाएं पड़ोस में बैठा है। R, C के बाएं तीसरे स्थान पर बैठा है। P, E के ठीक बाएं पड़ोस में बैठा है। S और E के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक भी नहीं",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Darpan starts from Point P and drives 8 km towards west. Then she takes a right turn, drives 10 km. She turns right again and drives 12 km. She then takes a right turn and drives 16 km. She then takes a final right turn and drives 4 km and stops at Point Q. How far (shortest distance) and towards which direction should she drive in order to reach Point P again? (All the turns are 90-degree turns only unless specified.)",
+   "hi": "दर्पण बिंदु P से ड्राइव करना शुरू करती है और पश्चिम की ओर 8 km ड्राइव करती है। फिर वह दाएं मुड़ती है और 10 km ड्राइव करती है। वह फिर से दाएं मुड़ती है और 12 km ड्राइव करती है। वह फिर से दाएं मुड़ती है और 16 km ड्राइव करती है। अंत में वह फिर से दाएं मुड़ती है और 4 km ड्राइव करने के बाद बिंदु Q पर रुक जाती है। बिंदु P पर वापस जाने के लिए उसे कितनी दूरी (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "6 km towards east",
+    "6 km towards north",
+    "6 km towards west",
+    "4 km towards west"
+   ],
+   "hi": [
+    "6 km पूर्व की ओर",
+    "6 km उत्तर की ओर",
+    "6 km पश्चिम की ओर",
+    "4 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '6 km towards north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '6 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, A, B, C, D, E, F and G, are sitting in a straight line facing north. Only two people are sitting to the left of F. A is sitting to the immediate right of F. E is sitting second to the right of A. B is sitting to the immediate right of E. C is sitting at the left end of the line. G is not an immediate neighbour of F. Who is sitting between C and F?",
+   "hi": "सात व्यक्ति, A, B, C, D, E, F और G, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। F के बाईं ओर केवल दो व्यक्ति बैठे हैं। A, F के ठीक दाईं ओर पड़ोस में बैठा है। E, A के दाईं ओर दूसरे स्थान पर बैठा है। B, E के ठीक दाईं ओर पड़ोस में बैठा है। C पंक्ति के बाएं छोर पर बैठा है। G, F का निकटतम पड़ोसी नहीं है। C और F के बीच कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "E",
+    "A",
+    "D",
+    "B"
+   ],
+   "hi": [
+    "E",
+    "A",
+    "D",
+    "B"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'D' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'D' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Abhisht starts from Point A and drives 5 km towards north. He then takes a right turn, drives 6 km, turns right and drives 10 km. He then takes a right turn and drives 11 km. He takes a final right turn, drives 5 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "अभिष्ट बिंदु A से ड्राइव करना शुरू करके उत्तर की ओर 5 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 6 km ड्राइव करता है तथा दाएं मुड़ता है और 10 km ड्राइव करता है। वह पुनः दाएं मुड़ता है और 11 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 5 km ड्राइव करता है और बिंदु P पर रुकता है। बिंदु A पर पुनः पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक कि निर्दिष्ट न किया जाए, सभी मोड केवल 90 डिग्री के मोड़ हैं )"
+  },
+  "options": {
+   "en": [
+    "5 km to the east",
+    "5 km to the west",
+    "6 km to the east",
+    "​6 km to the west"
+   ],
+   "hi": [
+    "5 km पूर्व की ओर",
+    "5 km पश्चिम की ओर",
+    "6 km पूर्व की ओर",
+    "6 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '5 km to the east' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '5 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Tqr starts from Point A and drives 23 km towards North. He then takes a right turn, drives 7 km, turns right and drives 9 km. He then takes a left turn, drives 13 km, turns right and drives 22 km. He then takes a right turn and drives 24 km. He takes a final right turn, drives 8 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degree turns only unless specified.)",
+   "hi": "मिस्टर Tqr, बिंदु A से ड्राइव करना आरंभ करते हैं और उत्तर की ओर 23 km ड्राइव करते हैं। फिर वह दाएं मुड़ते हैं, और 7 km ड्राइव करते हैं, फिर वह दाएं मुड़ते हैं और 9 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं, और 13 km ड्राइव करते हैं, वह फिर दाएं मुड़ते हैं और 22 km ड्राइव करते हैं। फिर वह दाएं मुड़ते हैं और 24 km ड्राइव करते हैं। वह अंतिम बार दाएं मुड़ते हैं, और 8 km ड्राइव करके बिंदु P पर रुक जाते हैं। बिंदु A पर दोबारा पहुंचने के लिए उन्हें कितनी दूरी (न्यूनतम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड हैं।)"
+  },
+  "options": {
+   "en": [
+    "8 km to the South",
+    "8 km to the North",
+    "4 km to the East",
+    "4 km to the West"
+   ],
+   "hi": [
+    "8 km दक्षिण की ओर",
+    "8 km उत्तर की ओर",
+    "4 km पूर्व की ओर",
+    "4 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '4 km to the East' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '4 km पूर्व की ओर' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 56183472, what will be difference between the highest and lowest digits in the number thus formed?",
+   "hi": "यदि संख्या 56183472 के प्रत्येक विषम अंक में 1 जोड़ा जाता है और प्रत्येक सम अंक में से 2 घटाया जाता है, तो इस प्रकार बनी संख्या में सबसे बड़े और सबसे छोटे अंकों के बीच का अंतर कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "7",
+    "6"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "7",
+    "6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '8' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, A, B, C, D, E, F and G, are sitting in a row, facing north. D sits third from the left end of the row. Only two people sit to the right of B. A is the immediate neighbour of G and B. F sits to the immediate right of E. How many people sit to the right of C?",
+   "hi": "सात व्यक्ति, A, B, C, D, E, F और G, उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। D पंक्ति के बाएं छोर से तीसरे स्थान पर बैठा है। B के दाएं केवल दो व्यक्ति बैठे हैं। G और B का निकटतम पड़ोसी A है। F, E के ठीक दाएं पड़ोस में बैठा है। C के दाएं कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Four",
+    "Five",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "चार",
+    "पाँच",
+    "दो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Ayush starts from Point A and drives 8 km towards the west. He then takes a right turn, drives 7 km, turns right and drives 12 km. He then takes a right turn and drives 9 km. He takes a final right turn, drives 4 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "आयुष बिंदु A से ड्राइव करना प्रारंभ करता है और पश्चिम की ओर 8 किमी km ड्राइव करता है। फिर वह दाएं मुड़ता है और 7 km ड्राइव करता है, वह फिर दाएं मुड़ता है और 12 km ड्राइव करता है। फिर से वह दाएं मुड़ता है और 9 km ड्राइव करता है। वह अंतिम बार दाएं मुड़ता है, 4 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर पुनः पहुंचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "2 km to the south",
+    "2 km to the north",
+    "3 km to the north",
+    "​3 km to the south"
+   ],
+   "hi": [
+    "2 km दक्षिण की ओर",
+    "2 km उत्तर की ओर",
+    "3 km उत्तर की ओर",
+    "3 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km to the north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Alex starts from Point A and drives 9 km towards East. He then takes a left turn, drives 5 km, turns left and drives 11 km. He then takes a left turn and drives 7 km. He takes a final left turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degree turns only unless specified.)",
+   "hi": "एलेक्स बिंदु A से ड्राइव करना शुरू करते हुए और पूर्व की ओर 9 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 5 km ड्राइव करता है फिर बाएं मुड़ता है और 11 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 7 km ड्राइव करता है। वह अंतिम बार बाएं मुड़ता है, 2 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "3 km to the North",
+    "3 km to the South",
+    "2 km to the North",
+    "2 km to the South"
+   ],
+   "hi": [
+    "3 km उत्तर की ओर",
+    "3 km दक्षिण की ओर",
+    "2 km उत्तर की ओर",
+    "2 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km to the North' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven students, Q, R, S, T, W, X and Y, are sitting in a straight line facing north. Only two people sit to the right of W. Only two people sit between W and X. Only two people sit between Y and R. R sits to the immediate left of W. S sits to the immediate right of Q. How many people sit between S and T?",
+   "hi": "सात विद्यार्थी्थी, Q, R, S, T, W, X और Y, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। W के दाईं ओर केवल दो व्यक्ति बैठे हैं। W और X के बीच केवल दो व्यक्ति बैठे हैं। Y और R के बीच केवल दो व्यक्ति बैठे हैं। R, W के ठीक बाईं ओर पड़ोस में बैठा है। S, Q के ठीक दाईं ओर पड़ोस में बैठा है। S और T के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Three",
+    "Two",
+    "Four"
+   ],
+   "hi": [
+    "एक",
+    "तीन",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Deepak starts from Point Y and drives 73 km towards east. He then takes a right turn, drives 37 km, turns right and drives 29 km. He then takes a right turn and drives 61 km. He takes a left turn, drives 44 km. He then turns right, drives 22 km and stops at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "दीपक बिंदु Y से ड्राइव करना शुरू करते हुए पूर्व की ओर 73 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 37 km ड्राइव करता है फिर दाएं मुड़ता है और 29 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 61 km ड्राइव करता है। वह बाएं मुड़ता है और 44 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 22 km ड्राइव करके बिंदु Z पर रुक जाता है। बिंदु Y पर वापस पहुंचने के लिए उसे कितनी दूर (सबसे छोटी दूरी) और किस दिशा मे ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90- डिग्री मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "42 km towards north",
+    "35 km towards west",
+    "51 km towards south",
+    "46 km towards south"
+   ],
+   "hi": [
+    "42 km उत्तर की ओर",
+    "35 km पश्चिम की ओर",
+    "51 km दक्षिण की ओर",
+    "46 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '46 km towards south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '46 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Raj starts from Point A and drives 15 km towards the west. He then takes a right turn, drives 6 km, turns right and drives 5 km. He then takes a left turn and drives 4 km. He takes a final right turn, drives 10 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified.)",
+   "hi": "राज बिंदु A से ड्राइव करना शुरू करता है और पश्चिम की ओर 15 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 6 km ड्राइव करता है तथा दाएं मुड़ता है और 5 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 4 km ड्राइव करता है। वह अंत में दाएं मुड़ता है, 10 km ड्राइव करता है और बिंदु P पर रुकता है। बिंदु A पर वापस पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना होगा? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "15 km towards the east",
+    "15 km towards the west",
+    "10 km towards the south",
+    "12 km towards the north"
+   ],
+   "hi": [
+    "15 km पूर्व की ओर",
+    "15 km पश्चिम की ओर",
+    "10 km दक्षिण की ओर",
+    "12 km उत्तर की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '10 km towards the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '10 km दक्षिण की ओर' सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Manoj starts from Point A and drives 11 km towards the east. He then takes a left turn, drives 9 km, turns left and drives 12 km. He then takes a left turn and drives 15 km. He takes a final left turn, drives 1 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90° turns only unless specified.)",
+   "hi": "मनोज बिंदु A से ड्राइव करना शुरू करता है और 11 km पूर्व की ओर ड्राइव करता है। फिर वह बाएं मुड़ता है और 9 km ड्राइव करता है, फिर से बाएं मुड़ता है और 12 km ड्राइव करता है। फिर से वह बाएं मुड़ता है और 15 km ड्राइव करता है। वह अंतिम बार बाएं मुड़ता है, 1 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर पुनः पहुँचने के लिए उसे कितनी दूरी (सबसे छोटी दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "5 km to the north",
+    "6 km to the north",
+    "6 km to the south",
+    "5 km to the south"
+   ],
+   "hi": [
+    "5 km उत्तर की ओर",
+    "6 km उत्तर की ओर",
+    "6 km दक्षिण की ओर",
+    "5 km दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '6 km to the north' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '6 km उत्तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 276 468 583 314 529 (Right) (Example- 697 – First digit = 6, second digit = 9, and third digit = 7) (Note: All operations to be done from left to right.) What will be the resultant if the second digit of the highest number is added to the first digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पाँच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 276 468 583 314 529 (दाएं) (उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9, और तीसरा अंक = 7) (नोट: सभी संक्रिया बाएं से दाएं किए जाने हैं।) यदि सबसे बड़ी संख्या के दूसरे अंक को सबसे छोटी संख्या के पहले अंक मे जोड़ा जाए तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "11",
+    "15",
+    "12"
+   ],
+   "hi": [
+    "10",
+    "11",
+    "15",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '10' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '10' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 7735821, what will be difference between the highest and lowest digits in the new number thus formed?",
+   "hi": "यदि संख्या 7735821 के प्रत्येक विषम अंक में 1 जोड़ा जाता है तथा प्रत्येक सम अंक में से 2 घटाया जाता है, तो इस प्रकार बनी नई संख्या में सबसे बड़े अंक और सबसे छोटे अंक के बीच अंतर कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "7",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "7",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '8' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '8' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Six people, A, B, C, D, E and F are sitting in a row, facing north. F sits to the immediate left of B. C sits third to the left of B. D is an immediate neighbour of B. E sits to the immediate right of C. D sits to the immediate left of A. Who sits at the extreme right end of the line?",
+   "hi": "छह व्यक्ति, A, B, C, D, E और F उत्तर की ओर अभिमुख होकर एक पंक्ति में बैठे हैं। F, B के ठीक बाएं पड़ोस में बैठा है। C, B के बाएं तीसरे स्थान पर बैठा है। D, B का निकटतम पड़ोसी है। E, C के ठीक दाएं पड़ोस में बैठा है। D, A के ठीक बाएं पड़ोस में बैठा है। पंक्ति के दाएं छोर पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "A",
+    "D",
+    "E",
+    "B"
+   ],
+   "hi": [
+    "A",
+    "D",
+    "E",
+    "B"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'A' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'A' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "This question is based on the five, three-digit numbers given below. (Left) 567 248 351 946 846 (Right) (Example- 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE - All operations to be done from left to right. What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
+   "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है। (बाएं) 567 248 351 946 846 (दाएं) (उदाहरण- 697 – पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7) नोट - सभी संक्रियाएँ बाएं से दाएं की जानी चाहिए। यदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक मे जोड़ा जाए, तो परिणाम क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "7",
+    "8",
+    "9"
+   ],
+   "hi": [
+    "10",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '10' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '10' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven people, K, L, M, N, O, P, and Q are sitting in a straight line, facing north. Only three people sit between L and O. Only two people sit to the right of O. K sits second to the right of P. K is not an immediate neighbour of Q. O sits to the immediate left of M. Who sits at the extreme left end of the line?",
+   "hi": "सात व्यक्ति, K, L, M, N, O, P, और Q उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। L और O के बीच में केवल तीन व्यक्ति बैठे हैं। O के दाईं ओर केवल दो व्यक्ति बैठे हैं। P के दाईं ओर दूसरे स्थान पर K बैठा है। Q का निकटतम पड़ोसी K नहीं है। M के ठीक बाईं ओर पड़ोस मे O बैठा है। पंक्ति के बाएं छोर पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "M",
+    "P",
+    "L",
+    "N"
+   ],
+   "hi": [
+    "M",
+    "P",
+    "L",
+    "N"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'L' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'L' सही है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 3178546, what will be difference between the highest and lowest digits in the number thus formed?",
+   "hi": "यदि संख्या 3178546 के प्रत्येक विषम अंक में 1 जोड़ा जाए तथा प्रत्येक सम अंक में से 2 घटाया जाए, तो इस प्रकार बनी नई संख्या में सबसे बड़े अंक तथा सबसे छोटे अंक का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7",
+    "5",
+    "8",
+    "6"
+   ],
+   "hi": [
+    "7",
+    "5",
+    "8",
+    "6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '6' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '6' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Ram starts from Point A and drives 12 km towards the south. He then takes a right turn, drives 13 km, turns right and drives 14 km. He then takes a right turn and drives 15 km. He takes a final right turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degree turns only unless specified.)",
+   "hi": "राम बिंदु A से शुरू करता है और दक्षिण की ओर 12 km ड्राइव करता है। फिर वह दाएं मुड़ता है, 13 km ड्राइव करता है, दाएं मुड़ता है और 14 km ड्राइव करता है। वह फिर से दाएं मुड़ता है और 15 km ड्राइव करता है। अंत में वह दाएं मुड़ता है, 2 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर फिर से पहुंचने के लिए उसे कितनी दूरी (सबसे कम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "4 km to the east",
+    "3 km to the east",
+    "2 km to the west",
+    "1 km to the west"
+   ],
+   "hi": [
+    "4 km पूर्व की ओर",
+    "3 km पूर्व की ओर",
+    "2 km पश्चिम की ओर",
+    "1 km पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '2 km to the west' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '2 km पश्चिम की ओर' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Seven students, Q, R, S, T, W, X and Y, are sitting in a straight line facing north. Only R sits to the left of Q. Only four people sit between R and X. Only W sits between S and T, and S is not an immediate neighbour of X. How many people sit between Y and S?",
+   "hi": "सात विद्यार्थी्थी, Q, R, S, T, W, X और Y, उत्तर की ओर अभिमुख होकर एक सीधी पंक्ति में बैठे हैं। Q के बाईं ओर केवल R बैठा है। R और X के बीच केवल चार विद्यार्थी्थी बैठे हैं। S और T के बीच केवल W बैठा है, तथा S, X का निकटतम पड़ोसी नहीं है। Y और S के बीच कितने विद्यार्थी्थी बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Mr. Tigiri starts from Point A and drives 16 km towards west. He then takes a left turn, drives 17 km, turns right and drives 18 km. He then takes a right turn and drives 28 km. He takes a final right turn, drives 34 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "मिस्टर टिगिरी, बिंदु A से ड्राइव करना आरंभ करते हैं और पश्चिम की ओर 16 km ड्राइव करते हैं। फिर वह बाएं मुड़ते हैं, और 17 km ड्राइव करते हैं, फिर वह दाएं मुड़ते हैं और 18 km ड्राइव करते हैं। फिर वह दाएं मुड़ते है और 28 km ड्राइव करते हैं। वह अंतिम बार दाएं मुड़ते हैं, और 34 km ड्राइव करके बिंदु P पर रुक जाते हैं। बिंदु A पर दोबारा पहुंचने के लिए उन्हें कितनी दूरी (न्यूनतम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "11 km to the south",
+    "11 km to the north",
+    "9 km to the west",
+    "9 km to the east"
+   ],
+   "hi": [
+    "11 km दक्षिण की ओर",
+    "11 km उत्तर की ओर",
+    "9 km पश्चिम की ओर",
+    "9 km पूर्व की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track movements on east-west and north-south axes.",
+   "keyConcept": "Direction Sense",
+   "en": "Track movements on east-west and north-south axes. Hence, '11 km to the south' is correct.",
+   "hi": "मुख्य अवधारणा: Direction Sense। अतः '11 km दक्षिण की ओर' सही है।"
+  }
+ }
+]

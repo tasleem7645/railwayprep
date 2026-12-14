@@ -1,0 +1,1226 @@
+[
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All shirts are jeans. All jeans are ties. No tie is a watch. Conclusions: I: All shirts are ties. II: No jeans is a watch.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है, भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों। आपको यह तय करना है कि कौन-सा/कौन-से निष्कर्ष दिए गए कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी शर्टें, जींस हैं। सभी जींस, टाई हैं। कोई भी टाई, घड़ीी नहीं है। निष्कर्ष: I: सभी शर्टें, टाई हैं। II: कोई भी जींस, घड़ीी नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion I nor II follows.",
+    "Only conclusion II follows.",
+    "Only conclusion I follows.",
+    "Both conclusions I and II follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
+    "केवल निष्कर्ष II अनुसरण करता है।",
+    "केवल निष्कर्ष I अनुसरण करता है।",
+    "निष्कर्ष I और II दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions I and II follow.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष I और II दोनोंं अनुसरण करते हैं।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All waffles are corianders. All foams are corianders. Conclusions: (I): Some waffles are foams. (II): Some corianders are foams.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करते हैं। कथन: सभी वफ़ल, धनिया हैं। सभी फोम, धनिया हैं। निष्कर्ष: (I): कुछ वफ़ल, फोम हैं। (II): कुछ धनिया, फोम हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II), दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some pears are candles. All foams are candles. Conclusions: (I): Some pears are foams. (II): All candles are foams.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करते हैं। कथन: कुछ नाशपाती, मोमबत्ती हैं। सभी फोम, मोमबत्ती हैं। निष्कर्ष: (I): कुछ नाशपाती, फोम हैं। (II): सभी मोमबत्ती, फोम हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II), दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All hens are mangoes. All hens are shrimps. All ducks are shrimps. Conclusions: (I): All ducks are mangoes. (II): Some shrimps are mangoes.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करते हैं। कथन: सभी मुर्गी, आम हैं। सभी मुर्गी, झींगा हैं। सभी बत्तख, झींगा हैं। निष्कर्ष: (I): सभी बत्तख, आम हैं। (II): कुछ झींगा, आम हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All walnuts are keys. No walnut is a sun. All suns are apples. Conclusions: (I): No apple is a key. (II): Some apples are walnuts.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करते हैं। कथन: सभी अखरोट, चाबी हैं। कोई अखरोट, सूरज नहीं है। सभी सूरज, सेब हैं। निष्कर्ष: (I): कोई सेब, चाबी नहीं है। (II): कुछ सेब, अखरोट हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some phones are tablets. Some tablets are scanners. All scanners are cameras. Conclusions: (I) Some cameras are tablets. (II) All cameras are phones.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ फ़ोोन, टैबलेट हैं। कुछ टैबलेट, स्कैनर हैं। सभी स्कैनर, कैमरे हैं। निष्कर्ष: (I) कुछ कैमरे, टैबलेट हैं। (II) सभी कैमरे, फ़ोोन हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All goats are trees. Some trees are cloves. Some cloves are peanuts. Conclusions: (I): Some peanuts are goats. (II): Some cloves are goats.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़ें। यह मानते हुए कि कथनोंं म दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: सभी बकरी, पेड़ हैं। कुछ पेड़, लौंग हैं। कुछ लौंग, मूंगफली हैं। निष्कर्ष: (I): कुछ मूंगफली, बकरी हैं। (II): कुछ लौंग, बकरी हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All lifts are doors. All doors are cars. No car is a window. Conclusions: (I) : No lift is a window. (II) : Some cars are lifts.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी लिफ्ट, दरवाजे हैं। सभी दरवाजे, कार हैं। कोई कार, खिड़की नहीं है। निष्कर्ष: (I) : कोई लिफ्ट, खिड़की नहीं है। (II) : कुछ कार, लिफ्ट हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some bugs are ants. Some ants are snakes. Conclusions: (I) : Some bugs are snakes. (II) : All snakes are ants.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ खटमल, चींटियां हैं। कुछ चींटियां, सांप हैं। निष्कर्ष: (I) : कुछ खटमल, सांप हैं। (II) : सभी सांप, चींटियां हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All bulbs are grapes. All grapes are lights. Conclusions: (I) : Some lights are grapes. (II) : All bulbs are lights.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी बल्ब, अंगूर हैं। सभी अंगूर, लाइटें हैं। निष्कर्ष: (I) : कुछ लाइटें, अंगूर हैं। (II) : सभी बल्ब, लाइटें हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All stones are buns. All stones are papers. All papers are marbles. Conclusions: (I) : All stones are marbles. (II) : Some papers are buns.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी पत्थर, बन हैं। सभी पत्थर, कागज हैं। सभी कागज, माबल हैं। निष्कर्ष: (I) : सभी पत्थर, माबल हैं। (II) : कुछ कागज, बन हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All soaps are creams. All creams are dispensers. Some dispensers are lotions. Conclusions: (I): Some soaps are lotions. (II): Some creams are lotions.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करते हैं। कथन: सभी साबुन, क्रीम हैं। सभी क्रीम, डिस्पेंसर हैं। कुछ डिस्पेंसर, लोशन हैं। निष्कर्ष: (I): कुछ साबुन, लोशन हैं। (II): कुछ क्रीम, लोशन हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All doors are walls. All walls are floors. Conclusions: (I) All floors are walls. (II) Some floors are doors.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी दरवाज़ेे, दीवारें हैं। सभी दीवारें, फ़श हैं। निष्कर्ष: (I) सभी फ़श, दीवारें हैं। (II) कुछ फ़श, दरवाज़ेे हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some pears are candles. All drillers are candles. Conclusions: (I): Some pears are drillers. (II): All candles are drillers.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ नाशपाती, मोमबत्ती हैं। सभी ड्रिलर, मोमबत्ती हैं। निष्कर्ष: (I): कुछ नाशपाती, ड्रिलर हैं। (II): सभी मोमबत्ती, ड्रिलर हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All bowls are glasses. All glasses are plates. Some bowls are spoons. Conclusions: (I) Some plates are bowls. (II) All glasses are spoons.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी बाउल, गिलास हैं। सभी गिलास, प्लेट हैं। कुछ बाउल, चम्मच हैं। निष्कर्ष: (I) कुछ प्लेट, बाउल हैं। (II) सभी गिलास, चम्मच हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All balloons are mangoes. All balloons are foams. Conclusions: (I): Some mangoes are foams. (II): All foams are balloons.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी गुब्बारे, आम हैं। सभी गुब्बारे, फोम हैं। निष्कर्ष: (I): कुछ आम, फोम हैं। (II): सभी फोम, गुब्बारे हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some wrenches are hammers. Some wrenches are chairs. Some hammers are magnets. Conclusions: (I) : Some wrenches are magnets. (II) : Some hammers are chairs.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ रिंच, हथौड़ेे हैं। कुछ रिंच, कुर्सियां हैं। कुछ हथौड़ेे, चुम्बक हैं। निष्कर्ष: (I) : कुछ रिंच, चुम्बक हैं। (II) : कुछ हथौड़ेे, कुर्सियां हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some snails are lions. All ants are lions. Conclusions: (I) : Some snails are ants. (II) : All lions are ants.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता हैं/करते हैं। कथन: कुछ घोंघे, शेर हैं। सभी चींटियां, शेर हैं। निष्कर्ष: (I) : कुछ घोंघे, चींटियां हैं। (II) : सभी शेर, चींटियां हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some carrots are onions. All onions are gingers. Some gingers are potatoes. Conclusions: (I) All potatoes are onions. (II) All gingers are carrots.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ गाजर, प्याज हैं। सभी प्याज, अदरक हैं। कुछ अदरक, आलू हैं। निष्कर्ष: (I) सभी आलू, प्याज हैं। (II) सभी अदरक, गाजर हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some letters are paragraphs. All paragraphs are sentences. Conclusions: (I) Some sentences are letters. (II) All paragraphs are letters.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ अक्षर, पैराग्राफ हैं। सभी पैराग्राफ, वाक्य हैं। निष्कर्ष: (I) कुछ वाक्य, अक्षर हैं। (II) सभी पैराग्राफ, अक्षर हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some onions are potatoes. No potato is a carrot. Conclusions: (I): No potato is an onion. (II): Some carrots are potatoes.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ प्याज, आलू हैं। कोई आलू, गाजर नहीं है। निष्कर्ष: (I): कोई आलू, प्याज नहीं है। (II): कुछ गाजर, आलू हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some flowers are snakes. All buttons are cats. All snakes are cats. Conclusions: (I) Some buttons are snakes. (II) Some flowers are buttons.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों का ध्यानपूर्वक अध्ययन कीजिए। कथनोंं में दी गई जानकारी को सत्य मानते हुए, भले ही यह सर्वज्ञात तथ्यों से भिन्न प्रतीत होती हो, निर्धारित कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तकसंगर्त रूप से अनुसरण करता है/करते हैं। कथन: कुछ फूल, साँप हैं। सभी बटन, बिल्लियाँ हैं। सभी साँप, बिल्लियाँ हैं। निष्कर्ष: (I) कुछ बटन, साँप हैं। (II) कुछ फूल, बटन हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: Some tickets are goats. No tickets are books. All tickets are lizards. Conclusions: (I) Some goats are lizards. (II) No lizards are books.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों का ध्यानपूर्वक अध्ययन कीजिए। कथनोंं में दी गई जानकारी को सत्य मानते हुए, भले ही यह सर्वज्ञात तथ्यों से भिन्न प्रतीत होती हो, निर्धारित कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तकसंगर्त रूप से अनुसरण करता है/करते हैं। कथन: कुछ टिकट, बकरियाँ हैं। कोई भी टिकट, किताबें नहीं हैं। सभी टिकट, छिपकलियाँ हैं। निष्कर्ष: (I) कुछ बकरियाँ, छिपकलियाँ हैं। (II) कोई भी छिपकली, किताबें नहीं हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All guns are bullets. No bullet is a cab. No bullet is a shoe. Conclusions: (I) : No gun is a cab. (II) : Some shoes are cabs.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी बंदूकें, गोलियां हैं। कोई गोली, कैब नहीं है। कोई गोली, जूता नहीं है। निष्कर्ष: (I) : कोई बंदूक, कैब नहीं है। (II) : कुछ जूते, कैब हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All boats are scooters. Some boats are cycles. Conclusions: (I) Some scooters are cycles. (II) Some cycles are boats.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी नाव, स्कूटर हैं। कुछ नाव, साइकिल हैं। निष्कर्ष: (I) कुछ स्कूटर, साइकिल हैं। (II) कुछ साइकिल, नाव हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All fans are doors. All doors are bags. No fan is a light. Conclusions: I: No door is a light. II: No bag is a light.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है, भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों। आपको यह तय करना है कि कौन-सा/कौन-से निष्कर्ष दिए गए कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी पंखे, दरवाजे हैं। सभी दरवाजे, बैग हैं। कोई भी पंखा, लाइट नहीं है। निष्कर्ष: I: कोई भी दरवाजा, लाइट नहीं है। II: कोई भी बैग, लाइट नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions I and II follow.",
+    "Only conclusion II follows.",
+    "Only conclusion I follows.",
+    "Neither conclusion I nor II follows."
+   ],
+   "hi": [
+    "निष्कर्ष I और II दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष II अनुसरण करता है।",
+    "केवल निष्कर्ष I अनुसरण करता है।",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion I nor II follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष I और न ही II अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some goats are horses. All horses are cows. All cows are elephants. Conclusions: (I) All elephants are goats. (II) Some cows are goats.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ बकरियाँ, घोड़ाा हैं। सभी घोड़ेे, गाय हैं। सभी गाय, हाथी हैं। निष्कर्ष: (I) सभी हाथी, बकरियाँ हैं। (II) कुछ गाय, बकरियाँ हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: All towels are boats. No peanuts are boats. All chairs are towels. Conclusions: (I) Some boats are chairs. (II) No towels are peanuts.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी तौलिए, नाव हैं। कोई मूंगफली, नाव नहीं हैं। सभी कुर्सियाँ, तौलिए हैं। निष्कर्ष: (I) कुछ नाव, कुर्सियाँ हैं। (II) कोई तौलिए, मूंगफली नहीं हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All almonds are crows. Some peanuts are razors. All razors are crows. Conclusions: (I): All peanuts are crows. (II): Some almonds are razors.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी बादाम, कौवे हैं। कुछ मूंगफली,उस्तरा हैं। सभी उस्तरा, कौवे हैं। निष्कर्ष: (I): सभी मूंगफली, कौवे हैं। (II): कुछ बादाम, उस्तरा हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All pots are tears. Some tears are bottles. All bottles are cloves. Conclusions: (I): All cloves are tears. (II): Some cloves are pots.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी बतन,आँसू हैं। कुछ आँसू, बोतल हैं। सभी बोतल, लौंग हैं। निष्कर्ष: (I): सभी लौंग, आँसू हैं। (II): कुछ लौंग, बतन हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Neither conclusion (I) nor (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some mobiles are tablets. Some tablets are laptops. All laptops are cameras. Conclusions: (I) Some cameras are tablets. (II) All laptops are mobiles.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ मोबाइल, टैबलेट हैं। कुछ टैबलेट, लैपटॉप हैं। सभी लैपटॉप, कैमरे हैं। निष्कर्ष: (I) कुछ कैमरे, टैबलेट हैं। (II) सभी लैपटॉप, मोबाइल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All rocks are pens. Some flowers are rocks. All trees are flowers. Conclusions: (I) Some trees are rocks. (II) Some pens are flowers.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनोंं में दी गई जानकारी सत्य है, भले ही यह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/कौन- से निष्कर्ष इन कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी चट्टानें, कलमें हैं। कुछ फूल, चट्टानें हैं। सभी पेड़, फूल हैं। निष्कर्ष: (I) कुछ पेड़, चट्टानें हैं। (II) कुछ कलमें, फूल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है",
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "निष्कर्ष I और II दोनोंं अनुसरण करते ह"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष II अनुसरण करता है। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All mints are papers. All papers are stones. All stones are cutters. Conclusions: (I) : All mints are cutters. (II) : Some cutters are papers.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी टकसाल, कागज हैं। सभी कागज, पत्थर हैं। सभी पत्थर, कटर हैं। निष्कर्ष: (I) : सभी टकसाल, कटर हैं। (II) : कुछ कटर, कागज हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II) दोनोंं अनुसरण करते ह। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statement(s) is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: All cakes are breads. All cakes are pastries. Conclusions: (I) Some breads are pastries. (II) All pastries are cakes.",
+   "hi": "दिए गए कथन और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथन म दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथन का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी केक, ब्रेड हैं। सभी केक, पेस्ट्री हैं। निष्कर्ष: (I) कुछ ब्रेड, पेस्ट्री हैं। (II) सभी पेस्ट्री, केक हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some peanuts are engines. All coats are shoes. All shoes are engines. Conclusions: (I) All coats are engines. (II) Some peanuts are coats.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ मूंगफली, इंजन हैं। सभी कोट, जूते हैं। सभी जूते, इंजन हैं। निष्कर्ष: (I) सभी कोट, इंजन हैं। (II) कुछ मूंगफली, कोट हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (I) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (I) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some belts are socks. Some socks are pants. Conclusions: (I) All pants are belts. (II) Some socks are belts.",
+   "hi": "दिए गए कथनोंं और निष्कर्षों को ध्यान से पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनोंं का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ बेल्ट, मोज़ेे हैं। कुछ मोज़ेे, पैंट हैं। निष्कर्ष: (I) सभी पैंट, बेल्ट हैं। (II) कुछ मोज़ेे, बेल्ट हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और निष्कर्ष (II) दोनोंं अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence and Reasoning",
+   "en": "Correct answer: Only conclusion (II) follows.. Key concept: Syllogism and Statements. Answer key verified.",
+   "hi": "सही उत्तर: केवल निष्कर्ष (II) अनुसरण करता है।। मुख्य अवधारणा: Syllogism and Statements। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ }
+]

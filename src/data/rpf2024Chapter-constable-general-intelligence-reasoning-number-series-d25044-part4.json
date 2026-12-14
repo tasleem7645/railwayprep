@@ -1,0 +1,1532 @@
+[
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number series and answer the question that follows (all numbers are single-digit numbers only and counting to be done from left to right only). (Left) 5 8 7 5 6 9 9 3 1 3 2 9 4 7 2 4 6 5 8 8 7 9 3 (Right) How many such odd digits are there, each of which is immediately preceded by an odd digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित संख्या श्रृंखला का संदभ लें और उसके बाद दिए गए प्रश्न का उत्तर दें (सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं और गिनती केवल बाएं से दाएं की जानी है)। (बाएं) 5 8 7 5 6 9 9 3 1 3 2 9 4 7 2 4 6 5 8 8 7 9 3 (दाएं) ऐसे कितने विषम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक विषम अंक और ठीक बाद एक सम अंक है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Two",
+    "None"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "एक भी नहीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 5 7 11 17 25 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 5 7 11 17 25 ?"
+  },
+  "options": {
+   "en": [
+    "39",
+    "36",
+    "37",
+    "35"
+   ],
+   "hi": [
+    "39",
+    "36",
+    "37",
+    "35"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '35' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '35' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? ZSV XQT VOR TMP ?",
+   "hi": "अंग्रेजी वणमाला क्रम पर आधारित दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? ZSV XQT VOR TMP ?"
+  },
+  "options": {
+   "en": [
+    "RLN",
+    "RKM",
+    "RKN",
+    "RLM"
+   ],
+   "hi": [
+    "RLN",
+    "RKM",
+    "RKN",
+    "RLM"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'RKN' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'RKN' सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 120 126 144 180 240 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 120 126 144 180 240 ?"
+  },
+  "options": {
+   "en": [
+    "320",
+    "330",
+    "350",
+    "340"
+   ],
+   "hi": [
+    "320",
+    "330",
+    "350",
+    "340"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '330' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '330' सही है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 9 % 1 2 & @ 3 # 7 & 8 Ω 6 $ 5 * 4 £ (Right) How many such symbols are there each of which is immediately preceded by an odd number but not immediately followed by an even number?",
+   "hi": "निम्नलिखित संख्या और प्रतीक श्रृंखला का संदभ लें और उसके बाद दिए गए प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी है। (बाएं) 9 % 1 2 & @ 3 # 7 & 8 Ω 6 $ 5 * 4 £ (दाएं) ऐसे कितने प्रतीक हैं जिनमें से प्रत्येक के ठीक पहले एक विषम संख्या है लेकिन ठीक बाद एक सम संख्या नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "एक भी नहीं",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? AWN XBK UGH RLE ?",
+   "hi": "अंग्रेजी वणानुक्रम पर आधारित दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? AWN XBK UGH RLE ?"
+  },
+  "options": {
+   "en": [
+    "NPB",
+    "PQA",
+    "OQB",
+    "NRC"
+   ],
+   "hi": [
+    "NPB",
+    "PQA",
+    "OQB",
+    "NRC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'OQB' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'OQB' सही है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? ASG37, OEU78, CQI119, QCW160, ?",
+   "hi": "दी गई शृंंखला को तार्किक रूप से पूण बनाने के लिए, प्रश्न-चिह्न (?) को निम्नलिखित में से किस अक्षर-संख्या समूह द्वारा प्रतिस्थापित किया जाना चाहिए? ASG37, OEU78, CQI119, QCW160, ?"
+  },
+  "options": {
+   "en": [
+    "EOK201",
+    "ECK201",
+    "FOK201",
+    "EOK200"
+   ],
+   "hi": [
+    "EOK201",
+    "ECK201",
+    "FOK201",
+    "EOK200"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'EOK201' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'EOK201' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? VRL 21, BXR 32, HDX 43, NJD 54, TPJ 65, ?",
+   "hi": "निम्नलिखित में से अक्षर-संख्या वाला कौन-सा समूह दी गई शृंंखला को तार्किक रूप से पूण बनाने के लिए प्रश्नचिह्न (?) को प्रतिस्थापित करेगा? VRL 21, BXR 32, HDX 43, NJD 54, TPJ 65, ?"
+  },
+  "options": {
+   "en": [
+    "ZXP 76",
+    "ZVP 75",
+    "ZVP 76",
+    "IVP 76"
+   ],
+   "hi": [
+    "ZXP 76",
+    "ZVP 75",
+    "ZVP 76",
+    "IVP 76"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'ZVP 76' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'ZVP 76' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? UUU4, QQQ4, MMM4, III4, ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूण बनाने के लिए प्रश्न-चिह्न (?) के स्थान पर आएगा? UUU4, QQQ4, MMM4, III4, ?"
+  },
+  "options": {
+   "en": [
+    "HHH4",
+    "EEE4",
+    "FFF4",
+    "GGG4"
+   ],
+   "hi": [
+    "HHH4",
+    "EEE4",
+    "FFF4",
+    "GGG4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'EEE4' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'EEE4' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 9 15 23 33 45 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 9 15 23 33 45 ?"
+  },
+  "options": {
+   "en": [
+    "59",
+    "58",
+    "60",
+    "57"
+   ],
+   "hi": [
+    "59",
+    "58",
+    "60",
+    "57"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '59' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '59' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 13 138 263 327 391 418 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा? 13 138 263 327 391 418 ?"
+  },
+  "options": {
+   "en": [
+    "463",
+    "434",
+    "445",
+    "427"
+   ],
+   "hi": [
+    "463",
+    "434",
+    "445",
+    "427"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '445' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '445' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 6 10 18 30 46 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 6 10 18 30 46 ?"
+  },
+  "options": {
+   "en": [
+    "63",
+    "64",
+    "65",
+    "66"
+   ],
+   "hi": [
+    "63",
+    "64",
+    "65",
+    "66"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '66' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '66' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following letter, symbol series and answer the question. Counting to be done from left to right only. (Left) # $ 7 3 5 4 @ % & 6 8 Ω 9 1 * £ + 2 (Right) How many such numbers are there each of which is immediately preceded by a symbol and also immediately followed by another number?",
+   "hi": "निम्नलिखित संख्या, प्रतीक श्रृंखला का संदभ लें और प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी चाहिए। (बाएं) # $ 7 3 5 4 @ % & 6 8 Ω 9 1 * £ + 2 (दाएं) ऐसी कितनी संख्याएँ हैं जिनमें से प्रत्येक के ठीक पहले एक प्रतीक है और ठीक बाद एक अन्य संख्या है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "3",
+    "2",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "3",
+    "2",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '3' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 80 83 89 98 110 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 80 83 89 98 110 ?"
+  },
+  "options": {
+   "en": [
+    "121",
+    "125",
+    "123",
+    "127"
+   ],
+   "hi": [
+    "121",
+    "125",
+    "123",
+    "127"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '125' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '125' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? ORV 53 XAE 46 GJN 39 PSW 32 ?",
+   "hi": "दी गई शृंंखला को तार्किक रूप से पूण बनाने के लिए, निम्नलिखित में से किस अक्षर-संख्या समूह द्वारा प्रश्न-चिह्न (?) को प्रतिस्थापित किया जाना चाहिए? ORV 53 XAE 46 GJN 39 PSW 32 ?"
+  },
+  "options": {
+   "en": [
+    "YCE 25",
+    "ZCE 24",
+    "YBF 25",
+    "ZBF 24"
+   ],
+   "hi": [
+    "YCE 25",
+    "ZCE 24",
+    "YBF 25",
+    "ZBF 24"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'YBF 25' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'YBF 25' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? TVN QSK NPH KME ?",
+   "hi": "अंग्रेजी वणमाला क्रम पर आधारित, दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? TVN QSK NPH KME ?"
+  },
+  "options": {
+   "en": [
+    "HIC",
+    "HJB",
+    "HJC",
+    "HIB"
+   ],
+   "hi": [
+    "HIC",
+    "HJB",
+    "HJC",
+    "HIB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'HJB' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'HJB' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 934 930 925 919 912 ?",
+   "hi": "दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 934 930 925 919 912 ?"
+  },
+  "options": {
+   "en": [
+    "904",
+    "905",
+    "906",
+    "903"
+   ],
+   "hi": [
+    "904",
+    "905",
+    "906",
+    "903"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '904' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '904' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 27 29 35 45 59 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आना चाहिए? 27 29 35 45 59 ?"
+  },
+  "options": {
+   "en": [
+    "77",
+    "84",
+    "80",
+    "90"
+   ],
+   "hi": [
+    "77",
+    "84",
+    "80",
+    "90"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '77' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '77' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? LTO NQL PNI RKF ?",
+   "hi": "अंग्रेजी वणमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? LTO NQL PNI RKF ?"
+  },
+  "options": {
+   "en": [
+    "TIC",
+    "THB",
+    "TIB",
+    "THC"
+   ],
+   "hi": [
+    "TIC",
+    "THB",
+    "TIB",
+    "THC"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'THC' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'THC' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number series and answer the question that follows (all numbers are single-digit numbers only and counting to be done from left to right only). (Left) 7 3 5 1 6 2 8 9 2 5 6 6 1 8 3 5 8 4 6 5 7 6 3 (Right) How many such odd digits are there, each of which is immediately preceded by an even digit and also immediately followed by an odd digit?",
+   "hi": "निम्नलिखित संख्या शृंंखला का संदभ लें और दिए गए प्रश्न का उत्तर द (सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं और गिनती केवल बाएं से दाएं की जानी है)। (बाएं) 7 3 5 1 6 2 8 9 2 5 6 6 1 8 3 5 8 4 6 5 7 6 3 (दाएं) ऐसे कितने विषम अंक हैं जिनमें से प्रत्येक के ठीक पहले एक सम अंक है और ठीक बाद में एक विषम अंक भी है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "None",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "एक",
+    "एक भी नहीं",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 18 31 57 109 213 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 18 31 57 109 213 ?"
+  },
+  "options": {
+   "en": [
+    "420",
+    "422",
+    "421",
+    "423"
+   ],
+   "hi": [
+    "420",
+    "422",
+    "421",
+    "423"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '421' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '421' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number-clusters will replace the question mark (?) in the given series to make it logically complete? HM28 IN36 JO44 KP52 ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या-समूह दी गई शृंंखला को तार्किक रूप से पूरा करने के लिए प्रश्न-चिह्न (?) को प्रतिस्थापित करेगा? HM28 IN36 JO44 KP52 ?"
+  },
+  "options": {
+   "en": [
+    "LQ61",
+    "LR61",
+    "LQ60",
+    "LR60"
+   ],
+   "hi": [
+    "LQ61",
+    "LR61",
+    "LQ60",
+    "LR60"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'LQ60' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'LQ60' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 56, 65, 83, 110, ?, 191",
+   "hi": "दी गई श्रृंखता में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 56, 65, 83, 110, ?, 191"
+  },
+  "options": {
+   "en": [
+    "146",
+    "136",
+    "156",
+    "165"
+   ],
+   "hi": [
+    "146",
+    "136",
+    "156",
+    "165"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '146' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '146' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 768 384 192 96 48 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 768 384 192 96 48 ?"
+  },
+  "options": {
+   "en": [
+    "36",
+    "6",
+    "24",
+    "12"
+   ],
+   "hi": [
+    "36",
+    "6",
+    "24",
+    "12"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '24' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '24' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? KA 33, IJ 38, GS 48, EB 63, ?",
+   "hi": "दी गई शृंंखला को तार्किक रूप से पूण बनाने के लिए, निम्नलिखित में से किस अक्षर-संख्या समूह द्वारा प्रश्न-चिह्न (?) को प्रतिस्थापित किया जाना चाहिए? KA 33, IJ 38, GS 48, EB 63, ?"
+  },
+  "options": {
+   "en": [
+    "CK 85",
+    "CP 85",
+    "CK 83",
+    "CP 83"
+   ],
+   "hi": [
+    "CK 85",
+    "CP 85",
+    "CK 83",
+    "CP 83"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'CK 83' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'CK 83' सही है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number series and answer the question that follows. Counting to be done from left to right only. (All numbers are single-digit numbers only.) (Left) 8 4 2 5 9 4 3 5 1 4 6 7 2 1 7 6 7 9 5 4 1 3 6 2 9 7 6 7 9 5 (Right) How many such even digits are there each of which is immediately preceded by an even digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित संख्या श्रृंखला का संदभ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी है। (सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं।) (बाएं) 8 4 2 5 9 4 3 5 1 4 6 7 2 1 7 6 7 9 5 4 1 3 6 2 9 7 6 7 9 5 (दाएं) ऐसे कितने सम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक सम अंक तथा ठीक बाद में भी एक सम अंक है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "Three",
+    "Four"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "तीन",
+    "चार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'One' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'एक' सही है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number series and answer the question that follows (all numbers are single-digit numbers only and counting to be done from left to right only). (Left) 6 6 8 8 1 7 8 3 8 9 5 3 8 6 8 2 2 7 2 4 8 7 3 (Right) How many such odd digits are there, each of which is immediately preceded by an odd digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित संख्या शृंंखला का संदभ लें और दिए गए प्रश्न का उत्तर द (सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं और गिनती केवल बाएं से दाएं की जानी है)। (बाएं) 6 6 8 8 1 7 8 3 8 9 5 3 8 6 8 2 2 7 2 4 8 7 3 (दाएं) ऐसे कितने विषम अंक हैं जिनमें से प्रत्येक के ठीक पहले एक विषम अंक है और ठीक बाद में एक सम अंक भी है?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "Two",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "एक भी नहीं",
+    "दो",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? RIP 14, UFS 19, XCV 24, AZY 29, ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूण बनाने के लिए प्रश्न चिह्न (?) को प्रतिस्थापित करेगा? RIP 14, UFS 19, XCV 24, AZY 29, ?"
+  },
+  "options": {
+   "en": [
+    "DVB 36",
+    "DWB 34",
+    "EWC 34",
+    "EVC 36"
+   ],
+   "hi": [
+    "DVB 36",
+    "DWB 34",
+    "EWC 34",
+    "EVC 36"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'DWB 34' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'DWB 34' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following letter, symbol series and answer the question. Counting to be done from left to right only. (Left) 2 & @ 8 $ 7 + 3 Ω 9 % 4 6 # 1 * £ 5 (Right) How many such symbols are there each of which is immediately preceded by a number and also immediately followed by another number?",
+   "hi": "निम्नलिखित अक्षर, प्रतीक श्रृंखला का संदभ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी चाहिए। (बाएं) 2 & @ 8 $ 7 + 3 Ω 9 % 4 6 # 1 * £ 5 (दाएं) ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक संख्या और ठीक बाद एक अन्य संख्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "4",
+    "7"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "4",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '5' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 87, 96, 114, 141, ?, 222",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 87, 96, 114, 141, ?, 222"
+  },
+  "options": {
+   "en": [
+    "177",
+    "168",
+    "186",
+    "158"
+   ],
+   "hi": [
+    "177",
+    "168",
+    "186",
+    "158"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '177' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '177' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Select the combination of letters that when sequentially placed in the blanks of the given series will complete the series. BD_A F_GE _LKI NP_M R_SQ",
+   "hi": "अक्षरों के उस संयोजन का चयन कीजिए, जिसे दी गई श्रृंखला के रिक्त स्थानों में क्रमिक रूप से रखने पर श्रृंखला पूरी हो जाएगी। BD_A F_GE _LKI NP_M R_SQ"
+  },
+  "options": {
+   "en": [
+    "CGJOT",
+    "CHJOT",
+    "EHJOT",
+    "CHIOT"
+   ],
+   "hi": [
+    "CGJOT",
+    "CHJOT",
+    "EHJOT",
+    "CHIOT"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'CHJOT' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'CHJOT' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 15 28 50 81 121 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आना चाहिए? 15 28 50 81 121 ?"
+  },
+  "options": {
+   "en": [
+    "196",
+    "169",
+    "166",
+    "170"
+   ],
+   "hi": [
+    "196",
+    "169",
+    "166",
+    "170"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '170' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '170' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following series and answer the question (all numbers are single digit numbers only). (Left) 1 6 4 8 5 8 6 7 8 5 7 7 4 5 9 4 6 1 5 6 1 (Right) How many such odd digits are there each of which is immediately preceded by an even digit and also immediately followed by an even digit?",
+   "hi": "निम्नलिखित शृंंखला का संदभ लें और प्रश्न का उत्तर दें (सभी संख्याएं केवल एकल अंक वाली संख्याएं हैं)। (बाएं) 1 6 4 8 5 8 6 7 8 5 7 7 4 5 9 4 6 1 5 6 1 (दाएं) ऐसे कितने विषम अंक हैं जिनमें से प्रत्येक के ठीक पहले एक सम अंक है तथा ठीक बाद में भी एक सम अंक है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "One",
+    "Four"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "एक",
+    "चार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? QSV NPS KMP HJM ?",
+   "hi": "अंग्रेजी वणमाला क्रम के आधार पर, दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? QSV NPS KMP HJM ?"
+  },
+  "options": {
+   "en": [
+    "EHJ",
+    "EGJ",
+    "EGI",
+    "EHI"
+   ],
+   "hi": [
+    "EHJ",
+    "EGJ",
+    "EGI",
+    "EHI"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'EGJ' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'EGJ' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? FEW KAB PWG USL ?",
+   "hi": "अंग्रेजी वणानुक्रम पर आधारित दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? FEW KAB PWG USL ?"
+  },
+  "options": {
+   "en": [
+    "AOP",
+    "YPQ",
+    "ANR",
+    "ZOQ"
+   ],
+   "hi": [
+    "AOP",
+    "YPQ",
+    "ANR",
+    "ZOQ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'ZOQ' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'ZOQ' सही है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 127 121 109 91 67 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 127 121 109 91 67 ?"
+  },
+  "options": {
+   "en": [
+    "37",
+    "45",
+    "40",
+    "34"
+   ],
+   "hi": [
+    "37",
+    "45",
+    "40",
+    "34"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '37' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '37' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 93 182 129 161 165 140 201 119 ?",
+   "hi": "दी गई श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा? 93 182 129 161 165 140 201 119 ?"
+  },
+  "options": {
+   "en": [
+    "240",
+    "237",
+    "221",
+    "249"
+   ],
+   "hi": [
+    "240",
+    "237",
+    "221",
+    "249"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '237' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '237' सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 21, 34, 60, 99, 151 ?",
+   "hi": "दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 21, 34, 60, 99, 151 ?"
+  },
+  "options": {
+   "en": [
+    "218",
+    "216",
+    "212",
+    "214"
+   ],
+   "hi": [
+    "218",
+    "216",
+    "212",
+    "214"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '216' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '216' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Select the term from among the given options that can replace the question mark (?) in the following series. MNX 62, SRZ 54, YVB 46, EZD 38, ?",
+   "hi": "दिए गए विकल्पों में से उस पद का चयन कीजिए, जो निम्नलिखित श्रृंखला में प्रश्न-चिह्न (?) को प्रतिस्थापित कर सकता है। MNX 62, SRZ 54, YVB 46, EZD 38, ?"
+  },
+  "options": {
+   "en": [
+    "JDG 28",
+    "KDF 30",
+    "KEG 28",
+    "JEF 30"
+   ],
+   "hi": [
+    "JDG 28",
+    "KDF 30",
+    "KEG 28",
+    "JEF 30"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'KDF 30' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'KDF 30' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? MTAH UBIP CJQX KRYF ?",
+   "hi": "अंग्रेजी वणमाला क्रम पर आधारित दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? MTAH UBIP CJQX KRYF ?"
+  },
+  "options": {
+   "en": [
+    "SZNG",
+    "SZGN",
+    "SGNZ",
+    "SGZN"
+   ],
+   "hi": [
+    "SZNG",
+    "SZGN",
+    "SGNZ",
+    "SGZN"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'SZGN' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'SZGN' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? DGC8 FIE12 HKG16 JMI20 ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूण बनाने के लिए प्रश्न चिह्न (?) को प्रतिस्थापित करेगा? DGC8 FIE12 HKG16 JMI20 ?"
+  },
+  "options": {
+   "en": [
+    "LOT23",
+    "LPI20",
+    "ILP24",
+    "LOK24"
+   ],
+   "hi": [
+    "LOT23",
+    "LPI20",
+    "ILP24",
+    "LOK24"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'LOK24' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'LOK24' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 919 918 915 910 903 ?",
+   "hi": "दी गई शृंंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 919 918 915 910 903 ?"
+  },
+  "options": {
+   "en": [
+    "896",
+    "893",
+    "894",
+    "895"
+   ],
+   "hi": [
+    "896",
+    "893",
+    "894",
+    "895"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, '894' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः '894' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 2 / 5 6 @ 3 ? 8 3 7 6 * 7 # 2 7 * 9 \\ $ 4 (Right) How many such numbers are there, each of which is immediately preceded by a symbol and also immediately followed by a symbol?",
+   "hi": "निम्नलिखित संख्या और प्रतीक श्रृंखला का संदभ लीजिए तथा उसके बाद आने वाले प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी है। (बाएं) 2 / 5 6 @ 3 ? 8 3 7 6 * 7 # 2 7 * 9 \\ $ 4 (दाएं) ऐसी कितनी संख्याएं हैं, जिनमें से प्रत्येक के ठीक पहले एक प्रतीक और ठीक बाद में भी एक प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Three' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following series and answer the question (all numbers are single digit numbers only). (Left) 2 2 1 3 8 1 4 1 4 8 3 6 8 6 2 1 3 7 4 4 1 (Right) How many such odd digits are there each of which is immediately preceded by an even digit and also immediately followed by a perfect square?",
+   "hi": "निम्नलिखित श्रृंखला का संदभ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। (सभी संख्याएँ केवल एक अंकीय संख्याएँ हैं) (बाएं) 2 2 1 3 8 1 4 1 4 8 3 6 8 6 2 1 3 7 4 4 1 (दाएं) ऐसे कितने विषम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक सम अंक है तथा ठीक बाद एक पूण वर्ग अंक है?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "चार",
+    "तीन",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'Two' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "question": {
+   "en": "Refer to the following letter, symbol series and answer the question. Counting to be done from left to right only. (Left) @ 5 7 ^ \\ / 3 / $ % / * 2 # $ & \\ / 3 > ^ (Right) How many such numbers are there each of which is immediately preceded by a symbol and also immediately followed by another number?",
+   "hi": "निम्नलिखित संख्या, प्रतीक शृंंखला का संदभ लें और नीचे दिए गए प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी है। (बाएं) @ 5 7 ^ \\ / 3 / $ % / * 2 # $ & \\ / 3 > ^ (दाएं) ऐसी कितनी संख्याएँ हैं, जिनमें से प्रत्येक के ठीक पहले एक प्रतीक और ठीक बाद एक अन्य संख्या है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "None",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "एक भी नहीं",
+    "तीन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find the pattern of differences/multipliers between terms.",
+   "keyConcept": "Number Series",
+   "en": "Find the pattern of differences/multipliers between terms. Hence, 'One' is correct.",
+   "hi": "मुख्य अवधारणा: Number Series। अतः 'एक' सही है।"
+  }
+ }
+]
