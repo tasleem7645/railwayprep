@@ -2,7 +2,7 @@
 
 import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
 import { EXAM_INFO_EXAMS, EXAM_INFO_KINDS, PYQ_PAPERS, examInfoRouteKey, pyqPaperRouteKey } from '../data/examInfoData.js';
-import { NTPC_POSTS, ntpcPostTitle } from '../data/ntpcPostData.js';
+import { NTPC_POSTS, ntpcPostSeoDescription, ntpcPostSeoTitle } from '../data/ntpcPostData.js';
 import { PYQ_COUNT_LABEL } from '../constants.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
@@ -614,9 +614,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'admit-links',
     routeKey: 'tools/rrb-admit-card-links',
     path: '/tools/rrb-admit-card-links',
-    title: 'RRB NTPC City Intimation Slip 2026, Admit Card & 21 Official Links',
+    title: 'RRB Admit Card 2026, City Intimation & 21 Official Links',
     description:
-      'RRB NTPC Graduate city intimation slip 2026 (CEN 06/2026) is out phase-wise — check exam city, e-call letter dates and all 21 official RRB website links.',
+      'Download RRB NTPC, ALP & Group D admit card, e-call letter and city intimation slip with direct links to all 21 official RRB zone websites.',
     keywords: 'RRB NTPC city intimation slip 2026, CEN 06/2026 exam city, RRB admit card direct link, 21 RRB official website list',
     changefreq: 'daily',
     priority: '0.92',
@@ -754,36 +754,39 @@ export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
 // SEO_ROUTES, so they had no static HTML and were absent from the sitemap.
 const EXAM_INFO_KIND_COPY = {
   vacancy: {
-    title: (e) => `${e.name} Vacancy 2026: Posts, Eligibility, Pay & Official Notification | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} vacancy details from official notifications: posts, eligibility, pay level and how to apply, with free bilingual mock tests and previous-year questions for preparation.`,
+    title: (e) => `${e.name} Vacancy 2026: Posts, Pay & Eligibility`,
+    description: (e) => `${e.fullName} vacancy 2026 details: post-wise seats, eligibility, pay level, official notification & free mock tests.`,
   },
   notification: {
-    title: (e) => `${e.name} Notification 2026: CEN, Important Dates & How to Apply | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} notification updates: CEN number, important dates, eligibility and how to apply on the official RRB website, with free mock tests to start preparation.`,
+    title: (e) => `${e.name} Notification 2026: CEN, Dates & Apply`,
+    description: (e) => `${e.fullName} notification 2026: CEN number, important dates, eligibility, official website apply link & free mocks.`,
   },
   'admit-card': {
-    title: (e) => `${e.name} Admit Card 2026: E-Call Letter, City Intimation & Exam Date | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} admit card and city intimation updates with official RRB download links for all 21 zones, plus free bilingual mock tests for last-stage revision.`,
+    title: (e) => `${e.name} Admit Card 2026: E-Call Letter & City Slip`,
+    description: (e) => `${e.fullName} admit card 2026 & city intimation updates with all 21 official RRB download links and free revision mocks.`,
   },
   'apply-online': {
-    title: (e) => `${e.name} Apply Online 2026: Official Application Link, Dates & Process | RailwayPrep PRO`,
-    description: (e) => `How to apply online for ${e.fullName} on the official RRB application portal: registration, documents, fee payment and post preferences, with free bilingual mock tests. RailwayPrep never collects forms or fees.`,
+    title: (e) => `${e.name} Apply Online 2026: Direct Link & Dates`,
+    description: (e) => `${e.fullName} apply online process on the official RRB portal: registration, documents, fee & dates, plus free mock tests.`,
   },
   'application-status': {
-    title: (e) => `${e.name} Application Status 2026: How to Check Form Status | RailwayPrep PRO`,
-    description: (e) => `How to check your ${e.fullName} application status on the official RRB website, what accepted or rejected status means, and the next steps for city intimation and admit card.`,
+    title: (e) => `${e.name} Application Status 2026: Direct Check Link`,
+    description: (e) => `Check ${e.fullName} application status on the official RRB website, accepted/rejected form rules & exam city updates.`,
   },
   'exam-date': {
-    title: (e) => `${e.name} Exam Date 2026: Schedule, City Intimation & Admit Card | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} exam date and schedule updates from official RRB notices, how city intimation and e-call letter dates are announced, with free mock tests for final revision.`,
+    title: (e) => `${e.name} Exam Date 2026: Schedule & City Slip`,
+    description: (e) => `${e.fullName} exam date 2026, shift schedule, city intimation & e-call letter updates from official RRB notices.`,
   },
   'city-intimation-slip': {
-    title: (e) => `${e.name} City Intimation Slip 2026: Check Exam City & Date | RailwayPrep PRO`,
-    description: (e) => `How to check the ${e.fullName} exam city intimation slip on the official RRB website before the admit card, plan travel to your exam city, and continue free mock test practice.`,
+    title: (e) =>
+      e.key === 'ntpc'
+        ? 'RRB NTPC City Intimation Slip 2026 (UG/Grad): Direct Link'
+        : `${e.name} City Intimation Slip 2026: Exam City Link`,
+    description: (e) => `Check ${e.fullName} exam city intimation slip & exam date online. Step-by-step official RRB login link + free CBT mocks.`,
   },
   result: {
-    title: (e) => `${e.name} Result 2026: Scorecard, Cutoff & Next Stage | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} result, scorecard and cutoff updates with official RRB links, answer key score checking and free mock tests for the next stage.`,
+    title: (e) => `${e.name} Result 2026: Scorecard, Cutoff & Merit List`,
+    description: (e) => `${e.fullName} result 2026, scorecard, zone-wise cutoff, answer key score checker & free mocks for the next stage.`,
   },
 };
 
@@ -867,8 +870,8 @@ export const FREE_PAGE_SEO_ROUTES = FREE_PAGE_COPY.flatMap(([key, enTitle, hiTit
 export const NTPC_POST_SEO_ROUTES = NTPC_POSTS.map((post) => ({
   routeKey: post.slug,
   path: `/${post.slug}`,
-  title: `${ntpcPostTitle(post)} | RailwayPrep PRO`,
-  description: `${post.name} under ${post.cen}: ${post.vacancies.toLocaleString('en-IN')} vacancies, Level ${post.level} pay (initial ₹${post.initialPay.toLocaleString('en-IN')}), ${post.medical} medical standard, eligibility, job profile and preference guidance, with free NTPC mock tests.`,
+  title: ntpcPostSeoTitle(post),
+  description: ntpcPostSeoDescription(post),
   keywords: `RRB NTPC ${post.name.toLowerCase()}, ${post.name.toLowerCase()} salary, ${post.name.toLowerCase()} vacancy 2026, ${post.name.toLowerCase()} job profile, NTPC post preference`,
   changefreq: 'weekly',
   priority: '0.88',

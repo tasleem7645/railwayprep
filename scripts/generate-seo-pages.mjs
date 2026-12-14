@@ -47,7 +47,7 @@ import {
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
-import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES } from '../src/data/ntpcPostData.js';
+import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import {
@@ -1425,7 +1425,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC</a> › ${escapeHtml(post.name)}</p>
-        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <h1 style="color:#102A43;">${escapeHtml(ntpcPostTitle(post))}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${post.separateRecruitment ? '<p><strong>Note:</strong> Station Master in this cycle is a separate recruitment under CEN 08/2026, not part of the NTPC Graduate CEN 06/2026 post list.</p>' : ''}
         <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><tbody>${summaryRows}</tbody></table></div>
@@ -1941,7 +1941,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       mainInner = `
         <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
           <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb" style="color:#1D6FB8;">RRB Zones</a> › ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})</p>
-          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff</h1>
+          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff</h1>
           <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. Get instant zone notice alerts, verified official portal links, category-wise safe-score benchmarks for ALP, NTPC, Technician and Group D, plus free bilingual CBT mocks and PYQs without login.</p>
           <p>
             <a href="https://t.me/RRB_Alerts_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Get Free ${escapeHtml(zone.code)} Notice Alerts</a>

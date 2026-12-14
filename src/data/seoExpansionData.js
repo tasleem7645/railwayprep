@@ -101,6 +101,24 @@ const RRB_ZONE_REGION_META = {
   TVC: { slug: 'thiruvananthapuram', railwayZone: 'Southern Railway (SR)', states: 'Kerala', aliases: ['thiruvananthapuram', 'trivandrum'] },
 };
 
+function buildRrbZoneSeoTitle(linkItem) {
+  const candidates = [
+    `${linkItem.name} (${linkItem.code}) Official Website, Notice & Admit Card 2026`,
+    `${linkItem.name} (${linkItem.code}) Official Website & Admit Card 2026`,
+    `${linkItem.name} Official Website & Admit Card 2026`,
+  ];
+  return candidates.find((t) => t.length <= 61) || candidates[candidates.length - 1];
+}
+
+function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
+  const host = String(linkItem.url || '')
+    .replace(/^https?:\/\/(www\.)?/i, '')
+    .replace(/\/+$/, '');
+  const full = `Direct ${linkItem.name} official website (${host}) login, today's notice, NTPC/ALP/Group D admit card, result & safe cutoff (${expectedCutoff}+).`;
+  if (full.length <= 152) return full;
+  return `Direct ${linkItem.name} (${host}) login, notice, NTPC/ALP/Group D admit card, result & safe cutoff (${expectedCutoff}+).`;
+}
+
 export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) => {
   const region = RRB_ZONE_REGION_META[linkItem.code] || {
     slug: linkItem.code.toLowerCase(),
@@ -130,8 +148,8 @@ export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) =
     competition: cutoffZone.competition,
     offsetRatio: cutoffZone.offsetRatio,
     expectedCutoff: cutoffZone.expectedCutoff,
-    title: `${linkItem.name} (${linkItem.code}) Notice Today 2026: Vacancy, Admit Card, Result & Cutoff`,
-    description: `Latest ${linkItem.name} (${linkItem.code}) official notices (${linkItem.url}), admit card, result & UR/OBC/EWS/SC/ST safe cutoff (${cutoffZone.expectedCutoff}+) plus free bilingual mock tests.`,
+    title: buildRrbZoneSeoTitle(linkItem),
+    description: buildRrbZoneSeoDescription(linkItem, cutoffZone.expectedCutoff),
     keywords: `${linkItem.name}, ${linkItem.name} notice today, ${linkItem.name} official website, ${linkItem.name} vacancy, ${linkItem.name} notification, ${linkItem.name} admit card, ${linkItem.name} result, ${linkItem.name} cutoff, RRB ${linkItem.code}`,
     changefreq: 'daily',
     priority: '0.88',
@@ -164,9 +182,9 @@ export const EXPANSION_SEO_ROUTES = [
   {
     routeKey: 'rrb',
     path: '/rrb',
-    title: 'All 21 RRB Zones (RRB All Zone) 2026: Official Websites, Vacancy, Admit Card, Result & Cutoff',
+    title: 'All 21 RRB Zones 2026: Official Websites, Notice & Cutoff',
     description:
-      'All 21 Railway Recruitment Boards in one directory: RRB Chennai, Ranchi, Prayagraj, Patna, Chandigarh, Mumbai, Secunderabad, Kolkata and every other zone, with official website links, vacancy, admit card and result updates, competition level and expected cutoff benchmarks.',
+      'All 21 RRB Zones official website links (Chennai, Ranchi, Patna, Bilaspur, Prayagraj, Gorakhpur, Mumbai & more), admit card, result & safe cutoff.',
     keywords: 'rrb all zone, all 21 RRB zones, RRB official website list, RRB Chennai, RRB Ranchi, RRB Prayagraj, RRB zone wise cutoff, railway recruitment board admit card result',
     changefreq: 'daily',
     priority: '0.92',

@@ -234,6 +234,22 @@ export function ntpcPostTitle(post) {
   return `RRB NTPC ${post.name} 2026: ${post.vacancies.toLocaleString('en-IN')} Vacancies, Salary, Job Profile & Medical Standard`;
 }
 
+/** Return a concise <=60-char SERP title focused on salary and job profile. */
+export function ntpcPostSeoTitle(post) {
+  const candidates = [
+    `RRB NTPC ${post.name} 2026: Salary & Job Profile`,
+    `RRB NTPC ${post.name}: Salary & Job Profile`,
+    `${post.name}: Salary & Job Profile`,
+    `${post.name} Salary & Profile`,
+  ];
+  return candidates.find((t) => t.length <= 60) || candidates[candidates.length - 1];
+}
+
+/** Return a concise <=155-char SERP meta description for an NTPC post page. */
+export function ntpcPostSeoDescription(post) {
+  return `${post.name} (${post.cen}): ${post.vacancies.toLocaleString('en-IN')} vacancies, Level ${post.level} pay (₹${post.initialPay.toLocaleString('en-IN')}), job profile, eligibility & ${post.medical} medical.`;
+}
+
 export function getNtpcPost(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
   return NTPC_POSTS.find((p) => p.slug === k) || null;
