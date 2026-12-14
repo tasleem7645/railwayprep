@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { RefreshCw, Search, UserCheck, X } from 'lucide-react';
+import { Eye, RefreshCw, Search, UserCheck, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
@@ -48,6 +48,7 @@ export default function AdminDrilldownPanel({
   title: titleOverride = '',
   onClose = null,
   onInspectUser = null,
+  onOpen360 = null,
 }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -78,6 +79,15 @@ export default function AdminDrilldownPanel({
     load();
   }, [load]);
 
+  useEffect(() => {
+    if (!metric || !onClose) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [metric, onClose]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return rows;
@@ -89,57 +99,68 @@ export default function AdminDrilldownPanel({
   const heading = titleOverride || (filter ? `${meta.title}: ${filter}` : meta.title);
 
   return (
-    <section className="rounded-2xl bg-white dark:bg-[#141822] border-2 border-[#EA580C] p-4 shadow-md space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
-            Live Drill-Down Inspector • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
-          </p>
-          <h3 className="font-extrabold text-base sm:text-lg text-[#1C2733] dark:text-[#F8FAFC]">
-            {heading}
-          </h3>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={load}
-            disabled={loading}
-            className="min-h-[34px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw className={`inline w-3.5 h-3.5 mr-1 ${loading ? 'animate-spin' : ''}`} />Refresh
-          </button>
-          {onClose && (
+    <div
+      className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label={heading}
+        className="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+      >
+        <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
+            <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
+              Live Drill-Down Window • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
+            </p>
+            <h3 className="font-black text-base sm:text-lg truncate text-white">
+              {heading}
+            </h3>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={onClose}
-              aria-label="Close drill-down details"
-              className="min-h-[34px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1.5 text-xs font-bold text-[#5B6570] dark:text-[#94A3B8] hover:border-[#EA580C] cursor-pointer"
+              onClick={load}
+              disabled={loading}
+              title="Refresh records"
+              className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer disabled:opacity-50"
             >
-              <X className="w-4 h-4" />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
-          )}
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close drill-down window"
+                className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
 
-      <label className="relative block">
-        <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#7A8794]" />
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search inside these records (name, email, test, page, UTR)..."
-          className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
-        />
-      </label>
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
+          <label className="relative block">
+            <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#7A8794]" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search inside these records (name, email, test, page, UTR)..."
+              className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
+            />
+          </label>
 
-      {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
-      {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
+          {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
+          {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
 
-      {!loading && !filtered.length && (
-        <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] py-2">{meta.empty}</p>
-      )}
+          {!loading && !filtered.length && (
+            <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] py-2">{meta.empty}</p>
+          )}
 
-      {!loading && filtered.length > 0 && (
-        <div className="max-h-96 overflow-y-auto space-y-2 pr-1">
+          {!loading && filtered.length > 0 && (
+            <div className="space-y-2 pr-0.5">
           {filtered.map((r, idx) => {
             if (metric === 'live_students_15m' || metric === 'active_today') {
               const adFree = isAdFreeUser(r);
@@ -159,15 +180,26 @@ export default function AdminDrilldownPanel({
                       {r.tests_today !== undefined ? ` • Tests today: ${r.tests_today}` : ''}
                     </p>
                   </div>
-                  {onInspectUser && r.email && (
-                    <button
-                      type="button"
-                      onClick={() => onInspectUser(r.email)}
-                      className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer"
-                    >
-                      <UserCheck className="inline w-3.5 h-3.5 mr-1" />CRM →
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    {onOpen360 && r.user_id && (
+                      <button
+                        type="button"
+                        onClick={() => onOpen360(r.user_id)}
+                        className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer"
+                      >
+                        <Eye className="inline w-3.5 h-3.5 mr-1" />360°
+                      </button>
+                    )}
+                    {onInspectUser && r.email && (
+                      <button
+                        type="button"
+                        onClick={() => { onClose?.(); onInspectUser(r.email); }}
+                        className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer"
+                      >
+                        <UserCheck className="inline w-3.5 h-3.5 mr-1" />CRM →
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             }
@@ -210,11 +242,18 @@ export default function AdminDrilldownPanel({
                       Score: <b>{r.score}/{r.total_marks}</b> • Accuracy: <b>{r.accuracy ?? 0}%</b> • Time: {durationLabel(r.time_taken_seconds)} • {formatIstDateTime(r.created_at)}
                     </p>
                   </div>
-                  {onInspectUser && r.email && (
-                    <button type="button" onClick={() => onInspectUser(r.email)} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
-                      CRM →
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    {onOpen360 && r.user_id && (
+                      <button type="button" onClick={() => onOpen360(r.user_id)} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
+                        <Eye className="inline w-3.5 h-3.5 mr-1" />360°
+                      </button>
+                    )}
+                    {onInspectUser && r.email && (
+                      <button type="button" onClick={() => { onClose?.(); onInspectUser(r.email); }} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
+                        CRM →
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             }
@@ -236,11 +275,18 @@ export default function AdminDrilldownPanel({
                       Exams: {(r.exam_preferences || []).join(', ') || r.target_exam || 'Not set'} • Joined: {formatIstDateTime(r.created_at)}
                     </p>
                   </div>
-                  {onInspectUser && r.email && (
-                    <button type="button" onClick={() => onInspectUser(r.email)} className="rounded-lg bg-[#EA580C] text-white px-2.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
-                      Manage →
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    {onOpen360 && r.user_id && (
+                      <button type="button" onClick={() => onOpen360(r.user_id)} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
+                        <Eye className="inline w-3.5 h-3.5 mr-1" />360°
+                      </button>
+                    )}
+                    {onInspectUser && r.email && (
+                      <button type="button" onClick={() => { onClose?.(); onInspectUser(r.email); }} className="rounded-lg bg-[#EA580C] text-white px-2.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
+                        Manage →
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             }
@@ -297,8 +343,10 @@ export default function AdminDrilldownPanel({
               </div>
             );
           })}
+            </div>
+          )}
         </div>
-      )}
-    </section>
+      </section>
+    </div>
   );
 }
