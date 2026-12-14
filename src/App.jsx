@@ -2413,6 +2413,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onStartMock={() => handleStartMock(railwayTests[0])}
+              onNavigateTab={handleNavigateFromFooter}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
               <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />

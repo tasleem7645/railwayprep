@@ -28,34 +28,20 @@ import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../u
 const NcertProReader = lazyWithRetry(() => import('./ncert/NcertProReader'), lazy);
 const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), lazy);
 const CmsPublished = lazyWithRetry(() => import('./CmsPublished'), lazy);
+import { FREE_PDF_PACKS, buildFreePdfSheetHtml } from '../utils/freePdfBuilder';
+import { trackEvent } from '../utils/googleServices';
+import ProgressBar from './ProgressBar';
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
-  CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
-  Atom, FlaskConical, Dna, ChevronRight, Layers, Globe, Calculator, Star, Brain, Bookmark, Sigma, ArrowRight
+  CheckCircle2, Printer, Copy, Check, X,
+  Atom, FlaskConical, Dna, Layers, Globe, Calculator, Star, Brain, Bookmark, Sigma,
+  FileDown, ClipboardList, Target, ArrowRight, FileText
 } from 'lucide-react';
 
 const SUBJECT_ICONS = {
   biology: Dna,
   physics: Atom,
   chemistry: FlaskConical,
-};
-
-const SUBJECT_STYLES = {
-  emerald: {
-    border: 'border-[#BFDCCB]',
-    badge: 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]',
-    iconBg: 'bg-[#E7F3EC] text-[#1E7A46]',
-  },
-  cyan: {
-    border: 'border-[#C9DCEC]',
-    badge: 'bg-[#EAF2F8] text-[#1D6FB8] border-[#C9DCEC]',
-    iconBg: 'bg-[#EEF3F9] text-[#102A43]',
-  },
-  amber: {
-    border: 'border-[#F5C6A8]',
-    badge: 'bg-[#FFF3EC] text-[#B34700] border-[#F5C6A8]',
-    iconBg: 'bg-[#FFF3EC] text-[#C24E0A]',
-  },
 };
 
 export default function SuperCoachingView({
@@ -72,25 +58,12 @@ export default function SuperCoachingView({
 }) {
   const [hubMode, setHubMode] = useState(() =>
     String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
-  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important'
-  const [selectedClass, setSelectedClass] = useState('class9'); // 'all' | 'class9' | 'class10'
+  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important' | 'pdfs'
+  const [selectedClass, setSelectedClass] = useState('all'); // 'all' | 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
   const [catalogLang, setCatalogLang] = useState('hi'); // chapter content language
-  // Step-by-step selector flow: 'subject' -> 'classTrack' (class / track /
-  // category) -> 'branch' (NCERT Science only) -> 'content' (chapter list).
-  // Only the current step's options are visible; earlier choices collapse
-  // into the path bar. Subjects with fewer steps skip straight to content.
-  const [notesStep, setNotesStep] = useState(() =>
-    !initialHubMode || initialHubMode === 'home' ? 'subject' : 'content'
-  );
-  // True when the shortcut notes were reached via Formula & Shortcut Vault
-  // (so Category is a real step); Reasoning / General Awareness chosen
-  // directly as subjects skip the category step.
-  const [vaultFlow, setVaultFlow] = useState(
-    () => initialHubMode === 'shortcuts'
-  );
-
+  const [downloadedPackId, setDownloadedPackId] = useState(null);
   // Active NCERT / Maths Chapter Reader State
   const [activeChapterData, setActiveChapterData] = useState(null);
   const [activeMathsData, setActiveMathsData] = useState(null);
@@ -131,28 +104,54 @@ export default function SuperCoachingView({
 
   const isPdfUnlocked = hasPassPro;
 
+  const handleDownloadFreePdfPack = (packId, mode = 'print') => {
+    trackEvent('free_pdf_open', { pack_id: packId, action: mode });
+    const html = buildFreePdfSheetHtml(packId);
+    if (mode === 'download') {
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `RailwayPrep_${packId}_Free_Sheet.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setDownloadedPackId(packId);
+      setTimeout(() => setDownloadedPackId(null), 2500);
+      return;
+    }
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+      setTimeout(() => {
+        try {
+          win.print();
+        } catch {}
+      }, 250);
+    }
+  };
+
   useEffect(() => {
     if (!initialHubMode) return;
     if (String(initialHubMode).startsWith('shortcuts')) {
       setHubMode('shortcuts');
       if (initialHubMode === 'shortcuts:reasoning') {
         setSelectedSubject('Reasoning');
-        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Reasoning') || SUPER_COACHING_DATA[0]);
       } else if (initialHubMode === 'shortcuts:gk') {
         setSelectedSubject('Static GK & CA');
-        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Static GK & CA') || SUPER_COACHING_DATA[0]);
       } else {
-        setVaultFlow(true);
+        setSelectedSubject('All');
       }
-      // Preselected subject: land on the content step, back bar on top.
       setNoteReaderOpen(true);
-      setNotesStep('content');
       return;
     }
     setHubMode(initialHubMode);
-    setNotesStep(initialHubMode === 'home' ? 'subject' : 'content');
   }, [initialHubMode]);
 
   const handleOpenMathsChapter = async (chapter) => {
@@ -214,7 +213,6 @@ export default function SuperCoachingView({
     const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === initialNcertChapterId);
     if (!target) return;
     setHubMode('ncert');
-    setNotesStep('content');
     setSelectedClass(target.classId);
     if (activeChapterData?.id !== target.id) {
       handleOpenNcertChapter(target, { skipUrlCallback: true });
@@ -228,18 +226,16 @@ export default function SuperCoachingView({
       if (note) {
         setHubMode('shortcuts');
         setSelectedSubject(note.subject);
-        setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA');
         setActiveNote(note);
-        setNotesStep('content');
         setNoteReaderOpen(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else if (entry.hub === 'maths') {
       const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('maths'); setNotesStep('content'); handleOpenMathsChapter(target); }
+      if (target) { setHubMode('maths'); handleOpenMathsChapter(target); }
     } else {
       const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('ncert'); setNotesStep('content'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
+      if (target) { setHubMode('ncert'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
     }
   };
 
@@ -381,14 +377,24 @@ export default function SuperCoachingView({
 
   const renderSearchBox = (placeholder, wide = false) => (
     <div className={`relative w-full ${wide ? '' : 'sm:w-80'}`}>
-      <Search className="w-5 h-5 text-[#5B6570] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+      <Search className="w-4 h-4 text-[#5B6570] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
       <input
         type="text"
         placeholder={placeholder}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full min-h-[52px] pl-10 pr-4 py-2 rounded-[14px] bg-white border border-[#D7E1EC] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm text-[#102A43] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 transition-colors"
+        className="w-full min-h-[46px] pl-10 pr-9 py-2 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-sm text-[#102A43] dark:text-[#F8FAFC] placeholder:text-[#5B6570] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition-colors"
       />
+      {searchQuery && (
+        <button
+          type="button"
+          onClick={() => setSearchQuery('')}
+          aria-label="Clear search"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      )}
     </div>
   );
 
@@ -400,7 +406,7 @@ export default function SuperCoachingView({
     const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
     return {
       icon: Calculator,
-      tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+      tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]',
       title: ch.title[catalogLang],
       desc: `Chapter ${ch.chapterNumber}${track ? ` \u2022 ${track}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.tagline[catalogLang]}`,
       badge: chapterBadge('maths', ch, Boolean(mathsRevisedMap[ch.id])),
@@ -412,7 +418,11 @@ export default function SuperCoachingView({
     const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
     return {
       icon: SUBJECT_ICONS[ch.subjectId] || FlaskConical,
-      tint: ch.subjectId === 'biology' ? 'bg-[#ECFDF5] text-[#1E7A46]' : ch.subjectId === 'chemistry' ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'bg-[#EEF5FC] text-[#1D6FB8]',
+      tint: ch.subjectId === 'biology'
+        ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
+        : ch.subjectId === 'chemistry'
+          ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
+          : 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]',
       title: ch.title[catalogLang],
       desc: `${classShortLabel(ch.classId)} \u2022 Chapter ${ch.chapterNumber}${branch ? ` \u2022 ${branch}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.activitiesCount} activities`,
       badge: chapterBadge('ncert', ch, Boolean(revisedMap[ch.id])),
@@ -422,7 +432,7 @@ export default function SuperCoachingView({
   };
   const shortcutNoteTile = (note) => ({
     icon: note.subject === 'Reasoning' ? Brain : note.subject === 'Static GK & CA' ? Globe : note.subject === 'Mathematics' ? Calculator : FlaskConical,
-    tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+    tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]',
     title: note.title,
     desc: `${note.subject} \u2022 ${note.category} \u2022 ${note.points.length} key points \u2022 ${note.readTime}`,
     badge: progressMap[`shortcut:${note.id}`]?.completed ? 'Completed' : note.badge,
@@ -438,10 +448,8 @@ export default function SuperCoachingView({
       }
       setHubMode('shortcuts');
       setSelectedSubject(note.subject);
-      setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA');
       setActiveNote(note);
       setSearchQuery('');
-      setNotesStep('content');
       setNoteReaderOpen(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -453,7 +461,7 @@ export default function SuperCoachingView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
           fallback={
-            <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] py-20 text-center text-xs font-bold text-[#5B6570]">
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
               Loading Interactive Maths Mastery Reader...
             </div>
           }
@@ -493,7 +501,7 @@ export default function SuperCoachingView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
           fallback={
-            <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] py-20 text-center text-xs font-bold text-[#5B6570]">
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
               Loading Interactive NCERT Visual Lab...
             </div>
           }
@@ -530,634 +538,1128 @@ export default function SuperCoachingView({
     );
   }
 
+  const ncertProgress = chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap);
+  const mathsProgress = chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap);
+  const activePillar =
+    hubMode === 'pdfs'
+      ? 'pdfs'
+      : hubMode === 'shortcuts' || hubMode === 'important'
+      ? 'shortcuts'
+      : 'notes';
+  const effectiveSubjectTab = hubMode === 'home' ? 'ncert' : hubMode;
+
+  const goRoute = (route) => {
+    if (onNavigateTab) {
+      onNavigateTab(route);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.location.assign(`/${route}`);
+    }
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-w-0">
       {chapterLoadError && (
-        <div className="mb-4 p-3.5 rounded-2xl bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-xs sm:text-sm flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#FFF1F2] dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-[#BE123C] dark:text-[#FB7185] text-xs sm:text-sm flex items-center justify-between gap-3">
           <span>{chapterLoadError}</span>
           <button
             type="button"
             onClick={() => setChapterLoadError('')}
-            className="p-1 rounded-[8px] hover:bg-white/60 text-[#B42318] cursor-pointer"
+            className="p-1 rounded-lg hover:bg-white/60 dark:hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
-      <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider">
-            BILINGUAL EN + HI REVISION
-          </span>
-          <h1 className="mt-2 text-[24px] sm:text-[32px] font-extrabold text-white tracking-tight">Smart Notes &amp; NCERT Revision Hub</h1>
-          <p className="text-[13.5px] text-slate-300 mt-1">Chapter-wise visual capsules, formulas, PYQ mapping &amp; chapter mini-tests for RRB exams</p>
-        </div>
-        {onNavigateTab && (
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('mock-tests')}
-              className="h-9 px-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition"
-            >
-              2,700+ Mock Tests →
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('free-pdfs')}
-              className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer transition"
-            >
-              Free Formula PDFs →
-            </button>
-          </div>
-        )}
-      </div>
-      {(notesStep === 'subject' || hubMode === 'home') && (
-        <div className="mt-4 space-y-4">
-          {renderSearchBox('Search chapters, formulas, topics', true)}
-          <Suspense fallback={null}>
-            <CmsPublished kinds={['note', 'notification']} />
-          </Suspense>
-        </div>
-      )}
-      {/* Step-by-step selector: Subject -> Class/Track/Category -> Branch
-          -> chapter list. Choosing an option hides that step's list and
-          shows only the next step; chosen steps stay in the path bar. */}
-      <section aria-label="Notes" className="mt-5 mb-5">
-        {(() => {
-          const subjectLabel =
-            hubMode === 'all' ? 'All Subjects'
-            : hubMode === 'maths' ? 'Maths'
-            : hubMode === 'ncert' ? 'NCERT Science'
-            : hubMode === 'important' ? 'My Important Points'
-            : hubMode === 'shortcuts'
-              ? (vaultFlow ? 'Formula & Shortcut Vault'
-                : selectedSubject === 'Reasoning' ? 'Reasoning'
-                : selectedSubject === 'Static GK & CA' ? 'General Awareness'
-                : 'Formula & Shortcut Vault')
-            : null;
-          const step2Label =
-            hubMode === 'maths' ? 'Select Track'
-            : hubMode === 'ncert' ? 'Select Class'
-            : 'Select Category';
-          const step2Value =
-            hubMode === 'maths'
-              ? (mathsTrackFilter === 'all' ? 'All Tracks' : MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en)
-            : hubMode === 'ncert'
-              ? (selectedClass === 'all' ? 'All Classes' : classShortLabel(selectedClass))
-            : hubMode === 'shortcuts' && vaultFlow
-              ? (selectedSubject === 'All' ? 'All Categories' : selectedSubject)
-            : null;
-          const branchValue = hubMode === 'ncert'
-            ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
-            : null;
-          // Never show a later step without a subject; Branch is NCERT-only.
-          const step = hubMode === 'home' ? 'subject'
-            : notesStep === 'branch' && hubMode !== 'ncert' ? 'content'
-            : notesStep;
-          const goSubject = () => { setNotesStep('subject'); setSearchQuery(''); };
-          const goStep2 = () => setNotesStep('classTrack');
-          const goBranch = () => setNotesStep('branch');
-          // Back bar at every nested level: returns to the previous level
-          // (subject -> track/class/category -> branch -> chapters).
-          const backTarget =
-            step === 'branch' ? { label: 'Select Class', onBack: goStep2 }
-            : step === 'content' && hubMode === 'ncert' ? { label: 'Select Branch', onBack: goBranch }
-            : step === 'content' && hubMode === 'maths' ? { label: 'Select Track', onBack: goStep2 }
-            : step === 'content' && hubMode === 'shortcuts' && vaultFlow ? { label: 'Select Category', onBack: goStep2 }
-            : { label: hubMode === 'all' ? 'Smart Notes' : 'All Subjects', onBack: goSubject };
-          const backTitle = [
-            subjectLabel,
-            step === 'classTrack' ? step2Label : (step === 'branch' || step === 'content') ? step2Value : null,
-            step === 'branch' ? 'Select Branch' : step === 'content' ? branchValue : null,
-          ].filter(Boolean).join(' \u2022 ');
 
-          return (
-            <div className="space-y-3">
-              {step !== 'subject' && (
-                <ServiceBackBar title={backTitle} backLabel={backTarget.label} onBack={backTarget.onBack} />
-              )}
-
-              {step === 'subject' && (() => {
-                const goAll = () => { setHubMode('all'); setSearchQuery(''); setNotesStep('content'); };
-                const goMaths = () => { setHubMode('maths'); setSearchQuery(''); setNotesStep('classTrack'); };
-                const goNcert = () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); };
-                const goReasoning = () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content')));
-                const goGa = () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content')));
-                const goVault = () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setSearchQuery(''); setNoteReaderOpen(false); setNotesStep('classTrack'); };
-                const goImportant = () => { setHubMode('important'); setSearchQuery(''); setNotesStep('content'); };
-                const mathsLive = MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
-                const ncertLive = NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
-
-                // Live search across chapters, formulas and topics.
-                if (searchQuery.trim()) {
-                  const groups = [
-                    { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
-                    { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
-                    { label: 'Formulas & Shortcut Notes', tiles: SUPER_COACHING_DATA.filter(matchesNoteSearch).map(shortcutNoteTile) },
-                  ].filter((g) => g.tiles.length > 0);
-                  const total = groups.reduce((acc, g) => acc + g.tiles.length, 0);
-                  return (
-                    <div className="space-y-3">
-                      <ServiceBackBar title="Search Results" backLabel="All Subjects" onBack={() => setSearchQuery('')} />
-                      {groups.length === 0 ? (
-                        <p className="text-sm text-[#5B6570] py-6">No chapter, formula or topic matches your search. Clear the search to browse all subjects.</p>
-                      ) : (
-                        <ServiceHub
-                          title="Matching Chapters & Notes"
-                          subtitle={`${total} ${total === 1 ? 'result' : 'results'} for \u201c${searchQuery.trim()}\u201d \u2022 Select one to open it.`}
-                          ariaLabel="Search results"
-                          groups={groups}
-                        />
-                      )}
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="space-y-4">
-                    <div className="empty:hidden">
-                      <ContinueReadingCard onContinue={openChapterFromProgress} />
-                    </div>
-                    <RevisionDueCard onOpenChapter={openChapterFromProgress} />
-                    <ServiceHub
-                      title="All Subjects"
-                      subtitle="Select a subject, then its class or track, then open a chapter. Chapter notes are in Hindi and English."
-                      ariaLabel="Smart Notes subjects"
-                      groups={[
-                        {
-                          label: 'Study by Subject',
-                          tiles: [
-                            { icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Maths', desc: `${mathsLive} of ${MATHS_CHAPTER_CATALOG.length} chapters live`, progress: chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap), onClick: goMaths },
-                            { icon: FlaskConical, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'NCERT Science', desc: `Class 9-10 · ${ncertLive} of ${NCERT_CHAPTER_CATALOG.length} chapters live`, progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap), onClick: goNcert },
-                            { icon: Brain, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Reasoning', desc: `Methods and practice notes · ${reasoningNotes.length} ${reasoningNotes.length === 1 ? 'note' : 'notes'}`, progress: notesProgress(reasoningNotes), onClick: goReasoning },
-                            { icon: Globe, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'General Awareness', desc: `GK, polity, economy and current affairs · ${gaNotes.length} ${gaNotes.length === 1 ? 'note' : 'notes'}`, progress: notesProgress(gaNotes), onClick: goGa },
-                          ],
-                        },
-                        {
-                          label: 'Quick Revision',
-                          tiles: [
-                            { icon: Layers, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'All Subjects', desc: 'Browse every chapter and note together', onClick: goAll },
-                            { icon: Sigma, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Formula & Shortcut Vault', desc: `All formulas and shortcuts in one place · ${SUPER_COACHING_DATA.length} notes`, progress: notesProgress(SUPER_COACHING_DATA), onClick: goVault },
-                            { icon: Bookmark, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'My Important Points', desc: `${importantCount} saved for revision`, onClick: goImportant },
-                          ],
-                        },
-                      ]}
-                    />
-                  </div>
-                );
-              })()}
-
-              {step === 'classTrack' && hubMode === 'maths' && (
-                <ServiceHub
-                  title="Select Track"
-                  subtitle="Choose a Maths track to open its chapters."
-                  ariaLabel="Select Maths track"
-                  groups={[
-                    {
-                      label: 'All Tracks',
-                      tiles: [{
-                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Tracks',
-                        desc: `${MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${MATHS_CHAPTER_CATALOG.length} chapters live \u2022 Every track together`,
-                        badge: mathsTrackFilter === 'all' ? 'Selected' : 'Free',
-                        progress: chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap),
-                        onClick: () => { setMathsTrackFilter('all'); setNotesStep('content'); },
-                      }],
-                    },
-                    {
-                      label: 'Maths Tracks',
-                      tiles: MATHS_TRACKS.map((trk) => {
-                        const chapters = MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id);
-                        return {
-                          icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: trk.shortLabel.en,
-                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${trk.label.en}`,
-                          badge: mathsTrackFilter === trk.id ? 'Selected' : undefined,
-                          progress: chaptersReadingProgress('maths', chapters, progressMap),
-                          onClick: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
-                        };
-                      }),
-                    },
-                  ]}
-                />
-              )}
-
-              {step === 'classTrack' && hubMode === 'ncert' && (
-                <ServiceHub
-                  title="Select Class"
-                  subtitle="Choose a class to open its Science branches."
-                  ariaLabel="Select NCERT class"
-                  groups={[
-                    {
-                      label: 'All Classes',
-                      tiles: [{
-                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Classes',
-                        desc: `${NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.length} chapters live \u2022 Class 9 and Class 10 together`,
-                        badge: selectedClass === 'all' ? 'Selected' : 'Free',
-                        progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap),
-                        onClick: () => { setSelectedClass('all'); setNotesStep('branch'); },
-                      }],
-                    },
-                    {
-                      label: 'Classes',
-                      tiles: NCERT_CLASSES.map((cls) => {
-                        const chapters = NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id);
-                        return {
-                          icon: BookOpen, tint: 'bg-[#DCE8F5] text-[#102A43]', title: cls.label.en,
-                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${cls.bookTitle.en}`,
-                          badge: selectedClass === cls.id ? 'Selected' : undefined,
-                          progress: chaptersReadingProgress('ncert', chapters, progressMap),
-                          onClick: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
-                        };
-                      }),
-                    },
-                  ]}
-                />
-              )}
-
-              {step === 'classTrack' && hubMode === 'shortcuts' && (
-                <ServiceHub
-                  title="Select Category"
-                  subtitle="Choose a category to open its formula and shortcut notes."
-                  ariaLabel="Select note category"
-                  groups={[
-                    {
-                      label: 'All Categories',
-                      tiles: [{
-                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Categories',
-                        desc: `${SUPER_COACHING_DATA.length} formula and shortcut notes \u2022 Every subject together`,
-                        badge: selectedSubject === 'All' ? 'Selected' : 'Free',
-                        progress: notesProgress(SUPER_COACHING_DATA),
-                        onClick: () => { setSelectedSubject('All'); setNoteReaderOpen(false); setNotesStep('content'); },
-                      }],
-                    },
-                    {
-                      label: 'Categories',
-                      tiles: ['General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
-                        icon: sub === 'Reasoning' ? Brain : sub === 'Static GK & CA' ? Globe : sub === 'Mathematics' ? Calculator : FlaskConical,
-                        tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                        title: sub,
-                        desc: `${SUPER_COACHING_DATA.filter((n) => n.subject === sub).length} formula and shortcut notes`,
-                        badge: selectedSubject === sub ? 'Selected' : undefined,
-                        progress: notesProgress(SUPER_COACHING_DATA.filter((n) => n.subject === sub)),
-                        onClick: () => { setSelectedSubject(sub); setNoteReaderOpen(false); setNotesStep('content'); },
-                      })),
-                    },
-                  ]}
-                />
-              )}
-
-              {step === 'branch' && hubMode === 'ncert' && (
-                <ServiceHub
-                  title="Select Branch"
-                  subtitle={`${selectedClass === 'all' ? 'All Classes' : classShortLabel(selectedClass)} \u2022 Choose a branch to open its chapters.`}
-                  ariaLabel="Select Science branch"
-                  groups={[
-                    {
-                      label: 'All Branches',
-                      tiles: [{
-                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Branches',
-                        desc: `${NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length} chapters live \u2022 Biology, Physics and Chemistry`,
-                        badge: subjectFilter === 'all' ? 'Selected' : 'Free',
-                        progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG.filter(inSelectedClass), progressMap),
-                        onClick: () => { setSubjectFilter('all'); setNotesStep('content'); },
-                      }],
-                    },
-                    {
-                      label: 'Science Branches',
-                      tiles: SUBJECT_SECTIONS.map((sub) => {
-                        const chapters = NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id);
-                        return {
-                          icon: SUBJECT_ICONS[sub.id] || FlaskConical,
-                          tint: sub.id === 'biology' ? 'bg-[#ECFDF5] text-[#1E7A46]' : sub.id === 'chemistry' ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'bg-[#EEF5FC] text-[#1D6FB8]',
-                          title: sub.shortLabel.en,
-                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${sub.description.en}`,
-                          badge: subjectFilter === sub.id ? 'Selected' : undefined,
-                          progress: chaptersReadingProgress('ncert', chapters, progressMap),
-                          onClick: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
-                        };
-                      }),
-                    },
-                  ]}
-                />
-              )}
-            </div>
-          );
-        })()}
-      </section>
-      {hubMode !== 'home' && notesStep === 'content' && <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />}
-
-      {hubMode === 'all' && notesStep === 'content' && (
-        <div className="space-y-3 mt-5">
-          {renderSearchBox('Search chapter or topic...')}
-          {(() => {
-            const groups = [
-              { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
-              { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
-              { label: 'Reasoning Notes', tiles: reasoningNotes.filter(matchesNoteSearch).map(shortcutNoteTile) },
-              { label: 'General Awareness Notes', tiles: gaNotes.filter(matchesNoteSearch).map(shortcutNoteTile) },
-            ].filter((g) => g.tiles.length > 0);
-            if (groups.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
-            const total = groups.reduce((acc, g) => acc + g.tiles.length, 0);
-            return (
-              <ServiceHub
-                title="All Chapters & Notes"
-                subtitle={`${total} chapters and notes \u2022 Select one to open it.`}
-                ariaLabel="All chapters and notes"
-                groups={groups}
-              />
-            );
-          })()}
-        </div>
-      )}
-
-      {hubMode === 'maths' && notesStep === 'content' && (
-        <div className="space-y-3 mt-5">
-          {renderSearchBox('Search chapter or topic...')}
-          {(() => {
-            const chapters = MATHS_CHAPTER_CATALOG.filter((ch) =>
-              (mathsTrackFilter === 'all' || ch.trackId === mathsTrackFilter) && matchesChapterSearch(ch));
-            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
-            const live = chapters.filter((ch) => ch.status === 'live').length;
-            // All Tracks: group tiles by track so combined chapters stay labelled.
-            const groups = mathsTrackFilter !== 'all'
-              ? [{ label: `${MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en || 'Maths'} Chapters`, tiles: chapters.map(mathsChapterTile) }]
-              : MATHS_TRACKS.map((trk) => ({
-                  label: `${trk.shortLabel.en} Chapters`,
-                  tiles: chapters.filter((ch) => ch.trackId === trk.id).map(mathsChapterTile),
-                })).filter((g) => g.tiles.length > 0);
-            return (
-              <ServiceHub
-                title="Select Chapter"
-                subtitle={`${live} of ${chapters.length} Maths chapters live \u2022 Select a chapter to open its notes.`}
-                ariaLabel="Select Maths chapter"
-                groups={groups}
-              />
-            );
-          })()}
-        </div>
-      )}
-
-      {/* ================= MODE 1: NCERT CLASS 9 & 10 PRO HUB ================= */}
-      {hubMode === 'ncert' && notesStep === 'content' && (
-        <div className="space-y-3 mt-5">
-          {renderSearchBox('Search chapter or topic...')}
-          {(() => {
-            const chapters = NCERT_CHAPTER_CATALOG.filter((ch) =>
-              inSelectedClass(ch)
-              && (subjectFilter === 'all' || ch.subjectId === subjectFilter)
-              && matchesChapterSearch(ch));
-            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Use Back to change the class or branch, or clear the search.</p>;
-            const live = chapters.filter((ch) => ch.status === 'live').length;
-            // Group tiles by class (All Classes), else by branch (All Branches).
-            const groups = selectedClass === 'all'
-              ? NCERT_CLASSES.map((cls) => ({
-                  label: `${cls.label.en} Chapters`,
-                  tiles: chapters.filter((ch) => ch.classId === cls.id).map(ncertChapterTile),
-                })).filter((g) => g.tiles.length > 0)
-              : subjectFilter === 'all'
-                ? SUBJECT_SECTIONS.map((sub) => ({
-                    label: `${sub.shortLabel.en} Chapters`,
-                    tiles: chapters.filter((ch) => ch.subjectId === sub.id).map(ncertChapterTile),
-                  })).filter((g) => g.tiles.length > 0)
-                : [{
-                    label: `${classShortLabel(selectedClass)} ${SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en || 'Science'} Chapters`,
-                    tiles: chapters.map(ncertChapterTile),
-                  }];
-            return (
-              <ServiceHub
-                title="Select Chapter"
-                subtitle={`${live} of ${chapters.length} NCERT Science chapters live \u2022 Select a chapter to open its notes.`}
-                ariaLabel="Select NCERT Science chapter"
-                groups={groups}
-              />
-            );
-          })()}
-        </div>
-      )}
-
-      {/* ================= MODE: MY IMPORTANT POINTS ================= */}
-      {hubMode === 'important' && notesStep === 'content' && (
-        <div className="mt-5">
-          <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
-            <Star className="w-5 h-5 text-[#C24E0A] fill-[#C24E0A]" />
-            My Important Points
-          </h3>
-          <p className="text-sm text-[#5B6570] mb-4">Your chosen key points from every chapter, in one place for pre-exam revision.</p>
-          <ImportantPointsView
-            lang={catalogLang}
-            onJump={jumpToImportantPoint}
-            onBrowseNotes={() => { setHubMode('ncert'); setNotesStep('classTrack'); }}
-          />
-        </div>
-      )}
-
-      {/* ================= MODE 2: CLASSIC SHORTCUT & FORMULA HUB ================= */}
-      {hubMode === 'shortcuts' && notesStep === 'content' && (
-        <div>
-          {!noteReaderOpen && <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>}
-
-          {!noteReaderOpen ? (() => {
-            const notes = SUPER_COACHING_DATA.filter((note) => {
-              const matchSub = selectedSubject === 'All' || note.subject === selectedSubject;
-              const matchSearch =
-                note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                note.teacher.toLowerCase().includes(searchQuery.toLowerCase());
-              return matchSub && matchSearch;
-            });
-            if (notes.length === 0) return <p className="text-sm text-[#5B6570] py-6">No note matches your search. Clear the search to see all notes.</p>;
-            const groups = selectedSubject === 'All'
-              ? [...new Set(notes.map((n) => n.subject))].map((sub) => ({
-                  label: `${sub} Notes`,
-                  tiles: notes.filter((n) => n.subject === sub).map(shortcutNoteTile),
-                }))
-              : [{ label: `${selectedSubject} Notes`, tiles: notes.map(shortcutNoteTile) }];
-            return (
-              <ServiceHub
-                title="Select Note"
-                subtitle={`${notes.length} formula and shortcut ${notes.length === 1 ? 'note' : 'notes'} \u2022 Select one to open it.`}
-                ariaLabel="Select formula or shortcut note"
-                groups={groups}
-              />
-            );
-          })() : (
-          <div className="space-y-3 mt-5">
-            <ServiceBackBar
-              title={activeNote.title}
-              backLabel="All Notes"
-              onBack={() => { setNoteReaderOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            />
-            <div className="bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] rounded-2xl p-5 sm:p-8">
-              <div className="pb-4 border-b border-[#E3EAF2]">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#C24E0A] uppercase tracking-[0.08em]">
-                    {activeNote.subject} • {activeNote.category}
-                  </span>
-                  <span className="text-xs text-[#B34700] font-bold bg-[#FFF3EC] px-2.5 py-0.5 rounded-full border border-[#F5C6A8]">
-                    {activeNote.badge}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight mt-2">{activeNote.title}</h3>
-                <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed mt-1">{activeNote.overview}</p>
-              </div>
-
-              <div className="mt-6 space-y-6">
-                {activeNote?.infographicKey && FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey] && (
-                  <InfographicTemplateSVG
-                    spec={FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey]}
-                    lang={catalogLang}
-                    badgeLabel={catalogLang === 'hi' ? 'इन्फोग्राफिक सारांश चार्ट' : 'Visual Infographic Summary'}
-                  />
-                )}
-
-                {activeNote.points.map((point, idx) => (
-                  <div key={idx} className="p-4 sm:p-5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
-                    <h4 className="text-sm font-extrabold text-[#102A43] flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />
-                      <span>{point.title}</span>
-                    </h4>
-
-                    {point.formula && (
-                      <div className="my-3 p-3 rounded-[10px] bg-white border border-[#F5C6A8] text-sm text-[#102A43] overflow-x-auto">
-                        <MathText text={`$$${point.formula}$$`} />
-                      </div>
-                    )}
-
-                    <p className="text-xs sm:text-sm text-[#3D4A57] leading-relaxed mt-2 font-normal">
-                      {point.content}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Chapter completion + PYQ practice for this note */}
-              <div className="mt-8 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] p-4">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-extrabold text-[#102A43]">
-                      {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Chapter completed' : 'Finished this chapter?'}
-                    </p>
-                    <p className="text-[12.5px] text-[#5B6570]">
-                      {progressMap[`shortcut:${activeNote.id}`]?.completed
-                        ? 'Marked as done. It will appear in Revision Due after 7 days.'
-                        : 'Mark it as done to track your notes progress and revision.'}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-pressed={Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed)}
-                    onClick={() => {
-                      const done = Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed);
-                      saveReadingProgress({
-                        key: `shortcut:${activeNote.id}`, hub: 'shortcut', chapterId: activeNote.id,
-                        title: activeNote.title, sectionId: activeNote.id, sectionTitle: activeNote.category,
-                        scrollY: 0, progressPct: done ? 0 : 100, completedOverride: !done,
-                        completedAt: done ? undefined : Date.now(),
-                      });
-                      setProgressMap(loadReadingProgressMap());
-                    }}
-                    className={`shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-5 rounded-[10px] text-sm font-extrabold cursor-pointer touch-manipulation ${
-                      progressMap[`shortcut:${activeNote.id}`]?.completed
-                        ? 'bg-[#1E7A46] text-white'
-                        : 'bg-white border border-[#1E7A46] text-[#1E7A46]'
-                    }`}
-                  >
-                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                    {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Done' : 'Mark as Done'}
-                  </button>
-                </div>
-                <ServiceHub
-                  title="Chapter PYQs"
-                  subtitle="Practise previous-year questions for this chapter, with answer checking and explanations."
-                  ariaLabel="Chapter PYQ practice"
-                  groups={[{
-                    label: 'PYQ Practice',
-                    tiles: (
-                      activeNote.subject === 'Reasoning'
-                        ? [
-                            { label: 'Analogy & Classification PYQs', route: 'pyq/analogy-classification' },
-                            { label: 'Series & Missing Numbers PYQs', route: 'pyq/series-missing-numbers' },
-                            { label: 'Coding-Decoding PYQs', route: 'pyq/coding-decoding' },
-                            { label: 'Blood Relations & Direction PYQs', route: 'pyq/blood-relations-direction' },
-                          ]
-                        : activeNote.subject === 'Static GK & CA'
-                          ? [
-                              { label: 'Indian Polity PYQs', route: 'pyq/indian-polity' },
-                              { label: 'Awards, Sports & Books PYQs', route: 'pyq/awards-sports-books' },
-                              { label: 'Economy, Banking & Schemes PYQs', route: 'pyq/economy-banking-schemes' },
-                              { label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' },
-                            ]
-                          : activeNote.subject === 'Mathematics'
-                            ? [
-                                { label: 'Number System PYQs', route: 'pyq/number-system' },
-                                { label: 'Ratio & Mixture PYQs', route: 'pyq/ratio-proportion-mixture' },
-                                { label: 'Trigonometry PYQs', route: 'pyq/trigonometry' },
-                              ]
-                            : [{ label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' }]
-                    ).map((l) => ({
-                      icon: Zap,
-                      tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                      title: l.label,
-                      desc: 'Chapter-wise previous-year questions with solutions',
-                      badge: 'Free',
-                      onClick: () => (onNavigateTab ? onNavigateTab(l.route) : window.location.assign(`/${l.route}`)),
-                    })),
-                  }]}
-                />
-              </div>
-
-              <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-[#102A43] flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <h5 className="text-[15px] font-extrabold text-white">Need a printable PDF for quick revision?</h5>
-                  <p className="text-xs text-[#C9DCEC] mt-0.5">
-                    Complete formula sheets + short notes ready for print & offline study.
-                  </p>
-                </div>
+      {/* Option 1 + Option 5 Top 60/40 Command Hero Bento */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* Left Flagship Charcoal Hero + Instant Search */}
+        <div className="lg:col-span-7 rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between gap-4">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+                BILINGUAL EN + HI REVISION
+              </span>
+              <div
+                className="inline-flex items-center rounded-xl bg-white/10 border border-white/15 p-0.5 text-[11px] font-bold"
+                role="group"
+                aria-label="Catalog language"
+              >
                 <button
-                  onClick={handleDownloadClick}
-                  className="min-h-[48px] px-5 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold shrink-0 cursor-pointer transition-colors"
+                  type="button"
+                  onClick={() => setCatalogLang('en')}
+                  className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
+                    catalogLang === 'en' ? 'bg-[#EA580C] text-white rp-keep-white' : 'text-white/75 hover:text-white'
+                  }`}
                 >
-                  {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹49)'}
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCatalogLang('hi')}
+                  className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
+                    catalogLang === 'hi' ? 'bg-[#EA580C] text-white rp-keep-white' : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  हिन्दी
                 </button>
               </div>
             </div>
+
+            <div>
+              <h1 className="font-display text-2xl sm:text-[30px] font-extrabold text-white leading-tight tracking-tight">
+                Smart Notes, Formula Vault &amp; Free A4 PDFs
+              </h1>
+              <p className="text-xs sm:text-sm text-white/75 mt-1 leading-relaxed">
+                Chapter-wise NCERT &amp; Maths visual capsules, printable A4 cheat sheets, PYQ topic mapping, and spaced 7-day revision.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
+                {NCERT_CHAPTER_CATALOG.length} NCERT Science
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
+                {MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length}/{MATHS_CHAPTER_CATALOG.length} Maths Live
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
+                {SUPER_COACHING_DATA.length} Shortcut Vault
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-[#16A34A]/20 border border-[#16A34A]/35 text-[#4ADE80]">
+                {FREE_PDF_PACKS.length} Free A4 PDFs
+              </span>
+            </div>
           </div>
+
+          <div className="space-y-2.5">
+            {renderSearchBox("Search Ohm's Law, Optics, Railway Zones, CI/SI tricks...", true)}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="text-white/55 font-semibold mr-1">Trending:</span>
+              {['Optics', 'Electricity', 'Percentage', 'Railway Zones', 'Acids'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setSearchQuery(tag)}
+                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-white/90 font-semibold cursor-pointer transition-colors"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setHubMode('pdfs');
+                window.scrollTo({ top: 280, behavior: 'smooth' });
+              }}
+              className="min-h-[40px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>Instant Free A4 PDFs</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => goRoute('mock-tests')}
+              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
+            >
+              2,700+ CBT Mocks →
+            </button>
+            <button
+              type="button"
+              onClick={() => goRoute('tools/rrb-answer-key-calculator')}
+              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
+            >
+              Answer Key Rank →
+            </button>
+          </div>
+        </div>
+
+        {/* Right Retention & Reading Mastery Panel */}
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                Notes Mastery &amp; Revision
+              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setHubMode('important');
+                }}
+                className="px-2.5 py-1 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] text-[11px] font-black cursor-pointer hover:underline"
+              >
+                {importantCount} Imp Points →
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#243444] dark:text-[#E2E8F0]">NCERT Class 9–10 Science</span>
+                  <span className="font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{ncertProgress.label}</span>
+                </div>
+                <ProgressBar pct={ncertProgress.pct} tone="green" className="mt-1" />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#243444] dark:text-[#E2E8F0]">Railway Maths Mastery</span>
+                  <span className="font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{mathsProgress.label}</span>
+                </div>
+                <ProgressBar pct={mathsProgress.pct} tone="green" className="mt-1" />
+              </div>
+            </div>
+          </div>
+
+          <div className="empty:hidden">
+            <ContinueReadingCard onContinue={openChapterFromProgress} />
+          </div>
+          <RevisionDueCard onOpenChapter={openChapterFromProgress} />
+        </div>
+      </div>
+
+      {/* CMS Published Notices/Notes */}
+      <Suspense fallback={null}>
+        <CmsPublished kinds={['note', 'notification']} />
+      </Suspense>
+
+      {/* Search Results Override OR Option 5 3-Pillar Switcher + Direct Explorer */}
+      {searchQuery.trim() ? (() => {
+        const q = searchQuery.trim().toLowerCase();
+        const matchingPdfs = FREE_PDF_PACKS.filter((p) =>
+          `${p.title} ${p.titleHi} ${p.description} ${p.badge}`.toLowerCase().includes(q)
+        );
+        const groups = [
+          { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
+          { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
+          { label: 'Formulas & Shortcut Vault', tiles: SUPER_COACHING_DATA.filter(matchesNoteSearch).map(shortcutNoteTile) },
+        ].filter((g) => g.tiles.length > 0);
+        const total = groups.reduce((acc, g) => acc + g.tiles.length, 0) + matchingPdfs.length;
+
+        return (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                  Search Results for &ldquo;{searchQuery.trim()}&rdquo;
+                </h2>
+                <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">{total} matching notes, chapters &amp; PDFs</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+              >
+                Clear Search ×
+              </button>
+            </div>
+
+            {matchingPdfs.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {matchingPdfs.map((pack) => (
+                  <div
+                    key={pack.id}
+                    className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-black uppercase text-[#EA580C]">{pack.badge} • A4 PDF</span>
+                      <div className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">{pack.title}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadFreePdfPack(pack.id, 'print')}
+                      className="shrink-0 px-3.5 py-2 rounded-xl bg-[#EA580C] text-white rp-keep-white text-xs font-black cursor-pointer"
+                    >
+                      Print PDF
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {groups.length === 0 && matchingPdfs.length === 0 ? (
+              <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-8 text-center">
+                <p className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">No chapter or formula matched your query.</p>
+                <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1">Clear search or try keywords like Optics, Electricity, Percentage or Railway Zones.</p>
+              </div>
+            ) : (
+              groups.length > 0 && (
+                <ServiceHub
+                  title="Matching Chapters & Formula Notes"
+                  subtitle={`${total} results ready — click any item to open it directly.`}
+                  ariaLabel="Search results"
+                  groups={groups}
+                />
+              )
+            )}
+          </div>
+        );
+      })() : (
+        <div className="space-y-6">
+          {/* Option 5: 3 Clean Pillar Switchers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3" role="tablist" aria-label="Study Notes & PDF pillars">
+            {[
+              {
+                id: 'notes',
+                icon: BookOpen,
+                badge: 'CHAPTER HUB',
+                title: 'Chapter-Wise Smart Notes',
+                desc: `${NCERT_CHAPTER_CATALOG.length} NCERT Science + ${MATHS_CHAPTER_CATALOG.length} Maths + Reasoning & GK`,
+                onClick: () => {
+                  if (activePillar !== 'notes') setHubMode('ncert');
+                  setNoteReaderOpen(false);
+                },
+              },
+              {
+                id: 'pdfs',
+                icon: FileDown,
+                badge: 'FREE A4 PRINT',
+                title: 'Free Printable A4 PDFs',
+                desc: `${FREE_PDF_PACKS.length} Instant Cheat Sheets + ${NCERT_CHAPTER_CATALOG.length} Chapter Readers`,
+                onClick: () => {
+                  setHubMode('pdfs');
+                  setNoteReaderOpen(false);
+                },
+              },
+              {
+                id: 'shortcuts',
+                icon: Sigma,
+                badge: `${importantCount} IMP SAVED`,
+                title: 'Shortcut Vault & Imp Points',
+                desc: `${SUPER_COACHING_DATA.length} High-Speed Capsules + Bookmarked Revision Points`,
+                onClick: () => {
+                  if (hubMode !== 'important') setHubMode('shortcuts');
+                  setNoteReaderOpen(false);
+                },
+              },
+            ].map((p) => {
+              const Icon = p.icon;
+              const isSelected = activePillar === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={p.onClick}
+                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
+                    isSelected
+                      ? 'bg-white dark:bg-[#141822] border-[#EA580C] ring-2 ring-[#EA580C]/15 shadow-sm'
+                      : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50'
+                  }`}
+                >
+                  <span
+                    className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center ${
+                      isSelected
+                        ? 'bg-[#EA580C] text-white rp-keep-white'
+                        : 'bg-[#F4F7FA] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#EA580C]">{p.badge}</span>
+                      {isSelected && (
+                        <span className="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="block text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-0.5">{p.title}</span>
+                    <span className="block text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5 leading-snug">{p.desc}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* PILLAR 1: CHAPTER-WISE SMART NOTES (Direct 1-Click Subject + Branch Filters) */}
+          {activePillar === 'notes' && (
+            <div className="space-y-4">
+              {/* Subject Tabs Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-2.5 shadow-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {[
+                    { id: 'ncert', label: `NCERT Science (${NCERT_CHAPTER_CATALOG.length})` },
+                    { id: 'maths', label: `Mathematics (${MATHS_CHAPTER_CATALOG.length})` },
+                    { id: 'all', label: 'All Subjects' },
+                  ].map((tab) => {
+                    const active = effectiveSubjectTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setHubMode(tab.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white'
+                            : 'text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigateTab
+                        ? onNavigateTab('notes/reasoning')
+                        : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setNoteReaderOpen(true))
+                    }
+                    className="px-3 py-2 rounded-xl text-xs font-bold text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230] cursor-pointer"
+                  >
+                    Reasoning ({reasoningNotes.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigateTab
+                        ? onNavigateTab('notes/general-awareness')
+                        : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setNoteReaderOpen(true))
+                    }
+                    className="px-3 py-2 rounded-xl text-xs font-bold text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230] cursor-pointer"
+                  >
+                    General Awareness ({gaNotes.length})
+                  </button>
+                </div>
+              </div>
+
+              {/* NCERT Filter Pills + Grid */}
+              {effectiveSubjectTab === 'ncert' && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 pr-3 border-r border-[#DFE3E8] dark:border-[#252B3B]">
+                      {[
+                        { id: 'all', label: 'All Classes' },
+                        { id: 'class9', label: 'Class 9' },
+                        { id: 'class10', label: 'Class 10' },
+                      ].map((cls) => (
+                        <button
+                          key={cls.id}
+                          type="button"
+                          onClick={() => setSelectedClass(cls.id)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                            selectedClass === cls.id
+                              ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                              : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                          }`}
+                        >
+                          {cls.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {[
+                        { id: 'all', label: 'All Branches' },
+                        ...SUBJECT_SECTIONS.map((s) => ({ id: s.id, label: s.shortLabel.en })),
+                      ].map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => setSubjectFilter(sub.id)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                            subjectFilter === sub.id
+                              ? 'bg-[#181B22] dark:bg-[#1D6FB8] text-white rp-keep-white border-transparent'
+                              : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                          }`}
+                        >
+                          {sub.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
+
+                  {(() => {
+                    const chapters = NCERT_CHAPTER_CATALOG.filter(
+                      (ch) =>
+                        inSelectedClass(ch) &&
+                        (subjectFilter === 'all' || ch.subjectId === subjectFilter)
+                    );
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {chapters.map((ch) => {
+                          const Icon = SUBJECT_ICONS[ch.subjectId] || FlaskConical;
+                          const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en || ch.subjectId;
+                          const badge = chapterBadge('ncert', ch, Boolean(revisedMap[ch.id]));
+                          const entry = chapterProgress('ncert', ch.id);
+                          const pct = Math.min(100, Math.max(0, Math.round(entry?.progressPct || 0)));
+                          const tintCls =
+                            ch.subjectId === 'biology'
+                              ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
+                              : ch.subjectId === 'chemistry'
+                              ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
+                              : 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]';
+                          return (
+                            <div
+                              key={ch.id}
+                              className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 shadow-sm p-4 flex flex-col justify-between gap-3 transition-colors"
+                            >
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase ${tintCls}`}>
+                                    <Icon className="w-3.5 h-3.5" />
+                                    <span>{branch}</span>
+                                  </span>
+                                  <span className="text-[11px] font-black text-[#EA580C] dark:text-[#FF8A3D]">
+                                    {ch.pyqHits}+ PYQs Mapped
+                                  </span>
+                                </div>
+                                <div>
+                                  <div className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8]">
+                                    {classShortLabel(ch.classId)} • Chapter {ch.chapterNumber} • {ch.activitiesCount} Labs
+                                  </div>
+                                  <h3 className="text-sm sm:text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-0.5 leading-snug">
+                                    {ch.title[catalogLang]}
+                                  </h3>
+                                  <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1 line-clamp-2">
+                                    {ch.tagline[catalogLang]}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-2.5 pt-1">
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between text-[11px]">
+                                    <span className="font-semibold text-[#5B6570] dark:text-[#94A3B8]">Mastery</span>
+                                    <span className="font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                                      {badge}
+                                    </span>
+                                  </div>
+                                  <ProgressBar pct={entry?.completed ? 100 : pct} tone="green" />
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenNcertChapter(ch)}
+                                    disabled={loadingChapterId === ch.id}
+                                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors disabled:opacity-60"
+                                  >
+                                    {loadingChapterId === ch.id ? 'Loading...' : 'Read Notes'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => goRoute(`notes/${getNcertSlugByChapterId(ch.id) || ''}`)}
+                                    className="px-3 min-h-[38px] rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+                                    title="Permalink"
+                                  >
+                                    Share URL
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
+
+              {/* Maths Track Filter Pills + Grid */}
+              {effectiveSubjectTab === 'maths' && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setMathsTrackFilter('all')}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                        mathsTrackFilter === 'all'
+                          ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                          : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                      }`}
+                    >
+                      All Tracks ({MATHS_CHAPTER_CATALOG.length})
+                    </button>
+                    {MATHS_TRACKS.map((trk) => (
+                      <button
+                        key={trk.id}
+                        type="button"
+                        onClick={() => setMathsTrackFilter(trk.id)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                          mathsTrackFilter === trk.id
+                            ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                            : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                        }`}
+                      >
+                        {trk.shortLabel.en}
+                      </button>
+                    ))}
+                  </div>
+
+                  <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {MATHS_CHAPTER_CATALOG.filter(
+                      (ch) => mathsTrackFilter === 'all' || ch.trackId === mathsTrackFilter
+                    ).map((ch) => {
+                      const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en || 'Maths';
+                      const badge = chapterBadge('maths', ch, Boolean(mathsRevisedMap[ch.id]));
+                      const entry = chapterProgress('maths', ch.id);
+                      const pct = Math.min(100, Math.max(0, Math.round(entry?.progressPct || 0)));
+                      const isLive = ch.status === 'live';
+                      return (
+                        <div
+                          key={ch.id}
+                          className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 shadow-sm p-4 flex flex-col justify-between gap-3 transition-colors"
+                        >
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] text-[10px] font-black uppercase">
+                                <Calculator className="w-3.5 h-3.5" />
+                                <span>{track}</span>
+                              </span>
+                              <span className="text-[11px] font-black text-[#EA580C] dark:text-[#FF8A3D]">
+                                {ch.pyqHits}+ PYQs
+                              </span>
+                            </div>
+                            <div>
+                              <div className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8]">
+                                Chapter {ch.chapterNumber} • {badge}
+                              </div>
+                              <h3 className="text-sm sm:text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-0.5 leading-snug">
+                                {ch.title[catalogLang]}
+                              </h3>
+                              <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1 line-clamp-2">
+                                {ch.tagline[catalogLang]}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2.5 pt-1">
+                            {isLive && (
+                              <div className="space-y-1">
+                                <ProgressBar pct={entry?.completed ? 100 : pct} tone="green" />
+                              </div>
+                            )}
+                            <button
+                              type="button"
+                              disabled={!isLive || loadingChapterId === ch.id}
+                              onClick={() => handleOpenMathsChapter(ch)}
+                              className={`w-full min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-black transition-colors ${
+                                isLive
+                                  ? 'bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white cursor-pointer'
+                                  : 'bg-[#F4F7FA] dark:bg-[#1B2230] text-[#5B6570] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B] cursor-not-allowed'
+                              }`}
+                            >
+                              {loadingChapterId === ch.id ? 'Loading...' : isLive ? 'Open Interactive Maths →' : 'Coming Soon'}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Combined All Subjects View */}
+              {effectiveSubjectTab === 'all' && (
+                <div className="space-y-4">
+                  <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
+                  <ServiceHub
+                    title="All Chapters & Notes"
+                    subtitle={`${MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + SUPER_COACHING_DATA.length} chapters and shortcut capsules`}
+                    ariaLabel="All chapters and notes"
+                    groups={[
+                      { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.map(ncertChapterTile) },
+                      { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.map(mathsChapterTile) },
+                      { label: 'Reasoning Notes', tiles: reasoningNotes.map(shortcutNoteTile) },
+                      { label: 'General Awareness Notes', tiles: gaNotes.map(shortcutNoteTile) },
+                    ]}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* PILLAR 2: FREE PRINTABLE A4 PDF PACKS */}
+          {activePillar === 'pdfs' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-black text-[#102A43] dark:text-[#F8FAFC]">
+                    Instant Printable A4 Formula PDF Packs (No Login Required)
+                  </h2>
+                  <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">
+                    Print clean A4 revision sheets or save offline files for Physics, Chemistry, Maths &amp; 18 Railway Zones.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => goRoute('free-pdfs')}
+                  className="px-4 py-2 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-extrabold text-[#EA580C] dark:text-[#FF8A3D] hover:border-[#EA580C] cursor-pointer"
+                >
+                  Open Full 26 NCERT PDF Hub →
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {FREE_PDF_PACKS.map((pack) => (
+                  <div
+                    key={pack.id}
+                    className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 shadow-sm flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] text-[10px] font-black uppercase">
+                          {pack.badge}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8]">
+                          {pack.topicCount} Topics / Cards
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{pack.title}</h3>
+                      <p className="text-xs text-[#1D6FB8] dark:text-[#60A5FA] font-semibold">{pack.titleHi}</p>
+                      <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] leading-relaxed">{pack.description}</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadFreePdfPack(pack.id, 'print')}
+                        className="flex-1 min-w-[150px] min-h-[42px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Printer className="w-4 h-4" />
+                        <span>Print / Save A4 PDF</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadFreePdfPack(pack.id, 'download')}
+                        className="min-h-[42px] px-4 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                      >
+                        {downloadedPackId === pack.id ? (
+                          <>
+                            <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                            <span className="text-[#16A34A] dark:text-[#4ADE80]">Saved!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Download className="w-4 h-4" />
+                            <span>Offline File</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* PILLAR 3: OPTION 4 VISUAL FORMULA FLASH-CARDS & MY IMPORTANT POINTS */}
+          {activePillar === 'shortcuts' && (
+            <div className="space-y-4">
+              {/* Switch between Shortcut Vault vs My Important Points */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-2.5 shadow-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHubMode('shortcuts');
+                      setNoteReaderOpen(false);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      hubMode === 'shortcuts'
+                        ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white'
+                        : 'text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230]'
+                    }`}
+                  >
+                    Formula &amp; Shortcut Vault ({SUPER_COACHING_DATA.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHubMode('important');
+                      setNoteReaderOpen(false);
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                      hubMode === 'important'
+                        ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white'
+                        : 'text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230]'
+                    }`}
+                  >
+                    <Star className="w-3.5 h-3.5" />
+                    <span>My Important Points ({importantCount})</span>
+                  </button>
+                </div>
+
+                {hubMode === 'shortcuts' && !noteReaderOpen && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => (
+                      <button
+                        key={sub}
+                        type="button"
+                        onClick={() => setSelectedSubject(sub)}
+                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer border ${
+                          selectedSubject === sub
+                            ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                            : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                        }`}
+                      >
+                        {sub}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {hubMode === 'important' ? (
+                <ImportantPointsView
+                  lang={catalogLang}
+                  onJump={jumpToImportantPoint}
+                  onBrowseNotes={() => setHubMode('ncert')}
+                />
+              ) : !noteReaderOpen ? (
+                /* Option 4 Visual Formula Flash-Cards Grid */
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {SUPER_COACHING_DATA.filter(
+                    (note) => selectedSubject === 'All' || note.subject === selectedSubject
+                  ).map((note) => {
+                    const firstFormula = note.points?.find((p) => p.formula);
+                    const done = Boolean(progressMap[`shortcut:${note.id}`]?.completed);
+                    return (
+                      <div
+                        key={note.id}
+                        className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-colors"
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="px-2.5 py-0.5 rounded-lg bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA] text-[10px] font-black uppercase">
+                              {note.subject} • {note.points.length} Points
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                                done
+                                  ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
+                                  : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
+                              }`}
+                            >
+                              {done ? 'Completed ✓' : note.readTime}
+                            </span>
+                          </div>
+
+                          <h3 className="text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                            {note.title}
+                          </h3>
+
+                          {firstFormula ? (
+                            <div className="p-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-xs text-[#102A43] dark:text-[#F8FAFC] overflow-x-auto">
+                              <MathText text={`$$${firstFormula.formula}$$`} />
+                            </div>
+                          ) : (
+                            <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] line-clamp-2">{note.overview}</p>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const prev = progressMap[`shortcut:${note.id}`];
+                              if (!prev?.completed) {
+                                saveReadingProgress({
+                                  key: `shortcut:${note.id}`,
+                                  hub: 'shortcut',
+                                  chapterId: note.id,
+                                  title: note.title,
+                                  sectionId: note.id,
+                                  sectionTitle: note.category,
+                                  scrollY: 0,
+                                  progressPct: prev?.progressPct || 0,
+                                });
+                              }
+                              setActiveNote(note);
+                              setNoteReaderOpen(true);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
+                          >
+                            Read Capsule →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleDownloadClick}
+                            className="px-3 min-h-[38px] rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>PDF</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                /* Open Capsule Reader View */
+                <div className="space-y-4">
+                  <ServiceBackBar
+                    title={activeNote.title}
+                    backLabel="All Formula Capsules"
+                    onBack={() => {
+                      setNoteReaderOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  />
+                  <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm rounded-2xl p-5 sm:p-8">
+                    <div className="pb-4 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-[#EA580C] uppercase tracking-[0.08em]">
+                          {activeNote.subject} • {activeNote.category}
+                        </span>
+                        <span className="text-xs text-[#EA580C] dark:text-[#FF8A3D] font-bold bg-[#EA580C]/10 dark:bg-[#EA580C]/20 px-2.5 py-0.5 rounded-full border border-[#EA580C]/25">
+                          {activeNote.badge}
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC] tracking-tight mt-2">
+                        {activeNote.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] leading-relaxed mt-1">
+                        {activeNote.overview}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 space-y-4">
+                      {activeNote?.infographicKey && FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey] && (
+                        <InfographicTemplateSVG
+                          spec={FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey]}
+                          lang={catalogLang}
+                          badgeLabel={catalogLang === 'hi' ? 'इन्फोग्राफिक सारांश चार्ट' : 'Visual Infographic Summary'}
+                        />
+                      )}
+
+                      {activeNote.points.map((point, idx) => (
+                        <div key={idx} className="p-4 sm:p-5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B]">
+                          <h4 className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0" />
+                            <span>{point.title}</span>
+                          </h4>
+
+                          {point.formula && (
+                            <div className="my-3 p-3 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-sm text-[#102A43] dark:text-[#F8FAFC] overflow-x-auto">
+                              <MathText text={`$$${point.formula}$$`} />
+                            </div>
+                          )}
+
+                          <p className="text-xs sm:text-sm text-[#3D4A57] dark:text-[#CBD5E1] leading-relaxed mt-2">
+                            {point.content}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-6">
+                      <AiInlineActionCard
+                        title={`AI Formula & Trap Explainer: ${activeNote.title}`}
+                        subtitle="Get an exam-hall 15-second shortcut and common numerical mistake warning"
+                        buttonLabel="Explain Shortcut with AI"
+                        payloadBuilder={() => ({
+                          mode: 'concept_help',
+                          topic: activeNote.subject,
+                          conceptTitle: activeNote.title,
+                          conceptSnippet: activeNote.overview || '',
+                        })}
+                        lang={catalogLang}
+                        user={user}
+                        onOpenAuth={onOpenAuth}
+                        onOpenPassPro={onOpenPassPro}
+                        compact
+                      />
+                    </div>
+
+                    {/* Completion + Chapter PYQs */}
+                    <div className="mt-6 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] p-4">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                            {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Chapter completed' : 'Finished this capsule?'}
+                          </p>
+                          <p className="text-[12.5px] text-[#5B6570] dark:text-[#94A3B8]">
+                            {progressMap[`shortcut:${activeNote.id}`]?.completed
+                              ? 'Marked as done. It will appear in Revision Due after 7 days.'
+                              : 'Mark it as done to track your notes progress and revision.'}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          aria-pressed={Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed)}
+                          onClick={() => {
+                            const done = Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed);
+                            saveReadingProgress({
+                              key: `shortcut:${activeNote.id}`,
+                              hub: 'shortcut',
+                              chapterId: activeNote.id,
+                              title: activeNote.title,
+                              sectionId: activeNote.id,
+                              sectionTitle: activeNote.category,
+                              scrollY: 0,
+                              progressPct: done ? 0 : 100,
+                              completedOverride: !done,
+                              completedAt: done ? undefined : Date.now(),
+                            });
+                            setProgressMap(loadReadingProgressMap());
+                          }}
+                          className={`shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-xl text-sm font-extrabold cursor-pointer touch-manipulation ${
+                            progressMap[`shortcut:${activeNote.id}`]?.completed
+                              ? 'bg-[#16A34A] text-white rp-keep-white'
+                              : 'bg-white dark:bg-[#141822] border border-[#16A34A] text-[#16A34A] dark:text-[#4ADE80]'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                          {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Done ✓' : 'Mark as Done'}
+                        </button>
+                      </div>
+
+                      <ServiceHub
+                        title="Chapter PYQs"
+                        subtitle="Practise previous-year questions for this chapter, with answer checking and explanations."
+                        ariaLabel="Chapter PYQ practice"
+                        groups={[{
+                          label: 'PYQ Practice',
+                          tiles: (
+                            activeNote.subject === 'Reasoning'
+                              ? [
+                                  { label: 'Analogy & Classification PYQs', route: 'pyq/analogy-classification' },
+                                  { label: 'Series & Missing Numbers PYQs', route: 'pyq/series-missing-numbers' },
+                                  { label: 'Coding-Decoding PYQs', route: 'pyq/coding-decoding' },
+                                  { label: 'Blood Relations & Direction PYQs', route: 'pyq/blood-relations-direction' },
+                                ]
+                              : activeNote.subject === 'Static GK & CA'
+                                ? [
+                                    { label: 'Indian Polity PYQs', route: 'pyq/indian-polity' },
+                                    { label: 'Awards, Sports & Books PYQs', route: 'pyq/awards-sports-books' },
+                                    { label: 'Economy, Banking & Schemes PYQs', route: 'pyq/economy-banking-schemes' },
+                                    { label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' },
+                                  ]
+                                : activeNote.subject === 'Mathematics'
+                                  ? [
+                                      { label: 'Number System PYQs', route: 'pyq/number-system' },
+                                      { label: 'Ratio & Mixture PYQs', route: 'pyq/ratio-proportion-mixture' },
+                                      { label: 'Trigonometry PYQs', route: 'pyq/trigonometry' },
+                                    ]
+                                  : [{ label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' }]
+                          ).map((l) => ({
+                            icon: Zap,
+                            tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]',
+                            title: l.label,
+                            desc: 'Chapter-wise previous-year questions with solutions',
+                            badge: 'Free',
+                            onClick: () => goRoute(l.route),
+                          })),
+                        }]}
+                      />
+                    </div>
+
+                    <div className="rp-keep-dark mt-6 p-5 sm:p-6 rounded-2xl bg-[#181B22] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
+                      <div>
+                        <h5 className="text-[15px] font-extrabold text-white">Need a printable PDF for quick revision?</h5>
+                        <p className="text-xs text-white/75 mt-0.5">
+                          Complete formula sheets + short notes ready for print &amp; offline study.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleDownloadClick}
+                        className="min-h-[44px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-black shrink-0 cursor-pointer transition-colors"
+                      >
+                        {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹49)'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
         </div>
       )}
 
+      {/* Bottom Dual Promo Strip (Site Core Strengths: 2,700+ CBT Mocks & Answer Key Checker) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rp-keep-dark p-5 sm:p-6 rounded-2xl bg-[#181B22] border border-white/10 flex flex-col justify-between gap-4 text-white">
+          <div>
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#FF8A3D]">FULL-LENGTH TEST SERIES</span>
+            <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
+              Test Your Revised Chapters in a Real TCS CBT Mock
+            </h3>
+            <p className="text-xs text-white/75 mt-1">
+              2,700+ RRB ALP, NTPC, Group D &amp; JE shifts with bilingual UI &amp; instant AIR.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => goRoute('mock-tests')}
+            className="w-full sm:w-auto min-h-[42px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <ClipboardList className="w-4 h-4" />
+            <span>Explore 2,700+ Mock Tests →</span>
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">DIGIALM RESPONSE SHEET TOOL</span>
+            <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-1">
+              Instant RRB Answer Key &amp; Normalized Rank Checker
+            </h3>
+            <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1">
+              Paste your RRB answer key URL to calculate normalized marks, zone cutoff buffer &amp; shift rank.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => goRoute('tools/rrb-answer-key-calculator')}
+            className="w-full sm:w-auto min-h-[42px] px-5 py-2 rounded-xl bg-[#181B22] dark:bg-[#1B2230] hover:bg-[#252B3B] text-white rp-keep-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-[#252B3B]"
+          >
+            <Target className="w-4 h-4 text-[#FF8A3D]" />
+            <span>Check Answer Key Rank →</span>
+          </button>
+        </div>
+      </div>
+
       {showExportModal && (
-        <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-          <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#E3EAF2] rounded-2xl p-5 pt-12 sm:p-6 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] relative space-y-4 my-auto">
+        <div className="fixed inset-0 z-[70] bg-[#0B0E14]/75 backdrop-blur-md flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 pt-12 sm:p-6 shadow-2xl relative space-y-4 my-auto">
             <button
+              type="button"
               onClick={() => setShowExportModal(false)}
-              className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[10px] text-[#5B6570] hover:text-[#102A43] hover:bg-[#F5F8FC] cursor-pointer"
+              className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="text-center pt-2">
-              <div className="w-12 h-12 rounded-[12px] bg-[#EEF3F9] text-[#102A43] flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA] flex items-center justify-center mx-auto mb-3">
                 <Printer className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-extrabold text-[#102A43]">Print / Export Notes PDF</h3>
-              <p className="text-xs text-[#5B6570] mt-1">
+              <h3 className="text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Print / Export Notes PDF</h3>
+              <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1">
                 Pass Pro Active! You have full access to print and copy all formula sheets.
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
               <button
+                type="button"
                 onClick={() => window.print()}
-                className="w-full min-h-[48px] py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full min-h-[46px] py-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print or Save as PDF (Chrome / Android)</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleCopyFormulas}
-                className="w-full min-h-[48px] py-2.5 rounded-[10px] bg-white hover:bg-[#F5F8FC] text-[#102A43] font-bold text-sm flex items-center justify-center gap-2 border border-[#D7E1EC] cursor-pointer transition-colors"
+                className="w-full min-h-[46px] py-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm flex items-center justify-center gap-2 border border-[#DFE3E8] dark:border-[#252B3B] cursor-pointer transition-colors"
               >
-                {copiedAll ? <Check className="w-4 h-4 text-[#1E7A46]" /> : <Copy className="w-4 h-4" />}
+                {copiedAll ? <Check className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedAll ? 'All Formulas Copied!' : 'Copy All Formulas to Clipboard'}</span>
               </button>
             </div>
