@@ -1182,6 +1182,155 @@ function buildStaticNavAndFooterHtml(meta) {
   };
 }
 
+function buildFreePageDetailsHtml(baseKey, hi) {
+  if (baseKey === 'tools/railway-salary-calculator') {
+    const payRows = [
+      ['Level 1 (Group D / Level-1)', '₹18,000', '₹31,000 – ₹35,500', 'Track Maintainer, Pointsman, Assistant'],
+      ['Level 2 (NTPC 12th UG)', '₹19,900', '₹34,000 – ₹39,500', 'Junior Clerk, Trains Clerk, Accounts Clerk'],
+      ['Level 2 (ALP / Technician Gr-III)', '₹19,900', '₹42,000 – ₹58,000', 'Assistant Loco Pilot (+ Kilometre Mileage Allowance)'],
+      ['Level 3 (NTPC Commercial Clerk)', '₹21,700', '₹37,000 – ₹43,000', 'Commercial cum Ticket Clerk'],
+      ['Level 5 (NTPC Graduate)', '₹29,200', '₹49,000 – ₹56,000', 'Goods Train Manager, Senior Clerk, Station Master Track'],
+      ['Level 6 (NTPC / RRB JE / SM)', '₹35,400', '₹58,000 – ₹68,000', 'Station Master, Junior Engineer (JE), Commercial Supervisor'],
+    ];
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? '7वाँ वेतन आयोग (7th CPC) रेलवे पे लेवल और अनुमानित सैलरी' : '7th CPC Railway Pay Levels & In-Hand Salary Overview'}</h2>
+        <p>${hi ? 'भारतीय रेलवे में मासिक सैलरी मूल वेतन (Basic Pay), महंगाई भत्ता (DA), मकान किराया भत्ता (HRA — X/Y/Z शहर के अनुसार 27%/18%/9%), और परिवहन भत्ता (TA) को मिलाकर बनती है। रनिंग स्टाफ (ALP और ट्रेन मैनेजर) को अतिरिक्त रनिंग/किलोमीटर भत्ता भी मिलता है। NPS (मूल वेतन + DA का 10%) और आयकर कटौती के बाद इन-हैंड वेतन मिलता है।' : 'Indian Railway monthly salary combines Basic Pay, Dearness Allowance (DA), House Rent Allowance (HRA based on X/Y/Z city tier), and Transport Allowance (TA), plus Running/Kilometre Allowance for ALP & Train Managers.'}</p>
+        ${renderHtmlTable(
+          [hi ? 'पे लेवल व पद' : 'Pay Level & Post', hi ? 'मूल वेतन' : 'Basic Pay', hi ? 'अनुमानित ग्रॉस सैलरी' : 'Est. Gross Pay', hi ? 'प्रमुख पद' : 'Key Posts'],
+          payRows
+        )}
+        <p>${hi ? 'ध्यान दें: वास्तविक सैलरी केंद्र सरकार द्वारा घोषित नवीनतम DA दर और आपकी पोस्टिंग के शहर (X, Y, या Z श्रेणी) पर निर्भर करती है।' : 'Note: Actual net pay depends on current Central Government DA revision and posting city tier.'}</p>
+      </section>`;
+  }
+
+  if (baseKey === 'tools/railway-marks-normalisation-calculator') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'RRB CBT नेगेटिव मार्किंग और रॉ स्कोर फॉर्मूला' : 'RRB CBT Negative Marking & Raw Score Formula'}</h2>
+        <p>${hi ? 'RRB NTPC, ALP, Technician, JE और Group D जैसी सभी CBT परीक्षाओं में प्रत्येक सही उत्तर के लिए +1 अंक मिलता है और प्रत्येक गलत उत्तर पर 1/3 (-0.333) अंक काटा जाता है। छोड़े गए प्रश्नों का कोई अंक नहीं कटता।' : 'All major RRB CBT exams award +1 mark per correct answer and deduct 1/3 (-0.333) per wrong attempt.'}</p>
+        <ul>
+          <li><strong>${hi ? 'रॉ स्कोर सूत्र' : 'Raw Score Formula'}:</strong> ${hi ? 'सही प्रश्न − (गलत प्रश्न ÷ 3)। यदि कोई प्रश्न रेलवे बोर्ड द्वारा रद्द (Drop) किया जाता है, तो कुल वैध प्रश्नों के आधार पर प्रो-राटा (Pro-rata) स्केलिंग लागू होती है।' : 'Correct − (Wrong ÷ 3), with pro-rata scaling for dropped questions.'}</li>
+          <li><strong>${hi ? 'नॉर्मलाइज़ेशन (Normalisation)' : 'Multi-Shift Normalization'}:</strong> ${hi ? 'अलग-अलग शिफ्ट के कठिनाई स्तर को बराबर करने के लिए आधिकारिक मीन और टॉप 0.1% औसत पर आधारित मल्टी-शिफ्ट नॉर्मलाइज़ेशन फॉर्मूला उपयोग किया जाता है। कठिन शिफ्ट वाले अभ्यर्थियों के अंक सामान्यतः बढ़ते हैं।' : 'Balances difficulty variations across multiple CBT shifts using shift mean and top-0.1% benchmark.'}</li>
+          <li><strong>${hi ? 'न्यूनतम पास प्रतिशत' : 'Qualifying Marks'}:</strong> ${hi ? 'सामान्यतः UR/EWS के लिए 40%, OBC/SC के लिए 30% और ST के लिए 25% न्यूनतम अर्हक अंक आवश्यक होते हैं (अंतिम मेरिट कटऑफ श्रेणी व ज़ोन के अनुसार अधिक रहती है)।' : 'Standard minimum qualifying benchmarks before zone merit comparison.'}</li>
+        </ul>
+        ${renderHtmlTable(
+          [hi ? 'परीक्षा' : 'Exam', hi ? 'कुल प्रश्न / समय' : 'Questions / Duration', hi ? 'अंकन नियम' : 'Marking Rule'],
+          [
+            ['RRB NTPC CBT-1', '100 प्रश्न • 90 मिनट', '+1 सही, -1/3 गलत'],
+            ['RRB ALP CBT-1', '75 प्रश्न • 60 मिनट', '+1 सही, -1/3 गलत'],
+            ['RRB Group D Level-1', '100 प्रश्न • 90 मिनट', '+1 सही, -1/3 गलत'],
+            ['RRB Technician / JE', '100 प्रश्न • 90 मिनट', '+1 सही, -1/3 गलत'],
+          ]
+        )}
+      </section>`;
+  }
+
+  if (baseKey === 'tools/railway-eligibility-checker') {
+    const eligRows = RAILWAY_SYLLABUS.slice(0, 6).map((ex) => [
+      ex.shortName || ex.name,
+      ex.ageLimit || 'CEN Age Rules (OBC +3, SC/ST +5 Yrs)',
+      ex.qualification || ex.eligibilitySummary || '10th / ITI / 12th / Graduate / Engineering',
+      ex.medicalStandard || 'A1 / A2 / B1 / B2 / C1',
+    ]);
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'RRB परीक्षा अनुसार आयु सीमा, शैक्षणिक योग्यता और मेडिकल मानक' : 'Post-Wise Age Limit, Education & Medical Standards'}</h2>
+        <p>${hi ? 'रेलवे भर्ती बोर्ड (RRB) में आवेदन करने से पहले अपनी जन्म तिथि (सामान्यतः 1 जुलाई या 1 जनवरी की कट-ऑफ तिथि के अनुसार), श्रेणी छूट (OBC 3 वर्ष, SC/ST 5 वर्ष) और आँखों के मेडिकल मानक (A1 बिना चश्मे के 6/6, B1/B2/C1 मानक) ज़रूर जाँचें।' : 'Verify age cutoffs, category relaxations, education degrees/ITI trades, and railway visual acuity standards before applying.'}</p>
+        ${renderHtmlTable(
+          [hi ? 'भर्ती परीक्षा' : 'Exam', hi ? 'आयु सीमा' : 'Age Limit', hi ? 'न्यूनतम योग्यता' : 'Qualification', hi ? 'मेडिकल' : 'Medical'],
+          eligRows
+        )}
+      </section>`;
+  }
+
+  if (baseKey === 'tools/railway-typing-test') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'RRB NTPC टाइपिंग स्किल टेस्ट (TST) के आधिकारिक नियम' : 'Official RRB NTPC Typing Skill Test (TST) Rules'}</h2>
+        <p>${hi ? 'जूनियर क्लर्क कम टाइपिस्ट, अकाउंट्स क्लर्क कम टाइपिस्ट और सीनियर क्लर्क जैसे पदों के लिए टाइपिंग टेस्ट केवल क्वालिफाइंग प्रकृति का होता है। बैकस्पेस, एडिटिंग टूल्स और स्पेल-चेक परीक्षा स्क्रीन में बंद रहते हैं। नीचे आधिकारिक गति और सटीकता मानक दिए गए हैं:' : 'RRB NTPC Typing Skill Test is qualifying in nature with editing keys disabled.'}</p>
+        <ul>
+          <li><strong>${hi ? 'न्यूनतम गति' : 'Speed'}:</strong> ${hi ? 'अंग्रेजी में कम से कम 30 शब्द प्रति मिनट (30 WPM / 1500 की-स्ट्रोक) या हिंदी में 25 शब्द प्रति मिनट (25 WPM / 1250 की-स्ट्रोक) 10 मिनट में पूरी करनी होती है।' : '30 WPM English or 25 WPM Hindi within 10 minutes.'}</li>
+          <li><strong>${hi ? 'त्रुटि छूट (Mistake Rule)' : 'Mistake Allowance'}:</strong> ${hi ? 'कुल टाइप किए गए शब्दों की 5% तक त्रुटियाँ माफ़ होती हैं। 5% से अधिक गलतियों पर नेट स्पीड सूत्र से पेनल्टी लगती है।' : 'Up to 5% mistakes are ignored; excess errors reduce net WPM.'}</li>
+          <li><strong>${hi ? 'हिंदी फ़ॉन्ट व कीबोर्ड' : 'Hindi Font'}:</strong> ${hi ? 'आधिकारिक RRB परीक्षा में Kruti Dev या Mangal Inscript लेआउट का विकल्प दिया जाता है, और 1 मिनट का डेमो वॉर्म-अप मिलता है।' : 'Kruti Dev or Mangal keyboard layout options in official RRB exams.'}</li>
+          <li><strong>${hi ? 'पूर्ण बनाम आधी त्रुटि' : 'Full vs Half Mistake'}:</strong> ${hi ? 'शब्द छोड़ना, गलत शब्द या अतिरिक्त शब्द जोड़ना पूर्ण त्रुटि (1 Error) माना जाता है; स्पेसिंग या कैपिटलाइज़ेशन त्रुटि आधी त्रुटि (0.5 Error) मानी जाती है।' : 'Omissions/substitutions count as full errors; spacing/case mismatches count as half errors.'}</li>
+        </ul>
+      </section>`;
+  }
+
+  if (baseKey === 'tools/rrb-zone-finder') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'सभी 21 क्षेत्रीय रेलवे भर्ती बोर्ड (RRB Zones) सूची' : 'All 21 Regional Railway Recruitment Boards Directory'}</h2>
+        <p>${hi ? 'अभ्यर्थी किसी भी RRB ज़ोन से आवेदन कर सकते हैं, लेकिन प्रत्येक CEN भर्ती में एक उम्मीदवार केवल एक ही ज़ोन में आवेदन कर सकता है। ज़ोन चुनते समय कुल रिक्तियाँ, ऐतिहासिक कटऑफ और स्थानीय भाषा/पोस्टिंग प्राथमिकता ध्यान में रखनी चाहिए। नीचे सभी 21 ज़ोन, उनके कोड और प्रतिस्पर्धा स्तर दिए गए हैं:' : 'Compare regional RRB codes, cities, and historical competition tiers before choosing your application zone.'}</p>
+        ${renderHtmlTable(
+          [hi ? 'ज़ोन कोड' : 'Code', hi ? 'RRB ज़ोन' : 'Zone Name', hi ? 'प्रतिस्पर्धा स्तर' : 'Competition Tier', hi ? 'अनुमानित मानक' : 'Reference Range'],
+          RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => [z.code, z.name, z.competition, `${z.expectedCutoff}+ अंक`])
+        )}
+      </section>`;
+  }
+
+  if (baseKey === 'tools/free-railway-tools') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'छात्रों के लिए सभी मुफ़्त रेलवे परीक्षा टूल्स' : 'Complete Free Railway Exam Utilities'}</h2>
+        <p>${hi ? 'RailwayPrep PRO पर बिना किसी लॉगिन या शुल्क के आप परीक्षा तैयारी से जुड़े सभी ज़रूरी कैलकुलेटर, ज़ोन खोजक और टाइपिंग टेस्ट उपयोग कर सकते हैं। प्रत्येक टूल आधिकारिक RRB CEN नियमों के अनुरूप तैयार किया गया है ताकि छात्र अपनी पात्रता, संभावित सैलरी और शिफ्ट रैंक की सही गणना कर सकें।' : 'Use free, no-login calculators calibrated for Railway Recruitment Board CEN exams.'}</p>
+        <ul>
+          <li><a href="/hi/tools/railway-eligibility-checker" style="color:#1D6FB8;">रेलवे आयु और पात्रता चेकर (Age &amp; Qualification)</a> — पद और श्रेणी के अनुसार अपनी पात्रता जाँचें</li>
+          <li><a href="/hi/tools/railway-salary-calculator" style="color:#1D6FB8;">7th CPC रेलवे सैलरी कैलकुलेटर (Pay Level 1–6)</a> — बेसिक पे, DA, HRA और नेट इन-हैंड वेतन निकालें</li>
+          <li><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नेगेटिव मार्किंग (-1/3) व नॉर्मलाइज़ेशन कैलकुलेटर</a> — सही व गलत प्रश्नों से शुद्ध रॉ स्कोर निकालें</li>
+          <li><a href="/hi/tools/rrb-zone-finder" style="color:#1D6FB8;">सभी 21 RRB ज़ोन खोज व आधिकारिक पोर्टल डायरेक्टरी</a> — राज्य के अनुसार नज़दीकी भर्ती बोर्ड चुनें</li>
+          <li><a href="/hi/tools/railway-typing-test" style="color:#1D6FB8;">60 सेकंड व 10 मिनट रेलवे टाइपिंग स्पीड टेस्ट</a> — NTPC स्किल टेस्ट के लिए WPM व सटीकता जाँचें</li>
+          <li><a href="/tools/rrb-answer-key-calculator" style="color:#1D6FB8;">Digialm आधिकारिक आंसर की URL स्कोर व रैंक चेकर</a> — अपनी आधिकारिक रिस्पॉन्स शीट का विश्लेषण करें</li>
+        </ul>
+      </section>`;
+  }
+
+  if (baseKey === 'contribute') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : 'Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all 1,075+ CBT mock tests and 21,483+ PYQs error-free.'}</p>
+        <ul>
+          <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
+          <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
+        </ul>
+        ${renderHtmlTable(
+          [hi ? 'योगदान प्रकार' : 'Submission Type', hi ? 'सत्यापन मानक' : 'Review Standard', hi ? 'अनुमानित समय' : 'Turnaround'],
+          [
+            [hi ? 'उत्तर कुंजी / विकल्प सुधार' : 'Answer Key / Option Correction', hi ? 'आधिकारिक RRB या NCERT प्रमाण आवश्यक' : 'Verified against RRB key or NCERT chapter', '24–48 hrs'],
+            [hi ? 'नया शिफ्ट प्रश्न / व्याख्या' : 'Memory Shift Question / Solution', hi ? 'संपादकीय टीम द्वारा भाषा व तथ्य जाँच' : 'Reviewed by bilingual content editors', '48–72 hrs'],
+          ]
+        )}
+        <p>${hi ? 'किसी भी त्वरित कॉपीराइट या त्रुटि सूचना के लिए आप सीधे support@railwayprep.com पर भी ईमेल कर सकते हैं।' : 'For urgent factual corrections or source citations, you may also write directly to support@railwayprep.com with the exact URL and Question ID.'}</p>
+      </section>`;
+  }
+
+  if (baseKey === 'open-question-bank') {
+    return `
+      <section style="margin-top:20px;">
+        <h2>${hi ? 'शिक्षकों व एजुकेशनल ब्लॉग्स के लिए ओपन PYQ उपयोग शर्तें' : 'Open Question Bank Usage & Attribution Policy'}</h2>
+        <p>${hi ? 'स्वतंत्र शिक्षक, YouTube एजुकेटर्स, टेलीग्राम स्टडी ग्रुप्स और एजुकेशनल ब्लॉग बिना किसी व्यावसायिक री-सेलिंग के हमारे द्विभाषी विषयवार पिछले वर्ष के प्रश्नों (PYQ) का शैक्षणिक संदर्भ के लिए निःशुल्क उपयोग कर सकते हैं।' : 'Independent teachers, YouTube educators, study communities, and non-commercial education blogs may reference topic-wise previous-year railway questions published across RailwayPrep PRO for student classroom discussions, provided proper source credit and a clickable backlink to https://railwayprep.com are included.'}</p>
+        <ul>
+          <li><strong>${hi ? 'अनुमत शैक्षणिक उपयोग' : 'Permitted non-commercial uses'}:</strong> ${hi ? 'ऑनलाइन/ऑफलाइन क्लासरूम शिक्षण, निःशुल्क टेलीग्राम अभ्यास क्विज़, और छात्र रिवीज़न नोट्स (स्पष्ट स्रोत लिंक क्रेडिट https://railwayprep.com के साथ)।' : 'Classroom explanations, free live doubt-solving sessions, educational blog embeds, and printable student handouts with clear credit and link back to https://railwayprep.com.'}</li>
+          <li><strong>${hi ? 'श्रेय देने का उदाहरण (Attribution)' : 'Recommended credit format'}:</strong> ${hi ? 'स्रोत: RailwayPrep PRO (https://railwayprep.com/pyq-explorer) — निःशुल्क द्विभाषी रेलवे अभ्यास पोर्टल।' : 'Source: RailwayPrep PRO (https://railwayprep.com/pyq-explorer) — Free Bilingual Railway Exam Practice Portal.'}</li>
+          <li><strong>${hi ? 'प्रतिबंधित व वर्जित उपयोग' : 'Prohibited commercial uses'}:</strong> ${hi ? 'ऑटोमेटेड स्क्रैपिंग बॉट चलाना, डेटाबेस को बल्क कॉपी करके पेड ऐप/ई-बुक/PDF बंडल में बेचना, या मूल व्याख्या और NCERT डायग्राम को बिना अनुमति री-ब्रांड करना सख्त वर्जित है।' : 'Automated bulk scraping, harvesting questions for paid commercial apps or paid PDF bundles, and republishing original bilingual explanations or interactive SVG labs without written authorisation are strictly prohibited.'}</li>
+        </ul>
+        ${renderHtmlTable(
+          [hi ? 'विषय क्षेत्र' : 'Subject Track', hi ? 'कवरेज विवरण' : 'Open Reference Coverage', hi ? 'पोर्टल लिंक' : 'Explore Bank'],
+          [
+            [hi ? 'भारतीय रेल व RRB सभी परीक्षाएँ' : 'Railway PYQ Explorer (21,483+ Qs)', hi ? 'ALP, NTPC, Group D, Technician व JE विषयवार शिफ्ट प्रश्न' : 'Topic-sorted ALP, NTPC, Group D, Technician & JE past shifts', 'https://railwayprep.com/pyq-explorer'],
+            [hi ? 'NCERT कक्षा 9–10 विज्ञान नोट्स' : 'NCERT Class 9–10 Science Bank', hi ? 'भौतिकी, रसायन और जीव विज्ञान के रेलवे हॉटस्पॉट नोट्स' : 'Physics, Chemistry & Biology visual notes for CEN exams', 'https://railwayprep.com/notes'],
+            [hi ? 'दैनिक करंट अफेयर्स व सामान्य ज्ञान' : 'Daily Railway Current Affairs', hi ? 'रेलवे बजट, योजनाएँ, पुरस्कार व प्रमुख नियुक्तियाँ' : 'Railway budget, schemes, awards & national updates', 'https://railwayprep.com/current-affairs'],
+          ]
+        )}
+        <p>${hi ? 'यदि कोई संस्थान बड़े स्तर पर शैक्षणिक साझेदारी करना चाहता है, तो support@railwayprep.com पर संपर्क करें।' : 'Institutions or study communities seeking structured educational collaboration may reach out at support@railwayprep.com.'}</p>
+      </section>`;
+  }
+
+  return '';
+}
+
 function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   const { header, footer } = buildStaticNavAndFooterHtml(meta);
   let mainInner = '';
@@ -1208,14 +1357,39 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     const info = getExamInfoPage(route.routeKey);
     const paper = getPyqPaper(route.routeKey);
     const exam = info ? info.exam : EXAM_INFO_EXAMS.find((e) => e.key === paper.examKey);
+    const matchingSyllabi = RAILWAY_SYLLABUS.filter((s) => (exam.syllabusIds || []).includes(s.id));
     const kindLinks = EXAM_INFO_KINDS.map(({ kind, label }) =>
       `<li><a href="/${examInfoRouteKey(exam, kind)}" style="color:#1D6FB8;">${escapeHtml(exam.name)} ${escapeHtml(label)}</a></li>`).join('');
+    const syllabusTableHtml = matchingSyllabi.length
+      ? `<h2 style="color:#102A43;">${escapeHtml(exam.name)} Recruitment Overview &amp; Selection Pattern</h2>
+        ${renderHtmlTable(
+          ['Exam Track', 'Vacancies', 'Pay Scale', 'Age Limit', 'Medical Standard'],
+          matchingSyllabi.map((s) => [
+            s.shortName || s.name,
+            s.totalVacancies || 'Per Official CEN',
+            s.payScale || '7th CPC Level Matrix',
+            s.ageLimit || 'Per Official CEN',
+            s.medicalStandard || 'A1 / A2 / B1 / C1',
+          ])
+        )}
+        ${matchingSyllabi.map((s) => (s.stages?.length
+          ? `<h3 style="color:#102A43;">${escapeHtml(s.shortName || s.name)} CBT Stage Pattern</h3>
+             <ul>${s.stages.map((st) => `<li><strong>${escapeHtml(st.stageName)}:</strong> ${st.totalQuestions || ''} Questions · ${st.durationMinutes || ''} Mins · ${escapeHtml(st.negativeMarking || '-1/3 Negative Marking')}</li>`).join('')}</ul>`
+          : '')).join('')}`
+      : '';
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
-        ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Information on this page is summarised from official RRB notifications. Always verify vacancy, dates, eligibility and admit card or result status on the official Railway Recruitment Board website for your zone before applying or travelling.</p>`}
+        ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
+        ${syllabusTableHtml}
+        <h2 style="color:#102A43;">Candidate Verification Checklist</h2>
+        <ul>
+          <li>Check official CEN notification PDF and corrigendums on your regional RRB website (<a href="/rrb" style="color:#1D6FB8;">All 21 Official RRB Zone Portals</a>).</li>
+          <li>Verify negative marking (+1 / -0.333) and shift-wise rank estimates using the <a href="/${escapeHtml(exam.answerKeyRoute || 'tools/rrb-answer-key-calculator')}" style="color:#1D6FB8;">${escapeHtml(exam.name)} Answer Key Score Checker</a>.</li>
+          <li>Practice Shift 1 full-length mock tests and topic PYQs in bilingual (Hindi + English) mode to track speed and accuracy.</li>
+        </ul>
         <p>
           <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Start a free ${escapeHtml(exam.name)} mock test</a>
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
@@ -1453,7 +1627,17 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>Instant digital access to 1,075+ bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
-        <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
+        <h2>Transparent Plan Comparison</h2>
+        ${renderHtmlTable(
+          ['Plan Tier', 'Price (INR)', 'Access Included', 'Ad Experience'],
+          [
+            ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
+            ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
+            ['Pass Pro Annual', `₹${meta.passProPrice} / Year`, '1,075+ mocks, 21,483+ PYQs, 15 ITI trades &amp; A4 PDFs', '100% Ad-Free'],
+            ['Maha Pack VIP', '₹149 / Year', 'All Pass Pro features + CBAT Psycho Pro + AI Trick Tutor', '100% Ad-Free'],
+          ]
+        )}
+        <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a>, <a href="/refund-policy">Refund Policy</a>, and <a href="/contact-us">Student Support</a> for UPI or Razorpay billing assistance.</p>
       </section>`;
   } else if (route.routeKey === 'guides') {
     const guides = getAllStudyGuides();
@@ -1913,12 +2097,21 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </ul>
         </section>
         <section style="margin-top:22px;">
-          <h2 style="color:#102A43;">अभ्यास शुरू करें</h2>
+          <h2 style="color:#102A43;">अभ्यास शुरू करें और सरकारी भर्ती विवरण देखें</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी रेलवे मॉक टेस्ट</a></li>
-            <li><a href="/pyq-explorer" style="color:#1D6FB8;">विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी 1,075+ द्विभाषी रेलवे मॉक टेस्ट</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
             <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
+            <li><a href="/hi/tools/free-railway-tools" style="color:#1D6FB8;">मुफ़्त सैलरी, पात्रता, टाइपिंग व नॉर्मलाइज़ेशन टूल्स</a></li>
           </ul>
+          ${renderHtmlTable(
+            ['भर्ती परीक्षा', 'रिक्तियाँ / अधिसूचना', 'प्रमुख चयन चरण'],
+            RAILWAY_SYLLABUS.slice(0, 6).map((ex) => [
+              ex.shortName || ex.name,
+              `${ex.totalVacancies} (${ex.notificationNo || 'CEN'})`,
+              (ex.stages || []).map((s) => s.stageName).join(' → '),
+            ])
+          )}
           <p style="color:#68707A;font-size:13px;">RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।</p>
         </section>
       </article>`;
@@ -1938,7 +2131,24 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         </p>
         <section style="margin-top:20px;">
           <h2 style="color:#102A43;">रोज़ 10 मिनट का अभ्यास क्यों ज़रूरी है?</h2>
-          <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
+          <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग (-1/3) की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
+          ${renderHtmlTable(
+            ['स्ट्रीक लक्ष्य', 'शर्त', 'फायदा'],
+            [
+              ['पहला कदम', 'पहला CBT टेस्ट या डेली क्विज़ पूरा करें', 'गति और सटीकता का बेसलाइन ट्रैकिंग'],
+              ['3-दिन स्पार्क', 'लगातार 3 दिन अभ्यास करें', 'गणित व विज्ञान सूत्रों का नियमित रिवीज़न'],
+              ['7-दिन फोकस', 'लगातार 7 दिन अभ्यास जारी रखें', 'Mistake Notebook से कमज़ोर टॉपिक सुधार'],
+              ['रेल वॉरियर', '10+ पूरे प्रैक्टिस सेट पूरा करें', '90 मिनट की CBT परीक्षा सहनशक्ति निर्माण'],
+              ['80%+ स्नाइपर', 'किसी टेस्ट में 80%+ शुद्ध सटीकता पाएँ', 'नेगेटिव मार्किंग के अनावश्यक नुकसान से बचाव'],
+            ]
+          )}
+          <h2 style="color:#102A43;">डेली क्विज़ में शामिल प्रमुख विषय</h2>
+          <ul>
+            ${[...CHEATSHEETS_DATA.physics, ...CHEATSHEETS_DATA.chemistry, ...CHEATSHEETS_DATA.maths]
+              .map((item) => `<li><strong>${escapeHtml(item.topic)}:</strong> ${escapeHtml(item.examTip)}</li>`)
+              .join('\n')}
+          </ul>
+          <p><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नॉर्मलाइज़ेशन कैलकुलेटर</a> · <a href="/hi/rrb" style="color:#1D6FB8;">सभी 21 RRB ज़ोन पोर्टल</a> · <a href="/notes" style="color:#1D6FB8;">NCERT विज्ञान नोट्स</a></p>
         </section>
       </article>`;
   } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock' || route.routeKey === 'cutoff-predictor' || route.routeKey === 'shift-wise-marks-analysis') {
@@ -1959,9 +2169,29 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           : isShiftAnalysis
           ? '<p>Select your exam to compare average marks across every shift, from answer-key scores students have actually submitted on RailwayPrep. Each shift shows the number of students in the sample, average, median and top marks, the share scoring above 60% marks, and an Easy, Moderate or Tough difficulty label based on how its average compares with the overall average. The estimated normalised average and expected marks change after normalisation use the crowd TCS formula and appear only when the sample is large enough; small samples are marked Early data. Download the full shift table as PDF or CSV for cutoff and merit-list analysis. This is an estimate based on RailwayPrep student data, not the official RRB normalisation, which is calculated by the Railway Recruitment Boards across all candidates and published with the result.</p>'
           : isCutoffPredictor
-          ? '<p>Select your exam, RRB zone and category and enter your answer-key marks to see the estimated cutoff range from scores students have actually submitted on RailwayPrep, blended with the historical safe-score benchmark. The sample size is always shown, and small samples are labelled early estimates. You also get the marks distribution (All India, zone and category), the top 10 scores, and a downloadable marks analysis PDF for teachers, bloggers and cutoff analysis. This is an estimate based on RailwayPrep student data, not the official RRB cutoff, which is published only by your zone RRB with the result.</p>'
+          ? `<p>Select your exam, RRB zone and category and enter your answer-key marks to see the estimated cutoff range from scores students have actually submitted on RailwayPrep, blended with the historical safe-score benchmark. The sample size is always shown, and small samples are labelled early estimates. You also get the marks distribution (All India, zone and category), the top 10 scores, and a downloadable marks analysis PDF for teachers, bloggers and cutoff analysis. This is an estimate based on RailwayPrep student data, not the official RRB cutoff, which is published only by your zone RRB with the result.</p>
+          <h2 style="color:#102A43;">Factors That Decide Final Zone-Wise RRB Cutoffs</h2>
+          <ul>
+            <li><strong>Vacancy-to-Applicant Ratio:</strong> High-vacancy zones often balance higher competition; check <a href="/rrb" style="color:#1D6FB8;">All 21 Official RRB Zones</a>.</li>
+            <li><strong>Shift Difficulty &amp; TCS Normalization:</strong> Tougher CBT shifts receive upward normalised adjustments relative to easier shifts.</li>
+            <li><strong>Stage Shortlist Multiplier:</strong> CBT-1 typically shortlists 15×–20× vacancies for CBT-2, while Group D PET shortlists 3× vacancies.</li>
+          </ul>
+          ${renderHtmlTable(
+            ['RRB Zone', 'Competition Tier', 'Historical Safe Score Ref.'],
+            RRB_ZONES.filter((z) => z.code !== 'ALL').slice(0, 8).map((z) => [z.name, z.competition, `${z.expectedCutoff}+ Marks`])
+          )}`
           : isPersonalMock
-          ? '<p>Your AI Personal Mock is built from your own performance: topics where your accuracy is low get more questions, mixed with revision questions from the RailwayPrep question bank. Choose 10, 25 or 50 bilingual Hindi + English questions with +1 / -1/3 marking. It is free for everyone and needs no login; a free account syncs your progress across devices. New here? Your first test is a balanced Diagnostic Mock, and the next one targets your weak topics.</p>'
+          ? `<p>Your AI Personal Mock is built from your own performance: topics where your accuracy is low get more questions, mixed with revision questions from the RailwayPrep question bank. Choose 10, 25 or 50 bilingual Hindi + English questions with +1 / -1/3 marking. It is free for everyone and needs no login; a free account syncs your progress across devices. New here? Your first test is a balanced Diagnostic Mock, and the next one targets your weak topics.</p>
+          <h2 style="color:#102A43;">How Adaptive Weak-Topic Weighting Works</h2>
+          ${renderHtmlTable(
+            ['Practice Mode', 'Question Mix', 'Best Use Case'],
+            [
+              ['Quick 10-Q Sprint', 'Maths, Reasoning, General Science &amp; GA focus', 'Daily 8-minute weak-topic warm-up before sleep or commute'],
+              ['Targeted 25-Q Set', 'High-error chapters weighted from your test history', 'Eliminating repeated -0.33 negative marking mistakes'],
+              ['Balanced 50-Q Mini CBT', 'Mixed difficulty matching official RRB CEN ratios', 'Checking before/after accuracy growth across chapters'],
+            ]
+          )}
+          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">1,075+ CBT Mock Tests</a>.</p>`
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
@@ -2470,15 +2700,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       </article>`;
   } else if (['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank','daily-quiz-widget','telegram-daily-question'].includes(route.routeKey.replace(/^hi\//, ''))) {
     const hi = route.lang === 'hi';
+    const baseKey = route.routeKey.replace(/^hi\//, '');
+    const detailsHtml = buildFreePageDetailsHtml(baseKey, hi);
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › ${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
-        <p>
+        ${detailsHtml}
+        <p style="margin-top:16px;">
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
-          <a href="/tools/free-railway-tools" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
-          <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
+          <a href="${hi ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
+          <a href="${hi ? '/hi/rrb' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
         </p>
       </article>`;
   } else if (route.routeKey === 'books') {
@@ -2495,6 +2728,16 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               b.publisher,
               b.badge,
             ])
+          )}
+          <h2 style="margin-top:20px;">How to Combine Printed Books with Online CBT Mocks</h2>
+          ${renderHtmlTable(
+            ['Subject Area', 'Recommended Study Workflow', 'Target Accuracy'],
+            [
+              ['General Science (Physics, Chemistry, Biology)', 'Read NCERT Class 9–10 visual chapters on /notes first, then solve chapterwise PYQ MCQs', '85%+ in CBT-1'],
+              ['Mathematics &amp; Arithmetic', 'Learn short formulas from Maths Mastery Studio, then practice 30–50 timed questions daily', '80%+ under 25 mins'],
+              ['General Intelligence &amp; Reasoning', 'Practice coding-decoding, syllogism &amp; puzzles chapterwise before attempting full 90-min shifts', '85%+ accuracy'],
+              ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
+            ]
           )}
           <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">1,075+ Bilingual CBT Mocks</a>.</p>
         </section>

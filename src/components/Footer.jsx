@@ -29,8 +29,8 @@ const COLUMNS = [
     links: [
       { label: 'About Us', tab: 'about-us', href: '/about-us' },
       { label: 'Pass Pro', tab: 'pricing', href: '/pricing' },
-      { label: 'Editorial Policy', tab: 'guides', href: '/guides' },
-      { label: 'Careers', tab: 'about-us', href: '/about-us' },
+      { label: 'Editorial & Sources', tab: 'disclaimer', href: '/disclaimer' },
+      { label: 'Study Guides', tab: 'guides', href: '/guides' },
     ],
   },
   {

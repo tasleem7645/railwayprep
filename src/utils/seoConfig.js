@@ -830,29 +830,37 @@ const FREE_PAGE_COPY = [
   ['telegram-daily-question', 'Daily Railway Question on Telegram', 'Telegram पर प्रतिदिन रेलवे प्रश्न', 'Free bilingual previous-year question quiz polls on Telegram every day at 10 AM and 6 PM IST, with instant answers.', 'प्रतिदिन प्रातः 10 बजे व सायं 6 बजे Telegram पर द्विभाषी पिछले वर्ष प्रश्न क्विज़ पोल, तत्काल उत्तर सहित।'],
 ];
 
-export const FREE_PAGE_SEO_ROUTES = FREE_PAGE_COPY.flatMap(([key, enTitle, hiTitle, enDesc, hiDesc]) => [
-  {
-    routeKey: key,
-    path: `/${key}`,
-    title: `${enTitle} | RailwayPrep PRO`,
-    description: enDesc,
-    keywords: `${enTitle.toLowerCase()}, railway exam free tool, RRB NTPC ALP Group D`,
-    changefreq: 'weekly',
-    priority: '0.85',
-    ogType: 'website',
-  },
-  {
-    routeKey: `hi/${key}`,
-    path: `/hi/${key}`,
-    lang: 'hi',
-    title: `${hiTitle} | RailwayPrep PRO`,
-    description: hiDesc,
-    keywords: `${hiTitle}, रेलवे परीक्षा मुफ़्त टूल, RRB NTPC ALP Group D हिंदी`,
-    changefreq: 'weekly',
-    priority: '0.85',
-    ogType: 'website',
-  },
-]);
+const WIDGET_UTILITY_KEYS = new Set(['daily-quiz-widget', 'telegram-daily-question']);
+
+export const FREE_PAGE_SEO_ROUTES = FREE_PAGE_COPY.flatMap(([key, enTitle, hiTitle, enDesc, hiDesc]) => {
+  const isWidgetOnly = WIDGET_UTILITY_KEYS.has(key);
+  const widgetMeta = isWidgetOnly ? { noindex: true, excludeFromSitemap: true, priority: '0.1' } : {};
+  return [
+    {
+      routeKey: key,
+      path: `/${key}`,
+      title: `${enTitle} | RailwayPrep PRO`,
+      description: enDesc,
+      keywords: `${enTitle.toLowerCase()}, railway exam free tool, RRB NTPC ALP Group D`,
+      changefreq: 'weekly',
+      priority: '0.85',
+      ogType: 'website',
+      ...widgetMeta,
+    },
+    {
+      routeKey: `hi/${key}`,
+      path: `/hi/${key}`,
+      lang: 'hi',
+      title: `${hiTitle} | RailwayPrep PRO`,
+      description: hiDesc,
+      keywords: `${hiTitle}, रेलवे परीक्षा मुफ़्त टूल, RRB NTPC ALP Group D हिंदी`,
+      changefreq: 'weekly',
+      priority: '0.85',
+      ogType: 'website',
+      ...widgetMeta,
+    },
+  ];
+});
 
 // RRB NTPC post-wise pages (REA batch 1): one page per post with verified
 // vacancy, salary, eligibility, medical standard and job profile.

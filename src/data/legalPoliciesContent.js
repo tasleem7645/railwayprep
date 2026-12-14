@@ -71,6 +71,13 @@ export function getLegalPolicySections() {
             `${meta.brandName} is a private educational initiative and is NOT affiliated with the Ministry of Railways, any Railway Recruitment Board (RRB/RRC), RDSO, or Tata Consultancy Services (TCS / TCS iON).`,
           ],
         },
+        {
+          heading: '5. Editorial & Content Verification Standards',
+          paragraphs: [
+            'Every mock test series, bilingual science note, exam calendar table, and syllabus guide published on RailwayPrep PRO is compiled and cross-checked against official Railway Recruitment Board (RRB) CEN notifications, Digialm candidate response keys, and NCERT Class 9–10 textbooks.',
+            'Previous-year questions are enriched with original step-by-step solutions written specifically for student preparation. When students submit an error report or new question correction, our editorial review team verifies it against official sources before updating the question bank.',
+          ],
+        },
       ],
     },
 
@@ -113,11 +120,11 @@ export function getLegalPolicySections() {
           ],
         },
         {
-          heading: '4. Cookies, Local Storage & Advertising Partners',
+          heading: '4. Cookies, Consent Choices & Advertising Partners',
           paragraphs: [
-            'We use browser storage (localStorage and session cookies) strictly required for login persistence, saved exam sessions, language preferences, and progress sync.',
-            'Free-tier pages may show advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a visitor\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve ads to our visitors based on their visit to this site and/or other sites on the Internet.',
-            'You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com), and you can opt out of some third-party vendors\' use of cookies for personalised advertising at www.aboutads.info. Advertising cookies are loaded only after you accept non-essential cookies in our cookie banner; choosing "Essential" keeps ads and analytics cookies off. Paid Pass Pro members receive an ad-free learning environment.',
+            'We use essential browser storage (localStorage and session tokens) strictly required for login persistence, saved exam sessions, language preferences, and progress sync.',
+            'Free-tier pages may display advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a visitor\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve personalised ads based on visits to this site and/or other sites on the Internet.',
+            'We honour your privacy choices using Regional Google Consent Mode v2: visitors from the EEA, UK, and Switzerland start with non-essential analytics and personalised ad cookies turned off until explicitly accepted, while visitors in India and other regions can opt out anytime using the Cookie Settings link in the website footer. Selecting "Reject All" or "Essential" disables analytics storage cookies and personalised ad cookies; free-tier pages may then serve only non-personalised / cookieless contextual Limited Ads. You can also opt out of personalised advertising via Google Ads Settings (adssettings.google.com) or www.aboutads.info. Paid Pass Pro members receive a completely ad-free learning environment.',
           ],
         },
         {
@@ -281,6 +288,18 @@ export function getLegalPolicySections() {
             'For authentic CEN recruitment notifications, exam dates, admit cards, city intimation slips, fee rules, and official results, candidates must always rely solely on government portals such as indianrailways.gov.in and regional RRB websites (e.g., rrbcdg.gov.in, rrbapply.gov.in).',
           ],
         },
+        {
+          heading: '3. Statistical Cutoffs, Ranks & Calculators',
+          paragraphs: [
+            'Cutoff predictors, shift normalisation averages, salary estimates, and score percentiles shown across RailwayPrep PRO tools are independent statistical projections derived from student-submitted scores and published 7th CPC / CEN formulas. They are strictly educational aids and do not guarantee final merit list selection or normalised official marks.',
+          ],
+        },
+        {
+          heading: '4. Content Accuracy & Corrections',
+          paragraphs: [
+            `While our editorial team reviews bilingual solutions, diagrams, and exam summaries regularly against NCERT textbooks and official keys, candidates who notice any clerical discrepancy or translation issue are encouraged to write to ${meta.supportEmail} with the Question ID or URL for prompt review.`,
+          ],
+        },
       ],
     },
 
@@ -320,6 +339,12 @@ export function getLegalPolicySections() {
           heading: '4. Independent Status',
           paragraphs: [
             `${meta.brandName} is an independent educational practice portal. It is NOT affiliated with the Ministry of Railways, any Railway Recruitment Board (RRB/RRC), RDSO, or TCS / TCS iON. For official notifications, admit cards and results, always check the official RRB website for your zone.`,
+          ],
+        },
+        {
+          heading: '5. Editorial Corrections & Institutional Feedback',
+          paragraphs: [
+            `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 1,075+ mock papers and 21,483+ bilingual PYQ explanations.`,
           ],
         },
       ],
