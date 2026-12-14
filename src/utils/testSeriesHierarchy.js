@@ -186,6 +186,33 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'je',
+    title: 'RRB JE (Junior Engineer)',
+    shortTitle: 'RRB JE',
+    badge: 'CEN 03/2024',
+    sublabel: 'CBT-1 2024: 9 Full Shifts, Sectionals & Chapter-wise Sets',
+    forceStageStep: true,
+    forceYearStep: true,
+    stages: [
+      {
+        key: 'cbt1',
+        label: 'CBT-1 (Stage 1)',
+        shortLabel: 'CBT-1',
+        patternInfo: '100 Qs • 90 Mins • Maths 30 • Reasoning 25 • GA 15 • Science 30',
+        years: ['2024'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      {
+        key: '2024',
+        label: '2024 Exam Cycle (CEN 03/2024)',
+        shortLabel: '2024 (CEN 03/24)',
+        subtitle: 'CBT-1 held 16-18 Dec 2024 • 9 Full Shifts + Sectionals + Chapter-wise Sets',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -202,6 +229,15 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  // JE chapter titles can contain other subjects' keywords (e.g. GA
+  // "Current Affairs..."); resolve JE strictly from its section.
+  if (id.startsWith('rrb-je-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('math')) return 'maths';
+    if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
+    if (s.includes('general awareness')) return 'ga';
+    if (s.includes('science')) return 'science';
+  }
   const title = String(test.title || '').toLowerCase();
   const sec = String(test.section || test.sections?.[0]?.name || test.sections?.[0] || '').toLowerCase();
 
@@ -222,6 +258,12 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+
+  // RRB JE 2024 CBT-1 (CEN 03/2024) — explicit, checked before any generic
+  // CBT-1/CBT-2 rules so JE tests never mix into ALP.
+  if (ey === 'je-2024-cbt1' || String(test.id || '').startsWith('rrb-je-2024-cbt1-')) {
+    return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
 
   // CEN 01/2024 CBT-2 Part A (held May 2025) stays in the 2024 cycle,
   // separate from the 2025 and 2026 ALP cycles.
@@ -347,6 +389,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === '2026' || k === 'alp-2026') {
     return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'je' || k === 'je-2024' || k === 'je-2024-cbt1' || k === 'rrb-je') {
+    return { examKey: 'je', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -388,7 +433,7 @@ export function normalizeSelection(raw) {
   if (cbtKey && cbtKey !== 'all' && !def.stages.some((s) => s.key === cbtKey)) {
     cbtKey = null;
   }
-  if (!cbtKey && def.stages.length === 1) {
+  if (!cbtKey && def.stages.length === 1 && !def.forceStageStep) {
     cbtKey = def.stages[0].key;
   }
 
@@ -409,7 +454,7 @@ export function normalizeSelection(raw) {
   if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
     yearKey = null;
   }
-  if (!yearKey && def.years.length === 1) {
+  if (!yearKey && def.years.length === 1 && !def.forceYearStep) {
     yearKey = def.years[0].key;
   }
 
