@@ -23,7 +23,7 @@ const NAV_LINKS = [
       'tools/rrb-paramedical-answer-key-calculator',
     ],
   },
-  { label: 'Live Tests', tab: 'live-tests', match: ['live-tests'] },
+  { label: 'Live Tests', tab: 'live-tests', match: ['live-tests'], hotBadge: '🔥 HOT' },
   { label: 'Notes', tab: 'super-coaching', match: ['super-coaching', 'notes'] },
   { label: 'Tools', tab: 'tools', match: ['tools'], excludeAnswerKey: true },
 ];
@@ -103,11 +103,16 @@ export default function Navbar({
                 type="button"
                 onClick={() => go(link.tab)}
                 aria-current={isActive(link) ? 'page' : undefined}
-                className={`relative min-h-[44px] px-2 xl:px-2.5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
+                className={`relative min-h-[44px] px-2 xl:px-2.5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1 ${
                   isActive(link) ? 'text-[#C24E0A]' : 'text-[#33475C] hover:text-[#102A43]'
                 }`}
               >
-                {link.label}
+                <span>{link.label}</span>
+                {link.hotBadge && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9.5px] font-black leading-none tracking-tight rp-keep-white">
+                    {link.hotBadge}
+                  </span>
+                )}
                 {isActive(link) && (
                   <span aria-hidden="true" className="absolute left-2 right-2 bottom-1.5 h-[2px] rounded-full bg-[#C24E0A]" />
                 )}

@@ -139,6 +139,16 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
           <p className="text-[13.5px] leading-relaxed text-[#3D4A57]">{body}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {onNavigateTab && (
+            <a
+              href="/live-tests"
+              onClick={(e) => { e.preventDefault(); onNavigateTab('live-tests'); }}
+              className="min-h-[46px] px-4 rounded-[10px] bg-[#181B22] hover:bg-[#252936] text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 touch-manipulation rp-keep-white border border-[#EA580C]/60"
+            >
+              <span aria-hidden="true">🔥</span>
+              {ctx.hindi ? 'लाइव कॉन्टेस्ट (इनाम व सर्टिफिकेट)' : 'HOT Live Contest & Prizes'}
+            </a>
+          )}
           <a
             href={href}
             onClick={open}

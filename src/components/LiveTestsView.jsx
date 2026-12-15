@@ -137,6 +137,9 @@ export default function LiveTestsView({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10.5px] font-black uppercase tracking-wider rp-keep-white">
+                <span aria-hidden="true">🔥</span> HOT CONTEST
+              </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" aria-hidden="true" />
                 {fullSlot?.state === 'live'

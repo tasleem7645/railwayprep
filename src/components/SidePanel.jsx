@@ -222,11 +222,13 @@ export default function SidePanel({
         {badge && (
           <span
             className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-              badge === 'LIVE'
-                ? 'bg-[#DC2626] text-white'
+              badge === 'LIVE' || String(badge).includes('HOT')
+                ? 'bg-[#DC2626] text-white rp-keep-white'
                 : badge === 'FREE'
                   ? 'bg-[#16A34A]/20 text-[#4ADE80]'
-                  : 'bg-[#2B3140] text-slate-300'
+                  : String(badge).includes('NEW')
+                    ? 'bg-[#EA580C]/25 text-[#FDBA74]'
+                    : 'bg-[#2B3140] text-slate-300'
             }`}
           >
             {badge}
@@ -354,9 +356,10 @@ export default function SidePanel({
           />
           <NavItem
             icon={Radio}
-            label="Live Tests"
+            label="Live Contest"
             tab="live-tests"
-            badge="LIVE"
+            badge="🔥 HOT"
+            dot
             onClick={() => go({ tab: 'live-tests', search: '' })}
           />
           <NavItem

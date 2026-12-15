@@ -142,6 +142,7 @@ export function examSubSections(exam, { testCountLabel, pyqCountLabel } = {}) {
     links.push(item('CBAT Simulator', 'Stage-3 psychometric batteries with T-score', { tab: 'tools/alp-cbat-psycho-test', examId: exam.id }, 'FREE'));
   }
   links.push(item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz', examId: exam.id }, 'FREE'));
+  links.push(item('All-India Live Contest', 'Mixed multi-shift test • Win ₹100 + Certificate', { tab: 'live-tests', examId: exam.id }, '🔥 HOT'));
   return links;
 }
 
@@ -201,6 +202,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       label: 'Test Series',
       rail: [
         rail('all-tests', 'All Mock Tests', `${testCountLabel || ''} tests — free to start`, { tab: 'mock-tests', search: '' }, [
+          item('All-India Live Contest (9 AM–9 PM)', 'Mixed multi-shift CBT · Prizes & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
           item('Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, 'FREE'),
           item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, 'FREE'),
           item('PYQ Practice', `${pyqCountLabel || ''} previous-year questions`, { tab: 'pyq-explorer', search: '' }),
@@ -322,6 +324,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('Free Notes PDFs', 'Printable A4 packs', { tab: 'free-pdfs' }, 'FREE'),
         ]),
         rail('more-plans', 'Plans & Account', 'Pass Pro and pricing', { tab: 'pricing' }, [
+          item('All-India Live Contest', '9 PM Results, Mystery Gifts & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
           item('Pass Pro', 'Plans & pricing — ₹49/year', { tab: 'pricing' }),
           item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
           item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
