@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, BookOpen, ChevronRight, FileCheck2, Play } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, ChevronRight, FileCheck2, Gauge, Play, Sparkles } from 'lucide-react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
 import {
   buildBreadcrumbListSchema,
@@ -9,6 +9,8 @@ import {
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS, getPyqTopicBySlug } from '../data/pyqTopicsData';
 import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
+import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
+import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
   buildPreparationStrategy, stageKeyFacts,
@@ -562,6 +564,18 @@ const PYQ_SUBJECT_TOTALS = Object.fromEntries(
   )
 );
 
+const EXAM_PROFILE_MAP = {
+  'rrb-ntpc': 'ntpc-grad-2026',
+  'rrb-alp': 'alp-2026',
+  'rrb-group-d': 'groupd-2025',
+  'rrb-technician': 'tech3-2024',
+};
+
+const MINI_QUIZ_TRACK_MAP = {
+  'rrb-alp': 'alp',
+  'rrb-group-d': 'groupd',
+};
+
 function trSubject(name, lang) {
   if (lang !== 'hi') return name;
   return SUBJECT_HI[name] || name;
@@ -590,6 +604,10 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   const heroJourney = lang === 'hi' && page.stagesHi
     ? page.stagesHi.map(([title, desc], i) => ({ step: i + 1, title, desc }))
     : (heroExam?.pipeline || []);
+  const pyqProfileKey = EXAM_PROFILE_MAP[baseKey] || 'all';
+  const pyqProfile = PYQ_WEIGHTAGE_STATS.examProfiles.find((p) => p.key === pyqProfileKey)
+    || PYQ_WEIGHTAGE_STATS.examProfiles.find((p) => p.key === 'all');
+  const miniQuizTrack = MINI_QUIZ_TRACK_MAP[baseKey] || 'ntpc';
 
   // FAQPage + BreadcrumbList JSON-LD matching the visible FAQ section and
   // breadcrumb below (the static generator emits the same schema).
@@ -603,7 +621,6 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
           { name: page.crumb, path: `/${routeKey}` },
         ]),
       ]),
-    // page/L are derived from routeKey alone.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [routeKey]
   );
@@ -618,71 +635,102 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   };
 
   return (
-    <div className="bg-[#F5F8FC] text-[#1C2733]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#5B6570] mb-3">
-          <a href={lang === 'hi' ? '/hi' : '/'} onClick={nav(lang === 'hi' ? 'hi' : 'home')} className="hover:text-[#C24E0A] hover:underline">{L.home}</a>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href="/syllabus" onClick={nav('syllabus')} className="hover:text-[#C24E0A] hover:underline">{L.exams}</a>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="text-[#102A43] font-semibold">{page.crumb}</span>
-        </nav>
+    <div className={SEO_PAGE}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+            <a href={lang === 'hi' ? '/hi' : '/'} onClick={nav(lang === 'hi' ? 'hi' : 'home')} className="hover:text-[#EA580C] hover:underline">{L.home}</a>
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <a href="/syllabus" onClick={nav('syllabus')} className="hover:text-[#EA580C] hover:underline">{L.exams}</a>
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{page.crumb}</span>
+          </nav>
 
-        {counterpart && (
-          <p className="mb-2 text-[14px] text-[#5B6570]">
-            <span className="font-semibold text-[#102A43]">{lang === 'hi' ? 'हिंदी' : 'English'}</span>
-            {' | '}
-            <a href={counterpart.href} onClick={nav(counterpart.route)} className="font-semibold text-[#C24E0A] hover:underline">{counterpart.label}</a>
-          </p>
-        )}
-        <div className="rp-keep-dark mt-2 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] shadow-sm p-6 sm:p-9">
-          <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#EA580C] mb-4" />
-          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-white leading-tight">{page.heading}</h1>
-          <p className="mt-3 text-base sm:text-[17px] text-slate-300 leading-relaxed max-w-3xl">{page.intro}</p>
-          <KeyFactChips facts={heroFacts} className="mt-5" />
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-          {page.mockLinks.map((link, i) => (
-            <a
-              key={link.track}
-              href={link.href}
-              onClick={nav('mock-tests', { year: link.track })}
-              className={
-                i === 0
-                  ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-7 rounded-lg bg-[#EA580C] text-white text-[15px] font-bold hover:bg-[#C24E0A] transition-colors'
-                  : 'inline-flex items-center justify-center gap-2 min-h-[50px] px-7 rounded-lg bg-white/10 border border-white/25 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors'
-              }
-            >
-              <Play className="w-4 h-4" aria-hidden="true" />
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="/pyq-explorer"
-            onClick={nav('pyq-explorer')}
-            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white/10 border border-white/30 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors"
-          >
-            <BookOpen className="w-4 h-4" aria-hidden="true" />
-            {L.pyq}
-          </a>
-          </div>
+          {counterpart && (
+            <p className="text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">
+              <span className="font-semibold text-[#111827] dark:text-[#F8FAFC]">{lang === 'hi' ? 'हिंदी' : 'English'}</span>
+              {' | '}
+              <a href={counterpart.href} onClick={nav(counterpart.route)} className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">{counterpart.label}</a>
+            </p>
+          )}
         </div>
 
+        {/* Option 3 Charcoal Exam Masthead Hero */}
+        <section className={SEO_HERO}>
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            {heroExam?.notificationNo && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                {heroExam.notificationNo}
+              </span>
+            )}
+            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold">
+              {lang === 'hi' ? 'द्विभाषी (हिंदी + English) CBT पैटर्न' : 'Bilingual (Hindi + English) CBT Blueprint'}
+            </span>
+          </div>
+
+          <h1 className="font-display text-[27px] sm:text-[36px] font-black tracking-tight text-white leading-tight">
+            {page.heading}
+          </h1>
+          <p className="mt-3 text-[15px] sm:text-[16.5px] text-slate-300 leading-relaxed max-w-3xl">
+            {page.intro}
+          </p>
+          <KeyFactChips facts={heroFacts} darkHero className="mt-5" />
+
+          <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+            {page.mockLinks.map((link, i) => (
+              <a
+                key={link.track}
+                href={link.href}
+                onClick={nav('mock-tests', { year: link.track })}
+                className={
+                  i === 0
+                    ? 'inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[14.5px] font-extrabold transition-colors shadow-xs'
+                    : 'inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-white/10 border border-white/25 text-white rp-keep-white text-[14.5px] font-bold hover:bg-white/20 transition-colors'
+                }
+              >
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="/pyq-explorer"
+              onClick={nav('pyq-explorer')}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl bg-white/10 border border-white/25 text-white rp-keep-white text-[14.5px] font-semibold hover:bg-white/20 transition-colors"
+            >
+              <BookOpen className="w-4 h-4 text-[#FDBA74]" aria-hidden="true" />
+              {L.pyq}
+            </a>
+            {page.cutoff && (
+              <a
+                href={page.cutoff.href}
+                onClick={nav(page.cutoff.route)}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl bg-white/10 border border-white/25 text-white rp-keep-white text-[14.5px] font-semibold hover:bg-white/20 transition-colors"
+              >
+                <Gauge className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+                {lang === 'hi' ? 'अपेक्षित कटऑफ' : 'Expected Cutoff'}
+              </a>
+            )}
+          </div>
+        </section>
+
         {heroJourney.length > 0 && (
-          <section className="mt-6 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] px-4 sm:px-6 py-5" aria-label={L.stages}>
+          <section className={`mt-6 ${SEO_CARD} px-4 sm:px-6 py-5`} aria-label={L.stages}>
             <StageJourney steps={heroJourney} showDetails={false} />
           </section>
         )}
 
         {/* Answer-key notice — highlighted so candidates spot it immediately */}
-        <section className="mt-6 rounded-2xl border border-l-4 border-[#DFE3E8] dark:border-[#252B3B] border-l-[#EA580C] bg-white dark:bg-[#141822] shadow-xs p-5 sm:p-7" aria-label={page.answerKey.label}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section className={`mt-6 ${SEO_CARD} border-l-4 border-l-[#EA580C] p-5 sm:p-6`} aria-label={page.answerKey.label}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="min-w-0">
-              <span className="inline-block px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-block px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold uppercase tracking-wider">
                 {lang === 'hi' ? 'आंसर की' : 'Answer Key'}
               </span>
-              <h2 className="mt-3 text-[20px] sm:text-[22px] font-bold tracking-tight leading-snug text-[#102A43] dark:text-[#F8FAFC] break-words">{page.answerKey.label}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+              <h2 className="mt-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight leading-snug text-[#111827] dark:text-[#F8FAFC] break-words">
+                {page.answerKey.label}
+              </h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                 {lang === 'hi'
                   ? 'परीक्षा के बाद अपनी Digialm रिस्पॉन्स शीट से स्कोर, सामान्यीकृत अंक और ज़ोन रैंक मुफ़्त जाँचें।'
                   : 'After your exam, check your score, normalised marks and zone rank free from your Digialm response sheet.'}
@@ -691,7 +739,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <a
               href={page.answerKey.href}
               onClick={nav(page.answerKey.route)}
-              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[50px] w-full sm:w-auto px-7 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[15px] font-bold text-center transition-colors"
+              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[14.5px] font-bold text-center transition-colors"
             >
               <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               {lang === 'hi' ? 'स्कोर जाँचें' : 'Check My Score'}
@@ -699,46 +747,96 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
           </div>
         </section>
 
+        {/* Option 3 62/38 PYQ Subject Weightage Matrix + Inline Mini PYQ Widget */}
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {pyqProfile && (
+            <section className={`lg:col-span-6 ${SEO_CARD} p-5 sm:p-6`} aria-label="Subject PYQ Weightage">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                <h2 className="text-[17px] sm:text-[18px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
+                  <BarChart3 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                  {lang === 'hi' ? 'विषय-वार वास्तविक PYQ वेटेज' : 'Real PYQ Subject Weightage Matrix'}
+                </h2>
+                <span className="text-[11.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                  {pyqProfile.shiftsCount} shifts · {pyqProfile.totalQuestions?.toLocaleString('en-IN')} Qs
+                </span>
+              </div>
+              <div className="mt-4 space-y-3.5">
+                {(pyqProfile.subjects || []).slice(0, 5).map((sub) => (
+                  <div key={sub.subject}>
+                    <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                      <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">{trSubject(sub.subject, lang)}</span>
+                      <span className="font-bold text-[#C24E0A] dark:text-[#FB923C] tabular-nums">
+                        {sub.pctOfExam}% · ~{sub.avgPerShift} Q/shift
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full bg-slate-200 dark:bg-[#252B3B] overflow-hidden">
+                      <div className="h-full rounded-full bg-[#EA580C]" style={{ width: `${Math.min(100, sub.pctOfExam)}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className={pyqProfile ? 'lg:col-span-6 [&>section]:mt-0' : 'lg:col-span-12 [&>section]:mt-0'}>
+            <InlineMiniPyqQuiz
+              examKey={miniQuizTrack}
+              examLabel={page.crumb}
+              contextTag={`exam_landing_${baseKey}`}
+              onStartMock={() => {
+                if (onNavigateTab) {
+                  onNavigateTab('mock-tests', { year: page.mockLinks[0]?.track });
+                } else {
+                  window.location.href = page.mockLinks[0]?.href || '/mock-tests';
+                }
+              }}
+            />
+          </div>
+        </div>
+
         {page.practiceNote && (
-          <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-7" aria-label={L.practiceTitle}>
-            <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.practiceTitle}</h2>
-            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{page.practiceNote}</p>
+          <section className={`mt-6 ${SEO_CARD} p-5 sm:p-7`} aria-label={L.practiceTitle}>
+            <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+              <span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#EA580C] shrink-0" />
+              {L.practiceTitle}
+            </h2>
+            <p className="mt-2 text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{page.practiceNote}</p>
             {(page.practiceSets || []).length > 0 && (
               <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {page.practiceSets.map((set) => {
                   const subjectTotal = PYQ_SUBJECT_TOTALS[set.statsSubject];
                   const topics = (set.topics || []).map((slug) => getPyqTopicBySlug(slug)).filter(Boolean);
                   return (
-                    <div key={set.param + set.subject} className="border border-[#E1E9F1] bg-[#F5F8FC] rounded-2xl p-5">
-                      <h3 className="text-base font-bold text-[#102A43]">
+                    <div key={set.param + set.subject} className={`${SEO_MUTED} p-5`}>
+                      <h3 className="text-base font-bold text-[#111827] dark:text-[#F8FAFC]">
                         {trSubject(set.subject, lang)}
-                        <span className="font-semibold text-[#5B6570]"> · {L.practiceInExam(set.examQuestions)}</span>
+                        <span className="font-semibold text-[#64748B] dark:text-[#94A3B8]"> · {L.practiceInExam(set.examQuestions)}</span>
                       </h3>
                       {subjectTotal ? (
-                        <p className="mt-1 text-[13px] text-[#5B6570]">
+                        <p className="mt-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
                           {L.practiceAnalysed(subjectTotal.toLocaleString('en-IN'), PYQ_ANALYSED_SHIFTS)}
                         </p>
                       ) : null}
                       <a
                         href={`/pyq-explorer?subject=${set.param}`}
                         onClick={nav('pyq-explorer', { search: `?subject=${set.param}` })}
-                        className="mt-4 flex sm:inline-flex items-center justify-center gap-1.5 min-h-[48px] w-full sm:w-auto px-6 rounded-[10px] bg-[#C24E0A] text-white text-[15px] font-bold hover:bg-[#A84308] text-center transition-colors"
+                        className="mt-4 flex sm:inline-flex items-center justify-center gap-1.5 min-h-[46px] w-full sm:w-auto px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[14.5px] font-bold text-center transition-colors"
                       >
-                        <Play className="w-4 h-4" aria-hidden="true" />
+                        <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                         {L.practiceStart}
                       </a>
                       {topics.length > 0 && (
-                        <ul className="mt-3 space-y-2 text-[15px]">
+                        <ul className="mt-3.5 space-y-2 text-[14.5px]">
                           {topics.map((t) => (
                             <li key={t.slug}>
                               <a
                                 href={`/pyq-explorer?topic=${t.slug}`}
                                 onClick={nav('pyq-explorer', { search: `?topic=${t.slug}` })}
-                                className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline"
+                                className="font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline"
                               >
                                 {lang === 'hi' ? t.nameHi : t.name}
                               </a>
-                              <span className="text-[#5B6570]"> — {L.practiceTopicAnalysed(t.count.toLocaleString('en-IN'), t.avgPerShift)}</span>
+                              <span className="text-[#64748B] dark:text-[#94A3B8]"> — {L.practiceTopicAnalysed(t.count.toLocaleString('en-IN'), t.avgPerShift)}</span>
                             </li>
                           ))}
                         </ul>
@@ -750,11 +848,11 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             )}
             {(page.practiceLinks || []).length > 0 && (
               <>
-                <h3 className="mt-4 text-[15px] font-bold text-[#102A43]">{L.practiceMore}</h3>
+                <h3 className="mt-5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC]">{L.practiceMore}</h3>
                 <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
                   {page.practiceLinks.map((l) => (
                     <li key={l.href}>
-                      <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline">{l.label}</a>
+                      <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#C24E0A] dark:text-[#FB923C] hover:underline">{l.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -764,17 +862,20 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
         )}
 
         {exams.map((exam) => (
-          <section key={exam.id} className="mt-6 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8">
-            <h2 className="flex items-center gap-2.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-7 rounded-full bg-[#C24E0A] shrink-0" />{lang === 'hi' ? (EXAM_NAME_HI[exam.id] || exam.name) : exam.name}</h2>
+          <section key={exam.id} className={`mt-6 ${SEO_CARD} p-5 sm:p-8`}>
+            <h2 className="flex items-center gap-2.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+              <span aria-hidden="true" className="w-1 h-7 rounded-full bg-[#EA580C] shrink-0" />
+              {lang === 'hi' ? (EXAM_NAME_HI[exam.id] || exam.name) : exam.name}
+            </h2>
             {exam.qualification && (
-              <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
-                <span className="font-semibold text-[#1C2733]">{L.qualification}</span>
+              <p className="mt-2.5 text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+                <span className="font-semibold text-[#111827] dark:text-[#F8FAFC]">{L.qualification}</span>
                 {exam.qualification}
               </p>
             )}
 
-            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.eligibility}</h3>
-            <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <h3 className="mt-7 text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">{L.eligibility}</h3>
+            <dl className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
                 [L.qualification.replace(/:\s*$/, ''), exam.qualification],
                 [L.age, exam.ageLimit],
@@ -783,15 +884,15 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 [L.medical, exam.medicalStandard],
                 [L.notification, exam.notificationNo],
               ].filter(([, value]) => value).map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] px-4 py-3.5">
-                  <dt className="text-[12px] font-bold uppercase tracking-wide text-[#5B6570]">{label}</dt>
-                  <dd className="mt-1 text-[15px] font-semibold text-[#102A43] leading-relaxed break-words">{value}</dd>
+                <div key={label} className={`${SEO_MUTED} px-4 py-3.5`}>
+                  <dt className="text-[11.5px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">{label}</dt>
+                  <dd className="mt-1 text-[14.5px] font-semibold text-[#111827] dark:text-[#F8FAFC] leading-relaxed break-words">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[13.5px] text-[#5B6570] leading-relaxed">{L.verifyEligibility}</p>
+            <p className="mt-3 text-[13.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">{L.verifyEligibility}</p>
 
-            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.pattern}</h3>
+            <h3 className="mt-8 text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">{L.pattern}</h3>
             <div className="mt-4 space-y-5">
               {(exam.stages || []).map((stage, stageIndex) => (
                 <StageCard
@@ -804,7 +905,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               ))}
             </div>
 
-            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.syllabus}</h3>
+            <h3 className="mt-8 text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">{L.syllabus}</h3>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
               {(exam.subjectBreakdown || []).map((subject, subjectIndex) => (
                 <SyllabusSubjectCard
@@ -814,13 +915,15 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                   lang={lang}
                   subjectLabel={(name) => trSubject(name, lang)}
                   defaultOpen={subjectIndex === 0}
+                  practiceHref="/pyq-explorer"
+                  onPracticeClick={nav('pyq-explorer')}
                 />
               ))}
             </div>
 
             {((lang === 'hi' && page.stagesHi) || (exam.pipeline || []).length > 0) && (
               <>
-                <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.stages}</h3>
+                <h3 className="mt-8 text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">{L.stages}</h3>
                 <div className="mt-4">
                   <StageJourney
                     showStepper={false}
@@ -832,77 +935,83 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               </>
             )}
 
-            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.strategy}</h3>
+            <h3 className="mt-8 text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">{L.strategy}</h3>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
               {buildPreparationStrategy(exam, lang, (name) => trSubject(name, lang)).map((point, i) => (
-                <div key={point.title} className="rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] p-5">
-                  <p className="flex items-start gap-2.5 text-[15px] font-bold text-[#102A43] leading-snug">
-                    <span className="shrink-0 w-6 h-6 rounded-full bg-[#C24E0A] text-white text-[12px] font-extrabold flex items-center justify-center">{i + 1}</span>
+                <div key={point.title} className={`${SEO_MUTED} p-5`}>
+                  <p className="flex items-start gap-2.5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug">
+                    <span className="shrink-0 w-6 h-6 rounded-full bg-[#EA580C] text-white rp-keep-white text-[12px] font-extrabold flex items-center justify-center">{i + 1}</span>
                     {point.title}
                   </p>
-                  <p className="mt-2 text-[14.5px] text-[#3D4A57] leading-relaxed">{point.body}</p>
+                  <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{point.body}</p>
                 </div>
               ))}
             </div>
           </section>
         ))}
 
-        <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8" aria-label={L.cutoffTitle}>
-          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.cutoffTitle}</h2>
-          <p className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed max-w-3xl">
+        <section className={`mt-6 ${SEO_CARD} p-5 sm:p-8`} aria-label={L.cutoffTitle}>
+          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            <span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#EA580C] shrink-0" />
+            {L.cutoffTitle}
+          </h2>
+          <p className="mt-3 text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-3xl">
             {lang === 'hi'
               ? 'कटऑफ हर ज़ोन, श्रेणी और पद के अनुसार अलग होता है और प्रश्नपत्र की कठिनाई व रिक्तियों पर निर्भर करता है, इसलिए किसी एक संख्या को अंतिम कटऑफ न मानें। परीक्षा के बाद आंसर की से अपना स्कोर जाँचें और अपेक्षित कटऑफ बेंचमार्क से तुलना करके अपनी स्थिति समझें।'
               : 'Cutoffs differ by zone, category and post, and they depend on paper difficulty and the number of vacancies — so never treat any single number as the final cutoff. After your exam, check your score from the answer key and compare it with the expected cutoff benchmarks to understand where you stand.'}
           </p>
           <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-3">
             {page.cutoff && (
-              <a href={page.cutoff.href} onClick={nav(page.cutoff.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-[#102A43] text-white text-[15px] font-bold hover:bg-[#1B3A5C] transition-colors">
+              <a href={page.cutoff.href} onClick={nav(page.cutoff.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#181B22] hover:bg-[#252936] text-white rp-keep-white text-[14.5px] font-bold transition-colors">
                 {page.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             )}
-            <a href={page.answerKey.href} onClick={nav(page.answerKey.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+            <a href={page.answerKey.href} onClick={nav(page.answerKey.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] text-[#111827] dark:text-[#F8FAFC] text-[14.5px] font-semibold hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C] transition-colors">
               <FileCheck2 className="w-4 h-4" aria-hidden="true" /> {page.answerKey.label}
             </a>
-            <a href="/tools" onClick={nav('tools')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+            <a href="/tools" onClick={nav('tools')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] text-[#111827] dark:text-[#F8FAFC] text-[14.5px] font-semibold hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C] transition-colors">
               {L.tools}
             </a>
           </div>
         </section>
 
-        <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8">
-          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.start}</h2>
+        <section className={`mt-6 ${SEO_CARD} p-5 sm:p-8`}>
+          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            <span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#EA580C] shrink-0" />
+            {L.start}
+          </h2>
           <ul className="mt-4 space-y-3 text-[15px]">
             {page.mockLinks.map((link) => (
               <li key={link.track}>
-                <a href={link.href} onClick={nav('mock-tests', { year: link.track })} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                  {link.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <a href={link.href} onClick={nav('mock-tests', { year: link.track })} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                  {link.label} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
                 </a>
               </li>
             ))}
             <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                {L.pyqTopic} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                {L.pyqTopic} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/syllabus" onClick={nav('syllabus', { examId: exams[0]?.id })} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                {L.fullSyllabus} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href="/syllabus" onClick={nav('syllabus', { examId: exams[0]?.id })} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                {L.fullSyllabus} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href={page.guide.href} onClick={nav(page.guide.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                {page.guide.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href={page.guide.href} onClick={nav(page.guide.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                {page.guide.label} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href={page.answerKey.href} onClick={nav(page.answerKey.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                <FileCheck2 className="w-4 h-4" aria-hidden="true" /> {page.answerKey.label}
+              <a href={page.answerKey.href} onClick={nav(page.answerKey.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                <FileCheck2 className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> {page.answerKey.label}
               </a>
             </li>
             {page.cutoff && (
               <li>
-                <a href={page.cutoff.href} onClick={nav(page.cutoff.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                  {page.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <a href={page.cutoff.href} onClick={nav(page.cutoff.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                  {page.cutoff.label} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
                 </a>
               </li>
             )}
@@ -911,55 +1020,58 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 <a
                   href={lang === 'hi' ? `/hi/study-plan/${baseKey}` : `/study-plan/${baseKey}`}
                   onClick={nav(lang === 'hi' ? `hi/study-plan/${baseKey}` : `study-plan/${baseKey}`)}
-                  className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words"
+                  className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words"
                 >
-                  {lang === 'hi' ? '30-दिन अध्ययन योजना (दिन-वार)' : '30-day study plan (day-by-day)'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  {lang === 'hi' ? '30-दिन अध्ययन योजना (दिन-वार)' : '30-day study plan (day-by-day)'} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
                 </a>
               </li>
             )}
             <li>
-              <a href={L.dailyQuizHref} onClick={nav(L.dailyQuizRoute)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                {L.dailyQuiz} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href={L.dailyQuizHref} onClick={nav(L.dailyQuizRoute)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                {L.dailyQuiz} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/tools" onClick={nav('tools')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline break-words">
-                {L.tools} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href="/tools" onClick={nav('tools')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] hover:underline break-words">
+                {L.tools} <ArrowRight className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               </a>
             </li>
           </ul>
-          <h3 className="mt-7 text-base font-bold text-[#102A43]">{lang === 'hi' ? 'टॉपिक-वार PYQ पेज' : 'Topic-wise PYQ pages'}</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5 text-[15px]">
+
+          <h3 className="mt-7 text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{lang === 'hi' ? 'टॉपिक-वार PYQ पेज' : 'Topic-wise PYQ pages'}</h3>
+          <ul className="mt-3 flex flex-wrap gap-2.5 text-[14px]">
             {PYQ_TOPICS.slice(0, 6).map((t) => (
               <li key={t.slug}>
-                <a href={t.path} onClick={nav(t.routeKey)} className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline">
+                <a href={t.path} onClick={nav(t.routeKey)} className="inline-block px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C]">
                   {lang === 'hi' ? t.nameHi : t.name}
                 </a>
               </li>
             ))}
             <li>
-              <a href={lang === 'hi' ? '/hi/current-affairs' : '/current-affairs'} onClick={nav(lang === 'hi' ? 'hi/current-affairs' : 'current-affairs')} className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline">
+              <a href={lang === 'hi' ? '/hi/current-affairs' : '/current-affairs'} onClick={nav(lang === 'hi' ? 'hi/current-affairs' : 'current-affairs')} className="inline-block px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C]">
                 {lang === 'hi' ? 'करंट अफेयर्स व GK' : 'Current affairs & GK'}
               </a>
             </li>
           </ul>
-          <h3 className="mt-7 text-base font-bold text-[#102A43]">{lang === 'hi' ? 'विषय नोट्स' : 'Subject notes'}</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5 text-[15px]">
+
+          <h3 className="mt-7 text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{lang === 'hi' ? 'विषय नोट्स' : 'Subject notes'}</h3>
+          <ul className="mt-3 flex flex-wrap gap-2.5 text-[14px]">
             {[['maths', lang === 'hi' ? 'गणित नोट्स' : 'Maths notes'], ['science', lang === 'hi' ? 'विज्ञान नोट्स' : 'Science notes'], ['reasoning', lang === 'hi' ? 'रीज़निंग नोट्स' : 'Reasoning notes'], ['general-awareness', lang === 'hi' ? 'सामान्य जागरूकता नोट्स' : 'General Awareness notes']].map(([slug, label]) => (
               <li key={slug}>
-                <a href={`/notes/${slug}`} onClick={nav(`notes/${slug}`)} className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline">{label}</a>
+                <a href={`/notes/${slug}`} onClick={nav(`notes/${slug}`)} className="inline-block px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C]">{label}</a>
               </li>
             ))}
           </ul>
-          <h3 className="mt-7 text-base font-bold text-[#102A43]">{L.other}</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5 text-[15px]">
+
+          <h3 className="mt-7 text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{L.other}</h3>
+          <ul className="mt-3 flex flex-wrap gap-2.5 text-[14px]">
             {ALL_EXAM_LINKS.filter((l) => l.route !== baseKey).map((l) => {
               const hiLink = lang === 'hi' && HINDI_PAGES[l.route]
                 ? { href: `/hi/${l.route}`, route: `hi/${l.route}` }
                 : l;
               return (
                 <li key={l.route}>
-                  <a href={hiLink.href} onClick={nav(hiLink.route)} className="font-semibold text-[#102A43] hover:text-[#C24E0A] hover:underline">{l.label}</a>
+                  <a href={hiLink.href} onClick={nav(hiLink.route)} className="inline-block px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C]">{l.label}</a>
                 </li>
               );
             })}
@@ -968,18 +1080,21 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
 
         <TelegramCta placement={`exam-landing-${baseKey}`} lang={lang} className="mt-6" />
 
-        <section className="mt-10">
-          <h2 className="flex items-center gap-2.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-7 rounded-full bg-[#C24E0A] shrink-0" />{L.faq}</h2>
-          <div className="mt-4 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] divide-y divide-[#E1E9F1] overflow-hidden">
+        <section className="mt-9">
+          <h2 className="flex items-center gap-2.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            <span aria-hidden="true" className="w-1 h-7 rounded-full bg-[#EA580C] shrink-0" />
+            {L.faq}
+          </h2>
+          <div className={`mt-4 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
             {page.faqs.map((faq) => (
               <details key={faq.q} className="px-5 sm:px-6 py-4">
-                <summary className="text-[15px] sm:text-base font-bold text-[#102A43] cursor-pointer">{faq.q}</summary>
-                <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{faq.a}</p>
+                <summary className="text-[15px] sm:text-base font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-5 text-[13px] text-[#5B6570] leading-relaxed">
-{L.disclaimer}
+          <p className="mt-5 text-[13px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+            {L.disclaimer}
           </p>
         </section>
       </div>

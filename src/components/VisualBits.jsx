@@ -1,18 +1,48 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-// Shared visual building blocks for the plain SEO/info templates
+// Shared visual building blocks for the SEO/info templates
 // (ExamInfo, Cutoff, NTPC post, PYQ paper, zone, legal, study guides).
 // Presentation only: callers pass the same facts/links they already had.
-// Option A light palette: navy #102A43, orange #C24E0A, soft tints.
+// Flagship Paper Light + Cool Midnight Dark Mode palette (#181B22 / #EA580C / #141822).
 
 export const TONES = {
-  navy: { chip: 'bg-[#EEF2F6] dark:bg-[#1E2433] text-[#102A43] dark:text-slate-200 border-[#DFE3E8] dark:border-[#252B3B]', icon: 'bg-[#181B22] text-white', bar: 'bg-[#181B22] dark:bg-slate-400', text: 'text-[#102A43] dark:text-[#F8FAFC]' },
-  orange: { chip: 'bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] border-orange-200 dark:border-orange-800/60', icon: 'bg-[#EA580C] text-white', bar: 'bg-[#EA580C]', text: 'text-[#EA580C] dark:text-[#FB923C]' },
-  blue: { chip: 'bg-sky-50 dark:bg-sky-950/50 text-[#1D6FB8] dark:text-[#38BDF8] border-sky-200 dark:border-sky-800/60', icon: 'bg-[#1D6FB8] text-white', bar: 'bg-[#2563EB] dark:bg-[#38BDF8]', text: 'text-[#1D6FB8] dark:text-[#38BDF8]' },
-  green: { chip: 'bg-emerald-50 dark:bg-emerald-950/50 text-[#16A34A] dark:text-[#22C55E] border-emerald-200 dark:border-emerald-800/60', icon: 'bg-[#16A34A] text-white', bar: 'bg-[#16A34A] dark:bg-[#22C55E]', text: 'text-[#16A34A] dark:text-[#22C55E]' },
-  amber: { chip: 'bg-amber-50 dark:bg-amber-950/50 text-[#D97706] dark:text-[#F59E0B] border-amber-200 dark:border-amber-800/60', icon: 'bg-[#D97706] text-white', bar: 'bg-[#D97706] dark:bg-[#F59E0B]', text: 'text-[#D97706] dark:text-[#F59E0B]' },
-  red: { chip: 'bg-red-50 dark:bg-red-950/50 text-[#DC2626] dark:text-[#EF4444] border-red-200 dark:border-red-800/60', icon: 'bg-[#DC2626] text-white', bar: 'bg-[#DC2626] dark:bg-[#EF4444]', text: 'text-[#DC2626] dark:text-[#EF4444]' },
+  navy: {
+    chip: 'bg-slate-100 dark:bg-[#1E2433] text-[#111827] dark:text-slate-200 border-[#DFE3E8] dark:border-[#252B3B]',
+    icon: 'bg-[#181B22] text-white',
+    bar: 'bg-[#181B22] dark:bg-slate-400',
+    text: 'text-[#111827] dark:text-[#F8FAFC]',
+  },
+  orange: {
+    chip: 'bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border-orange-200 dark:border-orange-800/60',
+    icon: 'bg-[#EA580C] text-white',
+    bar: 'bg-[#EA580C]',
+    text: 'text-[#C24E0A] dark:text-[#FB923C]',
+  },
+  blue: {
+    chip: 'bg-sky-50 dark:bg-sky-950/50 text-[#0369A1] dark:text-[#38BDF8] border-sky-200 dark:border-sky-800/60',
+    icon: 'bg-[#0284C7] text-white',
+    bar: 'bg-[#0284C7] dark:bg-[#38BDF8]',
+    text: 'text-[#0369A1] dark:text-[#38BDF8]',
+  },
+  green: {
+    chip: 'bg-emerald-50 dark:bg-emerald-950/50 text-[#15803D] dark:text-[#4ADE80] border-emerald-200 dark:border-emerald-800/60',
+    icon: 'bg-[#16A34A] text-white',
+    bar: 'bg-[#16A34A] dark:bg-[#22C55E]',
+    text: 'text-[#15803D] dark:text-[#4ADE80]',
+  },
+  amber: {
+    chip: 'bg-amber-50 dark:bg-amber-950/50 text-[#B45309] dark:text-[#FBBF24] border-amber-200 dark:border-amber-800/60',
+    icon: 'bg-[#D97706] text-white',
+    bar: 'bg-[#D97706] dark:bg-[#F59E0B]',
+    text: 'text-[#B45309] dark:text-[#FBBF24]',
+  },
+  red: {
+    chip: 'bg-rose-50 dark:bg-rose-950/50 text-[#BE123C] dark:text-[#FDA4AF] border-rose-200 dark:border-rose-800/60',
+    icon: 'bg-[#DC2626] text-white',
+    bar: 'bg-[#DC2626] dark:bg-[#EF4444]',
+    text: 'text-[#BE123C] dark:text-[#FDA4AF]',
+  },
 };
 
 export function tone(name) {
@@ -37,12 +67,12 @@ export function StatCard({ icon: Icon, label, value, sub, tone: toneName = 'navy
       <div className="flex items-center gap-2">
         {Icon && (
           <span className={`inline-flex items-center justify-center w-8 h-8 rounded-[10px] shrink-0 ${t.icon}`}>
-            <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+            <Icon className="w-4 h-4 rp-keep-white" aria-hidden="true" />
           </span>
         )}
         <span className="text-[11px] sm:text-[12px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#94A3B8] leading-tight">{label}</span>
       </div>
-      <div className="mt-2 text-[19px] sm:text-[22px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight break-words tabular-nums">{value}</div>
+      <div className="mt-2 text-[19px] sm:text-[22px] font-extrabold text-[#111827] dark:text-[#F8FAFC] leading-tight break-words tabular-nums">{value}</div>
       {sub && <div className="mt-0.5 text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-snug break-words">{sub}</div>}
       {typeof barValue === 'number' && barMax > 0 && (
         <MiniBar value={barValue} max={barMax} tone={toneName} className="mt-2.5" />
@@ -61,7 +91,7 @@ export function StatGrid({ children, cols = 4 }) {
 export function MiniBar({ value, max, tone: toneName = 'blue', className = '' }) {
   const pct = max > 0 ? Math.max(2, Math.min(100, (Number(value) / max) * 100)) : 0;
   return (
-    <div className={`h-1.5 rounded-full bg-[#E9EEF3] overflow-hidden ${className}`} aria-hidden="true">
+    <div className={`h-1.5 rounded-full bg-slate-200 dark:bg-[#252B3B] overflow-hidden ${className}`} aria-hidden="true">
       <div className={`h-full rounded-full ${tone(toneName).bar}`} style={{ width: `${pct}%` }} />
     </div>
   );
@@ -74,12 +104,12 @@ export function SectionHeading({ icon: Icon, tone: toneName = 'orange', eyebrow,
     <div className={`flex items-start gap-3 ${className}`}>
       {Icon && (
         <span className={`inline-flex items-center justify-center w-9 h-9 rounded-xl shrink-0 mt-0.5 ${t.icon}`}>
-          <Icon className="w-5 h-5" aria-hidden="true" />
+          <Icon className="w-5 h-5 rp-keep-white" aria-hidden="true" />
         </span>
       )}
       <div className="min-w-0">
         {eyebrow && <div className={`text-[11px] font-bold uppercase tracking-wider ${t.text}`}>{eyebrow}</div>}
-        <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43] dark:text-[#F8FAFC] leading-tight">{title}</h2>
+        <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-tight">{title}</h2>
         {sub && <p className="mt-1 text-[14px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">{sub}</p>}
       </div>
     </div>
@@ -93,14 +123,14 @@ export function StepList({ steps }) {
       {steps.map((step, i) => (
         <li key={step.title || i} className="relative flex gap-3.5">
           {i < steps.length - 1 && (
-            <span className="absolute left-[15px] top-9 bottom-[-14px] w-px bg-[#DCE6F0]" aria-hidden="true" />
+            <span className="absolute left-[15px] top-9 bottom-[-14px] w-px bg-[#DFE3E8] dark:bg-[#252B3B]" aria-hidden="true" />
           )}
-          <span className="relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#102A43] text-white text-[13px] font-extrabold shrink-0">
+          <span className="relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white text-[13px] font-extrabold shrink-0">
             {i + 1}
           </span>
           <div className="min-w-0 pt-1 text-[15px] leading-relaxed">
-            {step.title && <strong className="text-[#102A43]">{step.title}</strong>}
-            {step.desc && <span className="text-[#3D4A57]">{step.title ? ' — ' : ''}{step.desc}</span>}
+            {step.title && <strong className="text-[#111827] dark:text-[#F8FAFC]">{step.title}</strong>}
+            {step.desc && <span className="text-[#475569] dark:text-[#94A3B8]">{step.title ? ' — ' : ''}{step.desc}</span>}
           </div>
         </li>
       ))}
@@ -120,11 +150,11 @@ export function LinkTile({ href, onClick, icon: Icon, title, sub, tone: toneName
     >
       {Icon && (
         <span className={`inline-flex items-center justify-center w-9 h-9 rounded-xl shrink-0 ${t.icon}`}>
-          <Icon className="w-5 h-5" aria-hidden="true" />
+          <Icon className="w-5 h-5 rp-keep-white" aria-hidden="true" />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-bold text-[#102A43] dark:text-[#F8FAFC] leading-snug break-words">{title}</span>
+        <span className="block text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">{title}</span>
         {sub && <span className="block text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-snug break-words">{sub}</span>}
       </span>
       <ArrowRight className="w-4 h-4 shrink-0 text-[#EA580C] dark:text-[#FB923C] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />

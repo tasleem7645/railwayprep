@@ -1,25 +1,60 @@
 import React from 'react';
-import { BookOpen, ChevronDown, Clock, FileCheck2, HelpCircle, Play, ShieldCheck, Target } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Clock, FileCheck2, HelpCircle, Play, ShieldCheck, Target } from 'lucide-react';
 
 // Shared visual building blocks for exam detail pages (ExamLandingView and
-// SyllabusView), following the Stitch Option A light-premium design:
-// navy #102A43, burnt orange #C24E0A, colour-coded stage cards, marks
+// SyllabusView), following the Flagship Paper Light + Cool Midnight Dark Mode system:
+// Charcoal #181B22, Saffron #EA580C / #C24E0A, colour-coded stage cards, marks
 // donut + bars, key-fact chips, stage journey stepper, expandable syllabus
 // topic chips and a sticky mobile quick-action bar.
 // Every number rendered here is parsed from the existing stage/pipeline data
-// in railwaySyllabusData.js — nothing is invented. Non-numeric rows such as
-// "T ≥ 42" or "Set Qs" are shown as chips instead of bars.
+// in railwaySyllabusData.js — nothing is invented.
 
 export const STAGE_ACCENTS = [
-  { main: '#102A43', soft: '#EAF1F8' },
-  { main: '#0E7C7B', soft: '#E6F4F3' },
-  { main: '#6D4AC8', soft: '#F0EBFB' },
-  { main: '#C24E0A', soft: '#FDE8D7' },
-  { main: '#1E7A46', soft: '#E7F4EC' },
-  { main: '#B42318', soft: '#FBEAE8' },
+  {
+    main: '#181B22',
+    soft: '#F1F5F9',
+    softBg: 'bg-slate-100/80 dark:bg-[#1A202C]',
+    textCls: 'text-[#111827] dark:text-[#F8FAFC]',
+    badgeCls: 'bg-slate-100 dark:bg-[#1E2433] text-[#111827] dark:text-slate-200 border-[#DFE3E8] dark:border-[#2A3244]',
+  },
+  {
+    main: '#0E7C7B',
+    soft: '#E6F4F3',
+    softBg: 'bg-teal-50/70 dark:bg-teal-950/35',
+    textCls: 'text-[#0E7C7B] dark:text-teal-300',
+    badgeCls: 'bg-teal-50 dark:bg-teal-950/50 text-[#0E7C7B] dark:text-teal-300 border-teal-200 dark:border-teal-800/60',
+  },
+  {
+    main: '#6D4AC8',
+    soft: '#F0EBFB',
+    softBg: 'bg-violet-50/70 dark:bg-violet-950/35',
+    textCls: 'text-[#6D4AC8] dark:text-violet-300',
+    badgeCls: 'bg-violet-50 dark:bg-violet-950/50 text-[#6D4AC8] dark:text-violet-300 border-violet-200 dark:border-violet-800/60',
+  },
+  {
+    main: '#EA580C',
+    soft: '#FFF7ED',
+    softBg: 'bg-orange-50/80 dark:bg-orange-950/35',
+    textCls: 'text-[#C24E0A] dark:text-[#FB923C]',
+    badgeCls: 'bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border-orange-200 dark:border-orange-800/60',
+  },
+  {
+    main: '#16A34A',
+    soft: '#ECFDF5',
+    softBg: 'bg-emerald-50/70 dark:bg-emerald-950/35',
+    textCls: 'text-[#15803D] dark:text-[#4ADE80]',
+    badgeCls: 'bg-emerald-50 dark:bg-emerald-950/50 text-[#15803D] dark:text-[#4ADE80] border-emerald-200 dark:border-emerald-800/60',
+  },
+  {
+    main: '#DC2626',
+    soft: '#FEF2F2',
+    softBg: 'bg-rose-50/70 dark:bg-rose-950/35',
+    textCls: 'text-[#BE123C] dark:text-[#FDA4AF]',
+    badgeCls: 'bg-rose-50 dark:bg-rose-950/50 text-[#BE123C] dark:text-[#FDA4AF] border-rose-200 dark:border-rose-800/60',
+  },
 ];
 
-export const SUBJECT_COLORS = ['#102A43', '#C24E0A', '#0E7C7B', '#6D4AC8', '#B7791F', '#1E7A46', '#1D6FB8', '#B42318'];
+export const SUBJECT_COLORS = ['#EA580C', '#0284C7', '#16A34A', '#7C3AED', '#D97706', '#0E7C7B', '#2563EB', '#DC2626'];
 
 const LABELS = {
   en: {
@@ -74,17 +109,27 @@ export function stageKeyFacts(stage, lang = 'en') {
   return facts;
 }
 
-export function KeyFactChips({ facts, accent, className = '' }) {
+export function KeyFactChips({ facts, accent, darkHero = false, className = '' }) {
   if (!facts?.length) return null;
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Key facts">
       {facts.map((fact) => (
         <li
           key={fact.label}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-semibold text-[#102A43] border"
-          style={{ backgroundColor: accent?.soft || '#EAF1F8', borderColor: accent ? `${accent.main}33` : '#E1E9F1' }}
+          className={
+            darkHero
+              ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold bg-white/10 border border-white/20 text-white rp-keep-white'
+              : `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold border ${
+                  accent?.badgeCls || 'bg-[#F8FAFC] dark:bg-[#1A202C] border-[#DFE3E8] dark:border-[#2A3244] text-[#111827] dark:text-[#F8FAFC]'
+                }`
+          }
         >
-          {fact.icon && <fact.icon className="w-3.5 h-3.5 shrink-0" style={{ color: accent?.main || '#C24E0A' }} aria-hidden="true" />}
+          {fact.icon && (
+            <fact.icon
+              className={`w-3.5 h-3.5 shrink-0 ${darkHero ? 'text-[#FDBA74]' : (accent?.textCls || 'text-[#EA580C]')}`}
+              aria-hidden="true"
+            />
+          )}
           {fact.label}
         </li>
       ))}
@@ -113,7 +158,7 @@ function MarksDonut({ rows, total, unitLabel }) {
     <div className="relative shrink-0 w-[128px] h-[128px] mx-auto sm:mx-0" role="img"
       aria-label={`${total} ${unitLabel}: ${rows.map((row) => `${row.subject} ${row.value}`).join(', ')}`}>
       <svg viewBox="0 0 100 100" className="w-full h-full">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#EAF1F8" strokeWidth="11" />
+        <circle cx="50" cy="50" r={r} fill="none" className="stroke-slate-200 dark:stroke-[#252B3B]" strokeWidth="11" />
         {segments.map((s) => (
           <circle
             key={s.key}
@@ -125,8 +170,8 @@ function MarksDonut({ rows, total, unitLabel }) {
         ))}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-        <span className="text-[22px] leading-none font-extrabold text-[#102A43] tabular-nums">{total}</span>
-        <span className="mt-1 text-[11px] font-bold uppercase tracking-wide text-[#5B6570]">{unitLabel}</span>
+        <span className="text-[22px] leading-none font-extrabold text-[#111827] dark:text-[#F8FAFC] tabular-nums">{total}</span>
+        <span className="mt-1 text-[11px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#94A3B8]">{unitLabel}</span>
       </div>
     </div>
   );
@@ -156,21 +201,21 @@ export function StageCard({ stage, index = 0, lang = 'en', subjectLabel = (name)
   const facts = stageKeyFacts(stage, lang);
 
   return (
-    <div className="rounded-2xl border border-[#E1E9F1] bg-white overflow-hidden shadow-[0_2px_12px_rgba(16,42,67,0.05)]">
-      <div className="px-5 sm:px-6 py-4 border-b border-[#E1E9F1]" style={{ backgroundColor: accent.soft }}>
+    <div className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] overflow-hidden shadow-xs">
+      <div className={`px-5 sm:px-6 py-4 border-b border-[#DFE3E8] dark:border-[#252B3B] ${accent.softBg}`}>
         <div className="flex items-start gap-3">
           <span
-            className="shrink-0 w-9 h-9 rounded-full text-white text-sm font-extrabold flex items-center justify-center"
+            className="shrink-0 w-9 h-9 rounded-xl text-white rp-keep-white text-sm font-extrabold flex items-center justify-center shadow-xs"
             style={{ backgroundColor: accent.main }}
             aria-hidden="true"
           >
             {index + 1}
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: accent.main }}>
+            <p className={`text-[11px] font-bold uppercase tracking-wider ${accent.textCls}`}>
               {L.stage} {index + 1}
             </p>
-            <h4 className="text-base sm:text-lg font-bold text-[#102A43] leading-snug break-words">{stage.stageName}</h4>
+            <h4 className="text-base sm:text-lg font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">{stage.stageName}</h4>
           </div>
         </div>
       </div>
@@ -191,26 +236,26 @@ export function StageCard({ stage, index = 0, lang = 'en', subjectLabel = (name)
               return (
                 <li key={row.subject}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span className="flex items-start gap-2 text-[15px] font-semibold text-[#1C2733] leading-snug min-w-0">
+                    <span className="flex items-start gap-2 text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] leading-snug min-w-0">
                       <span className="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} aria-hidden="true" />
                       <span className="break-words">{subjectLabel(row.subject)}</span>
                     </span>
                     <span className="flex flex-wrap gap-1.5 shrink-0">
                       {row.questionsNum != null ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] border border-[#E1E9F1] text-[12px] font-bold text-[#102A43] tabular-nums">
+                        <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] text-[12px] font-bold text-[#111827] dark:text-[#F8FAFC] tabular-nums">
                           {row.questionsNum} {L.questions}
                         </span>
                       ) : row.questions != null && row.questions !== '' ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FDE8D7] border border-[#C24E0A]/30 text-[12px] font-bold text-[#C24E0A]">
+                        <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[12px] font-bold text-[#C24E0A] dark:text-[#FB923C]">
                           {row.questions}
                         </span>
                       ) : null}
                       {row.marksNum != null ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] border border-[#E1E9F1] text-[12px] font-bold text-[#102A43] tabular-nums">
+                        <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] text-[12px] font-bold text-[#111827] dark:text-[#F8FAFC] tabular-nums">
                           {row.marksNum} {L.marks}
                         </span>
                       ) : row.marks != null && row.marks !== '' ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FDE8D7] border border-[#C24E0A]/30 text-[12px] font-bold text-[#C24E0A]">
+                        <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[12px] font-bold text-[#C24E0A] dark:text-[#FB923C]">
                           {row.marks}
                         </span>
                       ) : null}
@@ -218,13 +263,13 @@ export function StageCard({ stage, index = 0, lang = 'en', subjectLabel = (name)
                   </div>
                   {inChart && (
                     <div className="mt-2 flex items-center gap-2.5 pl-[18px]">
-                      <div className="flex-1 h-2.5 rounded-full bg-[#EAF1F8] overflow-hidden" aria-hidden="true">
+                      <div className="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-[#252B3B] overflow-hidden" aria-hidden="true">
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${max > 0 ? Math.max((row.value / max) * 100, 3) : 0}%`, backgroundColor: color }}
                         />
                       </div>
-                      <span className="text-[12px] font-semibold text-[#5B6570] tabular-nums shrink-0">{L.shareOf(pct)}</span>
+                      <span className="text-[12px] font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums shrink-0">{L.shareOf(pct)}</span>
                     </div>
                   )}
                 </li>
@@ -234,12 +279,12 @@ export function StageCard({ stage, index = 0, lang = 'en', subjectLabel = (name)
         </div>
 
         {(stage.marking || stage.passPercentage) && (
-          <div className="mt-5 space-y-1.5 text-[13.5px] leading-relaxed text-[#3D4A57]">
+          <div className="mt-5 pt-4 border-t border-[#E5E7EB] dark:border-[#252B3B] space-y-1.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
             {stage.marking && (
-              <p><span className="font-bold text-[#102A43]">{L.markingNote}: </span>{stage.marking}</p>
+              <p><span className="font-bold text-[#111827] dark:text-[#F8FAFC]">{L.markingNote}: </span>{stage.marking}</p>
             )}
             {stage.passPercentage && (
-              <p><span className="font-bold text-[#102A43]">{L.qualifyingNote}: </span>{stage.passPercentage}</p>
+              <p><span className="font-bold text-[#111827] dark:text-[#F8FAFC]">{L.qualifyingNote}: </span>{stage.passPercentage}</p>
             )}
           </div>
         )}
@@ -255,46 +300,49 @@ export function StageJourney({ steps, showDetails = true, showStepper = true }) 
   return (
     <div>
       {showStepper && (
-      <ol className="flex overflow-x-auto pb-2 -mx-1 px-1" aria-label="Selection journey">
-        {steps.map((step, i) => {
-          const accent = STAGE_ACCENTS[i % STAGE_ACCENTS.length];
-          const last = i === steps.length - 1;
-          return (
-            <li key={`${step.title}-${i}`} className="relative flex-1 min-w-[118px] px-1 text-center">
-              {!last && (
-                <span aria-hidden="true" className="absolute top-[18px] left-[calc(50%+22px)] right-[calc(-50%+22px)] h-0.5 rounded bg-[#D7E3F0]" />
-              )}
-              <span
-                className="relative z-10 mx-auto w-9 h-9 rounded-full text-white text-sm font-extrabold flex items-center justify-center ring-4 ring-white"
-                style={{ backgroundColor: accent.main }}
-                aria-hidden="true"
-              >
-                {step.step || i + 1}
-              </span>
-              <p className="mt-2 text-[12.5px] font-bold text-[#102A43] leading-snug break-words">{step.title}</p>
-              {step.type && (
+        <ol className="flex overflow-x-auto pb-2 -mx-1 px-1" aria-label="Selection journey">
+          {steps.map((step, i) => {
+            const accent = STAGE_ACCENTS[i % STAGE_ACCENTS.length];
+            const last = i === steps.length - 1;
+            return (
+              <li key={`${step.title}-${i}`} className="relative flex-1 min-w-[118px] px-1 text-center">
+                {!last && (
+                  <span aria-hidden="true" className="absolute top-[18px] left-[calc(50%+22px)] right-[calc(-50%+22px)] h-0.5 rounded bg-[#DFE3E8] dark:bg-[#2A3244]" />
+                )}
                 <span
-                  className="mt-1.5 inline-block px-2 py-0.5 rounded-full text-[11px] font-bold"
-                  style={{ backgroundColor: accent.soft, color: accent.main }}
+                  className="relative z-10 mx-auto w-9 h-9 rounded-full text-white rp-keep-white text-sm font-extrabold flex items-center justify-center ring-4 ring-white dark:ring-[#141822]"
+                  style={{ backgroundColor: accent.main }}
+                  aria-hidden="true"
                 >
-                  {step.type}
+                  {step.step || i + 1}
                 </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                <p className="mt-2 text-[12.5px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">{step.title}</p>
+                {step.type && (
+                  <span
+                    className={`mt-1.5 inline-block px-2 py-0.5 rounded-full border text-[11px] font-bold ${accent.badgeCls}`}
+                  >
+                    {step.type}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       )}
       {showDetails && (
         <div className={`${showStepper ? 'mt-4 ' : ''}grid grid-cols-1 sm:grid-cols-2 gap-3`}>
           {steps.map((step, i) => {
             const accent = STAGE_ACCENTS[i % STAGE_ACCENTS.length];
             return (
-              <div key={`detail-${step.title}-${i}`} className="rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] p-4" style={{ borderTop: `3px solid ${accent.main}` }}>
-                <p className="text-[15px] font-bold text-[#102A43] leading-snug">
-                  <span style={{ color: accent.main }}>{step.step || i + 1}. </span>{step.title}
+              <div
+                key={`detail-${step.title}-${i}`}
+                className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1A202C] p-4"
+                style={{ borderTop: `3px solid ${accent.main}` }}
+              >
+                <p className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug">
+                  <span className={accent.textCls}>{step.step || i + 1}. </span>{step.title}
                 </p>
-                {step.desc && <p className="mt-1.5 text-[14px] text-[#3D4A57] leading-relaxed">{step.desc}</p>}
+                {step.desc && <p className="mt-1.5 text-[14px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">{step.desc}</p>}
               </div>
             );
           })}
@@ -329,24 +377,32 @@ export function splitTopicChips(topic) {
 }
 
 // Expandable syllabus subject card with topic chips.
-export function SyllabusSubjectCard({ subject, index = 0, lang = 'en', subjectLabel = (name) => name, defaultOpen = false }) {
+export function SyllabusSubjectCard({
+  subject,
+  index = 0,
+  lang = 'en',
+  subjectLabel = (name) => name,
+  defaultOpen = false,
+  practiceHref = null,
+  onPracticeClick = null,
+  practiceLabel = null,
+}) {
   const L = LABELS[lang] || LABELS.en;
   const accent = STAGE_ACCENTS[index % STAGE_ACCENTS.length];
   const topics = subject.topics || [];
   return (
-    <details open={defaultOpen} className="group rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] overflow-hidden">
+    <details open={defaultOpen} className="group rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1A202C] overflow-hidden">
       <summary className="flex items-center gap-2.5 px-4 sm:px-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: accent.main }} aria-hidden="true" />
-        <span className="flex-1 min-w-0 text-[15px] font-bold text-[#102A43] leading-snug break-words">
+        <span className="flex-1 min-w-0 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">
           {subjectLabel(subject.subject)}
         </span>
         <span
-          className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold"
-          style={{ backgroundColor: accent.soft, color: accent.main }}
+          className={`shrink-0 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${accent.badgeCls}`}
         >
           {L.topics(topics.length)}
         </span>
-        <ChevronDown className="w-4 h-4 shrink-0 text-[#5B6570] transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+        <ChevronDown className="w-4 h-4 shrink-0 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
       </summary>
       <div className="px-4 sm:px-5 pb-5 space-y-3">
         {topics.map((topic) => (
@@ -354,13 +410,25 @@ export function SyllabusSubjectCard({ subject, index = 0, lang = 'en', subjectLa
             {splitTopicChips(topic).map((chip, i) => (
               <li
                 key={`${chip}-${i}`}
-                className="px-2.5 py-1 rounded-full bg-white border border-[#E1E9F1] text-[13px] text-[#3D4A57] leading-snug break-words max-w-full"
+                className="px-2.5 py-1 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[13px] text-[#334155] dark:text-[#CBD5E1] leading-snug break-words max-w-full"
               >
                 {chip}
               </li>
             ))}
           </ul>
         ))}
+        {practiceHref && (
+          <div className="pt-2 border-t border-[#E5E7EB] dark:border-[#252B3B] flex justify-end">
+            <a
+              href={practiceHref}
+              onClick={onPracticeClick}
+              className="inline-flex items-center gap-1 text-[12.5px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] hover:underline"
+            >
+              {practiceLabel || (lang === 'hi' ? 'PYQ अभ्यास करें' : 'Practise PYQs')}
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </div>
     </details>
   );
@@ -369,7 +437,6 @@ export function SyllabusSubjectCard({ subject, index = 0, lang = 'en', subjectLa
 const QUICK_ICONS = { mock: Play, pyq: BookOpen, notes: BookOpen, checker: FileCheck2 };
 
 // Sticky mobile quick-action bar (Mock / PYQ / Notes / Checker).
-// actions: [{ key, href, onClick, label? }] — label defaults per language.
 export function QuickActionBar({ actions, lang = 'en' }) {
   const L = LABELS[lang] || LABELS.en;
   if (!actions?.length) return null;
@@ -378,7 +445,7 @@ export function QuickActionBar({ actions, lang = 'en' }) {
       <div className="h-[76px] sm:hidden" aria-hidden="true" />
       <nav
         aria-label={lang === 'hi' ? 'त्वरित कार्य' : 'Quick actions'}
-        className="fixed inset-x-0 bottom-0 z-40 sm:hidden bg-white/95 backdrop-blur border-t border-[#E1E9F1] shadow-[0_-4px_20px_rgba(16,42,67,0.10)]"
+        className="fixed inset-x-0 bottom-0 z-40 sm:hidden bg-white/95 dark:bg-[#141822]/95 backdrop-blur border-t border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_-4px_20px_rgba(17,24,39,0.12)]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="grid grid-cols-4">
@@ -386,11 +453,11 @@ export function QuickActionBar({ actions, lang = 'en' }) {
             const Icon = QUICK_ICONS[action.key] || Play;
             const primary = i === 0;
             const className = `flex flex-col items-center justify-center gap-1 min-h-[60px] px-1 py-2 text-[12px] font-bold ${
-              primary ? 'text-[#C24E0A]' : 'text-[#102A43]'
+              primary ? 'text-[#C24E0A] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'
             }`;
             const inner = (
               <>
-                <span className={`flex items-center justify-center w-9 h-9 rounded-full ${primary ? 'bg-[#C24E0A] text-white' : 'bg-[#EAF1F8] text-[#102A43]'}`}>
+                <span className={`flex items-center justify-center w-9 h-9 rounded-full ${primary ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-[#F1F5F9] dark:bg-[#1E2433] text-[#111827] dark:text-[#F8FAFC]'}`}>
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </span>
                 {action.label || L[action.key] || action.key}
