@@ -125,7 +125,23 @@ export async function loadTestQuestions(test) {
 
 export async function hydrateTest(test) {
   if (!test) return null;
-  let questions = Array.isArray(test.questions) ? test.questions : await loadTestQuestions(test);
+  let questions;
+  if (Array.isArray(test.questions)) {
+    questions = test.questions;
+  } else if (test.liveMixConfig) {
+    const [{ loadFullRailwayTests }, { assembleLiveMixedQuestions }] = await Promise.all([
+      import('./featuredHomeTests'),
+      import('../utils/liveMixedPaper'),
+    ]);
+    const catalogTests = await loadFullRailwayTests();
+    questions = await assembleLiveMixedQuestions({
+      liveMixConfig: test.liveMixConfig,
+      catalogTests,
+      loadTestQuestions,
+    });
+  } else {
+    questions = await loadTestQuestions(test);
+  }
   try {
     const overridePromise = Promise.all([
       import('../lib/supabaseClient'),

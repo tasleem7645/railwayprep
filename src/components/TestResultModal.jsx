@@ -5,8 +5,12 @@ import {
   RotateCcw, ArrowRight, Eye, Share2, Award,
   Check, X, BookOpen, Layers, BarChart3, Filter,
   Printer, Bookmark, Flag, Send, Swords, ChevronLeft, ChevronRight,
-  Menu, Sun, Moon, Table2, LayoutGrid, ShieldCheck
+  Menu, Sun, Moon, Table2, LayoutGrid, ShieldCheck, Lock
 } from 'lucide-react';
+import { getLiveLockState, formatLockCountdown } from '../utils/liveMixedPaper';
+import { deriveWinnerTier } from '../utils/winnerCertificateGenerator';
+import WinnerCertificateModal from './WinnerCertificateModal';
+import LiveSurpriseScratchCard from './LiveSurpriseScratchCard';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import {
   buildCbtChallengeUrl,
@@ -59,6 +63,7 @@ export default function TestResultModal({
   onOpenPassPro,
   onOpenMistakes,
   onOpenAuth,
+  onRewardClaimed = null,
   hideAds = false,
 }) {
   const {
@@ -92,8 +97,19 @@ export default function TestResultModal({
     setResultDark(next === 'dark');
   };
 
+  const [liveNowMs, setLiveNowMs] = useState(() => Date.now());
+  const liveLock = getLiveLockState(test, liveNowMs);
+
+  useEffect(() => {
+    if (!liveLock.locked) return undefined;
+    const timer = window.setInterval(() => setLiveNowMs(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [liveLock.locked]);
+
   const contributorPanel = useMyContributorPanel(user?.id || profile?.id);
   const [isShareCardOpen, setIsShareCardOpen] = useState(false);
+  const [isCertModalOpen, setIsCertModalOpen] = useState(false);
+  const [certEligibility, setCertEligibility] = useState(null);
 
   // Real-Time Shift Leaderboard State
   const [leaderboard, setLeaderboard] = useState(null);
@@ -162,7 +178,7 @@ export default function TestResultModal({
   };
 
   useEffect(() => {
-    if (activeTab !== 'solutions' || !Array.isArray(test?.questions)) return undefined;
+    if (liveLock.locked || activeTab !== 'solutions' || !Array.isArray(test?.questions)) return undefined;
     let active = true;
     const uids = test.questions
       .slice(0, 100)
@@ -173,11 +189,11 @@ export default function TestResultModal({
     return () => {
       active = false;
     };
-  }, [activeTab, test]);
+  }, [activeTab, test, liveLock.locked]);
 
-  // Celebration confetti for fresh submissions only
+  // Celebration confetti for fresh unlocked submissions only
   useEffect(() => {
-    if (isHistoricalReview) return;
+    if (isHistoricalReview || liveLock.locked) return;
     try {
       confetti({
         particleCount: 80,
@@ -185,11 +201,11 @@ export default function TestResultModal({
         origin: { y: 0.6 },
       });
     } catch {}
-  }, [isHistoricalReview]);
+  }, [isHistoricalReview, liveLock.locked]);
 
-  // Auto-save incorrect questions to Mistake Notebook
+  // Auto-save incorrect questions to Mistake Notebook (never before live window closes)
   useEffect(() => {
-    if (isHistoricalReview) return;
+    if (isHistoricalReview || liveLock.locked) return;
     try {
       const wrongQuestions = test.questions
         .filter((q) => {
@@ -427,9 +443,26 @@ export default function TestResultModal({
   };
 
   useEffect(() => {
-    if (showLeaderboard) fetchLeaderboard();
+    if (showLeaderboard && !liveLock.locked) fetchLeaderboard();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [test.id, finalScore, attemptSyncedAt, showLeaderboard]);
+  }, [test.id, finalScore, attemptSyncedAt, showLeaderboard, liveLock.locked]);
+
+  useEffect(() => {
+    if (liveLock.locked || !liveLock.isLiveEvent || !user) {
+      setCertEligibility(null);
+      return undefined;
+    }
+    let cancelled = false;
+    supabase
+      .rpc('get_live_certificate_eligibility', { p_test_id: test.id })
+      .then(({ data, error }) => {
+        if (!cancelled && !error && data) setCertEligibility(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [liveLock.locked, liveLock.isLiveEvent, test.id, user, attemptSyncedAt]);
 
   const totalParticipants =
     leaderboard && leaderboard.total_participants != null
@@ -684,6 +717,154 @@ export default function TestResultModal({
       </div>
     </div>
   );
+
+  const resolvedWinnerTier =
+    (certEligibility?.eligible &&
+      deriveWinnerTier({
+        rank: certEligibility.rank,
+        totalParticipants: certEligibility.total_participants,
+        percentile: certEligibility.percentile,
+      })) ||
+    (liveLock.isLiveEvent && !liveLock.locked
+      ? deriveWinnerTier({
+          rank: liveRank,
+          totalParticipants,
+          percentile: displayPercentile,
+        })
+      : null);
+
+  if (liveLock.locked) {
+    const sealedAttempted = Object.keys(answers || {}).length;
+    const sealedUnattempted = Math.max(0, (test.questions?.length || 0) - sealedAttempted);
+    const liveInviteText = `I just submitted "${test.title}" on RailwayPrep!\n\nEvery question is mixed from multiple official shifts. Scorecard, All-India Rank & 9 PM Mystery Gift unlock at ${liveLock.unlockLabel} — attempt before closing:\n${window.location.origin}/live-tests`;
+
+    return (
+      <div
+        className={`fixed inset-0 z-[70] ${
+          resultDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#102A43]'
+        } flex flex-col overflow-hidden`}
+      >
+        <header className="bg-[#181B22] border-b border-[#2A303E] px-4 sm:px-6 pt-[max(0.6rem,env(safe-area-inset-top))] pb-3 text-white shrink-0">
+          <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Back to tests"
+                className="h-9 px-3 rounded-full bg-[#242936] hover:bg-[#2F3647] border border-[#323949] text-white text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Back</span>
+              </button>
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-black uppercase tracking-wider">
+                  <Lock className="w-3 h-3" /> Response Sheet Sealed
+                </span>
+                <h1 className="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">
+                  {test.title}
+                </h1>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={toggleResultTheme}
+              aria-label="Toggle dark mode"
+              className="w-9 h-9 rounded-full bg-[#242936] border border-[#323949] text-white flex items-center justify-center cursor-pointer shrink-0"
+            >
+              {resultDark ? <Sun className="w-4 h-4 text-[#FBBF24]" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
+        </header>
+
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div className="max-w-2xl mx-auto space-y-5">
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border-2 border-[#EA580C]/45 p-5 sm:p-7 text-center shadow-sm space-y-4">
+              <div className="mx-auto w-14 h-14 rounded-2xl bg-[#FFF3EC] dark:bg-[#231912] border border-[#F3C9A8] dark:border-[#EA580C]/40 text-[#EA580C] flex items-center justify-center">
+                <Lock className="w-7 h-7" aria-hidden="true" />
+              </div>
+
+              <div>
+                <p className="text-[11px] font-black uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">
+                  Submission Recorded Safely · Anti-Cheat Fairness Active
+                </p>
+                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                  Scorecard &amp; Question Paper Sealed Until {liveLock.unlockLabel}
+                </h2>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                  To keep Today&rsquo;s All-India Live Test fair for all aspirants, marks, accuracy, rank list,
+                  solutions and question paper unlock automatically once the live window ends.
+                </p>
+              </div>
+
+              <div className="mx-auto max-w-sm rounded-2xl bg-[#181B22] text-white px-5 py-4 border border-[#2A303E]">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">
+                  RESULTS &amp; PAPER UNLOCK IN
+                </p>
+                <p className="mt-1 text-3xl font-black tabular-nums tracking-tight text-white">
+                  {formatLockCountdown(liveLock.remainingMs)}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-300">
+                  Window closes: {liveLock.unlockLabel}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5 pt-2 text-center">
+                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Attempted</div>
+                  <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedAttempted}</div>
+                </div>
+                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Skipped</div>
+                  <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedUnattempted}</div>
+                </div>
+                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Time Taken</div>
+                  <div className="text-lg font-black text-[#EA580C] tabular-nums">{formatTime(timeTakenSeconds)}</div>
+                </div>
+              </div>
+            </div>
+
+            <LiveSurpriseScratchCard
+              testId={test.id}
+              user={user}
+              isLocked
+              unlockLabel={liveLock.unlockLabel}
+              attemptedQuestions={sealedAttempted}
+              onOpenAuth={onOpenAuth}
+            />
+
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                  Invite Friends Before Closing Time
+                </p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  Send this sealed live test link — friends won&rsquo;t see your answers or marks until 9 PM!
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => shareChallengeOnWhatsApp(liveInviteText)}
+                  className="min-h-[40px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>WhatsApp Invite</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="min-h-[40px] px-4 rounded-xl bg-[#181B22] dark:bg-[#252B3B] text-white text-xs font-extrabold cursor-pointer"
+                >
+                  Back to Portal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -1113,6 +1294,50 @@ export default function TestResultModal({
                   </div>
                 </div>
               </section>
+
+              {/* Unlocked Live Test Rewards: Official Winner Certificate + 9 PM Mystery Surprise */}
+              {resolvedWinnerTier && (
+                <section
+                  aria-label="Official Winner Certificate Earned"
+                  className="rounded-2xl border-2 border-[#F59E0B]/60 bg-gradient-to-r from-[#FFFBEB] via-white to-[#FFF7ED] dark:from-[#1F1A10] dark:via-[#141822] dark:to-[#1C1510] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
+                >
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="w-11 h-11 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Award className="w-6 h-6" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-amber-950/70 text-[#B45309] dark:text-[#FBBF24] text-[10px] font-black uppercase tracking-wider border border-amber-300/70">
+                        {resolvedWinnerTier.badge}
+                      </span>
+                      <h2 className="mt-1 text-[15.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                        Congratulations! You Qualified for an Official Merit Certificate
+                      </h2>
+                      <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] mt-0.5">
+                        Download your verified certificate with unique QR verification ID &amp; rank badge.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsCertModalOpen(true)}
+                    className="shrink-0 min-h-[42px] px-4 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  >
+                    <Award className="w-4 h-4" />
+                    <span>Download Certificate</span>
+                  </button>
+                </section>
+              )}
+
+              {liveLock.isLiveEvent && (
+                <LiveSurpriseScratchCard
+                  testId={test.id}
+                  user={user}
+                  isLocked={false}
+                  attemptedQuestions={correctCount + wrongCount}
+                  onOpenAuth={onOpenAuth}
+                  onRewardClaimed={onRewardClaimed}
+                />
+              )}
 
               {!user && onOpenAuth && (
                 <section
@@ -2240,6 +2465,29 @@ export default function TestResultModal({
           profile={profile}
           studyStreak={studyStreak}
           onClose={() => setIsShareCardOpen(false)}
+        />
+      )}
+
+      {isCertModalOpen && resolvedWinnerTier && (
+        <WinnerCertificateModal
+          studentName={
+            certEligibility?.student_name ||
+            profile?.full_name ||
+            user?.user_metadata?.full_name ||
+            user?.email?.split('@')[0] ||
+            'Railway Aspirant'
+          }
+          eventTitle={test.title}
+          targetExam={certEligibility?.target_exam || test.exam || 'Railway CBT'}
+          rrbZone={certEligibility?.rrb_zone || profile?.rrb_zone || ''}
+          rank={certEligibility?.rank || liveRank || 1}
+          totalParticipants={certEligibility?.total_participants || totalParticipants || 1}
+          scoreDisplay={`${finalScore}/${test.maxMarks}`}
+          accuracy={accuracy}
+          percentile={certEligibility?.percentile || displayPercentile}
+          certCode={certEligibility?.cert_code || ''}
+          tierKey={resolvedWinnerTier.key}
+          onClose={() => setIsCertModalOpen(false)}
         />
       )}
 

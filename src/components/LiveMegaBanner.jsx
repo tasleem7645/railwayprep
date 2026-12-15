@@ -64,11 +64,21 @@ export default function LiveMegaBanner({
   if (!megaStatus.baseShift) return null;
 
   const handleLaunchWeekendMock = () => {
-    const targetShift = megaStatus.isWeekendLive ? megaStatus.baseShift : megaStatus.baseShift;
-    const targetEventId = megaStatus.isWeekendLive ? megaStatus.liveTestId : megaStatus.liveTestId;
-    const payload = createLiveMegaTestPayload(targetShift, targetEventId, megaStatus.weekKey);
-    if (payload && onStartLiveMega) {
-      onStartLiveMega(payload);
+    if (megaStatus.isWeekendLive) {
+      const payload = createLiveMegaTestPayload(megaStatus.baseShift, megaStatus.liveTestId, megaStatus.weekKey);
+      if (payload && onStartLiveMega) onStartLiveMega(payload);
+      return;
+    }
+    // Anti-cheat guard: on Mon-Fri never pre-launch the upcoming weekend's mixed paper.
+    // Launch previous closed weekend's mixed paper in Practice Mode instead.
+    if (megaStatus.prevBaseShift && megaStatus.prevLiveTestId) {
+      const payload = createLiveMegaTestPayload(
+        megaStatus.prevBaseShift,
+        megaStatus.prevLiveTestId,
+        megaStatus.prevWeekKey,
+        { practice: true }
+      );
+      if (payload && onStartLiveMega) onStartLiveMega(payload);
     }
   };
 
@@ -87,7 +97,7 @@ export default function LiveMegaBanner({
   };
 
   const participantsCount = liveStats?.total_participants ?? 0;
-  const toppers = liveStats?.toppers || [];
+  const toppers = liveStats?.locked || megaStatus.isWeekendLive ? [] : (liveStats?.toppers || []);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5">
@@ -129,8 +139,8 @@ export default function LiveMegaBanner({
             </h3>
             <p className="text-[13px] leading-relaxed text-[#3D4A57]">
               {megaStatus.isWeekendLive
-                ? 'Free for all aspirants during the Saturday–Sunday window. Submit your test to see your All-India rank, percentile and zone cutoff benchmark immediately.'
-                : 'An All-India level mega test runs every Saturday and Sunday. View last weekend\u2019s topper rank list or start an early practice shift.'}
+                ? 'Anti-Cheat Multi-Shift Mixed Paper live Saturday–Sunday! Scorecard, All-India Rank, Solutions & Winner Certificates unlock when weekend closes.'
+                : 'Weekend Mega Mock runs every Sat–Sun from blended multi-shift pools. View last weekend\u2019s toppers or practice last weekend\u2019s paper free.'}
             </p>
           </div>
 
@@ -176,14 +186,14 @@ export default function LiveMegaBanner({
                 <button
                   type="button"
                   onClick={handleOpenRanklistView}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#1E7A46] hover:opacity-90 text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 text-center"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#181B22] hover:opacity-90 text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 text-center"
                 >
-                  <Trophy className="w-4 h-4" />
-                  <span>My AIR &amp; Solutions ({localAttempt.score})</span>
+                  <Trophy className="w-4 h-4 text-[#FBBF24]" />
+                  <span>Sealed Receipt · Unlocks Sun Midnight</span>
                 </button>
               )}
 
-              {!megaStatus.isWeekendLive && (
+              {!megaStatus.isWeekendLive && megaStatus.prevBaseShift && (
                 <button
                   type="button"
                   onClick={handleLaunchWeekendMock}
@@ -191,7 +201,7 @@ export default function LiveMegaBanner({
                   className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Early Practice Shift</span>
+                  <span>Practice Last Weekend Paper</span>
                 </button>
               )}
 

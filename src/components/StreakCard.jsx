@@ -17,8 +17,10 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
   const current = studyStreak?.activeStreak ?? studyStreak?.currentStreak ?? 0;
   const week = server?.week || null;
   const milestones = server?.milestones || [
-    { days: 7, points: 20, reached: false, claimed: false },
-    { days: 30, points: 100, reached: false, claimed: false },
+    { days: 3, points: 10, walletInr: 0, giftLabel: '+10 Points Spark Box', reached: false, claimed: false },
+    { days: 7, points: 25, walletInr: 0, giftLabel: '+25 Pts & 3d Trial Pass', reached: false, claimed: false },
+    { days: 14, points: 25, walletInr: 10, giftLabel: '₹10 Wallet + 25 Pts', reached: false, claimed: false },
+    { days: 30, points: 100, walletInr: 20, giftLabel: '₹20 Wallet + 100 Pts', reached: false, claimed: false },
   ];
   const claimable = milestones.find((m) => m.reached && !m.claimed);
 
@@ -27,7 +29,8 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
     setMessage('');
     try {
       const res = await claimStreakReward(days);
-      setMessage(`+${res.points_awarded} points added. Balance: ${res.points_balance} points.`);
+      const walletPart = res.wallet_awarded > 0 ? ` + ₹${res.wallet_awarded} Wallet Gift` : '';
+      setMessage(`+${res.points_awarded} pts${walletPart} added! Balance: ${res.points_balance} pts.`);
       onClaimed?.();
     } catch (e) {
       setMessage(e?.message || 'Could not claim right now. Please try again.');
@@ -98,10 +101,10 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
               }`}
             >
               <Gift className="w-3.5 h-3.5" aria-hidden="true" />
-              {m.days} days = {m.points} points{m.claimed ? ' · Claimed' : ''}
+              {m.days}d Gift: {m.giftLabel || `${m.points} pts`}{m.claimed ? ' · Claimed' : ''}
             </span>
           ))}
-          <span className="text-[#98A2AD] dark:text-slate-400">100 points = 7 days PRO</span>
+          <span className="text-[#98A2AD] dark:text-slate-400">Streak boxes reset only if a day is missed</span>
         </div>
       )}
 
@@ -113,7 +116,7 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
           className="mt-3.5 w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
         >
           <Gift className="w-4 h-4" aria-hidden="true" />
-          {claiming === claimable.days ? 'Claiming…' : `Claim ${claimable.points} points — ${claimable.days}-day streak reward`}
+          {claiming === claimable.days ? 'Opening Gift Box…' : `Open ${claimable.days}-Day Gift Box (${claimable.giftLabel || `${claimable.points} pts`})`}
         </button>
       )}
       {!user && onOpenAuth && (

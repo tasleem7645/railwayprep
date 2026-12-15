@@ -17,6 +17,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
+import WinnerCertificateModal from './WinnerCertificateModal';
+import { deriveWinnerTier } from '../utils/winnerCertificateGenerator';
 import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
 import ContributorRoleBadge, { ContributorRoleLegend } from './ContributorRoleBadge';
 import { passTypeFromKey } from '../utils/passType';
@@ -138,6 +140,19 @@ function PodiumCard({ row, first = false, rewardsCfg }) {
           {Number(row.accuracy).toFixed(0)}% acc
         </p>
       )}
+      {certModalOpen && myRow && (
+        <WinnerCertificateModal
+          studentName={profile?.full_name || myRow.name || 'Railway Aspirant'}
+          eventTitle={`RailwayPrep All-India ${periodLabel} Leaderboard (${scopeLabel})`}
+          targetExam={profile?.target_exam || 'Railway CBT'}
+          rrbZone={profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}
+          rank={myRow.rank}
+          totalParticipants={Math.max(rows.length, myRow.rank)}
+          scoreDisplay={myRow.scoreDisplay}
+          accuracy={myRow.accuracy}
+          onClose={() => setCertModalOpen(false)}
+        />
+      )}
     </div>
   );
 }
@@ -223,6 +238,7 @@ export default function LeaderboardView({
   const [prizeOnly, setPrizeOnly] = useState(false);
   const filtersTouchedRef = useRef(false);
   const [pdfNote, setPdfNote] = useState('');
+  const [certModalOpen, setCertModalOpen] = useState(false);
   const [rankStuck, setRankStuck] = useState(false);
   const podiumRef = useRef(null);
 
@@ -815,6 +831,16 @@ export default function LeaderboardView({
                         {Number(myRow?.accuracy ?? myBest.accuracy).toFixed(0)}% accuracy
                       </p>
                     )}
+                    {myRow && deriveWinnerTier({ rank: myRow.rank, totalParticipants: rows.length }) && (
+                      <button
+                        type="button"
+                        onClick={() => setCertModalOpen(true)}
+                        className="mt-2 min-h-[34px] px-3 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-[11.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Download Winner Certificate</span>
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <button
@@ -885,6 +911,19 @@ export default function LeaderboardView({
             <FileCheck2 className="w-6 h-6 text-[#16A34A] shrink-0" aria-hidden="true" />
           </button>
         </section>
+      )}
+      {certModalOpen && myRow && (
+        <WinnerCertificateModal
+          studentName={profile?.full_name || myRow.name || 'Railway Aspirant'}
+          eventTitle={`RailwayPrep All-India ${periodLabel} Leaderboard (${scopeLabel})`}
+          targetExam={profile?.target_exam || 'Railway CBT'}
+          rrbZone={profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}
+          rank={myRow.rank}
+          totalParticipants={Math.max(rows.length, myRow.rank)}
+          scoreDisplay={myRow.scoreDisplay}
+          accuracy={myRow.accuracy}
+          onClose={() => setCertModalOpen(false)}
+        />
       )}
     </div>
   );

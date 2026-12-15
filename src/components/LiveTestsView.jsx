@@ -20,6 +20,7 @@ import {
   formatCountdown,
   formatLiveDate,
   formatLiveWindow,
+  getLiveAttemptLocal,
   getLiveTestSchedule,
 } from '../utils/liveTestSchedule';
 import { useLiveCatalog } from './useLiveCatalog';
@@ -44,6 +45,7 @@ const WORKSPACE_TABS = [
 export default function LiveTestsView({
   railwayTests = [],
   onStartMock,
+  onViewClosedResult = null,
   onNavigateTab,
   loadingTestId = null,
   user = null,
@@ -91,13 +93,37 @@ export default function LiveTestsView({
 
   const rewardPillText = rewardsCfg.active ? rewardsCfg.homeBadgeText : '';
 
+  const heroLocalAttempt = fullSlot?.liveTestId ? getLiveAttemptLocal(fullSlot.liveTestId) : null;
+
   const handleHeroStart = () => {
     if (!fullSlot?.baseTest || !onStartMock) {
       setSection('today');
       return;
     }
-    const isPractice = fullSlot.state !== 'live';
-    const payload = createLiveTestPayload(fullSlot, { practice: isPractice });
+    if (fullSlot.state === 'live') {
+      if (heroLocalAttempt) {
+        setSection('today');
+        return;
+      }
+      const payload = createLiveTestPayload(fullSlot, { practice: false });
+      if (payload) onStartMock(payload);
+      return;
+    }
+    if (fullSlot.state === 'upcoming') {
+      const ySlot = schedule?.yesterday?.full;
+      if (ySlot?.baseTest) {
+        const payload = createLiveTestPayload(ySlot, { practice: true });
+        if (payload) onStartMock(payload);
+      } else {
+        setSection('today');
+      }
+      return;
+    }
+    if (heroLocalAttempt && onViewClosedResult) {
+      onViewClosedResult(createLiveTestPayload(fullSlot), heroLocalAttempt);
+      return;
+    }
+    const payload = createLiveTestPayload(fullSlot, { practice: true });
     if (payload) onStartMock(payload);
   };
 
@@ -144,10 +170,14 @@ export default function LiveTestsView({
                 >
                   <Zap className="w-4 h-4" aria-hidden="true" />
                   {fullSlot.state === 'live'
-                    ? 'Start Today Full Live Mock →'
+                    ? heroLocalAttempt
+                      ? 'Submitted · Unlocks 9 PM IST'
+                      : 'Start Today Full Live Mock →'
                     : fullSlot.state === 'upcoming'
-                      ? 'Practice Sample Before 9 AM →'
-                      : 'Attempt Today Paper as Practice →'}
+                      ? 'Practice Yesterday’s Live Paper →'
+                      : heroLocalAttempt
+                        ? 'Open Scorecard & 9 PM Gift →'
+                        : 'Attempt Today Paper as Practice →'}
                 </button>
               )}
 
@@ -240,6 +270,7 @@ export default function LiveTestsView({
                     slot={schedule.today.full}
                     nowMs={nowMs}
                     onStartMock={onStartMock}
+                    onViewClosedResult={onViewClosedResult}
                     onViewLeaderboard={() => setSection('leaderboard')}
                     loadingTestId={loadingTestId}
                     rewardPill={rewardPillText}
@@ -251,6 +282,7 @@ export default function LiveTestsView({
                     slot={schedule.today.subject}
                     nowMs={nowMs}
                     onStartMock={onStartMock}
+                    onViewClosedResult={onViewClosedResult}
                     onViewLeaderboard={() => setSection('leaderboard')}
                     loadingTestId={loadingTestId}
                   />
@@ -389,6 +421,7 @@ export default function LiveTestsView({
                         slot={schedule.yesterday.full}
                         nowMs={nowMs}
                         onStartMock={onStartMock}
+                        onViewClosedResult={onViewClosedResult}
                         onViewLeaderboard={() => setSection('leaderboard')}
                         loadingTestId={loadingTestId}
                         compact
@@ -400,6 +433,7 @@ export default function LiveTestsView({
                         slot={schedule.yesterday.subject}
                         nowMs={nowMs}
                         onStartMock={onStartMock}
+                        onViewClosedResult={onViewClosedResult}
                         onViewLeaderboard={() => setSection('leaderboard')}
                         loadingTestId={loadingTestId}
                         compact
@@ -436,12 +470,13 @@ export default function LiveTestsView({
             <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 space-y-3 shadow-xs">
               <h2 className="flex items-center gap-2 text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                 <ShieldCheck className="w-5 h-5 text-[#16A34A]" aria-hidden="true" />
-                How Live Tests &amp; Wallet Prizes Work
+                Anti-Cheat Rules, Gift Surprises &amp; Winner Certificates
               </h2>
               <ol className="space-y-2.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">1. Daily 09:00–21:00 IST:</strong> Fresh RRB NTPC, ALP, Group D &amp; Technician full CBT + sectional tests open free for every student.</li>
-                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">2. Fair Ranking:</strong> Ranks are ordered strictly by normalized score %, accuracy %, and honest attempts — anti-cheat verification checks every winning account.</li>
-                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">3. Instant Wallet Credit:</strong> Top rankers in the active cycle (Daily / Weekly / Monthly / 1-Year) receive ₹50 / ₹100+ RailwayPrep Wallet balance + Pass Pro directly in their account.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">1. Mixed Multi-Shift Paper (Anti-Cheat):</strong> Every Live Test dynamically blends &amp; shuffles balanced section questions across 6–10 official shifts — no user can pre-solve the same PYQ paper beforehand.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">2. 09:00 PM IST Result &amp; Paper Unlock:</strong> Submissions seal immediately; your Scorecard, All-India Rank, Detailed Solutions &amp; Question Paper unlock together once the window closes at 9:00 PM IST.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">3. 9 PM Mystery Gift &amp; Streak Boxes:</strong> At 9 PM reveal, scratch your Live Gift Card (+Points / ₹5–₹10 Wallet / 3–7d Study Pass) + unlock Streak Gift Boxes on 3 / 7 / 14 / 30 consecutive days.</li>
+                <li><strong className="text-[#111827] dark:text-[#F8FAFC]">4. Verified Winner Certificates:</strong> Top 10 ranked toppers &amp; Top 10% percentile distinction finishers get an instant downloadable HD Certificate with QR verification ID!</li>
               </ol>
             </div>
 
@@ -451,9 +486,9 @@ export default function LiveTestsView({
                 Quick FAQ
               </h2>
               {[
-                ['Are live tests free without Pass Pro?', 'Yes — both Daily Live Full Mock and Daily Subject Live Tests are 100% free with bilingual TCS CBT mode.'],
-                ['How can I use Wallet Balance (₹50 / ₹100)?', 'Wallet balance automatically applies toward Pass Pro annual unlocks & special test packs inside Checkout.'],
-                ['Can I attempt yesterday’s missed live test?', 'Yes — any closed live paper stays playable as a free Practice Test right from the 3-Day Schedule tab.'],
+                ['Why is my live scorecard locked before 9:00 PM IST?', 'Locking marks & solutions until 9:00 PM stops answer-sharing while the All-India exam window is live. Everything opens automatically at 9 PM.'],
+                ['How do I win a Gift or Wallet Prize?', 'Top rankers win ₹50–₹250 Wallet + Pass Pro, while every valid live finisher (5+ Qs) unlocks a 9 PM Mystery Scratch Gift & 3/7/14/30-day Streak Gift Boxes.'],
+                ['Who gets an Official Winner Certificate?', 'Top 10 rankers (#1 Gold, #2 Silver, #3 Bronze, #4–#10 Merit) and Top 10% Distinction candidates receive downloadable QR-verified PNG/PDF certificates.'],
               ].map(([q, a]) => (
                 <div key={q} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
                   <p className="text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{q}</p>
