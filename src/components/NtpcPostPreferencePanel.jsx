@@ -90,18 +90,24 @@ function Tile({ selected, onClick, icon: Icon, title, desc }) {
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${selected ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+      className={`rounded-2xl border p-3.5 sm:p-4 shadow-xs text-left w-full min-w-0 cursor-pointer transition-colors ${
+        selected
+          ? 'bg-orange-50/70 dark:bg-orange-950/25 border-2 border-[#EA580C]'
+          : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+      }`}
     >
       <span className="flex items-start justify-between gap-2">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF5FC] text-[#1D6FB8]">
-          {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-[#EA580C] text-white' : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C]'}`}>
+          {Icon ? <Icon className="w-4 h-4" aria-hidden="true" /> : null}
         </span>
         {selected ? (
-          <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span>
+          <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[9px] font-black uppercase tracking-wide px-2 py-0.5">
+            Selected
+          </span>
         ) : null}
       </span>
-      <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{title}</span>
-      <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{desc}</span>
+      <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#111827] dark:text-[#F8FAFC]">{title}</span>
+      <span className="block mt-0.5 text-[12px] leading-snug text-[#64748B] dark:text-[#94A3B8]">{desc}</span>
     </button>
   );
 }
@@ -167,21 +173,21 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div className="lg:col-span-7 bg-white border border-[#E3EAF2] rounded-2xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(16,42,67,0.06)] space-y-6">
+      <div className="lg:col-span-7 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
         <div>
-          <h3 className="text-xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0">
-              <ListOrdered className="w-5 h-5 text-[#102A43]" />
+          <h3 className="font-display text-xl font-black tracking-tight text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2.5">
+            <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 flex items-center justify-center shrink-0">
+              <ListOrdered className="w-5 h-5 text-[#EA580C]" />
             </span>
             <span>RRB NTPC Post Preference Order Generator</span>
           </h3>
-          <p className="text-xs text-[#68707A] mt-1">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
             Choose your level and priorities — the recommended order updates instantly with the reason for every post. Station Master is a separate recruitment (CEN 08/2026), so it is not in this list.
           </p>
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">1. Exam Level</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">1. Exam Level</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Exam level">
             <Tile selected={level === 'graduate'} onClick={() => setLevel('graduate')} icon={GraduationCap} title="Graduate" desc="CEN 06/2026 · 3,548 posts" />
             <Tile selected={level === 'ug'} onClick={() => setLevel('ug')} icon={BookOpen} title="Undergraduate (12th)" desc="CEN 07/2026 · 1,688 posts" />
@@ -189,19 +195,19 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">2. Your Top Priorities (choose up to 2)</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">2. Your Top Priorities (choose up to 2)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Top priorities">
             {PRIORITIES.map((p) => (
               <Tile key={p.key} selected={priorities.includes(p.key)} onClick={() => togglePriority(p.key)} icon={p.icon} title={p.label} desc={p.desc} />
             ))}
           </div>
           {priorities.length === 0 && (
-            <p className="text-xs text-[#68707A]">No priority selected — order is based on pay level and vacancies only.</p>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">No priority selected — order is based on pay level and vacancies only.</p>
           )}
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">3. Work Style</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">3. Work Style</h4>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label="Work style">
             {WORK_STYLES.map((w) => (
               <Tile key={w.key} selected={workStyle === w.key} onClick={() => setWorkStyle(w.key)} icon={w.icon} title={w.label} desc={w.desc} />
@@ -210,7 +216,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">4. Vision / Medical (optional)</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">4. Vision / Medical (optional)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Vision and medical">
             {VISION_OPTIONS.map((v) => (
               <Tile key={v.key} selected={vision === v.key} onClick={() => setVision(v.key)} icon={Eye} title={v.label} desc={v.desc} />
@@ -221,33 +227,33 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#C9DCEC] text-[#102A43] text-sm font-bold"
+          className="inline-flex items-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] text-[#111827] dark:text-[#E2E8F0] text-xs font-extrabold cursor-pointer transition-colors"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" /> Reset choices
         </button>
       </div>
 
-      <div className="lg:col-span-5 bg-white border border-[#E3EAF2] rounded-2xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(16,42,67,0.06)] space-y-4">
+      <div className="lg:col-span-5 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Recommended Preference Order</span>
-          <p className="text-sm font-extrabold text-[#102A43] mt-1">{levelLabel}</p>
+          <span className="text-[11px] text-[#EA580C] uppercase tracking-wider font-black">Recommended Preference Order</span>
+          <p className="text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-1">{levelLabel}</p>
         </div>
         <ol className="space-y-3">
           {posts.map(({ post, risk }, i) => (
-            <li key={post.slug} className="rounded-2xl border border-[#E3EAF2] bg-[#F7F9FB] p-3.5">
-              <p className="text-[15px] font-extrabold text-[#102A43] leading-snug">
+            <li key={post.slug} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-3.5">
+              <p className="text-[14.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] leading-snug">
                 {i + 1}. {post.name}
               </p>
-              <p className="text-[12px] leading-snug text-[#5B6570] mt-1">
+              <p className="text-[12px] leading-snug text-[#64748B] dark:text-[#94A3B8] mt-1">
                 {reasonFor(post, { priorities, workStyle, risk })}
               </p>
-              <p className="text-[12px] leading-snug text-[#3D4A57] mt-1">{MEDICAL_VISION_NOTES[post.medical]}</p>
-              {risk && <p className="text-[12px] font-bold leading-snug text-[#B42318] mt-1">{risk}</p>}
+              <p className="text-[12px] leading-snug text-[#475569] dark:text-[#CBD5E1] mt-1">{MEDICAL_VISION_NOTES[post.medical]}</p>
+              {risk && <p className="text-[12px] font-bold leading-snug text-[#B91C1C] dark:text-[#FCA5A5] mt-1">{risk}</p>}
               {onNavigateRoute && (
                 <button
                   type="button"
                   onClick={() => onNavigateRoute(post.slug)}
-                  className="text-[12px] font-bold text-[#1D6FB8] underline mt-1 min-h-[32px]"
+                  className="text-[12px] font-bold text-[#EA580C] underline mt-1 min-h-[32px] cursor-pointer"
                 >
                   View post details, salary &amp; job profile
                 </button>
@@ -260,7 +266,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
           <button
             type="button"
             onClick={copyOrder}
-            className="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-extrabold"
+            className="inline-flex items-center gap-2 min-h-[46px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-sm font-extrabold cursor-pointer transition-colors"
           >
             {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
             {copied ? 'Copied' : 'Copy Preference Order'}
@@ -268,19 +274,19 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
           <button
             type="button"
             onClick={shareOrder}
-            className="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-[10px] border border-[#C9DCEC] text-[#102A43] text-sm font-extrabold"
+            className="inline-flex items-center gap-2 min-h-[46px] px-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] text-[#111827] dark:text-[#E2E8F0] text-sm font-extrabold cursor-pointer transition-colors"
           >
             <Share2 className="w-4 h-4" aria-hidden="true" /> Share
           </button>
         </div>
 
-        <p className="text-[12px] leading-relaxed text-[#68707A]">
+        <p className="text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
           This order is guidance based on your priorities, pay level, vacancies and job profile — it is not an official RRB recommendation. The final choice is yours. Always confirm medical standard, typing requirement and post-wise eligibility in the official CEN notification before locking preferences.
         </p>
-        <div className="flex flex-wrap gap-2 text-[12px] font-bold">
-          <a href="/mock-tests?exam=ntpc-grad" className="text-[#1D6FB8] underline">NTPC free mock tests</a>
-          <a href="/tools/rrb-age-salary-calculator" className="text-[#1D6FB8] underline">Salary calculator</a>
-          <a href="/tools/railway-eligibility-checker" className="text-[#1D6FB8] underline">Eligibility checker</a>
+        <div className="flex flex-wrap gap-3 text-[12px] font-bold">
+          <a href="/mock-tests?exam=ntpc-grad" className="text-[#EA580C] underline">NTPC free mock tests</a>
+          <a href="/tools/rrb-age-salary-calculator" className="text-[#EA580C] underline">Salary calculator</a>
+          <a href="/tools/railway-eligibility-checker" className="text-[#EA580C] underline">Eligibility checker</a>
         </div>
       </div>
     </div>

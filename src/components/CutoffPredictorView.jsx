@@ -15,8 +15,6 @@ import {
 } from 'lucide-react';
 import { CUTOFF_CATEGORIES, RRB_ZONES } from '../utils/cutoffCalculator';
 import { lazyWithRetry } from '../utils/chunkRecovery';
-
-const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
 import { RANK_EXAM_PRESETS } from '../utils/shiftRankService';
 import {
   fetchCutoffPredictor,
@@ -28,30 +26,28 @@ import {
 import CategoryCutoffTable from './answerKey/CategoryCutoffTable';
 import PdfLanguageSelector from './PdfLanguageSelector';
 import { getSavedPdfLanguage } from '../utils/bilingualPdf';
+import DailyCrossPromoStrip from './DailyCrossPromoStrip';
+
+const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
 
 /**
- * Cutoff Predictor — estimated cutoff range from real answer-key scores
- * students submitted on RailwayPrep, blended with the historical benchmark.
- * Sample size is always shown; small samples are labelled early estimates.
- * Never presented as the official RRB cutoff.
+ * Cutoff Predictor & Crowd Marks Workbench (Option 2 Flagship Paper Light + Cool Midnight Dark).
+ * Combines Left Control/Zone Verdict + Right Histogram & Toppers with embedded Answer Key Checker,
+ * Category Cutoff Matrix, and PDF/CSV exports with honest sample-size disclosures.
  */
 
-const CARD = 'rounded-2xl border border-[#E3EAF2] bg-[#FFFFFF] shadow-[0_4px_18px_rgba(16,42,67,0.06)]';
-const LABEL = 'block text-[12px] font-extrabold tracking-[0.08em] uppercase text-[#5B6570] mb-1.5';
-const SELECT =
-  'w-full rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3 py-2.5 text-[15px] font-semibold text-[#102A43] outline-none focus:border-[#C24E0A]';
+const CARD = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs';
+const LABEL = 'block text-[11px] font-black tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
+const SELECT = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2.5 text-[14px] font-bold text-[#111827] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 
-// "All India" is only a toppers/distribution VIEW. A student's own zone is
-// always one specific RRB zone — never ALL.
 const SPECIFIC_ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 const isSpecificZone = (code) => SPECIFIC_ZONES.some((z) => z.code === code);
-// Shared with the Answer Key Checker so the student's zone is remembered.
 const ZONE_STORAGE_KEY = 'railwayprep_ak_zone';
 
 function storedMyZone() {
   try {
     const z = localStorage.getItem(ZONE_STORAGE_KEY);
-    return isSpecificZone(z) ? z : ''; // a stored ALL is not a student's zone
+    return isSpecificZone(z) ? z : '';
   } catch {
     return '';
   }
@@ -66,8 +62,6 @@ function initialParams() {
     const myZone = isSpecificZone(urlZone) ? urlZone : storedMyZone();
     return {
       exam: RANK_EXAM_PRESETS.some((p) => p.id === sp.get('exam')) ? sp.get('exam') : fallback.exam,
-      // Toppers/distribution view zone: ALL is a valid view. Defaults to the
-      // student's own zone when one is already known.
       zone: urlZone === 'ALL' || isSpecificZone(urlZone) ? urlZone : myZone || 'ALL',
       myZone,
       category: sp.get('category') || 'ALL',
@@ -88,24 +82,24 @@ function DistributionChart({ buckets, marks, maxMarks }) {
         (Number(b.bucket_max) === Number(maxMarks) && m === Number(maxMarks))
     );
   }, [buckets, marks, maxMarks]);
-  if (!buckets?.length) return <p className="text-[14px] text-[#5B6570]">No submitted scores in this slice yet.</p>;
+  if (!buckets?.length) return <p className="text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">No submitted scores in this slice yet.</p>;
   return (
-    <div className="space-y-1.5" role="img" aria-label="Marks distribution chart">
+    <div className="space-y-2" role="img" aria-label="Marks distribution chart">
       {buckets.map((b, i) => (
-        <div key={b.label} className="flex items-center gap-2 text-[12.5px]">
-          <span className="w-14 shrink-0 text-right font-semibold text-[#5B6570] tabular-nums">{b.label}</span>
-          <div className="flex-1 h-5 rounded-md bg-[#EEF3F8] overflow-hidden">
+        <div key={b.label} className="flex items-center gap-2.5 text-[12.5px]">
+          <span className={`w-14 shrink-0 text-right font-extrabold tabular-nums ${i === userBucket ? 'text-[#EA580C]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{b.label}</span>
+          <div className="flex-1 h-5 rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden">
             <div
-              className={`h-full rounded-md ${i === userBucket ? 'bg-[#C24E0A]' : 'bg-[#33506E]'}`}
+              className={`h-full rounded-lg transition-all ${i === userBucket ? 'bg-[#EA580C]' : 'bg-[#334155] dark:bg-[#475569]'}`}
               style={{ width: `${Math.max(b.count > 0 ? 3 : 0, (Number(b.count || 0) / maxCount) * 100)}%` }}
             />
           </div>
-          <span className="w-16 shrink-0 font-bold text-[#102A43] tabular-nums">
-            {b.count} <span className="font-semibold text-[#5B6570]">({Number(b.share_pct || 0).toFixed(1)}%)</span>
+          <span className="w-20 shrink-0 text-right font-extrabold text-[#111827] dark:text-[#F8FAFC] tabular-nums">
+            {b.count} <span className="font-semibold text-[#64748B] dark:text-[#94A3B8]">({Number(b.share_pct || 0).toFixed(0)}%)</span>
           </span>
         </div>
       ))}
-      {userBucket >= 0 && <p className="pt-1 text-[12.5px] font-semibold text-[#B34A08]">Orange bar = your marks range</p>}
+      {userBucket >= 0 && <p className="pt-1 text-[12px] font-extrabold text-[#EA580C]">Saffron bar = your marks bucket</p>}
     </div>
   );
 }
@@ -113,22 +107,22 @@ function DistributionChart({ buckets, marks, maxMarks }) {
 function TopList({ title, rows }) {
   return (
     <section className={`${CARD} p-4 sm:p-5`}>
-      <h3 className="flex items-center gap-2 text-[16px] font-extrabold text-[#102A43]">
-        <Trophy className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" /> {title}
+      <h3 className="flex items-center gap-2 text-[15px] font-black text-[#111827] dark:text-[#F8FAFC]">
+        <Trophy className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> {title}
       </h3>
       {rows?.length ? (
-        <ol className="mt-3 divide-y divide-[#EEF1F4]">
+        <ol className="mt-3 divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">
           {rows.map((t) => (
-            <li key={t.rank} className="flex items-center gap-3 py-2 text-[14px]">
-              <span className="w-7 shrink-0 font-extrabold text-[#B34A08] tabular-nums">#{t.rank}</span>
-              <span className="flex-1 font-semibold text-[#102A43] truncate">{t.display_name || `Student #${t.rank}`}</span>
-              <span className="text-[#5B6570] text-[12.5px]">{t.category} · {t.zone_code}</span>
-              <span className="font-extrabold text-[#102A43] tabular-nums">{Number(t.raw_score).toFixed(2)}</span>
+            <li key={t.rank} className="flex items-center gap-2.5 py-2 text-[13px]">
+              <span className="w-7 shrink-0 font-black text-[#EA580C] tabular-nums">#{t.rank}</span>
+              <span className="flex-1 font-bold text-[#111827] dark:text-[#F8FAFC] truncate">{t.display_name || `Student #${t.rank}`}</span>
+              <span className="text-[#64748B] dark:text-[#94A3B8] text-[11.5px] font-semibold">{t.category} · {t.zone_code}</span>
+              <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">{Number(t.raw_score).toFixed(2)}</span>
             </li>
           ))}
         </ol>
       ) : (
-        <p className="mt-3 text-[14px] text-[#5B6570]">No submitted scores yet — check your answer key to be the first.</p>
+        <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">No submitted scores yet — check your answer key to be first.</p>
       )}
     </section>
   );
@@ -137,9 +131,7 @@ function TopList({ title, rows }) {
 export default function CutoffPredictorView({ onNavigateTab, user = null, profile = null, hasPassPro = false, onOpenAuth = null, onOpenPassPro = null }) {
   const [init] = useState(initialParams);
   const [examPreset, setExamPreset] = useState(init.exam);
-  // View zone for toppers/distribution (ALL = All India view, allowed).
   const [viewZoneCode, setViewZoneCode] = useState(init.zone);
-  // The student's own RRB zone for personal rank/cutoff ('' = not chosen yet).
   const [myZone, setMyZone] = useState(init.myZone);
   const [personalData, setPersonalData] = useState(null);
   const [category, setCategory] = useState(init.category);
@@ -155,13 +147,12 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const chooseMyZone = (code) => {
     if (!isSpecificZone(code)) return;
     setMyZone(code);
-    setViewZoneCode(code); // keep the toppers zone view in sync with their zone
+    setViewZoneCode(code);
     try { localStorage.setItem(ZONE_STORAGE_KEY, code); } catch { /* storage unavailable */ }
   };
 
   const handleCheckerResult = ({ examPreset: presetId, marks: score, zoneCode: z, category: c }) => {
     if (presetId && RANK_EXAM_PRESETS.some((p) => p.id === presetId)) setExamPreset(presetId);
-    // Only a specific zone can become the student's zone — never ALL.
     if (isSpecificZone(z)) chooseMyZone(z);
     else if (myZone) { try { localStorage.setItem(ZONE_STORAGE_KEY, myZone); } catch { /* ignore */ } }
     if (c) setCategory(c);
@@ -195,9 +186,6 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [examPreset, viewZoneCode, category, marks]);
 
-  // Personal prediction always uses the student's own zone. When they browse
-  // a different toppers view zone, fetch their zone's slice separately so the
-  // verdict never silently becomes the view zone's (or All India's) cutoff.
   useEffect(() => {
     if (!myZone || myZone === viewZoneCode) { setPersonalData(null); return undefined; }
     let alive = true;
@@ -240,146 +228,256 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const copyShare = async () => {
     try { await navigator.clipboard.writeText(`${shareText} ${shareUrl}`); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
   };
-  // PDF carries the personal range only when a zone is chosen (range is null
-  // otherwise, so no All-India figure is presented as the student's cutoff).
   const pdfData = myZone ? personalSource : data;
   const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel: myZone ? myZoneLabel : zoneLabel, categoryLabel, marks: marksNum, range, data: pdfData, language: pdfLanguage });
   const downloadCsv = () => exportToppersCsv({ examLabel: preset.label, examPreset, zoneLabel, categoryLabel, data });
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <section className={`${CARD} p-6 sm:p-8`}>
-        <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E3EAF2] text-[12px] font-bold text-[#102A43]">
-          <Target className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
-          Cutoff Predictor
-          <span className="text-[#5B6570] font-semibold">Free · Based on real student scores</span>
-        </p>
-        <h1 className="mt-4 text-[28px] sm:text-[36px] font-extrabold tracking-tight text-[#102A43] leading-[1.15]">
-          Paste your answer-key link, see your cutoff chance
-        </h1>
-        <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#3D4A57] max-w-3xl">
-          Paste your official response-sheet link below — your score is calculated automatically and
-          your estimated cutoff range for your own RRB zone appears right here, from scores students have actually submitted
-          on RailwayPrep, with the sample size shown honestly. This is an estimate,{' '}
-          <strong>not the official RRB cutoff</strong>.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <a href="#toppers" className="inline-flex items-center gap-1.5 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
-            <Trophy className="w-4 h-4" aria-hidden="true" /> View toppers &amp; marks distribution — no link needed
-          </a>
-          <a href={`/shift-wise-marks-analysis?exam=${examPreset}`}
-            onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('shift-wise-marks-analysis', { search: `?exam=${examPreset}` }); } }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
-            <BarChart3 className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Shift-wise Analysis — easy or tough shift?
-          </a>
-        </div>
-      </section>
-
-      {/* Public toppers + distribution — visible directly, no link/marks needed */}
-      <section id="toppers" className={`${CARD} mt-5 p-5 sm:p-6 scroll-mt-24`} aria-label="Toppers and marks distribution">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-[20px] font-extrabold text-[#102A43]">
-              <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Toppers &amp; Marks Distribution
-            </h2>
-            <p className="mt-1 text-[13.5px] text-[#5B6570]">
-              Directly from answer-key scores students submitted — no link or login needed.
-              {loading ? ' Loading…' : ` Based on ${totalStudents} student score(s) for this exam.`}
-              {totalStudents > 0 && totalStudents < 30 ? ' Early data — figures will sharpen as more students submit.' : ''}
-            </p>
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] transition-colors">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-5">
+        {/* Charcoal Masthead */}
+        <section className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-6 sm:p-8 text-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+                <Target className="w-3.5 h-3.5" aria-hidden="true" />
+                Cutoff Predictor Studio
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[#4ADE80] text-[11px] font-bold">
+                Free · Crowd + Historical Model
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} compact variant="dark" />
+              <button type="button" disabled={!data} onClick={downloadCsv}
+                className="rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 text-xs font-extrabold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[#4ADE80]" /> CSV
+              </button>
+              <button type="button" disabled={!pdfData} onClick={downloadPdf}
+                className="rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-3.5 py-2 text-xs font-extrabold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                <Download className="w-3.5 h-3.5" /> PDF
+              </button>
+            </div>
           </div>
-          <span className="px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-extrabold">FREE · No login</span>
-        </div>
 
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label htmlFor="tp-exam" className={LABEL}>Exam</label>
-            <select id="tp-exam" className={SELECT} value={examPreset} onChange={(e) => setExamPreset(e.target.value)}>
-              {RANK_EXAM_PRESETS.map((p) => (<option key={p.id} value={p.id}>{p.label}</option>))}
-            </select>
+          <h1 className="mt-4 font-display text-[26px] sm:text-[36px] font-black tracking-tight text-white leading-[1.14]">
+            Paste your answer-key link, see your RRB zone cutoff chance
+          </h1>
+          <p className="mt-2.5 text-[14.5px] sm:text-[15px] leading-relaxed text-slate-300 max-w-3xl">
+            Paste your official Digialm response sheet URL or enter your marks manually to check zone-wise cutoff range from real student submissions — with sample size shown honestly (<strong className="text-white">not the official RRB cutoff</strong>).
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <a href="#toppers" className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-2 text-[13px] font-extrabold text-white">
+              <Trophy className="w-4 h-4 text-[#FBBF24]" aria-hidden="true" /> Toppers &amp; Distribution
+            </a>
+            <a href={`/shift-wise-marks-analysis?exam=${examPreset}`}
+              onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('shift-wise-marks-analysis', { search: `?exam=${examPreset}` }); } }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-2 text-[13px] font-extrabold text-white">
+              <BarChart3 className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" /> Shift Normalization Analysis
+            </a>
           </div>
-          <div>
-            <label htmlFor="tp-zone" className={LABEL}>Zone view — toppers &amp; distribution</label>
-            <select id="tp-zone" className={SELECT} value={viewZoneCode} onChange={(e) => setViewZoneCode(e.target.value)}>
-              <option value="ALL">All Zones — All India view</option>
-              {SPECIFIC_ZONES.map((z) => (
-                <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
-              ))}
-            </select>
-            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">View only. Your own rank &amp; cutoff use your RRB zone, selected below.</p>
+        </section>
+
+        {/* Option 2 38/62 Workbench: Controls + Marks Histogram */}
+        <section id="toppers" className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-5 items-start scroll-mt-24">
+          {/* Left Controls */}
+          <div className={`${CARD} p-5 space-y-4`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-lg font-black text-[#111827] dark:text-[#F8FAFC]">Parameter Control</h2>
+              <div className="flex items-center gap-1.5">
+                {fromAnswerKey && (
+                  <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-2 py-0.5 text-[10px] font-black text-[#EA580C]">
+                    Answer Key Synced
+                  </span>
+                )}
+                <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80]">
+                  {loading ? 'Loading…' : `${totalStudents} scores`}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="tp-exam" className={LABEL}>Exam</label>
+              <select id="tp-exam" className={SELECT} value={examPreset} onChange={(e) => setExamPreset(e.target.value)}>
+                {RANK_EXAM_PRESETS.map((p) => (<option key={p.id} value={p.id}>{p.label}</option>))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="tp-zone" className={LABEL}>Toppers &amp; Distribution View Zone</label>
+              <select id="tp-zone" className={SELECT} value={viewZoneCode} onChange={(e) => setViewZoneCode(e.target.value)}>
+                <option value="ALL">All Zones — All India view</option>
+                {SPECIFIC_ZONES.map((z) => (
+                  <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="tp-cat" className={LABEL}>Category</label>
+              <select id="tp-cat" className={SELECT} value={category} onChange={(e) => setCategory(e.target.value)}>
+                <option value="ALL">All Categories</option>
+                {CUTOFF_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c === 'UR' ? 'General (UR)' : c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#DFE3E8] dark:border-[#252B3B]">
+              <div>
+                <label htmlFor="cp-my-zone" className={LABEL}>Your RRB Zone *</label>
+                <select id="cp-my-zone" className={SELECT} value={myZone} onChange={(e) => chooseMyZone(e.target.value)} required>
+                  <option value="" disabled>Select zone</option>
+                  {SPECIFIC_ZONES.map((z) => (
+                    <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="cp-marks" className={LABEL}>Your Marks (/{preset.maxMarks})</label>
+                <input
+                  id="cp-marks"
+                  type="number"
+                  inputMode="decimal"
+                  min={-preset.maxMarks}
+                  max={preset.maxMarks}
+                  step="0.01"
+                  placeholder="e.g. 64.5"
+                  className={SELECT}
+                  value={marks}
+                  onChange={(e) => setMarks(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {error && <p className="text-[13px] font-bold text-[#B91C1C] dark:text-[#FCA5A5]">{error}</p>}
+
+            {/* Zone Verdict Preview inside Left Workbench */}
+            <div ref={verdictRef} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-4 space-y-2 scroll-mt-24" aria-live="polite">
+              {!myZone ? (
+                <>
+                  <p className="text-[12.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#EA580C]" /> Pick your RRB zone for verdict
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SPECIFIC_ZONES.slice(0, 8).map((z) => (
+                      <button key={z.code} type="button" onClick={() => chooseMyZone(z.code)}
+                        className="rounded-full border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-2.5 py-1 text-[11px] font-bold text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
+                        {z.name}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                      Safe Range · {myZoneObj.name} ({categoryLabel})
+                    </span>
+                    {position && (
+                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                        position.key === 'above'
+                          ? 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'
+                          : position.key === 'borderline'
+                          ? 'bg-amber-50 dark:bg-amber-950/50 text-[#B45309] dark:text-[#FBBF24]'
+                          : 'bg-red-50 dark:bg-red-950/50 text-[#B91C1C] dark:text-[#FCA5A5]'
+                      }`}>
+                        {position.label}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[28px] font-black text-[#111827] dark:text-[#F8FAFC] leading-none tabular-nums">
+                    {range.low} – {range.high} <span className="text-[13px] font-bold text-[#64748B] dark:text-[#94A3B8]">/ {range.maxMarks}</span>
+                  </div>
+                  <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                    {range.confidence === 'early'
+                      ? `Early estimate (${range.sampleSize} in slice, benchmark ${range.benchmark}).`
+                      : `Based on ${range.sampleSize} student scores (${totalStudents} total).`} Not an official RRB cutoff.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
-          <div>
-            <label htmlFor="tp-cat" className={LABEL}>Category</label>
-            <select id="tp-cat" className={SELECT} value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="ALL">All Categories</option>
-              {CUTOFF_CATEGORIES.map((c) => (
-                <option key={c} value={c}>{c === 'UR' ? 'General (UR)' : c}</option>
-              ))}
-            </select>
+
+          {/* Right Histogram & Toppers Showcase */}
+          <div className="space-y-5">
+            <section className={`${CARD} p-5 space-y-4`} aria-label="Marks distribution">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
+                  <BarChart3 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Marks Range Histogram
+                </h2>
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Distribution slice">
+                  {[['all_india', 'All India'], ['zone', viewZoneCode === 'ALL' ? 'Zone' : viewZoneCode], ['category', 'Category'], ['selected', 'Zone + Cat']].map(([key, label]) => (
+                    <button key={key} type="button" role="tab" aria-selected={distTab === key} onClick={() => setDistTab(key)}
+                      className={`px-3 py-1 rounded-full text-[11.5px] font-extrabold cursor-pointer transition-colors ${
+                        distTab === key
+                          ? 'bg-[#181B22] dark:bg-[#EA580C] text-white'
+                          : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1]'
+                      }`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <div className="min-w-[300px]">
+                  <DistributionChart buckets={distBuckets} marks={marks} maxMarks={data?.max_marks || preset.maxMarks} />
+                </div>
+              </div>
+
+              {data?.slices && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-[#DFE3E8] dark:border-[#252B3B] tabular-nums">
+                  {[
+                    ['All India', data.slices.all_india],
+                    ...(myZone && personalSource?.slices ? [[myZoneObj.name, personalSource.slices.zone]] : []),
+                    ['Category', data.slices.category],
+                    ...(myZone && personalSource?.slices ? [['Zone + Cat', personalSource.slices.zone_category]] : []),
+                  ].map(([label, s]) => (
+                    <div key={label} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-2.5">
+                      <p className="text-[10px] font-black uppercase text-[#64748B] dark:text-[#94A3B8] truncate">{label}</p>
+                      <p className="text-[16px] font-black text-[#111827] dark:text-[#F8FAFC] mt-0.5">{s?.n ?? 0} <span className="text-[10.5px] font-bold text-[#64748B]">n</span></p>
+                      <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Avg {s?.avg ?? '—'}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                <button type="button" disabled={!pdfData} onClick={downloadPdf}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-[13px] font-extrabold text-white disabled:opacity-50 cursor-pointer">
+                  <Download className="w-4 h-4" /> Analysis PDF
+                </button>
+                <button type="button" disabled={!data} onClick={downloadCsv}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-2 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC] disabled:opacity-50 cursor-pointer">
+                  <FileSpreadsheet className="w-4 h-4 text-[#16A34A]" /> CSV
+                </button>
+                <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-3.5 py-2 text-[13px] font-extrabold text-white">
+                  <Share2 className="w-4 h-4" /> WhatsApp
+                </a>
+                <a href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D6FB8] px-3.5 py-2 text-[13px] font-extrabold text-white">
+                  <Share2 className="w-4 h-4" /> Telegram
+                </a>
+                <button type="button" onClick={copyShare}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3.5 py-2 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
+                  {copied ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Share2 className="w-4 h-4" />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+            </section>
           </div>
+        </section>
+
+        {/* Top 10 Lists */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <TopList title="Top 10 — All India" rows={data?.top10_all_india} />
+          <TopList title={viewZoneCode === 'ALL' ? 'Top 10 — Zone View' : `Top 10 — ${viewZone.name}`} rows={data?.top10_zone} />
+          <TopList title={category === 'ALL' ? 'Top 10 — Category' : `Top 10 — ${category}`} rows={data?.top10_category} />
         </div>
 
-        {error && <p className="mt-3 text-[13.5px] font-semibold text-[#B42318]">{error}</p>}
-
-        <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <TopList title="Top 10 — All India (comparison only)" rows={data?.top10_all_india} />
-          <TopList title={viewZoneCode === 'ALL' ? 'Top 10 — Zone (pick a zone in Zone view)' : `Top 10 — ${viewZone.name}`} rows={data?.top10_zone} />
-          <TopList title={category === 'ALL' ? 'Top 10 — Category (select above)' : `Top 10 — ${category}`} rows={data?.top10_category} />
-        </div>
-
-        <h3 className="mt-6 flex items-center gap-2 text-[17px] font-extrabold text-[#102A43]">
-          <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Marks range distribution
-        </h3>
-        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Distribution slice">
-          {[['all_india', 'All India (reference)'], ['zone', viewZoneCode === 'ALL' ? 'Zone view' : `Zone (${viewZoneCode})`], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
-            <button key={key} type="button" role="tab" aria-selected={distTab === key} onClick={() => setDistTab(key)}
-              className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${distTab === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="mt-4 overflow-x-auto">
-          <div className="min-w-[320px]">
-            <DistributionChart buckets={distBuckets} marks={marks} maxMarks={data?.max_marks || preset.maxMarks} />
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} />
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <button type="button" disabled={!pdfData} onClick={downloadPdf}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
-            <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
-          </button>
-          <button type="button" disabled={!data} onClick={downloadCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#C3CCD4] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43] disabled:opacity-50">
-            <FileSpreadsheet className="w-4 h-4" aria-hidden="true" /> Download CSV
-          </button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#128C4B] px-4 py-2.5 text-[14px] font-extrabold text-white">
-            <Share2 className="w-4 h-4" aria-hidden="true" /> WhatsApp
-          </a>
-          <a href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1D6FB8] px-4 py-2.5 text-[14px] font-extrabold text-white">
-            <Share2 className="w-4 h-4" aria-hidden="true" /> Telegram
-          </a>
-          <button type="button" onClick={copyShare}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#C3CCD4] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
-            {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Share2 className="w-4 h-4" aria-hidden="true" />}
-            {copied ? 'Copied' : 'Copy link'}
-          </button>
-        </div>
-        <p className="mt-2 text-[12.5px] text-[#5B6570]">PDF and CSV include distribution, toppers and breakdowns — useful for teachers, bloggers and cutoff analysis.</p>
-        <a href={`/shift-wise-marks-analysis?exam=${examPreset}`}
-          onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('shift-wise-marks-analysis', { search: `?exam=${examPreset}` }); } }}
-          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
-          <Download className="w-4 h-4" aria-hidden="true" /> Shift-wise Report PDF — All Shifts
-        </a>
-      </section>
-
-      {/* Category-wise expected cutoff — public, no link needed */}
-      <div className="mt-5">
         <CategoryCutoffTable
           examPreset={examPreset}
           examTitle={preset.label}
@@ -388,264 +486,111 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           score={marksNum}
           maxMarks={preset.maxMarks}
         />
-      </div>
 
-      {/* Primary flow: paste answer-key link (same 1-action checker) */}
-      <section className="mt-5" aria-label="Paste your answer key link">
-        <Suspense fallback={<div className={`${CARD} p-6 text-[14px] font-semibold text-[#5B6570]`}>Loading answer key checker…</div>}>
-          <AnswerKeyCheckerPanel
-            embeddedInPredictor
-            onResultChange={handleCheckerResult}
-            onNavigateRoute={(route) => {
-              const [tab, search] = String(route || '').split('?');
-              onNavigateTab?.(tab, search ? { search: `?${search}` } : {});
-            }}
-            user={user}
-            profile={profile}
-            hasPassPro={hasPassPro}
-            onOpenAuth={onOpenAuth}
-            onOpenPassPro={onOpenPassPro}
-          />
-        </Suspense>
-      </section>
-
-      {/* Secondary: manual marks entry */}
-      <section className={`${CARD} mt-5 p-6 sm:p-8`}>
-        <h2 className="text-[20px] font-extrabold text-[#102A43]">
-          {fromAnswerKey ? 'Your cutoff prediction' : 'No link? Enter marks manually'}
-        </h2>
-        <p className="mt-1.5 text-[14px] text-[#5B6570]">
-          {fromAnswerKey
-            ? 'Your score is filled in from your answer key. Confirm your own RRB zone below — your cutoff is decided zone-wise.'
-            : 'Type your marks and select your own RRB zone — the same prediction, without the link. All India above is only a toppers view, never your zone.'}
-        </p>
-
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
-          <div>
-            <label htmlFor="cp-my-zone" className={LABEL}>Your RRB Zone *</label>
-            <select id="cp-my-zone" className={SELECT} value={myZone} onChange={(e) => chooseMyZone(e.target.value)} required>
-              <option value="" disabled>Select your RRB zone</option>
-              {SPECIFIC_ZONES.map((z) => (
-                <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
-              ))}
-            </select>
-            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Cutoff and merit are zone-wise, so one specific zone is required. Remembered on this device.</p>
-          </div>
-          <div>
-            <label htmlFor="cp-marks" className={LABEL}>Your Marks (of {preset.maxMarks})</label>
-            <input
-              id="cp-marks"
-              type="number"
-              inputMode="decimal"
-              min={-preset.maxMarks}
-              max={preset.maxMarks}
-              step="0.01"
-              placeholder="e.g. 62.5"
-              className={SELECT}
-              value={marks}
-              onChange={(e) => setMarks(e.target.value)}
+        {/* Embedded Answer Key Checker */}
+        <section aria-label="Paste your answer key link">
+          <Suspense fallback={<div className={`${CARD} p-6 text-[14px] font-bold text-[#64748B] dark:text-[#94A3B8]`}>Loading answer key checker…</div>}>
+            <AnswerKeyCheckerPanel
+              embeddedInPredictor
+              onResultChange={handleCheckerResult}
+              onNavigateRoute={(route) => {
+                const [tab, search] = String(route || '').split('?');
+                onNavigateTab?.(tab, search ? { search: `?${search}` } : {});
+              }}
+              user={user}
+              profile={profile}
+              hasPassPro={hasPassPro}
+              onOpenAuth={onOpenAuth}
+              onOpenPassPro={onOpenPassPro}
             />
-            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Exam and category are selected in the Toppers section above.</p>
-          </div>
-        </div>
-        <p className="mt-3 text-[13px] text-[#5B6570]">
-          Do not know your exact marks?{' '}
-          <a href="/tools/rrb-answer-key-calculator" onClick={nav('tools/rrb-answer-key-calculator')} className="font-bold text-[#1D6FB8] hover:underline">
-            Check your answer key first
-          </a>{' '}
-          — your score is added to this data automatically.
-        </p>
-      </section>
-
-      {/* Verdict */}
-      <section ref={verdictRef} className={`${CARD} mt-5 p-6 sm:p-8 scroll-mt-24`} aria-live="polite">
-        {!myZone ? (
-          <div>
-            <h2 className="flex items-center gap-2 text-[20px] font-extrabold text-[#102A43]">
-              <MapPin className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
-              Select your RRB zone to see zone rank &amp; cutoff
-            </h2>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#5B6570]">
-              RRB cutoff and merit are decided zone-wise, so your prediction needs your own zone.
-              Cutoff is decided zone-wise in RRB recruitment; All India rank above is for comparison only and is not your zone cutoff.
-              Tap your zone{marksNum !== null ? ' and your verdict appears here' : ''}:
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {SPECIFIC_ZONES.map((z) => (
-                <button key={z.code} type="button" onClick={() => chooseMyZone(z.code)}
-                  className="rounded-full border border-[#C3CCD4] bg-[#FFFFFF] px-3.5 py-2 text-[13px] font-bold text-[#102A43] hover:border-[#C24E0A] hover:text-[#B34A08]">
-                  {z.name} <span className="font-semibold text-[#5B6570]">({z.code})</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : (
-        <>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-[12px] font-extrabold tracking-[0.1em] uppercase text-[#5B6570]">
-              Estimated cutoff range · Your zone: {myZoneObj.name} ({myZoneObj.code}) · {category === 'ALL' ? 'All categories' : category}
-            </p>
-            <p className="mt-1 text-[34px] sm:text-[42px] font-extrabold text-[#102A43] leading-none tabular-nums">
-              {range.low} – {range.high}
-              <span className="text-[16px] font-bold text-[#5B6570]"> / {range.maxMarks} marks</span>
-            </p>
-          </div>
-          {position && (
-            <span className={`px-3.5 py-2 rounded-full text-[13px] font-extrabold ${
-              position.key === 'above' ? 'bg-[#E7F8EE] text-[#14532D]'
-                : position.key === 'borderline' ? 'bg-[#FFF7E0] text-[#8A5A00]'
-                : 'bg-[#FDECEC] text-[#B42318]'
-            }`}>
-              {position.label}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] p-3.5 text-[13.5px] leading-relaxed text-[#3D4A57]">
-          <Info className="w-4 h-4 mt-0.5 shrink-0 text-[#33506E]" aria-hidden="true" />
-          <p>
-            {range.confidence === 'early' ? (
-              <><strong>Early estimate</strong> — based on {range.sampleSize} student score(s) in this slice
-              ({totalStudents} for this exam overall), blended with the historical benchmark of {range.benchmark} marks.
-              The range is kept wide until more students submit. </>
-            ) : range.confidence === 'moderate' ? (
-              <>Based on {range.sampleSize} student scores in this slice ({totalStudents} for this exam),
-              blended {range.dataWeightPct}% towards real submitted data over the historical benchmark ({range.benchmark}). </>
-            ) : (
-              <>Based on {range.sampleSize} student scores in this slice ({totalStudents} for this exam).
-              Real submitted data now drives this estimate. </>
-            )}
-            Estimate based on RailwayPrep student data, not the official RRB cutoff.
-          </p>
-        </div>
-        </>
-        )}
-
-        {loading && (
-          <p className="mt-3 inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#5B6570]">
-            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading live student data…
-          </p>
-        )}
-        {error && <p className="mt-3 text-[13.5px] font-semibold text-[#B42318]">{error}</p>}
-
-        {data?.slices && (
-          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              ['All India (view)', data.slices.all_india],
-              ...(myZone && personalSource?.slices ? [[`Your zone — ${myZoneObj.name}`, personalSource.slices.zone]] : []),
-              ['Your category', data.slices.category],
-              ...(myZone && personalSource?.slices ? [['Your zone + category', personalSource.slices.zone_category]] : []),
-            ].map(([label, s]) => (
-              <div key={label} className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5">
-                <p className="text-[11.5px] font-extrabold tracking-wide uppercase text-[#5B6570]">{label}</p>
-                <p className="mt-1 text-[20px] font-extrabold text-[#102A43] tabular-nums">
-                  {s?.n ?? 0} <span className="text-[12px] font-bold text-[#5B6570]">students</span>
-                </p>
-                <p className="text-[12.5px] text-[#3D4A57] tabular-nums">
-                  Avg {s?.avg ?? '—'} · Median {s?.median ?? '—'}
-                  {marksNum !== null && s?.user_percentile != null && (
-                    <> · You are above {Number(s.user_percentile).toFixed(0)}%</>
-                  )}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <button
-          type="button"
-          disabled={!pdfData}
-          onClick={downloadPdf}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-5 py-3 text-[15px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50"
-        >
-          <Download className="w-4.5 h-4.5" aria-hidden="true" />
-          Download Marks Analysis PDF
-        </button>
-        <p className="mt-2 text-[12.5px] text-[#5B6570]">
-          Distribution, top 10 and category breakdown — useful for teachers, bloggers and cutoff analysis.
-        </p>
-      </section>
-
-      {/* Category + zone breakdown */}
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
-          <h2 className="flex items-center gap-2 text-[17px] font-extrabold text-[#102A43]">
-            <Users className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Category breakdown
-          </h2>
-          <table className="mt-3 w-full text-[14px] min-w-[340px]">
-            <thead>
-              <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570]">
-                <th className="py-2 pr-2 font-bold">Category</th>
-                <th className="py-2 px-2 font-bold text-right">Students</th>
-                <th className="py-2 px-2 font-bold text-right">Average</th>
-                <th className="py-2 pl-2 font-bold text-right">Top</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(data?.category_breakdown || []).map((c) => (
-                <tr key={c.category} className="border-b border-[#EEF1F4] last:border-0">
-                  <td className="py-2 pr-2 font-semibold text-[#102A43]">{c.label || c.category}</td>
-                  <td className="py-2 px-2 text-right tabular-nums">{c.n}</td>
-                  <td className="py-2 px-2 text-right tabular-nums">{c.avg ?? '—'}</td>
-                  <td className="py-2 pl-2 text-right tabular-nums">{c.top ?? '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          </Suspense>
         </section>
 
-        <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
-          <h2 className="flex items-center gap-2 text-[17px] font-extrabold text-[#102A43]">
-            <MapPin className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Zone breakdown
-          </h2>
-          {(data?.zone_breakdown || []).length ? (
-            <table className="mt-3 w-full text-[14px] min-w-[300px]">
+        {/* Category + Zone Breakdown */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
+            <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
+              <Users className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Category Breakdown
+            </h2>
+            <table className="mt-3 w-full text-[13.5px] min-w-[340px]">
               <thead>
-                <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570]">
-                  <th className="py-2 pr-2 font-bold">Zone</th>
-                  <th className="py-2 px-2 font-bold text-right">Students</th>
-                  <th className="py-2 px-2 font-bold text-right">Average</th>
-                  <th className="py-2 pl-2 font-bold text-right">Top</th>
+                <tr className="border-b border-[#DFE3E8] dark:border-[#252B3B] text-left text-[#64748B] dark:text-[#94A3B8] text-[11px] uppercase">
+                  <th className="py-2 pr-2 font-black">Category</th>
+                  <th className="py-2 px-2 font-black text-right">Students</th>
+                  <th className="py-2 px-2 font-black text-right">Average</th>
+                  <th className="py-2 pl-2 font-black text-right">Top</th>
                 </tr>
               </thead>
-              <tbody>
-                {data.zone_breakdown.map((z) => (
-                  <tr key={z.zone_code} className="border-b border-[#EEF1F4] last:border-0">
-                    <td className="py-2 pr-2 font-semibold text-[#102A43]">
-                      {RRB_ZONES.find((r) => r.code === z.zone_code)?.name || z.zone_code}
-                    </td>
-                    <td className="py-2 px-2 text-right tabular-nums">{z.n}</td>
-                    <td className="py-2 px-2 text-right tabular-nums">{z.avg ?? '—'}</td>
-                    <td className="py-2 pl-2 text-right tabular-nums">{z.top ?? '—'}</td>
+              <tbody className="divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">
+                {(data?.category_breakdown || []).map((c) => (
+                  <tr key={c.category}>
+                    <td className="py-2.5 pr-2 font-bold text-[#111827] dark:text-[#F8FAFC]">{c.label || c.category}</td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{c.n}</td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{c.avg ?? '—'}</td>
+                    <td className="py-2.5 pl-2 text-right tabular-nums">{c.top ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          ) : (
-            <p className="mt-3 text-[14px] text-[#5B6570]">No zone data submitted for this exam yet.</p>
-          )}
-        </section>
-      </div>
+          </section>
 
-      <section className={`${CARD} mt-5 p-5 sm:p-6`}>
-        <h2 className="text-[17px] font-extrabold text-[#102A43]">How this estimate works</h2>
-        <ul className="mt-2.5 space-y-2 text-[14.5px] leading-relaxed text-[#3D4A57] list-disc pl-5">
-          <li>Scores come from students who checked their response sheet in the Answer Key Checker. Only aggregates are shown — no names or emails.</li>
-          <li>The range blends the top-score percentiles of submitted data with the historical safe-score benchmark for your exam, zone and category. More submissions = more weight to real data.</li>
-          <li>Normalisation, vacancy count and the official merit list can move the real cutoff outside this range. Always confirm from your zone RRB result notice.</li>
-        </ul>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a href="/tools/rrb-answer-key-calculator" onClick={nav('tools/rrb-answer-key-calculator')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
-            Check my answer key <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-          <a href="/mock-tests" onClick={nav('mock-tests')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C3CCD4] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
-            Practise mock tests
-          </a>
+          <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
+            <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
+              <MapPin className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Zone Breakdown
+            </h2>
+            {(data?.zone_breakdown || []).length ? (
+              <table className="mt-3 w-full text-[13.5px] min-w-[300px]">
+                <thead>
+                  <tr className="border-b border-[#DFE3E8] dark:border-[#252B3B] text-left text-[#64748B] dark:text-[#94A3B8] text-[11px] uppercase">
+                    <th className="py-2 pr-2 font-black">Zone</th>
+                    <th className="py-2 px-2 font-black text-right">Students</th>
+                    <th className="py-2 px-2 font-black text-right">Average</th>
+                    <th className="py-2 pl-2 font-black text-right">Top</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">
+                  {data.zone_breakdown.map((z) => (
+                    <tr key={z.zone_code}>
+                      <td className="py-2.5 pr-2 font-bold text-[#111827] dark:text-[#F8FAFC]">
+                        {RRB_ZONES.find((r) => r.code === z.zone_code)?.name || z.zone_code}
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums">{z.n}</td>
+                      <td className="py-2.5 px-2 text-right tabular-nums">{z.avg ?? '—'}</td>
+                      <td className="py-2.5 pl-2 text-right tabular-nums">{z.top ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="mt-3 text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">No zone data submitted for this exam yet.</p>
+            )}
+          </section>
         </div>
-      </section>
+
+        {/* Honesty Methodology */}
+        <section className={`${CARD} p-5 sm:p-6`}>
+          <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
+            <Info className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> How this estimate works
+          </h2>
+          <ul className="mt-2.5 space-y-2 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] list-disc pl-5">
+            <li>Scores come anonymously from students using the Answer Key Checker (never names or emails).</li>
+            <li>Blends submitted top-score percentiles with historical benchmarks — higher submission volume increases live weighting.</li>
+            <li>Official RRB normalisation and vacancy counts decide final merit; confirm from your zone RRB notice.</li>
+          </ul>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <a href="/tools/rrb-answer-key-calculator" onClick={nav('tools/rrb-answer-key-calculator')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2.5 text-[13px] font-extrabold text-white">
+              Check my answer key <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a href="/mock-tests" onClick={nav('mock-tests')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-2.5 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+              Practise mock tests
+            </a>
+          </div>
+        </section>
+
+        <DailyCrossPromoStrip onNavigateTab={onNavigateTab} />
+      </div>
     </div>
   );
 }
