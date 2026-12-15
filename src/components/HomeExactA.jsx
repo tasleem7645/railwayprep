@@ -194,10 +194,10 @@ export default function HomeExactA({
           onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
         },
         {
-          pill: 'ALL-INDIA LIVE CBT',
-          title: 'Daily All-India Live Test Window (9 AM – 9 PM IST)',
-          desc: 'Compete on the daily rotating RRB NTPC, ALP, Group D & Technician shift with live ranking.',
-          cta: "Open Today's Live Test",
+          pill: '🔥 HOT CONTEST · 9 AM–9 PM IST',
+          title: 'Daily All-India Mixed Live Contest (9 PM Results & Gifts)',
+          desc: 'Anti-cheat multi-shift live CBT — top rankers win ₹100 Wallet, Mystery Gift & Official Winner Certificates.',
+          cta: "Join Live Contest 🔥",
           icon: Radio,
           onClick: () => openAction('live-tests'),
         },
@@ -424,12 +424,12 @@ export default function HomeExactA({
 
   const trendingItems = [
     {
-      tag: 'HOT',
+      tag: '🔥 HOT',
       tagClass: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/50',
       iconBoxClass: 'bg-orange-50 text-[#EA580C] border-orange-200/80 dark:bg-orange-950/40 dark:text-[#FB923C] dark:border-orange-800/40',
-      title: '2026 ALP & NTPC Shift Keys Added',
-      icon: FileCheck2,
-      onClick: () => openAction('mock-tests', { search: '?exam=alp' }),
+      title: 'Today’s Mixed Live Contest (Win Prizes & Certificate)',
+      icon: Flame,
+      onClick: () => openAction('live-tests'),
     },
     {
       tag: cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome ? 'PRIZES LIVE' : 'TRENDING',
@@ -591,6 +591,9 @@ export default function HomeExactA({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#DC2626] text-white rp-keep-white">
+                    <span aria-hidden="true">🔥</span> HOT
+                  </span>
                   {todaySlot?.state === 'live' ? (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />

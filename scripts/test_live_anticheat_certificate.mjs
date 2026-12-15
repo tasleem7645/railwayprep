@@ -225,4 +225,16 @@ test('Winner Certificate tiers & verification codes + 9 PM Mystery Gift + SQL pr
   assert.ok(sqlSrc.includes('create or replace function public.live_window_unlock_at'), 'SQL missing live_window_unlock_at');
   assert.ok(sqlSrc.includes('create or replace function public.claim_live_surprise_reward'), 'SQL missing claim_live_surprise_reward');
   assert.ok(sqlSrc.includes('create or replace function public.get_live_certificate_eligibility'), 'SQL missing certificate RPC');
+
+  // Verify global Live Contest promo & HOT badge presence across core shell surfaces
+  const globalBarSrc = fs.readFileSync(path.join(rootDir, 'src', 'components', 'GlobalLiveContestBar.jsx'), 'utf8');
+  const navSrc = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Navbar.jsx'), 'utf8');
+  const sideSrc = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SidePanel.jsx'), 'utf8');
+  const crossSrc = fs.readFileSync(path.join(rootDir, 'src', 'components', 'DailyCrossPromoStrip.jsx'), 'utf8');
+  const testPromoSrc = fs.readFileSync(path.join(rootDir, 'src', 'components', 'TestSeriesPromo.jsx'), 'utf8');
+  assert.ok(globalBarSrc.includes('HOT · LIVE CONTEST'), 'GlobalLiveContestBar missing HOT contest state');
+  assert.ok(navSrc.includes('🔥 HOT'), 'Navbar missing 🔥 HOT Live Tests badge');
+  assert.ok(sideSrc.includes('🔥 HOT'), 'SidePanel missing 🔥 HOT Live Contest badge');
+  assert.ok(crossSrc.includes('HOT CONTEST'), 'DailyCrossPromoStrip missing HOT CONTEST promotion card');
+  assert.ok(testPromoSrc.includes('HOT Live Contest'), 'TestSeriesPromo missing HOT Live Contest button');
 });

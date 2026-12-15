@@ -20,7 +20,7 @@ const COLUMNS = [
     links: [
       { label: 'Mock Tests', tab: 'mock-tests', href: '/mock-tests' },
       { label: 'Previous Year Papers', tab: 'pyq-explorer', href: '/pyq-explorer' },
-      { label: 'Live All-India Tests', tab: 'live-tests', href: '/live-tests' },
+      { label: 'Live Contest & Gifts', tab: 'live-tests', href: '/live-tests', badge: '🔥 HOT' },
       { label: 'Daily Quiz', tab: 'daily-quiz', href: '/daily-quiz' },
     ],
   },
@@ -134,9 +134,14 @@ export default function Footer({ onNavigateTab }) {
                     <a
                       href={link.href}
                       onClick={(e) => handleAnchorNav(e, link.tab)}
-                      className="text-[13px] text-slate-300 hover:text-[#FB923C] transition-colors"
+                      className="text-[13px] text-slate-300 hover:text-[#FB923C] transition-colors inline-flex items-center gap-1.5"
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      {link.badge && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9.5px] font-black leading-none rp-keep-white">
+                          {link.badge}
+                        </span>
+                      )}
                     </a>
                   </li>
                 ))}

@@ -1,13 +1,18 @@
 import React from 'react';
-import { FileCheck2, Layers } from 'lucide-react';
+import { FileCheck2, Layers, Radio } from 'lucide-react';
 import { TEST_COUNT_LABEL } from '../constants';
 
 /**
  * Shared Flagship Paper Light + Cool Midnight Dark Mode cross-promotion row
- * highlighting RailwayPrep PRO's flagship 2,700+ CBT Mock Series and
- * Digialm Answer Key Checker across Daily Quiz & Current Affairs pages.
+ * highlighting All-India Mixed Live Contest (🔥 HOT), 3,110+ CBT Mock Series,
+ * and Digialm Answer Key Checker across portal views.
  */
 export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock = null, hi = false }) {
+  const openLiveContest = () => {
+    if (onNavigateTab) onNavigateTab('live-tests');
+    else if (typeof window !== 'undefined') window.location.assign('/live-tests');
+  };
+
   const openMocks = () => {
     if (onNavigateTab) onNavigateTab('mock-tests');
     else if (onStartMock) onStartMock();
@@ -20,7 +25,28 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
   };
 
   return (
-    <section aria-label="More preparation tools" className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+    <section aria-label="More preparation tools" className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+      <button
+        type="button"
+        onClick={openLiveContest}
+        className="text-left rounded-2xl bg-gradient-to-br from-[#FFF7EF] to-white dark:from-[#211813] dark:to-[#141822] border-2 border-[#EA580C]/55 hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
+      >
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-black uppercase tracking-wider rp-keep-white">
+            <span aria-hidden="true">🔥</span> {hi ? 'हॉट कॉन्टेस्ट' : 'HOT CONTEST'}
+          </span>
+          <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+            {hi ? 'ऑल-इंडिया मिक्स्ड लाइव टेस्ट' : 'All-India Live Test Contest'}
+          </div>
+          <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] mt-0.5">
+            {hi
+              ? '9 PM रिजल्ट, ₹100 वॉलेट, मिस्ट्री गिफ्ट व ऑफिशियल विनर सर्टिफिकेट!'
+              : 'Anti-cheat mixed CBT · Win ₹100 Wallet, 9 PM Gift & Winner Certificate!'}
+          </p>
+        </div>
+        <Radio className="w-6 h-6 text-[#DC2626] shrink-0" aria-hidden="true" />
+      </button>
+
       <button
         type="button"
         onClick={openMocks}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
+import GlobalLiveContestBar from './components/GlobalLiveContestBar';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
@@ -2269,6 +2270,17 @@ export default function App() {
         onOpenSearch={() => setIsQuickSearchOpen(true)}
         onNavigate={handleNavAction}
         onOpenMenu={handleOpenMenu}
+      />
+
+      <GlobalLiveContestBar
+        activeTab={activeTab}
+        suppressed={Boolean(
+          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+        )}
+        onOpenLiveTests={() => {
+          setActiveTab('live-tests', '');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       {/* Main Content Areas */}
