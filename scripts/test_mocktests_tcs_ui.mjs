@@ -82,4 +82,22 @@ test('App.jsx forwards candidateName to CBTMockTestModal, persists active tests 
 
   const sidePanel = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SidePanel.jsx'), 'utf8');
   assert.ok(sidePanel.includes('Open menu sidebar slider') && sidePanel.includes('Collapse menu sidebar slider'), 'Desktop SidePanel must provide left/right foldable slider arrow handles');
+  assert.ok(sidePanel.includes('MENU') && sidePanel.includes('w-11'), 'Desktop SidePanel slider pull tab must be bold and large enough to tap easily');
+});
+
+test('ContinueTestsSection renders compact 1-row bar with +N Paused drawer & Discard All, and TestSeriesExplorer passes matching handler props', () => {
+  const cont = fs.readFileSync(path.join(rootDir, 'src', 'components', 'ContinueTestsSection.jsx'), 'utf8');
+  const explorer = fs.readFileSync(path.join(rootDir, 'src', 'components', 'TestSeriesExplorer.jsx'), 'utf8');
+  const store = fs.readFileSync(path.join(rootDir, 'src', 'utils', 'savedTestSessions.js'), 'utf8');
+
+  assert.ok(store.includes('export function removeSavedSessions'), 'savedTestSessions must export removeSavedSessions batch helper');
+  assert.ok(cont.includes('Resume • Last Attempted'), 'ContinueTestsSection must show primary last-attempted bar');
+  assert.ok(cont.includes('Paused') && cont.includes('Discard All'), 'ContinueTestsSection must fold remaining paused tests into expandable drawer with Discard All');
+  assert.ok(
+    explorer.includes('onResumeTest={onResumeTest}') &&
+    explorer.includes('onDiscardSavedSession={onDiscardSavedSession}') &&
+    explorer.includes('onDiscardAllSavedSessions={onDiscardAllSavedSessions}'),
+    'TestSeriesExplorer must wire exact onResumeTest/onDiscardSavedSession/onDiscardAllSavedSessions props'
+  );
+  assert.equal(explorer.includes('onResume={onResumeTest}'), false, 'Stale broken onResume prop must not remain in TestSeriesExplorer');
 });

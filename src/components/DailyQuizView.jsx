@@ -60,6 +60,7 @@ export default function DailyQuizView({
   resumeQuizId = null,
   onResumeConsumed = null,
   onDiscardSavedSession = null,
+  onDiscardAllSavedSessions = null,
   onSavedSessionsChanged = null,
 }) {
   const [section, setSection] = useState('today'); // 'today' | 'affairs' | 'digest' | 'archive'
@@ -528,6 +529,7 @@ export default function DailyQuizView({
           savedSessions={savedSessions}
           onResumeTest={resumeSavedQuiz}
           onDiscardSavedSession={onDiscardSavedSession}
+          onDiscardAllSavedSessions={onDiscardAllSavedSessions}
           filterKinds={['daily_quiz']}
           heading={hi ? 'अपना सहेजा गया डेली क्विज़ जारी रखें' : 'Continue Your Saved Daily Quiz'}
         />

@@ -2385,10 +2385,13 @@ export default function TestResultModal({
                     type="button"
                     onClick={() => setIsSolutionPaletteOpen(true)}
                     aria-label="Slide open solution palette"
-                    className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1 py-3 px-1.5 rounded-l-2xl bg-[#181B22] hover:bg-[#242936] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_18px_rgba(0,0,0,0.28)] cursor-pointer"
+                    className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[128px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
                   >
-                    <ChevronLeft className="w-4 h-4 text-[#FB923C]" />
-                    <span className="text-[10px] font-bold tabular-nums leading-none">
+                    <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
+                    <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                      FILTER
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-black tabular-nums leading-none">
                       {filteredQuestions.length ? `${safeReviewIdx + 1}/${filteredQuestions.length}` : '0'}
                     </span>
                   </button>
@@ -2398,7 +2401,7 @@ export default function TestResultModal({
                 <aside
                   className={`
                     fixed lg:sticky top-0 right-0 bottom-0 lg:top-4 z-40 lg:z-10
-                    w-[min(20rem,84vw)] lg:w-76 shrink-0
+                    w-[min(20rem,82vw)] lg:w-76 shrink-0
                     bg-white dark:bg-[#141822] border-l lg:border border-[#DFE3E8] dark:border-[#252B3B] lg:rounded-2xl
                     p-4 pt-[max(1rem,env(safe-area-inset-top))] lg:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
                     flex flex-col justify-between
@@ -2411,9 +2414,12 @@ export default function TestResultModal({
                       type="button"
                       onClick={() => setIsSolutionPaletteOpen(false)}
                       aria-label="Collapse solution palette slider"
-                      className="lg:hidden absolute -left-8 top-1/2 -translate-y-1/2 w-8 h-16 rounded-l-2xl bg-[#181B22] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_16px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer"
+                      className="lg:hidden absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] flex flex-col items-center justify-center gap-1 cursor-pointer transition-all"
                     >
-                      <ChevronRight className="w-4 h-4 text-[#FB923C]" />
+                      <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
+                      <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                        HIDE
+                      </span>
                     </button>
                   )}
 

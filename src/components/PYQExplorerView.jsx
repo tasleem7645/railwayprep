@@ -69,6 +69,7 @@ export default function PYQExplorerView({
   savedSessions = [],
   onResumeTest,
   onDiscardSavedSession,
+  onDiscardAllSavedSessions,
   loadingTestId,
   onNavigateTab = null,
 }) {
@@ -712,6 +713,7 @@ export default function PYQExplorerView({
         loadingTestId={loadingTestId}
         onResumeTest={onResumeTest}
         onDiscardSavedSession={onDiscardSavedSession}
+        onDiscardAllSavedSessions={onDiscardAllSavedSessions}
         filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
         heading="Continue your PYQ practice"
       />
@@ -1546,11 +1548,14 @@ export default function PYQExplorerView({
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open PYQ Question Navigator"
-            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-40 px-2 py-3 rounded-l-xl bg-[#181B22] text-white rp-keep-white border border-r-0 border-white/15 shadow-lg flex flex-col items-center gap-1 cursor-pointer"
+            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-40 w-11 sm:w-12 min-h-[120px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all"
           >
-            <ChevronLeft className="w-4 h-4 text-[#FF8A3D]" />
-            <span className="text-[10px] font-black tracking-wider [writing-mode:vertical-rl] rotate-180">
+            <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
+            <span className="text-[11px] font-black tracking-[0.16em] [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
               Q-GRID
+            </span>
+            <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-black tabular-nums leading-none">
+              {pagedQuestions.length}
             </span>
           </button>
 

@@ -80,6 +80,7 @@ export default function TestSeriesExplorer({
   onStartMock,
   onResumeTest,
   onDiscardSavedSession,
+  onDiscardAllSavedSessions,
   onViewAttemptResult,
   onOpenPassPro,
   onOpenPdfModal,
@@ -418,12 +419,13 @@ export default function TestSeriesExplorer({
   return (
     <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[85vh] text-[#111827] dark:text-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
-        {/* Saved In-Progress Tests */}
+        {/* Saved In-Progress Tests (Compact 1-Row Strip + Expandable Drawer) */}
         <ContinueTestsSection
           savedSessions={savedSessions}
           railwayTests={railwayTests}
-          onResume={onResumeTest}
-          onDiscard={onDiscardSavedSession}
+          onResumeTest={onResumeTest}
+          onDiscardSavedSession={onDiscardSavedSession}
+          onDiscardAllSavedSessions={onDiscardAllSavedSessions}
           loadingTestId={loadingTestId}
         />
 

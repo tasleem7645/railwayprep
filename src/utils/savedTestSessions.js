@@ -114,6 +114,22 @@ export function removeSavedSession(testId) {
   return loadSavedSessions();
 }
 
+export function removeSavedSessions(testIds = []) {
+  if (!Array.isArray(testIds) || testIds.length === 0) return loadSavedSessions();
+  const map = migrateLegacy(readMap());
+  let changed = false;
+  for (const id of testIds) {
+    if (!id) continue;
+    if (map[id]) {
+      delete map[id];
+      changed = true;
+    }
+    try { localStorage.removeItem(SNAPSHOT_PREFIX + id); } catch {}
+  }
+  if (changed) writeMap(map);
+  return loadSavedSessions();
+}
+
 /** Merge cloud rows ([{test_id, session_data, updated_at}]) into local store.
  *  Newer savedAt wins per test. Returns merged list. */
 export function mergeCloudSessions(rows) {

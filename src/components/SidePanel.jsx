@@ -615,10 +615,13 @@ export default function SidePanel({
           onClick={onOpenDesktop}
           aria-label="Open menu sidebar slider"
           title="Open navigation menu"
-          className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 flex-col items-center justify-center gap-1 py-3 px-1.5 rounded-r-2xl bg-[#181B22] hover:bg-[#242936] text-white rp-keep-white border border-l-0 border-[#2A303E] shadow-[4px_4px_18px_rgba(0,0,0,0.22)] cursor-pointer transition-colors print:hidden"
+          className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 w-11 xl:w-12 min-h-[120px] py-3.5 px-1.5 flex-col items-center justify-center gap-1.5 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_22px_rgba(15,23,42,0.35)] cursor-pointer transition-all print:hidden"
         >
-          <ChevronRight className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
-          <Menu className="w-3.5 h-3.5 text-slate-300 rp-keep-white" aria-hidden="true" />
+          <Menu className="w-5 h-5 text-white rp-keep-white shrink-0" aria-hidden="true" />
+          <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" aria-hidden="true" />
+          <span className="text-[11px] font-black tracking-[0.18em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
+            MENU
+          </span>
         </button>
       );
     }
@@ -634,9 +637,12 @@ export default function SidePanel({
           onClick={onClose}
           aria-label="Collapse menu sidebar slider"
           title="Collapse navigation menu"
-          className="hidden lg:flex absolute -right-7 top-1/2 -translate-y-1/2 z-30 w-7 h-16 rounded-r-2xl bg-[#181B22] hover:bg-[#242936] text-white rp-keep-white border border-l-0 border-[#2A303E] shadow-[4px_4px_16px_rgba(0,0,0,0.24)] items-center justify-center cursor-pointer transition-colors"
+          className="hidden lg:flex absolute -right-11 top-1/2 -translate-y-1/2 z-30 w-11 h-24 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_20px_rgba(15,23,42,0.32)] flex-col items-center justify-center gap-1 cursor-pointer transition-all"
         >
-          <ChevronLeft className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+          <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" aria-hidden="true" />
+          <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+            HIDE
+          </span>
         </button>
       </aside>
     );

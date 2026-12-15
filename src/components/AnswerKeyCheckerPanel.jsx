@@ -3700,11 +3700,15 @@ export default function AnswerKeyCheckerPanel({
                   type="button"
                   aria-label="Slide open Digialm question grid"
                   onClick={() => setQGridSliderOpen(true)}
-                  className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1 bg-[#181B22] border border-r-0 border-[#252B3B] rp-keep-dark text-white px-2 py-3 rounded-l-xl shadow-lg cursor-pointer"
+                  className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[120px] py-3.5 px-1.5 bg-[#0F172A] hover:bg-[#1E293B] border-2 border-r-0 border-[#EA580C]/85 rp-keep-dark text-white rp-keep-white rounded-l-2xl shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
                 >
-                  <ChevronLeft className="w-4 h-4 text-[#EA580C]" />
-                  <span className="text-[10px] font-black tracking-tight">Grid</span>
-                  <span className="text-[9px] text-slate-300">{result.questions.length}</span>
+                  <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
+                  <span className="text-[11px] font-black tracking-[0.16em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
+                    GRID
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-black tabular-nums leading-none">
+                    {result.questions.length}
+                  </span>
                 </button>
               )}
 
@@ -3721,9 +3725,12 @@ export default function AnswerKeyCheckerPanel({
                       type="button"
                       aria-label="Collapse question grid slider"
                       onClick={() => setQGridSliderOpen(false)}
-                      className="absolute -left-8 top-1/2 -translate-y-1/2 w-8 h-14 bg-[#181B22] border border-r-0 border-[#252B3B] rp-keep-dark text-white rounded-l-xl flex items-center justify-center shadow-md cursor-pointer"
+                      className="absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 bg-[#0F172A] hover:bg-[#1E293B] border-2 border-r-0 border-[#EA580C]/85 rp-keep-dark text-white rp-keep-white rounded-l-2xl flex flex-col items-center justify-center gap-1 shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] cursor-pointer transition-all"
                     >
-                      <ChevronRight className="w-4 h-4 text-[#EA580C]" />
+                      <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
+                      <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                        HIDE
+                      </span>
                     </button>
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B]">
                       <span className="text-xs font-black uppercase text-[#102A43] dark:text-[#F8FAFC]">

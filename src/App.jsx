@@ -27,6 +27,7 @@ import {
   loadSavedSessions,
   saveSavedSession,
   removeSavedSession,
+  removeSavedSessions,
   mergeCloudSessions,
   getSavedSession,
   SAVED_SESSIONS_EVENT,
@@ -1573,6 +1574,20 @@ export default function App() {
     }
   };
 
+  const handleDiscardAllSavedSessions = async (testIds = null) => {
+    const ids = Array.isArray(testIds) && testIds.length
+      ? testIds.filter(Boolean)
+      : savedSessions.map((s) => s.testId).filter(Boolean);
+    if (ids.length === 0) return;
+    setSavedSessions(removeSavedSessions(ids));
+    if (session?.user?.id) {
+      try {
+        const sb = await getSupabase();
+        await sb.from('saved_sessions').delete().eq('user_id', session.user.id).in('test_id', ids);
+      } catch (e) {}
+    }
+  };
+
   // Access tiers: Shift 1 guest-free, Shifts 2-3 login-free, rest Pass Pro.
   // Predicates live in utils/testAccess.js (unit-checked; Group D decided by
   // exact groupDShiftNo only — id substrings like 'shift1' also match
@@ -2380,6 +2395,7 @@ export default function App() {
               onNavigateTab={handleNavigateFromFooter}
               onResumeTest={handleResumeTest}
               onDiscardSavedSession={handleDiscardSavedSession}
+              onDiscardAllSavedSessions={handleDiscardAllSavedSessions}
               onViewAttemptResult={handleViewAttemptResult}
               onOpenPassPro={openPassProModal}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
@@ -2555,6 +2571,7 @@ export default function App() {
               onStartMock={handleStartMock}
               onResumeTest={handleResumeTest}
               onDiscardSavedSession={handleDiscardSavedSession}
+              onDiscardAllSavedSessions={handleDiscardAllSavedSessions}
               onViewAttemptResult={handleViewAttemptResult}
               onOpenPassPro={() => openPassProModal(null)}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
@@ -2591,6 +2608,7 @@ export default function App() {
                 savedSessions={savedSessions}
                 onResumeTest={handleResumeTest}
                 onDiscardSavedSession={handleDiscardSavedSession}
+                onDiscardAllSavedSessions={handleDiscardAllSavedSessions}
                 loadingTestId={loadingTestId}
                 railwayTests={railwayTests}
                 getTestAccess={getTestAccess}
@@ -2657,6 +2675,7 @@ export default function App() {
                 resumeQuizId={resumeDailyQuizId}
                 onResumeConsumed={() => setResumeDailyQuizId(null)}
                 onDiscardSavedSession={handleDiscardSavedSession}
+                onDiscardAllSavedSessions={handleDiscardAllSavedSessions}
                 onSavedSessionsChanged={async () => {
                   const list = loadSavedSessions();
                   setSavedSessions(list);
