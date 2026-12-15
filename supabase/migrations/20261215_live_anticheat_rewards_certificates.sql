@@ -268,12 +268,19 @@ create table if not exists public.live_surprise_claims (
 
 alter table public.live_surprise_claims enable row level security;
 
-drop policy if exists live_surprise_claims_own_select on public.live_surprise_claims;
-create policy live_surprise_claims_own_select
-  on public.live_surprise_claims
-  for select
-  to authenticated
-  using ((select auth.uid()) = user_id);
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'live_surprise_claims' and policyname = 'live_surprise_claims_own_select'
+  ) then
+    create policy live_surprise_claims_own_select
+      on public.live_surprise_claims
+      for select
+      to authenticated
+      using ((select auth.uid()) = user_id);
+  end if;
+end $$;
 
 revoke all on public.live_surprise_claims from anon, public;
 grant select on public.live_surprise_claims to authenticated;
