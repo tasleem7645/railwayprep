@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays, ChevronRight, ClipboardCheck, ExternalLink, FileText, GraduationCap, IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope, Target, Users, Wallet } from 'lucide-react';
+import {
+  ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays,
+  ChevronRight, ClipboardCheck, ExternalLink, FileText, GraduationCap,
+  IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope,
+  Target, Users, Wallet,
+} from 'lucide-react';
 import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid, StepList } from './VisualBits';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
 import {
@@ -12,15 +17,11 @@ import {
   getExamInfoPage,
 } from '../data/examInfoData';
 import { NTPC_POSTS } from '../data/ntpcPostData';
-import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
+import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 
-// Exam info pages: vacancy / notification / admit card / result for the
-// 6 exams. Facts come from railwaySyllabusData.js and the official-notice
-// cache (public/live_notices_cache.json). Nothing is invented: where the
-// current-cycle detail is not in repo data, the page says so and links to
-// the official RRB websites.
-
+// Exam info pages: vacancy / notification / admit card / result / apply-online /
+// application-status / exam-date / city-intimation-slip for the 6 exams.
 const KIND_GUIDANCE = {
   vacancy: {
     intro: (exam) =>
@@ -128,8 +129,6 @@ const KIND_ICONS = {
   result: BadgeCheck,
 };
 
-// First number in a tracked vacancy string, for the summary card only;
-// the full tracked string stays in the table below.
 function firstNumber(text) {
   const m = String(text || '').replace(/,/g, '').match(/\d+/);
   return m ? Number(m[0]).toLocaleString('en-IN') : null;
@@ -171,48 +170,61 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const KindIcon = KIND_ICONS[kind] || FileText;
+
   return (
     <div className={SEO_PAGE}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#5B6570] mb-3 flex-wrap">
-          <a href="/" onClick={nav('home')} className="hover:text-[#102A43] hover:underline">Home</a>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
+          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="hover:text-[#102A43] hover:underline">{exam.name}</a>
+          <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="hover:text-[#EA580C] hover:underline">{exam.name}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="text-[#102A43] font-semibold">{label}</span>
+          <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{label}</span>
         </nav>
 
-        <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">
-          {exam.name} {heading}
-        </h1>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Chip tone="orange" icon={KIND_ICONS[kind] || FileText}>{label}</Chip>
-          {cens.map((cen) => (
-            <Chip key={cen} tone="navy">{cen}</Chip>
-          ))}
-          <Chip tone="blue" icon={CalendarDays}>Last updated: {EXAM_INFO_LAST_UPDATED}</Chip>
-        </div>
-        <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-          {guidance.intro(exam)}
-        </p>
+        {/* Option 2 Charcoal Exam Update Masthead Hero */}
+        <header className={SEO_HERO}>
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+              <KindIcon className="w-3.5 h-3.5" aria-hidden="true" />
+              {label}
+            </span>
+            {cens.map((cen) => (
+              <span key={cen} className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold">
+                {cen}
+              </span>
+            ))}
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[#7DD3FC] text-[11px] font-bold">
+              <CalendarDays className="w-3 h-3" aria-hidden="true" /> Last updated: {EXAM_INFO_LAST_UPDATED}
+            </span>
+          </div>
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <a
-            href={exam.mockHref}
-            onClick={nav('mock-tests')}
-            className="inline-flex items-center gap-1.5 bg-[#C24E0A] hover:bg-[#B34A08] transition-colors text-white font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
-          >
-            <Play className="w-4 h-4" aria-hidden="true" /> Try free {exam.name} mock test
-          </a>
-          <a
-            href={OFFICIAL_RRB_HOME}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-white text-[#102A43] border border-[#C3CCD4] hover:border-[#102A43] transition-colors font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
-          >
-            Official RRB website <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
+          <h1 className="font-display text-[26px] sm:text-[35px] font-black tracking-tight text-white leading-tight max-w-4xl">
+            {exam.name} {heading}
+          </h1>
+          <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-slate-300 leading-relaxed max-w-3xl">
+            {guidance.intro(exam)}
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <a
+              href={exam.mockHref}
+              onClick={nav('mock-tests')}
+              className="inline-flex items-center gap-2 min-h-[44px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[14px] px-5 py-2.5 rounded-xl"
+            >
+              <Play className="w-4 h-4 fill-white" aria-hidden="true" /> Try free {exam.name} mock test
+            </a>
+            <a
+              href={OFFICIAL_RRB_HOME}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] bg-white/10 hover:bg-white/20 text-white rp-keep-white border border-white/20 transition-colors font-bold text-[14px] px-4 py-2.5 rounded-xl"
+            >
+              Official RRB website <ExternalLink className="w-4 h-4 text-[#FDBA74]" aria-hidden="true" />
+            </a>
+          </div>
+        </header>
 
         <InlineMiniPyqQuiz
           examKey={exam.key}
@@ -224,7 +236,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
         />
 
         {entries.map((entry) => (
-          <section key={entry.id} className="mt-9">
+          <section key={entry.id} className="mt-8">
             <SectionHeading icon={Landmark} eyebrow={exam.name} title={entry.name} />
             <div className="mt-4">
               <StatGrid>
@@ -242,43 +254,43 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
                 )}
               </StatGrid>
             </div>
-            <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
-              <table className="w-full min-w-[340px] text-[15px]">
+            <div className={`mt-4 ${SEO_TABLE_WRAP}`}>
+              <table className="w-full min-w-[340px] text-[14.5px]">
                 <tbody>
                   {entry.notificationNo && (
-                    <tr className="border-b border-[#EEF1F4]">
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top w-44">Notification</th>
-                      <td className="px-4 py-2.5">{entry.notificationNo}</td>
+                    <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top w-44">Notification</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.notificationNo}</td>
                     </tr>
                   )}
                   {entry.totalVacancies && (
-                    <tr className="border-b border-[#EEF1F4]">
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Vacancies</th>
-                      <td className="px-4 py-2.5">{entry.totalVacancies}</td>
+                    <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">Vacancies</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.totalVacancies}</td>
                     </tr>
                   )}
                   {entry.payScale && (
-                    <tr className="border-b border-[#EEF1F4]">
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Pay level</th>
-                      <td className="px-4 py-2.5">{entry.payScale}</td>
+                    <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">Pay level</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.payScale}</td>
                     </tr>
                   )}
                   {entry.ageLimit && (
-                    <tr className="border-b border-[#EEF1F4]">
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Age limit</th>
-                      <td className="px-4 py-2.5">{entry.ageLimit}</td>
+                    <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">Age limit</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.ageLimit}</td>
                     </tr>
                   )}
                   {entry.qualification && (
-                    <tr className="border-b border-[#EEF1F4]">
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Eligibility</th>
-                      <td className="px-4 py-2.5">{entry.qualification}</td>
+                    <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">Eligibility</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.qualification}</td>
                     </tr>
                   )}
                   {entry.medicalStandard && (
                     <tr>
-                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Medical standard</th>
-                      <td className="px-4 py-2.5">{entry.medicalStandard}</td>
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">Medical standard</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{entry.medicalStandard}</td>
                     </tr>
                   )}
                 </tbody>
@@ -287,24 +299,24 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
             {kind === 'vacancy' && Array.isArray(entry.postsList) && entry.postsList.length > 0 && (
               <>
-                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Post-wise vacancies (as tracked)</h3>
+                <h3 className="mt-6 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC]">Post-wise vacancies (as tracked)</h3>
                 <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
-                  <table className="w-full text-[15px] min-w-[560px]">
+                  <table className="w-full text-[14.5px] min-w-[560px]">
                     <thead>
-                      <tr className="border-b border-[#DFE3E8] bg-[#F5F8FC] text-left">
-                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Post</th>
-                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Department</th>
-                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Level</th>
-                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">Vacancies</th>
+                      <tr className="border-b border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1A202C] text-left">
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Post</th>
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Department</th>
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Level</th>
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC] text-right">Vacancies</th>
                       </tr>
                     </thead>
                     <tbody>
                       {entry.postsList.map((row) => (
-                        <tr key={row.post} className="border-b border-[#EEF1F4] last:border-0 hover:bg-[#F7F9FB]">
-                          <td className="px-4 py-2.5">{row.post}</td>
-                          <td className="px-4 py-2.5 text-[#3D4A57]">{row.dept}</td>
-                          <td className="px-4 py-2.5 text-[#3D4A57]">{row.level}</td>
-                          <td className="px-4 py-2.5 text-right tabular-nums font-semibold">
+                        <tr key={row.post} className="border-b border-[#E5E7EB] dark:border-[#252B3B] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C]">
+                          <td className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">{row.post}</td>
+                          <td className="px-4 py-3 text-[#475569] dark:text-[#94A3B8]">{row.dept}</td>
+                          <td className="px-4 py-3 text-[#475569] dark:text-[#94A3B8]">{row.level}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-semibold text-[#111827] dark:text-[#F8FAFC]">
                             {row.vacancies}
                             <MiniBar value={Number(String(row.vacancies).replace(/[^0-9]/g, '')) || 0} max={Math.max(...entry.postsList.map((r) => Number(String(r.vacancies).replace(/[^0-9]/g, '')) || 0), 1)} tone="orange" className="mt-1.5 ml-auto w-24" />
                           </td>
@@ -318,22 +330,22 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
             {['notification', 'apply-online', 'exam-date'].includes(kind) && entry.dates && (
               <>
-                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Important dates (from notification data)</h3>
+                <h3 className="mt-6 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC]">Important dates (from notification data)</h3>
                 <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
-                  <table className="w-full min-w-[340px] text-[15px]">
+                  <table className="w-full min-w-[340px] text-[14.5px]">
                     <tbody>
                       {Object.entries(entry.dates).map(([key, value]) => (
-                        <tr key={key} className="border-b border-[#EEF1F4] last:border-0 hover:bg-[#F7F9FB]">
-                          <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top w-44">
+                        <tr key={key} className="border-b border-[#E5E7EB] dark:border-[#252B3B] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C]">
+                          <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top w-44">
                             {formatDateKey(key)}
                           </th>
-                          <td className="px-4 py-2.5">{value}</td>
+                          <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">{value}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2 text-[13px] text-[#5B6570]">
+                <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
                   Dates can change through corrigenda. Confirm the latest schedule on your zone RRB website before applying.
                 </p>
               </>
@@ -341,8 +353,8 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
             {Array.isArray(entry.pipeline) && entry.pipeline.length > 0 && (
               <>
-                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
-                  <Route className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Selection stages
+                <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
+                  <Route className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Selection stages
                 </h3>
                 <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5`}>
                   <StepList steps={entry.pipeline.map((step) => ({ title: step.title, desc: step.desc }))} />
@@ -351,25 +363,25 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             )}
             {Array.isArray(entry.stages) && entry.stages.length > 0 && (
               <>
-                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Exam pattern at a glance
+                <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
+                  <Target className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Exam pattern at a glance
                 </h3>
-                <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {entry.stages.map((stage) => (
-                    <div key={stage.stageName} className={`${SEO_CARD} p-4`}>
+                    <div key={stage.stageName} className={`${SEO_CARD} p-4 sm:p-5`}>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <Chip tone="navy">{typeof stage.totalQuestions === 'number' ? `${stage.totalQuestions} questions` : stage.totalQuestions}</Chip>
                         <Chip tone="blue">{stage.duration}</Chip>
                         {stage.totalMarks && <Chip tone="orange">{typeof stage.totalMarks === 'number' ? `${stage.totalMarks} marks` : stage.totalMarks}</Chip>}
                       </div>
-                      <h4 className="mt-2.5 text-[15px] font-bold text-[#102A43] leading-snug">{stage.stageName}</h4>
+                      <h4 className="mt-2.5 text-[15.5px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug">{stage.stageName}</h4>
                       {Array.isArray(stage.table) && (
                         <ul className="mt-3 space-y-2.5">
                           {stage.table.map((row) => (
                             <li key={row.subject} className="text-[13.5px]">
                               <span className="flex items-baseline justify-between gap-3">
-                                <span className="text-[#3D4A57] leading-snug">{row.subject}</span>
-                                <strong className="text-[#102A43] tabular-nums shrink-0">{typeof row.questions === 'number' ? `${row.questions} Qs` : row.questions}</strong>
+                                <span className="text-[#475569] dark:text-[#CBD5E1] leading-snug">{row.subject}</span>
+                                <strong className="text-[#111827] dark:text-[#F8FAFC] tabular-nums shrink-0">{typeof row.questions === 'number' ? `${row.questions} Qs` : row.questions}</strong>
                               </span>
                               {typeof row.questions === 'number' && typeof stage.totalQuestions === 'number' && (
                                 <MiniBar value={row.questions} max={stage.totalQuestions} tone="blue" className="mt-1" />
@@ -378,8 +390,8 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
                           ))}
                         </ul>
                       )}
-                      {stage.marking && <p className="mt-3 text-[13px] text-[#5B6570]">Marking: {stage.marking}</p>}
-                      {stage.passPercentage && <p className="mt-1 text-[13px] text-[#5B6570]">Qualifying: {stage.passPercentage}</p>}
+                      {stage.marking && <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">Marking: {stage.marking}</p>}
+                      {stage.passPercentage && <p className="mt-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">Qualifying: {stage.passPercentage}</p>}
                     </div>
                   ))}
                 </div>
@@ -388,15 +400,15 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
             {Array.isArray(entry.subjectBreakdown) && entry.subjectBreakdown.length > 0 && (
               <>
-                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Syllabus subjects — what to study
+                <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Syllabus subjects — what to study
                 </h3>
-                <p className="mt-1.5 text-[14px] text-[#5B6570]">Tap a subject to see its tracked topic list. Confirm the final syllabus in the official notification.</p>
-                <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
+                <p className="mt-1.5 text-[14px] text-[#64748B] dark:text-[#94A3B8]">Tap a subject to see its tracked topic list. Confirm the final syllabus in the official notification.</p>
+                <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
                   {entry.subjectBreakdown.map((subject) => (
                     <details key={subject.subject} className="px-4 sm:px-5 py-3.5">
-                      <summary className="text-[15px] font-semibold text-[#102A43] cursor-pointer marker:text-[#B34A08]">{subject.subject}</summary>
-                      <ul className="mt-2.5 space-y-1.5 text-[14px] text-[#3D4A57] leading-relaxed list-disc pl-5">
+                      <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{subject.subject}</summary>
+                      <ul className="mt-2.5 space-y-1.5 text-[14px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed list-disc pl-5">
                         {(subject.topics || []).map((topic) => (
                           <li key={topic}>{topic}</li>
                         ))}
@@ -409,49 +421,49 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           </section>
         ))}
 
-        <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
+        <section className={`mt-8 ${SEO_CARD} p-5 sm:p-6`}>
           <SectionHeading icon={ListChecks} eyebrow="Step by step" title={guidance.stepsTitle} />
           <div className="mt-4">
             <StepList steps={guidance.steps.map((step) => ({ desc: step }))} />
           </div>
           <p className="mt-4 text-[15px]">
-            <a href="/tools/rrb-admit-card-links" onClick={nav('tools/rrb-admit-card-links')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+            <a href="/tools/rrb-admit-card-links" onClick={nav('tools/rrb-admit-card-links')} className="inline-flex items-center gap-1.5 font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">
               All 21 official RRB website links <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </p>
         </section>
 
-        <section className="mt-9">
+        <section className="mt-8">
           <SectionHeading
             icon={GraduationCap}
             eyebrow="Preparation strategy"
             title={`How to prepare for ${exam.name} while you wait`}
             sub="General study guidance from RailwayPrep — not an official notice. Dates, vacancies and eligibility are final only in the official notification."
           />
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {[
               { icon: BookOpen, tone: 'blue', title: '1. Cover the syllabus subjects', body: 'Work through the subject list above topic by topic, starting with the sections that carry the most questions in the pattern. Short daily revision beats one long weekly session for formulae and facts.' },
               { icon: Target, tone: 'orange', title: '2. Practise in exam timing', body: 'Attempt full mock tests in the real paper duration, then review every wrong and skipped question the same day. Track accuracy subject-wise so weak topics get the next study slot.' },
               { icon: Stethoscope, tone: 'green', title: '3. Check eligibility early', body: 'Match your qualification, age and medical standard against the summary table on this page before choosing your zone and post preferences — a mismatch found at document verification cannot be fixed later.' },
             ].map((card) => (
-              <div key={card.title} className={`${SEO_CARD} p-4`}>
+              <div key={card.title} className={`${SEO_CARD} p-4 sm:p-5`}>
                 <Chip tone={card.tone} icon={card.icon}>{card.title}</Chip>
-                <p className="mt-2.5 text-[14px] text-[#3D4A57] leading-relaxed">{card.body}</p>
+                <p className="mt-2.5 text-[14px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{card.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         {matchedNotices.length > 0 && (
-          <section className="mt-9">
+          <section className="mt-8">
             <SectionHeading icon={BellRing} eyebrow="Official notices" title="Latest official notices we tracked" />
-            <ul className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
+            <ul className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
               {matchedNotices.map((notice) => (
-                <li key={notice.uid} className="px-4 py-3 text-[15px]">
-                  <a href={notice.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline">
+                <li key={notice.uid} className="px-4 py-3.5 text-[15px]">
+                  <a href={notice.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#C24E0A] dark:text-[#FB923C] hover:underline">
                     {notice.headline}
                   </a>
-                  <span className="block text-[13px] text-[#5B6570] mt-0.5">
+                  <span className="block text-[13px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {notice.source} · {notice.published}
                   </span>
                 </li>
@@ -460,9 +472,9 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           </section>
         )}
 
-        <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
-          <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <section className={`mt-8 ${SEO_CARD} p-5 sm:p-6`}>
+          <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#F8FAFC]">Start your preparation here</h2>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <LinkTile href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} icon={BookOpen} tone="navy" title={`${exam.name} pattern, syllabus & mock tests`} />
             <LinkTile href={exam.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange" title={`${exam.mockLabel} — Shift-1 free · save rank with Google`} />
             <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
@@ -472,11 +484,11 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             )}
           </div>
 
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">More {exam.name} pages</h3>
-          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+          <h3 className="mt-5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC]">More {exam.name} pages</h3>
+          <ul className="mt-2.5 flex flex-wrap gap-2 text-[14px]">
             {EXAM_INFO_KINDS.filter((k) => k.kind !== kind).map((k) => (
               <li key={k.kind}>
-                <a href={`/${examInfoRouteKey(exam, k.kind)}`} onClick={nav(examInfoRouteKey(exam, k.kind))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
+                <a href={`/${examInfoRouteKey(exam, k.kind)}`} onClick={nav(examInfoRouteKey(exam, k.kind))} className={`${SEO_MUTED} inline-block px-3.5 py-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C]`}>
                   {exam.name} {k.label}
                 </a>
               </li>
@@ -485,11 +497,11 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
           {exam.key === 'ntpc' && (
             <>
-              <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">RRB NTPC post-wise pages</h3>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+              <h3 className="mt-5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC]">RRB NTPC post-wise pages</h3>
+              <ul className="mt-2.5 flex flex-wrap gap-2 text-[14px]">
                 {NTPC_POSTS.map((post) => (
                   <li key={post.slug}>
-                    <a href={`/${post.slug}`} onClick={nav(post.slug)} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
+                    <a href={`/${post.slug}`} onClick={nav(post.slug)} className={`${SEO_MUTED} inline-block px-3.5 py-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C]`}>
                       {post.name}
                     </a>
                   </li>
@@ -498,11 +510,11 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             </>
           )}
 
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{label} pages for other exams</h3>
-          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+          <h3 className="mt-5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC]">{label} pages for other exams</h3>
+          <ul className="mt-2.5 flex flex-wrap gap-2 text-[14px]">
             {EXAM_INFO_EXAMS.filter((e) => e.key !== exam.key).map((e) => (
               <li key={e.key}>
-                <a href={`/${examInfoRouteKey(e, kind)}`} onClick={nav(examInfoRouteKey(e, kind))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
+                <a href={`/${examInfoRouteKey(e, kind)}`} onClick={nav(examInfoRouteKey(e, kind))} className={`${SEO_MUTED} inline-block px-3.5 py-1.5 font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C]`}>
                   {e.name} {label}
                 </a>
               </li>
@@ -510,7 +522,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           </ul>
         </section>
 
-        <p className="mt-6 text-[13px] text-[#5B6570] leading-relaxed">
+        <p className="mt-6 text-[13px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
           RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
           Railway Recruitment Boards. Vacancy, dates, admit card and result are final only as published on
           your zone RRB website. Always check the official notification before applying.
