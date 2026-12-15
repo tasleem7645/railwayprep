@@ -1,15 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookmarkCheck, Cookie, HeartHandshake, History, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { Cookie, Settings2, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 
 const CONSENT_KEY = 'railwayprep_cookie_consent_v1';
 export const OPEN_COOKIE_SETTINGS_EVENT = 'railwayprep:open-cookie-settings';
-
-const BENEFITS = [
-  { icon: BookmarkCheck, text: 'Remember your chosen exams' },
-  { icon: History, text: 'Resume tests and notes where you left off' },
-  { icon: Sparkles, text: 'A homepage personalised for your preparation' },
-  { icon: HeartHandshake, text: 'Free tests and notes, supported by ads' },
-];
 
 const CATEGORIES = [
   {
@@ -54,7 +47,7 @@ function Toggle({ checked, disabled, onChange, label }) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative w-11 h-6 rounded-full shrink-0 transition-colors touch-manipulation ${
-        checked ? 'bg-[#0F766E]' : 'bg-[#C3CCD4]'
+        checked ? 'bg-[#16A34A]' : 'bg-[#CBD5E1] dark:bg-[#334155]'
       } ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
     >
       <span
@@ -72,8 +65,6 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
   const [prefs, setPrefs] = useState({ preferences: true, analytics: true, ads: true });
   const bannerRef = useRef(null);
 
-  // Publish measured height so the AI pill / PWA prompt / page clearance
-  // stack around this banner instead of overlapping it.
   const shown = visible && !suppressed;
   useEffect(() => {
     const root = document.documentElement;
@@ -147,104 +138,98 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
       ref={bannerRef}
       role="dialog"
       aria-label="Cookie and privacy choices"
-      className="rp-cookie-banner fixed bottom-[var(--rp-cookie-bottom)] md:bottom-4 inset-x-2.5 md:right-auto md:left-4 md:max-w-[420px] z-[var(--rp-z-cookie)] print:hidden"
+      className="rp-cookie-banner fixed bottom-[var(--rp-cookie-bottom)] md:bottom-4 inset-x-2.5 md:right-auto md:left-4 md:max-w-[500px] z-[var(--rp-z-cookie)] print:hidden"
     >
-      <div className="rounded-2xl bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_12px_36px_rgba(16,42,67,0.22)] overflow-hidden text-[var(--rp-text)]">
-        <div className="h-1 bg-gradient-to-r from-[#102A43] via-[#1D6FB8] to-[#F06414]" />
-        <div className="px-4 py-3.5">
-          <div className="flex items-start gap-3">
-            <span className="w-10 h-10 rounded-xl bg-[#FFF1E8] text-[#C24E0A] flex items-center justify-center shrink-0">
-              <Cookie className="w-5 h-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-[15px] font-extrabold leading-tight text-[#102A43]">
-                Your preparation, remembered
-              </h2>
-              <p className="mt-1 text-[12.5px] leading-snug text-[#486581]">
-                We use cookies to make RailwayPrep work better for you:
-              </p>
-            </div>
-            {managing && (
-              <button
-                type="button"
-                aria-label="Close cookie settings"
-                onClick={() => { setManaging(false); if (readSaved()) setVisible(false); }}
-                className="p-1.5 rounded-lg text-[#68707A] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_10px_30px_rgba(15,23,42,0.16)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.55)] overflow-hidden text-[#111827] dark:text-[#F8FAFC]">
+        <div className="h-[3px] bg-gradient-to-r from-[#181B22] via-[#EA580C] to-[#16A34A]" />
+        <div className="p-3 sm:px-4 sm:py-3">
           {!managing ? (
-            <>
-              <ul className="mt-3 grid grid-cols-1 gap-1.5">
-                {BENEFITS.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-center gap-2 text-[12.5px] font-medium text-[#33475C]">
-                    <Icon className="w-4 h-4 text-[#0F766E] shrink-0" />
-                    {text}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2.5 text-[11.5px] leading-snug text-[#68707A]">
-                You are in control — accept, reject, or choose category by category. Read our{' '}
-                <a
-                  href="/privacy-policy"
-                  onClick={(e) => {
-                    if (onOpenPrivacy) {
-                      e.preventDefault();
-                      onOpenPrivacy();
-                    }
-                  }}
-                  className="text-[#1D6FB8] hover:underline font-semibold"
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <span className="w-7 h-7 rounded-lg bg-[#FFF3EC] dark:bg-[#2E180B] border border-[#FED7AA] dark:border-[#EA580C]/30 text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center shrink-0 mt-0.5">
+                  <Cookie className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <p className="min-w-0 flex-1 text-[12px] sm:text-[12.5px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
+                  <strong className="text-[#111827] dark:text-[#F8FAFC] font-extrabold">Cookies &amp; Privacy:</strong>{' '}
+                  We use essential and analytics cookies to save your tests and keep RailwayPrep free.{' '}
+                  <a
+                    href="/privacy-policy"
+                    onClick={(e) => {
+                      if (onOpenPrivacy) {
+                        e.preventDefault();
+                        onOpenPrivacy();
+                      }
+                    }}
+                    className="text-[#C24E0A] dark:text-[#FB923C] hover:underline font-bold whitespace-nowrap"
+                  >
+                    Privacy Policy
+                  </a>
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() => setManaging(true)}
+                  className="min-h-[36px] px-2.5 sm:px-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1B2230] hover:border-[#EA580C] text-[#475569] dark:text-[#CBD5E1] font-bold text-[11.5px] sm:text-xs inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
                 >
-                  Privacy Policy
-                </a>
-                .
-              </p>
-              <div className="mt-3 flex gap-2">
+                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  Manage
+                </button>
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="flex-1 min-h-[46px] px-3 rounded-xl bg-[var(--rp-surface)] border-2 border-[#C3CCD4] hover:border-[#9FB3C8] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+                  className="flex-1 min-h-[36px] px-3 rounded-xl bg-white dark:bg-[#1B2230] border border-[#CBD5E1] dark:border-[#334155] hover:border-[#94A3B8] text-[#111827] dark:text-[#F8FAFC] font-bold text-[12px] cursor-pointer touch-manipulation transition-colors"
                 >
                   Reject All
                 </button>
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="rp-cta-primary flex-[1.4] min-h-[46px] px-3 font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+                  className="flex-[1.35] min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-extrabold text-[12px] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors shadow-xs"
                 >
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   Accept All
                 </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setManaging(true)}
-                className="mt-2 w-full min-h-[40px] rounded-xl text-[#1D6FB8] hover:bg-[#EEF3F8] font-bold text-[12.5px] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
-              >
-                <SlidersHorizontal className="w-4 h-4" />
-                Manage Choices
-              </button>
-            </>
+            </div>
           ) : (
-            <>
-              <div className="mt-3 divide-y divide-[var(--rp-border)] rounded-xl border border-[var(--rp-border)] overflow-hidden">
+            <div className="space-y-2.5 max-h-[68dvh] overflow-y-auto">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Cookie className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                  <h2 className="text-[14px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                    Cookie Preferences
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close cookie settings"
+                  onClick={() => {
+                    setManaging(false);
+                    if (readSaved()) setVisible(false);
+                  }}
+                  className="p-1.5 rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#1B2230] cursor-pointer touch-manipulation"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="divide-y divide-[#E5E7EB] dark:divide-[#252B3B] rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden">
                 {CATEGORIES.map((cat) => {
                   const checked = cat.locked ? true : !!prefs[cat.key];
                   return (
-                    <div key={cat.key} className="flex items-center gap-3 px-3 py-2.5 bg-[var(--rp-surface)]">
+                    <div key={cat.key} className="flex items-center gap-3 px-3 py-2 bg-[#F8FAFC] dark:bg-[#0B0E14]">
                       <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-bold text-[#102A43] flex items-center gap-1.5">
+                        <p className="text-[12.5px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                           {cat.title}
                           {cat.locked && (
-                            <span className="text-[9.5px] font-extrabold uppercase tracking-wide bg-[#E6F4F1] text-[#0F766E] px-1.5 py-0.5 rounded-full">
+                            <span className="text-[9.5px] font-extrabold uppercase tracking-wide bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60 px-1.5 py-0.5 rounded-full">
                               Always on
                             </span>
                           )}
                         </p>
-                        <p className="text-[11.5px] leading-snug text-[#68707A]">{cat.desc}</p>
+                        <p className="text-[11px] leading-snug text-[#64748B] dark:text-[#94A3B8]">{cat.desc}</p>
                       </div>
                       <Toggle
                         label={cat.title}
@@ -256,31 +241,25 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
                   );
                 })}
               </div>
-              <div className="mt-3 flex gap-2">
+
+              <div className="flex items-center gap-2 pt-0.5">
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="flex-1 min-h-[46px] px-3 rounded-xl bg-[var(--rp-surface)] border-2 border-[#C3CCD4] hover:border-[#9FB3C8] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+                  className="flex-1 min-h-[38px] px-3 rounded-xl bg-white dark:bg-[#1B2230] border border-[#CBD5E1] dark:border-[#334155] text-[#111827] dark:text-[#F8FAFC] font-bold text-xs cursor-pointer touch-manipulation"
                 >
                   Reject All
                 </button>
                 <button
                   type="button"
                   onClick={() => save(prefs)}
-                  className="rp-cta-primary flex-[1.4] min-h-[46px] px-3 font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+                  className="flex-[1.35] min-h-[38px] px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
                 >
-                  <Settings2 className="w-4 h-4" />
-                  Save My Choices
+                  <Settings2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  Save Choices
                 </button>
               </div>
-              <button
-                type="button"
-                onClick={acceptAll}
-                className="mt-2 w-full min-h-[40px] rounded-xl text-[#1D6FB8] hover:bg-[#EEF3F8] font-bold text-[12.5px] cursor-pointer touch-manipulation"
-              >
-                Accept All Instead
-              </button>
-            </>
+            </div>
           )}
         </div>
       </div>

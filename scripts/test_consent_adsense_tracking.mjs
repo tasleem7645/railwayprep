@@ -70,3 +70,15 @@ test('Cookieless Supabase migration & Admin Live Drill-Down views are wired clea
   assert.ok(drilldown.includes("'site_visits_15m'"));
   assert.ok(drilldown.includes('consent_rejected'));
 });
+
+test('CookieConsentBanner is a compact bottom bar and AppDownloadPopup never stacks on initial load', () => {
+  const cookie = fs.readFileSync(path.join(rootDir, 'src', 'components', 'CookieConsentBanner.jsx'), 'utf8');
+  assert.ok(cookie.includes('dark:bg-[#141822]') && cookie.includes('rp-keep-white'), 'Cookie banner needs Flagship Light+Dark contrast');
+  assert.ok(!cookie.includes('Remember your chosen exams'), 'Cookie banner default view must stay compact without 4-bullet wall');
+  assert.ok(cookie.includes('Reject All') && cookie.includes('Accept All') && cookie.includes('Manage'), 'Cookie banner must keep Reject/Accept/Manage controls');
+
+  const appPopup = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AppDownloadPopup.jsx'), 'utf8');
+  assert.ok(appPopup.includes('rp-keep-dark') && appPopup.includes('rp-keep-white'), 'AppDownloadPopup must lock dark background and white text contrast');
+  assert.ok(appPopup.includes('isCookieBannerCurrentlyOpen') && appPopup.includes('hasStoredConsent'), 'AppDownloadPopup must wait for consent and never stack with Cookie banner');
+  assert.equal(appPopup.includes('startClock(12000)'), false, 'AppDownloadPopup must not show in 12s before consent is given');
+});
