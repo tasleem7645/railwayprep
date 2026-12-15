@@ -175,12 +175,18 @@ export default function LiveTestsView({
                   {fullSlot.state === 'live'
                     ? heroLocalAttempt
                       ? 'Submitted · Unlocks 9 PM IST'
-                      : 'Start Today Full Live Mock →'
+                      : user
+                        ? 'Start Today Full Live Mock →'
+                        : '🔒 Login Free to Join Live Contest →'
                     : fullSlot.state === 'upcoming'
-                      ? 'Practice Yesterday’s Live Paper →'
+                      ? user
+                        ? 'Practice Yesterday’s Live Paper →'
+                        : '🔒 Login Free to Practice Live Paper →'
                       : heroLocalAttempt
                         ? 'Open Scorecard & 9 PM Gift →'
-                        : 'Attempt Today Paper as Practice →'}
+                        : user
+                          ? 'Attempt Today Paper as Practice →'
+                          : '🔒 Login Free to Practice →'}
                 </button>
               )}
 
@@ -277,6 +283,7 @@ export default function LiveTestsView({
                     onViewLeaderboard={() => setSection('leaderboard')}
                     loadingTestId={loadingTestId}
                     rewardPill={rewardPillText}
+                    user={user}
                   />
                 )}
 
@@ -288,6 +295,7 @@ export default function LiveTestsView({
                     onViewClosedResult={onViewClosedResult}
                     onViewLeaderboard={() => setSection('leaderboard')}
                     loadingTestId={loadingTestId}
+                    user={user}
                   />
                 )}
 
@@ -429,6 +437,7 @@ export default function LiveTestsView({
                         loadingTestId={loadingTestId}
                         compact
                         showDate
+                        user={user}
                       />
                     )}
                     {schedule.yesterday.subject && (
@@ -441,6 +450,7 @@ export default function LiveTestsView({
                         loadingTestId={loadingTestId}
                         compact
                         showDate
+                        user={user}
                       />
                     )}
                   </div>

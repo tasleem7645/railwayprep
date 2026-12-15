@@ -33,6 +33,7 @@ export default function HomeBelowFold({
   onSetNestedSelection,
   getTestAccess,
   isGuestDemoTest,
+  user = null,
 }) {
   return (
     <>
@@ -41,6 +42,7 @@ export default function HomeBelowFold({
         onStartLiveMega={(payload) => onStartMock(payload)}
         onOpenMegaResult={onOpenMegaResult}
         loadingTestId={loadingTestId}
+        user={user}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

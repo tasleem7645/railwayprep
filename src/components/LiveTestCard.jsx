@@ -27,6 +27,7 @@ export default function LiveTestCard({
   compact = false,
   showDate = false,
   rewardPill = '',
+  user = null,
 }) {
   const {
     registered,
@@ -199,6 +200,12 @@ export default function LiveTestCard({
             {registrations.toLocaleString('en-IN')} registered
           </span>
         )}
+        {!user && !localAttempt && (
+          <span className="inline-flex items-center gap-1 font-bold text-[#1D6FB8] dark:text-[#60A5FA]">
+            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            Free Login Required
+          </span>
+        )}
         {localAttempt && state === 'live' && (
           <span className="inline-flex items-center gap-1.5 font-bold text-[#EA580C] dark:text-[#FB923C]">
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -221,8 +228,8 @@ export default function LiveTestCard({
             disabled={isLoading}
             className="flex-1 sm:flex-none justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 transition touch-manipulation"
           >
-            <Zap className="w-4 h-4" aria-hidden="true" />
-            {isLoading ? 'Loading…' : 'Start Live Test Now'}
+            {user ? <Zap className="w-4 h-4" aria-hidden="true" /> : <Lock className="w-4 h-4" aria-hidden="true" />}
+            {isLoading ? 'Loading…' : user ? 'Start Live Test Now' : 'Login Free to Start Live Test'}
           </button>
         )}
         {state === 'live' && localAttempt && (
@@ -291,8 +298,8 @@ export default function LiveTestCard({
               disabled={isLoading}
               className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#1C2230] hover:bg-[#F8FAFC] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition touch-manipulation"
             >
-              <Play className="w-4 h-4" aria-hidden="true" />
-              Attempt as Practice
+              {user ? <Play className="w-4 h-4" aria-hidden="true" /> : <Lock className="w-4 h-4" aria-hidden="true" />}
+              {user ? 'Attempt as Practice' : 'Login Free to Practice'}
             </button>
           </>
         )}

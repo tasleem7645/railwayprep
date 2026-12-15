@@ -13,6 +13,7 @@ export default function LiveMegaBanner({
   onStartLiveMega,
   onOpenMegaResult,
   loadingTestId = null,
+  user = null,
 }) {
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [liveStats, setLiveStats] = useState(null);
@@ -178,7 +179,7 @@ export default function LiveMegaBanner({
                   className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
                 >
                   <Zap className="w-4 h-4" />
-                  <span>Join Live Mega Test</span>
+                  <span>{user ? 'Join Live Mega Test' : '🔒 Login Free to Join Live Mega'}</span>
                 </button>
               )}
 

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ALP2024_CBT1_TESTS } from '../src/data/alp2024Cbt1TestsData.js';
 import { RPF2024_SI_TESTS } from '../src/data/rpf2024TestsDataSI.js';
+import { isLivePortalTest } from '../src/utils/liveClockConfig.js';
 import {
   assembleLiveMixedQuestions,
   getLiveLockState,
@@ -237,4 +238,16 @@ test('Winner Certificate tiers & verification codes + 9 PM Mystery Gift + SQL pr
   assert.ok(sideSrc.includes('🔥 HOT'), 'SidePanel missing 🔥 HOT Live Contest badge');
   assert.ok(crossSrc.includes('HOT CONTEST'), 'DailyCrossPromoStrip missing HOT CONTEST promotion card');
   assert.ok(testPromoSrc.includes('HOT Live Contest'), 'TestSeriesPromo missing HOT Live Contest button');
+
+  // Verify ALL live tests require sign-in (never playable anonymously)
+  assert.equal(isLivePortalTest({ id: 'live_daily_20261215' }), true);
+  assert.equal(isLivePortalTest({ id: 'live_subject_20261215' }), true);
+  assert.equal(isLivePortalTest({ id: 'live_mega_2026_w51' }), true);
+  assert.equal(isLivePortalTest({ id: 'live_practice_20261215_daily' }), true);
+  assert.equal(isLivePortalTest({ isLiveDaily: true }), true);
+  assert.equal(isLivePortalTest({ isLiveMegaMock: true }), true);
+  assert.equal(isLivePortalTest({ id: 'rrb-alp-2024-cbt1-2024-11-25-shift-1', isFreeDemo: true }), false);
+
+  const appSrc = fs.readFileSync(path.join(rootDir, 'src', 'App.jsx'), 'utf8');
+  assert.ok(appSrc.includes('isLivePortalTest(test)'), 'App.jsx getTestAccess must require login for all live tests');
 });

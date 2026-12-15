@@ -10,6 +10,9 @@
  *    toppers remain sealed until the live window closes.
  */
 
+import { isLivePortalTest } from './liveClockConfig.js';
+export { isLivePortalTest };
+
 const IST_OFFSET_MS = 5.5 * 3600 * 1000;
 const DAY_MS = 86_400_000;
 

@@ -682,7 +682,9 @@ export default function HomeExactA({
                 {todaySlot?.state === 'live'
                   ? todayLiveAttempt
                     ? 'Sealed · Unlocks 9 PM'
-                    : 'Start Live Now →'
+                    : user
+                      ? 'Start Live Now →'
+                      : '🔒 Login & Join Live →'
                   : todaySlot?.state === 'upcoming'
                     ? liveReg.registered
                       ? 'Registered ✓'

@@ -39,3 +39,15 @@ export function formatLiveCountdownClock(ms = 0) {
   if (days > 0) return `${days}d ${pad(hours)}h ${pad(minutes)}m`;
   return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
+
+/**
+ * True for any Live Contest or Live Practice test (Daily Live, Subject Live, Weekend Mega).
+ * These strictly require a signed-in user before entry so AIR rank, anti-cheat logs,
+ * 9 PM Mystery Gifts, and Winner Certificates attach to verified accounts.
+ */
+export function isLivePortalTest(test) {
+  if (!test) return false;
+  if (test.isLiveDaily || test.isLiveMegaMock || test.isLivePractice) return true;
+  const id = String(test.id || test.test_id || '').trim();
+  return /^live_(daily|subject|mega|practice)_/.test(id);
+}

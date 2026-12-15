@@ -34,6 +34,7 @@ import {
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
 import { mapTrackKeyToNestedState, normalizeSelection } from './utils/testSeriesHierarchy';
 import { isGuestDemoTest, isLoginFreeTest } from './utils/testAccess';
+import { isLivePortalTest } from './utils/liveClockConfig';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
   loadAttemptSummaries,
@@ -1455,6 +1456,7 @@ export default function App() {
   // Persist open test across both sessionStorage & timestamped localStorage, and wait
   // for authResolved before resuming so Shift 2/3 & Pass Pro tests never get rejected.
   const pendingOpenTestRef = useRef(readPendingOpenTest());
+  const pendingAuthLaunchRef = useRef(null);
   const testRestoreDoneRef = useRef(false);
   useEffect(() => {
     if (activeTest?.id) {
@@ -1481,6 +1483,11 @@ export default function App() {
     }
     // Custom/ephemeral quizzes resume from their stored snapshot.
     if (saved.testSnapshot?.questions?.length) {
+      if (isLivePortalTest(saved.testSnapshot) && !session?.user) {
+        pendingAuthLaunchRef.current = { testId: tId, isResume: true };
+        openAuthPrompt('Free Login Required: Sign in to attempt or resume the All-India Live Test.');
+        return;
+      }
       setActiveSavedSession(saved);
       setActiveTest(saved.testSnapshot);
       return;
@@ -1491,6 +1498,11 @@ export default function App() {
     }
     const matchingTest = catalog.find(t => t.id === tId);
     if (matchingTest) {
+      if (isLivePortalTest(matchingTest) && !session?.user) {
+        pendingAuthLaunchRef.current = { testId: tId, isResume: true };
+        openAuthPrompt('Free Login Required: Sign in to enter All-India Live Tests, AIR rankings & Winner Certificates.');
+        return;
+      }
       if (!isTestFree(matchingTest)) {
         clearPendingOpenTest();
         openPassProModal(null);
@@ -1525,6 +1537,10 @@ export default function App() {
       return undefined;
     }
     if (pending.testSnapshot?.questions?.length) {
+      if (isLivePortalTest(pending.testSnapshot) && !session?.user) {
+        clearPendingOpenTest();
+        return undefined;
+      }
       setActiveSavedSession(null);
       setActiveTest(pending.testSnapshot);
       return undefined;
@@ -1563,7 +1579,10 @@ export default function App() {
   // shift10-19/100/101 and must never grant free access).
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro) return 'open';
+    if (isLivePortalTest(test)) {
+      return session?.user ? 'open' : 'login_required';
+    }
+    if (isGuestDemoTest(test) || hasPassPro) return 'open';
     if (isLoginFreeTest(test)) {
       return session?.user ? 'open' : 'login_required';
     }
@@ -1580,20 +1599,25 @@ export default function App() {
 
   const handleStartMock = async (test = railwayTestsRef.current[0], lang = selectedLang) => {
     if (loadingTestId) return;
-    // A saved session for this exact test resumes instead of restarting.
-    const existingSaved = test?.id ? getSavedSession(test.id) : null;
-    if (existingSaved && !test?.forceRestart) {
-      handleResumeTest(test.id);
-      return;
-    }
     const access = getTestAccess(test);
     if (access === 'login_required') {
-      openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
+      if (isLivePortalTest(test)) {
+        pendingAuthLaunchRef.current = { test, lang };
+        openAuthPrompt('Free Login Required: Sign in in 1 tap to attempt the All-India Live Test, save your rank, 9 PM Mystery Gift & Certificate.');
+      } else {
+        openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
+      }
       return;
     }
     if (access === 'pass_pro_required') {
       trackEvent('open_pass_pro_gate', { test_id: test.id });
       openPassProModal(null);
+      return;
+    }
+    // A saved session for this exact test resumes instead of restarting.
+    const existingSaved = test?.id ? getSavedSession(test.id) : null;
+    if (existingSaved && !test?.forceRestart) {
+      handleResumeTest(test.id);
       return;
     }
     setLoadingTestId(test.id);
@@ -1612,6 +1636,20 @@ export default function App() {
       setLoadingTestId(null);
     }
   };
+
+  // Auto-launch any pending Live Test right after the guest completes free sign-in
+  useEffect(() => {
+    if (!session?.user?.id || !pendingAuthLaunchRef.current) return;
+    const pending = pendingAuthLaunchRef.current;
+    pendingAuthLaunchRef.current = null;
+    setIsAuthModalOpen(false);
+    if (pending.isResume && pending.testId) {
+      handleResumeTest(pending.testId);
+    } else if (pending.test) {
+      handleStartMock(pending.test, pending.lang || selectedLang);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id]);
 
   const handleCloseActiveTest = () => {
     // Closing keeps any autosaved progress resumable on homepage/list, while stopping auto-reopen on reload.
@@ -3049,7 +3087,10 @@ export default function App() {
         {isAuthModalOpen && (
           <AuthModal
             initialMessage={authModalMessage}
-            onClose={() => setIsAuthModalOpen(false)}
+            onClose={() => {
+              pendingAuthLaunchRef.current = null;
+              setIsAuthModalOpen(false);
+            }}
             onAuthSuccess={(newSession) => {
               setSession(newSession);
               if (newSession?.user?.id) fetchUserProfile(newSession.user.id);
