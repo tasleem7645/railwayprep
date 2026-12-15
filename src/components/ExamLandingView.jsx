@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, BookOpen, ChevronRight, FileCheck2, Play } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarCheck2, ChevronRight, FileCheck2, Flame, Play, Trophy, TrendingUp } from 'lucide-react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
 import {
   buildBreadcrumbListSchema,
@@ -141,16 +141,15 @@ const EXAM_PAGES = {
   'rrb-rpf': {
     crumb: 'RPF SI & Constable',
     heading: 'RPF SI & Constable — CBT Pattern, Syllabus and Practice',
-    quickAnswer: "RPF SI & Constable has a single-stage CBT of 120 questions in 90 minutes (General Awareness 50, Arithmetic 35, General Intelligence & Reasoning 35), followed by PMT and PET, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) previous-year-question practice sets for the three RPF CBT subjects, with solutions.",
+    quickAnswer: "RPF SI & Constable has a single-stage CBT of 120 questions in 90 minutes (General Awareness 50, Arithmetic 35, General Intelligence & Reasoning 35), followed by PMT and PET, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) RPF SI and Constable mock tests you can start without login, plus previous-year questions with solutions.",
     intro:
       'Prepare for RPF Sub-Inspector and Constable in one place: the single-stage CBT pattern, a subject-wise syllabus summary, the PMT and PET stage overview, and bilingual (हिंदी + English) previous-year questions and practice sets.',
     syllabusIds: ['rpf-si-constable'],
     mockLinks: [
-      { label: 'NTPC practice sets (GA + Arithmetic + Reasoning)', href: '/mock-tests?exam=ntpc-grad', track: 'ntpc-grad' },
-      { label: 'Group D practice sets', href: '/mock-tests?exam=groupd', track: 'groupd' },
+      { label: 'RPF SI & Constable mock tests', href: '/mock-tests?exam=rpf', track: 'rpf' },
     ],
     practiceNote:
-      'RailwayPrep does not have a dedicated RPF mock-test track yet, so we will not label other exams\' papers as RPF tests. Instead, the practice sets below are built from previous-year questions in the three RPF CBT subjects — General Awareness (50 questions in the exam), Arithmetic (35) and General Intelligence & Reasoning (35). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions.',
+      'Along with full RPF SI and Constable mock tests, the practice sets below are built from previous-year questions in the three RPF CBT subjects — General Awareness (50 questions in the exam), Arithmetic (35) and General Intelligence & Reasoning (35). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions.',
     // Subject-grouped PYQ practice sets. Counts shown are real analysed
     // counts from PYQ_WEIGHTAGE_STATS / pyqTopicsData (220 official RRB
     // shift papers), not a claim of a dedicated RPF test.
@@ -236,16 +235,15 @@ const EXAM_PAGES = {
   'rrb-je': {
     crumb: 'RRB JE',
     heading: 'RRB JE (Junior Engineer) — CBT-1 & CBT-2 Pattern, Syllabus and Practice',
-    quickAnswer: "RRB JE CBT-1 is a screening test of 100 questions in 90 minutes and CBT-2 has 150 questions in 120 minutes including 100 Technical Abilities questions from your engineering branch, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) previous-year-question practice sets for the JE CBT-1 subjects, with solutions.",
+    quickAnswer: "RRB JE CBT-1 is a screening test of 100 questions in 90 minutes and CBT-2 has 150 questions in 120 minutes including 100 Technical Abilities questions from your engineering branch, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) JE CBT-1 and CBT-2 mock tests you can start without login, plus previous-year questions with solutions.",
     intro:
       'Prepare for RRB JE (Junior Engineer) in one place: the CBT-1 screening pattern, the CBT-2 technical pattern, a subject-wise syllabus summary, and bilingual (हिंदी + English) previous-year questions and practice sets.',
     syllabusIds: ['rrb-je'],
     mockLinks: [
-      { label: 'Technician practice sets (Science + Maths)', href: '/mock-tests?exam=tech3', track: 'tech3' },
-      { label: 'ALP practice sets', href: '/mock-tests?exam=alp', track: 'alp' },
+      { label: 'JE CBT-1 & CBT-2 mock tests', href: '/mock-tests?exam=je', track: 'je' },
     ],
     practiceNote:
-      'RailwayPrep does not have a dedicated JE mock-test track yet, so we will not label other exams\' papers as JE tests. Instead, the practice sets below are built from previous-year questions in the four JE CBT-1 subjects — Mathematics (30 questions in the exam), General Science (30), General Intelligence & Reasoning (25) and General Awareness (15). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions. For CBT-2 Technical Abilities there is no PYQ bank here yet, so revise your core engineering branch from the syllabus summary above.',
+      'Along with full JE CBT-1 and branch-wise CBT-2 mock tests, the practice sets below are built from previous-year questions in the four JE CBT-1 subjects — Mathematics (30 questions in the exam), General Science (30), General Intelligence & Reasoning (25) and General Awareness (15). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions. For CBT-2 Technical Abilities there is no PYQ bank here yet, so revise your core engineering branch from the syllabus summary above.',
     practiceSets: [
       { subject: 'Mathematics', examQuestions: 30, param: 'mathematics', statsSubject: 'Mathematics', topics: ['number-system', 'trigonometry', 'ratio-proportion-mixture'] },
       { subject: 'General Science', examQuestions: 30, param: 'general-science', statsSubject: 'General Science', topics: [] },
@@ -482,6 +480,18 @@ const LABELS = {
     practiceStart: 'Open subject practice set',
     practiceMore: 'More practice resources',
     strategy: 'Preparation strategy', eligibility: 'Eligibility & key details',
+    engageTitle: 'Start your preparation now — free',
+    tileMock: 'Free Mock Tests', tileMockSub: 'Full, sectional & chapter-wise tests in Hindi + English',
+    tileChecker: 'Answer Key Checker', tileCheckerSub: 'Score, normalised marks & zone rank from your response sheet',
+    tileNotes: 'Smart Notes', tileNotesSub: 'Chapter-wise notes & tricks for quick revision',
+    tileQuiz: 'Daily Quiz', tileQuizSub: "Today's 10 questions — build your daily streak",
+    signupTitle: 'Create your free account',
+    signupSub: 'Save your progress, see your All-India rank after every test and keep your daily streak going — so preparation never breaks.',
+    signupProgress: 'Progress saved', signupRank: 'All-India rank', signupStreak: 'Daily streak',
+    signupCta: 'Sign Up Free',
+    midCtaTitle: 'Ready to check your level?',
+    midCtaSub: 'Start a free bilingual mock test now — instant score, solutions and rank after submitting.',
+    midCtaBtn: 'Start Free Test',
     cutoffTitle: 'Cutoff & score checking',
     age: 'Age limit', pay: 'Pay scale', vacancies: 'Vacancies',
     medical: 'Medical standard', notification: 'Notification',
@@ -505,6 +515,18 @@ const LABELS = {
     practiceStart: 'विषय प्रैक्टिस सेट खोलें',
     practiceMore: 'और अभ्यास संसाधन',
     strategy: 'तैयारी की रणनीति', eligibility: 'योग्यता और मुख्य जानकारी',
+    engageTitle: 'अभी तैयारी शुरू करें — मुफ़्त',
+    tileMock: 'मुफ़्त मॉक टेस्ट', tileMockSub: 'हिंदी + English में फुल, सेक्शनल और चैप्टर-वार टेस्ट',
+    tileChecker: 'आंसर की चेकर', tileCheckerSub: 'रिस्पॉन्स शीट से स्कोर, सामान्यीकृत अंक और ज़ोन रैंक',
+    tileNotes: 'स्मार्ट नोट्स', tileNotesSub: 'तेज़ रिवीज़न के लिए चैप्टर-वार नोट्स और ट्रिक्स',
+    tileQuiz: 'डेली क्विज़', tileQuizSub: 'आज के 10 प्रश्न — अपनी रोज़ की स्ट्रीक बनाएं',
+    signupTitle: 'अपना मुफ़्त खाता बनाएं',
+    signupSub: 'अपनी प्रगति सेव करें, हर टेस्ट के बाद अपनी ऑल-इंडिया रैंक देखें और रोज़ की स्ट्रीक जारी रखें — ताकि तैयारी कभी न रुके।',
+    signupProgress: 'प्रगति सेव', signupRank: 'ऑल-इंडिया रैंक', signupStreak: 'रोज़ की स्ट्रीक',
+    signupCta: 'मुफ़्त साइन अप करें',
+    midCtaTitle: 'अपना स्तर जाँचने के लिए तैयार हैं?',
+    midCtaSub: 'अभी मुफ़्त द्विभाषी मॉक टेस्ट शुरू करें — सबमिट करते ही स्कोर, हल और रैंक मिलेगा।',
+    midCtaBtn: 'मुफ़्त टेस्ट शुरू करें',
     cutoffTitle: 'कटऑफ और स्कोर जाँच',
     age: 'आयु सीमा', pay: 'वेतनमान', vacancies: 'रिक्तियाँ',
     medical: 'मेडिकल मानक', notification: 'अधिसूचना',
@@ -579,7 +601,7 @@ function trSubject(name, lang) {
   return SUBJECT_HI[name] || name;
 }
 
-export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }) {
+export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab, onOpenAuth }) {
   const lang = String(routeKey).startsWith('hi/') ? 'hi' : 'en';
   const baseKey = lang === 'hi' ? String(routeKey).slice(3) : routeKey;
   const page = { ...(EXAM_PAGES[baseKey] || EXAM_PAGES['rrb-ntpc']), ...(lang === 'hi' ? HINDI_PAGES[baseKey] || {} : {}) };
@@ -714,6 +736,38 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               {lang === 'hi' ? 'स्कोर जाँचें' : 'Check My Score'}
             </a>
+          </div>
+        </section>
+
+
+        {/* Engagement tiles + signup — keep the student on the platform */}
+        <section className="mt-6" aria-label={L.engageTitle}>
+          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.engageTitle}</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+            {[
+              { icon: Play, title: L.tileMock, sub: L.tileMockSub, href: page.mockLinks[0].href, onClick: nav('mock-tests', { year: page.mockLinks[0].track }) },
+              { icon: FileCheck2, title: L.tileChecker, sub: L.tileCheckerSub, href: page.answerKey.href, onClick: nav(page.answerKey.route) },
+              { icon: BookOpen, title: L.tileNotes, sub: L.tileNotesSub, href: '/notes', onClick: nav('notes') },
+              { icon: CalendarCheck2, title: L.tileQuiz, sub: L.tileQuizSub, href: L.dailyQuizHref, onClick: nav(L.dailyQuizRoute) },
+            ].map((tile) => (
+              <a key={tile.title} href={tile.href} onClick={tile.onClick} className="group rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4 sm:p-5 hover:border-[#C24E0A]/60 transition-colors">
+                <span className="inline-flex w-10 h-10 rounded-xl bg-orange-50 text-[#C24E0A] items-center justify-center"><tile.icon className="w-5 h-5" aria-hidden="true" /></span>
+                <span className="mt-3 flex items-center gap-1 text-[15px] sm:text-base font-bold text-[#102A43] group-hover:text-[#C24E0A]">{tile.title}<ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" /></span>
+                <span className="mt-1 block text-[13px] sm:text-[13.5px] text-[#5B6570] leading-relaxed">{tile.sub}</span>
+              </a>
+            ))}
+          </div>
+          <div className="rp-keep-dark mt-4 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] shadow-sm p-5 sm:p-7">
+            <h3 className="text-[19px] sm:text-[22px] font-bold tracking-tight text-white">{L.signupTitle}</h3>
+            <p className="mt-2 text-[14.5px] sm:text-[15px] text-slate-300 leading-relaxed max-w-2xl">{L.signupSub}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[[TrendingUp, L.signupProgress], [Trophy, L.signupRank], [Flame, L.signupStreak]].map(([Icon, label]) => (
+                <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-[13px] font-semibold text-white"><Icon className="w-3.5 h-3.5 text-[#FB923C]" aria-hidden="true" />{label}</span>
+              ))}
+            </div>
+            <button type="button" onClick={() => onOpenAuth && onOpenAuth('')} className="mt-5 inline-flex items-center justify-center gap-2 min-h-[50px] w-full sm:w-auto px-8 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[15px] font-bold transition-colors">
+              {L.signupCta} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
         </section>
 
@@ -864,6 +918,20 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             </div>
           </section>
         ))}
+
+
+        {/* Mid-page free test CTA */}
+        <section className="mt-6 rounded-2xl border border-l-4 border-[#DFE3E8] border-l-[#EA580C] bg-white shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-7" aria-label={L.midCtaTitle}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]">{L.midCtaTitle}</h2>
+              <p className="mt-1.5 text-[15px] text-[#475569] leading-relaxed">{L.midCtaSub}</p>
+            </div>
+            <a href={page.mockLinks[0].href} onClick={nav('mock-tests', { year: page.mockLinks[0].track })} className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[50px] w-full sm:w-auto px-7 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[15px] font-bold transition-colors">
+              <Play className="w-4 h-4" aria-hidden="true" />{L.midCtaBtn}
+            </a>
+          </div>
+        </section>
 
         <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8" aria-label={L.cutoffTitle}>
           <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.cutoffTitle}</h2>
