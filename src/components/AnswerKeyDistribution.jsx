@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, Download, Trophy, Users } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
-import { exportAnswerKeyDistributionPdf } from '../utils/answerKeyPdfExport';
 import { trackEvent } from '../analytics';
 
 const CATEGORY_OPTIONS = [
@@ -52,6 +50,7 @@ export default function AnswerKeyDistribution({
         p_zone_code: activeZone,
         p_category: activeCategory,
       };
+      const [{ supabase }] = await Promise.all([import('../lib/supabaseClient')]);
       const [distRes, topRes] = await Promise.all([
         supabase.rpc('get_answer_key_distribution', args),
         supabase.rpc('get_answer_key_top10', args),
@@ -87,8 +86,9 @@ export default function AnswerKeyDistribution({
       : `All India${useShift && shiftKey ? ' · this shift' : ' · all shifts'}`
   } · ${categoryLabel}`;
 
-  const handlePdf = () => {
+  const handlePdf = async () => {
     trackEvent('answer_key_pdf_download', { exam_preset: examPreset, scope, category: selectedCategory });
+    const { exportAnswerKeyDistributionPdf } = await import('../utils/answerKeyPdfExport');
     exportAnswerKeyDistributionPdf({
       examLabel: examLabel || 'RRB Exam',
       scopeLabel,

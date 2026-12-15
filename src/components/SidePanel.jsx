@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
-import { isUserAdmin } from '../lib/supabaseClient';
+import { isUserAdmin } from '../lib/supabaseConfig';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';

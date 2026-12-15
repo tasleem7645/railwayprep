@@ -780,13 +780,13 @@ const EXAM_INFO_KIND_COPY = {
   'city-intimation-slip': {
     title: (e) =>
       e.key === 'ntpc'
-        ? 'RRB NTPC City Intimation Slip 2026 (UG/Grad): Direct Link'
-        : `${e.name} City Intimation Slip 2026: Exam City Link`,
-    description: (e) => `Check ${e.fullName} exam city intimation slip & exam date online. Step-by-step official RRB login link + free CBT mocks.`,
+        ? 'RRB NTPC City Intimation Slip 2026 (UG/Grad): Check City & Date'
+        : `${e.name} City Intimation Slip 2026: Check Exam City Link`,
+    description: (e) => `Check ${e.fullName} exam city intimation slip, shift date & 21 RRB official login links directly. Practice free bilingual shift mocks without signup.`,
   },
   result: {
-    title: (e) => `${e.name} Result 2026: Scorecard, Cutoff & Merit List`,
-    description: (e) => `${e.fullName} result 2026, scorecard, zone-wise cutoff, answer key score checker & free mocks for the next stage.`,
+    title: (e) => `${e.name} Result 2026: Scorecard, Zone Cutoff & Merit List`,
+    description: (e) => `${e.fullName} result 2026, official scorecard link, zone-wise cutoff marks, Digialm answer key rank checker & free CBT mocks.`,
   },
 };
 

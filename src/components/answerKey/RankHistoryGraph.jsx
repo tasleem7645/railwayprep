@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { TrendingUp } from 'lucide-react';
+export { appendRankSnapshot } from '../../utils/rankChange';
 
 /**
  * RankHistoryGraph — one student's live rank over time, as more students
@@ -22,14 +23,6 @@ import { TrendingUp } from 'lucide-react';
  * dedupe on identical rank+rankTotal keeps localStorage tiny.
  * Honest empty state is shown until at least 2 snapshots exist.
  */
-
-export function appendRankSnapshot(check, { rank, rankTotal, normalised } = {}, now = Date.now()) {
-  const history = Array.isArray(check?.history) ? check.history : [];
-  if (!rank) return history;
-  const last = history[history.length - 1];
-  if (last && last.rank === rank && last.rankTotal === rankTotal) return history;
-  return [...history, { ts: now, rank, rankTotal: rankTotal ?? null, normalised: normalised ?? null }].slice(-30);
-}
 
 const dateLabel = (ts) => {
   try { return new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); } catch { return ''; }

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEST_COUNT_LABEL } from '../src/constants.js';
 import {
   extractGuideSlug,
   extractNcertNoteSlug,
@@ -279,7 +280,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
     return `
       <section style="margin-top:20px;">
         <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
-        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : 'Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all 3,060+ CBT mock tests and 21,483+ PYQs error-free.'}</p>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} CBT mock tests and 21,483+ PYQs error-free.`}</p>
         <ul>
           <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
           <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
@@ -613,7 +614,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro Annual VIP — ₹${meta.passProPrice} INR / ${meta.passProValidityDays} Days (Regular ₹${meta.passProRegularPrice})</h2>
-        <p>Instant digital access to 3,060+ bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
+        <p>Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -622,7 +623,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro Annual', `₹${meta.passProPrice} / Year`, '3,060+ mocks, 21,483+ PYQs, 15 ITI trades &amp; A4 PDFs', '100% Ad-Free'],
+            ['Pass Pro Annual', `₹${meta.passProPrice} / Year`, `${TEST_COUNT_LABEL} mocks, 21,483+ PYQs, 15 ITI trades &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / Year', 'All Pass Pro features + CBAT Psycho Pro + AI Trick Tutor', '100% Ad-Free'],
           ]
         )}
@@ -1006,7 +1007,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (3,060+ Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} Tests)</h2>
           ${renderHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
@@ -1088,7 +1089,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:22px;">
           <h2 style="color:#102A43;">अभ्यास शुरू करें और सरकारी भर्ती विवरण देखें</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी 3,060+ द्विभाषी रेलवे मॉक टेस्ट</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी रेलवे मॉक टेस्ट</a></li>
             <li><a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
             <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
             <li><a href="/hi/tools/free-railway-tools" style="color:#1D6FB8;">मुफ़्त सैलरी, पात्रता, टाइपिंग व नॉर्मलाइज़ेशन टूल्स</a></li>
@@ -1180,7 +1181,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Balanced 50-Q Mini CBT', 'Mixed difficulty matching official RRB CEN ratios', 'Checking before/after accuracy growth across chapters'],
             ]
           )}
-          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">3,060+ CBT Mock Tests</a>.</p>`
+          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} CBT Mock Tests</a>.</p>`
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
@@ -1728,7 +1729,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
             ]
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">3,060+ Bilingual CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else {
@@ -1740,7 +1741,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 3,060+ official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using ${TEST_COUNT_LABEL} official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1762,7 +1763,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2>Core Portal Modules</h2>
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
-            <li><a href="/mock-tests" style="color:#5eead4;">3,060+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
+            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">All 17 Free Railway Exam Calculators, Normalization &amp; Tools</a></li>
@@ -1844,9 +1845,7 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
   const preloads = matched.map(
     (f) => `<link rel="modulepreload" crossorigin href="/assets/${escapeHtml(f)}" />`
   );
-  if (rk === 'mock-tests') {
-    preloads.push('<link rel="preload" as="image" href="/images/track-alp.webp" fetchpriority="high" />');
-  } else if (rk === 'pricing') {
+  if (rk === 'pricing') {
     preloads.push('<link rel="preload" as="image" href="/images/promo-pass-pro.webp" fetchpriority="high" />');
   }
   return preloads.join('\n    ');

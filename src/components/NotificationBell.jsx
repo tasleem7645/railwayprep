@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Bell, X } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
+
+async function getSupabaseClient() {
+  const { supabase } = await import('../lib/supabaseClient');
+  return supabase;
+}
 
 export default function NotificationBell({ user = null, profile = null }) {
   const [open, setOpen] = useState(false);
@@ -14,22 +18,32 @@ export default function NotificationBell({ user = null, profile = null }) {
   useEffect(() => {
     if (!user) return undefined;
     let alive = true;
+    let timerId = null;
     const prefs = profile?.exam_preferences || [];
-    supabase.from('admin_notifications').select('*').eq('active', true)
-      .order('created_at', { ascending: false }).limit(50)
-      .then(({ data }) => {
+    (async () => {
+      try {
+        const supabase = await getSupabaseClient();
         if (!alive) return;
-        setItems((data || []).filter((n) => n.segment === 'all' || prefs.includes(n.segment)));
-      });
-    supabase.from('user_notifications').select('*').eq('user_id', user.id)
-      .order('created_at', { ascending: false }).limit(30)
-      .then(({ data }) => { if (alive) setPersonal(data || []); });
-    supabase.from('notification_reads').select('notification_id').eq('user_id', user.id)
-      .then(({ data }) => { if (alive) setReads(new Set((data || []).map((r) => r.notification_id))); });
-    const beat = () => supabase.rpc('heartbeat', { p_page: window.location.pathname }).then(() => {}, () => {});
-    beat();
-    const t = setInterval(beat, 60000);
-    return () => { alive = false; clearInterval(t); };
+        supabase.from('admin_notifications').select('*').eq('active', true)
+          .order('created_at', { ascending: false }).limit(50)
+          .then(({ data }) => {
+            if (!alive) return;
+            setItems((data || []).filter((n) => n.segment === 'all' || prefs.includes(n.segment)));
+          });
+        supabase.from('user_notifications').select('*').eq('user_id', user.id)
+          .order('created_at', { ascending: false }).limit(30)
+          .then(({ data }) => { if (alive) setPersonal(data || []); });
+        supabase.from('notification_reads').select('notification_id').eq('user_id', user.id)
+          .then(({ data }) => { if (alive) setReads(new Set((data || []).map((r) => r.notification_id))); });
+        const beat = () => supabase.rpc('heartbeat', { p_page: window.location.pathname }).then(() => {}, () => {});
+        beat();
+        timerId = setInterval(beat, 60000);
+      } catch {}
+    })();
+    return () => {
+      alive = false;
+      if (timerId) clearInterval(timerId);
+    };
   }, [user, profile]);
 
   if (!user) return null;
@@ -38,12 +52,16 @@ export default function NotificationBell({ user = null, profile = null }) {
   const markPersonalRead = async () => {
     const ids = personal.filter((n) => !n.read_at).map((n) => n.id);
     if (!ids.length) return;
+    const supabase = await getSupabaseClient();
     await supabase.from('user_notifications').update({ read_at: new Date().toISOString() }).in('id', ids);
     setPersonal((prev) => prev.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })));
   };
   const markAll = async () => {
     const rows = items.filter((n) => !reads.has(n.id)).map((n) => ({ user_id: user.id, notification_id: n.id }));
-    if (rows.length) await supabase.from('notification_reads').upsert(rows);
+    if (rows.length) {
+      const supabase = await getSupabaseClient();
+      await supabase.from('notification_reads').upsert(rows);
+    }
     setReads(new Set(items.map((n) => n.id)));
   };
 
@@ -87,6 +105,7 @@ export default function NotificationBell({ user = null, profile = null }) {
               <input className="flex-1 min-w-0 rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" placeholder="Coupon code" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} />
               <button className="rounded-full bg-[#C24E0A] px-4 text-sm font-extrabold text-white cursor-pointer" disabled={!coupon}
                 onClick={async () => {
+                  const supabase = await getSupabaseClient();
                   const { data, error } = await supabase.rpc('redeem_coupon', { p_code: coupon });
                   setMsg(error ? error.message : `Coupon applied: ${data.kind} ${data.value}. Refresh to see benefits.`);
                 }}>Apply</button>
@@ -98,6 +117,7 @@ export default function NotificationBell({ user = null, profile = null }) {
             <textarea className="w-full rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" rows={3} placeholder="Your question" value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} />
             <button className="rounded-full bg-[#102A43] px-4 py-2 text-sm font-extrabold text-white cursor-pointer" disabled={!support.subject || !support.message}
               onClick={async () => {
+                const supabase = await getSupabaseClient();
                 const { error } = await supabase.from('support_tickets').insert({ user_id: user.id, email: user.email, subject: support.subject, message: support.message });
                 setMsg(error ? error.message : 'Support request sent. Reply will appear here in admin response.');
                 if (!error) setSupport({ subject: '', message: '' });

@@ -1,6 +1,12 @@
-import { supabase } from '../lib/supabaseClient';
 import { loadPreviousChecks, updatePreviousCheck } from './previousChecks';
-import { appendRankSnapshot } from '../components/answerKey/RankHistoryGraph';
+
+export function appendRankSnapshot(check, { rank, rankTotal, normalised } = {}, now = Date.now()) {
+  const history = Array.isArray(check?.history) ? check.history : [];
+  if (!rank) return history;
+  const last = history[history.length - 1];
+  if (last && last.rank === rank && last.rankTotal === rankTotal) return history;
+  return [...history, { ts: now, rank, rankTotal: rankTotal ?? null, normalised: normalised ?? null }].slice(-30);
+}
 
 /**
  * Rank-change khabar (in-app only — no push notification is sent or
@@ -60,6 +66,7 @@ export async function probeSavedCheckRankChanges({ force = false } = {}) {
     .slice(0, MAX_PROBES_PER_VISIT);
   if (!candidates.length) return [];
 
+  const { supabase } = await import('../lib/supabaseClient');
   const moved = [];
   for (const check of candidates) {
     try {

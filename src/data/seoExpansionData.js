@@ -103,20 +103,19 @@ const RRB_ZONE_REGION_META = {
 
 function buildRrbZoneSeoTitle(linkItem) {
   const candidates = [
-    `${linkItem.name} (${linkItem.code}) Official Website, Notice & Admit Card 2026`,
-    `${linkItem.name} (${linkItem.code}) Official Website & Admit Card 2026`,
-    `${linkItem.name} Official Website & Admit Card 2026`,
+    `${linkItem.name} (${linkItem.code}) 2026: Official Portal, Notice & Cutoff`,
+    `${linkItem.name} 2026: Official Portal, Notice & Cutoff`,
   ];
-  return candidates.find((t) => t.length <= 61) || candidates[candidates.length - 1];
+  return candidates.find((t) => t.length <= 66) || candidates[candidates.length - 1];
 }
 
 function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
   const host = String(linkItem.url || '')
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');
-  const full = `Direct ${linkItem.name} official website (${host}) login, today's notice, NTPC/ALP/Group D admit card, result & safe cutoff (${expectedCutoff}+).`;
-  if (full.length <= 152) return full;
-  return `Direct ${linkItem.name} (${host}) login, notice, NTPC/ALP/Group D admit card, result & safe cutoff (${expectedCutoff}+).`;
+  const full = `Direct ${linkItem.name} official website (${host}) login, today's notice, NTPC/ALP/Group D admit card, result & zone cutoff (${expectedCutoff}+) + free mocks.`;
+  if (full.length <= 156) return full;
+  return `Direct ${linkItem.name} official website (${host}) login, notice, admit card, result & cutoff (${expectedCutoff}+) + free mocks.`;
 }
 
 export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) => {

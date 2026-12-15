@@ -23,7 +23,6 @@
 // verifier in the browser's storage means the login started in the app)
 // and forwards it to the same deep link. No dashboard change is needed.
 
-import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabaseConfig';
 import { isAndroidApp } from './appUpdateCheck';
 
@@ -31,8 +30,9 @@ export const APP_AUTH_CALLBACK_URL = 'com.railwayprep.app://auth-callback';
 const AUTH_ERROR_KEY = 'railwayprep_app_auth_error';
 
 let pkceClient = null;
-function getPkceClient() {
+async function getPkceClient() {
   if (!pkceClient) {
+    const { createClient } = await import('@supabase/supabase-js');
     pkceClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         flowType: 'pkce',
@@ -70,7 +70,8 @@ function capacitorPlugin(name) {
 // apps fall back to a normal navigation, which the app hands to the
 // system browser because the OAuth host is external.
 export async function startGoogleSignInInApp() {
-  const { data, error } = await getPkceClient().auth.signInWithOAuth({
+  const client = await getPkceClient();
+  const { data, error } = await client.auth.signInWithOAuth({
     provider: 'google',
     options: {
       redirectTo: `${window.location.origin}/?appauth=callback`,
@@ -111,7 +112,8 @@ async function handleAuthCallbackUrl(rawUrl) {
       url.searchParams.get('error_description') || url.searchParams.get('error');
 
     if (code) {
-      const { error } = await getPkceClient().auth.exchangeCodeForSession(code);
+      const client = await getPkceClient();
+      const { error } = await client.auth.exchangeCodeForSession(code);
       if (error) throw error;
       // Reload so the main Supabase client picks the new session up from
       // storage and the whole UI (Pass Pro status included) refreshes.
