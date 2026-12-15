@@ -475,6 +475,54 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+const ACTIVE_TEST_SESSION_KEY = 'railwayprep_test_open_v1';
+const ACTIVE_TEST_RESUME_STORAGE_KEY = 'railwayprep_active_test_resume_v1';
+const ACTIVE_TEST_RESUME_TTL_MS = 6 * 60 * 60 * 1000;
+
+function readPendingOpenTest() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const sessId = sessionStorage.getItem(ACTIVE_TEST_SESSION_KEY);
+    const raw = localStorage.getItem(ACTIVE_TEST_RESUME_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.testId && Date.now() - Number(parsed.at || 0) < ACTIVE_TEST_RESUME_TTL_MS) {
+        return parsed;
+      }
+    }
+    if (sessId) return { testId: sessId, at: Date.now() };
+  } catch {}
+  return null;
+}
+
+function persistPendingOpenTest(test) {
+  if (typeof window === 'undefined' || !test?.id) return;
+  try {
+    sessionStorage.setItem(ACTIVE_TEST_SESSION_KEY, test.id);
+    const isEphemeral = Boolean(
+      test.isCustomTopicQuiz ||
+      test.isMistakeReTest ||
+      String(test.id).startsWith('adaptive_') ||
+      !test.questionSource
+    );
+    const payload = {
+      testId: test.id,
+      exam: test.exam || null,
+      at: Date.now(),
+      ...(isEphemeral && test.questions?.length ? { testSnapshot: test } : {}),
+    };
+    localStorage.setItem(ACTIVE_TEST_RESUME_STORAGE_KEY, JSON.stringify(payload));
+  } catch {}
+}
+
+function clearPendingOpenTest() {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.removeItem(ACTIVE_TEST_SESSION_KEY);
+    localStorage.removeItem(ACTIVE_TEST_RESUME_STORAGE_KEY);
+  } catch {}
+}
+
 export default function App() {
   const [_activeTab, _setActiveTab] = useState(() =>
     typeof window !== 'undefined'
@@ -724,15 +772,11 @@ export default function App() {
   // persists it as the target goal so tests/links stay filtered to it.
   const [isExploreOpen, setIsExploreOpen] = useState(false);
   const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
-  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() => {
-    try { return localStorage.getItem('railwayprep_desktop_sidebar_v1') !== '0'; } catch { return true; }
-  });
+  // Desktop left menu defaults to closed so full workspace stays clean; users open/fold it via the left arrow handle or ≡ button.
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(false);
   const handleOpenMenu = () => {
     if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
-      setDesktopSidebarOpen((v) => {
-        try { localStorage.setItem('railwayprep_desktop_sidebar_v1', v ? '0' : '1'); } catch {}
-        return !v;
-      });
+      setDesktopSidebarOpen((v) => !v);
     } else {
       setIsSidePanelOpen(true);
     }
@@ -1384,6 +1428,8 @@ export default function App() {
   }, []);
 
   const handlePauseAndExit = async (sessionData) => {
+    clearPendingOpenTest();
+    pendingOpenTestRef.current = null;
     setActiveTest(null);
     setActiveSavedSession(null);
     if (!sessionData?.testId) return;
@@ -1404,20 +1450,21 @@ export default function App() {
     }
   };
 
-  // Desktop-mode toggle / refresh reloads the page and wipes activeTest.
-  // A sessionStorage flag (survives reload in same tab, cleared on
-  // deliberate exit) lets us reopen the exact test automatically.
+  // Desktop-mode toggle / refresh reloads the page and wipes in-memory activeTest.
+  // Persist open test across both sessionStorage & timestamped localStorage, and wait
+  // for authResolved before resuming so Shift 2/3 & Pass Pro tests never get rejected.
+  const pendingOpenTestRef = useRef(readPendingOpenTest());
   const testRestoreDoneRef = useRef(false);
   useEffect(() => {
-    if (!testRestoreDoneRef.current) return;
-    try {
-      if (activeTest?.id) {
-        sessionStorage.setItem('railwayprep_test_open_v1', activeTest.id);
+    if (activeTest?.id) {
+      pendingOpenTestRef.current = null;
+      persistPendingOpenTest(activeTest);
+      try {
         localStorage.setItem('railwayprep_last_attempted_v1', JSON.stringify({ testId: activeTest.id, exam: activeTest.exam || null, at: Date.now() }));
-      } else {
-        sessionStorage.removeItem('railwayprep_test_open_v1');
-      }
-    } catch {}
+      } catch {}
+    } else if (testRestoreDoneRef.current && !pendingOpenTestRef.current) {
+      clearPendingOpenTest();
+    }
   }, [activeTest]);
 
   const handleResumeTest = async (testId) => {
@@ -1444,6 +1491,7 @@ export default function App() {
     const matchingTest = catalog.find(t => t.id === tId);
     if (matchingTest) {
       if (!isTestFree(matchingTest)) {
+        clearPendingOpenTest();
         openPassProModal(null);
         return;
       }
@@ -1462,17 +1510,39 @@ export default function App() {
     }
   };
 
-  // Auto-restore an open test after reload (desktop-mode toggle,
-  // rotation-triggered reload, accidental refresh).
+  // Auto-restore an open test after auth hydrates (handles Desktop-mode reload,
+  // rotation-triggered reload, or accidental refresh without losing test access).
   useEffect(() => {
-    let openId = null;
-    try { openId = sessionStorage.getItem('railwayprep_test_open_v1'); } catch {}
+    if (!authResolved || testRestoreDoneRef.current) return undefined;
     testRestoreDoneRef.current = true;
-    if (openId && getSavedSession(openId)) {
-      handleResumeTest(openId);
+    const pending = pendingOpenTestRef.current;
+    pendingOpenTestRef.current = null;
+    if (!pending?.testId) return undefined;
+
+    if (getSavedSession(pending.testId)) {
+      handleResumeTest(pending.testId);
+      return undefined;
     }
+    if (pending.testSnapshot?.questions?.length) {
+      setActiveSavedSession(null);
+      setActiveTest(pending.testSnapshot);
+      return undefined;
+    }
+    (async () => {
+      let catalog = railwayTestsRef.current;
+      if (!catalog.some((t) => t.id === pending.testId)) {
+        catalog = await ensureFullCatalogLoaded();
+      }
+      const match = catalog.find((t) => t.id === pending.testId);
+      if (match && isTestFree(match)) {
+        handleStartMock(match);
+      } else {
+        clearPendingOpenTest();
+      }
+    })();
+    return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authResolved]);
 
   const handleDiscardSavedSession = async (testId) => {
     const tId = testId || savedSessions[0]?.testId;
@@ -1543,13 +1613,17 @@ export default function App() {
   };
 
   const handleCloseActiveTest = () => {
-    // Closing keeps any autosaved progress resumable.
+    // Closing keeps any autosaved progress resumable on homepage/list, while stopping auto-reopen on reload.
+    clearPendingOpenTest();
+    pendingOpenTestRef.current = null;
     setActiveSavedSession(null);
     setActiveTest(null);
     setSavedSessions(loadSavedSessions());
   };
 
   const handleSubmitTest = async (resultData) => {
+    clearPendingOpenTest();
+    pendingOpenTestRef.current = null;
     if (resultData?.test?.id) setSavedSessions(removeSavedSession(resultData.test.id));
     setActiveSavedSession(null);
     setActiveTest(null);
@@ -2096,31 +2170,32 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733] dark:bg-[#0B0E14] dark:text-[#F8FAFC]">
-      {desktopSidebarOpen && (
-        <SidePanel
-          variant="desktop"
-          activeTab={activeTab}
-          user={session?.user || null}
-          profile={profile}
-          hasPassPro={hasPassPro}
-          selectedLang={selectedLang}
-          setSelectedLang={setSelectedLang}
-          onNavigate={handleNavAction}
-          onOpenAuth={() => openAuthPrompt('')}
-          onOpenDashboard={() => setIsDashboardOpen(true)}
-          onOpenPassPro={(tab) => openPassProModal(tab || null)}
-          onOpenMistakes={() => setIsMistakeModalOpen(true)}
-          attemptSummaries={attemptSummaries}
-          studyStreak={displayStreak}
-          savedSessions={savedSessions}
-          railwayTests={railwayTests}
-          onResumeTest={handleResumeTest}
-          onStartMock={handleStartMock}
-          loadingTestId={loadingTestId}
-          canInstallApp={Boolean(deferredInstallPrompt)}
-          onInstallApp={handleInstallPwa}
-        />
-      )}
+      <SidePanel
+        variant="desktop"
+        open={desktopSidebarOpen && !activeTest}
+        onOpenDesktop={() => setDesktopSidebarOpen(true)}
+        onClose={() => setDesktopSidebarOpen(false)}
+        activeTab={activeTab}
+        user={session?.user || null}
+        profile={profile}
+        hasPassPro={hasPassPro}
+        selectedLang={selectedLang}
+        setSelectedLang={setSelectedLang}
+        onNavigate={handleNavAction}
+        onOpenAuth={() => openAuthPrompt('')}
+        onOpenDashboard={() => setIsDashboardOpen(true)}
+        onOpenPassPro={(tab) => openPassProModal(tab || null)}
+        onOpenMistakes={() => setIsMistakeModalOpen(true)}
+        attemptSummaries={attemptSummaries}
+        studyStreak={displayStreak}
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        onResumeTest={handleResumeTest}
+        onStartMock={handleStartMock}
+        loadingTestId={loadingTestId}
+        canInstallApp={Boolean(deferredInstallPrompt)}
+        onInstallApp={handleInstallPwa}
+      />
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
       {siteOverrides?.maintenance?.enabled && siteOverrides?.maintenance?.message ? (

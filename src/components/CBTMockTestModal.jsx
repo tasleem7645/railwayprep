@@ -51,13 +51,17 @@ export default function CBTMockTestModal({
   // Time spent per question: { [qId]: seconds }
   const [questionTimes, setQuestionTimes] = useState(() => savedSession?.questionTimes ?? {});
 
-  // Flexible Collapsible Right Palette State (Desktop docked >= 1024px, mobile slide-over)
-  const [isPaletteOpen, setIsPaletteOpen] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth >= 1024;
-    }
-    return false;
-  });
+  // Flexible Collapsible Right Palette Slider on BOTH Desktop & Mobile (defaults collapsed like Screenshot 2)
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsDesktopViewport(window.innerWidth >= 1024);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Modals, zoom & theme inside CBT
   const [fontScale, setFontScale] = useState(0);
@@ -1180,14 +1184,14 @@ export default function CBTMockTestModal({
           </footer>
         </div>
 
-        {/* MOBILE RIGHT-EDGE SLIDER PULL TAB (lg:hidden when closed) */}
+        {/* RIGHT-EDGE SLIDER PULL TAB (Desktop & Mobile when closed) */}
         {!isPaletteOpen && (
           <button
             type="button"
             onClick={() => setIsPaletteOpen(true)}
             aria-label="Open question palette slider"
             data-no-swipe
-            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1 py-3 px-1.5 rounded-l-2xl bg-[#181B22] hover:bg-[#242936] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_18px_rgba(0,0,0,0.28)] cursor-pointer transition-colors"
+            className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1 py-3 px-1.5 rounded-l-2xl bg-[#181B22] hover:bg-[#242936] text-white rp-keep-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_18px_rgba(0,0,0,0.28)] cursor-pointer transition-colors"
           >
             <ChevronLeft className="w-4 h-4 text-[#FB923C]" />
             <span className="text-[10px] font-bold tabular-nums leading-none">
@@ -1196,10 +1200,10 @@ export default function CBTMockTestModal({
           </button>
         )}
 
-        {/* RIGHT PALETTE DRAWER (Desktop docked + Mobile right-side slider) */}
+        {/* RIGHT PALETTE DRAWER (Collapsible slider on Desktop & Mobile) */}
         <aside
           className={`
-            fixed lg:static top-0 right-0 bottom-0 z-40
+            fixed lg:relative top-0 right-0 bottom-0 z-40
             w-[min(21rem,84vw)] sm:w-88 lg:w-80 shrink-0
             bg-[#F5F8FC] dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
             p-4 pt-[max(1rem,env(safe-area-inset-top))] lg:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
@@ -1208,13 +1212,13 @@ export default function CBTMockTestModal({
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
           `}
         >
-          {/* Exterior Left-Edge Close Handle on Mobile Slider */}
+          {/* Exterior Left-Edge Collapse Handle (Desktop & Mobile) */}
           {isPaletteOpen && (
             <button
               type="button"
               onClick={() => setIsPaletteOpen(false)}
               aria-label="Collapse question palette slider"
-              className="lg:hidden absolute -left-8 top-1/2 -translate-y-1/2 w-8 h-16 rounded-l-2xl bg-[#181B22] text-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_16px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer"
+              className="absolute -left-8 top-1/2 -translate-y-1/2 w-8 h-16 rounded-l-2xl bg-[#181B22] hover:bg-[#242936] text-white rp-keep-white border border-r-0 border-[#2A303E] shadow-[-4px_4px_16px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronRight className="w-4 h-4 text-[#FB923C]" />
             </button>
@@ -1236,7 +1240,7 @@ export default function CBTMockTestModal({
         </aside>
 
         {/* Mobile Backdrop Overlay */}
-        {isPaletteOpen && (
+        {isPaletteOpen && !isDesktopViewport && (
           <div 
             onClick={() => setIsPaletteOpen(false)}
             className="fixed inset-0 bg-[#0B0E14]/65 backdrop-blur-[2px] z-30 lg:hidden"
