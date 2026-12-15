@@ -158,7 +158,7 @@ export default function AdminGrowthFunnelView({
                 <p className="text-[#5B6570] dark:text-[#94A3B8]">{formatIstDateTime(a.created_at)}</p>
               </div>
               {a.user_id && !a.is_excluded && (
-                <button type="button" disabled={busyId === a.user_id} onClick={() => excludeUser(a.user_id, a.email)} className="rounded-lg bg-[#DC2626] text-white px-2.5 py-1 font-bold cursor-pointer self-start">
+                <button type="button" disabled={busyId === a.user_id} onClick={() => excludeUser(a.user_id, a.email)} className="rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white rp-keep-white px-2.5 py-1 font-bold cursor-pointer self-start">
                   <Ban className="inline w-3 h-3 mr-1" />Exclude LB
                 </button>
               )}
