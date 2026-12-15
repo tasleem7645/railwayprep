@@ -1,0 +1,376 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "M, S, A, F, J, H and D are seven family members living in the same apartment. M is S’s husband. H is J’s wife. S is the mother of J and daughter of A. D is the brother of H. F is the wife of A. How is D related to J?",
+   "hi": "M, S, A, F, J, H और D एक ही अपार्टमेंट में रहने वाले परिवार के सात सदस्य हैं। M, S का पति है। H, J की पत्नी है। S, J की माता है और A की पुत्री है। D, H का भाई है। F, A की पत्नी है। D का J से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife’s brother",
+    "Father",
+    "Husband",
+    "Brother"
+   ],
+   "hi": [
+    "पत्नी की भाई",
+    "पिता",
+    "पति",
+    "भाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "D is the brother of J's wife H, so D is J's wife's brother.",
+   "hi": "D, J की पत्नी H का भाई है, इसलिए पत्नी का भाई है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a certain code language, ‘R + S’ means ‘R is the mother of S’, ‘R @ S’ means ‘R is the husband of S’, ‘R # S’ means ‘R is the sister of S’ and ‘R % S’ means ‘R is the father of S’. How is N related to P if ‘M # N + O % P @ Q # T’?",
+   "hi": "एक निश्चित कूट भाषा में, 'R + S' का अर्थ है, 'R, S की माता है', 'R @ S' का अर्थ है, 'R, S का पति है', 'R # S' का अर्थ है, 'R, S की बहन है' और 'R % S' का अर्थ है, 'R, S का पिता है'। यदि 'M # N + O % P @ Q # T' है, तो N, P से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father’s sister",
+    "Mother",
+    "Sister",
+    "Father’s mother"
+   ],
+   "hi": [
+    "पिता की बहन",
+    "माता",
+    "बहन",
+    "पिता की माँ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "N is mother of O, O is father of P, so N is P's father's mother.",
+   "hi": "N, O की माँ है और O, P का पिता है, इसलिए N पिता की माँ है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 84,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Six people P, Q, R, S, T and U live on six different floors of the same building. The bottom-most floor of the building is numbered as 1; the floor above it is numbered as 2 and so on. The topmost floor is numbered as 6. P lives on an even-numbered floor but not on floor number 4. Only two people live between S and P. R lives immediately below T. U lives on an even-numbered floor. Q does not live on the bottom-most floor. How many people live between Q and S?",
+   "hi": "छ: व्यक्ति P, Q, R, S, T और U एक ही इमारत की छ: अलग-अलग मंजिलों पर रहते हैं। इमारत की सबसे निचली मंजिल की संख्या 1 है; इसके ऊपर की मंजिल को 2 के रूप में और इसी तरह आगे भी संख्यांंकित किया गया है। सबसे ऊपरी मंजिल की संख्या 6 है। P एक सम संख्या वाली मंजिल पर रहता है, लेकिन मंजिल संख्या 4 पर नहीं। S और P के बीच केवल दो व्यक्ति रहते हैं। R, T के ठीक नीचे रहता है। U एक सम संख्या वाली मंजिल पर रहता है। Q सबसे निचली मंजिल पर नहीं रहता है। Q और S के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Seating Arrangement",
+   "keyConcept": "Seating Arrangement",
+   "en": "Solving floor conditions, one person lives between the given pair.",
+   "hi": "मंजिल शर्तों को हल करने पर बीच में एक व्यक्ति रहता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 2,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "K is the husband of S. B is the sister of T. Q is the daughter of E. T is the brother of E. S is the mother of B. How is T related to K?",
+   "hi": "K, S का पति है। B, T की बहन है। Q, E की पुत्री है। T, E का भाई है। S, B की माता है। T का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Father",
+    "Son",
+    "Daughter"
+   ],
+   "hi": [
+    "भाई",
+    "पिता",
+    "पुत्र",
+    "पुत्री"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "T is son of S and K, so T is K's son.",
+   "hi": "T, S और K का पुत्र है, इसलिए K का पुत्र है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "D, E, F, G, H, I, and J, each has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. E has the exam on Friday. Only one person has the exam between E and D. J has the exam on the day immediately after E. H has the exam on the day immediately after D. Only two people have exams between H and G. F has the exam on the day immediately before D. I does not have the exam on Monday. How many people have exams between J and F?",
+   "hi": "D, E, F, G, H, I, और J, में से प्रत्येक की परीक्षा एक सप्ताह के अलग-अलग दिन है, जो कि सोमवार से शुरू होकर उसी सप्ताह के रविवार को समाप्त होगी। E की परीक्षा शुक्रवार को है। E और D के बीच केवल एक व्यक्ति की परीक्षा है। J की परीक्षा E के ठीक बाद वाले दिन है। H की परीक्षा D के ठीक बाद वाले दिन है। H और G के बीच केवल दो लोगों की परीक्षा है। F की परीक्षा D से ठीक पहले वाले दिन है। I की परीक्षा सोमवार को नहीं है। J और F के बीच कितने लोगों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "Five",
+    "Four",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "पाँच",
+    "चार",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Seating Arrangement",
+   "keyConcept": "Seating Arrangement",
+   "en": "Solving day conditions, three persons are between the given pair.",
+   "hi": "दिन शर्तों को हल करने पर बीच में तीन व्यक्ति हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 76,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Six people A, B, C, D, E and F live on six different floors of the same building. The bottom-most floor of the building is numbered as 1; the floor above it is numbered as 2 and so on. The topmost floor is numbered as 6. A lives on an even-numbered floor. Only three people live between A and B. F lives immediately above E. B does not live on floor number 2. Only two people live between F and D. F lives on an even-numbered floor. Who lives on floor number 3?",
+   "hi": "छ: व्यक्ति A, B, C, D, E और F एक ही इमारत की छ: अलग-अलग मंजिलों पर रहते हैं। इमारत की सबसे निचली मंजिल की संख्या 1 है; इसके ऊपर की मंजिल को 2 के रूप में और इसी तरह आगे भी संख्यांंकित किया गया है। सबसे ऊपरी मंजिल की संख्या 6 है। A सम संख्या वाली मंजिल पर रहता है। A और B के बीच केवल तीन व्यक्ति रहते हैं। F, E के ठीक ऊपर रहता है। B मंजिल संख्या 2 पर नहीं रहता है। F और D के बीच केवल दो व्यक्ति रहते हैं। F एक सम संख्या वाली मंजिल पर रहता है। मंजिल संख्या 3 पर कौन रहता है?"
+  },
+  "options": {
+   "en": [
+    "E",
+    "C",
+    "B",
+    "D"
+   ],
+   "hi": [
+    "E",
+    "C",
+    "B",
+    "D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Seating Arrangement",
+   "keyConcept": "Seating Arrangement",
+   "en": "Solving floor conditions, E lives on the asked floor.",
+   "hi": "मंजिल शर्तों से उत्तर E है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 99,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Anurag starts from Point Y and drives 11 km towards North. He then takes a right turn, drives 25 km, turns right and drives 27 km. He then takes a right turn and drives 11 km. He takes a right turn, drives 41 km. He then turns left, drives 14 km and stops at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "अनुराग बिंदु Y से ड्राइव करना शुरू करता है और उत्तर की ओर 11 km ड्राइव करता है। फिर वह दाएँ मुड़ता है, 25 km ड्राइव करता है, दाएँ मुड़ता है और 27 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 11 km ड्राइव करता है। वह दाएँ मुड़ता है, 41 km ड्राइव करता है। फिर वह बाएँ मुड़ता है, 14 km ड्राइव करता है और बिंदु Z पर रुकता है। फिर से बिंदु Y पर पहुँँचने के लिए उसे कितनी दूर (सबसे कम दूरी) और किस दिशा में ड्राइव करना चाहिए? (सभी मोड़ 90 डिग्री के मोड़ हैं, जब तक कि निर्दिष्ट न हो)"
+  },
+  "options": {
+   "en": [
+    "36 km towards North",
+    "14 km towards North",
+    "30 km towards South",
+    "25 km towards South"
+   ],
+   "hi": [
+    "उत्तर की ओर 36 km",
+    "उत्तर की ओर 14 km",
+    "दक्षिण की ओर 30 km",
+    "दक्षिण की ओर 25 km"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Direction Sense",
+   "keyConcept": "Direction Sense",
+   "en": "Net displacement is 25 km towards South from start.",
+   "hi": "प्रारंभ से शुद्ध विस्थापन दक्षिण की ओर 25 km है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 20,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "P is the brother of Q. Q is the daughter of R. R is the husband of S. S is the sister of T. How is P related to T?",
+   "hi": "​P, Q का भाई है। Q, R की पुत्री है। R, S का पति है। S, T की बहन है। P का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother's son",
+    "Brother",
+    "Son",
+    "Sister's son"
+   ],
+   "hi": [
+    "भाई का बेटा",
+    "भाई",
+    "पुत्र",
+    "बहन का बेटा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "P is son of S, S is sister of T, so P is T's sister's son.",
+   "hi": "P, T की बहन का बेटा है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 21,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If ‘A + B’ means ‘A is the brother of B’ ‘A – B’ means ‘A is the sister of B’ ‘A × B’ means ‘A is the wife of B’ ‘A ÷ B’ means ‘A is the father of B’ ‘A @ B’ means ‘A is the son of B’ If, K + M @ A ÷ F × P ÷ L – T, then how is K related to T?",
+   "hi": "यदि 'A + B' का अर्थ है 'A, B का भाई है' 'A - B' का अर्थ है 'A, B की बहन है' 'A × B' का अर्थ है 'A, B की पत्नी है' 'A ÷ B' का अर्थ है 'A, B का पिता है' 'A @ B' का अर्थ है 'A, B का पुत्र है' यदि K + M @ A ÷ F × P ÷ L – T है, तो K, T से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother’s sister",
+    "Sister’s mother",
+    "Mother’s father",
+    "Mother’s brother"
+   ],
+   "hi": [
+    "माँ की बहन",
+    "बहन की माँ",
+    "माँ की पिता",
+    "माँ की भाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "Decoding relations, K is T's mother's brother.",
+   "hi": "K, T की माँ का भाई है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Uday starts from Point Y and drives 16 km towards the North. He then takes a right turn, drives 28 km, turns right and drives 31 km. He then takes a right turn and drives 13 km. He takes a right turn and drives 41 km. He then turns left, drives 15 km, turns right and drives 8 km to stop at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "उदय बिंदु Y से ड्राइव शुरू करता है और उत्तर की ओर 16 km ड्राइव करता है। फिर वह दाएँ मुड़ता है, 28 km ड्राइव करता है, दाएँ मुड़ता है और 31 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 13 km ड्राइव करता है। वह दाएँ मुड़ता है और 41 km ड्राइव करता है। फिर वह बाएँ मुड़ता है, 15 km ड्राइव करता है, दाएँ मुड़ता है और बिंदु Z पर पहुँँचने के लिए 8 km ड्राइव करता है। फिर से बिंदु Y पर पहुँँचने के लिए उसे कितनी दूर (सबसे कम दूरी) और किस दिशा में ड्राइव करना चाहिए? (सभी मोड़ 90 डिग्री के मोड़ हैं, जब तक कि निर्दिष्ट न हो)"
+  },
+  "options": {
+   "en": [
+    "34 km towards South",
+    "47 km towards North",
+    "49 km towards East",
+    "25 km towards South"
+   ],
+   "hi": [
+    "दक्षिण की ओर 34 km",
+    "उत्तर की ओर 47 km",
+    "पूर्व की ओर 49 km",
+    "दक्षिण की ओर 25 km"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Direction Sense",
+   "keyConcept": "Direction Sense",
+   "en": "Net displacement is 34 km towards South.",
+   "hi": "शुद्ध विस्थापन दक्षिण की ओर 34 km है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 84,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Each of members , P, Q, R, S, T, U and V, of a certain department has to attend a seminar on different days of the same week starting from Monday to Sunday. T has to attend the seminar immediately before P. Q has to attend the seminar on Tuesday. V has to attend the seminar on Sunday. Only U has to attend the seminar between P and R. S has to attend the seminar on one of the days before Q. Who has to attend the seminar on Monday?",
+   "hi": "एक निश्चित विभाग के प्रत्येक सदस्य, P, Q, R, S, T, U और V को सोमवार से आरंभ करके रविवार तक एक ही सप्ताह के अलग-अलग दिनों में एक सेमिनार में भाग लेना है। T को P से ठीक पहले सेमिनार में भाग लेना है। Q को मंगलवार को सेमिनार में भाग लेना है। V को रविवार को सेमिनार में भाग लेना है। P और R के बीच में केवल U को सेमिनार में भाग लेना है। S को Q से पहले किसी एक दिन सेमिनार में भाग लेना है। निम्नलिखित में से किसे सोमवार को सेमिनार में भाग लेना है?"
+  },
+  "options": {
+   "en": [
+    "S",
+    "T",
+    "R",
+    "P"
+   ],
+   "hi": [
+    "S",
+    "T",
+    "R",
+    "P"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Seating Arrangement",
+   "keyConcept": "Seating Arrangement",
+   "en": "Solving seminar day conditions, S attends on asked day.",
+   "hi": "शर्तों को हल करने पर उत्तर S है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

@@ -1,0 +1,478 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 9,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electronics Basics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the full form of PCB?",
+   "hi": "PCB का फुल फॉर्म क्या है?"
+  },
+  "options": {
+   "en": [
+    "Picture Circuit Board",
+    "Printed Circuit Board",
+    "Printed Control Board",
+    "Picture Control Board"
+   ],
+   "hi": [
+    "पिक्चर सर्किट बोर्ड (Picture Circuit Board)",
+    "प्रिंटेड सर्किट बोर्ड (Printed Circuit Board)",
+    "प्रिंटेड कंट्रोल बोर्ड (Printed Control Board)",
+    "पिक्चर कंट्रोल बोर्ड (Picture Control Board)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electronics Basics",
+   "keyConcept": "Electronics Basics",
+   "en": "PCB stands for Printed Circuit Board.",
+   "hi": "PCB का पूर्ण रूप Printed Circuit Board है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 59,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Thermocouple | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the form of the emf produced in thermocouple? (where Δ t =difference in temperature between the hot thermocouple junction and the reference junction of the thermocouple and a, b are constants)",
+   "hi": "थर्मोकपल में उत्पन्न EMF का रूप क्या है? (जहाँ Δt = गर्म थर्मोकपल जंक्शन और संदर्भ जंक्शन के बीच तापमान का अंतर है तथा a, b स्थिरांक हैं)"
+  },
+  "options": {
+   "en": [
+    "E = a/(Δt)²",
+    "E = b·e^(−aΔt)",
+    "E = a(Δt)",
+    "E = a(Δt) + b(Δt)²"
+   ],
+   "hi": [
+    "E = a/(Δt)²",
+    "E = b·e^(−aΔt)",
+    "E = a(Δt)",
+    "E = a(Δt) + b(Δt)²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Thermocouple",
+   "keyConcept": "Thermocouple",
+   "en": "Thermocouple emf E = a(Δt) + b(Δt)².",
+   "hi": "थर्मोकपल EMF E = a(Δt) + b(Δt)² होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 98,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "CRT | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. For a given accelerating voltage Ea and for particular dimensions of CRT, the deflection of the electron beam is _____ to the deflecting voltage.",
+   "hi": "रिक्त स्थान को भरने के लिए सबसे उपयुक्त विकल्प का चयन करें। निर्दिष्ट त्वरित वोल्टता Ea और CRT के विशेष आयामों के लिए, इलेक्ट्रॉन पुंज का विक्षेपण, विक्षेपण वोल्टता _____ होता है।"
+  },
+  "options": {
+   "en": [
+    "independent",
+    "directly proportional",
+    "inversely proportional",
+    "square proportional"
+   ],
+   "hi": [
+    "स्वतंत्र (independent)",
+    "के अनुक्रमानुपाती (directly proportional)",
+    "के व्युत्क्रमानुपाती (inversely proportional)",
+    "के वर्गानुपाती (square proportional)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CRT",
+   "keyConcept": "CRT",
+   "en": "Deflection is directly proportional to deflecting voltage.",
+   "hi": "विक्षेपण, विक्षेपण वोल्टता के अनुक्रमानुपाती होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 12,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transducers | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Select the most appropriate options to fill in the blanks. L.V.D.T. shows ____ hysteresis and hence repeatability is ____ under all conditions.",
+   "hi": "L.V.D.T. ____ शैथिल्य प्रदर्शित करता है और इसलिए सभी स्थितियों में पुनरावर्तनीयता____ होती है।"
+  },
+  "options": {
+   "en": [
+    "high; excellent",
+    "low; excellent",
+    "low; bad",
+    "high; bad"
+   ],
+   "hi": [
+    "उच्च; उत्कृृष्ट",
+    "कम; उत्कृृष्ट",
+    "कम; खराब",
+    "उच्च; खराब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transducers",
+   "keyConcept": "Transducers",
+   "en": "LVDT shows low hysteresis and hence excellent repeatability.",
+   "hi": "LVDT में शैथिल्य कम और पुनरावर्तनीयता उत्कृष्ट होती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 39,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Display Devices | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "LCDs typically have response times in the range of _____ to _____, whereas LEDs are available with response times below _____.",
+   "hi": "एलसीडी (LCDs) का प्रतिक्रिया समय आमतौर पर _____ से _____ की रेंज में होता है, जबकि एलईडी (LEDs) का प्रतिक्रिया समय _____ से कम होता है।"
+  },
+  "options": {
+   "en": [
+    "100 ms; 300 ms; 1000 ns",
+    "10 ms; 30 ms; 10 ns",
+    "10 ms; 30 ms; 100 ns",
+    "100 ms; 300 ms; 100 ns"
+   ],
+   "hi": [
+    "100 ms; 300 ms; 1000 ns",
+    "10 ms; 30 ms; 10 ns",
+    "10 ms; 30 ms; 100 ns",
+    "100 ms; 300 ms; 100 ns"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Display Devices",
+   "keyConcept": "Display Devices",
+   "en": "LCD response time is about 100–300 ms, LED below 100 ns (as per official key).",
+   "hi": "आधिकारिक कुंजी अनुसार LCD 100–300 ms, LED 100 ns से कम है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 51,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "CRT | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The deflection sensitivity (s) of a CRT (cathode ray tube) is defined as: (where D is deflection of the screen and E is defection voltage)",
+   "hi": "CRT (कैथोड रे ट्यूब) की विक्षेपण सुग्राहिता (s) को किस प्रकार परिभाषित किया जाता है? (जहाँ D स्क्रीन का विक्षेपण है और E विक्षेपण वोल्टता है)"
+  },
+  "options": {
+   "en": [
+    "s = (D/E)²",
+    "s = D × E",
+    "s = √(D/E)",
+    "s = D/E"
+   ],
+   "hi": [
+    "s = (D/E)²",
+    "s = D × E",
+    "s = √(D/E)",
+    "s = D/E"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CRT",
+   "keyConcept": "CRT",
+   "en": "Deflection sensitivity s = D/E.",
+   "hi": "विक्षेपण सुग्राहिता s = D/E होती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 79,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "CRT | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The Deflection Factor (G) of a CRT (where s is the defection sensitivity) is defined as:",
+   "hi": "एक CRT के विक्षेपण गुणक (G) (जहाँ s विक्षेपण सुग्राहिता है) को किस प्रकार परिभाषित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "G = 1/s²",
+    "G = 1/s",
+    "G = s²",
+    "G = s"
+   ],
+   "hi": [
+    "G = 1/s²",
+    "G = 1/s",
+    "G = s²",
+    "G = s"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CRT",
+   "keyConcept": "CRT",
+   "en": "Deflection factor G is reciprocal of sensitivity: G = 1/s.",
+   "hi": "विक्षेपण गुणक G = 1/s होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 100,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transducers | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Select the most appropriate options to fill in the blanks. _________ are used in load cells and proving rings to measure _______ produced.",
+   "hi": "____________ का उपयोग लोड सेल (load cells) में किया जाता है, और उत्पन्न _______ को मापने के लिए प्रूविंग रिंग (proving rings) दिए गए होते हैं।"
+  },
+  "options": {
+   "en": [
+    "Linear Variable Differential Transformer (LVDT); strain by the force",
+    "Strain gauges; force by the strain",
+    "Capacitive transducers; force by the strain",
+    "Piezoelectric transducers; strain by the force"
+   ],
+   "hi": [
+    "लीनियर वैरिएबल डिफरेंशियल ट्रांंसफार्मर (LVDT); बल द्वारा विकृति (Linear Variable Differential Transformer (LVDT); strain by the force)",
+    "स्ट्रेन गेज; विकृति द्वारा बल (Strain gauges; force by the strain)",
+    "कैपेसिटिव ट्रांंसड्यूसर; विकृति द्वारा बल (Capacitive transducers; force by the strain)",
+    "पीजोइलेक्ट्रिक ट्रांंसड्यूसर; बल द्वारा विकृति (Piezoelectric transducers; strain by the force)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transducers",
+   "keyConcept": "Transducers",
+   "en": "Strain gauges in load cells/proving rings measure force through strain.",
+   "hi": "लोड सेल में strain gauge विकृति द्वारा बल मापता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 42,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transducers | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. When the strain gauge-elastic member combination is used for weighing, it is called a ______.",
+   "hi": "रिक्त स्थान को भरने के लिए सबसे उपयुक्त विकल्प का चयन करें। भारमापन के लिए स्ट्रेन गेज-इलास्टि क मेम्बर संयोजन (strain gauge-elastic member combination) का उपयोग किए जाने पर इसे ______ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "Linear Variable Differential Transformer (L.V.D.T.)",
+    "Piezoelectric transducer",
+    "Capacitive transducer",
+    "Load cell"
+   ],
+   "hi": [
+    "लीनियर वैरिएबल डिफरेंशियल ट्रांंसफार्मर (Linear Variable Differential Transformer - L.V.D.T.)",
+    "पीजोइलेक्ट्रिक ट्रांंसड्यूसर (Piezoelectric transducer)",
+    "कैपेसिटिव ट्रांंसड्यूसर (Capacitive transducer)",
+    "लोड सेल (Load cell)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transducers",
+   "keyConcept": "Transducers",
+   "en": "Strain gauge-elastic member for weighing is a load cell.",
+   "hi": "भारमापन हेतु यह संयोजन load cell कहलाता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 58,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transducers | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Select the most appropriate options to fill in the blanks. The output voltage of L.V.D.T. transducer is practically ______ for displacements up to ____.",
+   "hi": "L.V.D.T. ट्रांंसड्यूसर की निर्गामी वोल्टता ____ तक के विस्थापन के लिए व्यावहारिक रूप से______ होती है।"
+  },
+  "options": {
+   "en": [
+    "exponential; 5 mm",
+    "linear; 50 mm",
+    "exponential; 50 mm",
+    "linear; 5 mm"
+   ],
+   "hi": [
+    "5 mm ; घातांकीय",
+    "50 mm ; रैखिक",
+    "50 mm ; घातांकीय",
+    "5 mm ; रैखिक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transducers",
+   "keyConcept": "Transducers",
+   "en": "LVDT output is practically linear for displacements up to 5 mm (official key).",
+   "hi": "LVDT आउटपुट 5 mm तक रैखिक होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 1,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "CRT | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Calculate the maximum velocity of the beam of electrons in a CRT having a cathode anode voltage of 182 V. Assume that the electrons to leave the cathode with zero velocity. (Charge of electron = 1.6 × 10-19 C and mass of electron = 9.1 × 10-31 kg )",
+   "hi": "182 V कैथोड एनोड वोल्टता वाली CRT में इलेक्ट्रॉन पुंज के अधिकतम वेग की गणना करें। माना कि इलेक्ट्रॉन शून्य वेग के साथ कैथोड से निकलते हैं। (इलेक्ट्रॉन का आवेश = 1.6 × 10-19 C और इलेक्ट्रॉन का द्रव्यमान = 9.1 × 10-31 kg)"
+  },
+  "options": {
+   "en": [
+    "4 × 10⁶ m/s",
+    "8 × 10⁶ m/s",
+    "2 × 10⁶ m/s",
+    "1 × 10⁶ m/s"
+   ],
+   "hi": [
+    "4 × 10⁶ m/s",
+    "8 × 10⁶ m/s",
+    "2 × 10⁶ m/s",
+    "1 × 10⁶ m/s"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CRT",
+   "keyConcept": "CRT",
+   "en": "½mv²=eV gives v=√(2eV/m)≈8×10⁶ m/s.",
+   "hi": "½mv²=eV से v≈8×10⁶ m/s मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 27,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electronics Basics | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does PCB stand for?",
+   "hi": "PCB का फुल फॉर्म क्या है?"
+  },
+  "options": {
+   "en": [
+    "Processor Control Board",
+    "Printed Circuit Board",
+    "Primary Circuit Board",
+    "Power Control Board"
+   ],
+   "hi": [
+    "प्रोसेसर कंट्रोल बोर्ड (Processor Control Board)",
+    "प्रिंटेड सर्किट बोर्ड (Printed Circuit Board)",
+    "प्राइमरी सर्किट बोर्ड (Primary Circuit Board)",
+    "पावर कंट्रोल बोर्ड (Power Control Board)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electronics Basics",
+   "keyConcept": "Electronics Basics",
+   "en": "PCB = Printed Circuit Board.",
+   "hi": "PCB का अर्थ Printed Circuit Board है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 54,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Thermocouple | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "EMF of a thermocouple is approximately a _____ function of the temperature difference between the junctions.",
+   "hi": "ताप वैद्युत युग्म का EMF जंक्शनों (junctions) के बीच तापांतर लगभग एक ______ फलन होता है।"
+  },
+  "options": {
+   "en": [
+    "parabolic",
+    "hyperbolic",
+    "exponential",
+    "linear"
+   ],
+   "hi": [
+    "परवलयिक (parabolic)",
+    "अतिपरवलयिक (hyperbolic)",
+    "चरघातांकी (exponential)",
+    "रैखिक (linear)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Thermocouple",
+   "keyConcept": "Thermocouple",
+   "en": "Thermocouple EMF is approximately linear function of temperature difference.",
+   "hi": "थर्मोकपल EMF तापांतर का लगभग रैखिक फलन है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 76,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transducers | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements for Piezoelectric transducer is correct?",
+   "hi": "दाब वैद्युत ट्रांंसड्यूसर (Piezoelectric transducer) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Piezoelectric transducer can be used for the measurement of static displacement only.",
+    "Piezoelectric transducer can be used for the measurement of dynamic displacement only.",
+    "Piezoelectric transducer can be used for the measurement of both static and dynamic displacement.",
+    "Piezoelectric transducer cannot be used for the measurement of both static and dynamic displacement."
+   ],
+   "hi": [
+    "दाब वैद्युत ट्रांसड्यूसर का उपयोग केवल स्थैतिक विस्थापन के मापन के लिए किया जा सकता है।",
+    "दाब वैद्युत ट्रांसड्यूसर का उपयोग केवल गतिक विस्थापन के मापन के लिए किया जा सकता है।",
+    "दाब वैद्युत ट्रांसड्यूसर का उपयोग स्थैतिक और गतिक दोनों विस्थापन के मापन के लिए किया जा सकता है।",
+    "दाब वैद्युत ट्रांसड्यूसर का उपयोग स्थैतिक और गतिक दोनों विस्थापन के मापन के लिए नहीं किया जा सकता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transducers",
+   "keyConcept": "Transducers",
+   "en": "Piezoelectric transducer measures dynamic displacement only.",
+   "hi": "Piezoelectric transducer केवल गतिक विस्थापन मापता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

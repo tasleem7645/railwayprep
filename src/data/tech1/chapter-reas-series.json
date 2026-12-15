@@ -1,0 +1,512 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 16,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 901 903 ? 913 921 931",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 901 903? 913 921 931"
+  },
+  "options": {
+   "en": [
+    "909",
+    "906",
+    "907",
+    "905"
+   ],
+   "hi": [
+    "909",
+    "906",
+    "907",
+    "905"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number Series",
+   "keyConcept": "Number Series",
+   "en": "Differences increase by 2: +2,+4,+6,+8,+10, so missing term is 907.",
+   "hi": "अंतर 2 से बढ़ता है: +2,+4,+6,+8,+10, इसलिए लुप्त पद 907 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 23,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 16.2 :: 23 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, पहली संख्या पर कुछ गणितीय संक्रि याएँ लागू करके दूसरी संख्या प्राप्त की जाती है। X और Y को किन संख्याओं द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के बायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न :: के दायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न के समान हो? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना पूर्णांकों पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 लीजिए – 13 पर संक्रि याएँ जैसे कि 13 में जोड़/घटाव/गुणा इत्यादि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 16.2 :: 23 : Y"
+  },
+  "options": {
+   "en": [
+    "X=19, Y=22.2",
+    "X=17, Y=22.2",
+    "X=19, Y=21.2",
+    "X=17, Y=21.2"
+   ],
+   "hi": [
+    "X=19, Y=22.2",
+    "X=17, Y=22.2",
+    "X=19, Y=21.2",
+    "X=17, Y=21.2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of the given pairs gives X=17 and Y=22.2.",
+   "hi": "दिए गए युग्मों के पैटर्न से X=17 और Y=22.2 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g., 13 – Operations on 13 such as adding/deleting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) (5, 9, 52) (11, 7, 90)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ एक-दूसरे से संबंधित हैं। (नोट: संख्याओं को उसके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रि या की जानी चाहिए। उदाहरण के लिए 13 - संक्रि या जैसे कि जोड़ना/घटाना/गुणा करना आदि को 13 पर किया जा सकता है। 13 को 1 और 3 में तोड़कर और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है) (5, 9, 52) (11, 7, 90)"
+  },
+  "options": {
+   "en": [
+    "(7, 13, 98)",
+    "(14, 4, 63)",
+    "(8, 11, 95)",
+    "(9, 6, 65)"
+   ],
+   "hi": [
+    "(7, 13, 98)",
+    "(14, 4, 63)",
+    "(8, 11, 95)",
+    "(9, 6, 65)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number Sets",
+   "keyConcept": "Number Sets",
+   "en": "Same relation as given sets is satisfied by (9, 6, 65).",
+   "hi": "दिए गए समुच्चयों का संबंध (9, 6, 65) में मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 83,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. (Left) 6 2 8 # 7 \\ 2 L % 9 3 3 \\ / + H 2 $ S P # H (Right) How many such symbols are there that are immediately preceded by a letter and immediately followed by a number?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंृंखला का संदर्भ लीजिए और नीचे दिए गए प्रश्न के उत्तर दीजिए। (बाएं) 6 2 8 # 7 \\ 2 L % 9 3 3 \\ / + H 2 $ S P # H (दाएं) यहाँ ऐसे कुल कितने प्रतीक हैं जिनके ठीक पहले एक अक्षर है और ठीक बाद एक संख्या है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Two",
+    "Four",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "दो",
+    "चार",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Series",
+   "keyConcept": "Series",
+   "en": "Only one symbol is preceded by a letter and followed by a number.",
+   "hi": "केवल एक प्रतीक के पहले अक्षर और बाद में संख्या है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 14,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 40 :: 60 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, पहली संख्या पर कुछ गणितीय संक्रि याएँ करके दूसरी संख्या प्राप्त की जाती है। X और Y को किन संख्याओं द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के बायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न :: के दायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न के समान हो? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना पूर्णांकों पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 लीजिए – 13 पर संक्रि याएँ जैसे कि 13 में जोड़/घटाव/गुणा इत्यादि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 40 :: 60 : Y"
+  },
+  "options": {
+   "en": [
+    "X=32, Y=70",
+    "X=36, Y=68",
+    "X=32, Y=75",
+    "X=30, Y=75"
+   ],
+   "hi": [
+    "X=32, Y=70",
+    "X=36, Y=68",
+    "X=32, Y=75",
+    "X=30, Y=75"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of given pairs gives X=32, Y=75.",
+   "hi": "दिए गए युग्मों के पैटर्न से X=32, Y=75 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 18,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE : Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding /subtracting /multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 35 :: 8 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, पहली संख्या पर कुछ गणितीय संक्रि याएँ करके दूसरी संख्या प्राप्त की जाती है। X और Y के स्थान पर कौन-सी संख्याएँ आनी चाहिए ताकि :: के बाईं ओर दो संख्याओं द्वारा अनुसरण किया गया पैटर्न वही हो जो :: के दाईं ओर की दो संख्याओं का पैटर्न है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, पूर्ण संख्याओं पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 को लें - 13 पर संक्रि याएं जैसे 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ने और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है) X : 35 :: 8 : Y"
+  },
+  "options": {
+   "en": [
+    "X = 10 , Y = 20",
+    "X = 7 , Y = 48",
+    "X = 3 , Y = 74",
+    "X = 6 , Y = 68"
+   ],
+   "hi": [
+    "X = 10, Y = 20",
+    "X = 7, Y = 48",
+    "X = 3, Y = 74",
+    "X = 6, Y = 68"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of given pairs gives X=7, Y=48.",
+   "hi": "दिए गए युग्मों के पैटर्न से X=7, Y=48 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 19,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 1023 1024 1027 1032 1039 ?",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 1023 1024 1027 1032 1039?"
+  },
+  "options": {
+   "en": [
+    "1046",
+    "1048",
+    "1045",
+    "1047"
+   ],
+   "hi": [
+    "1046",
+    "1048",
+    "1045",
+    "1047"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number Series",
+   "keyConcept": "Number Series",
+   "en": "Differences +1,+3,+5,+7,+9, so next term is 1048.",
+   "hi": "अंतर +1,+3,+5,+7,+9 है, इसलिए अगला पद 1048 है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. (Left) + 2 $ Q = Y L A S S X L / % 9 T \\ = X H 6 ? (Right) How many such numbers are there that are immediately preceded by a symbol and immediately followed by a letter?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंृंखला का संदर्भ लीजिए और नीचे दिए गए प्रश्नोंों के उत्तर दीजिए। (बाएं) + 2 $ Q = Y L A S S X L / % 9 T \\ = X H 6? (दाएं) यहाँ ऐसी कुल कितनी संख्याएँ हैं जिनके ठीक पहले एक प्रतीक और ठीक बाद एक अक्षर है?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Two",
+    "Four"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Series",
+   "keyConcept": "Series",
+   "en": "Only one number is preceded by a symbol and followed by a letter.",
+   "hi": "केवल एक संख्या के पहले प्रतीक और बाद में अक्षर है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 26,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 1230 1232 1236 1242 1250 ?",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 1230 1232 1236 1242 1250?"
+  },
+  "options": {
+   "en": [
+    "1264",
+    "1263",
+    "1262",
+    "1260"
+   ],
+   "hi": [
+    "1264",
+    "1263",
+    "1262",
+    "1260"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number Series",
+   "keyConcept": "Number Series",
+   "en": "Differences +2,+4,+6,+8,+10, so next term 1260.",
+   "hi": "अंतर +2,+4,+6,+8,+10 से अगला पद 1260 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. (Left) Q C 9 U @ 8 D & A D V 9 2 2 @ ^ L Y A / + K (Right) How many such letters are there that are immediately preceded by a number and immediately followed by a symbol?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंृंखला का संदर्भ लीजिए और नीचे दिए गए प्रश्न के उत्तर दीजिए। (बाएं) Q C 9 U @ 8 D & A D V 9 2 2 @ ^ L Y A / + K (दाएं) यहाँ ऐसे कुल कितने अक्षर हैं जिनके ठीक पहले एक संख्या है और ठीक बाद एक प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Four",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "चार",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Series",
+   "keyConcept": "Series",
+   "en": "Two letters are preceded by number and followed by symbol.",
+   "hi": "दो अक्षरों के पहले संख्या और बाद में प्रतीक है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 32 :: 18 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, पहली संख्या पर कुछ गणितीय संक्रि याएँ लागू करके दूसरी संख्या प्राप्त की जाती है। X और Y को किन संख्याओं द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के बायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न :: के दायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न के समान हो? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना पूर्णांकों पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 लीजिए – 13 पर संक्रि याएँ जैसे कि 13 में जोड़/घटाव/गुणा इत्यादि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 32 :: 18 : Y"
+  },
+  "options": {
+   "en": [
+    "X=15, Y=37",
+    "X=13, Y=37",
+    "X=14, Y=35",
+    "X=13, Y=30"
+   ],
+   "hi": [
+    "X=15, Y=37",
+    "X=13, Y=37",
+    "X=14, Y=35",
+    "X=13, Y=30"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of given pairs gives X=13, Y=37.",
+   "hi": "पैटर्न से X=13, Y=37 मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 84,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding /subtracting /multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 49 :: 17 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, दूसरी संख्या, पहली संख्या पर निश्चित गणितीय संक्रि याएँ करके प्राप्त की जाती है। X और Y के स्थान पर कौन-सी संख्याएँ आनी चाहिए ताकि :: के बाईं ओर दो संख्याओं द्वारा अनुसरण किया गया पैटर्न वही हो जो :: के दाईं ओर है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, पूर्ण संख्याओं पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 को लें - 13 पर संक्रि याएं जैसे 13 में जोड़ना/घटाना/गुणा करना आदि की जा सकती हैं। 13 को 1 और 3 में तोड़ने और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 49 :: 17 : Y"
+  },
+  "options": {
+   "en": [
+    "X = 23, Y = 37",
+    "X = 25, Y = 39",
+    "X = 21, Y = 37",
+    "X = 31, Y = 34"
+   ],
+   "hi": [
+    "X = 23, Y = 37",
+    "X = 25, Y = 39",
+    "X = 21, Y = 37",
+    "X = 31, Y = 34"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of given pairs gives X=23, Y=37.",
+   "hi": "पैटर्न से X=23, Y=37 मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 28,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 708 718 729 741 754 ?",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 708 718 729 741 754?"
+  },
+  "options": {
+   "en": [
+    "767",
+    "765",
+    "766",
+    "768"
+   ],
+   "hi": [
+    "767",
+    "765",
+    "766",
+    "768"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number Series",
+   "keyConcept": "Number Series",
+   "en": "Differences +10,+11,+12,+13,+14, next term 768.",
+   "hi": "अंतर बढ़ते क्रम से अगला पद 768 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 74,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Sets | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g., 13 – Operations on 13 such as adding/deleting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) (19, 6, 17) (79, 11, 42)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ एक-दूसरे से संबंधित हैं। (नोट: संख्याओं को उसके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रि या की जानी चाहिए। उदाहरण के लिए 13 - संक्रि या जैसे कि जोड़ना/घटाना/गुणा करना आदि को 13 पर किया जा सकता है। 13 को 1 और 3 में तोड़कर और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है) (19, 6, 17) (79, 11, 42)"
+  },
+  "options": {
+   "en": [
+    "(2, 6, 5)",
+    "(15, 5, 6)",
+    "(13, 49, 2)",
+    "(14, 4, 2)"
+   ],
+   "hi": [
+    "(2, 6, 5)",
+    "(15, 5, 6)",
+    "(13, 49, 2)",
+    "(14, 4, 2)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number Sets",
+   "keyConcept": "Number Sets",
+   "en": "Same relation is satisfied by (14, 4, 2).",
+   "hi": "संबंध (14, 4, 2) में मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 75,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 130 :: 34 : Y",
+   "hi": "जाती है। X और Y को किन संख्याओं द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के बायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न :: के दायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न के समान हो? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना पूर्णांकों पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 लीजिए – 13 पर संक्रि याएँ जैसे कि 13 में जोड़/घटाव/गुणा इत्यादि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 130 :: 34 : Y"
+  },
+  "options": {
+   "en": [
+    "X=26, Y=170",
+    "X=24, Y=160",
+    "X=29, Y=185",
+    "X=28, Y=190"
+   ],
+   "hi": [
+    "X=26, Y=170",
+    "X=24, Y=160",
+    "X=29, Y=185",
+    "X=28, Y=190"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern gives X=26, Y=170.",
+   "hi": "पैटर्न से X=26, Y=170 मिलता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

@@ -819,7 +819,7 @@ export default function PYQExplorerView({
               onClick={() => goRoute('mock-tests')}
               className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
             >
-              3,060+ CBT Mocks →
+              3,110+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -1522,7 +1522,7 @@ export default function PYQExplorerView({
                   onClick={() => goRoute('mock-tests')}
                   className="w-full py-2.5 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black flex items-center justify-between cursor-pointer transition-colors"
                 >
-                  <span>3,060+ CBT Mock Tests</span>
+                  <span>3,110+ CBT Mock Tests</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button

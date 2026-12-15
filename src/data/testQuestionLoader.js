@@ -15,6 +15,7 @@ const questionModules = import.meta.glob([
   './ntpcug/*.json',
   './ntpcgrad/*.json',
   './tech3/*.json',
+  './tech1/*.json',
   './trades/*.json',
 ]);
 

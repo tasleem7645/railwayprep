@@ -1,0 +1,478 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 31,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "UDVA is related to CLDI in a certain way based on the English alphabetical order. In the same way, AJBG is related to IRJO. To which of the following options is YHZE related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर UDVA किसी निश्चित तरीके से CLDI से संबंधित है। उसी प्रकार, AJBG, IRJO से संबंधित है। समान तर्क का पालन करते हुए, YHZE निम्नलिखित में से किस विकल्प से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "GPHM",
+    "GTFY",
+    "GHYT",
+    "GBHY"
+   ],
+   "hi": [
+    "GPHM",
+    "GTFY",
+    "GHYT",
+    "GBHY"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "Letter shifts follow the same pattern, giving GPHM for YHZE.",
+   "hi": "अक्षर-विस्थापन के समान पैटर्न से YHZE का कोड GPHM है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? 18 A 6 B 11 C 8 D 6 = ?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 18 A 6 B 11 C 8 D 6 =?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "33",
+    "36",
+    "34"
+   ],
+   "hi": [
+    "35",
+    "33",
+    "36",
+    "34"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "18÷6×11+8−6 = 33+2 = 35.",
+   "hi": "18÷6×11+8−6 = 35 होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 73,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following terms will replace the question mark (?) in the given series to make it logically complete? PU16 QV18 RW22 SX28 ?",
+   "hi": "प्रतिस्थापित करेगा? PU16 QV18 RW22 SX28?"
+  },
+  "options": {
+   "en": [
+    "TZ36",
+    "TZ37",
+    "TY36",
+    "TY37"
+   ],
+   "hi": [
+    "TZ36",
+    "TZ37",
+    "TY36",
+    "TY37"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Letter Series",
+   "keyConcept": "Letter Series",
+   "en": "Letters increase by 1 and numbers by +2,+4,+6,+8, giving TY36.",
+   "hi": "अक्षर +1 और संख्या +2,+4,+6,+8 से TY36 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 10,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "What will come in the place of the question mark ‘(?)’ in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged? 15 × 5 ÷ 7 − 8 + 9 = ?",
+   "hi": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न चिह्न ‘(?)’ के स्थान पर क्या आएगा? 15 × 5 ÷ 7 − 8 + 9 =?"
+  },
+  "options": {
+   "en": [
+    "17",
+    "20",
+    "18",
+    "19"
+   ],
+   "hi": [
+    "17",
+    "20",
+    "18",
+    "19"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "After interchange: 15÷5×7+8−9=21−1=20.",
+   "hi": "चिह्न बदलने पर 15÷5×7+8−9=20 होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following terms will replace the question mark (?) in the given series to make it logically complete? LQ13 MR20 NS27 OT34 ?",
+   "hi": "निम्नलिखित में से कौन-सा पद दी गई श्रृंृंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न-चिह्न (?) को प्रतिस्थापित करेगा? LQ13 MR20 NS27 OT34?"
+  },
+  "options": {
+   "en": [
+    "PV41",
+    "PV42",
+    "PU42",
+    "PU41"
+   ],
+   "hi": [
+    "PV41",
+    "PV42",
+    "PU42",
+    "PU41"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Letter Series",
+   "keyConcept": "Letter Series",
+   "en": "Letters +1 each and number +7, giving PU41.",
+   "hi": "अक्षर +1 और संख्या +7 से PU41 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 98,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In the following triad, each group of letters is related to the subsequent one following a certain logic. Select from the given options, the one that follows the same logic. LIVE - IVLE - EVIL REST - ESRT - TSER",
+   "hi": "निम्नलिखित त्रिक में, अक्षरों का प्रत्येक समूह एक निश्चित तर्क का पालन करते हुए अगले अक्षर समूह से संबंधित है। दिए गए विकल्पोंों में से उस विकल्प का चयन कीजिए जो उसी तर्क का पालन करता है। LIVE - IVLE - EVIL REST - ESRT - TSER"
+  },
+  "options": {
+   "en": [
+    "WIND - INWD - INDW",
+    "WEST - WSET - TSEW",
+    "MUTE - UTME - ETUM",
+    "YORK - OYRK - KORY"
+   ],
+   "hi": [
+    "WIND - INWD - INDW",
+    "WEST - WSET - TSEW",
+    "MUTE - UTME - ETUM",
+    "YORK - OYRK - KORY"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "Same letter rearrangement logic gives MUTE-UTME-ETUM.",
+   "hi": "समान अक्षर क्रम तर्क से MUTE-UTME-ETUM मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 2,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? 15 D 12 A 6 C 3 B 7 = ?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 15 D 12 A 6 C 3 B 7 =?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "31",
+    "32",
+    "33"
+   ],
+   "hi": [
+    "34",
+    "31",
+    "32",
+    "33"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "15−12÷6+3×7 = 15−2+21 = 34.",
+   "hi": "15−12÷6+3×7 = 34 होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 7,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the given options can replace the question mark (?) in the following series to make it logically complete? FHI 21 IKL 18 LNO 15 OQR 12 ?",
+   "hi": "निम्नलिखित श्रृंृंखला को तार्किक रूप से पूर्ण बनाने के लिए दिए गए विकल्पोंों में से कौन-सा विकल्प प्रश्न- चिह्न (?) को प्रतिस्थापित कर सकता है? FHI 21 IKL 18 LNO 15 OQR 12?"
+  },
+  "options": {
+   "en": [
+    "RTU 9",
+    "RTV 10",
+    "RST 9",
+    "RTU 10"
+   ],
+   "hi": [
+    "RTU 9",
+    "RTV 10",
+    "RST 9",
+    "RTU 10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Letter Series",
+   "keyConcept": "Letter Series",
+   "en": "Letters advance +3 and number decreases by 3, giving RTU 9.",
+   "hi": "अक्षर +3 और संख्या −3 से RTU 9 मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 25,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In the following triad, each group of letters is related to the subsequent one following a certain logic. Select from the given options, the one that follows the same logic. SALT - LSAT - TLAS MAID - IMAD - DIAM",
+   "hi": "निम्नलिखित त्रिक में, अक्षरों का प्रत्येक समूह एक निश्चित तर्क का पालन करते हुए अगले अक्षर समूह से संबंधित है। दिए गए विकल्पोंों में से उस विकल्प का चयन कीजिए जो उसी तर्क का पालन करता है। SALT - LSAT - TLAS MAID - IMAD - DIAM"
+  },
+  "options": {
+   "en": [
+    "BEAR - ABER - EARB",
+    "LIFT - LFIT - TFIL",
+    "KITE - TKIE - ETIK",
+    "MAIN - AMIN - NAIM"
+   ],
+   "hi": [
+    "BEAR - ABER - EARB",
+    "LIFT - LFIT - TFIL",
+    "KITE - TKIE - ETIK",
+    "MAIN - AMIN - NAIM"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "Same rearrangement logic gives KITE-TKIE-ETIK.",
+   "hi": "समान क्रम तर्क से KITE-TKIE-ETIK मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 33,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In a certain code language, ‘CARE’ is coded as ‘6975’ and ‘RISK’ is coded as ‘4386’. What is the code for ‘R’ in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CARE' को '6975' के रूप में कूटबद्ध किया जाता है और 'RISK' को '4386' के रूप में कूटबद्ध किया जाता है। उसी भाषा में 'R' के लिए कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "7",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "6",
+    "7",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding-Decoding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Common letter R has common code digit 6.",
+   "hi": "उभयनिष्ठ अक्षर R का कोड 6 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 17,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Refer to the following word series and answer the question that follows. CAB BIT YET AFT In each of the words, each vowel is changed to the second letter following it in the English alphabetical order and each consonant is changed to the letter immediately preceding it in the English alphabetical order. In how many letter-clusters thus formed will NO vowel appear?",
+   "hi": "निम्नलिखित शब्द श्रृंृंखला का संदर्भ लीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। CAB BIT YET AFT प्रत्येक शब्द में, प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके बाद आने वाले दूसरे अक्षर से बदल दिया जाता है और प्रत्येक व्यंंजन को अंग्रेजी वर्णमाला क्रम में उसके ठीक पहले आने वाले अक्षर से बदल दिया जाता है। इस प्रकार निर्मित होने वाले कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "चार",
+    "तीन",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "After letter changes, one word has no vowel (official key).",
+   "hi": "अक्षर परिवर्तन के बाद एक शब्द में स्वर नहीं रहता।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following terms will replace the question mark (?) in the given series to make it logically complete? IO19 KQ30 MS41 OU52 ?",
+   "hi": "निम्नलिखित में से कौन-सा पद दी गई शृंंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न-चिह्न (?) को प्रतिस्थापित करेगा? IO19 KQ30 MS41 OU52?"
+  },
+  "options": {
+   "en": [
+    "QX64",
+    "QW63",
+    "QX63",
+    "QW64"
+   ],
+   "hi": [
+    "QX64",
+    "QW63",
+    "QX63",
+    "QW64"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Letter Series",
+   "keyConcept": "Letter Series",
+   "en": "Letters +2 and number +11, giving QW63.",
+   "hi": "अक्षर +2 और संख्या +11 से QW63 मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "EDSP is related to NMBY in a certain way based on the English alphabetical order. In the same way, ONCZ is related to XWLI. To which of the following options is PODA related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर EDSP किसी निश्चित तरीके से NMBY से संबंधित है। उसी प्रकार, ONCZ, XWLI से संबंधित है। समान तर्क का पालन करते हुए, PODA निम्नलिखित में से किस विकल्प से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "YXMK",
+    "YUIJ",
+    "YXMJ",
+    "YUTR"
+   ],
+   "hi": [
+    "YXMK",
+    "YUIJ",
+    "YXMJ",
+    "YUTR"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "Letter shifts pattern gives YXMJ for PODA.",
+   "hi": "अक्षर विस्थापन से PODA का कोड YXMJ है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 99,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? 45 C 30 A 10 D 7 B 2 = ?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 45 C 30 A 10 D 7 B 2 =?"
+  },
+  "options": {
+   "en": [
+    "32",
+    "31",
+    "33",
+    "34"
+   ],
+   "hi": [
+    "32",
+    "31",
+    "33",
+    "34"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "45+30÷10−7×2 = 48−14 = 34.",
+   "hi": "45+3−14 = 34 होता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

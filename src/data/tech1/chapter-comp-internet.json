@@ -1,0 +1,546 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 8,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Identify the correct order of steps to configure your web browser. I. Enable cookies in your web browser II. Enable scripts to disable or replace context menus (Mozilla Firefox only) III. Enable file download on IE 11 running on Windows 2012 IV. Enable JavaScript for your web browser",
+   "hi": "अपने वेब ब्राउज़र को कॉन्फ़िगर (configure) करने के लिए चरणों का सही क्रम पहचानें। I. अपने वेब ब्राउज़र में कुकीज़ (cookies) सक्षम (Enable) करें II. संदर्भ मेनू (context menus) को अक्षम या प्रतिस्थापित करने के लिए स्क्रि प्ट सक्षम करें (केवल मोज़ि ला फ़ायरफ़ॉक्स) III.विुंुंडोज 2012 पर चल रहे IE 11 पर फ़ाइल डाउनलोड सक्षम करें IV. अपने वेब ब्राउज़र के लिए जावास्क्रि प्ट (JavaScript) सक्षम करें"
+  },
+  "options": {
+   "en": [
+    "IV, III, II, I '",
+    "III, II, IV, I",
+    "IV, I, III, II",
+    "I, II, III, IV"
+   ],
+   "hi": [
+    "IV, III, II, I '",
+    "III, II, IV, I",
+    "IV, I, III, II",
+    "I, II, III, IV"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Correct sequence is IV, I, III, II as per browser configuration steps.",
+   "hi": "ब्राउज़र कॉन्फ़िगरेशन का सही क्रम IV, I, III, II है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 26,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'Subject line' in an email?",
+   "hi": "ईमेल में 'सब्जेक्ट लाइन' का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To include attachments with the email",
+    "To provide a detailed explanation of the email content",
+    "To give a brief summary of the email's topic",
+    "To list the recipients of the email"
+   ],
+   "hi": [
+    "ईमेल के साथ अटैचमेंट शामिल करना",
+    "ईमेल के कंटेंट का विस्तृृत विवरण प्रदान करना",
+    "ईमेल के विषय का संक्षिप्त सारांश देना",
+    "ईमेल के प्राप्तकर्ताओं की सूची देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "Subject line gives a brief summary of the email topic.",
+   "hi": "Subject line ईमेल के विषय का संक्षिप्त सार देती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 32,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If you need to attach a large file that exceeds the email provider's limit, what is a common solution?",
+   "hi": "यदि आपको कोई बड़ी फ़ाइल अटैच करनी है जो ईमेल प्रदाता की सीमा (email provider's limit) से अधिक है, तो इसका सामान्य समाधान क्या है?"
+  },
+  "options": {
+   "en": [
+    "Reduce the file's resolution.",
+    "Break the file into smaller parts and send multiple emails.",
+    "Use a cloud storage service and share the link.",
+    "Compress the file into a .zip format."
+   ],
+   "hi": [
+    "फ़ाइल का रिज़ॉल्यूशन कम करें।",
+    "फ़ाइल को छोटे भागों में विभाजित करें और कई ईमेल भेजें।",
+    "क्लाउड स्टोरेज सर्विस का उपयोग करें और लिंक शेयर करें।",
+    "फ़ाइल को .zip फ़ॉर्मेट में कंप्रेस करें।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "Use cloud storage and share the download link for a large file.",
+   "hi": "बड़ी फाइल के लिए cloud storage का link साझा करना सही समाधान है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 57,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The Mozilla Firefox/Google Chrome/Microsoft Edge requires support for the __________ protocol.",
+   "hi": "मोज़ि ला फायरफॉक्स/गूगल क्रोम/माइक्रोसॉफ्ट एज (Mozilla Firefox/Google Chrome/Microsoft Edge) को __________ प्रोटोकॉल के लिए सपोर्ट की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "HTTP 2.1",
+    "HTTP 3.1",
+    "HTTP 1.1",
+    "HTTP 1.2"
+   ],
+   "hi": [
+    "HTTP 2.1",
+    "HTTP 3.1",
+    "HTTP 1.1",
+    "HTTP 1.2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Browsers require HTTP/1.1 protocol support.",
+   "hi": "ब्राउज़रों को HTTP/1.1 प्रोटोकॉल समर्थन चाहिए।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 11,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet Applications | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following represents the applications used primarily for messaging and communication?",
+   "hi": "communication) के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Gmail and Firefox",
+    "WhatsApp and Telegram",
+    "Safari and MS Word",
+    "Telegram and Safari"
+   ],
+   "hi": [
+    "जीमेल और फायरफॉक्स (Gmail and Firefox)",
+    "व्हाट्सएप और टेलीग्राम (WhatsApp and Telegram)",
+    "सफारी और एमएस वर्ड (Safari and MS Word)",
+    "टेलीग्राम और सफारी (Telegram and Safari)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Internet Applications",
+   "keyConcept": "Internet Applications",
+   "en": "WhatsApp and Telegram are messaging/communication applications.",
+   "hi": "WhatsApp और Telegram संदेश/संचार ऐप हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 59,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following is the standard method to print a web page using most modern web browsers?",
+   "hi": "निम्नलिखित में से कौन-सी विधि, अधिकांश आधुनिक वेब ब्राउजरों का उपयोग करके वेब पेज प्रिंट करने की मानक विधि है?"
+  },
+  "options": {
+   "en": [
+    "Pressing Ctrl + P (Windows) or Cmd + P (Mac)",
+    "Right-clicking and selecting 'Save As'",
+    "Pressing F12",
+    "Pressing Ctrl + S (Windows) or Cmd + S (Mac)"
+   ],
+   "hi": [
+    "Ctrl + P (विंडोज) या Cmd + P (मैक) दबाना",
+    "राइट-क्लिक करके 'Save As' सेलेक्ट करना",
+    "F12 दबाना",
+    "Ctrl + S (विंडोज) या Cmd + S (मैक) दबाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Ctrl+P (Cmd+P on Mac) prints a web page.",
+   "hi": "Ctrl+P से वेब पेज प्रिंट होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 75,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "When printing a web page, what is the 'Margins' setting control?",
+   "hi": "वेब पेज प्रिंट करते समय, 'मार्जिन' (Margins) सेटिंग कंट्रोल क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "The space between the content and the edges of the printed page",
+    "The number of pages the content will span",
+    "The color scheme of the web page",
+    "The font size of the content"
+   ],
+   "hi": [
+    "विषयसामग्री (कंटेंट) और प्रिंटेड पेज की किनारी (edge) के बीच का स्थान (The space between the content and the edges of the printed page)",
+    "कंटेंट जितने पेजों तक विस्तृत होगा, उनकी संख्या (The number of pages the content will span)",
+    "वेब पेज की कलर स्कीम (The color scheme of the web page)",
+    "कंटेंट का फॉन्ट आकार (The font size of the content)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Margins control space between content and page edges.",
+   "hi": "Margins कंटेंट और पेज किनारों के बीच स्थान नियंत्रित करता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 89,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following statements is FALSE with respect to Style Set in Outlook for writing an email?",
+   "hi": "आउटलुक में ईमेल लिखने के लिए स्टाइल सेट (Style Set) के संबंध में कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "You can change the colors or fonts that are used in a Style Set by clicking Change Styles in the Styles group, and then clicking Colors or Fonts.",
+    "If you changed the styles in a message and the styles are not updating the way you expected, click the Styles Dialog Box Launcher, and then click the Style Inspector button (located at the bottom of the pane) to find out whether text was manually formatted instead of formatted by using styles.",
+    "You can see how a Quick Style set will look in a message by pointing to a Style Set without clicking it.",
+    "After you select a Style, you can see a list of the style sets available within the styles. In the Styles group, click the Styles Dialog Box Launcher ."
+   ],
+   "hi": [
+    "Styles group में Change Styles पर क्लिक करके, और फिर Colors or Fonts पर क्लिक करके स्टाइल सेट में प्रयुक्त रंग या फॉन्ट बदला जा सकता है।",
+    "यदि किसी संदेश में स्टाइल चेंज किया है और स्टाइल अपेक्षा अनुसार अपडेट नहीं हो रही हैं, तो Styles Dialog Box Launcher पर क्लिक करें, और फिर Style Inspector बटन (पैन के सबसे नीचे स्थित) पर क्लिक करके पता करें कि क्या टेक्स्ट, स्टाइल का उपयोग करके फॉर्मेट करने के बजाय मैन्युअल रूप से फॉर्मेट किया गया था।",
+    "स्टाइल सेट (Style Set) पर क्लिक किए बिना उस पर इंगित करके यह देखा जा सकता है कि क्वि क स्टाइल (Quick Style) सेट संदेश में कैसा दिखेगा।",
+    "स्टाइल सेलेक्ट करने के बाद, स्टाइल के भीतर उपलब्ध स्टाइल सेट की सूची देख सकते हैं। Styles group में, Styles Dialog Box Launcher पर क्लिक करें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "The statement about seeing style sets list after selecting a Style is false in Outlook Style Set.",
+   "hi": "Outlook Style Set संबंधी वह कथन गलत है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 54,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet Applications | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following platforms is primarily used for professional networking?",
+   "hi": "निम्नलिखित में से कौन-सा प्लेटफॉर्म मुख्य रूप से प्रोफेशनल नेटवर्किंग के लिए प्रयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Facebook",
+    "Twitter",
+    "Instagram",
+    "LinkedIn"
+   ],
+   "hi": [
+    "फेसबुक",
+    "ट्विटर",
+    "इंस्टाग्राम",
+    "लिंक्डइन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Internet Applications",
+   "keyConcept": "Internet Applications",
+   "en": "LinkedIn is primarily for professional networking.",
+   "hi": "LinkedIn प्रोफेशनल नेटवर्किंग प्लेटफॉर्म है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 78,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Rearrange the following search engines according to the popularity of people using it. I. Yahoo II. Google III. Bing IV. Yandex",
+   "hi": "निम्नलिखित सर्च इंजनों को इन्हें उपयोग करने वाले लोगों में लोकप्रियता के अनुसार पुनर्व्यवस्थित कीजिए। I. याहू (Yahoo) II. गूगल (Google) III. बिंग (Bing) IV. येंडेक्स (Yandex)"
+  },
+  "options": {
+   "en": [
+    "I, II, III, IV",
+    "II, I, IV, III",
+    "II, III, I, IV .",
+    "IV, III, II, I"
+   ],
+   "hi": [
+    "I, II, III, IV",
+    "II, I, IV, III",
+    "II, III, I, IV .",
+    "IV, III, II, I"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Popularity order: Google, Bing, Yahoo, Yandex.",
+   "hi": "लोकप्रियता क्रम Google, Bing, Yahoo, Yandex है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 82,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet Applications | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following behaviours aligns with netiquette guidelines?",
+   "hi": "निम्नलिखित में से कौन- सा व्यवहार नेटिकेट (netiquette) दिशानिर्देशों के साथ संरेखित है?"
+  },
+  "options": {
+   "en": [
+    "Ignoring others' opinions in online discussions",
+    "Sending respectful and constructive emails",
+    "Sharing properly cited information",
+    "Responding promptly to messages"
+   ],
+   "hi": [
+    "ऑनलाइन डिस्कशन में दूसरों की राय को नजर अंदाज करना",
+    "सम्मानजनक और रचनात्मक ईमेल भेजना",
+    "उचित रूप से उद्धृत (cited) जानकारी का साझा करना",
+    "संदेशों का तुरंत जवाब देना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Internet Applications",
+   "keyConcept": "Internet Applications",
+   "en": "Responding promptly aligns with netiquette (official key).",
+   "hi": "संदेशों का तुरंत जवाब netiquette के अनुरूप है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 94,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which HTTP method is typically used to download a web page?",
+   "hi": "किसी वेब पेज को डाउनलोड करने के लिए विशिष्ट रूप से किस HTTP विधि का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "POST",
+    "DELETE",
+    "PUT",
+    "GET"
+   ],
+   "hi": [
+    "पोस्ट (POST)",
+    "डिलीट (DELETE)",
+    "पुट (PUT)",
+    "गेट (GET)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "GET method downloads/retrieves a web page.",
+   "hi": "GET विधि वेब पेज प्राप्त करती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 10,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "By default, if you're in a business environment, everyone within your organisation can edit the linked file. To change these permissions, click on the arrow at the right of the attachment name to display a drop-down menu with a variety of permission options. Which of the following is NOT a permission option?",
+   "hi": "डिफ़ॉल्ट रूप से, यदि आप व्यावसायिक परिवेश में हैं, तो आपके संगठन में प्रत्येक व्यक्ति लिंक की गई फाइल को एडिट (edit) कर सकता है। इन अनुमतियों को बदलने के लिए, अनुलग्नक (attachment) नाम के दायीं ओर स्थित तीर (arrow) पर क्लिक करें, जिससे विभिन्न अनुमति विकल्पोंों वाला ड्रॉप-डाउन मेनू प्रदर्शित होगा। निम्नलिखित में से कौन-सा विकल्प, एक अनुमति विकल्प नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Can ReView",
+    "Can Delete",
+    "Can View",
+    "Can Edit"
+   ],
+   "hi": [
+    "कैन रिव्यू (Can ReView)",
+    "कैन डिलीट (Can Delete)",
+    "कैन व्यू (Can View)",
+    "कैन एडिट (Can Edit)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "'Can ReView' is not a sharing permission option (official key).",
+   "hi": "'Can ReView' अनुमति विकल्प नहीं है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 31,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet Applications | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Match the following social networking sites from Group A to the allowed characters in Group B. Group A Group B I. Facebook A. Allowed up to 255 characters in the 'About' or bio field II. Instagram B. Allowed up to 150 characters in your bio field. III. Linkedin C. Allowed up to 3,000 characters in your bio field. IV. Twitter D. It has a 160-character limit for the bio field.",
+   "hi": "ग्रुप A की निम्नलिखित सोशल नेटवर्किंग साइटों का ग्रुप B में अनुमत वर्णों से मिलान कीजिए। ग्रुप A ग्रुप B I. फेसबुक A. इसमें 'About' या बायो फील्ड में 255 वर्णों तक की अनुमति है। II. इंस्टाग्राम B. इसमें बायो फील्ड में 150 वर्णों तक की अनुमति है। III. लिंक्डइन C. इसमें बायो फील्ड में 3,000 वर्णों तक की अनुमति है। IV. ट्विटर D. इसमें बायो फील्ड के लिए 160 वर्णों की सीमा है।"
+  },
+  "options": {
+   "en": [
+    "I-C, II-D, III-A, IV-B",
+    "I-B, II-A, III-D, IV-C",
+    "I-A, II-B, III-C, IV-D",
+    "I-D, II-C, III-B, IV-A"
+   ],
+   "hi": [
+    "I-C, II-D, III-A, IV-B",
+    "I-B, II-A, III-D, IV-C",
+    "I-A, II-B, III-C, IV-D",
+    "I-D, II-C, III-B, IV-A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet Applications",
+   "keyConcept": "Internet Applications",
+   "en": "Facebook-255, Instagram-150, LinkedIn-3000 characters match I-A, II-B, III-C, IV-D.",
+   "hi": "सही मिलान I-A, II-B, III-C, IV-D है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 52,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Write the correct order of steps to print a webpage from your android phone. 1. On your Android device, open the Chrome app 2. Tap Print 3. At the top right, tap More Share. 4. Open the page, image, or file you want to print. 5. Select Print . 6. To change any print settings, tap the Down arrow 7. At the top, select a printer.",
+   "hi": "एंड्रॉयड फोन से वेबपेज प्रिंट करने के लिए स्टेप्स (steps) का सही क्रम लिखिए। 1. एंड्रॉइड डिवाइस पर क्रोम ऐप खोलें 2. Print पर टैप करें 3. ऊपर दायीं ओर, More Share पर टैप करें 4. वह पेज, इमेज या फाइल खोलें जिसे प्रिंट करना है 5. Print सेलेक्ट करें 6. किसी प्रिंट सेटिंग को बदलने के लिए, Down ऐरो पर टैप करें 7. सबसे ऊपर, प्रिंटर सेलेक्ट करें"
+  },
+  "options": {
+   "en": [
+    "1, 2, 3, 4, 5, 6, 7",
+    "2, 4, 6, 1, 3, 5, 7",
+    "1, 4, 3, 5, 7, 6, 2",
+    "7, 6, 5, 4, 3, 2, 1"
+   ],
+   "hi": [
+    "1, 2, 3, 4, 5, 6, 7",
+    "2, 4, 6, 1, 3, 5, 7",
+    "1, 4, 3, 5, 7, 6, 2",
+    "7, 6, 5, 4, 3, 2, 1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Correct Android print order is 1,4,3,5,7,6,2.",
+   "hi": "सही क्रम 1,4,3,5,7,6,2 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 91,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is the most widely used search engine globally?",
+   "hi": "निम्नलिखित में से कौन-सा, वैश्विक स्तर पर सबसे अधिक उपयोग किया जाने वाला सर्च इंजन है?"
+  },
+  "options": {
+   "en": [
+    "DuckDuckGo",
+    "Yahoo",
+    "Google",
+    "Bing"
+   ],
+   "hi": [
+    "डकडकगो",
+    "याहू",
+    "गूगल",
+    "बिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Google is most widely used search engine globally.",
+   "hi": "Google सबसे अधिक उपयोग होने वाला सर्च इंजन है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

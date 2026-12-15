@@ -1,0 +1,512 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The value of √144 + √0.04 − √9 =",
+   "hi": "निम्नलिखित का मान क्या है? √144 + √0.04 − √9 ="
+  },
+  "options": {
+   "en": [
+    "6.96",
+    "11.42",
+    "9.2",
+    "8.82"
+   ],
+   "hi": [
+    "6.96",
+    "11.42",
+    "9.2",
+    "8.82"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "√144+√0.04−√9 = 12+0.2−3 = 9.2.",
+   "hi": "√144+√0.04−√9 = 12+0.2−3 = 9.2 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The HCF and the LCM of two numbers are 12 and 300, respectively. If one of the numbers is 4/9 times of the other, what is the smaller number?",
+   "hi": "दो संख्याओं का HCF और LCM क्रमशः 12 और 300 हैं। यदि एक संख्या दूसरी संख्या की 4/9 गुनी हो, तो छोटी संख्या कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "88",
+    "49",
+    "40",
+    "69"
+   ],
+   "hi": [
+    "88",
+    "49",
+    "40",
+    "69"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Let numbers be 4x and 9x; product = HCF×LCM = 3600 gives x=10, smaller number = 40.",
+   "hi": "संख्याएँ 4:9 अनुपात में हैं और गुणनफल=HCF×LCM=3600 से छोटी संख्या 40 मिलती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Statistics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The mean and the standard deviation of 25 observations were given as 42 and 5, respectively. Later it was found that one of the observations was incorrectly entered as 10, when its correct value was 210. What would have been the correct standard deviation?",
+   "hi": "25 प्रेक्षणों का माध्य और मानक विचलन क्रमशः 42 और 5 दिया गया। बाद में यह पाया गया कि एक प्रेक्षण को 10 के रूप में गलत तरीके से दर्ज किया गया था, जबकि इसका सही मान 210 था। सही मानक विचलन क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "√1049",
+    "√1050",
+    "√1048",
+    "√1047"
+   ],
+   "hi": [
+    "√1049",
+    "√1050",
+    "√1048",
+    "√1047"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Statistics",
+   "keyConcept": "Statistics",
+   "en": "Corrected variance = 1049, so standard deviation = √1049.",
+   "hi": "संशोधित प्रसरण 1049 है, इसलिए मानक विचलन √1049 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Evaluate: 1/((5/6) + (2/4)) ÷ 4/29",
+   "hi": "निम्नलिखित का मान निकालिए: 1/((5/6) + (2/4)) ÷ 4/29"
+  },
+  "options": {
+   "en": [
+    "5 5/16",
+    "5 7/16",
+    "5 1/2",
+    "5 9/16"
+   ],
+   "hi": [
+    "5 5/16",
+    "5 7/16",
+    "5 1/2",
+    "5 9/16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1/(5/6+2/4)=3/4; (3/4)÷(4/29)=87/16=5 7/16.",
+   "hi": "1/(5/6+2/4)=3/4; (3/4)÷(4/29)=5 7/16 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Statistics | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The mode and median of a data is 87.5 and 86, respectively. What is the mean of the data? (Use empirical formula.)",
+   "hi": "किसी आंकड़े का बहुलक और माध्यि का क्रमशः 87.5 और 86 है। आंकड़े का माध्य कितना होगा? (मूलानुपाती सूत्र का उपयोग कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "85.2",
+    "85.4",
+    "84.2",
+    "87.1"
+   ],
+   "hi": [
+    "85.2",
+    "85.4",
+    "84.2",
+    "87.1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Statistics",
+   "keyConcept": "Statistics",
+   "en": "Empirical formula Mode=3Median−2Mean gives Mean≈85.2.",
+   "hi": "मूलानुपाती सूत्र से माध्य ≈85.2 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The value of 1³ − 8² + (36/4)² − 0 + 2 × 5 = ______",
+   "hi": "1³ − 8² + (36/4)² − 0 + 2 × 5 = ______ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "27",
+    "37",
+    "38"
+   ],
+   "hi": [
+    "28",
+    "27",
+    "37",
+    "38"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1−64+81−0+10 = 28.",
+   "hi": "1−64+81+10 = 28 होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Evaluate: 1/((2/3) + (3/5)) ÷ 8/39",
+   "hi": "निम्नलिखित का मान निकालिए: 1/((2/3) + (3/5)) ÷ 8/39"
+  },
+  "options": {
+   "en": [
+    "3 16/19",
+    "3 17/23",
+    "3 28/33",
+    "3 65/76"
+   ],
+   "hi": [
+    "3 16/19",
+    "3 17/23",
+    "3 28/33",
+    "3 65/76"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1/(2/3+3/5)=15/19; (15/19)÷(8/39)=3 28/33.",
+   "hi": "मान 3 28/33 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The value of 3³ − 5² + (26/13)² − 8 + 0 × 9 = ______",
+   "hi": "3³ − 5² + (26/13)² − 8 + 0 × 9 = ______ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "-3",
+    "-5",
+    "-4",
+    "-2"
+   ],
+   "hi": [
+    "-3",
+    "-5",
+    "-4",
+    "-2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "27−25+4−8+0 = −2.",
+   "hi": "27−25+4−8 = −2 होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Evaluate: 1/((5/6) + (7/9)) ÷ 5/23",
+   "hi": "निम्नलिखित का मान निकालिए: 1/((5/6) + (7/9)) ÷ 5/23"
+  },
+  "options": {
+   "en": [
+    "2 59/69",
+    "4 1/27",
+    "2 5/6",
+    "2 53/61"
+   ],
+   "hi": [
+    "2 59/69",
+    "4 1/27",
+    "2 5/6",
+    "2 53/61"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1/(5/6+7/9)=18/29; (18/29)÷(5/23)=2 59/69.",
+   "hi": "मान 2 59/69 मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Evaluate: 38 - 9 ÷ 6 × 6",
+   "hi": "मूल्यांंकन कीजिए: 38 - 9 ÷ 6 × 6"
+  },
+  "options": {
+   "en": [
+    "29",
+    "28",
+    "32",
+    "27"
+   ],
+   "hi": [
+    "29",
+    "28",
+    "32",
+    "27"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "38−9÷6×6 = 38−9 = 29.",
+   "hi": "38−9 = 29 होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Statistics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The mode and median of a data is 19.5 and 85, respectively. What is the mean of the data? (Use empirical formula.)",
+   "hi": "किसी आंकड़े का बहुलक और माध्यि का क्रमशः 19.5 और 85 है। आंकड़े का माध्य कितना होगा? (मूलानुपाती सूत्र का उपयोग कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "119.1",
+    "118",
+    "117.8",
+    "118.6"
+   ],
+   "hi": [
+    "119.1",
+    "118",
+    "117.8",
+    "118.6"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Statistics",
+   "keyConcept": "Statistics",
+   "en": "Mean=(3×85−19.5)/2=117.8 approx.",
+   "hi": "माध्य ≈117.8 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Evaluate: 1/((3/4) + (4/6)) ÷ 2/15",
+   "hi": "निम्नलिखित का मान निकालिए: 1/((3/4) + (4/6)) ÷ 2/15"
+  },
+  "options": {
+   "en": [
+    "5 5/17",
+    "5 4/17",
+    "5 2/17",
+    "5 6/17"
+   ],
+   "hi": [
+    "5 5/17",
+    "5 4/17",
+    "5 2/17",
+    "5 6/17"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1/(3/4+4/6)=12/17; (12/17)÷(2/15)=5 5/17.",
+   "hi": "मान 5 5/17 मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Statistics | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The mode and median of a data is 26.7 and 71, respectively. What is the mean of the data? (Use empirical formula.)",
+   "hi": "किसी आंकड़े का बहुलक और माध्यि का क्रमशः 26.7 और 71 है। आंकड़े का माध्य कितना होगा? (मूलानुपाती सूत्र का उपयोग कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "95.1",
+    "93.2",
+    "94.6",
+    "94.3"
+   ],
+   "hi": [
+    "95.1",
+    "93.2",
+    "94.6",
+    "94.3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Statistics",
+   "keyConcept": "Statistics",
+   "en": "Mean=(3×71−26.7)/2=93.2 approx.",
+   "hi": "माध्य ≈93.2 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The smallest natural number which is divisible by 24, 6, 36 and 13 is:",
+   "hi": "वह सबसे छोटी प्राकृतिक संख्या ज्ञात करें जो 24, 6, 36 और 13 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "1011",
+    "943",
+    "936",
+    "1008"
+   ],
+   "hi": [
+    "1011",
+    "943",
+    "936",
+    "1008"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "LCM of 24,6,36,13 = 936.",
+   "hi": "LCM = 936 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The value of √144 + √0.0324 − √6.76 =",
+   "hi": "निम्नलिखित का मान क्या है? √144 + √0.0324 − √6.76 ="
+  },
+  "options": {
+   "en": [
+    "8.53",
+    "9.58",
+    "14.76",
+    "2.7"
+   ],
+   "hi": [
+    "8.53",
+    "9.58",
+    "14.76",
+    "2.7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "√144+√0.0324−√6.76 = 12+0.18−2.6 = 9.58.",
+   "hi": "मान 9.58 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

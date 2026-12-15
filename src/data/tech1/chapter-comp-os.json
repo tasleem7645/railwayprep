@@ -1,0 +1,716 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 2,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Tamper Protection is a feature that prevents unauthorised apps from changing your security settings. Which of the following Operating Systems supports the same?",
+   "hi": "टैम्पर प्रोटेक्शन (Tamper Protection) एक ऐसा फीचर है जो अनधिकृत ऐप्स को आपकी सुरक्षा सेटिंग बदलने से रोकता है। निम्नलिखित में से कौन-सा ऑपरेटिंग सिस्टम इसे सपोर्ट करता है?"
+  },
+  "options": {
+   "en": [
+    "Windows 10",
+    "Windows XP",
+    "Linux",
+    "Windows Vista"
+   ],
+   "hi": [
+    "विंडोज 10 (Windows 10)",
+    "विंडोज एक्सपी (Windows XP)",
+    "लिनक्स (Linux)",
+    "विंडोज विस्टा (Windows Vista)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Tamper Protection is a Windows Security feature of Windows 10 (and later).",
+   "hi": "Tamper Protection Windows 10 की Windows Security सुविधा है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 14,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'grep' command in the Linux operating system?",
+   "hi": "लिनक्स ऑपरेटिंग सिस्टम (Linux operating system) में 'grep' कमांड का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "To rename files",
+    "To display the calendar",
+    "To display system processes",
+    "To search for a specific pattern in a file"
+   ],
+   "hi": [
+    "फाइलों का नाम बदलना",
+    "कैलेंडर डिस्प्ले करना",
+    "सिस्टम प्रोसेस डिस्प्ले करना",
+    "किसी फाइल में विशिष्ट पैटर्न की खोज करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "grep searches for a pattern in files in Linux.",
+   "hi": "Linux में grep फाइल में पैटर्न खोजता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 28,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Fundamentals | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does the clock speed of a CPU measure?",
+   "hi": "सीपीयू (CPU) की क्लॉक स्पीड (clock speed) क्या मापती है?"
+  },
+  "options": {
+   "en": [
+    "The temperature of the CPU",
+    "The amount of cache memory",
+    "The number of instructions executed per second",
+    "The amount of data processed per second"
+   ],
+   "hi": [
+    "सीपीयू का तापमान (The temperature of the CPU)",
+    "कैश मेमोरी की मात्रा (The amount of cache memory)",
+    "प्रति सेकंड निष्पादित निर्देशों की संख्या (The number of instructions executed per second)",
+    "प्रति सेकंड संसाधित डेटा की मात्रा (The amount of data processed per second)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Fundamentals",
+   "keyConcept": "Computer Fundamentals",
+   "en": "Clock speed measures instructions executed per second.",
+   "hi": "Clock speed प्रति सेकंड निष्पादित निर्देशों की संख्या मापती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 54,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Number System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Convert binary number 1101.1101 into decimal equivalent.",
+   "hi": "बाइनरी संख्या 1101.1101 को दशमलव समतुल्य में परिवर्तित करें।"
+  },
+  "options": {
+   "en": [
+    "12.8125",
+    "13.8125",
+    "12.625",
+    "13.625"
+   ],
+   "hi": [
+    "12.8125",
+    "13.8125",
+    "12.625",
+    "13.625"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "1101.1101₂ = 13 + 0.8125 = 13.8125.",
+   "hi": "1101.1101₂ = 13.8125 होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 60,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "How do you view hidden files and folders in File Explorer in the Windows OS?",
+   "hi": "विंडोज ऑपरेटिंग सिस्टम में फाइल एक्सप्लोरर (File Explorer) में, छिपी हुई फाइलों और फोल्डरों को किस प्रकार देखा जाता हैं?"
+  },
+  "options": {
+   "en": [
+    "Go to 'View' -> Select 'Show hidden items'",
+    "Right-click -> Select 'View hidden files'",
+    "Go to 'Settings' -> Select 'Hidden files'",
+    "Go to 'Edit' -> Select 'Show hidden items'"
+   ],
+   "hi": [
+    "'View' पर जाएँ -> 'Show hidden items' सेलेक्ट करें",
+    "राइट-क्लिक करें -> 'View hidden files' सेलेक्ट करें",
+    "'Settings' पर जाएँ -> 'Hidden files' सेलेक्ट करें",
+    "'Edit' पर जाएँ -> 'Show hidden items' सेलेक्ट करें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "View tab → Show → Hidden items displays hidden files/folders.",
+   "hi": "View टैब से 'Show hidden items' चुनने पर छिपी फाइलें दिखती हैं।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 100,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'Sleep' option in the Windows OS?",
+   "hi": "विंडोज ऑपरेटिंग सिस्टम में 'Sleep' विकल्प का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "To shut down the system",
+    "To restart the system",
+    "To save all open documents and programs while reducing power consumption",
+    "To delete temporary files"
+   ],
+   "hi": [
+    "सिस्टम को बंद करना",
+    "सिस्टम को रिस्टार्ट करना",
+    "बिजली की खपत कम करते हुए सभी खुले डॉक्यूमेंट और प्रोग्रामों को सेव करना",
+    "अस्थायी फाइलों को डिलीट करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Sleep saves session in RAM while reducing power consumption.",
+   "hi": "Sleep सत्र को RAM में रखकर बिजली खपत कम करता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 4,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Memory | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The full form of DDR SDRAM is ______________.",
+   "hi": "DDR SDRAM का फुल फॉर्म ______________ है।"
+  },
+  "options": {
+   "en": [
+    "Double Data Rate Systematic Dynamic Random Access Memory",
+    "Dynamic Data Rate Systematic Dynamic Random Access Memory",
+    "Double Data Rate Synchronous Dynamic Random Access Memory",
+    "Data Dynamic Rate Synchronous Dynamic Random Access Memory"
+   ],
+   "hi": [
+    "डबल डेटा रेट सिस्टमैटिक डायनेमिक रैंडम एक्सेस मेमोरी (Double Data Rate Systematic Dynamic Random Access Memory)",
+    "डायनेमिक डेटा रेट सिस्टमैटिक डायनेमिक रैंडम एक्सेस मेमोरी (Dynamic Data Rate Systematic Dynamic Random Access Memory)",
+    "डबल डेटा रेट सिंक्रोनस डायनेमिक रैंडम एक्सेस मेमोरी (Double Data Rate Synchronous Dynamic Random Access Memory)",
+    "डेटा डायनेमिक रेट सिंक्रोनस डायनेमिक रैंडम एक्सेस मेमोरी (Data Dynamic Rate Synchronous Dynamic Random Access Memory)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Memory",
+   "keyConcept": "Computer Memory",
+   "en": "DDR SDRAM = Double Data Rate Synchronous Dynamic Random Access Memory.",
+   "hi": "DDR SDRAM का पूर्ण रूप Double Data Rate Synchronous Dynamic Random Access Memory है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 24,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Software | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following is NOT an example of application software?",
+   "hi": "निम्नलिखित में से कौन-सा एप्लीकेशन सॉफ्टवेयर का उदाहरण नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Windows Vista",
+    "Google Chrome",
+    "Adobe Photoshop",
+    "WhatsApp"
+   ],
+   "hi": [
+    "विंडोज विस्टा (Windows Vista)",
+    "गूगल क्रोम (Google Chrome)",
+    "एडोब फोटोशॉप (Adobe Photoshop)",
+    "व्हाट्सएप (WhatsApp)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Software",
+   "keyConcept": "Software",
+   "en": "Windows Vista is an operating system, not application software.",
+   "hi": "Windows Vista ऑपरेटिंग सिस्टम है, एप्लिकेशन सॉफ्टवेयर नहीं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 35,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which element is typically found at the bottom left of the desktop in the Windows OS?",
+   "hi": "विंडोज ऑपरेटिंग सिस्टम में डेस्कटॉप के नीचे बायीं ओर आमतौर पर कौन-सा घटक (element) पाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Notification Center",
+    "Start Menu",
+    "Recycle Bin",
+    "Quick Access Toolbar"
+   ],
+   "hi": [
+    "नोटिफिकेशन सेंटर (Notification Center)",
+    "स्टार्ट मेनू (Start Menu)",
+    "रीसायकल बिन (Recycle Bin)",
+    "क्वि क एक्सेस टूलबार (Quick Access Toolbar)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Start Menu is at bottom-left of Windows desktop/taskbar.",
+   "hi": "Windows में Start Menu नीचे बाईं ओर होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 42,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "What does the 'This PC' icon on a Windows desktop represent?",
+   "hi": "विंडोज डेस्कटॉप पर 'This PC' आइकन (icon) क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "An application launcher",
+    "A file that stores system updates",
+    "Access to drives, files and system properties",
+    "A shortcut to the Control Panel"
+   ],
+   "hi": [
+    "एक एप्लिकेशन लॉन्चर को",
+    "सिस्टम अपडेट को स्टोर करने वाली एक फाइल को",
+    "ड्राइव, फाइलों और सिस्टम प्रॉपर्टीज के एक्सेस को",
+    "कंट्रोल पैनल के शॉर्टकट को"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "'This PC' gives access to drives, files and system properties.",
+   "hi": "'This PC' ड्राइव, फाइलों और सिस्टम प्रॉपर्टीज़ का एक्सेस देता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 82,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "There are two types of links supported in the NTFS file system, ________________.",
+   "hi": "एनटीएफएस (NTFS) फाइल सिस्टम में दो प्रकार के लिंक, ________________सपोर्ट किए जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "soft links and direct linking",
+    "hard links and direct linking",
+    "hard links and junctions",
+    "soft links and junctions"
+   ],
+   "hi": [
+    "सॉफ्ट लिंक और डायरेक्ट लिंकिंग (soft links and direct linking)",
+    "हार्ड लिंक और डायरेक्ट लिंकिंग (hard links and direct linking)",
+    "हार्ड लिंक और जंक्शन (hard links and junctions)",
+    "सॉफ्ट लिंक और जंक्शन (soft links and junctions)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "NTFS supports hard links and junctions.",
+   "hi": "NTFS hard links और junctions समर्थित करता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 1,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Hardware | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following statements are true about GPU? i. The full form of GPU is Graphical User Interface. ii. GPUs are made for the acceleration and enhancement of computer graphics and processed images. iii. The GPU exists as an electronic circuit that can be found on graphics card. iv. The GPU exists as a special electronic circuit that can be used in PCs and game consoles.",
+   "hi": "जीपीयू (GPU) के संदर्भ में निम्नलिखित में से कौन-सा/कौन-से कथन सत्य है/हैं? i. जीपीयू (GPU) का पूरा नाम ग्राफिकल यूजर इंटरफ़ेस है। ii. जीपीयू, कंप्यूटर ग्राफिक्स और प्रोसेस किए गए इमेज (processed images) के त्वरण और संवर्द्धन के लिए बनाए जाते हैं। iii. जीपीयू एक इलेक्ट्रॉनिक परिपथ (electronic circuit) के रूप में उपस्थित होता है जो ग्राफिक्स कार्ड पर पाया जा सकता है। iv. जीपीयू एक विशेष इलेक्ट्रॉनिक परिपथ के रूप में उपस्थित होता है जिसका पीसी (PC) और गेम कंसोल (game consoles) में उपयोग किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Only i, ii, and iv",
+    "i, ii, iii and iv",
+    "Only ii and iii",
+    "Only i, ii, and iii"
+   ],
+   "hi": [
+    "केवल i, ii, और iv",
+    "i, ii, iii और iv",
+    "केवल ii और iii",
+    "केवल i, ii, और iii"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Hardware",
+   "keyConcept": "Computer Hardware",
+   "en": "GPU = Graphics Processing Unit; statements ii and iii are true.",
+   "hi": "GPU का अर्थ Graphics Processing Unit है; कथन ii और iii सत्य हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which part of the Linux OS controls a computer's boot up process?",
+   "hi": "लिनक्स ओएस (Linux OS) का कौन-सा भाग कंप्यूटर की बूट अप प्रोसेस (boot up process) को नियंत्रित करता है?"
+  },
+  "options": {
+   "en": [
+    "Kernel",
+    "Daemons",
+    "Init system",
+    "Bootloader"
+   ],
+   "hi": [
+    "कर्नेल (Kernel)",
+    "डीमन्स (Daemons)",
+    "इनिट सिस्टम (Init system)",
+    "बूटलोडर (Bootloader)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Bootloader controls Linux boot-up process.",
+   "hi": "Bootloader Linux बूट प्रक्रिया नियंत्रित करता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 22,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which power-saving mode is most suitable for short breaks when you want to resume work quickly?",
+   "hi": "जब आप शीघ्र ही काम को दोबारा शुरू करने वाले होते हैं, तो छोटे ब्रेक के लिए कौन-सा पावर-सेविंग मोड (power-saving mode) सबसे अधिक उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Restart",
+    "Hibernate",
+    "Shutdown",
+    "Sleep"
+   ],
+   "hi": [
+    "रीस्टार्ट (Restart)",
+    "हाइबरनेट (Hibernate)",
+    "शट डाउन (Shutdown)",
+    "स्लीप (Sleep)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Sleep mode is best for short breaks with quick resume.",
+   "hi": "छोटे ब्रेक के लिए Sleep मोड उपयुक्त है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 27,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following is the correct shortcut key to bring up the task manager directly using keyboard only?",
+   "hi": "निम्नलिखित में से कौन-सी, केवल कीबोर्ड का उपयोग करके सीधे टास्क मैनेजर खोलने के लिए सही शॉर्टकट कुंजी है?"
+  },
+  "options": {
+   "en": [
+    "Ctrl + Windows + Enter",
+    "Windows + R",
+    "Ctrl + Shift + Escape",
+    "Ctrl + Alt + Delete"
+   ],
+   "hi": [
+    "Ctrl + Windows + Enter",
+    "Windows + R",
+    "Ctrl + Shift + Escape",
+    "Ctrl + Alt + Delete"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Ctrl+Shift+Escape opens Task Manager directly.",
+   "hi": "Ctrl+Shift+Escape से Task Manager खुलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 83,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Hardware | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following is NOT an input device?",
+   "hi": "निम्नलिखित में से कौन-सा एक इनपुट डिवाइस नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Mouse",
+    "Speaker",
+    "Optical Character Reader (OCR)",
+    "Digitizer"
+   ],
+   "hi": [
+    "माउस",
+    "स्पीकर",
+    "ऑप्टिकल कैरेक्टर रीडर (OCR)",
+    "डिजिटाइज़र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Computer Hardware",
+   "keyConcept": "Computer Hardware",
+   "en": "Speaker is an output device, not input.",
+   "hi": "Speaker आउटपुट डिवाइस है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 18,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Software | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is NOT a type of system software?",
+   "hi": "निम्नलिखित में से कौन-सा, सिस्टम सॉफ्टवेयर का एक प्रकार नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Operating system",
+    "Microsoft Office",
+    "Utility software",
+    "Firmware software"
+   ],
+   "hi": [
+    "ऑपरेटिंग सिस्टम",
+    "माइक्रोसॉफ्ट ऑफिस",
+    "यूटिलिटी सॉफ्टवेयर",
+    "फर्मवेयर सॉफ्टवेयर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Software",
+   "keyConcept": "Software",
+   "en": "Microsoft Office is application software, not system software.",
+   "hi": "Microsoft Office एप्लिकेशन सॉफ्टवेयर है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 61,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The INF file processing functions provide setup and installation functionality that includes which of the following actions? 1. Opening and closing an INF file 2. Retrieving information about an INF file 3. Retrieving information about source files and target directories for copy operations 4. Performing the installation actions specified in an INF file section",
+   "hi": "आईएनएफ (INF) फाइल प्रोसेसिंग फंक्शन, सेटअप और इंस्टॉलेशन क्रि यात्मकता (installation functionality) प्रदान करता है जिसमें निम्नलिखित में से कौन-सी क्रि याएँ शामिल हैं? 1. INF फाइल खोलना और बंद करना 2. INF फाइल के बारे में सूचना प्राप्त करना 3. कॉपी ऑपरेशन के लिए सोर्स फाइलों और टारगेट डायरेक्ट्रीस के बारे में सूचना प्राप्त करना 4. INF फाइल सेक्शन में निर्दिष्ट इंस्टॉलेशन क्रि याएँ निष्पादित करना"
+  },
+  "options": {
+   "en": [
+    "1 and 2 only",
+    "1, 2, 3, and 4",
+    "1, 2 and 3 only",
+    "3 and 4 only"
+   ],
+   "hi": [
+    "केवल 1 और 2",
+    "1, 2, 3, और 4",
+    "केवल 1, 2 और 3",
+    "केवल 3 और 4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "INF functions include all four listed actions.",
+   "hi": "INF फंक्शन चारों क्रियाएँ शामिल करता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 73,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "________________ is the latest version of Windows Operating System.",
+   "hi": "________________, विंडोज ऑपरेटिंग सिस्टम का नवीनतम संस्करण है।"
+  },
+  "options": {
+   "en": [
+    "Windows 12",
+    "Windows Vista",
+    "Windows 10",
+    "Windows 11"
+   ],
+   "hi": [
+    "विंडोज 12",
+    "विंडोज विस्टा",
+    "विंडोज 10",
+    "विंडोज 11"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Windows 11 is latest Windows version among options.",
+   "hi": "Windows 11 नवीनतम संस्करण है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 92,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "From which tab of Task Manager can you end a non-responding application?",
+   "hi": "प्रतिक्रिया न कर रहे एप्लिकेशन को टास्क मैनेजर (Task Manager) के किस टैब से बंद कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "Services",
+    "Processes",
+    "Startup",
+    "Details"
+   ],
+   "hi": [
+    "Services",
+    "Processes",
+    "Startup",
+    "Details"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "End non-responding app from Processes tab of Task Manager.",
+   "hi": "Processes टैब से ऐप बंद किया जाता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 95,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Number System | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Convert decimal number 26.85 into binary equivalent.",
+   "hi": "दशमलव संख्या 26.85 को बाइनरी समतुल्य में परिवर्तित करें।"
+  },
+  "options": {
+   "en": [
+    "11001.110110",
+    "1001.111010",
+    "11010.101010",
+    "11010.110110"
+   ],
+   "hi": [
+    "11001.110110",
+    "1001.111010",
+    "11010.101010",
+    "11010.110110"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "26.85₁₀ = 11010.110110₂ approx.",
+   "hi": "26.85 का बाइनरी 11010.110110 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

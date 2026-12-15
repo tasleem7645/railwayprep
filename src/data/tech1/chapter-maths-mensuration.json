@@ -1,0 +1,416 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "An open water drum is in the form of a cylinder. The height of the drum is 79 m and its internal diameter is 78 m. Find the area (in m², rounded off to one decimal place) that needs to be painted if one wants to paint the inside of the drum. Take π = 22/7.",
+   "hi": "एक बेलनाकार, पानी का खुला ड्रम है। ड्रम की ऊंचाई 79 m और इसका भीतरी व्यास 78 m है। यदि कोई ड्रम को अंदर से पेंट करना चाहता है, तो पेंट किया जाने वाला क्षेत्रफल (m2 में, एक दशमलव स्थान तक पूर्णांकित मान) ज्ञात करें। ( लीजिए)"
+  },
+  "options": {
+   "en": [
+    "24130.8",
+    "24155.7",
+    "24126.7",
+    "24146.6"
+   ],
+   "hi": [
+    "24130.8",
+    "24155.7",
+    "24126.7",
+    "24146.6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Inside area = 2πrh + πr² with r=39, h=79 gives 24146.6 m².",
+   "hi": "भीतरी क्षेत्रफल = 2πrh + πr², r=39, h=79 से 24146.6 m² मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Data Interpretation | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Study the given pie-chart and answer the question that follows. Monthly percentage expenditure of a Sultan is given in the pie-chart. What is the monthly expenditure on Food by the Sultan (in ₹) if the total monthly expenditure of the Sultan is ₹10,000?",
+   "hi": "दिए गए पाई-चार्ट का अध्ययन कीजिए और प्रश्न का उत्तर दीजिए। पाई-चार्ट में, किसी सुल्तान का मासिक प्रतिशत व्यय दिया गया है। expenditure of Sultan = सुल्तान का व्यय, Education = शिक्षा, Food = भोजन, Rent = किराया, bills = बिल यदि सुल्तान का कुल मासिक व्यय ₹10,000 है, तो सुल्तान द्वारा भोजन पर किया जाने वाला मासिक व्यय (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "2000",
+    "7700",
+    "2500",
+    "1700"
+   ],
+   "hi": [
+    "2000",
+    "7700",
+    "2500",
+    "1700"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "Food is 25% of ₹10,000 = ₹2,500.",
+   "hi": "भोजन पर व्यय ₹10,000 का 25% = ₹2,500 है।"
+  },
+  "image": "/images/tech1-2024/pie-sultan.svg",
+  "image_hi": "/images/tech1-2024/pie-sultan.svg",
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the heights of two cones are in the ratio 11 : 9 and their diameters are in the ratio 6 : 11, what is the ratio of their volumes?",
+   "hi": "यदि दो शंकुओं की ऊँचाई का अनुपात 11 : 9 है और उनके व्यास का अनुपात 6 : 11 है। उनके आयतन का अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "11 : 3",
+    "11 : 4",
+    "3 : 11",
+    "4 : 11"
+   ],
+   "hi": [
+    "11 : 3",
+    "11 : 4",
+    "3 : 11",
+    "4 : 11"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Volume ratio = (6/11)²×(11/9) = 4:11.",
+   "hi": "आयतन अनुपात = (6/11)²×(11/9) = 4:11 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A car manufacturing company is sponsoring a basketball match by painting its logo on the basketball at the rate of ₹3/ cm2 . There are two identical basketballs of diameter 14 cm which are to be painted. What will be the total cost (in ₹) of painting the balls for the company?",
+   "hi": "एक कार निर्माण कंपनी एक बास्केटबॉल मैच को, इसके बास्केटबॉल पर ₹3/ cm2 की दर से अपने लोगो को चित्रित करा कर प्रायोजित कर रही है। 14 cm व्यास के दो एक समान बास्केटबॉल हैं, जिन्हें चित्रित किया जाना है। कंपनी के लिए उन गेंदों को चित्रित करवाने की कुल लागत (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "1848",
+    "3586",
+    "4928",
+    "3696"
+   ],
+   "hi": [
+    "1848",
+    "3586",
+    "4928",
+    "3696"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Cost = 2×4πr²×3 with r=7 gives ₹3696.",
+   "hi": "लागत = 2×4πr²×3, r=7 से ₹3696 मिलती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "64 identical small spheres are cast from a sphere of radius 12 cm, with the total volume of the small spheres being equal to the volume of the larger sphere. The diameter (in cm) of each of the small spheres is:",
+   "hi": "12 cm त्रिज्या वाले एक गोले से 64 समान छोटे गोले निर्मित किए गए हैं, जिसमें समस्त छोटे गोलों का कुल आयतन बड़े गोले के आयतन के बराबर है। प्रत्येक छोटे गोले का व्यास (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6",
+    "11",
+    "5",
+    "3"
+   ],
+   "hi": [
+    "6",
+    "11",
+    "5",
+    "3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "64r³=12³ gives r=3, so diameter = 6 cm.",
+   "hi": "64r³=12³ से r=3, व्यास 6 cm है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Data Interpretation | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Study the given bar graph and answer the question that follows. The given bar graph shows the number of students from different schools enrolled in different classes. Which class has the maximum students from school C?",
+   "hi": "दिए गए दंड आलेख का अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। Students from different schools enrolled in different classes = विभिन्न कक्षाओं में नामांकित विभिन्न स्कूलों के विद्यार्थी Number of students = विद्यार्थियों की संख्या Classes = कक्षा School A = स्कूल A School B = स्कूल B School C = स्कूल C French = फ्रेंच German = जर्मन Italian = इटालियन Japanese = जापानी दिया गया दंड आलेख विभिन्न कक्षाओं में नामांकित विभिन्न स्कूलों के विद्यार्थियों की संख्या को दर्शाता है। किस कक्षा में स्कूल C से विद्यार्थी अधिकतम हैं?"
+  },
+  "options": {
+   "en": [
+    "German",
+    "Italian",
+    "Japanese",
+    "French"
+   ],
+   "hi": [
+    "जर्मन",
+    "इटालियन",
+    "जापानी",
+    "फ्रेंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "School C students are maximum (35) in Italian class.",
+   "hi": "स्कूल C के विद्यार्थी Italian कक्षा में अधिकतम (35) हैं।"
+  },
+  "image": "/images/tech1-2024/bar-schools.svg",
+  "image_hi": "/images/tech1-2024/bar-schools.svg",
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The radius of a right circular cone is 2.1 cm and its height is 2.8 cm. The total surface area of the cone is: (Take π = 22/7)",
+   "hi": "एक लंब वृत्तीय शंकु की त्रिज्या 2.1 cm है और इसकी ऊंचाई 2.8 cm है। शंकु का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "23.1 cm2",
+    "46.2 cm2",
+    "18.48 cm2",
+    "36.96 cm2"
+   ],
+   "hi": [
+    "23.1 cm2",
+    "46.2 cm2",
+    "18.48 cm2",
+    "36.96 cm2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Slant height 3.5 cm; TSA=πr(r+l)=36.96 cm².",
+   "hi": "कुल पृष्ठीय क्षेत्रफल 36.96 cm² है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Data Interpretation | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Study the given graph and answer the question that follows. The graph above depicts the marks of Devi in different subjects. What is her percentage of marks in Punjabi?",
+   "hi": "दिए गए आलेख का अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। संदर्भ: Marks of Devi in different subjects = विभिन्न विषयों में देवी के अंक, Marks of Devi = देवी के अंक, Marks (Out of 50) = अंक (50 में से), Math = गणित, English = अंग्रेजी, Punjabi = पंजाबी, History = इतिहास, Subject Name = विषय का नाम उपरोक्त आलेख विभिन्न विषयों में देवी के अंकों को दर्शाता है। पंजाबी में उसके अंकों का प्रतिशत क्या है?"
+  },
+  "options": {
+   "en": [
+    "95%",
+    "80%",
+    "85%",
+    "90%"
+   ],
+   "hi": [
+    "95%",
+    "80%",
+    "85%",
+    "90%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "Punjabi marks 45/50 = 90%.",
+   "hi": "पंजाबी में 45/50 = 90% अंक हैं।"
+  },
+  "image": "/images/tech1-2024/line-devi.svg",
+  "image_hi": "/images/tech1-2024/line-devi.svg",
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The areas of three adjacent faces of a solid cuboid are 260 cm2, 104 cm2 and 10 cm2. What is the volume (in cm3) of the cuboid?",
+   "hi": "एक ठोस घनाभ के तीन आसन्न फलकों के क्षेत्रफल 260 cm2, 104 cm2 और 10 cm2 हैं। घनाभ का आयतन (cm3 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "627",
+    "520",
+    "524",
+    "782"
+   ],
+   "hi": [
+    "627",
+    "520",
+    "524",
+    "782"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Volume=√(260×104×10)=520 cm³.",
+   "hi": "आयतन = 520 cm³ है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The area of the four walls of a room is 780 m² and its length is twice its breadth. If the height of the room is 13 m, then the area of its floor is equal to:",
+   "hi": "एक कमरे की चारों दीवारों का क्षेत्रफल 780 m² है और इसकी लंबाई इसकी चौड़ाई की दोगुनी है। यदि कमरे की ऊँचाई 13 m है, तो इसके फर्श का क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "295 m²",
+    "150 m²",
+    "315 m²",
+    "200 m²"
+   ],
+   "hi": [
+    "295 m²",
+    "150 m²",
+    "315 m²",
+    "200 m²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "2h(l+b)=780, l=2b, h=13 gives b=10, floor area=200 m².",
+   "hi": "फर्श का क्षेत्रफल 200 m² है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Data Interpretation | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Study the given table and answer the question that follows. The given table depicts the percentage of marks scored by Mary and Perul in History and Physics (out of 75 each). Name History Physics Mary 60 64 Perul 54 70 How many marks did Mary score in History?",
+   "hi": "दी गई तालिका का अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। दी गई तालिका इतिहास और भौतिकी में मैरी और पेरुल द्वारा प्राप्त अंकों के प्रतिशत को दर्शाती है (प्रति 75 में से)। नाम इतिहास भौतिकी मैरी 60 64 पेरुल 54 70 मैरी ने इतिहास में कितने अंक प्राप्त किए?"
+  },
+  "options": {
+   "en": [
+    "45",
+    "53",
+    "37",
+    "47"
+   ],
+   "hi": [
+    "45",
+    "53",
+    "37",
+    "47"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "Mary History = 60% of 75 = 45 marks.",
+   "hi": "मैरी के इतिहास में 45 अंक हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A solid metallic sphere of radius 4 cm is melted and recast into 64 identical spheres. What is the ratio of the surface area of the original sphere to the total surface area of 5 smaller spheres so formed?",
+   "hi": "4 cm त्रिज्या वाले धातु के एक ठोस गोले को पिघलाकर 64 एकसमान गोले बनाए जाते हैं। मूल गोले के पृष्ठीय क्षेत्रफल और इस प्रकार बने 5 छोटे गोलों के संपूर्ण पृष्ठीय क्षेत्रफल का अनुपात कितना है?"
+  },
+  "options": {
+   "en": [
+    "32 : 3",
+    "14 : 5",
+    "16 : 15",
+    "16 : 5"
+   ],
+   "hi": [
+    "32 : 3",
+    "14 : 5",
+    "16 : 15",
+    "16 : 5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Small radius 1 cm; ratio = 64π : 5×4π = 16:5.",
+   "hi": "अनुपात 16:5 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

@@ -78,7 +78,7 @@ export default function AdBanner({
                 </button>
               </h4>
               <p className="text-xs text-[var(--rp-text-muted)]">
-                Access all 3,060+ official shift mocks, subject sectionals &amp; detailed analytics for ₹{payments.passProPrice}/Year.
+                Access all 3,110+ official shift mocks, subject sectionals &amp; detailed analytics for ₹{payments.passProPrice}/Year.
               </p>
             </div>
           </div>

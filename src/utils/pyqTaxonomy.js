@@ -108,14 +108,20 @@ export const EXAM_HIERARCHY = [
   },
   {
     key: 'tech3',
-    label: 'RRB Technician Grade III (CEN 02/2024)',
-    shortLabel: 'RRB Tech Gr-III',
+    label: 'RRB Technician Grade I & III (CEN 02/2024)',
+    shortLabel: 'RRB Technician',
     years: [
       {
         key: 'tech3-2024',
-        label: '2024 CBT (CEN 02/2024) • Held in Dec 2024 (23 Shifts)',
-        shortLabel: '2024 (CEN 02/24)',
-        filter: (t) => t.examYear === 'tech3-2024' && t.category !== 'sectional',
+        label: '2024 Grade-III CBT (CEN 02/2024) • Held in Dec 2024 (23 Shifts)',
+        shortLabel: 'Gr-III 2024 (CEN 02/24)',
+        filter: (t) => t.examYear === 'tech3-2024' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'tech1-2024',
+        label: '2024 Grade-I Signal CBT (CEN 02/2024) • Held in Dec 2024 (4 Shifts)',
+        shortLabel: 'Gr-I 2024 (CEN 02/24)',
+        filter: (t) => t.examYear === 'tech1-2024' && t.category !== 'sectional' && t.category !== 'chapter-wise',
       },
     ],
   },

@@ -19,6 +19,7 @@ export const SECTION_LABELS = {
   general: { label: 'General Sectional', short: 'Sectional' },
   'general-abilities': { label: 'General Abilities', short: 'General Abilities' },
   technical: { label: 'Technical Abilities', short: 'Technical' },
+  computers: { label: 'Basics of Computers', short: 'Computers' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -208,17 +209,27 @@ export const EXAM_CATALOG_DEFS = [
   },
   {
     key: 'tech3',
-    title: 'RRB Technician Grade-III',
+    title: 'RRB Technician Grade I & III',
     shortTitle: 'RRB Technician',
-    badge: '115 Tests · CEN 02/2024',
-    sublabel: 'Held in Dec 2024 · Heavy 40-Q NCERT Science Weightage',
+    badge: '164 Tests · CEN 02/2024',
+    sublabel: 'Grade-I Signal + Grade-III · Held in Dec 2024',
+    forceStageStep: true,
     stages: [
       {
         key: 'gr3-cbt',
         label: 'Technician Grade-III CBT',
         shortLabel: 'Grade-III CBT',
         patternInfo: '100 Qs • 90 Mins • Science 40 • Maths 25 • Reas 25 • GA 10',
+        years: ['2024'],
         modes: ['full', 'sectional', 'subject'],
+      },
+      {
+        key: 'gr1-cbt',
+        label: 'Technician Grade-I Signal CBT',
+        shortLabel: 'Grade-I Signal CBT',
+        patternInfo: '100 Qs • 90 Mins • BSE 35 • Computers 20 • Maths 20 • Reasoning 15 • GA 10',
+        years: ['2024'],
+        modes: ['full', 'sectional', 'chapter', 'subject'],
       },
     ],
     years: [
@@ -226,7 +237,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2024',
         label: '2024 Exam Cycle (CEN 02/2024)',
         shortLabel: '2024 (CEN 02/24)',
-        subtitle: 'Held in Dec 2024 • 23 Full Shifts + 92 Subject Sectionals',
+        subtitle: 'Held in Dec 2024 • Grade-III 23 Full Shifts + 92 Sectionals • Grade-I Signal 4 Full Shifts + 20 Sectionals + 25 Chapter-wise Sets',
       },
     ],
   },
@@ -306,6 +317,15 @@ export function resolveSectionKey(test) {
   const id = String(test.id || '').toLowerCase();
   // JE chapter titles can contain other subjects' keywords (e.g. GA
   // "Current Affairs..."); resolve JE strictly from its section.
+  if (id.startsWith('rrb-tech1-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('basic science')) return 'bse';
+    if (s.includes('computer')) return 'computers';
+    if (s.includes('math')) return 'maths';
+    if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
+    if (s.includes('general awareness')) return 'ga';
+    return 'general';
+  }
   if (id.startsWith('rrb-rpf-') || id.startsWith('rrb-je-') || id.startsWith('rrb-groupd-') || id.startsWith('rrb-ntpc-ug-2025-cbt1-chapter-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('math') || s.includes('arithmetic')) return 'maths';
@@ -398,6 +418,9 @@ export function classifyCatalogTest(test) {
   }
   if (ey === 'groupd-2025' || examName.includes('Group D')) {
     return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey, sectionKey };
+  }
+  if (ey === 'tech1-2024' || String(test.id || '').startsWith('rrb-tech1-')) {
+    return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr1-cbt', modeKey, sectionKey };
   }
   if (ey === 'tech3-2024' || examName.includes('Technician')) {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey, sectionKey };
@@ -529,6 +552,9 @@ export function mapTrackKeyToNestedState(trackKey) {
     // step instead of silently landing in 2025.
     return { examKey: 'groupd', yearKey: null, cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'tech1' || k === 'tech1-2024' || k === 'technician-grade1') {
+    return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr1-cbt', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'tech3' || k === 'tech3-2024') {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -601,6 +627,10 @@ export function normalizeSelection(raw) {
     };
   }
 
+  // Raw ?exam=tech1 bypasses mapTrackKeyToNestedState; normalize the alias.
+  if (raw.examKey === 'tech1' || raw.examKey === 'tech1-2024') {
+    raw = { ...raw, examKey: 'tech3', cbtKey: raw.cbtKey || 'gr1-cbt', yearKey: raw.yearKey || '2024' };
+  }
   const def = EXAM_CATALOG_DEFS.find((e) => e.key === raw.examKey);
   if (!def) {
     return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
