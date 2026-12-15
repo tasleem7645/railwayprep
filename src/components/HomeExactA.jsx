@@ -26,6 +26,7 @@ import { loadPyqProgress } from '../utils/pyqProgress';
 import {
   createLiveTestPayload,
   formatCountdown,
+  getLiveAttemptLocal,
   getLiveTestSchedule,
 } from '../utils/liveTestSchedule';
 import { useLiveCatalog } from './useLiveCatalog';
@@ -331,12 +332,21 @@ export default function HomeExactA({
     return 'WINDOW OVER';
   }, [todaySlot]);
 
+  const todayLiveAttempt =
+    todaySlot?.state === 'live' && todaySlot?.liveTestId
+      ? getLiveAttemptLocal(todaySlot.liveTestId)
+      : null;
+
   const handleLivePrimaryAction = () => {
     if (!todaySlot?.baseTest) {
       openAction('live-tests');
       return;
     }
     if (todaySlot.state === 'live') {
+      if (todayLiveAttempt) {
+        openAction('live-tests');
+        return;
+      }
       const payload = createLiveTestPayload(todaySlot);
       if (payload && onStartMock) onStartMock(payload);
       return;
@@ -623,8 +633,8 @@ export default function HomeExactA({
                   </h2>
                   <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] truncate mt-0.5">
                     {todaySlot?.baseTest
-                      ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Bilingual`
-                      : 'RRB NTPC, ALP & Group D Daily CBT'}
+                      ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Mixed Multi-Shift · 9 PM Unlock`
+                      : 'RRB NTPC, ALP & Group D Daily CBT · 9 PM Result & Gifts'}
                   </p>
                 </div>
 
@@ -667,7 +677,9 @@ export default function HomeExactA({
                 }`}
               >
                 {todaySlot?.state === 'live'
-                  ? 'Start Live Now →'
+                  ? todayLiveAttempt
+                    ? 'Sealed · Unlocks 9 PM'
+                    : 'Start Live Now →'
                   : todaySlot?.state === 'upcoming'
                     ? liveReg.registered
                       ? 'Registered ✓'

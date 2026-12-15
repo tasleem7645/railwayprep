@@ -12,6 +12,7 @@ import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
 import { FEATURED_HOME_TESTS, HOME_CATALOG_COUNTS, loadFullRailwayTests } from '../data/featuredHomeTests';
+import { getLiveLockState } from '../utils/liveMixedPaper';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import ProgressBar from './ProgressBar';
@@ -1690,10 +1691,11 @@ export default function UserDashboardModal({
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {attempts.map((a) => {
-                    const isOfficialOrMega =
-                      officialTestIds.has(a.test_id) ||
-                      String(a.test_id || '').startsWith('live_mega_');
-                    const canReopen = Boolean(onReopenAttempt && isOfficialOrMega && a.answers_json);
+                    const tId = String(a.test_id || '');
+                    const isOfficialOrLive =
+                      officialTestIds.has(a.test_id) || tId.startsWith('live_');
+                    const lockInfo = getLiveLockState(a);
+                    const canReopen = Boolean(onReopenAttempt && isOfficialOrLive && a.answers_json);
                     const isOpeningThis = reopeningAttemptId === a.id;
                     return (
                       <div key={a.id} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 flex flex-col justify-between gap-3 min-w-0">
@@ -1703,16 +1705,29 @@ export default function UserDashboardModal({
                           </span>
                           <div className="mt-2.5 text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{a.test_title}</div>
                           <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-                            {new Date(a.created_at).toLocaleString('en-IN')} • Accuracy: <b className="text-[#1D6FB8] dark:text-[#60A5FA]">{a.accuracy}%</b>
+                            {new Date(a.created_at).toLocaleString('en-IN')}
+                            {lockInfo.locked ? (
+                              <> • <b className="text-[#EA580C]">Unlocks {lockInfo.unlockLabel}</b></>
+                            ) : (
+                              <> • Accuracy: <b className="text-[#1D6FB8] dark:text-[#60A5FA]">{a.accuracy}%</b></>
+                            )}
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5 text-xs shrink-0">
-                          <div className="px-3 py-1 rounded-lg bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] font-bold border border-[#16A34A]/25">
-                            Score: {a.score} / {a.total_marks}
-                          </div>
-                          <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
-                            ✓{a.correct_count} • ✗{a.wrong_count}
-                          </div>
+                          {lockInfo.locked ? (
+                            <div className="px-3 py-1 rounded-lg bg-[#FFF7EF] dark:bg-[#231912] text-[#EA580C] dark:text-[#FB923C] font-bold border border-[#F3C9A8] dark:border-[#EA580C]/40">
+                              Result Sealed Until {lockInfo.unlockLabel}
+                            </div>
+                          ) : (
+                            <>
+                              <div className="px-3 py-1 rounded-lg bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] font-bold border border-[#16A34A]/25">
+                                Score: {a.score} / {a.total_marks}
+                              </div>
+                              <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
+                                ✓{a.correct_count} • ✗{a.wrong_count}
+                              </div>
+                            </>
+                          )}
                           {canReopen && (
                             <button
                               type="button"
@@ -1725,7 +1740,15 @@ export default function UserDashboardModal({
                               ) : (
                                 <Eye className="w-3.5 h-3.5" />
                               )}
-                              <span>{isOpeningThis ? 'Loading...' : 'View Solutions & Rank'}</span>
+                              <span>
+                                {isOpeningThis
+                                  ? 'Loading...'
+                                  : lockInfo.locked
+                                    ? 'View Sealed Receipt'
+                                    : tId.startsWith('live_')
+                                      ? 'Scorecard, Gift & Certificate'
+                                      : 'View Solutions & Rank'}
+                              </span>
                             </button>
                           )}
                         </div>

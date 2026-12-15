@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Bell, BellRing, CheckCircle2, Clock, Play, Trophy, Users, Zap } from 'lucide-react';
+import { Award, Bell, BellRing, CheckCircle2, Clock, Lock, Play, ShieldCheck, Trophy, Users, Zap } from 'lucide-react';
 import {
   createLiveTestPayload,
   formatCountdown,
@@ -21,6 +21,7 @@ export default function LiveTestCard({
   slot,
   nowMs,
   onStartMock,
+  onViewClosedResult = null,
   onViewLeaderboard,
   loadingTestId = null,
   compact = false,
@@ -145,8 +146,10 @@ export default function LiveTestCard({
       </h3>
       <p className="mt-1 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
         {showDate ? `${formatLiveDate(slot.dateKey)} · ` : ''}
-        Official TCS Bilingual Pattern (English &amp; हिंदी)
-        {test.sectionSummary ? ` · ${test.sectionSummary}` : ''}
+        {slot.mixedShiftCount > 1
+          ? `Anti-Cheat Mixed from ${slot.mixedShiftCount} Official Shifts · `
+          : 'Official TCS Bilingual Pattern · '}
+        {test.sectionSummary ? test.sectionSummary : 'Scorecard & Paper unlock after live window closes'}
       </p>
 
       {!compact ? (
@@ -196,7 +199,13 @@ export default function LiveTestCard({
             {registrations.toLocaleString('en-IN')} registered
           </span>
         )}
-        {localAttempt && (
+        {localAttempt && state === 'live' && (
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#EA580C] dark:text-[#FB923C]">
+            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            Attempt Sealed · Scorecard &amp; Paper unlock at 9:00 PM IST
+          </span>
+        )}
+        {localAttempt && state === 'closed' && (
           <span className="inline-flex items-center gap-1.5 font-bold text-[#16A34A] dark:text-[#4ADE80]">
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             Your live score: {localAttempt.score}
@@ -217,25 +226,15 @@ export default function LiveTestCard({
           </button>
         )}
         {state === 'live' && localAttempt && (
-          <>
-            <button
-              type="button"
-              onClick={() => onViewLeaderboard?.(slot)}
-              className="flex-1 sm:flex-none justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#181B22] dark:bg-[#EA580C] hover:opacity-90 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 transition touch-manipulation"
-            >
-              <Trophy className="w-4 h-4" aria-hidden="true" />
-              View Live Leaderboard
-            </button>
-            <button
-              type="button"
-              onClick={startPractice}
-              disabled={isLoading}
-              className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#1C2230] hover:bg-[#F8FAFC] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition touch-manipulation"
-            >
-              <Play className="w-4 h-4" aria-hidden="true" />
-              Practice Again
-            </button>
-          </>
+          <div className="w-full rounded-xl bg-[#FFF7EF] dark:bg-[#1B1612] border border-[#F3C9A8] dark:border-[#EA580C]/40 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#102A43] dark:text-[#F8FAFC]">
+              <ShieldCheck className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
+              Submitted cleanly · Ranks, Solutions &amp; 9 PM Mystery Gift unlock at 9:00 PM IST
+            </span>
+            <span className="font-black text-[#EA580C] tabular-nums">
+              {formatCountdown(countdownMs)} left
+            </span>
+          </div>
         )}
         {state === 'upcoming' && (
           <>
@@ -266,6 +265,17 @@ export default function LiveTestCard({
         )}
         {state === 'closed' && (
           <>
+            {localAttempt && onViewClosedResult && (
+              <button
+                type="button"
+                onClick={() => onViewClosedResult(createLiveTestPayload(slot), localAttempt)}
+                disabled={isLoading}
+                className="flex-1 sm:flex-none justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition touch-manipulation"
+              >
+                <Award className="w-4 h-4" aria-hidden="true" />
+                Open Scorecard, Gift &amp; Paper
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setShowToppers((v) => !v)}

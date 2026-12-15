@@ -1820,7 +1820,29 @@ export default function App() {
 
   const handleRetakeTest = async () => {
     if (loadingTestId) return;
-    const baseTest = testResult?.test || railwayTestsRef.current[0];
+    const rawBase = testResult?.test || railwayTestsRef.current[0];
+    if (!rawBase) return;
+    const { isLiveResultLocked } = await import('./utils/liveMixedPaper');
+    if (isLiveResultLocked(rawBase)) {
+      showAppToast('Live test allows 1 official attempt while active. Practice & scorecard unlock after closing.');
+      return;
+    }
+    const isLivePaper =
+      Boolean(rawBase.isLiveDaily || rawBase.isLiveMegaMock) ||
+      /^live_(daily|subject|mega)_/.test(String(rawBase.id || ''));
+    const baseTest = isLivePaper
+      ? {
+          ...rawBase,
+          id: `live_practice_${rawBase.id}`,
+          isPractice: true,
+          isLivePractice: true,
+          isLiveDaily: false,
+          isLiveMegaMock: false,
+          liveUnlocksAtMs: null,
+          title: `${rawBase.title} — Practice Mode`,
+          badge: 'Live Test Paper — Practice Mode',
+        }
+      : rawBase;
     setLoadingTestId(baseTest.id);
     try {
       const { hydrateTest } = await import('./data/testQuestionLoader');
@@ -1842,14 +1864,26 @@ export default function App() {
 
   const handleReopenAttempt = async (attempt) => {
     if (!attempt?.test_id || reopeningAttemptId) return;
-    const isMegaAttempt = String(attempt.test_id).startsWith('live_mega_');
+    const tId = String(attempt.test_id);
+    const isMegaAttempt = tId.startsWith('live_mega_');
+    const isDailyLiveAttempt =
+      tId.startsWith('live_daily_') ||
+      tId.startsWith('live_subject_') ||
+      tId.startsWith('live_practice_');
     setReopeningAttemptId(attempt.id);
     const catalog = await ensureFullCatalogLoaded();
-    const baseTest =
-      catalog.find((t) => t.id === attempt.test_id) ||
-      (isMegaAttempt
-        ? catalog.find((t) => attempt.test_title && attempt.test_title.includes(t.title))
-        : null);
+    let baseTest = catalog.find((t) => t.id === attempt.test_id) || null;
+    if (!baseTest && isDailyLiveAttempt) {
+      const { reconstructLiveTestById } = await import('./utils/liveTestSchedule');
+      baseTest = reconstructLiveTestById(tId, catalog);
+    }
+    if (!baseTest && isMegaAttempt) {
+      const { reconstructMegaLiveTestById } = await import('./utils/liveMegaMock');
+      baseTest = reconstructMegaLiveTestById(tId, catalog);
+      if (!baseTest) {
+        baseTest = catalog.find((t) => attempt.test_title && attempt.test_title.includes(t.title)) || null;
+      }
+    }
     if (!baseTest) {
       setReopeningAttemptId(null);
       showAppToast('The question paper for this attempt is not available in the catalogue.');
@@ -1868,7 +1902,14 @@ export default function App() {
             title: attempt.test_title || rawHydrated.title,
             isLiveMegaMock: true,
           }
-        : rawHydrated;
+        : isDailyLiveAttempt
+          ? {
+              ...rawHydrated,
+              id: attempt.test_id,
+              title: attempt.test_title || rawHydrated.title,
+              isLiveDaily: !tId.startsWith('live_practice_'),
+            }
+          : rawHydrated;
       const speedProfile = getTestSpeedProfile(attempt.test_id) || getTestSpeedProfile(baseTest.id);
       setIsDashboardOpen(false);
       setTestResult({
@@ -2429,6 +2470,7 @@ export default function App() {
             <LiveTestsView
               railwayTests={railwayTests}
               onStartMock={handleStartMock}
+              onViewClosedResult={handleViewAttemptResult}
               onNavigateTab={handleNavigateFromFooter}
               loadingTestId={loadingTestId}
               user={session?.user || null}
@@ -2934,6 +2976,12 @@ export default function App() {
             onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
             onOpenMistakes={() => setIsMistakeModalOpen(true)}
             onOpenAuth={(msg) => { setTestResult(null); openAuthPrompt(msg); }}
+            onRewardClaimed={() => {
+              if (session?.user?.id) {
+                fetchUserProfile(session.user.id);
+                fetchServerStreak().then((d) => { if (d) setServerStreak(d); });
+              }
+            }}
             hideAds={hideAdsForUser}
           />
         )}

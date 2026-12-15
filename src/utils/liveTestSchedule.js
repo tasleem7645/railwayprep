@@ -1,3 +1,9 @@
+import {
+  getLiveUnlockMsForId,
+  hasAnyQuestionSource,
+  selectMixedSourceCandidates,
+} from './liveMixedPaper.js';
+
 /**
  * Daily All-India Live Test schedule (IST).
  *
@@ -50,7 +56,7 @@ export function classifyLiveExam(test) {
 }
 
 function isFullLivePaper(test) {
-  if (!test || !test.questionSource?.file) return false;
+  if (!hasAnyQuestionSource(test)) return false;
   if (test.category === 'sectional') return false;
   if (test.stage === 'CBT-2 Part B') return false;
   if (String(test.id || '').includes('part-b') || String(test.id || '').includes('trade')) return false;
@@ -62,7 +68,7 @@ function isSubjectLivePaper(test) {
   return Boolean(
     test &&
       test.category === 'sectional' &&
-      test.questionSource?.file &&
+      hasAnyQuestionSource(test) &&
       Number(test.totalQuestions || 0) >= 10
   );
 }
@@ -130,6 +136,69 @@ function entryForDayIndex(tests, dayIndex, nowMs) {
   const subjectPool = (Array.isArray(tests) ? tests : []).filter(isSubjectLivePaper);
   const subjectTest = pickDeterministic(subjectPool, `live-subject:${dateKey}`);
 
+  const buildMixedSlotBase = (kind, blueprint, pool, liveTestId, titlePrefix) => {
+    if (!blueprint) return null;
+    const candidates = selectMixedSourceCandidates({
+      liveTestId,
+      blueprintTest: blueprint,
+      poolTests: pool,
+      maxSources: kind === 'daily' ? 8 : 6,
+    });
+    const shiftCount = candidates.length || 1;
+    const shortDate = formatLiveDate(dateKey).split(',').slice(1).join(',').trim() || dateKey;
+    const sanitized = {
+      ...blueprint,
+      id: liveTestId,
+      blueprintTestId: blueprint.id,
+      title: `${titlePrefix} (${shortDate})`,
+      subTitle: `${blueprint.totalQuestions} Qs • ${blueprint.durationMinutes} Mins • Multi-Shift Anti-Cheat Mix (${shiftCount} Official Shifts)`,
+      sectionSummary: `${blueprint.sectionSummary || `${blueprint.totalQuestions} Qs CBT`} • Results unlock 9:00 PM IST`,
+      badge: 'Anti-Cheat Mixed Live',
+      badgeColor: 'amber',
+      isFreeDemo: true,
+      accessTier: 'free',
+      isAntiCheatMixed: true,
+      mixedShiftCount: shiftCount,
+      liveUnlocksAtMs: endsAtMs,
+      liveMixConfig: {
+        liveTestId,
+        mode: kind === 'daily' ? 'full' : 'subject',
+        blueprintTestId: blueprint.id,
+        targetCount: Number(blueprint.totalQuestions || 75),
+        candidateIds: candidates.map((c) => c.id),
+      },
+    };
+    delete sanitized.questionSource;
+    delete sanitized.shiftName;
+    delete sanitized.shiftDate;
+    delete sanitized.shiftTime;
+    delete sanitized.heldIn;
+    return sanitized;
+  };
+
+  const fullId = `live_daily_${dateKey.replace(/-/g, '')}`;
+  const mixedFullBase = buildMixedSlotBase(
+    'daily',
+    baseTest,
+    examPool,
+    fullId,
+    exam ? `${exam.label} All-India Live CBT` : 'All-India Live CBT'
+  );
+
+  const subjectSection = String(subjectTest?.sections?.[0] || '').trim().toLowerCase();
+  const sameSubjectPool = subjectSection
+    ? subjectPool.filter((t) => String(t.sections?.[0] || '').trim().toLowerCase() === subjectSection)
+    : subjectPool;
+  const subjectId = `live_subject_${dateKey.replace(/-/g, '')}`;
+  const subjectTitleSection = (subjectTest?.sections && subjectTest.sections[0]) || 'Sectional';
+  const mixedSubjectBase = buildMixedSlotBase(
+    'subject',
+    subjectTest,
+    sameSubjectPool.length ? sameSubjectPool : subjectPool,
+    subjectId,
+    `Subject Live CBT: ${subjectTitleSection}`
+  );
+
   const makeSlot = (kind, test, label) =>
     test
       ? {
@@ -139,6 +208,8 @@ function entryForDayIndex(tests, dayIndex, nowMs) {
           dayIndex,
           baseTest: test,
           liveTestId: `live_${kind}_${dateKey.replace(/-/g, '')}`,
+          mixedShiftCount: test.mixedShiftCount || 1,
+          isAntiCheatMixed: true,
           startsAtMs,
           endsAtMs,
           state,
@@ -158,10 +229,10 @@ function entryForDayIndex(tests, dayIndex, nowMs) {
     endsAtMs,
     state,
     exam,
-    full: makeSlot('daily', baseTest, exam ? `${exam.label} All-India Live Mock` : 'All-India Live Mock'),
+    full: makeSlot('daily', mixedFullBase, exam ? `${exam.label} All-India Live Mock` : 'All-India Live Mock'),
     subject: makeSlot(
       'subject',
-      subjectTest,
+      mixedSubjectBase,
       subjectTest
         ? `Subject Live Test — ${(subjectTest.sections && subjectTest.sections[0]) || 'Sectional'}`
         : 'Subject Live Test'
@@ -194,13 +265,20 @@ export function getLiveTestSchedule(tests = [], nowMs = Date.now(), upcomingDays
 export function createLiveTestPayload(slot, { practice = false } = {}) {
   if (!slot?.baseTest) return null;
   const base = slot.baseTest;
-  if (practice) {
+  const isClosed = Date.now() >= Number(slot.endsAtMs || 0);
+  // Anti-cheat guard: practice mode is strictly forbidden before the 9:00 PM IST live window closes.
+  if (practice && isClosed) {
     return {
       ...base,
-      baseTestId: base.id,
+      id: `live_practice_${slot.dateKey.replace(/-/g, '')}_${slot.kind}`,
+      liveTestId: slot.liveTestId,
+      baseTestId: base.blueprintTestId || base.id,
       isLivePractice: true,
+      isPractice: true,
       isFreeDemo: true,
-      title: base.title,
+      isAntiCheatMixed: true,
+      liveUnlocksAtMs: null,
+      title: `${base.title} — Practice Mode`,
       badge: 'Live Test Paper — Practice Mode',
       badgeColor: 'emerald',
     };
@@ -208,14 +286,35 @@ export function createLiveTestPayload(slot, { practice = false } = {}) {
   return {
     ...base,
     id: slot.liveTestId,
-    baseTestId: base.id,
+    baseTestId: base.blueprintTestId || base.id,
     isLiveDaily: true,
     isFreeDemo: true,
-    title: `${slot.label} (${formatLiveDate(slot.dateKey)}): ${base.title}`,
-    badge: 'ALL-INDIA LIVE TEST',
+    isAntiCheatMixed: true,
+    liveUnlocksAtMs: slot.endsAtMs || getLiveUnlockMsForId(slot.liveTestId),
+    title: base.title || `${slot.label} (${formatLiveDate(slot.dateKey)})`,
+    badge: 'ALL-INDIA MIXED LIVE TEST',
     badgeColor: 'amber',
-    shiftDate: `Live window ${formatLiveWindow()} IST`,
+    shiftDate: `Live window ${formatLiveWindow()} IST · Result & Paper unlock 9:00 PM`,
   };
+}
+
+export function reconstructLiveTestById(testId, tests = [], nowMs = Date.now()) {
+  const id = String(testId || '').trim();
+  const compactMatch = id.match(/^live_(daily|subject)_(\d{4})(\d{2})(\d{2})$/);
+  const practiceMatch = id.match(/^live_practice_(\d{4})(\d{2})(\d{2})_(daily|subject)$/);
+  const m = compactMatch || practiceMatch;
+  if (!m || !Array.isArray(tests) || !tests.length) return null;
+
+  const isPractice = Boolean(practiceMatch);
+  const kind = practiceMatch ? m[4] : m[1];
+  const y = Number(practiceMatch ? m[1] : m[2]);
+  const mo = Number(practiceMatch ? m[2] : m[3]);
+  const d = Number(practiceMatch ? m[3] : m[4]);
+  const dayIndex = Math.floor(Date.UTC(y, mo - 1, d) / DAY_MS);
+  const entry = entryForDayIndex(tests, dayIndex, nowMs);
+  const slot = kind === 'subject' ? entry?.subject : entry?.full;
+  if (!slot) return null;
+  return createLiveTestPayload(slot, { practice: isPractice });
 }
 
 export function formatLiveWindow() {

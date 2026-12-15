@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Award, CheckCircle2, Crown, RefreshCw, Search, ShieldAlert, Trophy, Wallet } from 'lucide-react';
+import WinnerCertificateModal from './WinnerCertificateModal';
+import { formatLeaderboardPeriodLabel } from '../utils/leaderboardRewardsConfig';
 import {
   DEFAULT_LEADERBOARD_REWARDS_CONFIG,
   LEADERBOARD_PERIOD_OPTIONS,
@@ -32,6 +34,7 @@ export default function AdminLeaderboardRewardsPanel({
   const [loadingStandings, setLoadingStandings] = useState(false);
   const [payoutBusyId, setPayoutBusyId] = useState(null);
   const [customDraft, setCustomDraft] = useState(null); // { userId, name, rank, amount, reason }
+  const [certTarget, setCertTarget] = useState(null);
   const [dirQuery, setDirQuery] = useState('');
 
   useEffect(() => {
@@ -545,6 +548,16 @@ export default function AdminLeaderboardRewardsPanel({
                     >
                       +30d Pass
                     </button>
+                    {r.rank <= 10 && !r.is_excluded && (
+                      <button
+                        type="button"
+                        onClick={() => setCertTarget(r)}
+                        className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Certificate</span>
+                      </button>
+                    )}
                     {onOpen360 && (
                       <button
                         type="button"
@@ -620,6 +633,20 @@ export default function AdminLeaderboardRewardsPanel({
           })}
         </div>
       </div>
+
+      {certTarget && (
+        <WinnerCertificateModal
+          studentName={certTarget.full_name || 'Railway Aspirant'}
+          eventTitle={`RailwayPrep ${formatLeaderboardPeriodLabel(period)} All-India Championship`}
+          targetExam={certTarget.target_exam || 'Railway CBT'}
+          rrbZone={certTarget.rrb_zone && certTarget.rrb_zone !== 'prefer_not_to_say' ? certTarget.rrb_zone : ''}
+          rank={certTarget.rank}
+          totalParticipants={standings.length}
+          scoreDisplay={`${Number(certTarget.best_score_pct || 0).toFixed(1)}%`}
+          accuracy={certTarget.best_accuracy}
+          onClose={() => setCertTarget(null)}
+        />
+      )}
     </section>
   );
 }

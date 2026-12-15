@@ -124,6 +124,22 @@ export default function ShiftLeaderboardTab({
     );
   };
 
+  if (leaderboard?.locked) {
+    return (
+      <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#141822] border border-[#F3C9A8] dark:border-[#EA580C]/40 text-center space-y-2.5">
+        <Trophy className="w-8 h-8 text-[#EA580C] mx-auto" aria-hidden="true" />
+        <h3 className="text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+          Live All-India Standings Sealed Until Window Closing
+        </h3>
+        <p className="text-xs sm:text-[13px] text-[#5B6570] dark:text-[#94A3B8] max-w-md mx-auto">
+          {totalParticipants !== null
+            ? `${totalParticipants} aspirants have submitted so far. Toppers, your All-India Rank & Winner Certificates unlock automatically when the live test closes.`
+            : 'Toppers, All-India Rank & Winner Certificates unlock automatically when the live test window closes.'}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       {/* Header Summary Strip — real recorded data only */}
