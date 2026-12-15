@@ -147,9 +147,9 @@
   --rp-float-gap: 8px;
   --rp-cookie-h: 0px;
   --rp-pwa-h: 0px;
-  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 10px);
-  --rp-cookie-bottom: calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h) + var(--rp-float-gap));
-  --rp-pwa-bottom: calc(var(--rp-cookie-bottom) + var(--rp-cookie-h) + var(--rp-float-gap));
+  --rp-cookie-bottom: calc(var(--rp-bottomnav-h) + 8px);
+  --rp-pwa-bottom: calc(var(--rp-bottomnav-h) + var(--rp-cookie-h) + 8px);
+  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + var(--rp-cookie-h) + var(--rp-pwa-h) + 12px);
   --rp-stack-clearance: calc(
     max(
       calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h)),
@@ -611,6 +611,9 @@ dialog::backdrop {
   background-color: #102a43 !important;
   color: #f8fafc !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
+}
+:root .rp-keep-dark.bg-\[\#181B22\] {
+  background-color: #181B22 !important;
 }
 :root .rp-keep-dark .text-white,
 :root .rp-keep-dark .text-slate-100,
