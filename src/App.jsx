@@ -2340,7 +2340,7 @@ export default function App() {
             />
           )}
           {activeTab === 'shift-questions' && (
-            <ShiftQuestionsView profile={profile} onOpenAuth={() => openAuthPrompt('')} />
+            <ShiftQuestionsView profile={profile} onOpenAuth={() => openAuthPrompt('')} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
