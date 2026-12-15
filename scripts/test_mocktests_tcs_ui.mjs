@@ -64,16 +64,22 @@ test('CBTMockTestModal implements TCS Option 2 Final, Single-Language, 5-State P
     assert.ok(cbt.includes(token), `Missing Cool Midnight Navy token in CBTMockTestModal: ${token}`);
   }
 
-  // Mobile right-side sliding palette handle & exterior drawer close tab
-  assert.ok(cbt.includes('window.innerWidth >= 1024'), 'Desktop breakpoint for docked palette should match lg (>= 1024px)');
-  assert.ok(cbt.includes('Open question palette slider'), 'Missing docked mobile right-edge pull tab');
-  assert.ok(cbt.includes('Collapse question palette slider'), 'Missing exterior edge close tab on open mobile drawer');
+  // Collapsible palette slider on BOTH desktop & mobile (defaults closed like Screenshot 2)
+  assert.ok(cbt.includes('useState(false)') && cbt.includes('window.innerWidth >= 1024'), 'Palette should default closed and detect desktop breakpoint >= 1024px');
+  assert.ok(cbt.includes('Open question palette slider'), 'Missing docked edge pull tab on CBT test');
+  assert.ok(cbt.includes('Collapse question palette slider'), 'Missing exterior edge close tab on CBT palette drawer');
+  assert.ok(!cbt.includes('lg:hidden fixed right-0 top-1/2'), 'Desktop view must also expose the right-edge question palette slider tab');
 
   // Pinned footer separated from scrolling <main> so Confidence bar never clips
   assert.ok(cbt.includes('PINNED BOTTOM ACTION BAR') && cbt.includes('</main>'), 'Footer action bar must live outside scrolling <main>');
 });
 
-test('App.jsx forwards candidateName to CBTMockTestModal', () => {
+test('App.jsx forwards candidateName to CBTMockTestModal, persists active tests across auth/reload, and keeps Desktop sidebar folded by default', () => {
   const app = fs.readFileSync(path.join(rootDir, 'src', 'App.jsx'), 'utf8');
   assert.ok(app.includes('<CBTMockTestModal') && app.includes('candidateName='), 'App.jsx must pass candidateName to CBTMockTestModal');
+  assert.ok(app.includes('ACTIVE_TEST_RESUME_STORAGE_KEY') && app.includes('if (!authResolved || testRestoreDoneRef.current) return undefined;'), 'Active test restore must persist across reloads and wait for authResolved');
+  assert.ok(app.includes('const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(false);'), 'Desktop left sidebar must default closed');
+
+  const sidePanel = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SidePanel.jsx'), 'utf8');
+  assert.ok(sidePanel.includes('Open menu sidebar slider') && sidePanel.includes('Collapse menu sidebar slider'), 'Desktop SidePanel must provide left/right foldable slider arrow handles');
 });
