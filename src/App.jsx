@@ -2610,6 +2610,9 @@ export default function App() {
           {activeTab === 'pricing' && (
             <PricingPageView
               hasPassPro={hasPassPro}
+              profile={profile}
+              user={session?.user || null}
+              sitePricing={siteOverrides?.pricingConfig}
               onOpenPassPro={(tab, planKey) => openPassProModal(tab, planKey)}
               onStartFreeTest={() => handleStartMock(railwayTests[0])}
               onNavigateRoute={setActiveTab}
