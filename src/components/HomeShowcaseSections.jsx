@@ -64,7 +64,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
   {
     id: 'answer-key-matrix',
     image: '/images/slide-answer-key.webp',
-    badge: 'PARAMEDICAL 2026 OUT',
+    badge: '⚡ PARAMEDICAL 2026 OUT',
     title: 'Paramedical & Digialm Answer Key + ₹10 Gift',
     desc: 'Enter a CEN 05/2026 Paramedical or any RRB response-sheet URL to see your raw score, TCS-normalised marks and shift rank, plus a ₹10 wallet gift.',
     cta: 'Check Paramedical Answer Key',
@@ -84,7 +84,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
   {
     id: 'ai-saarthi',
     image: '/images/tool-pyq-radar.webp',
-    badge: 'AI DOUBT + PHOTO SOLVER',
+    badge: '✨ AI DOUBT + PHOTO SOLVER',
     title: 'AI Saarthi & 3-Gear Unseen Predictor',
     desc: 'Photograph a question for a step-by-step bilingual explanation and a 5-second shortcut, plus unseen 2026-pattern drills.',
     cta: 'Open AI Photo Doubt',
@@ -250,11 +250,11 @@ export default function HomeShowcaseSections({
   ].filter(Boolean);
 
   const quickActions = [
-    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#B34A08] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
-    { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#E3EEF9] border-[#B9D2EA]', onClick: () => onOpenTab('pyq-explorer') },
+    { label: 'Free Quizzes', badge: '✨ NEW', icon: Zap, color: 'text-[#B34A08] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
+    { label: 'Topic PYQs', badge: '⚡ 21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#E3EEF9] border-[#B9D2EA]', onClick: () => onOpenTab('pyq-explorer') },
     { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-[#1E7A46] bg-[#E2F2E8] border-[#A9D6BC]', onClick: onOpenPdfModal },
     { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-[#9A6200] bg-[#FFF1D6] border-[#F0D29A]', onClick: onOpenMistakes },
-    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-[#6D4FC2] bg-[#ECE7FA] border-[#CFC3F2]', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
+    { label: 'Paramedical Key', badge: '⚡ OUT', icon: Calculator, color: 'text-[#6D4FC2] bg-[#ECE7FA] border-[#CFC3F2]', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
     {
       label: 'Telegram',
       badge: 'JOIN',

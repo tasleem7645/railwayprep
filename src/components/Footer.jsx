@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Send, Smartphone } from 'lucide-react';
 import { getInstalledAppVersion, isAndroidApp } from '../utils/appUpdateCheck';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { getDarkRailBadgeClass } from '../utils/promoBadges';
 
 // Stitch Option A light footer (user-approved reference pic):
 // brand column + Exams / Practice / Company / Support, copyright row.
@@ -18,10 +19,10 @@ const COLUMNS = [
   {
     title: 'Practice',
     links: [
-      { label: 'Mock Tests', tab: 'mock-tests', href: '/mock-tests' },
+      { label: 'Mock Tests', tab: 'mock-tests', href: '/mock-tests', badge: '🎯 FREE' },
       { label: 'Previous Year Papers', tab: 'pyq-explorer', href: '/pyq-explorer' },
       { label: 'Live Contest & Gifts', tab: 'live-tests', href: '/live-tests', badge: '🔥 HOT' },
-      { label: 'Daily Quiz', tab: 'daily-quiz', href: '/daily-quiz' },
+      { label: 'Daily Quiz', tab: 'daily-quiz', href: '/daily-quiz', badge: '✨ NEW' },
     ],
   },
   {
@@ -138,7 +139,7 @@ export default function Footer({ onNavigateTab }) {
                     >
                       <span>{link.label}</span>
                       {link.badge && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9.5px] font-black leading-none rp-keep-white">
+                        <span className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-black leading-none ${getDarkRailBadgeClass(link.badge)}`}>
                           {link.badge}
                         </span>
                       )}

@@ -12,6 +12,7 @@ import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 import { PYQ_COUNT_LABEL } from '../constants';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
+import { getLightCardBadgeClass } from '../utils/promoBadges';
 
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
 const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
@@ -81,18 +82,18 @@ const TOOL_HUB_GROUPS = [
 ];
 
 const TOOL_TABS = [
-  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', desc: 'Response sheet score, shift rank and cutoff estimate' },
-  { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', desc: 'Estimated cutoff from real student scores, zone & category wise' },
-  { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
-  { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', desc: 'Toughest 100/150/200 questions from every shift, PDF and mock' },
+  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', badge: '⚡ TRENDING', desc: 'Response sheet score, shift rank and cutoff estimate' },
+  { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', badge: '⚡ TRENDING', desc: 'Estimated cutoff from real student scores, zone & category wise' },
+  { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', badge: '⚡ TRENDING', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
+  { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', badge: '🔥 HOT', desc: 'Toughest 100/150/200 questions from every shift, PDF and mock' },
   { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer', desc: 'Compare safe-target benchmarks across all 21 RRB zones' },
   { key: 'calculator', cat: 'calc', label: 'Score & Negative Marking Calculator', desc: 'Raw score with -0.33 negative marking and accuracy' },
-  { key: 'normalization', cat: 'calc', label: 'Normalization Predictor', desc: 'Estimated normalized score by shift difficulty' },
+  { key: 'normalization', cat: 'calc', label: 'Normalization Predictor', badge: '⚡ TRENDING', desc: 'Estimated normalized score by shift difficulty' },
   { key: 'age-salary', cat: 'calc', label: 'Age & 7th CPC Salary Calculator', desc: 'Exact age eligibility and 7th CPC in-hand salary calculator' },
   { key: 'eligibility', cat: 'calc', label: 'ALP / Technician Eligibility Checker', desc: 'Eligible posts and medical standards by trade & education' },
-  { key: 'photo-doubt', cat: 'study', label: 'AI Photo Doubt Solver', desc: 'Upload a question photo for step-by-step AI solution' },
-  { key: 'pyq-weightage', cat: 'study', label: 'PYQ Weightage & Repeats', desc: `Chapter weightage and repeated questions from ${PYQ_COUNT_LABEL} PYQs` },
-  { key: 'ncert-quiz', cat: 'study', label: 'NCERT Chapter PYQ Quiz', desc: 'Previous-year questions across 26 NCERT chapters' },
+  { key: 'photo-doubt', cat: 'study', label: 'AI Photo Doubt Solver', badge: '✨ NEW', desc: 'Upload a question photo for step-by-step AI solution' },
+  { key: 'pyq-weightage', cat: 'study', label: 'PYQ Weightage & Repeats', badge: '⚡ TRENDING', desc: `Chapter weightage and repeated questions from ${PYQ_COUNT_LABEL} PYQs` },
+  { key: 'ncert-quiz', cat: 'study', label: 'NCERT Chapter PYQ Quiz', badge: '✨ NEW', desc: 'Previous-year questions across 26 NCERT chapters' },
   { key: 'flashcards', cat: 'study', label: 'Rapid Flashcards', desc: 'Rapid revision flashcards for key facts and formulas' },
   { key: 'cheatsheets', cat: 'study', label: 'Formula Sheets & Shortcuts', desc: 'Physics, Chemistry, Maths and Reasoning formulas' },
   { key: 'syllabus-tracker', cat: 'study', label: 'Syllabus Tracker', desc: 'Track syllabus coverage and chapter weightage' },
@@ -103,7 +104,7 @@ const TOOL_TABS = [
   { key: 'photo-resizer', cat: 'forms', label: 'Photo & Signature Resizer', desc: 'Resize photo and signature to RRB application specifications' },
   { key: 'rejection-checker', cat: 'forms', label: 'Form Rejection Checker', desc: 'Check common application-form mistakes before submission' },
   { key: 'calendar', cat: 'forms', label: 'Railway Exam Calendar', desc: 'Railway exam stages, dates and recruitment schedule' },
-  { key: 'ntpc-preference', cat: 'forms', label: 'NTPC Post Preference Generator', desc: 'Recommended NTPC post preference order by your priorities' },
+  { key: 'ntpc-preference', cat: 'forms', label: 'NTPC Post Preference Generator', badge: '✨ NEW', desc: 'Recommended NTPC post preference order by your priorities' },
 ];
 
 const toolByKey = (key) => TOOL_TABS.find((t) => t.key === key) || null;
@@ -1036,10 +1037,10 @@ export default function AspirantToolsHub({
             {categoryFilter === 'all' && !toolSearch.trim() && (
               <section aria-label="Flagship Spotlight" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {[
-                  { key: 'answer-key', icon: ClipboardCheck, title: 'Answer Key Checker', desc: 'Instant Digialm URL parser for raw score & shift rank.' },
-                  { key: 'cutoff-predictor', icon: TrendingUp, title: 'Cutoff Predictor', desc: 'Zone & category-wise CBT-1/CBT-2 qualifying probability.' },
-                  { key: 'shift-wise-analysis', icon: BarChart3, title: 'Shift Marks Analysis', desc: 'Compare shift difficulty, average marks & normalisation.' },
-                  { key: 'ai-mock-link', icon: Sparkles, title: 'AI Personal Mock', desc: 'Generate custom adaptive practice sets from weak topics.' },
+                  { key: 'answer-key', icon: ClipboardCheck, badge: '⚡ TRENDING', title: 'Answer Key Checker', desc: 'Instant Digialm URL parser for raw score & shift rank.' },
+                  { key: 'cutoff-predictor', icon: TrendingUp, badge: '⚡ TRENDING', title: 'Cutoff Predictor', desc: 'Zone & category-wise CBT-1/CBT-2 qualifying probability.' },
+                  { key: 'shift-wise-analysis', icon: BarChart3, badge: '🔥 HOT', title: 'Shift Marks Analysis', desc: 'Compare shift difficulty, average marks & normalisation.' },
+                  { key: 'ai-mock-link', icon: Sparkles, badge: '✨ NEW', title: 'AI Personal Mock', desc: 'Generate custom adaptive practice sets from weak topics.' },
                 ].map((spot) => (
                   <button
                     key={spot.key}
@@ -1055,8 +1056,8 @@ export default function AspirantToolsHub({
                         <span className="h-9 w-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] flex items-center justify-center">
                           <spot.icon className="w-4 h-4" />
                         </span>
-                        <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2 py-0.5 text-[9.5px] font-black text-[#15803D] dark:text-[#4ADE80]">
-                          FREE
+                        <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-black ${getLightCardBadgeClass(spot.badge || 'FREE')}`}>
+                          {spot.badge || 'FREE'}
                         </span>
                       </div>
                       <h3 className="mt-2.5 text-[15px] font-black text-[#111827] dark:text-[#F8FAFC]">{spot.title}</h3>
@@ -1094,8 +1095,8 @@ export default function AspirantToolsHub({
                               <span className="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] flex items-center justify-center">
                                 <Icon className="w-4 h-4" />
                               </span>
-                              <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2 py-0.5 text-[9.5px] font-black text-[#15803D] dark:text-[#4ADE80]">
-                                FREE
+                              <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-black ${getLightCardBadgeClass(t.badge || 'FREE')}`}>
+                                {t.badge || 'FREE'}
                               </span>
                             </div>
                             <h3 className="mt-2.5 text-[14.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{t.label}</h3>

@@ -48,7 +48,11 @@ export default function TestCard({
             </span>
             {accessStatus === 'open' ? (
               <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
-                {isGuestDemo ? 'FREE' : 'UNLOCKED'}
+                {isGuestDemo
+                  ? /shift[-_\s]*1\b|set[-_\s]*1\b/i.test(`${test.title || ''} ${test.badge || ''}`)
+                    ? '🎯 FREE SHIFT-1'
+                    : '🎯 FREE'
+                  : 'UNLOCKED'}
               </span>
             ) : accessStatus === 'login_required' ? (
               <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-sky-50 text-[#1D6FB8] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60 flex items-center gap-1">

@@ -50,9 +50,12 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
             <Flame className={`w-6 h-6 ${current > 0 ? 'text-[#EA580C] fill-[#EA580C]' : 'text-[#98A2AD] dark:text-slate-500'}`} aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums">
-              {current}-day streak
-              {server && <span className="ml-2 align-middle text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E7F8EE] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300">SERVER VERIFIED</span>}
+            <p className="text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums flex flex-wrap items-center gap-1.5">
+              <span>{current}-day streak</span>
+              {server && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E7F8EE] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300">SERVER VERIFIED</span>}
+              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[#C24E0A] dark:text-[#FB923C]">
+                🎁 WIN ₹20 + PRO
+              </span>
             </p>
             <p className="text-[12px] text-[#5B6570] dark:text-slate-400 leading-snug">
               {server

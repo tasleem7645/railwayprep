@@ -22,6 +22,7 @@ const NAV_LINKS = [
       'tools/rrb-technician-je-answer-key-calculator',
       'tools/rrb-paramedical-answer-key-calculator',
     ],
+    promoBadge: '⚡ TRENDING',
   },
   { label: 'Live Tests', tab: 'live-tests', match: ['live-tests'], hotBadge: '🔥 HOT' },
   { label: 'Notes', tab: 'super-coaching', match: ['super-coaching', 'notes'] },
@@ -111,6 +112,11 @@ export default function Navbar({
                 {link.hotBadge && (
                   <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9.5px] font-black leading-none tracking-tight rp-keep-white">
                     {link.hotBadge}
+                  </span>
+                )}
+                {link.promoBadge && (
+                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-sky-950/60 dark:text-[#38BDF8] dark:border-sky-800/60 text-[9px] font-black leading-none tracking-tight">
+                    {link.promoBadge}
                   </span>
                 )}
                 {isActive(link) && (

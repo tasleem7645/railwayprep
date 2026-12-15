@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckSquare, BookOpen, FileText, FileCheck2, Calculator, Zap } from 'lucide-react';
 import { NAV_EXAMS, examFromGoal } from './navData';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
+import { getLightCardBadgeClass } from '../../utils/promoBadges';
 
 // Homepage "Start Studying" quick selector. The selected exam is changeable
 // right here (chip row), the primary button names that exam, and JE/RPF —
@@ -20,6 +21,7 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
       action: exam.testSearch
         ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
         : { tab: exam.landing, examId: exam.id },
+      badge: exam.testSearch ? '🎯 FREE SHIFT-1' : '🎯 FREE',
       primary: true,
     },
     {
@@ -39,21 +41,21 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
       label: 'Answer Key Checker',
       sub: 'Check your score and rank for free',
       action: { tab: exam.answerKey, examId: exam.id },
-      badge: 'FREE',
+      badge: '⚡ TRENDING',
     },
     {
       icon: Calculator,
       label: 'Tools',
       sub: 'Cutoff, eligibility and salary',
       action: { tab: 'tools' },
-      badge: 'FREE',
+      badge: '23 FREE',
     },
     {
       icon: Zap,
       label: 'Daily Quiz',
       sub: "Today's 10 questions",
       action: { tab: 'daily-quiz' },
-      badge: 'FREE',
+      badge: '✨ NEW',
     },
   ];
 
@@ -105,7 +107,15 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
               <span className="flex items-start justify-between gap-2">
                 <Icon className={`w-6 h-6 mb-2 ${b.primary ? 'text-white' : 'text-[#C24E0A]'}`} aria-hidden="true" />
                 {b.badge && (
-                  <span className="px-1.5 py-0.5 rounded bg-[#E7F3EC] text-[#1E7A46] text-[9px] font-bold leading-none">{b.badge}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold leading-none ${
+                      b.primary
+                        ? 'bg-white/20 text-white border border-white/30'
+                        : getLightCardBadgeClass(b.badge)
+                    }`}
+                  >
+                    {b.badge}
+                  </span>
                 )}
               </span>
               <span className="block text-[16px] font-extrabold leading-tight">{b.label}</span>

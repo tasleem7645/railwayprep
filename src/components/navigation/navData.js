@@ -203,10 +203,10 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       rail: [
         rail('all-tests', 'All Mock Tests', `${testCountLabel || ''} tests — free to start`, { tab: 'mock-tests', search: '' }, [
           item('All-India Live Contest (9 AM–9 PM)', 'Mixed multi-shift CBT · Prizes & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
-          item('Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, 'FREE'),
-          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, 'FREE'),
+          item('Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, '🎯 FREE'),
+          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, '✨ NEW'),
           item('PYQ Practice', `${pyqCountLabel || ''} previous-year questions`, { tab: 'pyq-explorer', search: '' }),
-          item('Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
+          item('Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
         ]),
         ...TEST_TRACKS.map((t) => rail(
           t.id, t.label, t.sub,
@@ -246,7 +246,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
         ]),
         rail('notes-ga', 'General Awareness', 'GK & current affairs', { tab: 'notes/general-awareness' }, [
           item('General Awareness Notes', 'GK & current affairs', { tab: 'notes/general-awareness' }),
-          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, 'FREE'),
+          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, '✨ NEW'),
           item('GA PYQ Practice', 'General awareness previous-year questions', { tab: 'pyq-explorer', search: '?subject=general-awareness' }),
         ]),
       ],
@@ -257,8 +257,8 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       rail: [
         rail('pyq-all', 'All PYQs', `${pyqCountLabel || ''} questions with solutions`, { tab: 'pyq-explorer', search: '' }, [
           item('Topic-Wise PYQ Bank', 'Filter by subject, chapter and topic', { tab: 'pyq-explorer', search: '' }, 'FREE'),
-          item('PYQ Weightage', 'Most frequently repeated topics', { tab: 'tools/railway-pyq-weightage-repeated' }, 'FREE'),
-          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, 'FREE'),
+          item('PYQ Weightage', 'Most frequently repeated topics', { tab: 'tools/railway-pyq-weightage-repeated' }, '⚡ TRENDING'),
+          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, '✨ NEW'),
         ]),
         rail('pyq-maths', 'Mathematics PYQs', 'Chapter-wise practice', { tab: 'pyq-explorer', search: '?subject=mathematics' }, [
           item('Maths PYQ Practice', 'All mathematics chapters', { tab: 'pyq-explorer', search: '?subject=mathematics' }),
@@ -290,8 +290,8 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       label: 'Tools',
       rail: [
         rail('tools-score', 'Score & Selection', 'Answer key, marks and cutoff', { tab: 'tools' }, [
-          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
-          item('Paramedical Answer Key', 'Score & rank estimate', { tab: 'tools/rrb-paramedical-answer-key-calculator' }, 'FREE'),
+          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
+          item('Paramedical Answer Key', 'Score & rank estimate', { tab: 'tools/rrb-paramedical-answer-key-calculator' }, '⚡ TRENDING'),
           item('Marks Calculator', 'Raw score with negative marking', { tab: 'tools/rrb-score-calculator' }, 'FREE'),
           item('Normalisation Calculator', 'Shift-wise score estimate', { tab: 'tools/rrb-normalization-calculator' }, 'FREE'),
           item('Cutoff Estimates', 'NTPC, ALP, Group D, Technician', { tab: 'rrb-ntpc-cutoff' }),
@@ -306,7 +306,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
         ]),
         rail('tools-study', 'Study Tools', 'Practice and revision helpers', { tab: 'tools' }, [
           item('CBAT Simulator', 'ALP Stage-3 psychometric batteries', { tab: 'tools/alp-cbat-psycho-test' }, 'FREE'),
-          item('AI Photo Doubt Solver', 'Photograph a question to get its solution', { tab: 'tools/ai-photo-doubt-solver' }, 'FREE'),
+          item('AI Photo Doubt Solver', 'Photograph a question to get its solution', { tab: 'tools/ai-photo-doubt-solver' }, '✨ NEW'),
           item('Flashcards', 'Quick GK and science revision', { tab: 'tools/railway-flashcards' }, 'FREE'),
           item('Syllabus Tracker', 'Track chapter completion', { tab: 'tools/syllabus-tracker' }, 'FREE'),
           item('All Free Tools', 'Complete tools hub', { tab: 'tools' }, 'FREE'),
@@ -318,7 +318,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       label: 'More',
       rail: [
         rail('more-learn', 'Learn', 'Guides, books and daily GK', { tab: 'guides' }, [
-          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, 'FREE'),
+          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, '✨ NEW'),
           item('Exam Guides', 'Pattern & formula handbooks', { tab: 'guides' }),
           item('Recommended Books', 'Books for railway exams', { tab: 'books' }),
           item('Free Notes PDFs', 'Printable A4 packs', { tab: 'free-pdfs' }, 'FREE'),
@@ -326,7 +326,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
         rail('more-plans', 'Plans & Account', 'Pass Pro and pricing', { tab: 'pricing' }, [
           item('All-India Live Contest', '9 PM Results, Mystery Gifts & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
           item('Pass Pro', 'Plans & pricing — ₹49/year', { tab: 'pricing' }),
-          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
+          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
           item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
         ]),
       ],

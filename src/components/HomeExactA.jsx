@@ -38,6 +38,7 @@ import {
   DEFAULT_LEADERBOARD_REWARDS_CONFIG,
   formatLeaderboardCycleTag,
 } from '../utils/leaderboardRewardsConfig';
+import { getLightCardBadgeClass } from '../utils/promoBadges';
 
 function getProgressBarTone(pct) {
   if (pct >= 75) {
@@ -432,7 +433,7 @@ export default function HomeExactA({
       onClick: () => openAction('live-tests'),
     },
     {
-      tag: cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome ? 'PRIZES LIVE' : 'TRENDING',
+      tag: cmsHome.leaderboardRewards?.active && cmsHome.leaderboardRewards?.highlightOnHome ? '🎁 PRIZES LIVE' : '⚡ TRENDING',
       tagClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
       iconBoxClass: 'bg-sky-50 text-[#2563EB] border-sky-200/80 dark:bg-sky-950/40 dark:text-[#38BDF8] dark:border-sky-800/40',
       title:
@@ -443,7 +444,7 @@ export default function HomeExactA({
       onClick: () => openAction('leaderboard'),
     },
     {
-      tag: 'NEW',
+      tag: '✨ NEW',
       tagClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50',
       iconBoxClass: 'bg-emerald-50 text-[#16A34A] border-emerald-200/80 dark:bg-emerald-950/40 dark:text-[#4ADE80] dark:border-emerald-800/40',
       title: 'Free Class 9–10 NCERT & Formula PDFs',
@@ -464,10 +465,12 @@ export default function HomeExactA({
         },
         {
           label: 'Daily 15-Min Speed Drills',
+          badge: '✨ NEW',
           onClick: () => openAction('daily-quiz'),
         },
         {
           label: 'Bilingual PYQ Shift Explorer',
+          badge: '⚡ TRENDING',
           onClick: () => openAction('pyq-explorer'),
         },
       ],
@@ -479,6 +482,7 @@ export default function HomeExactA({
       items: [
         {
           label: 'Normalized Score Predictor',
+          badge: '⚡ TRENDING',
           onClick: () => openAction('tools/rrb-cutoff-predictor'),
         },
         {
@@ -498,10 +502,12 @@ export default function HomeExactA({
       items: [
         {
           label: 'NCERT Class 6–10 Science',
+          badge: '✨ NEW',
           onClick: () => openAction('super-coaching', { hubMode: 'ncert' }),
         },
         {
           label: 'Free Formula & GK PDFs',
+          badge: 'FREE',
           onClick: () => openAction('free-pdfs'),
         },
         {
@@ -701,8 +707,8 @@ export default function HomeExactA({
                 <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
                 Digialm Answer Key Checker
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
-                INSTANT
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60">
+                ⚡ TRENDING · INSTANT
               </span>
             </div>
 
@@ -1001,7 +1007,7 @@ export default function HomeExactA({
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
-                        FREE DEMO
+                        🎯 FREE SHIFT-1
                       </span>
                       <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
                         {t.exam} · {t.totalQuestions} Qs · {t.durationMinutes}m
@@ -1071,7 +1077,14 @@ export default function HomeExactA({
                       onClick={item.onClick}
                       className="w-full py-2.5 flex items-center justify-between gap-2 text-[13px] font-medium text-[#334155] dark:text-slate-300 hover:text-[#EA580C] dark:hover:text-[#FB923C] transition cursor-pointer text-left"
                     >
-                      <span>{item.label}</span>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span className="truncate">{item.label}</span>
+                        {item.badge && (
+                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black tracking-wide ${getLightCardBadgeClass(item.badge)}`}>
+                            {item.badge}
+                          </span>
+                        )}
+                      </span>
                       <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                     </button>
                   ))}
