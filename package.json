@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/generate-seo-pages.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "check:daily": "node scripts/check-daily-content.mjs",
-    "report:weekly": "node scripts/weekly-report.mjs"
+    "report:weekly": "node scripts/weekly-report.mjs",
+    "seo:indexnow": "node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",

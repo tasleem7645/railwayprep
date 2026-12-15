@@ -19,6 +19,7 @@ import AdBanner from './AdBanner';
 import ProgressBar from './ProgressBar';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { HOME_EXAM_TEST_COUNTS } from '../data/featuredHomeTests';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 import { testBucketProgress } from '../utils/progressSummary';
@@ -110,14 +111,17 @@ export default function TestSeriesExplorer({
     items.filter((i) => (isGuestDemoTest ? isGuestDemoTest(i.test) : i.test?.isFreeDemo)).length;
   const bucketProgress = (items) => testBucketProgress(items, attemptSummaries);
 
-  // Per-exam test counts for Exam pills
+  const isCatalogLoading = railwayTests.length <= 20;
+
+  // Per-exam test counts for Exam pills (seeded with stable full counts so pills never jump height on hydration)
   const examCounts = useMemo(() => {
     const map = {};
     for (const ex of EXAM_CATALOG_DEFS) {
-      map[ex.key] = dedupeItems(annotatedCatalog.filter((i) => i.meta?.examKey === ex.key)).length;
+      const count = dedupeItems(annotatedCatalog.filter((i) => i.meta?.examKey === ex.key)).length;
+      map[ex.key] = isCatalogLoading ? (HOME_EXAM_TEST_COUNTS[ex.key] || count) : count;
     }
     return map;
-  }, [annotatedCatalog]);
+  }, [annotatedCatalog, isCatalogLoading]);
 
   const isAllExams = currentSel.examKey === 'all';
   const effectiveExam = useMemo(() => {
@@ -412,7 +416,7 @@ export default function TestSeriesExplorer({
   const annualPrice = MONETIZATION_CONFIG.payments?.plans?.pass_pro_annual?.price || 49;
 
   return (
-    <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[75vh] text-[#102A43] dark:text-[#F8FAFC]">
+    <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[85vh] text-[#111827] dark:text-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
         {/* Saved In-Progress Tests */}
         <ContinueTestsSection
@@ -426,7 +430,7 @@ export default function TestSeriesExplorer({
         {/* OPTION 5: ASYMMETRIC BENTO TOP ROW (68% Hierarchy Control Hub / 32% Readiness & Strengths) */}
         <section aria-label="Mock Tests Catalog Filter Hub" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           {/* LEFT 68% (8/12 cols): 4-Row Labeled Bento Control Box */}
-          <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3 min-h-[340px]">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h1 className="font-display text-[20px] sm:text-[23px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">
@@ -441,7 +445,7 @@ export default function TestSeriesExplorer({
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 min-h-[260px]">
               {/* ROW 1: EXAM */}
               <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
                 <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
@@ -925,7 +929,7 @@ export default function TestSeriesExplorer({
             </Suspense>
           </section>
         ) : (
-          <section aria-label="Filtered Mock Tests" className="space-y-3.5">
+          <section aria-label="Filtered Mock Tests" className="space-y-3.5 min-h-[480px]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                 {[effectiveExam?.shortTitle || 'All RRB', effectiveStage?.shortLabel, selectedYearObj?.shortLabel || (effectiveYearKey === 'all' ? 'All Years' : null)].filter(Boolean).join(' • ')}

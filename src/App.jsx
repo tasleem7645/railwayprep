@@ -235,7 +235,7 @@ function RouteLoadingFallback({ route }) {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#E3EAF2] bg-white shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-3.5 space-y-3">
+            <div className="rounded-3xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs p-3.5 space-y-3">
               <div className="h-10 w-52 rounded-xl rp-shimmer" />
               <div className="aspect-[16/10] sm:aspect-video rounded-2xl rp-shimmer" />
             </div>
@@ -249,24 +249,41 @@ function RouteLoadingFallback({ route }) {
 
   if (route === 'mock-tests') {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] font-bold text-xs tabular-nums">
-            <span>3,110+ Bilingual Railway CBT Tests</span>
+      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Mock Tests Catalog">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3 min-h-[340px]">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h1 className="font-display text-[20px] sm:text-[23px] font-extrabold text-[#111827] dark:text-[#F8FAFC] leading-tight">
+                    Mock Tests Catalog
+                  </h1>
+                  <p className="text-xs sm:text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                    Select exam, CBT stage, notification year, and paper format — 1-click instant switching
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#111827] dark:text-[#E2E8F0] tabular-nums">
+                  3,110+ CBT Mocks
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                <div className="h-12 rounded-xl rp-shimmer" />
+                <div className="h-14 rounded-xl rp-shimmer" />
+                <div className="h-11 rounded-xl rp-shimmer" />
+                <div className="h-14 rounded-xl rp-shimmer" />
+              </div>
+            </div>
+            <div className="lg:col-span-4 space-y-3">
+              <div className="h-44 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 rp-shimmer" />
+              <div className="h-40 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 rp-shimmer" />
+            </div>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
-            Railway Online Test Series
-          </h1>
-          <p className="text-xs sm:text-sm text-[#5B6B7C]">
-            Choose your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
-          </p>
-          <div className="h-11 max-w-xl mx-auto rounded-xl rp-shimmer" />
-        </div>
-        <div className="h-28 rounded-2xl rp-shimmer" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="h-52 rounded-2xl rp-shimmer" />
-          <div className="h-52 rounded-2xl rp-shimmer" />
-          <div className="h-52 rounded-2xl rp-shimmer" />
+          <div className="h-14 rounded-2xl bg-[#181B22] border border-[#2A303E]" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-h-[480px]">
+            <div className="h-52 rounded-2xl rp-shimmer" />
+            <div className="h-52 rounded-2xl rp-shimmer" />
+            <div className="h-52 rounded-2xl rp-shimmer" />
+          </div>
         </div>
       </div>
     );
@@ -280,21 +297,21 @@ function RouteLoadingFallback({ route }) {
 
   if (isToolRoute(route) && route !== 'tools') {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E3EAF2]">
-          <div className="h-5 w-48 rounded-full rp-shimmer" />
-          <div className="h-4 w-32 rounded rp-shimmer" />
-        </div>
-        <div className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5 sm:p-6 space-y-4">
-          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight">
-            {heading}
-          </h1>
-          {description && <p className="text-xs sm:text-sm text-[#5B6B7C] max-w-3xl">{description}</p>}
-          <div className="h-24 rounded-xl rp-shimmer" />
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          <div className="lg:col-span-5 h-[360px] rounded-3xl rp-shimmer" />
-          <div className="lg:col-span-7 h-[360px] rounded-3xl rp-shimmer" />
+      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+          <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-5 sm:p-7 space-y-3 text-white">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-black uppercase tracking-wider">
+              Free Aspirant Tool • Instant Calculation
+            </span>
+            <h1 className="font-display text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+              {heading}
+            </h1>
+            {description && <p className="text-xs sm:text-sm text-slate-300 max-w-3xl">{description}</p>}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 h-[360px] rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+            <div className="lg:col-span-5 h-[360px] rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+          </div>
         </div>
       </div>
     );
@@ -302,41 +319,44 @@ function RouteLoadingFallback({ route }) {
 
   if (isRrbZoneRoute(route)) {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7 min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
-        <div className="h-5 w-48 rounded rp-shimmer" />
-        <div className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-6 sm:p-8 space-y-4 min-h-[220px]">
-          <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] tracking-tight">{heading}</h1>
-          {description && <p className="text-xs sm:text-sm text-[#5B6B7C] max-w-3xl">{description}</p>}
-          <div className="flex flex-wrap gap-2.5 pt-2">
-            <div className="h-10 w-44 rounded-xl rp-shimmer" />
-            <div className="h-10 w-44 rounded-xl rp-shimmer" />
+      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
+          <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-6 sm:p-8 space-y-4 min-h-[220px] text-white">
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{heading}</h1>
+            {description && <p className="text-xs sm:text-sm text-slate-300 max-w-3xl">{description}</p>}
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <div className="h-10 w-44 rounded-xl bg-white/10" />
+              <div className="h-10 w-44 rounded-xl bg-white/10" />
+            </div>
           </div>
+          <div className="h-64 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
         </div>
-        <div className="h-64 rounded-3xl rp-shimmer" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading module">
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] font-bold text-xs">
-          <span>RailwayPrep PRO • Interactive Module</span>
+    <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading module">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+        <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-6 sm:p-8 space-y-3 text-white">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EA580C] text-white font-bold text-xs uppercase tracking-wider">
+            <span>RailwayPrep PRO • Flagship Workspace</span>
+          </div>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            {heading}
+          </h1>
+          {description && (
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+              {description}
+            </p>
+          )}
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
-          {heading}
-        </h1>
-        {description && (
-          <p className="text-xs sm:text-sm text-[#5B6B7C] leading-relaxed">
-            {description}
-          </p>
-        )}
-      </div>
-      <div className="h-44 rounded-3xl rp-shimmer" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="h-44 rounded-2xl rp-shimmer" />
-        <div className="h-44 rounded-2xl rp-shimmer" />
-        <div className="h-44 rounded-2xl rp-shimmer" />
+        <div className="h-44 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="h-44 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+          <div className="h-44 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+          <div className="h-44 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] rp-shimmer" />
+        </div>
       </div>
     </div>
   );
@@ -896,6 +916,18 @@ export default function App() {
       savedSessions.length > 0 ||
       hasChallengeParam
     ) {
+      // Yield 1 paint frame on initial /mock-tests & /pyq-explorer route entry so the
+      // interactive shell renders cleanly before parsing the 2.5+ MB question banks.
+      if (activeTab === 'mock-tests' || activeTab === 'pyq-explorer') {
+        let timerId = null;
+        const rafId = window.requestAnimationFrame(() => {
+          timerId = window.setTimeout(() => ensureFullCatalogLoaded(), 25);
+        });
+        return () => {
+          window.cancelAnimationFrame(rafId);
+          if (timerId !== null) window.clearTimeout(timerId);
+        };
+      }
       ensureFullCatalogLoaded();
       return undefined;
     }

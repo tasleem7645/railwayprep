@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { CalendarDays, Crown } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
 import { resolvePassType } from '../utils/passType';
 import PassTypeBadge from './PassTypeBadge';
 
@@ -36,6 +35,7 @@ export default function PassDaysRemaining({ profile: profileProp = null, fetchOw
     let live = true;
     (async () => {
       try {
+        const { supabase } = await import('../lib/supabaseClient');
         const { data: { user } } = await supabase.auth.getUser();
         if (!user || !live) return;
         const [{ data }, { data: payment }] = await Promise.all([
@@ -56,9 +56,12 @@ export default function PassDaysRemaining({ profile: profileProp = null, fetchOw
   useEffect(() => {
     if (!profileProp?.id || profileProp.plan_key || profileProp.pass_type) return undefined;
     let live = true;
-    supabase.from('pass_pro_payments').select('plan_key')
-      .eq('user_id', profileProp.id).in('status', ['approved', 'verified'])
-      .order('created_at', { ascending: false }).limit(1).maybeSingle()
+    import('../lib/supabaseClient')
+      .then(({ supabase }) =>
+        supabase.from('pass_pro_payments').select('plan_key')
+          .eq('user_id', profileProp.id).in('status', ['approved', 'verified'])
+          .order('created_at', { ascending: false }).limit(1).maybeSingle()
+      )
       .then(({ data }) => { if (live && data?.plan_key) setPlanKey(data.plan_key); })
       .catch(() => {});
     return () => { live = false; };

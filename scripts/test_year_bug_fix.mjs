@@ -35,6 +35,9 @@ const EXPECTED = {
   'groupd-2024': 723,
   'groupd-2025': 53,
   'tech3-2024': 116,
+  'tech1-2024': 49,
+  'rpf-2024-si': 113,
+  'rpf-2024-constable': 253,
 };
 
 function examYearCounts() {
@@ -86,8 +89,8 @@ test('hierarchy year tiles are CEN years with held-in subtitles', () => {
   for (const exam of EXAM_CATALOG_DEFS) {
     for (const y of exam.years) {
       if (y.key === 'chapter-pool') continue; // pooled chapter tile, not a CEN cycle
-      assert.match(y.label, new RegExp(`^${y.key} Exam Cycle \\(CEN \\d\\d/${y.key}\\)$`), `${exam.key} ${y.key}: ${y.label}`);
-      assert.match(y.subtitle, /^(Held in |CBT-[12] Held in )/, `${exam.key} ${y.key} subtitle`);
+      assert.match(y.label, new RegExp(`^${y.key} Exam Cycle \\(CEN (RPF )?\\d\\d/${y.key}(?: & \\d\\d/${y.key})?\\)$`), `${exam.key} ${y.key}: ${y.label}`);
+      assert.match(y.subtitle, /^(Held in |CBT-[12] Held in |SI Held in )/, `${exam.key} ${y.key} subtitle`);
     }
   }
 });

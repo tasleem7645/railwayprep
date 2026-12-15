@@ -1,10 +1,14 @@
-import { supabase } from '../lib/supabaseClient';
 import {
   getCutoffBenchmark,
   estimateNormalizedScore,
   evaluateCutoffStatus,
   RRB_ZONES,
 } from './cutoffCalculator';
+
+async function getSupabaseClient() {
+  const { supabase } = await import('../lib/supabaseClient');
+  return supabase;
+}
 
 const DEVICE_HASH_KEY = 'railwayprep_ak_device_v1';
 const LOCAL_SHIFT_CACHE_KEY = 'railwayprep_ak_local_shifts_v1';
@@ -566,6 +570,7 @@ export async function fetchShiftRankAndPrediction({
 
   if (!rpcUnavailable && shiftKey) {
     try {
+      const supabase = await getSupabaseClient();
       if (qualifyingSummary && !isSampleDemo) {
         // Part B qualifying aggregate — separate preset/shift key, never merit.
         supabase.rpc('submit_answer_key_rank', {
@@ -704,6 +709,7 @@ export async function fetchExamShiftsComparison(examPreset = 'ntpc-grad-2025') {
     return { source: 'baseline', global_avg: null, global_top: null, shifts: [] };
   }
   try {
+    const supabase = await getSupabaseClient();
     const { data, error } = await supabase.rpc('get_exam_shifts_comparison', {
       p_exam_preset: examPreset,
     });
@@ -744,6 +750,7 @@ export async function fetchShiftObjectionCounts(shiftKey) {
     return { counts, userFlagged, isLive: false };
   }
   try {
+    const supabase = await getSupabaseClient();
     const { data, error } = await supabase.rpc('get_shift_objection_counts', {
       p_shift_key: shiftKey,
     });
@@ -783,6 +790,7 @@ export async function toggleQuestionObjectionFlag({ shiftKey, questionId, examPr
   const deviceHash = getOrCreateAnonDeviceHash();
   if (!v3ObjUnavailable) {
     try {
+      const supabase = await getSupabaseClient();
       const { data, error } = await supabase.rpc('flag_answer_key_objection', {
         p_shift_key: shiftKey,
         p_question_id: qidStr,

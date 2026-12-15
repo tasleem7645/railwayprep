@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Award, CheckCircle2 } from 'lucide-react';
 import PassDaysRemaining, { getPassDays } from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
-import { supabase } from '../lib/supabaseClient';
 
 // Pass Pro selling banners (Stitch variants): large navy (homepage),
 // light value banner (result page), compact strip (mock tests page).
@@ -23,6 +22,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
     let live = true;
     (async () => {
       try {
+        const { supabase } = await import('../lib/supabaseClient');
         const { data: { user } } = await supabase.auth.getUser();
         if (!user || !live) return;
         const [{ data }, { data: payment }] = await Promise.all([

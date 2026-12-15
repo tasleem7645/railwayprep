@@ -88,7 +88,7 @@
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        document.documentElement.style.backgroundColor = dark ? '#0B0E14' : '#F5F8FC';
+        document.documentElement.style.backgroundColor = dark ? '#0B0E14' : '#FAF9F6';
         var m = document.querySelector('meta[name="color-scheme"]');
         if (m) m.content = dark ? 'dark' : 'light';
         var tc = document.querySelector('meta[name="theme-color"]');
@@ -131,9 +131,9 @@
             if (document.getElementById('rp-app-callback')) return;
             var box = document.createElement('div');
             box.id = 'rp-app-callback';
-            box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#F5F8FC;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;text-align:center';
+            box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#FAF9F6;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;text-align:center';
             box.innerHTML =
-              '<div><h1 style="color:#102A43;font-size:22px;margin:0 0 10px">Almost done</h1>' +
+              '<div><h1 style="color:#181B22;font-size:22px;margin:0 0 10px">Almost done</h1>' +
               '<p style="color:#5B6B7C;font-size:15px;line-height:1.5;margin:0 0 20px">Tap below to finish signing in inside the RailwayPrep app.</p>' +
               '<a href="' + deepLink + '" style="display:inline-block;background:#C24E0A;color:#fff;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none">Open RailwayPrep App</a>' +
               '<p style="margin:18px 0 0"><a href="/" style="color:#1D6FB8;font-weight:700">Continue in browser instead</a></p></div>';
@@ -143,10 +143,10 @@
       })();
     </script>
     <style id="rp-critical">
-      html{background:#F5F8FC}html.dark{background:#0B0E14}
-      body{margin:0;background:#F5F8FC;color:#1C2733;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+      html{background:#FAF9F6}html.dark{background:#0B0E14}
+      body{margin:0;background:#FAF9F6;color:#111827;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
       html.dark body{background:#0B0E14;color:#F8FAFC}
-      .rp-boot{position:fixed;inset:0;z-index:9999;background:#F5F8FC;overflow:hidden;animation:rp-boot-out .5s ease 12s forwards}
+      .rp-boot{position:fixed;inset:0;z-index:9999;background:#FAF9F6;overflow:hidden;animation:rp-boot-out .5s ease 12s forwards}
       html.dark .rp-boot{background:#0B0E14}
       .rp-boot-bar{height:60px;background:#181B22;border-bottom:1px solid #2A303E;display:flex;align-items:center;gap:10px;padding:0 16px}
       html.dark .rp-boot-bar{background:#12151C;border-color:#252B3B}

@@ -29,6 +29,8 @@ export const TEST_CYCLE_META = {
   'groupd-2025': { cen: 'CEN 09/2025', heldIn: 'Aug 2026' },
   'tech3-2024': { cen: 'CEN 02/2024', heldIn: 'Dec 2024' },
   'tech1-2024': { cen: 'CEN 02/2024', heldIn: 'Dec 2024' },
+  'rpf-2024-si': { cen: 'CEN RPF 01/2024', heldIn: 'Dec 2024' },
+  'rpf-2024-constable': { cen: 'CEN RPF 02/2024', heldIn: 'Mar 2025' },
 };
 
 export function getTestCycleMeta(test) {

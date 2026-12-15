@@ -52,19 +52,8 @@ import {
   ChevronLeft,
 } from 'lucide-react';
 import AiInlineActionCard from './AiInlineActionCard';
-import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
-import AnswerKeyDistribution from './AnswerKeyDistribution';
+import { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
 import PreviousChecks from './PreviousChecks';
-import MeritChanceMeter from './answerKey/MeritChanceMeter';
-import WhereMarksWent from './answerKey/WhereMarksWent';
-import WhatIfSimulator from './answerKey/WhatIfSimulator';
-import ObjectionHelper from './answerKey/ObjectionHelper';
-import NextStepPlan from './answerKey/NextStepPlan';
-import ShareResultCard from './answerKey/ShareResultCard';
-import CompareChecks from './answerKey/CompareChecks';
-import RankHistoryGraph, { appendRankSnapshot } from './answerKey/RankHistoryGraph';
-import CategoryCutoffTable from './answerKey/CategoryCutoffTable';
-import ChallengeFriendCard from './answerKey/ChallengeFriendCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
 import BoardExamStageSelector from './BoardExamStageSelector';
 import { getStage, selectionFromPreset, detectSelectionFromTitle } from '../utils/checkerBoards';
@@ -116,6 +105,26 @@ import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const AnswerKeyVisualAnalytics = lazyWithRetry(() => import('./AnswerKeyVisualAnalytics'), lazy);
+const AnswerKeyFunnel = lazyWithRetry(() => import('./AnswerKeyFunnel'), lazy);
+const AnswerKeyDistribution = lazyWithRetry(() => import('./AnswerKeyDistribution'), lazy);
+const MeritChanceMeter = lazyWithRetry(() => import('./answerKey/MeritChanceMeter'), lazy);
+const WhereMarksWent = lazyWithRetry(() => import('./answerKey/WhereMarksWent'), lazy);
+const WhatIfSimulator = lazyWithRetry(() => import('./answerKey/WhatIfSimulator'), lazy);
+const ObjectionHelper = lazyWithRetry(() => import('./answerKey/ObjectionHelper'), lazy);
+const NextStepPlan = lazyWithRetry(() => import('./answerKey/NextStepPlan'), lazy);
+const ShareResultCard = lazyWithRetry(() => import('./answerKey/ShareResultCard'), lazy);
+const CompareChecks = lazyWithRetry(() => import('./answerKey/CompareChecks'), lazy);
+const RankHistoryGraph = lazyWithRetry(() => import('./answerKey/RankHistoryGraph'), lazy);
+const CategoryCutoffTable = lazyWithRetry(() => import('./answerKey/CategoryCutoffTable'), lazy);
+const ChallengeFriendCard = lazyWithRetry(() => import('./answerKey/ChallengeFriendCard'), lazy);
+
+function appendRankSnapshot(check, { rank, rankTotal, normalised } = {}, now = Date.now()) {
+  const history = Array.isArray(check?.history) ? check.history : [];
+  if (!rank) return history;
+  const last = history[history.length - 1];
+  if (last && last.rank === rank && last.rankTotal === rankTotal) return history;
+  return [...history, { ts: now, rank, rankTotal: rankTotal ?? null, normalised: normalised ?? null }].slice(-30);
+}
 
 const ZONES_LIST = RRB_ZONES.filter((z) => z.code !== 'ALL');
 const isValidZone = (code) => ZONES_LIST.some((z) => z.code === code);
@@ -2244,14 +2253,16 @@ export default function AnswerKeyCheckerPanel({
                   );
                 })()}
 
-                <MeritChanceMeter
-                  result={result}
-                  rankReport={zoneCode ? rankReport : null}
-                  category={category}
-                  zoneCode={zoneCode}
-                  normalisedScore={liveNormEst?.normalizedScore ?? null}
-                  rankLoading={rankLoading}
-                />
+                <Suspense fallback={<div className="h-24 rounded-xl rp-shimmer" aria-busy="true" />}>
+                  <MeritChanceMeter
+                    result={result}
+                    rankReport={zoneCode ? rankReport : null}
+                    category={category}
+                    zoneCode={zoneCode}
+                    normalisedScore={liveNormEst?.normalizedScore ?? null}
+                    rankLoading={rankLoading}
+                  />
+                </Suspense>
 
                 {!zoneCode && (
                   <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5 space-y-2.5">
@@ -3002,20 +3013,22 @@ export default function AnswerKeyCheckerPanel({
                 </div>
               </div>
 
-              <AnswerKeyFunnel
-                result={result}
-                rankReport={rankReport}
-                category={category}
-                user={user}
-                hasPassPro={hasPassPro}
-                passProQuote={passProQuote}
-                examPreset={activeExamPreset}
-                onOpenAuth={onOpenAuth}
-                onOpenPassPro={onOpenPassPro}
-                onNavigateRoute={onNavigateRoute}
-                onShareWhatsApp={handleShareWhatsApp}
-                onShareTelegram={handleShareTelegramGroup}
-              />
+              <Suspense fallback={<div className="h-28 rounded-2xl rp-shimmer" aria-busy="true" />}>
+                <AnswerKeyFunnel
+                  result={result}
+                  rankReport={rankReport}
+                  category={category}
+                  user={user}
+                  hasPassPro={hasPassPro}
+                  passProQuote={passProQuote}
+                  examPreset={activeExamPreset}
+                  onOpenAuth={onOpenAuth}
+                  onOpenPassPro={onOpenPassPro}
+                  onNavigateRoute={onNavigateRoute}
+                  onShareWhatsApp={handleShareWhatsApp}
+                  onShareTelegram={handleShareTelegramGroup}
+                />
+              </Suspense>
             </>
           )}
 
@@ -3036,25 +3049,27 @@ export default function AnswerKeyCheckerPanel({
                 );
               })()}
 
-              <CategoryCutoffTable
-                examPreset={result.examPreset || examPreset}
-                examTitle={result.examTitle}
-                zoneCode={zoneCode}
-                category={category}
-                score={activeMeritScore}
-                maxMarks={activeMeritMax || null}
-              />
-
-              <div id="toppers-distribution" className="scroll-mt-32">
-                <AnswerKeyDistribution
-                  examPreset={activeExamPreset}
-                  examLabel={activePresetObj.label}
-                  shiftKey={result?.shiftKey || null}
-                  cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
-                  cutoffZoneCode={zoneCode || null}
+              <Suspense fallback={<div className="h-48 rounded-2xl rp-shimmer" aria-busy="true" />}>
+                <CategoryCutoffTable
+                  examPreset={result.examPreset || examPreset}
+                  examTitle={result.examTitle}
+                  zoneCode={zoneCode}
                   category={category}
+                  score={activeMeritScore}
+                  maxMarks={activeMeritMax || null}
                 />
-              </div>
+
+                <div id="toppers-distribution" className="scroll-mt-32">
+                  <AnswerKeyDistribution
+                    examPreset={activeExamPreset}
+                    examLabel={activePresetObj.label}
+                    shiftKey={result?.shiftKey || null}
+                    cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
+                    cutoffZoneCode={zoneCode || null}
+                    category={category}
+                  />
+                </div>
+              </Suspense>
 
               <Suspense fallback={<div className="h-64 rounded-3xl rp-shimmer" aria-busy="true" />}>
                 <AnswerKeyVisualAnalytics
@@ -3072,37 +3087,39 @@ export default function AnswerKeyCheckerPanel({
           {/* TAB 3: ANALYSIS, WHAT-IF & OBJECTIONS */}
           {resultTab === 'analysis' && (
             <div id="result-analysis" className="scroll-mt-32 space-y-5">
-              <WhereMarksWent result={result} />
+              <Suspense fallback={<div className="h-64 rounded-2xl rp-shimmer" aria-busy="true" />}>
+                <WhereMarksWent result={result} />
 
-              <WhatIfSimulator
-                result={result}
-                rankReport={rankReport}
-                normalisedScore={liveNormEst?.normalizedScore ?? null}
-              />
-
-              <div id="objection-helper" className="scroll-mt-32">
-                <ObjectionHelper
+                <WhatIfSimulator
                   result={result}
-                  objectionData={objectionData}
-                  onToggleFlag={handleToggleQuestionFlag}
+                  rankReport={rankReport}
+                  normalisedScore={liveNormEst?.normalizedScore ?? null}
                 />
-              </div>
 
-              <NextStepPlan
-                result={result}
-                onNavigateRoute={onNavigateRoute}
-                onStartWeakDrill={handleLaunchWeakDrill}
-              />
+                <div id="objection-helper" className="scroll-mt-32">
+                  <ObjectionHelper
+                    result={result}
+                    objectionData={objectionData}
+                    onToggleFlag={handleToggleQuestionFlag}
+                  />
+                </div>
 
-              <CompareChecks
-                key={currentCheckId || 'compare-checks'}
-                checks={previousChecks}
-                defaultSelectedIds={currentCheck
-                  ? [currentCheck.id, ...previousChecks.filter((c) => c.id !== currentCheck.id).slice(0, 1).map((c) => c.id)]
-                  : undefined}
-              />
+                <NextStepPlan
+                  result={result}
+                  onNavigateRoute={onNavigateRoute}
+                  onStartWeakDrill={handleLaunchWeakDrill}
+                />
 
-              {currentCheck && <RankHistoryGraph check={currentCheck} />}
+                <CompareChecks
+                  key={currentCheckId || 'compare-checks'}
+                  checks={previousChecks}
+                  defaultSelectedIds={currentCheck
+                    ? [currentCheck.id, ...previousChecks.filter((c) => c.id !== currentCheck.id).slice(0, 1).map((c) => c.id)]
+                    : undefined}
+                />
+
+                {currentCheck && <RankHistoryGraph check={currentCheck} />}
+              </Suspense>
             </div>
           )}
 
@@ -3261,31 +3278,33 @@ export default function AnswerKeyCheckerPanel({
 
               {/* Privacy-safe mapping: only shareable fields are passed —
                   candidate name and roll number never reach the card. */}
-              <ShareResultCard
-                result={{
-                  examTitle: result.examTitle,
-                  score: activeMeritScore,
-                  maxMarks: activeMeritMax,
-                  normalised: liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? null,
-                  rank: rankReport?.shiftStats?.overall_rank ?? null,
-                  rankTotal: rankReport?.shiftStats?.total_in_shift ?? null,
-                  category,
-                  zoneCode,
-                  percentile: rankReport?.shiftStats?.percentile ?? null,
-                }}
-                shareUrl={directCheckerUrl}
-              />
-
-              <div id="friend-challenge" className="scroll-mt-32">
-                <ChallengeFriendCard
-                  score={activeMeritScore}
-                  maxMarks={activeMeritMax || null}
-                  rank={rankReport?.shiftStats?.overall_rank ?? null}
-                  rankTotal={rankReport?.shiftStats?.total_in_shift ?? null}
-                  examTitle={result.examTitle}
-                  challengeUrl={shareUrl}
+              <Suspense fallback={<div className="h-48 rounded-2xl rp-shimmer" aria-busy="true" />}>
+                <ShareResultCard
+                  result={{
+                    examTitle: result.examTitle,
+                    score: activeMeritScore,
+                    maxMarks: activeMeritMax,
+                    normalised: liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? null,
+                    rank: rankReport?.shiftStats?.overall_rank ?? null,
+                    rankTotal: rankReport?.shiftStats?.total_in_shift ?? null,
+                    category,
+                    zoneCode,
+                    percentile: rankReport?.shiftStats?.percentile ?? null,
+                  }}
+                  shareUrl={directCheckerUrl}
                 />
-              </div>
+
+                <div id="friend-challenge" className="scroll-mt-32">
+                  <ChallengeFriendCard
+                    score={activeMeritScore}
+                    maxMarks={activeMeritMax || null}
+                    rank={rankReport?.shiftStats?.overall_rank ?? null}
+                    rankTotal={rankReport?.shiftStats?.total_in_shift ?? null}
+                    examTitle={result.examTitle}
+                    challengeUrl={shareUrl}
+                  />
+                </div>
+              </Suspense>
             </div>
           )}
 
@@ -3763,27 +3782,31 @@ export default function AnswerKeyCheckerPanel({
 
         {(embeddedInPredictor || activeService === 'toppers') && (
         <div id="toppers-distribution" className="scroll-mt-20">
-          <AnswerKeyDistribution
-            examPreset={activeExamPreset}
-            examLabel={activePresetObj.label}
-            shiftKey={result?.shiftKey || null}
-            cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
-            cutoffZoneCode={zoneCode || null}
-            category={category}
-          />
+          <Suspense fallback={<div className="h-44 rounded-2xl rp-shimmer" aria-busy="true" />}>
+            <AnswerKeyDistribution
+              examPreset={activeExamPreset}
+              examLabel={activePresetObj.label}
+              shiftKey={result?.shiftKey || null}
+              cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
+              cutoffZoneCode={zoneCode || null}
+              category={category}
+            />
+          </Suspense>
         </div>
         )}
 
         {(embeddedInPredictor ? !result : activeService === 'category') && (
           <div id="category-cutoff" className="scroll-mt-20">
-            <CategoryCutoffTable
-              examPreset={activeExamPreset}
-              examTitle={activePresetObj.label}
-              zoneCode={zoneCode}
-              category={category}
-              score={result ? activeMeritScore : null}
-              maxMarks={activePresetObj.maxMarks || null}
-            />
+            <Suspense fallback={<div className="h-44 rounded-2xl rp-shimmer" aria-busy="true" />}>
+              <CategoryCutoffTable
+                examPreset={activeExamPreset}
+                examTitle={activePresetObj.label}
+                zoneCode={zoneCode}
+                category={category}
+                score={result ? activeMeritScore : null}
+                maxMarks={activePresetObj.maxMarks || null}
+              />
+            </Suspense>
           </div>
         )}
 
