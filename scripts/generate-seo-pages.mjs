@@ -465,6 +465,10 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><a href="${landing.lang === 'hi' ? '/hi' : '/'}" style="color:#1D6FB8;">${L.home}</a> › <a href="/syllabus" style="color:#1D6FB8;">${L.exams}</a> › ${escapeHtml(landing.crumb)}</p>
         ${counterpartHtml}
         <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
+        ${landing.quickAnswer ? `<section aria-label="${escapeHtml(L.quickAnswer || 'Quick answer')}" style="border:1px solid #F0C9A8;border-left:4px solid #EA580C;background:#FFF7EF;border-radius:8px;padding:14px 16px;margin:14px 0;">
+          <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#C24E0A;">${escapeHtml(L.quickAnswer || 'Quick answer')}</p>
+          <p style="margin:6px 0 0;font-size:16px;font-weight:500;color:#1C2733;">${escapeHtml(landing.quickAnswer)}</p>
+        </section>` : ''}
         <p>${escapeHtml(route.description)}</p>
         <p>
           ${landing.mockLinks

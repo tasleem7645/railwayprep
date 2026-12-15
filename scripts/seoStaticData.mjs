@@ -12,6 +12,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-ntpc': {
     crumb: 'RRB NTPC', cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC expected cutoff benchmarks' },
     heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
+    quickAnswer: "RRB NTPC CBT-1 has 100 questions in 90 minutes (General Awareness 40, Mathematics 30, General Intelligence & Reasoning 30) and CBT-2 has 120 questions in 90 minutes, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) NTPC mock tests you can start without login, plus previous-year questions with solutions.",
     syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
     mockLinks: [
       { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate mock tests' },
@@ -30,6 +31,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-alp': {
     crumb: 'RRB ALP', cutoff: { href: '/rrb-alp-cutoff', label: 'ALP expected cutoff benchmarks' },
     heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
+    quickAnswer: "RRB ALP CBT-1 is a screening test of 75 questions in 60 minutes, followed by CBT-2 Part A (100 questions in 90 minutes), the Part B trade test (75 questions in 60 minutes with a mandatory 35% qualifying mark) and CBAT, with +1 mark per correct answer and -0.33 for each wrong answer in CBT-1 and CBT-2 Part A. RailwayPrep offers free bilingual (Hindi + English) ALP mock tests you can start without login, plus previous-year questions with solutions.",
     syllabusIds: ['rrb-alp'],
     mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP mock tests' }],
     guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', label: 'ALP syllabus, medical & CBAT guide' },
@@ -46,6 +48,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-group-d': {
     crumb: 'RRB Group D', cutoff: { href: '/rrb-group-d-cutoff', label: 'Group D expected cutoff benchmarks' },
     heading: 'RRB Group D (Level-1) — CBT Pattern, Syllabus and Mock Tests',
+    quickAnswer: "RRB Group D (Level-1) has a single-stage CBT of 100 questions in 90 minutes (Reasoning 30, Mathematics 25, General Science 25, General Awareness 20), followed by PET, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) Group D mock tests you can start without login, plus previous-year questions with solutions.",
     syllabusIds: ['rrb-group-d'],
     mockLinks: [{ href: '/mock-tests?exam=groupd', label: 'Group D mock tests' }],
     guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 & RPF guide' },
@@ -61,6 +64,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-rpf': {
     crumb: 'RPF SI & Constable',
     heading: 'RPF SI & Constable — CBT Pattern, Syllabus and Practice',
+    quickAnswer: "RPF SI & Constable has a single-stage CBT of 120 questions in 90 minutes (General Awareness 50, Arithmetic 35, General Intelligence & Reasoning 35), followed by PMT and PET, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) previous-year-question practice sets for the three RPF CBT subjects, with solutions.",
     syllabusIds: ['rpf-si-constable'],
     mockLinks: [
       { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC practice sets (GA + Arithmetic + Reasoning)' },
@@ -91,6 +95,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-technician': {
     crumb: 'RRB Technician', cutoff: { href: '/rrb-technician-cutoff', label: 'Technician expected cutoff benchmarks' },
     heading: 'RRB Technician Grade I & III — CBT Pattern, Syllabus and Mock Tests',
+    quickAnswer: "RRB Technician Grade-III and Grade-I Signal each have a single-stage CBT of 100 questions in 90 minutes (Grade-III is led by General Science with 40 questions; Grade-I Signal includes Basic Science & Engineering and Basics of Computers & Applications), with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) Technician mock tests you can start without login, plus previous-year questions with solutions.",
     syllabusIds: ['rrb-technician'],
     mockLinks: [{ href: '/mock-tests?exam=tech3', label: 'Technician mock tests' }],
     guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician & JE exam guide' },
@@ -106,6 +111,7 @@ export const EXAM_LANDING_STATIC = {
   'rrb-je': {
     crumb: 'RRB JE',
     heading: 'RRB JE (Junior Engineer) — CBT-1 & CBT-2 Pattern, Syllabus and Practice',
+    quickAnswer: "RRB JE CBT-1 is a screening test of 100 questions in 90 minutes and CBT-2 has 150 questions in 120 minutes including 100 Technical Abilities questions from your engineering branch, with +1 mark per correct answer and -0.33 for each wrong answer. RailwayPrep offers free bilingual (Hindi + English) previous-year-question practice sets for the JE CBT-1 subjects, with solutions.",
     syllabusIds: ['rrb-je'],
     mockLinks: [
       { href: '/mock-tests?exam=tech3', label: 'Technician practice sets (Science + Maths)' },
@@ -140,7 +146,7 @@ export const EXAM_LANDING_STATIC = {
 
 // Hindi landing static copy (/hi/*). Pattern numbers mirror English entries.
 export const HI_LABELS = {
-  home: 'होम', exams: 'रेलवे परीक्षाएँ', qualification: 'योग्यता', pattern: 'परीक्षा पैटर्न',
+  home: 'होम', quickAnswer: 'त्वरित उत्तर', exams: 'रेलवे परीक्षाएँ', qualification: 'योग्यता', pattern: 'परीक्षा पैटर्न',
   subject: 'विषय', questions: 'प्रश्न', marks: 'अंक', syllabus: 'सिलेबस सारांश',
   stages: 'चयन चरण', start: 'अभ्यास शुरू करें', pyq: 'पिछले वर्षों के प्रश्न',
   pyqTopic: 'विषयवार पिछले वर्षों के प्रश्न (PYQ)',
@@ -153,7 +159,7 @@ export const HI_LABELS = {
   disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
 };
 export const EN_LABELS = {
-  home: 'Home', exams: 'Railway Exams', qualification: 'Qualification', pattern: 'Exam pattern',
+  home: 'Home', quickAnswer: 'Quick answer', exams: 'Railway Exams', qualification: 'Qualification', pattern: 'Exam pattern',
   subject: 'Subject', questions: 'Questions', marks: 'Marks', syllabus: 'Syllabus summary',
   stages: 'Selection stages', start: 'Start practising', pyq: 'Previous-year questions',
   pyqTopic: 'Topic-wise previous-year questions (PYQs)',
@@ -205,6 +211,7 @@ export const SUBJECT_HI_STATIC = {
 EXAM_LANDING_STATIC['hi/rrb-ntpc'] = {
   ...EXAM_LANDING_STATIC['rrb-ntpc'], lang: 'hi',
   heading: 'RRB NTPC — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+  quickAnswer: "RRB NTPC CBT-1 में 90 मिनट में 100 प्रश्न होते हैं (सामान्य जागरूकता 40, गणित 30, सामान्य बुद्धिमत्ता व रीज़निंग 30) और CBT-2 में 90 मिनट में 120 प्रश्न होते हैं; हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर मुफ़्त द्विभाषी (हिंदी + English) NTPC मॉक टेस्ट बिना लॉगिन शुरू कर सकते हैं, साथ में हल सहित पिछले वर्षों के प्रश्न भी हैं।",
   mockLinks: [
     { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate मॉक टेस्ट' },
     { href: '/mock-tests?exam=ntpc-ug', label: 'NTPC UG (12वीं) मॉक टेस्ट' },
@@ -229,6 +236,7 @@ EXAM_LANDING_STATIC['hi/rrb-ntpc'] = {
 EXAM_LANDING_STATIC['hi/rrb-alp'] = {
   ...EXAM_LANDING_STATIC['rrb-alp'], lang: 'hi',
   heading: 'RRB ALP — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+  quickAnswer: "RRB ALP CBT-1, 60 मिनट में 75 प्रश्नों का स्क्रीनिंग टेस्ट है, इसके बाद CBT-2 Part A (90 मिनट में 100 प्रश्न), Part B ट्रेड टेस्ट (60 मिनट में 75 प्रश्न, 35% अंक अनिवार्य) और CBAT होता है; CBT-1 और CBT-2 Part A में हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर मुफ़्त द्विभाषी (हिंदी + English) ALP मॉक टेस्ट बिना लॉगिन शुरू कर सकते हैं, साथ में हल सहित पिछले वर्षों के प्रश्न भी हैं।",
   mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP मॉक टेस्ट' }],
   guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', label: 'ALP सिलेबस, मेडिकल और CBAT गाइड' },
   answerKey: { href: '/tools/rrb-alp-answer-key-calculator', label: 'ALP आंसर की स्कोर चेकर' },
@@ -251,6 +259,7 @@ EXAM_LANDING_STATIC['hi/rrb-alp'] = {
 EXAM_LANDING_STATIC['hi/rrb-group-d'] = {
   ...EXAM_LANDING_STATIC['rrb-group-d'], lang: 'hi',
   heading: 'RRB Group D (Level-1) — CBT पैटर्न, सिलेबस और मॉक टेस्ट',
+  quickAnswer: "RRB Group D (Level-1) में 90 मिनट में 100 प्रश्नों का एकल चरण CBT होता है (रीज़निंग 30, गणित 25, सामान्य विज्ञान 25, सामान्य जागरूकता 20), इसके बाद PET होता है; हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर मुफ़्त द्विभाषी (हिंदी + English) Group D मॉक टेस्ट बिना लॉगिन शुरू कर सकते हैं, साथ में हल सहित पिछले वर्षों के प्रश्न भी हैं।",
   mockLinks: [{ href: '/mock-tests?exam=groupd', label: 'Group D मॉक टेस्ट' }],
   guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 और RPF गाइड' },
   answerKey: { href: '/tools/rrb-group-d-answer-key-calculator', label: 'Group D आंसर की स्कोर चेकर' },
@@ -273,6 +282,7 @@ EXAM_LANDING_STATIC['hi/rrb-group-d'] = {
 EXAM_LANDING_STATIC['hi/rrb-rpf'] = {
   ...EXAM_LANDING_STATIC['rrb-rpf'], lang: 'hi',
   heading: 'RPF SI और Constable — CBT पैटर्न, सिलेबस और अभ्यास',
+  quickAnswer: "RPF SI और Constable में 90 मिनट में 120 प्रश्नों का एकल चरण CBT होता है (सामान्य जागरूकता 50, अंकगणित 35, सामान्य बुद्धिमत्ता व रीज़निंग 35), इसके बाद PMT और PET होता है; हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर RPF CBT के तीनों विषयों के मुफ़्त द्विभाषी (हिंदी + English) पिछले वर्षों के प्रश्नों के प्रैक्टिस सेट हल सहित उपलब्ध हैं।",
   mockLinks: [
     { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC प्रैक्टिस सेट (सामान्य जागरूकता + अंकगणित + रीज़निंग)' },
     { href: '/mock-tests?exam=groupd', label: 'Group D प्रैक्टिस सेट' },
@@ -304,6 +314,7 @@ EXAM_LANDING_STATIC['hi/rrb-rpf'] = {
 EXAM_LANDING_STATIC['hi/rrb-technician'] = {
   ...EXAM_LANDING_STATIC['rrb-technician'], lang: 'hi',
   heading: 'RRB Technician Grade I और III — CBT पैटर्न, सिलेबस और मॉक टेस्ट',
+  quickAnswer: "RRB Technician Grade-III और Grade-I Signal दोनों में 90 मिनट में 100 प्रश्नों का एकल चरण CBT होता है (Grade-III में सामान्य विज्ञान के 40 प्रश्न सबसे ज़्यादा हैं; Grade-I Signal में बेसिक साइंस व इंजीनियरिंग और कंप्यूटर व एप्लिकेशन की मूल बातें शामिल हैं); हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर मुफ़्त द्विभाषी (हिंदी + English) Technician मॉक टेस्ट बिना लॉगिन शुरू कर सकते हैं, साथ में हल सहित पिछले वर्षों के प्रश्न भी हैं।",
   mockLinks: [{ href: '/mock-tests?exam=tech3', label: 'Technician मॉक टेस्ट' }],
   guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician और JE परीक्षा गाइड' },
   answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', label: 'Technician और JE आंसर की स्कोर चेकर' },
@@ -324,6 +335,7 @@ EXAM_LANDING_STATIC['hi/rrb-technician'] = {
 EXAM_LANDING_STATIC['hi/rrb-je'] = {
   ...EXAM_LANDING_STATIC['rrb-je'], lang: 'hi',
   heading: 'RRB JE (Junior Engineer) — CBT-1 और CBT-2 पैटर्न, सिलेबस और अभ्यास',
+  quickAnswer: "RRB JE CBT-1, 90 मिनट में 100 प्रश्नों का स्क्रीनिंग टेस्ट है और CBT-2 में 120 मिनट में 150 प्रश्न होते हैं, जिनमें आपकी इंजीनियरिंग शाखा से तकनीकी योग्यता के 100 प्रश्न शामिल हैं; हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर -0.33 अंक होता है। RailwayPrep पर JE CBT-1 के विषयों के मुफ़्त द्विभाषी (हिंदी + English) पिछले वर्षों के प्रश्नों के प्रैक्टिस सेट हल सहित उपलब्ध हैं।",
   mockLinks: [
     { href: '/mock-tests?exam=tech3', label: 'Technician प्रैक्टिस सेट (विज्ञान + गणित)' },
     { href: '/mock-tests?exam=alp', label: 'ALP प्रैक्टिस सेट' },
