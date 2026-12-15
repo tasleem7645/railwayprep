@@ -28,6 +28,7 @@ import { loadReadingProgressMap } from '../utils/readingProgress';
 import { chapterTileProgress, chaptersReadingProgress } from '../utils/progressSummary';
 import { MATHS_CHAPTER_CATALOG } from '../data/maths/mathsCatalog';
 import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
+import { REASONING_CHAPTER_CATALOG } from '../data/reasoning/reasoningCatalog';
 
 // Subject notes landing page (/notes/<slug>). All items, PYQ links, sibling
 // subject notes and FAQs render open in DOM (zero gated click-walls) so
@@ -54,7 +55,9 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
       ? chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap)
       : cat.slug === 'science'
         ? chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap)
-        : null;
+        : cat.slug === 'reasoning'
+          ? chaptersReadingProgress('reasoning', REASONING_CHAPTER_CATALOG, progressMap)
+          : null;
   const faqs = notesCategoryFaqs(cat);
   const others = NOTES_CATEGORIES.filter((c) => c.slug !== cat.slug);
 
@@ -71,6 +74,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
 
   const itemMeta = (item) =>
     item.route === 'free-pdfs' ? { label: 'Formula & Shortcut Sheets', icon: FileDown, tone: 'orange' }
+    : item.route === 'notes/reasoning-quick-revision' ? { label: 'Exam-Eve Quick Revision Hub', icon: Zap, tone: 'amber' }
     : item.route.startsWith('guides/') ? { label: 'Guides', icon: Sparkles, tone: 'amber' }
     : item.route === 'tools/railway-flashcards' ? { label: 'Flashcards', icon: Layers, tone: 'green' }
     : item.route === 'current-affairs' ? { label: 'Current Affairs', icon: Zap, tone: 'blue' }

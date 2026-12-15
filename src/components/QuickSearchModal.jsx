@@ -16,7 +16,12 @@ import {
   TrainFront,
 } from 'lucide-react';
 import { TOOL_SUBROUTES, SEO_ROUTES } from '../utils/seoConfig';
-import { NCERT_SEO_CHAPTERS, RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
+import {
+  NCERT_SEO_CHAPTERS,
+  REASONING_SEO_CHAPTERS,
+  REASONING_QUICK_REVISION_ROUTE,
+  RRB_ZONE_SEO_ENTRIES,
+} from '../data/seoExpansionData';
 import { getAllStudyGuides } from '../data/studyGuidesData';
 import { PYQ_TOPICS } from '../data/pyqTopicsData';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData';
@@ -156,6 +161,30 @@ export default function QuickSearchModal({
         keywords: `${ch.keywords} ${ch.slug} ncert science`,
         icon: BookOpen,
         action: () => onSelectTab(`notes/${ch.slug}`),
+      });
+    });
+
+    // 3b. 19 Railway Reasoning Chapters + Exam-Eve Quick Revision Vault
+    items.push({
+      id: 'reasoning:quick-revision',
+      category: 'Reasoning Hub',
+      group: 'Notes',
+      title: 'Reasoning Quick Revision Vault (All 19 Chapters Formulas & Traps)',
+      subtitle: 'All formulas, EJOTY, Syllogism 100-50, Seating/Direction tricks & A4 PDF',
+      keywords: `${REASONING_QUICK_REVISION_ROUTE.keywords} reasoning quick formula revision`,
+      icon: Sparkles,
+      action: () => onSelectTab(REASONING_QUICK_REVISION_ROUTE.routeKey),
+    });
+    REASONING_SEO_CHAPTERS.forEach((ch) => {
+      items.push({
+        id: `reasoning:${ch.slug}`,
+        category: `Reasoning Ch ${ch.chapterNumber}`,
+        group: 'Notes',
+        title: `Ch ${ch.chapterNumber}: ${ch.titleEn} (${ch.titleHi})`,
+        subtitle: `${ch.pyqHits}+ PYQs · Interactive 3D Lab, Flowchart & 2-3 Qs/Type`,
+        keywords: `${ch.keywords} ${ch.slug} reasoning alp ntpc group d`,
+        icon: BookOpen,
+        action: () => onSelectTab(ch.routeKey),
       });
     });
 

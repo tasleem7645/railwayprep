@@ -31,8 +31,10 @@ import {
 } from '../src/utils/seoConfig.js';
 import {
   NCERT_SEO_CHAPTERS,
+  REASONING_SEO_CHAPTERS,
   RRB_ZONE_SEO_ENTRIES,
   getNcertSeoBySlug,
+  getReasoningSeoBySlug,
   getRrbZoneSeoBySlug,
   matchNoticesForZone,
 } from '../src/data/seoExpansionData.js';
@@ -50,6 +52,10 @@ import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInf
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
+import {
+  REASONING_CHAPTER_CATALOG,
+  REASONING_QUICK_REVISION_ITEMS,
+} from '../src/data/reasoning/reasoningCatalog.js';
 import {
   normalizeConfusionBreaker,
   pickLocalized,
@@ -722,6 +728,15 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </ul>
         </section>
         <section style="margin-top:20px;">
+          <h2>Railway Reasoning Complete 19-Chapter Interactive Index (ALP, NTPC, Group D, JE &amp; Tech)</h2>
+          <p><a href="/notes/reasoning-quick-revision" style="color:#5eead4;font-weight:700;">⚡ Open Exam-Eve All-19-Chapter Quick Formula &amp; Concept Revision Vault</a></p>
+          <ul>
+            ${REASONING_SEO_CHAPTERS.map(
+              (c) => `<li><a href="${escapeHtml(c.path)}" style="color:#5eead4;">Ch ${c.chapterNumber}: ${escapeHtml(c.titleEn)} (${escapeHtml(c.titleHi)})</a> — ${c.pyqHits}+ PYQs</li>`
+            ).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:20px;">
           <h2>Railway Mathematics Mastery Curriculum (Active Masterclasses &amp; Track Roadmap)</h2>
           ${renderHtmlTable(
             ['Ch #', 'Chapter Name', 'Track', 'Status'],
@@ -819,9 +834,34 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         </section>
       </article>`;
   } else if (isNcertNotesRoute(route.routeKey)) {
-    const noteMeta = getNcertSeoBySlug(extractNcertNoteSlug(route.routeKey));
+    const noteSlug = extractNcertNoteSlug(route.routeKey);
+    const noteMeta = getNcertSeoBySlug(noteSlug);
     const chapterData = noteMeta ? extra.ncertDataMap?.get(noteMeta.chapterId) : null;
-    if (noteMeta) {
+    if (route.routeKey === 'notes/reasoning-quick-revision') {
+      mainInner = `
+        <article>
+          <p><a href="/notes/reasoning" style="color:#5eead4;">← All 19 Reasoning Chapters</a> | <a href="/free-pdfs" style="color:#5eead4;">Free A4 Printable PDFs</a></p>
+          <h1>${escapeHtml(route.title)}</h1>
+          <p>${escapeHtml(route.description)}</p>
+          ${REASONING_QUICK_REVISION_ITEMS.map(
+            (item) => `<section style="margin-top:18px;padding:12px;border:1px solid #1e293b;border-radius:8px;">
+              <h2>Ch ${item.chapterNumber}: ${escapeHtml(item.title?.en || '')} (${escapeHtml(item.title?.hi || '')})</h2>
+              <p><strong>Weightage:</strong> ${escapeHtml(item.pyqBadge || '')}</p>
+              <ul>
+                ${(item.formulas || []).map((f) => `<li>${escapeHtml(cleanReadableText(f.en || f))} — ${escapeHtml(cleanReadableText(f.hi || ''))}</li>`).join('\n')}
+              </ul>
+              <p>${escapeHtml(cleanReadableText(item.summary?.en || ''))} (${escapeHtml(cleanReadableText(item.summary?.hi || ''))})</p>
+              ${item.trap?.en ? `<p style="color:#fbbf24;"><strong>Trap Alert:</strong> ${escapeHtml(cleanReadableText(item.trap.en))} | ${escapeHtml(cleanReadableText(item.trap.hi || ''))}</p>` : ''}
+            </section>`
+          ).join('\n')}
+          <section style="margin-top:22px;">
+            <h2>Explore Individual Reasoning Chapters (2–3 Solved PYQs Per Type)</h2>
+            <ul>
+              ${REASONING_SEO_CHAPTERS.map((c) => `<li><a href="${escapeHtml(c.path)}" style="color:#5eead4;">Ch ${c.chapterNumber}: ${escapeHtml(c.titleEn)} (${escapeHtml(c.titleHi)})</a></li>`).join('\n')}
+            </ul>
+          </section>
+        </article>`;
+    } else if (noteMeta) {
       const quickBullets = (chapterData?.quickRevision60Sec || []).map((item) =>
         cleanReadableText(pickLocalized(item, 'en'))
       );
@@ -894,6 +934,79 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             </ul>
           </section>
         </article>`;
+    } else {
+      const rMeta = getReasoningSeoBySlug(noteSlug);
+      const rData = rMeta ? extra.reasoningDataMap?.get(rMeta.chapterId) : null;
+      if (rMeta) {
+        const quickBullets = (rData?.quickRevision60Sec || []).map((item) =>
+          cleanReadableText(pickLocalized(item, 'en'))
+        );
+        const quickBulletsHi = (rData?.quickRevision60Sec || []).map((item) =>
+          cleanReadableText(pickLocalized(item, 'hi'))
+        );
+        const secTitles = (rData?.sections || []).map((s) => ({
+          en: cleanReadableText(pickLocalized(s.title, 'en')),
+          hi: cleanReadableText(pickLocalized(s.title, 'hi')),
+        }));
+        const trapRows = (rData?.trapAlerts || []).map((t) => [
+          cleanReadableText(pickLocalized(t.title || t.heading, 'en')),
+          cleanReadableText(pickLocalized(t.trap || t.wrong, 'en')),
+          cleanReadableText(pickLocalized(t.fix || t.right, 'en')),
+        ]);
+        const samplePyqs = (rData?.pyqBank || []).slice(0, 6);
+        const siblingReasoning = REASONING_SEO_CHAPTERS.filter(
+          (n) => n.chapterId !== rMeta.chapterId && n.trackId === rMeta.trackId
+        );
+
+        mainInner = `
+          <article>
+            <p><a href="/notes/reasoning" style="color:#5eead4;">← All 19 Reasoning Chapters</a> | <a href="/notes/reasoning-quick-revision" style="color:#5eead4;">⚡ Quick Formula Vault</a></p>
+            <h1>Railway Reasoning Chapter ${rMeta.chapterNumber}: ${escapeHtml(rMeta.titleEn)} (${escapeHtml(rMeta.titleHi)})</h1>
+            <p>${escapeHtml(rMeta.taglineEn)}</p>
+            <p>${escapeHtml(rMeta.taglineHi)}</p>
+            ${rData?.weightageBars?.length ? `<section style="margin-top:20px;">
+              <h2>Topic Weightage (${rMeta.pyqHits}+ Non-RPF PYQs: ALP, NTPC, Group D, JE &amp; Tech)</h2>
+              ${renderHtmlTable(
+                ['Concept / Sub-Topic', 'Exam Weightage'],
+                rData.weightageBars.map((w) => [cleanReadableText(pickLocalized(w.label, 'en')), `${w.pct}%`])
+              )}
+            </section>` : ''}
+            ${quickBullets.length ? `<section style="margin-top:20px;">
+              <h2>60-Second Rapid Revision Rules (English &amp; Hindi)</h2>
+              <ul>${quickBullets.map((b, idx) => `<li>${escapeHtml(b)}${quickBulletsHi[idx] ? `<br/><span style="color:#94a3b8;">${escapeHtml(quickBulletsHi[idx])}</span>` : ''}</li>`).join('\n')}</ul>
+            </section>` : ''}
+            ${secTitles.length ? `<section style="margin-top:20px;">
+              <h2>Concept Sections &amp; Interactive Diagrams Covered</h2>
+              <ol>${secTitles.map((s) => `<li><strong>${escapeHtml(s.en)}</strong> (${escapeHtml(s.hi)})</li>`).join('\n')}</ol>
+            </section>` : ''}
+            ${trapRows.length ? `<section style="margin-top:20px;">
+              <h2>Exam Hall Trap Alerts</h2>
+              ${renderHtmlTable(['Trap Topic', 'Common Mistake', 'Golden Fix'], trapRows)}
+            </section>` : ''}
+            ${samplePyqs.length ? `<section style="margin-top:20px;">
+              <h2>Curated Type-Wise Practice &amp; Railway PYQs (2–3 Qs Per Type)</h2>
+              ${samplePyqs
+                .map((q, idx) => {
+                  const qEn = cleanReadableText(pickLocalized(q.question, 'en'));
+                  const qHi = cleanReadableText(pickLocalized(q.question, 'hi'));
+                  const ans = Array.isArray(q.options?.en) ? cleanReadableText(q.options.en[q.correctIndex]) : '';
+                  const smart = cleanReadableText(pickLocalized(q.solution?.methods?.[1]?.steps || q.solution?.methods?.[0]?.steps || q.solution, 'en'));
+                  return `<div style="margin:12px 0;padding:12px;border:1px solid #1e293b;border-radius:8px;">
+                    <p><strong>Q${idx + 1} (${escapeHtml(q.examTag || 'RRB PYQ')}):</strong> ${escapeHtml(qEn)}</p>
+                    ${qHi ? `<p style="color:#cbd5e1;">${escapeHtml(qHi)}</p>` : ''}
+                    <p style="color:#5eead4;"><strong>Answer:</strong> ${escapeHtml(ans)}${smart ? ` — ${escapeHtml(smart)}` : ''}</p>
+                  </div>`;
+                })
+                .join('\n')}
+            </section>` : ''}
+            <section style="margin-top:22px;">
+              <h2>Related Reasoning Chapters in This Track</h2>
+              <ul>
+                ${siblingReasoning.map((s) => `<li><a href="${escapeHtml(s.path)}" style="color:#5eead4;">Ch ${s.chapterNumber}: ${escapeHtml(s.titleEn)} (${escapeHtml(s.titleHi)})</a></li>`).join('\n')}
+              </ul>
+            </section>
+          </article>`;
+      }
     }
   } else if (route.routeKey === 'rrb') {
     mainInner = `
@@ -1955,6 +2068,25 @@ async function loadNcertDataMap() {
   return map;
 }
 
+async function loadReasoningDataMap() {
+  const map = new Map();
+  for (const ch of REASONING_CHAPTER_CATALOG) {
+    if (typeof ch.loader !== 'function') continue;
+    try {
+      const mod = await ch.loader();
+      const loaded =
+        (mod && mod.sections ? mod : null) ||
+        mod?.default ||
+        Object.values(mod || {}).find((v) => v && typeof v === 'object' && Array.isArray(v.sections)) ||
+        Object.values(mod || {})[0];
+      if (loaded) map.set(ch.id, loaded);
+    } catch (err) {
+      console.warn(`⚠️ SEO Generator: Failed loading reasoning ${ch.id}:`, err?.message || err);
+    }
+  }
+  return map;
+}
+
 function loadLiveNoticesCache() {
   try {
     const raw = fs.readFileSync(path.join(PUBLIC_DIR, 'live_notices_cache.json'), 'utf8');
@@ -1976,8 +2108,9 @@ async function main() {
   const meta = getPublicBusinessMeta();
   const googleHeadTagsHtml = buildGoogleVerificationTags();
   const ncertDataMap = await loadNcertDataMap();
+  const reasoningDataMap = await loadReasoningDataMap();
   const liveNotices = loadLiveNoticesCache();
-  const extra = { ncertDataMap, liveNotices };
+  const extra = { ncertDataMap, reasoningDataMap, liveNotices };
   const assetsDir = path.join(DIST_DIR, 'assets');
   const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
 

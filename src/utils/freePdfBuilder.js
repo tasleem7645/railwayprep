@@ -1,6 +1,7 @@
 // Pure builder generating branded A4 printable HTML booklets for Free Notes & Formula PDF Hub
 import { CHEATSHEETS_DATA } from '../data/cheatsheetsData.js';
 import { RAILWAY_FLASHCARDS } from '../data/railwayFlashcardsData.js';
+import { REASONING_QUICK_REVISION_ITEMS } from '../data/reasoning/reasoningCatalog.js';
 
 export const FREE_PDF_PACKS = [
   {
@@ -39,6 +40,15 @@ export const FREE_PDF_PACKS = [
     topicCount: RAILWAY_FLASHCARDS.length,
     description: 'Complete all-in-one cram booklet combining Railway Zones HQ, Biology facts, Chemistry formulas & Polity Articles.',
   },
+  {
+    id: 'reasoning-alp-a4',
+    title: 'Railway 19-Chapter Reasoning Exam-Eve Quick Revision Sheet',
+    titleHi: 'रेलवे 19-अध्याय रीज़निंग संपूर्ण सूत्र व ट्रैप रिवीजन (A4 Sheet)',
+    badge: 'Reasoning • All 19 Chapters',
+    accent: 'orange',
+    topicCount: REASONING_QUICK_REVISION_ITEMS.length,
+    description: 'Bilingual rules, EJOTY/Opposite-27, Syllogism 100-50, Seating/Direction shortcuts, Critical Reasoning & trap alerts for ALP, NTPC, Group D, JE & Tech.',
+  },
 ];
 
 function esc(s = '') {
@@ -68,6 +78,22 @@ export function buildFreePdfSheetHtml(packId) {
           </div>`
         ).join('')}
       </div>`;
+  } else if (pack.id === 'reasoning-alp-a4') {
+    sectionsHtml = REASONING_QUICK_REVISION_ITEMS.map(
+      (item) => `<div class="topic">
+        <h2>Ch ${esc(item.chapterNumber)}: ${esc(item.title?.en)} — ${esc(item.title?.hi)} <span class="hi">(${esc(item.pyqBadge)})</span></h2>
+        ${(item.formulas || [])
+          .map(
+            (f) => `<div class="formula-row">
+              <strong>Formula / Rule:</strong> <code>${esc(f.en)}</code>
+              <div class="desc">${esc(f.hi)}</div>
+            </div>`
+          )
+          .join('')}
+        ${item.summary?.en ? `<div class="desc" style="margin-top:4px;"><strong>Concept:</strong> ${esc(item.summary.en)} (${esc(item.summary.hi)})</div>` : ''}
+        ${item.trap?.en ? `<div class="tip">⚠ Trap Alert: ${esc(item.trap.en)} | ${esc(item.trap.hi)}</div>` : ''}
+      </div>`
+    ).join('');
   } else {
     const subjKey = pack.id.startsWith('physics')
       ? 'physics'

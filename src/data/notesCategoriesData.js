@@ -3,7 +3,7 @@
 // count is derived from the underlying data files, never hand-typed.
 
 import { CHEATSHEETS_DATA } from './cheatsheetsData.js';
-import { NCERT_SEO_CHAPTERS } from './seoExpansionData.js';
+import { NCERT_SEO_CHAPTERS, REASONING_SEO_CHAPTERS, REASONING_QUICK_REVISION_ROUTE } from './seoExpansionData.js';
 import { MATHS_CHAPTER_CATALOG } from './maths/mathsCatalog.js';
 import { RAILWAY_FLASHCARDS } from './railwayFlashcardsData.js';
 import { CURRENT_AFFAIRS_ENTRIES } from './currentAffairsData.js';
@@ -83,8 +83,22 @@ export const NOTES_CATEGORIES = [
     name: 'Reasoning & Intelligence',
     nameHi: 'रीज़निंग',
     blurb:
-      'Reasoning shortcut notes and trick guides for the highest-volume RRB Reasoning chapters: analogy, series, coding-decoding, clock and dice rules.',
+      'Interactive 19-chapter Railway Reasoning notes with flowcharts, 3D labs, formulas & 2-3 curated PYQs per type — plus the All-19 Exam-Eve Quick Revision Vault for ALP, NTPC, Group D, JE & Technician.',
     items: [
+      {
+        title: 'Exam-Eve Quick Revision Vault (All 19 Chapters Formulas & Traps)',
+        subtitle: 'All concepts, EJOTY/Opposite-27, Syllogism 100-50, Seating/Direction rules & A4 printable PDF',
+        href: REASONING_QUICK_REVISION_ROUTE.path,
+        route: REASONING_QUICK_REVISION_ROUTE.routeKey,
+      },
+      ...REASONING_SEO_CHAPTERS.map((c) => ({
+        chapterId: c.chapterId,
+        hub: 'reasoning',
+        title: `Ch ${c.chapterNumber}: ${c.titleEn}`,
+        subtitle: `${c.titleHi} · ${c.pyqHits}+ PYQs · Flowchart + 3D Lab + 2-3 Qs/Type`,
+        href: c.path,
+        route: c.routeKey,
+      })),
       ...cheatItems('reasoning', '/free-pdfs', 'free-pdfs'),
       {
         title: 'Reasoning Tricks Guide — Syllogism, Series, Clock, Dice & Coding',

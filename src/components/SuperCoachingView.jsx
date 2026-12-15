@@ -5,11 +5,16 @@ import {
   SUBJECT_SECTIONS,
   NCERT_CHAPTER_CATALOG,
 } from '../data/ncert/ncertCatalog';
-import { getNcertSlugByChapterId } from '../data/seoExpansionData';
+import { getNcertSlugByChapterId, getReasoningSlugByChapterId } from '../data/seoExpansionData';
 import {
   MATHS_TRACKS,
   MATHS_CHAPTER_CATALOG,
 } from '../data/maths/mathsCatalog';
+import {
+  REASONING_TRACKS,
+  REASONING_CHAPTER_CATALOG,
+  REASONING_QUICK_REVISION_ITEMS,
+} from '../data/reasoning/reasoningCatalog';
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
@@ -27,6 +32,8 @@ import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../u
 
 const NcertProReader = lazyWithRetry(() => import('./ncert/NcertProReader'), lazy);
 const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), lazy);
+const ReasoningProReader = lazyWithRetry(() => import('./reasoning/ReasoningProReader'), lazy);
+const ReasoningQuickRevisionView = lazyWithRetry(() => import('./reasoning/ReasoningQuickRevisionView'), lazy);
 const CmsPublished = lazyWithRetry(() => import('./CmsPublished'), lazy);
 import { FREE_PDF_PACKS, buildFreePdfSheetHtml } from '../utils/freePdfBuilder';
 import { trackEvent } from '../utils/googleServices';
@@ -54,19 +61,25 @@ export default function SuperCoachingView({
   initialHubMode = 'home',
   initialNcertChapterId = null,
   onNcertChapterChange = null,
+  initialReasoningChapterId = null,
+  initialReasoningQuickRevision = false,
+  onReasoningChapterChange = null,
   onNavigateTab = null,
 }) {
   const [hubMode, setHubMode] = useState(() =>
     String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
-  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important' | 'pdfs'
+  ); // 'home' | 'all' | 'maths' | 'ncert' | 'reasoning' | 'shortcuts' | 'important' | 'pdfs'
   const [selectedClass, setSelectedClass] = useState('all'); // 'all' | 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
+  const [reasoningTrackFilter, setReasoningTrackFilter] = useState('all');
   const [catalogLang, setCatalogLang] = useState('hi'); // chapter content language
   const [downloadedPackId, setDownloadedPackId] = useState(null);
-  // Active NCERT / Maths Chapter Reader State
+  // Active NCERT / Maths / Reasoning Chapter Reader State
   const [activeChapterData, setActiveChapterData] = useState(null);
   const [activeMathsData, setActiveMathsData] = useState(null);
+  const [activeReasoningData, setActiveReasoningData] = useState(null);
+  const [quickRevisionOpen, setQuickRevisionOpen] = useState(() => Boolean(initialReasoningQuickRevision));
   const [loadingChapterId, setLoadingChapterId] = useState(null);
   const [chapterLoadError, setChapterLoadError] = useState('');
   const [progressMap, setProgressMap] = useState(() => loadReadingProgressMap());
@@ -74,11 +87,11 @@ export default function SuperCoachingView({
 
   // Refresh real reading progress whenever the hub (re)appears.
   useEffect(() => {
-    if (!activeChapterData && !activeMathsData) {
+    if (!activeChapterData && !activeMathsData && !activeReasoningData && !quickRevisionOpen) {
       setProgressMap(loadReadingProgressMap());
       setImportantCount(countImportantPoints());
     }
-  }, [activeChapterData, activeMathsData, hubMode]);
+  }, [activeChapterData, activeMathsData, activeReasoningData, quickRevisionOpen, hubMode]);
 
   // Classic Formula / Shortcut Notes State
   const [selectedSubject, setSelectedSubject] = useState(() => {
@@ -205,6 +218,35 @@ export default function SuperCoachingView({
     }
   };
 
+  const handleOpenReasoningChapter = async (chapter, opts = {}) => {
+    if (!chapter?.loader) return;
+    setLoadingChapterId(chapter.id);
+    setChapterLoadError('');
+    try {
+      const mod = await chapter.loader();
+      const loaded =
+        (mod && mod.sections ? mod : null) ||
+        mod?.default ||
+        Object.values(mod || {}).find((v) => v && typeof v === 'object' && Array.isArray(v.sections)) ||
+        Object.values(mod || {})[0];
+      if (!loaded) throw new Error('Empty chapter module');
+      setActiveChapterData(null);
+      setActiveMathsData(null);
+      setQuickRevisionOpen(false);
+      setActiveReasoningData(loaded);
+      if (!opts.skipUrlCallback) {
+        onReasoningChapterChange?.(chapter);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      console.error('Failed to load Reasoning chapter:', err);
+      if (isChunkLoadError(err) && triggerOneTimeChunkReload()) return;
+      setChapterLoadError(catalogLang === 'hi' ? 'रीज़निंग अध्याय लोड करने में समस्या आई। कृपया पुनः प्रयास करें।' : 'Failed to load Reasoning chapter. Please retry.');
+    } finally {
+      setLoadingChapterId(null);
+    }
+  };
+
   useEffect(() => {
     if (!initialNcertChapterId) {
       setActiveChapterData(null);
@@ -218,6 +260,27 @@ export default function SuperCoachingView({
       handleOpenNcertChapter(target, { skipUrlCallback: true });
     }
   }, [initialNcertChapterId]);
+
+  useEffect(() => {
+    if (initialReasoningQuickRevision) {
+      setHubMode('reasoning');
+      setActiveReasoningData(null);
+      setQuickRevisionOpen(true);
+      return;
+    }
+    setQuickRevisionOpen(false);
+    if (!initialReasoningChapterId) {
+      setActiveReasoningData(null);
+      return;
+    }
+    const target = REASONING_CHAPTER_CATALOG.find((c) => c.id === initialReasoningChapterId);
+    if (!target) return;
+    setHubMode('reasoning');
+    setReasoningTrackFilter('all');
+    if (activeReasoningData?.id !== target.id) {
+      handleOpenReasoningChapter(target, { skipUrlCallback: true });
+    }
+  }, [initialReasoningChapterId, initialReasoningQuickRevision]);
 
   const openChapterFromProgress = (entry) => {
     if (!entry) return;
@@ -233,6 +296,9 @@ export default function SuperCoachingView({
     } else if (entry.hub === 'maths') {
       const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
       if (target) { setHubMode('maths'); handleOpenMathsChapter(target); }
+    } else if (entry.hub === 'reasoning') {
+      const target = REASONING_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
+      if (target) { setHubMode('reasoning'); handleOpenReasoningChapter(target); }
     } else {
       const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
       if (target) { setHubMode('ncert'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
@@ -256,7 +322,7 @@ export default function SuperCoachingView({
   // Tile progress objects (real reading data) for every notes level.
   const pyqStatsByChapter = chapterPyqStatsByChapter();
   const chapterTileProgressWithPyq = (hub, ch) => {
-    if (ch.status !== 'live') return null;
+    if (ch.status && ch.status !== 'live') return null;
     const base = chapterTileProgress(chapterProgress(hub, ch.id));
     const stats = pyqStatsByChapter[`${hub}:${ch.id}`];
     if (stats?.weak) {
@@ -273,7 +339,7 @@ export default function SuperCoachingView({
   // Checker-tile badge for a chapter: real status / reading progress.
   const chapterBadge = (hub, ch, revised) => {
     if (loadingChapterId === ch.id) return 'Loading';
-    if (ch.status !== 'live') return 'Coming soon';
+    if (ch.status && ch.status !== 'live') return 'Coming soon';
     if (revised) return 'Revised';
     const entry = chapterProgress(hub, ch.id);
     if (entry?.completed) return 'Completed';
@@ -283,8 +349,8 @@ export default function SuperCoachingView({
 
   // Next / related live chapter for the chapter-end card.
   const neighbourChapters = (hub, currentId) => {
-    const catalog = hub === 'maths' ? MATHS_CHAPTER_CATALOG : NCERT_CHAPTER_CATALOG;
-    const live = catalog.filter((c) => c.status === 'live' && c.loader);
+    const catalog = hub === 'maths' ? MATHS_CHAPTER_CATALOG : hub === 'reasoning' ? REASONING_CHAPTER_CATALOG : NCERT_CHAPTER_CATALOG;
+    const live = catalog.filter((c) => (!c.status || c.status === 'live') && c.loader);
     const idx = live.findIndex((c) => c.id === currentId);
     if (idx < 0) return {};
     const current = live[idx];
@@ -294,11 +360,12 @@ export default function SuperCoachingView({
         (c) =>
           c.id !== currentId &&
           c.id !== next?.id &&
-          (hub === 'maths' ? c.trackId === current.trackId : c.subjectId === current.subjectId && c.classId === current.classId)
+          (hub === 'maths' || hub === 'reasoning' ? c.trackId === current.trackId : c.subjectId === current.subjectId && c.classId === current.classId)
       ) || live.find((c) => c.id !== currentId && c.id !== next?.id) || null;
     const open = (ch) => () => {
       if (!ch) return;
       if (hub === 'maths') handleOpenMathsChapter(ch);
+      else if (hub === 'reasoning') handleOpenReasoningChapter(ch);
       else { if (selectedClass !== 'all') setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
     };
     return {
@@ -352,6 +419,14 @@ export default function SuperCoachingView({
       return {};
     }
   }, [activeMathsData]);
+
+  const reasoningRevisedMap = useMemo(() => {
+    try {
+      return JSON.parse(localStorage.getItem('railwayprep_reasoning_revised_v1') || '{}');
+    } catch {
+      return {};
+    }
+  }, [activeReasoningData]);
 
   // ---- 'All' flexibility helpers ----
   // All Subjects combines the chapter catalogues with the Reasoning and
@@ -428,6 +503,18 @@ export default function SuperCoachingView({
       badge: chapterBadge('ncert', ch, Boolean(revisedMap[ch.id])),
       progress: chapterTileProgressWithPyq('ncert', ch),
       onClick: () => handleOpenNcertChapter(ch),
+    };
+  };
+  const reasoningChapterTile = (ch) => {
+    const track = REASONING_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
+    return {
+      icon: Brain,
+      tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]',
+      title: `Ch ${ch.chapterNumber}: ${ch.title[catalogLang]}`,
+      desc: `${track ? `${track} \u2022 ` : ''}${ch.pyqHits}+ PYQs \u2022 2-3 Qs/Type \u2022 ${ch.tagline[catalogLang]}`,
+      badge: chapterBadge('reasoning', ch, Boolean(reasoningRevisedMap[ch.id])),
+      progress: chapterTileProgressWithPyq('reasoning', ch),
+      onClick: () => handleOpenReasoningChapter(ch),
     };
   };
   const shortcutNoteTile = (note) => ({
@@ -538,8 +625,83 @@ export default function SuperCoachingView({
     );
   }
 
+  // If a full Reasoning Chapter Reader is open
+  if (activeReasoningData) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        <Suspense
+          fallback={
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
+              Loading Interactive Reasoning Reader &amp; 3D Visual Lab...
+            </div>
+          }
+        >
+          <ReasoningProReader
+            chapterData={activeReasoningData}
+            allChapters={REASONING_CHAPTER_CATALOG}
+            onSelectChapter={(ch) => handleOpenReasoningChapter(ch)}
+            onOpenQuickRevision={() => {
+              setActiveReasoningData(null);
+              setQuickRevisionOpen(true);
+              onReasoningChapterChange?.('quick-revision');
+            }}
+            onBack={() => {
+              setActiveReasoningData(null);
+              onReasoningChapterChange?.(null);
+            }}
+            onStartChapterQuiz={onStartChapterQuiz}
+            {...neighbourChapters('reasoning', activeReasoningData.id)}
+          />
+        </Suspense>
+        <AiInlineActionCard
+          title={`AI Reasoning Shortcut: ${activeReasoningData.title?.[catalogLang] || activeReasoningData.title?.en || 'Reasoning Chapter'}`}
+          subtitle="Instant exam-hall shortcut, polarity/pattern check, and top RRB PYQ trap alert"
+          buttonLabel="Explain Reasoning Trick with AI"
+          payloadBuilder={() => ({
+            mode: 'concept_help',
+            topic: 'Railway Reasoning Mastery',
+            conceptTitle: activeReasoningData.title?.en || activeReasoningData.id,
+            conceptSnippet: activeReasoningData.subtitle?.en || activeReasoningData.quickRevision60Sec?.[0]?.en || '',
+          })}
+          lang={catalogLang}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          compact
+        />
+      </div>
+    );
+  }
+
+  // If Exam-Eve All-19 Quick Revision Vault is open
+  if (quickRevisionOpen) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        <Suspense
+          fallback={
+            <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
+              Loading Exam-Eve 19-Chapter Reasoning Formula Vault...
+            </div>
+          }
+        >
+          <ReasoningQuickRevisionView
+            tracks={REASONING_TRACKS}
+            chapters={REASONING_CHAPTER_CATALOG}
+            revisionItems={REASONING_QUICK_REVISION_ITEMS}
+            onOpenChapter={(ch) => handleOpenReasoningChapter(ch)}
+            onBack={() => {
+              setQuickRevisionOpen(false);
+              onReasoningChapterChange?.(null);
+            }}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   const ncertProgress = chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap);
   const mathsProgress = chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap);
+  const reasoningProgress = chaptersReadingProgress('reasoning', REASONING_CHAPTER_CATALOG, progressMap);
   const activePillar =
     hubMode === 'pdfs'
       ? 'pdfs'
@@ -621,6 +783,9 @@ export default function SuperCoachingView({
                 {NCERT_CHAPTER_CATALOG.length} NCERT Science
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
+                {REASONING_CHAPTER_CATALOG.length} Reasoning Chapters
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
                 {MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length}/{MATHS_CHAPTER_CATALOG.length} Maths Live
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-white">
@@ -633,10 +798,10 @@ export default function SuperCoachingView({
           </div>
 
           <div className="space-y-2.5">
-            {renderSearchBox("Search Ohm's Law, Optics, Railway Zones, CI/SI tricks...", true)}
+            {renderSearchBox("Search Optics, Syllogism, Coding, Blood Relation, CI/SI tricks...", true)}
             <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
               <span className="text-white/55 font-semibold mr-1">Trending:</span>
-              {['Optics', 'Electricity', 'Percentage', 'Railway Zones', 'Acids'].map((tag) => (
+              {['Optics', 'Syllogism', 'Coding', 'Percentage', 'Railway Zones'].map((tag) => (
                 <button
                   key={tag}
                   type="button"
@@ -714,6 +879,14 @@ export default function SuperCoachingView({
                 </div>
                 <ProgressBar pct={mathsProgress.pct} tone="green" className="mt-1" />
               </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#243444] dark:text-[#E2E8F0]">Railway Reasoning Mastery (19 Ch)</span>
+                  <span className="font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{reasoningProgress?.label || 'Not started yet • 0%'}</span>
+                </div>
+                <ProgressBar pct={reasoningProgress?.pct || 0} tone="green" className="mt-1" />
+              </div>
             </div>
           </div>
 
@@ -736,6 +909,7 @@ export default function SuperCoachingView({
           `${p.title} ${p.titleHi} ${p.description} ${p.badge}`.toLowerCase().includes(q)
         );
         const groups = [
+          { label: 'Reasoning Chapters (19)', tiles: REASONING_CHAPTER_CATALOG.filter(matchesChapterSearch).map(reasoningChapterTile) },
           { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
           { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
           { label: 'Formulas & Shortcut Vault', tiles: SUPER_COACHING_DATA.filter(matchesNoteSearch).map(shortcutNoteTile) },
@@ -810,7 +984,7 @@ export default function SuperCoachingView({
                 icon: BookOpen,
                 badge: 'CHAPTER HUB',
                 title: 'Chapter-Wise Smart Notes',
-                desc: `${NCERT_CHAPTER_CATALOG.length} NCERT Science + ${MATHS_CHAPTER_CATALOG.length} Maths + Reasoning & GK`,
+                desc: `${NCERT_CHAPTER_CATALOG.length} NCERT + ${REASONING_CHAPTER_CATALOG.length} Reasoning + ${MATHS_CHAPTER_CATALOG.length} Maths & GK`,
                 onClick: () => {
                   if (activePillar !== 'notes') setHubMode('ncert');
                   setNoteReaderOpen(false);
@@ -886,6 +1060,7 @@ export default function SuperCoachingView({
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
                     { id: 'ncert', label: `NCERT Science (${NCERT_CHAPTER_CATALOG.length})` },
+                    { id: 'reasoning', label: `Reasoning (${REASONING_CHAPTER_CATALOG.length})` },
                     { id: 'maths', label: `Mathematics (${MATHS_CHAPTER_CATALOG.length})` },
                     { id: 'all', label: 'All Subjects' },
                   ].map((tab) => {
@@ -907,14 +1082,13 @@ export default function SuperCoachingView({
                   })}
                   <button
                     type="button"
-                    onClick={() =>
-                      onNavigateTab
-                        ? onNavigateTab('notes/reasoning')
-                        : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setNoteReaderOpen(true))
-                    }
-                    className="px-3 py-2 rounded-xl text-xs font-bold text-[#3D4A57] dark:text-[#CBD5E1] hover:bg-[#F4F7FA] dark:hover:bg-[#1B2230] cursor-pointer"
+                    onClick={() => {
+                      setQuickRevisionOpen(true);
+                      onReasoningChapterChange?.('quick-revision');
+                    }}
+                    className="px-3 py-2 rounded-xl text-xs font-extrabold text-[#EA580C] dark:text-[#FF8A3D] bg-[#EA580C]/10 dark:bg-[#EA580C]/20 hover:bg-[#EA580C]/15 cursor-pointer"
                   >
-                    Reasoning ({reasoningNotes.length})
+                    ⚡ Reasoning Quick Formula Vault
                   </button>
                   <button
                     type="button"
@@ -1064,6 +1238,168 @@ export default function SuperCoachingView({
                 </div>
               )}
 
+              {/* Reasoning Track Filter Pills + Quick Revision Banner + 19-Chapter Grid */}
+              {effectiveSubjectTab === 'reasoning' && (
+                <div className="space-y-4">
+                  {/* Reasoning Quick Revision & Visual Hero Banner */}
+                  <div className="rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-4 sm:p-5 text-white shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <div className="md:col-span-8 space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase">
+                          ALP • NTPC • GROUP D • JE • TECH
+                        </span>
+                        <span className="text-[11px] font-bold text-white/75">
+                          19 PYQ-Mapped Chapters • 2–3 Qs per Type
+                        </span>
+                      </div>
+                      <h2 className="font-display text-lg sm:text-xl font-extrabold text-white">
+                        Interactive Railway Reasoning Hub (Flowcharts, 3D Labs &amp; Bilingual Tricks)
+                      </h2>
+                      <p className="text-xs text-white/75 leading-relaxed">
+                        Every topic uses concise visual rules, 3D interactive simulators (Compass, Seating, 100–50 Syllogism, EJOTY Coding, Age/Blood Tree), decision flowcharts &amp; exam-eve formulas.
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQuickRevisionOpen(true);
+                            onReasoningChapterChange?.('quick-revision');
+                          }}
+                          className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          <Zap className="w-4 h-4" />
+                          <span>Exam-Eve All-19 Quick Formula Revision</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadFreePdfPack('reasoning-alp-a4', 'print')}
+                          className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          <Printer className="w-3.5 h-3.5" />
+                          <span>Print All-19 A4 PDF</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => goRoute('notes/reasoning')}
+                          className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
+                        >
+                          SEO Directory →
+                        </button>
+                      </div>
+                    </div>
+                    <div className="md:col-span-4">
+                      <img
+                        src="/reasoning-notes/hero-reasoning-hub.webp"
+                        alt="Railway Reasoning 3D Concept Illustration"
+                        loading="lazy"
+                        className="w-full h-36 sm:h-40 object-cover rounded-xl border border-white/15"
+                      />
+                    </div>
+                  </div>
+
+                  {/* 4 Track Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setReasoningTrackFilter('all')}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                        reasoningTrackFilter === 'all'
+                          ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                          : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                      }`}
+                    >
+                      All Tracks ({REASONING_CHAPTER_CATALOG.length})
+                    </button>
+                    {REASONING_TRACKS.map((trk) => (
+                      <button
+                        key={trk.id}
+                        type="button"
+                        onClick={() => setReasoningTrackFilter(trk.id)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                          reasoningTrackFilter === trk.id
+                            ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
+                            : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
+                        }`}
+                      >
+                        {trk.shortLabel[catalogLang] || trk.shortLabel.en}
+                      </button>
+                    ))}
+                  </div>
+
+                  <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {REASONING_CHAPTER_CATALOG.filter(
+                      (ch) => reasoningTrackFilter === 'all' || ch.trackId === reasoningTrackFilter
+                    ).map((ch) => {
+                      const track = REASONING_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel?.[catalogLang] || 'Reasoning';
+                      const badge = chapterBadge('reasoning', ch, Boolean(reasoningRevisedMap[ch.id]));
+                      const entry = chapterProgress('reasoning', ch.id);
+                      const pct = Math.min(100, Math.max(0, Math.round(entry?.progressPct || 0)));
+                      return (
+                        <div
+                          key={ch.id}
+                          className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 shadow-sm p-4 flex flex-col justify-between gap-3 transition-colors"
+                        >
+                          <div className="space-y-2">
+                            {ch.imageUrl && (
+                              <img
+                                src={ch.imageUrl}
+                                alt={ch.title[catalogLang]}
+                                loading="lazy"
+                                className="w-full h-24 object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
+                              />
+                            )}
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] text-[10px] font-black uppercase">
+                                <Brain className="w-3.5 h-3.5" />
+                                <span>{track}</span>
+                              </span>
+                              <span className="text-[11px] font-black text-[#EA580C] dark:text-[#FF8A3D]">
+                                {ch.pyqHits}+ PYQs
+                              </span>
+                            </div>
+                            <div>
+                              <div className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8]">
+                                Chapter {ch.chapterNumber} • {badge}
+                              </div>
+                              <h3 className="text-sm sm:text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-0.5 leading-snug">
+                                {ch.title[catalogLang]}
+                              </h3>
+                              <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1 line-clamp-2">
+                                {ch.tagline[catalogLang]}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2.5 pt-1">
+                            <ProgressBar pct={entry?.completed ? 100 : pct} tone="green" />
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                disabled={loadingChapterId === ch.id}
+                                onClick={() => handleOpenReasoningChapter(ch)}
+                                className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black transition-colors cursor-pointer"
+                              >
+                                {loadingChapterId === ch.id ? 'Loading...' : 'Open Interactive Notes →'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => goRoute(`notes/${getReasoningSlugByChapterId(ch.id) || ''}`)}
+                                className="px-3 min-h-[38px] rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+                                title="Permalink"
+                              >
+                                Share URL
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Maths Track Filter Pills + Grid */}
               {effectiveSubjectTab === 'maths' && (
                 <div className="space-y-4">
@@ -1166,12 +1502,13 @@ export default function SuperCoachingView({
                   <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
                   <ServiceHub
                     title="All Chapters & Notes"
-                    subtitle={`${MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + SUPER_COACHING_DATA.length} chapters and shortcut capsules`}
+                    subtitle={`${REASONING_CHAPTER_CATALOG.length + MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + SUPER_COACHING_DATA.length} chapters and shortcut capsules`}
                     ariaLabel="All chapters and notes"
                     groups={[
+                      { label: 'Reasoning Chapters (19)', tiles: REASONING_CHAPTER_CATALOG.map(reasoningChapterTile) },
                       { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.map(ncertChapterTile) },
                       { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.map(mathsChapterTile) },
-                      { label: 'Reasoning Notes', tiles: reasoningNotes.map(shortcutNoteTile) },
+                      { label: 'Reasoning Shortcut Vault', tiles: reasoningNotes.map(shortcutNoteTile) },
                       { label: 'General Awareness Notes', tiles: gaNotes.map(shortcutNoteTile) },
                     ]}
                   />

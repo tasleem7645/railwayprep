@@ -6,6 +6,7 @@
  */
 
 import { NCERT_CHAPTER_CATALOG } from './ncert/ncertCatalog.js';
+import { REASONING_CHAPTER_CATALOG } from './reasoning/reasoningCatalog.js';
 import { OFFICIAL_21_RRB_ZONES_LINKS } from './trafficToolsData.js';
 import { RRB_ZONES } from '../utils/cutoffCalculator.js';
 
@@ -76,6 +77,37 @@ export const NCERT_SEO_CHAPTERS = NCERT_CHAPTER_CATALOG.map((ch) => {
     ogType: 'article',
   };
 });
+
+export const REASONING_SEO_CHAPTERS = REASONING_CHAPTER_CATALOG.map((ch) => ({
+  chapterId: ch.id,
+  slug: ch.slug,
+  routeKey: `notes/${ch.slug}`,
+  path: `/notes/${ch.slug}`,
+  trackId: ch.trackId,
+  chapterNumber: ch.chapterNumber,
+  titleEn: ch.title?.en || '',
+  titleHi: ch.title?.hi || '',
+  taglineEn: ch.tagline?.en || '',
+  taglineHi: ch.tagline?.hi || '',
+  pyqHits: ch.pyqHits || 50,
+  title: `Reasoning Ch ${ch.chapterNumber}: ${ch.title?.en} — Notes, 3D Diagrams & Tricks (Hi/En)`,
+  description: `Railway Reasoning Chapter ${ch.chapterNumber} (${ch.title?.en} / ${ch.title?.hi}) bilingual notes, flowcharts, 3D labs, formulas & 2-3 solved PYQ patterns per type.`,
+  keywords: `${ch.title?.en} tricks RRB ALP, ${ch.title?.hi} नोट्स, Railway Reasoning chapterwise notes Hindi English`,
+  changefreq: 'weekly',
+  priority: '0.88',
+  ogType: 'article',
+}));
+
+export const REASONING_QUICK_REVISION_ROUTE = {
+  routeKey: 'notes/reasoning-quick-revision',
+  path: '/notes/reasoning-quick-revision',
+  title: 'All 19 Reasoning Chapters Quick Formula & Concept Revision Sheet | RailwayPrep PRO',
+  description: 'Exam-eve rapid revision vault covering formulas, EJOTY, 100-50 Syllogism, Ranking overlap, Direction shadow & Critical rules across all 19 Railway Reasoning chapters.',
+  keywords: 'Railway reasoning formula sheet, ALP reasoning quick revision, 100 50 syllogism rules, reasoning all formulas Hindi English',
+  changefreq: 'weekly',
+  priority: '0.90',
+  ogType: 'article',
+};
 
 const RRB_ZONE_REGION_META = {
   ADI: { slug: 'ahmedabad', railwayZone: 'Western Railway (WR)', states: 'Gujarat', aliases: ['ahmedabad'] },
@@ -179,6 +211,17 @@ export const EXPANSION_SEO_ROUTES = [
     priority,
     ogType,
   })),
+  REASONING_QUICK_REVISION_ROUTE,
+  ...REASONING_SEO_CHAPTERS.map(({ routeKey, path, title, description, keywords, changefreq, priority, ogType }) => ({
+    routeKey,
+    path,
+    title,
+    description,
+    keywords,
+    changefreq,
+    priority,
+    ogType,
+  })),
   {
     routeKey: 'rrb',
     path: '/rrb',
@@ -209,6 +252,15 @@ export function getNcertSeoBySlug(slug = '') {
 
 export function getNcertSlugByChapterId(chapterId = '') {
   return NCERT_SLUG_MAP[chapterId] || null;
+}
+
+export function getReasoningSeoBySlug(slug = '') {
+  const clean = String(slug || '').replace(/^notes\//i, '').trim().toLowerCase();
+  return REASONING_SEO_CHAPTERS.find((n) => n.slug === clean) || null;
+}
+
+export function getReasoningSlugByChapterId(chapterId = '') {
+  return REASONING_CHAPTER_CATALOG.find((c) => c.id === chapterId)?.slug || null;
 }
 
 export function getRrbZoneSeoBySlug(slug = '') {

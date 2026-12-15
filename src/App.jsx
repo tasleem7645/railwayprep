@@ -74,6 +74,8 @@ import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
   getNcertSeoBySlug,
   getNcertSlugByChapterId,
+  getReasoningSeoBySlug,
+  getReasoningSlugByChapterId,
 } from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, hasChunkReloaded, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { isAnswerKeyOrCheckerRoute } from './utils/googleIdentityAuth';
@@ -2409,31 +2411,58 @@ export default function App() {
             </>
           )}
 
-          {(activeTab === 'super-coaching' || (isNcertNotesRoute(activeTab) && !isNotesCategoryRoute(activeTab))) && (
-            <SuperCoachingView 
-              user={session?.user || null}
-              onOpenAuth={(msg) => openAuthPrompt(msg)}
-              onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
-              hasPassPro={hasPassPro}
-              hideAds={hideAdsForUser}
-              initialHubMode={activeTab === 'notes' ? 'home' : isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
-              initialNcertChapterId={
-                isNcertNotesRoute(activeTab)
-                  ? getNcertSeoBySlug(extractNcertNoteSlug(activeTab))?.chapterId || null
-                  : null
-              }
-              onNcertChapterChange={(ch) => {
-                if (ch?.id) {
-                  const slug = getNcertSlugByChapterId(ch.id);
-                  if (slug) setActiveTab(`notes/${slug}`, '');
-                } else if (isNcertNotesRoute(activeTab)) {
-                  setActiveTab('notes', '');
+          {(activeTab === 'super-coaching' || (isNcertNotesRoute(activeTab) && !isNotesCategoryRoute(activeTab))) && (() => {
+            const activeNoteSlug = isNcertNotesRoute(activeTab) ? extractNcertNoteSlug(activeTab) : null;
+            const reasoningDeepEntry = activeNoteSlug ? getReasoningSeoBySlug(activeNoteSlug) : null;
+            const isQuickRevSlug = activeNoteSlug === 'reasoning-quick-revision';
+            const isReasoningRoute = Boolean(isQuickRevSlug || reasoningDeepEntry);
+            return (
+              <SuperCoachingView
+                user={session?.user || null}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
+                hasPassPro={hasPassPro}
+                hideAds={hideAdsForUser}
+                initialHubMode={
+                  activeTab === 'notes'
+                    ? 'home'
+                    : isReasoningRoute
+                      ? 'reasoning'
+                      : isNcertNotesRoute(activeTab)
+                        ? 'ncert'
+                        : notesInitialHubMode
                 }
-              }}
-              onStartChapterQuiz={(quiz, quizLang) => handleStartMock(quiz, quizLang)}
-              onNavigateTab={handleNavigateFromFooter}
-            />
-          )}
+                initialNcertChapterId={
+                  isNcertNotesRoute(activeTab) && !isReasoningRoute
+                    ? getNcertSeoBySlug(activeNoteSlug)?.chapterId || null
+                    : null
+                }
+                onNcertChapterChange={(ch) => {
+                  if (ch?.id) {
+                    const slug = getNcertSlugByChapterId(ch.id);
+                    if (slug) setActiveTab(`notes/${slug}`, '');
+                  } else if (isNcertNotesRoute(activeTab)) {
+                    setActiveTab('notes', '');
+                  }
+                }}
+                initialReasoningQuickRevision={isQuickRevSlug}
+                initialReasoningChapterId={reasoningDeepEntry?.chapterId || null}
+                onReasoningChapterChange={(ch) => {
+                  if (ch === 'quick-revision') {
+                    setActiveTab('notes/reasoning-quick-revision', '');
+                  } else if (ch?.id) {
+                    const slug = getReasoningSlugByChapterId(ch.id);
+                    if (slug) setActiveTab(`notes/${slug}`, '');
+                  } else if (isNcertNotesRoute(activeTab)) {
+                    setNotesInitialHubMode('reasoning');
+                    setActiveTab('super-coaching', '');
+                  }
+                }}
+                onStartChapterQuiz={(quiz, quizLang) => handleStartMock(quiz, quizLang)}
+                onNavigateTab={handleNavigateFromFooter}
+              />
+            );
+          })()}
 
           {activeTab === 'syllabus' && (
             <>
