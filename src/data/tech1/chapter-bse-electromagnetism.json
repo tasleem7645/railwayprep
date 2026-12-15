@@ -1,0 +1,852 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 18,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which rule is commonly used to determine the direction of the induced EMF in a conductor moving in a magnetic field?",
+   "hi": "चुंबकीय क्षेत्र में गतिमान चालक में प्रेरित EMF की दिशा निर्धारित करने के लिए प्राय: किस नियम का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Ampere's Law",
+    "Fleming's Left-Hand Rule",
+    "Lenz's Law",
+    "Fleming's Right-Hand Rule"
+   ],
+   "hi": [
+    "ऐम्पीयर का नियम",
+    "फ्लेमिंग का बाएं हाथ का नियम",
+    "लेन्ज़ का नियम",
+    "फ्लेमिंग का दाएं हाथ का नियम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Fleming's Right-Hand Rule gives direction of induced EMF (generator rule).",
+   "hi": "प्रेरित EMF की दिशा फ्लेमिंग के दाएँ हाथ के नियम से मिलती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 63,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does the middle finger represent in Fleming's Left-Hand Rule?",
+   "hi": "फ्लेमिंग के बाएं हाथ के नियम में मध्यमा उंगली क्या दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Direction of magnetic field",
+    "Direction of induced EMF",
+    "Direction of current",
+    "Direction of force"
+   ],
+   "hi": [
+    "चुंबकीय क्षेत्र की दिशा",
+    "प्रेरित ईएमएफ (EMF) की दिशा",
+    "धारा की दिशा",
+    "बल की दिशा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "In Fleming's Left-Hand Rule, middle finger shows current direction (FBI: Force, Field, Current).",
+   "hi": "फ्लेमिंग बाएँ हाथ नियम में मध्यमा उंगली धारा की दिशा दर्शाती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 88,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A metal rod of length 1.5 m moves with a velocity of 10 m/s through a uniform magnetic field of 2 T. What is the magnitude of the induced EMF if the rod moves at an angle of 60° to the magnetic field?",
+   "hi": "1.5 m लंबाई की एक धातु की छड़ 2 T के एकसमान चुंबकीय क्षेत्र में 10 m/s के वेग से गतिमान है। यदि छड़, चुंबकीय क्षेत्र से 60° के कोण पर गतिमान हो, तो प्रेरित ईएमएफ (EMF) का परिमाण कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "30 volts",
+    "36 volts",
+    "18 volts",
+    "26 volts"
+   ],
+   "hi": [
+    "30 वोल्ट",
+    "36 वोल्ट",
+    "18 वोल्ट",
+    "26 वोल्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "EMF = Blv sin60° = 2×1.5×10×0.866 ≈ 26 V.",
+   "hi": "EMF = Blv sin60° ≈ 26 V है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 90,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following household appliances uses the principle of electromagnetic induction?",
+   "hi": "निम्नलिखित में से किस घरेलू उपकरण में विद्युत चुंबकीय प्रेरण के सिद्धांत का उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Toaster",
+    "Refrigerator",
+    "Electric Fan",
+    "Electric Iron"
+   ],
+   "hi": [
+    "टोस्टर",
+    "रेफ्रि जरेटर",
+    "इलेक्ट्रिक पंखा",
+    "इलेक्ट्रिक आयरन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Electric fan motor works on electromagnetic induction principle.",
+   "hi": "इलेक्ट्रिक पंखा विद्युतचुंबकीय प्रेरण सिद्धांत पर कार्य करता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 91,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following will NOT produce an induced current in a coil?",
+   "hi": "निम्नलिखित में से कौन-सा, कुंडली में प्रेरित धारा उत्पन्न नहीं करेगा?"
+  },
+  "options": {
+   "en": [
+    "Moving the coil towards a stationary magnet",
+    "Rotating the coil within a magnetic field",
+    "Increasing the number of turns in the coil while changing the magnetic flux",
+    "Moving the coil parallel to the magnetic field lines"
+   ],
+   "hi": [
+    "कुंडली को स्थैतिक चुंबक की ओर ले जाना",
+    "कुंडली को चुंबकीय क्षेत्र में घुमाना",
+    "चुंबकीय अभिवाह में परिवर्तन के साथ कुंडली में फेरों की संख्या बढ़ाना",
+    "कुंडली को चुंबकीय क्षेत्र रेखाओं के समानांतर गतिमान करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Moving parallel to field lines causes no flux change, so no induced current.",
+   "hi": "क्षेत्र रेखाओं के समानांतर गति से अभिवाह नहीं बदलता, इसलिए प्रेरित धारा नहीं बनती।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 5,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Two parallel current-carrying conductors attract each other with a force of 3 N when placed 2 cm apart. The currents in both conductors are initially the same, and the length of the conductors is constant. If the currents in both conductors are doubled and the distance between them is halved, what will be the new force?",
+   "hi": "दो समानांतर धारावाही चालक 2 cm की दूरी पर हैं जो एक-दूसरे को 3 N के बल से आकर्षित करते हैं। दोनों चालकों में धाराएँ शुरू में समान हैं, और चालकों की लंबाई नियत है। यदि दोनों चालकों में धारा दोगुनी कर दी जाए और उनके बीच की दूरी आधी कर दी जाए, तो नया बल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "96 N",
+    "24 N",
+    "12 N",
+    "48 N"
+   ],
+   "hi": [
+    "96 N",
+    "24 N",
+    "12 N",
+    "48 N"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Force ∝ I₁I₂/d; doubling both currents and halving distance gives 8×3=24 N.",
+   "hi": "बल ∝ I₁I₂/d; धाराएँ दोगुनी और दूरी आधी करने पर बल 24 N होगा।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 22,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The direction of magnetic field lines inside a bar magnet is _____.",
+   "hi": "एक छड़ चुंबक के अंदर चुंबकीय क्षेत्र रेखाओं की दिशा _____ होती है।"
+  },
+  "options": {
+   "en": [
+    "from North Pole to South Pole",
+    "perpendicular to the magnetic axis",
+    "random",
+    "from South Pole to North Pole"
+   ],
+   "hi": [
+    "उत्तरी ध्रुव से दक्षिणी ध्रुव की ओर",
+    "चुंबकीय अक्ष के लंबवत",
+    "यादृच्छिक",
+    "दक्षिणी ध्रुव से उत्तरी ध्रुव की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Inside a bar magnet field lines go from South Pole to North Pole.",
+   "hi": "छड़ चुंबक के अंदर क्षेत्र रेखाएँ दक्षिणी से उत्तरी ध्रुव की ओर जाती हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 28,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In which of the following cases will there be NO induced EMF in a coil?",
+   "hi": "निम्नलिखित में से किस स्थिति में कुंडली में कोई प्रेरित EMF नहीं होगा?"
+  },
+  "options": {
+   "en": [
+    "The magnetic flux through the coil is changing.",
+    "The coil is moved parallel to the magnetic field lines.",
+    "The coil is rotated in a magnetic field.",
+    "The coil is moved perpendicular to the magnetic field lines."
+   ],
+   "hi": [
+    "कुंडली में चुंबकीय अभिवाह परिवर्तित होने पर।",
+    "कुंडली को चुंबकीय क्षेत्र रेखाओं के समानांतर गतिमान करने पर।",
+    "कुंडली को चुंबकीय क्षेत्र में घुमाने पर।",
+    "कुंडली को चुंबकीय क्षेत्र रेखाओं के लंबवत गतिमान करने पर।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Moving parallel to field lines causes no flux change, hence no induced EMF.",
+   "hi": "क्षेत्र रेखाओं के समानांतर गति से अभिवाह नहीं बदलता, इसलिए EMF नहीं बनता।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 31,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "When a conductor moves through a magnetic field, an induced current is produced. The direction of the induced current is determined by ___________.",
+   "hi": "जब कोई चालक चुंबकीय क्षेत्र से गुजरता है, तो एक प्रेरित धारा उत्पन्न होती है। प्रेरित धारा की दिशा ___________ द्वारा निर्धारित की जाती है।"
+  },
+  "options": {
+   "en": [
+    "Lenz’s Law",
+    "Faraday’s Law",
+    "Coulomb's Law",
+    "Ampere’s Law"
+   ],
+   "hi": [
+    "लेंज़ के नियम",
+    "फैराडे के नियम",
+    "कूलॉम के नियम",
+    "एम्पीयर के नियम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Direction of induced current is given by Lenz's Law.",
+   "hi": "प्रेरित धारा की दिशा लेंज़ के नियम से मिलती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 41,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In which of the following devices are eddy currents utilised beneficially?",
+   "hi": "निम्नलिखित में से किस उपकरण में भँवर धाराओं (eddy currents) का लाभकारी उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Electric heaters",
+    "Electric motors",
+    "Transformer cores",
+    "Induction furnaces"
+   ],
+   "hi": [
+    "विद्युत हीटर (Electric heaters)",
+    "विद्युत मोटर (Electric motors)",
+    "ट्रांंसफार्मर कोर (Transformer cores)",
+    "प्रेरण भट्टी (Induction furnaces)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Eddy currents are used beneficially in induction furnaces.",
+   "hi": "प्रेरण भट्टी में भँवर धाराओं का लाभकारी उपयोग होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 56,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following factors does NOT affect the strength of the magnetic field inside a solenoid?",
+   "hi": "निम्नलिखित में से कौन-सा कारक किसी परिनालिका के अंदर चुंबकीय क्षेत्र सामर्थ्य को प्रभावित नहीं करता है?"
+  },
+  "options": {
+   "en": [
+    "Number of turns per unit length",
+    "Length of the solenoid",
+    "Presence of a magnetic core",
+    "Current flowing through the solenoid"
+   ],
+   "hi": [
+    "प्रति इकाई लंबाई में फेरों की संख्या",
+    "परिनालिका की लंबाई",
+    "चुंबकीय क्रोड की उपस्थिति",
+    "परिनालिका से प्रवाहित धारा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Field inside solenoid B=μ₀nI does not depend on solenoid length itself.",
+   "hi": "परिनालिका के अंदर क्षेत्र B=μ₀nI उसकी लंबाई पर निर्भर नहीं करता।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 71,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The induced potential difference in a conductor is directly proportional to _____.",
+   "hi": "किसी चालक में प्रेरित विभवांतर _____ के अनुक्रमानुपाती होता है।"
+  },
+  "options": {
+   "en": [
+    "the area of the conductor",
+    "the resistance of the conductor",
+    "the speed of the conductor's motion through the magnetic field",
+    "the temperature of the conductor"
+   ],
+   "hi": [
+    "चालक के क्षेत्रफल",
+    "चालक के प्रतिरोध",
+    "चुंबकीय क्षेत्र में चालक की गति की चाल",
+    "चालक के तापमान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Induced potential difference is proportional to speed of conductor through field.",
+   "hi": "प्रेरित विभवांतर चालक की गति के अनुक्रमानुपाती होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 81,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Eddy currents are produced in a conductor when it is subjected to ___________.",
+   "hi": "जब किसी चालक को ___________ के अधीन किया जाता है, तो इसमें भंवर धाराएँ उत्पन्न होती हैं।"
+  },
+  "options": {
+   "en": [
+    "a changing magnetic field",
+    "a uniform magnetic field",
+    "a constant magnetic field",
+    "an electrostatic field"
+   ],
+   "hi": [
+    "एक परिवर्ती चुंबकीय क्षेत्र",
+    "एकसमान चुंबकीय क्षेत्र",
+    "एक स्थिर चुंबकीय क्षेत्र",
+    "एक स्थिरवैद्युत क्षेत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Eddy currents are produced by a changing magnetic field.",
+   "hi": "परिवर्ती चुंबकीय क्षेत्र से भँवर धाराएँ उत्पन्न होती हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 16,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "An infinitely long straight wire carries a current of I. At what distance r from the wire is the magnetic field 5 × 10⁻⁶ T if I = 15 A?",
+   "hi": "एक अनंत रूप से लंबे सीधे तार में I धारा प्रवाहित हो रही है। यदि I = 15 A है, तो तार से कितनी दूरी r पर, चुंबकीय क्षेत्र 5 × 10⁻⁶ T है?"
+  },
+  "options": {
+   "en": [
+    "0.6 m",
+    "0.3 m",
+    "7.5 m",
+    "3 m"
+   ],
+   "hi": [
+    "0.6 m",
+    "0.3 m",
+    "7.5 m",
+    "3 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "B=μ₀I/(2πr); r = 2×10⁻⁷×15/(5×10⁻⁶)=0.6 m.",
+   "hi": "B=μ₀I/(2πr) से r=0.6 m मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 18,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The direction of the magnetic field around an infinitely long straight current-carrying wire is:",
+   "hi": "एक अनंत रूप से लंबे सीधे धारावाही तार के परित: चुंबकीय क्षेत्र की दिशा ____________ होती है।"
+  },
+  "options": {
+   "en": [
+    "tangential to the wire and depends on the direction of the current",
+    "radial outward from the wire",
+    "perpendicular to the plane containing the wire and the point",
+    "radial inward toward the wire"
+   ],
+   "hi": [
+    "तार के स्पर्शरेखीय और धारा की दिशा पर निर्भर",
+    "तार के अंदर की ओर त्रिज्य",
+    "तार से बाहर की ओर त्रिज्य",
+    "तार और बिंदु वाले तल के लंबवत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Field lines are tangential circles around wire, direction depends on current.",
+   "hi": "क्षेत्र रेखाएँ तार के चारों ओर स्पर्शरेखीय होती हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 53,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If a conductor moves through a uniform magnetic field, the induced potential difference is maximised when _____.",
+   "hi": "यदि कोई चालक एकसमान चुंबकीय क्षेत्र से होकर गुजरता है, तो प्रेरित विभवांतर अधिकतम होता है जब _____।"
+  },
+  "options": {
+   "en": [
+    "the magnetic field is non-uniform",
+    "the magnetic field is zero",
+    "the conductor is parallel to the magnetic field lines",
+    "the conductor is perpendicular to the magnetic field lines"
+   ],
+   "hi": [
+    "चुंबकीय क्षेत्र असमान होता है",
+    "चुंबकीय क्षेत्र शून्य होता है",
+    "चालक चुंबकीय क्षेत्र रेखाओं के समानांतर होता है",
+    "चालक चुंबकीय क्षेत्र रेखाओं के लंबवत होता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Induced PD is maximum when conductor is perpendicular to field lines.",
+   "hi": "चालक क्षेत्र रेखाओं के लंबवत होने पर EMF अधिकतम होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 61,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A wire loop is placed in a magnetic field that is increasing in magnitude but remains stationary. Using Fleming's Right-Hand Rule, what can be said about the induced current in the loop?",
+   "hi": "एक तार के पाश (wire loop) को एक चुंबकीय क्षेत्र में रखा जाता है जिसका परिमाण बढ़ रहा है लेकिन स्थैतिक है। फ्लेमिंग के दाएं हाथ के नियम का उपयोग करते हुए, पाश में प्रेरित धारा के बारे में क्या कहा जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "The direction of the current depends on the material of the loop",
+    "There is no induced current since the loop is stationary",
+    "The current is induced counterclockwise",
+    "The current is induced clockwise"
+   ],
+   "hi": [
+    "धारा की दिशा पाश के पदार्थ पर निर्भर करती है",
+    "कोई प्रेरित धारा नहीं है क्योंोंकि पाश स्थिर है",
+    "धारा दक्षिणावर्त प्रेरित होती है",
+    "धारा वामावर्त प्रेरित होती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Official key: no induced current since loop is stationary (flux-change direction not specified).",
+   "hi": "आधिकारिक कुंजी अनुसार स्थिर पाश में प्रेरित धारा नहीं मानी गई है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 67,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The magnetic field at a point near a long, straight current-carrying conductor is directly proportional to _____.",
+   "hi": "एक लंबे, सीधे धारा-वाही चालक के निकट एक बिंदु पर चुंबकीय क्षेत्र, _____ के अनुक्रमानुपाती होता है।"
+  },
+  "options": {
+   "en": [
+    "the inverse of the distance from the conductor",
+    "the square of the distance from the conductor",
+    "the square of the current",
+    "the current through the conductor"
+   ],
+   "hi": [
+    "चालक से दूरी के वर्ग",
+    "चालक से दूरी के व्युत्क्रम",
+    "धारा के वर्ग",
+    "चालक में प्रवाहित धारा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "B=μ₀I/(2πr) is directly proportional to current I.",
+   "hi": "चुंबकीय क्षेत्र धारा I के अनुक्रमानुपाती होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 12,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What can be inferred about the magnetic field lines within a solenoid?",
+   "hi": "किसी परिनालिका में चुंबकीय क्षेत्र रेखाओं के बारे में क्या अनुमान लगाया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "They are in random directions",
+    "They are circular",
+    "They are in the form of parallel straight lines",
+    "They are diverging"
+   ],
+   "hi": [
+    "वे यादृच्छिक दिशाओं में होती हैं",
+    "वे वृत्तीय होती हैं",
+    "वे समानांतर सीधी रेखाओं के रूप में होती हैं",
+    "वे अपसारी होती हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Field lines inside solenoid are parallel straight lines (uniform field).",
+   "hi": "परिनालिका के अंदर क्षेत्र रेखाएँ समानांतर सीधी होती हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 13,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "When does the force acting on a current-carrying conductor placed in a magnetic field become the largest?",
+   "hi": "चुंबकीय क्षेत्र में रखे धारावाही चालक पर कार्य करने वाला बल सबसे अधिक कब होता है?"
+  },
+  "options": {
+   "en": [
+    "When the direction of the current is opposite to the magnetic field",
+    "When the direction of the current is parallel to the magnetic field",
+    "When the direction of the current is at right angles to the magnetic field",
+    "When the conductor is not moving"
+   ],
+   "hi": [
+    "जब धारा की दिशा चुंबकीय क्षेत्र के विपरीत होती है",
+    "जब धारा की दिशा चुंबकीय क्षेत्र के समानांतर होती है",
+    "जब धारा की दिशा चुंबकीय क्षेत्र से समकोण पर होती है",
+    "जब चालक गतिमान न हो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Force F=BIL sinθ is maximum at θ=90° (right angles).",
+   "hi": "बल θ=90° पर अधिकतम होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 35,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which factor does NOT affect the magnitude of motional EMF in a conductor?",
+   "hi": "कौन-सा कारक किसी चालक में गतिक EMF के परिमाण को प्रभावित नहीं करता है?"
+  },
+  "options": {
+   "en": [
+    "The speed of the conductor",
+    "The length of the conductor",
+    "The resistance of the conductor",
+    "The angle between the conductor's velocity and the magnetic field"
+   ],
+   "hi": [
+    "चालक की गति",
+    "चालक की लंबाई",
+    "चालक का प्रतिरोध",
+    "चालक के वेग और चुंबकीय क्षेत्र के बीच का कोण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Motional EMF depends on B, l, v and angle, not resistance.",
+   "hi": "गतिक EMF प्रतिरोध पर निर्भर नहीं करता।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 38,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A copper ring is dropped into a region with a constant magnetic field directed upwards. What happens to the ring according to Lenz's law?",
+   "hi": "एक कॉपर वलय को ऊपर की ओर निर्देशि त एक स्थिर चुंबकीय क्षेत्र वाले स्थान में डाला जाता है। लेन्ज़ के नियमानुसार (Lenz's law) वलय पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "Its motion remains unaffected by the magnetic field.",
+    "It slows down as it falls.",
+    "It is pushed upwards by the magnetic field.",
+    "It accelerates downwards faster than in free fall."
+   ],
+   "hi": [
+    "इसकी गति चुंबकीय क्षेत्र द्वारा अप्रभावित रहती है।",
+    "नीचे गिरने के साथ इसकी गति धीमी हो जाती है।",
+    "इसे चुंबकीय क्षेत्र द्वारा ऊपर की ओर धकेला जाता है।",
+    "यह मुक्त पतन की तुलना में अधिक तेजी से नीचे की ओर त्वरित होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Lenz's law opposes fall, ring slows down.",
+   "hi": "लेंज़ नियम के कारण वलय की गति धीमी होती है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 46,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements is true regarding Lenz's Law?",
+   "hi": "लेंज़ के नियम (Lenz's Law) के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "The induced current always opposes the change in magnetic flux that produced it.",
+    "The induced current always assists the change in magnetic flux that produced it.",
+    "Lenz's Law does not relate to electromagnetic induction.",
+    "The direction of the induced current depends on the amount of magnetic flux."
+   ],
+   "hi": [
+    "प्रेरित धारा सदैव उस चुंबकीय अभिवाह में परिवर्तन का विरोध करती है जिससे वह उत्पन्न होती है।",
+    "प्रेरित धारा सदैव उस चुंबकीय अभिवाह में परिवर्तन में सहायक होती है जिससे वह उत्पन्न होती है।",
+    "लेन्ज़ का नियम विद्युत चुम्बकीय प्रेरण से संबंधित नहीं है।",
+    "प्रेरित धारा की दिशा चुंबकीय अभिवाह की मात्रा पर निर्भर करती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Induced current opposes change in magnetic flux (Lenz's Law).",
+   "hi": "प्रेरित धारा अभिवाह परिवर्तन का विरोध करती है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 57,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Magnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The magnetic field inside a long straight solenoid carrying current is _____________.",
+   "hi": "एक लंबी सीधी धारावाही परिनालिका के भीतर चुंबकीय क्षेत्र _____________ होता है।"
+  },
+  "options": {
+   "en": [
+    "strongest at the ends",
+    "uniform",
+    "non-uniform",
+    "zero"
+   ],
+   "hi": [
+    "सिरों पर अत्यधिक प्रबल",
+    "एकसमान",
+    "असमान",
+    "शून्य"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Magnetism",
+   "keyConcept": "Magnetism",
+   "en": "Magnetic field inside long solenoid is uniform.",
+   "hi": "लंबी परिनालिका के अंदर क्षेत्र एकसमान होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 59,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In Faraday's experiment, if the magnetic flux through a loop increases linearly with time, the induced EMF is _____________.",
+   "hi": "फैराडे के प्रयोग में, यदि किसी लूप से गुजरने वाला चुंबकीय अभिवाह, समय के साथ रैखिक रूप से बढ़ता है, तो प्रेरित EMF _____________ होता है।"
+  },
+  "options": {
+   "en": [
+    "constant",
+    "proportional to the square of time",
+    "inversely proportional to time",
+    "zero"
+   ],
+   "hi": [
+    "नियत (constant)",
+    "समय के वर्ग के समानुपाती (proportional to the square of time)",
+    "समय के व्युत्क्रमानुपाती (inversely proportional to time)",
+    "शून्य (zero)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Flux increasing linearly gives constant induced EMF.",
+   "hi": "अभिवाह रैखिक बढ़ने पर EMF नियत रहता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

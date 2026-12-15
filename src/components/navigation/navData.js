@@ -152,6 +152,7 @@ const TEST_TRACKS = [
   { id: 'alp', examId: 'alp', label: 'RRB ALP', sub: 'CBT-1, CBT-2 & trades', search: '?exam=alp' },
   { id: 'groupd', examId: 'groupd', label: 'Group D / Level-1', sub: 'Single-stage CBT', search: '?exam=groupd' },
   { id: 'tech3', examId: 'technician', label: 'Technician Grade III', sub: 'Single CBT', search: '?exam=tech3' },
+  { id: 'tech1', examId: 'technician', label: 'Technician Grade I (Signal)', sub: 'CEN 02/2024 · Held Dec 2024', search: '?exam=tech3&cbt=gr1-cbt&year=2024' },
 ];
 
 function testTrackItems(track) {

@@ -1,0 +1,546 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The product of two consecutive positive integers is 277. If the smaller of these two integers is represented by x, which of the options below will correspond to the equation for finding out the value of x?",
+   "hi": "दो क्रमागत धनात्मक पूर्णांकों का गुणनफल 277 है। यदि इन दो पूर्णांकों में से छोटे पूर्णांक को x द्वारा दर्शाया जाता है, तो नीचे दिए गए विकल्पोंों में से कौन सा विकल्प x का मान ज्ञात करने के समीकरण के अनुरूप होगा?"
+  },
+  "options": {
+   "en": [
+    "x2 + x + 277 = 0",
+    "x2 - x + 277 = 0",
+    "x2 - x - 277 = 0",
+    "x2 + x - 277 = 0"
+   ],
+   "hi": [
+    "x2 + x + 277 = 0",
+    "x2 - x + 277 = 0",
+    "x2 - x - 277 = 0",
+    "x2 + x - 277 = 0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x(x+1)=277 gives x²+x−277=0.",
+   "hi": "x(x+1)=277 से x²+x−277=0 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If 16th and 20th terms of an A.P. be 385 and 441 respectively, then its 90th term is:",
+   "hi": "यदि किसी समांतर श्रेणी (A.P.) का 16वाँ तथा 20वाँ पद क्रमशः 385 तथा 441 है, तो उसका 90वाँ पद ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1419",
+    "1423",
+    "1421",
+    "1420"
+   ],
+   "hi": [
+    "1419",
+    "1423",
+    "1421",
+    "1420"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "d=(441−385)/4=14; a90 = 385+74×14 = 1421.",
+   "hi": "d=14; 90वाँ पद = 385+74×14 = 1421 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The quadratic equation whose roots are 9 and 11 is:",
+   "hi": "वह द्विघात समीकरण ज्ञात कीजिए, जिसके मूल 9 और 11 हैं।"
+  },
+  "options": {
+   "en": [
+    "x2 - 20x + 99 = 0",
+    "x2 + 20x + 100 = 0",
+    "x2 - 20x + 98 = 0",
+    "x2 + 20x - 99 = 0"
+   ],
+   "hi": [
+    "x2 - 20x + 99 = 0",
+    "x2 + 20x + 100 = 0",
+    "x2 - 20x + 98 = 0",
+    "x2 + 20x - 99 = 0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "(x−9)(x−11)=0 gives x²−20x+99=0.",
+   "hi": "(x−9)(x−11)=0 से x²−20x+99=0 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The first and last terms of an A.P. are 28 and 31. If the sum of its terms is 236, then the number of terms will be?",
+   "hi": "एक समांतर श्रेणी के प्रथम और अंतिम पद 28 और 31 हैं। यदि इसके पदों का योगफल 236 है, तो पदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "11",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "8",
+    "11",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "n/2 × (28+31) = 236 gives n = 8.",
+   "hi": "n/2 × (28+31) = 236 से n = 8 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "If 15th and 28th terms of an A.P. be 208 and 416 respectively, then its 49th term is:",
+   "hi": "यदि किसी समांतर श्रेणी (A.P.) का 15वाँ तथा 28वाँ पद क्रमशः 208 तथा 416 है, तो उसका 49वाँ पद ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "755",
+    "749",
+    "752",
+    "751"
+   ],
+   "hi": [
+    "755",
+    "749",
+    "752",
+    "751"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "d=(416−208)/13=16; a49=416+21×16=752.",
+   "hi": "d=16; 49वाँ पद = 416+21×16 = 752 है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The first and last terms of an A.P. are 20 and 55. If the sum of its terms is 600, then the number of terms will be?",
+   "hi": "योगफल 600 है, तो पदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15",
+    "16",
+    "17",
+    "14"
+   ],
+   "hi": [
+    "15",
+    "16",
+    "17",
+    "14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "n/2×(20+55)=600 gives n=16.",
+   "hi": "n/2×(20+55)=600 से n=16 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "If the quadratic equation x2 − 4ax + (b + 1) = 0, where a and b are real constants, has no real roots, then:",
+   "hi": "यदि द्विघात समीकरण x2 − 4ax + (b + 1) = 0, जहाँ a और b वास्तविक अचर हैं, का कोई वास्तविक मूल नहीं है, तब:"
+  },
+  "options": {
+   "en": [
+    "b < (a + 1)(a − 1)",
+    "b < (2a + 1)(2a − 1)",
+    "b > (2a + 1)(2a − 1)",
+    "b > (a + 1)(a − 1)"
+   ],
+   "hi": [
+    "b < (a + 1)(a − 1)",
+    "b < (2a + 1)(2a − 1)",
+    "b > (2a + 1)(2a − 1)",
+    "b > (a + 1)(a − 1)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "No real roots: discriminant 16a²−4(b+1)<0, so b>(2a+1)(2a−1).",
+   "hi": "वास्तविक मूल न होने पर b>(2a+1)(2a−1) होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The product of (x - 9) and (x + 8) is:",
+   "hi": "(x - 9) और (x + 8) का गुणनफल ______है।"
+  },
+  "options": {
+   "en": [
+    "x2 + x + 72",
+    "x2 - x - 72",
+    "x2 + 72",
+    "x2 + 2x - 72"
+   ],
+   "hi": [
+    "x2 + x + 72",
+    "x2 - x - 72",
+    "x2 + 72",
+    "x2 + 2x - 72"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(x−9)(x+8)=x²−x−72.",
+   "hi": "(x−9)(x+8)=x²−x−72 होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The value of the discriminant of the quadratic equation 7x2 - 18x - 11 = 0 is:",
+   "hi": "द्विघात समीकरण 7x2 - 18x - 11 = 0 के विविक्तकर का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "619",
+    "638",
+    "632",
+    "616"
+   ],
+   "hi": [
+    "619",
+    "638",
+    "632",
+    "616"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "Discriminant = (−18)²−4(7)(−11)=324+308=632.",
+   "hi": "विविक्तकर = 324+308 = 632 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The first and last terms of an A.P. are 36 and 46. If the sum of its terms is 574, then the number of terms will be?",
+   "hi": "किसी समांतर श्रेणी (A.P.) का प्रथम पद और अंतिम पद क्रमश: 36 और 46 हैं। यदि इसके पदों का योगफल 574 है, तो पदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17",
+    "14",
+    "15",
+    "16"
+   ],
+   "hi": [
+    "17",
+    "14",
+    "15",
+    "16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "n/2×(36+46)=574 gives n=14.",
+   "hi": "n/2×82=574 से n=14 मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If 8th and 12th terms of an A.P. be 82 and 478 respectively, then its 50th term is:",
+   "hi": "यदि किसी समांतर श्रेणी (A.P.) का 8वाँ और 12वाँ पद क्रमशः 82 और 478 है, तो उसका 50वाँ पद ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4241",
+    "4242",
+    "4238",
+    "4240"
+   ],
+   "hi": [
+    "4241",
+    "4242",
+    "4238",
+    "4240"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "d=(478−82)/4=99; a50=478+38×99=4240.",
+   "hi": "d=99; 50वाँ पद 4240 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the sum and product of the roots of a quadratic equation are 11/2 and 15/2, respectively, then the equation whose roots are double the roots of the given equation is:",
+   "hi": "यदि किसी द्विघात समीकरण के मूलों का योग और गुणनफल क्रमशः 11/2 और 15/2 है, तो वह समीकरण क्या होगा, जिसके मूल दिए गए समीकरण के मूलों के दोगुने होंगे?"
+  },
+  "options": {
+   "en": [
+    "x2 + 11x + 30 = 0",
+    "x2 - 11x + 30 = 0",
+    "x2 + 11x - 30 = 0",
+    "x2 - 11x - 30 = 0"
+   ],
+   "hi": [
+    "x2 + 11x + 30 = 0",
+    "x2 - 11x + 30 = 0",
+    "x2 + 11x - 30 = 0",
+    "x2 - 11x - 30 = 0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "Double roots: sum=11, product=30, equation x²−11x+30=0.",
+   "hi": "दोगुने मूलों का समीकरण x²−11x+30=0 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The minimum value of 8x + 14 + 3x2 is:",
+   "hi": "8x + 14 + 3x2 का न्यूनतम मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "8 2/3",
+    "−28/3",
+    "−8 2/3",
+    "28/3"
+   ],
+   "hi": [
+    "8 2/3",
+    "−28/3",
+    "−8 2/3",
+    "28/3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "Minimum of 3x²+8x+14 is 14−16/3=8 2/3.",
+   "hi": "न्यूनतम मान 8 2/3 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If α and β are the roots of the equation x2 - 11x + 24 = 0, then what is the value of (α2 + β2 )?",
+   "hi": "यदि α और β समीकरण x2 - 11x + 24 = 0 के मूल हैं, तो (α2 + β2 ) का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "64",
+    "75",
+    "80",
+    "73"
+   ],
+   "hi": [
+    "64",
+    "75",
+    "80",
+    "73"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "α+β=11, αβ=24; α²+β²=121−48=73.",
+   "hi": "α²+β²=73 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The first and last terms of an A.P. are 18 and 48. If the sum of its terms is 396, then the number of terms will be?",
+   "hi": "किसी समांतर श्रेणी (A.P.) का प्रथम पद और अंतिम पद क्रमश: 18 और 48 है। यदि इसके पदों का योगफल 396 है, तो पदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10",
+    "15",
+    "9",
+    "12"
+   ],
+   "hi": [
+    "10",
+    "15",
+    "9",
+    "12"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "n/2×(18+48)=396 gives n=12.",
+   "hi": "n=12 मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If 23rd and 24th terms of an A.P. be 42 and 312 respectively, then its 37th term is:",
+   "hi": "यदि किसी समांतर श्रेणी (A.P.) का 23वाँ तथा 24वाँ पद क्रमशः 42 तथा 312 है, तो उसका 37वाँ पद ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3821",
+    "3820",
+    "3823",
+    "3822"
+   ],
+   "hi": [
+    "3821",
+    "3820",
+    "3823",
+    "3822"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "d=270; a37=312+13×270=3822.",
+   "hi": "37वाँ पद 3822 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

@@ -1,0 +1,512 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 30,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements about the accuracy or precision of electronic instruments is correct?",
+   "hi": "इलेक्ट्रॉनिक उपकरणों की यथार्थता या परिशुद्धता के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The precision is the degree to which the repeated measurement gives the same result.",
+    "The accuracy and precision are the degree to which the measurement gives the same value.",
+    "The accuracy of the measurement is getting the same value for respective measurements.",
+    "The precision is the degree to which the repeated measurement gives quoted value."
+   ],
+   "hi": [
+    "परिशुद्धता वह मात्रा है जिससे बार-बार का माप समान परिणाम देता है।",
+    "यथार्थता और परिशुद्धता वह मात्रा है जिससे माप समान मान देता है।",
+    "माप की यथार्थता संबंधित मापों के लिए समान मान प्राप्त करना है।",
+    "परिशुद्धता वह मात्रा है जिससे बार-बार का माप उद्धृत मान देता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Precision is closeness of repeated measurements to each other.",
+   "hi": "परिशुद्धता बार-बार के मापों की आपसी निकटता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 81,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A voltmeter has a uniform scale with 100 divisions; the full-scale reading is 300 V and 1/10 of a scale division can be estimated with a fair degree of certainty. Determine the resolution of the instrument in volt.",
+   "hi": "एक वोल्टमीटर में 100 प्रभागों (divisions) वाला एक समान पैमाना है; पूर्ण-पैमाने पर पाठ्यांंक 300 V है और पैमाने का 1/10 प्रभाग पर्याप्त निश्चितता के साथ प्राक्कलित किया जा सकता है। वोल्ट में उपकरण का रिज़ॉल्यूशन (resolution) निर्धारित करें।"
+  },
+  "options": {
+   "en": [
+    "0.1 V",
+    "0.5 V",
+    "0.2 V",
+    "0.3 V"
+   ],
+   "hi": [
+    "0.1 V",
+    "0.5 V",
+    "0.2 V",
+    "0.3 V"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Each division = 3 V; resolution = 3/10 = 0.3 V.",
+   "hi": "प्रत्येक प्रभाग 3 V है; resolution = 0.3 V है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 94,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements is true about the accuracy of an analog to digital (A/D) converter?",
+   "hi": "एनालॉग से डिजिटल (A/D) कनवर्टर की यथार्थता के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "A dual-slope integrating-type A/D converter has the same accuracy as a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a very small accuracy than a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a higher accuracy than a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a small accuracy than a single-slope integrating-type A/D converter."
+   ],
+   "hi": [
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर के समान होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में बहुत कम होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में अधिक होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में कम होती है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Dual-slope integrating ADC has higher accuracy than single-slope type.",
+   "hi": "Dual-slope ADC की यथार्थता single-slope से अधिक होती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 96,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The voltage range of resistance-voltage divider is limited to a few:",
+   "hi": "प्रतिरोधक-वोल्टता विभाजक की वोल्टता सीमा कुछ ________तक सीमित होती है।"
+  },
+  "options": {
+   "en": [
+    "Micro volts",
+    "Milli Volts",
+    "Volts",
+    "Kilo Volts"
+   ],
+   "hi": [
+    "माइक्रो वोल्ट (Micro volts)",
+    "मिली वोल्ट (Milli Volts)",
+    "वोल्ट (Volts)",
+    "किलो वोल्ट (Kilo Volts)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Resistance voltage divider range is limited to a few kilo volts.",
+   "hi": "प्रतिरोधक वोल्टता विभाजक की सीमा कुछ किलो वोल्ट तक होती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 37,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Dead time is the time required by an instrument to _____ to respond to change in _____ quantity.",
+   "hi": "विश्रांंति काल (Dead time) वह समय होता है जो किसी उपकरण को _____ मात्रा में परिवर्तन पर प्रतिक्रिया देने के लिए _____ हेतु आवश्यक होता है।"
+  },
+  "options": {
+   "en": [
+    "stop; output",
+    "begin; output",
+    "begin; input",
+    "stop; input"
+   ],
+   "hi": [
+    "इनपुट; रूकने",
+    "आउटपुट; शुरू होने",
+    "इनपुट; शुरू होने",
+    "आउटपुट; रूकने"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Dead time is time to begin responding to change in input quantity.",
+   "hi": "Dead time इनपुट परिवर्तन पर प्रतिक्रिया शुरू करने का समय है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 68,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A thermometer consistently reads 2°C higher than the actual temperature. This thermometer is _____________.",
+   "hi": "एक थर्मामीटर लगातार वास्तविक तापमान से 2°C अधिक पाठ्यांक देता है। यह थर्मामीटर _____________ है।"
+  },
+  "options": {
+   "en": [
+    "precise but not accurate",
+    "neither accurate nor precise",
+    "accurate but not precise",
+    "both accurate and precise"
+   ],
+   "hi": [
+    "परिशुद्ध तो है लेकिन यथार्थ नहीं (precise but not accurate)",
+    "न तो यथार्थ है और न ही परिशुद्ध (neither accurate nor precise)",
+    "यथार्थ तो है लेकिन परिशुद्ध नहीं (accurate but not precise)",
+    "यथार्थ और परिशुद्ध, दोनों (both accurate and precise)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Consistent +2°C error means precise but not accurate.",
+   "hi": "नियत +2°C त्रुटि का अर्थ है परिशुद्ध परंतु यथार्थ नहीं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 74,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Three resistors have the following magnitudes. R1 = 30 Ω ± 5%, R2 = 60Ω ± 5%, R3 = 50Ω ± 5% Determine the magnitude of limiting resultant resistance when all three resistances are connected in series.",
+   "hi": "R1 = 30 Ω ± 5%, R2 = 60Ω ± 5%, R3 = 50Ω ± 5% जब सभी तीन प्रतिरोधकों को श्रेणी क्रम में जोड़ा जाता है, तो सीमित परिणामी प्रतिरोध (limiting resultant resistance) का परिमाण निर्धारित कीजिए।"
+  },
+  "options": {
+   "en": [
+    "140 ± 7Ω",
+    "140 ± 15Ω",
+    "27.27 ± 15Ω",
+    "27.27 ± 7Ω"
+   ],
+   "hi": [
+    "140 ± 7Ω",
+    "140 ± 15Ω",
+    "27.27 ± 15Ω",
+    "27.27 ± 7Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Series resistance =140 Ω; limiting error =5% of 140=7 Ω, so 140±7 Ω.",
+   "hi": "श्रेणी प्रतिरोध 140±7 Ω है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 21,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. _____ error occurs as the value of flux density is different for the same value of current when increasing and decreasing.",
+   "hi": "रिक्त स्थान को भरने के लिए सबसे उपयुक्त विकल्प का चयन करें। _____ त्रुटि तब होती है जब धारा के समान मान के लिए अभिवाह घनत्व (flux density) का मान, बढ़ने और घटने पर भिन्न होता है।"
+  },
+  "options": {
+   "en": [
+    "Hysteresis",
+    "Frequency",
+    "Friction",
+    "Temperature"
+   ],
+   "hi": [
+    "शैथिल्य (Hysteresis)",
+    "आवृत्ति (Frequency)",
+    "घर्षण (Friction)",
+    "तापमान (Temperature)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Hysteresis error occurs due to different flux density while increasing/decreasing current.",
+   "hi": "शैथिल्य त्रुटि धारा बढ़ने-घटने पर भिन्न अभिवाह घनत्व से होती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 23,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blanks. Repeatability is defined as the ability of an instrument to give the ____ output (with limited variations) for repeated applications of ____ input value under same environmental conditions.",
+   "hi": "रिक्त स्थानों को भरने के लिए सबसे उपयुक्त विकल्प का चयन कीजिए। किसी यंत्र (instrument) की समान पर्यावरणीय परिस्थितियों में __________ इनपुट मान के पुनरावृत्त अनुप्रयोगों के लिए _________ आउटपुट (सीमित भिन्नताओं के साथ) देने की क्षमता को पुनरावर्तनीयता (Repeatability) कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "same; same",
+    "different; same",
+    "different; different",
+    "same; different"
+   ],
+   "hi": [
+    "समान; समान",
+    "समान; भिन्न",
+    "भिन्न; भिन्न",
+    "भिन्न; समान"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Repeatability: same output for repeated same input under same conditions.",
+   "hi": "पुनरावर्तनीयता: समान इनपुट पर समान आउटपुट।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 30,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Reproducibility is defined as the ability of an instrument to reproduce (the) _____ output(s) for repeated applications of (the) _____ input value(s) under (the) _____ environment condition(s).",
+   "hi": "किसी यंत्र (instrument) की __________ पर्यावरणीय परिस्थितियों में __________ इनपुट मानों के पुनरावृत्त अनुप्रयोगों के लिए _________ आउटपुट पुनरुत्पादित करने की क्षमता को पुनरुत्पाद्यता (Reproducibility) कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "same; same; different",
+    "same; same; same",
+    "different; same; different",
+    "same; different; same"
+   ],
+   "hi": [
+    "भिन्न; समान; समान",
+    "समान; समान; समान",
+    "भिन्न; समान; भिन्न",
+    "समान; भिन्न; समान"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Reproducibility is same output for same input under same environment (official key).",
+   "hi": "पुनरुत्पाद्यता समान इनपुट पर समान आउटपुट है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 44,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Parallax error is an example of which type of error?",
+   "hi": "लंबन त्रुटि (Parallax error) किस प्रकार की त्रुटि का उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "Random error",
+    "Gross error",
+    "Systematic error",
+    "Instrumental error"
+   ],
+   "hi": [
+    "यादृच्छिक त्रुटि (Random error)",
+    "सकल त्रुटि (Gross error)",
+    "क्रमबद्ध त्रुटि (Systematic error)",
+    "यंत्रीय त्रुटि (Instrumental error)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Parallax error is a systematic error.",
+   "hi": "लंबन त्रुटि क्रमबद्ध (systematic) त्रुटि है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 91,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Quantisation error of an 8-bit A/D converter for an analog voltage in the range −1 to +1 volt is approximately equal to ____ mv.",
+   "hi": "-1 से +1 वोल्ट की रेंज में एनालॉग वोल्टेज के लिए 8-बिट A/D कनवर्टर की क्वांंटमीकरण त्रुटि (Quantisation error) लगभग ____ mv के बराबर होती है।"
+  },
+  "options": {
+   "en": [
+    "0.4",
+    "0.1",
+    "2",
+    "0.3"
+   ],
+   "hi": [
+    "0.4",
+    "0.1",
+    "2",
+    "0.3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Quantisation error approx 2 mV as per official key.",
+   "hi": "आधिकारिक कुंजी अनुसार क्वांटीकरण त्रुटि लगभग 2 mV है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 32,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following actions will NOT help in reducing random errors?",
+   "hi": "निम्नलिखित में से कौन-सी क्रि या, यादृच्छिक त्रुटियों को कम करने में सहायक नहीं होगी?"
+  },
+  "options": {
+   "en": [
+    "Calibrating the instrument",
+    "Increasing the number of observations",
+    "Taking readings under controlled conditions",
+    "Averaging multiple readings"
+   ],
+   "hi": [
+    "उपकरण को अंशांकित करना",
+    "प्रेक्षणों की संख्या में वृद्धि करना",
+    "नियंत्रित परिस्थितियों में पाठ्यांंक दर्ज करना",
+    "बहु पाठ्यांंकों का औसत निकालना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Calibration removes systematic error, not random error.",
+   "hi": "अंशांकन क्रमबद्ध त्रुटि हटाता है, यादृच्छिक नहीं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 33,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is an example of high precision but low accuracy?",
+   "hi": "निम्न में से कौन उच्च परिशुद्धता (precision) लेकिन निम्न यथार्थता (accuracy) का उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "Hitting different points on a target but near the centre",
+    "Hitting the centre of a target multiple times",
+    "Scoring randomly on different parts of the target",
+    "Hitting the same point far from the centre repeatedly"
+   ],
+   "hi": [
+    "लक्ष्य पर अलग-अलग बिंदुओं पर लेकिन केंद्र के निकट निशाना लगाना",
+    "लक्ष्य के केंद्र पर कई बार निशाना लगाना",
+    "लक्ष्य के अलग-अलग भागों पर यादृच्छिक स्कोर करना",
+    "केंद्र से दूर एक ही बिंदु पर बार-बार निशाना लगाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Same point far from centre repeatedly = high precision, low accuracy.",
+   "hi": "केंद्र से दूर एक ही बिंदु पर बार-बार निशाना उच्च परिशुद्धता, निम्न यथार्थता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 72,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The range of electrostatic voltmeter can be extended with the help of:",
+   "hi": "स्थिरवैद्युत वोल्टमीटर (electrostatic voltmeter) के परास को किसकी सहायता से बढ़ाया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Resistance Potential Divider",
+    "Register",
+    "Capacitance Potential Divider",
+    "Capacitor"
+   ],
+   "hi": [
+    "प्रतिरोध विभव विभाजक",
+    "रजिस्टर",
+    "धारिता विभव विभाजक",
+    "संधारित्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Electrostatic voltmeter range extended by resistance potential divider (official key).",
+   "hi": "परास प्रतिरोध विभव विभाजक से बढ़ाया जाता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

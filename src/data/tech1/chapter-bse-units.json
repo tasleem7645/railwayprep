@@ -1,0 +1,512 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 6,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When multiplying 3.24 by 0.006, how many significant figures should the result have?",
+   "hi": "3.24 को 0.006 से गुणा करने पर परिणाम में कितने सार्थक अंक (significant figures) होंगे?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "0.006 has one significant figure, so the result is reported to 1 significant figure.",
+   "hi": "0.006 में एक सार्थक अंक है, इसलिए परिणाम 1 सार्थक अंक तक होगा।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 21,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In SI units, what is the unit of angular momentum?",
+   "hi": "एसआई (SI) प्रणाली में कोणीय संवेग का मात्रक कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
+   ],
+   "hi": [
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Angular momentum unit is kg m² s⁻¹.",
+   "hi": "कोणीय संवेग का मात्रक kg m² s⁻¹ है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 36,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which SI base unit is directly derived from the definition of ampere?",
+   "hi": "कौन-सा SI मूल मात्रक, ऐम्पीयर की परिभाषा से सीधे व्युत्पन्न किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Watt",
+    "Volt",
+    "Ohm",
+    "Coulomb"
+   ],
+   "hi": [
+    "वॉट",
+    "वोल्ट",
+    "ओम",
+    "कूलॉम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Coulomb = ampere × second, derived directly from ampere definition.",
+   "hi": "कूलॉम = ऐम्पियर × सेकंड, ऐम्पियर की परिभाषा से सीधे व्युत्पन्न है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 42,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The derived unit for electrical conductance, the Siemens (S), can be expressed in terms of SI base units as _________.",
+   "hi": "विद्युत चालकता के लिए व्युत्पन्न मात्रक, सीमेन्स (S), को SI आधार मात्रकों के रूप में किस प्रकार व्यक्त किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "kg⁻¹⋅m⁻²⋅s³⋅A²",
+    "kg⋅m²⋅s⁻³⋅A⁻¹",
+    "kg⋅m²⋅s⁻³⋅A⁻²",
+    "kg⁻¹⋅m²⋅s³⋅A²"
+   ],
+   "hi": [
+    "kg⁻¹⋅m⁻²⋅s³⋅A²",
+    "kg⋅m²⋅s⁻³⋅A⁻¹",
+    "kg⋅m²⋅s⁻³⋅A⁻²",
+    "kg⁻¹⋅m²⋅s³⋅A²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Siemens = A/V = kg⁻¹·m⁻²·s³·A² in SI base units.",
+   "hi": "सीमेन्स = A/V = kg⁻¹·m⁻²·s³·A² है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 49,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When dividing 0.00456 by 0.12, how many significant figures should the result be reported with?",
+   "hi": "0.00456 को 0.12 से विभाजित करते समय परिणाम में कितने सार्थक अंक (significant figures) दर्शाए जाने चाहिए?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "0.12 has 2 significant figures, so result is reported to 2 significant figures.",
+   "hi": "0.12 में 2 सार्थक अंक हैं, इसलिए परिणाम 2 सार्थक अंकों तक होगा।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 26,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In the equation x = A cos(ωt+ϕ), where x is displacement, ω is angular frequency, and ϕ is phase angle, the equation is dimensionally consistent if __________.",
+   "hi": "समीकरण x = A cos(ωt+ϕ) में, जहाँ x विस्थापन है, ω कोणीय आवृत्ति है, और ϕ कला कोण है, तो समीकरण आयामी रूप से सुसंगत (dimensionally consistent) होगा यदि __________।"
+  },
+  "options": {
+   "en": [
+    "ωt has dimensions of length and ϕ is dimensionless",
+    "A has dimensions of time and ωt has dimensions of frequency",
+    "A has dimensions of length and ωt is dimensionless",
+    "A has dimensions of length and ϕ has dimensions of time"
+   ],
+   "hi": [
+    "ωt में लंबाई के आयाम हों और ϕ आयामहीन हो",
+    "A में समय के आयाम हों और ωt में आवृत्ति के आयाम हों",
+    "A में लंबाई के आयाम हों और ωt आयामहीन हो",
+    "A में लंबाई के आयाम हों और ϕ में समय के आयाम हों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "A has dimension of length and ωt (and ϕ) is dimensionless.",
+   "hi": "A की विमा लंबाई है और ωt विमाहीन है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 85,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The SI unit for measuring very large distances, such as astronomical distances, is ______________.",
+   "hi": "निम्नलिखित में से कौन-सा लंबाई का SI मात्रक है?"
+  },
+  "options": {
+   "en": [
+    "metre",
+    "kilometre",
+    "astronomical unit",
+    "light-year"
+   ],
+   "hi": [
+    "मीटर",
+    "किलोमीटर",
+    "खगोलीय मात्रक",
+    "प्रकाश वर्ष"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Very large astronomical distances are measured in light-years (official key).",
+   "hi": "खगोलीय दूरियाँ प्रकाश वर्ष में मापी जाती हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 94,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Dimensional consistency of an equation implies that _______.",
+   "hi": "समीकरण की आयामी संगति (Dimensional consistency) का तात्पर्य है कि _______।"
+  },
+  "options": {
+   "en": [
+    "the equation is correct in all circumstances",
+    "the equation respects the principles of homogeneity of dimensions",
+    "the physical quantities involved are related correctly",
+    "the units of measurement can be easily converted"
+   ],
+   "hi": [
+    "समीकरण सभी स्थितियों में सही है",
+    "समीकरण आयामों की समरूपता के सिद्धांंतों का पालन करता है",
+    "संलग्न भौतिक राशियाँ सही ढंग से संबंधित हैं",
+    "माप की इकाइयों को आसानी से परिवर्तित किया जा सकता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Dimensional consistency means homogeneity of dimensions on both sides.",
+   "hi": "आयामी संगति का अर्थ दोनों पक्षों की विमाओं की समरूपता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 29,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the period T of a simple pendulum depends on its length L, mass m and acceleration due to gravity g, then using dimensional analysis, the period T is proportional to __________.",
+   "hi": "यदि एक सरल लोलक का आवर्तकाल T उसकी लम्बाई L, द्रव्यमान m तथा गुरुत्वीय त्वरण g पर निर्भर करता है, तो विमीय विश्लेषण (dimensional analysis) का उपयोग करने पर, आवर्तकाल T __________ के अनुक्रमानुपाती (proportional) होता है।"
+  },
+  "options": {
+   "en": [
+    "L/√g",
+    "L/g",
+    "√(L/g)",
+    "mL/g"
+   ],
+   "hi": [
+    "L/√g",
+    "L/g",
+    "√(L/g)",
+    "mL/g"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Dimensional analysis gives T ∝ √(L/g).",
+   "hi": "विमीय विश्लेषण से T ∝ √(L/g) मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 52,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The SI unit of current, the Ampere, is defined based on _________.",
+   "hi": "धारा का SI मात्रक, एम्पीयर, ____________ के आधार पर परिभाषित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "the force between two current-carrying conductors",
+    "the magnetic flux through a loop",
+    "the electric potential difference",
+    "the force between two charges"
+   ],
+   "hi": [
+    "दो धारावाही चालकों के बीच लगने वाले बल",
+    "एक लूप के माध्यम से चुंबकीय अभिवाह",
+    "विद्युत विभवांतर",
+    "दो आवेशों के बीच लगने वाले बल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Ampere is defined based on force between two current-carrying conductors.",
+   "hi": "ऐम्पियर दो धारावाही चालकों के बीच बल पर आधारित है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 59,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "What is the equivalent of 1 bar in the SI unit of pressure?",
+   "hi": "दाब के SI मात्रक में 1 बार (bar) के समतुल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "105 Pa",
+    "106 N/m2",
+    "10-5 Pa",
+    "104 psi"
+   ],
+   "hi": [
+    "105 Pa",
+    "106 N/m2",
+    "10-5 Pa",
+    "104 psi"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "1 bar = 10⁵ Pa.",
+   "hi": "1 bar = 10⁵ Pa होता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 60,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the velocity v of a body is expressed as v = at + bt2, where a and b are constants, the dimensions of b are ____________.",
+   "hi": "यदि किसी पिंड के वेग v को v = at + bt2 के रूप में व्यक्त किया जाता है, जहाँ a और b स्थिरांक हैं, तो b विमाएं ____________ होंगी।"
+  },
+  "options": {
+   "en": [
+    "[LT⁻¹]",
+    "[L]",
+    "[LT⁻³]",
+    "[LT⁻²]"
+   ],
+   "hi": [
+    "[LT⁻¹]",
+    "[L]",
+    "[LT⁻³]",
+    "[LT⁻²]"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "bt² has dimension of velocity, so [b]=[LT⁻³].",
+   "hi": "b की विमा [LT⁻³] है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 93,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "When performing the operation (1.23456 × 103) + (1.234 × 102), how many significant figures should be reported in the result, assuming no rounding errors?",
+   "hi": "संक्रि या (1.23456 × 103) + (1.234 × 102) करते समय, परिणाम में कितने सार्थक अंक सूचित किए जाने चाहिए, यह मानते हुए कि कोई पूरक त्रुटि (rounding error) नहीं है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Result reported to 5 significant figures as per official key.",
+   "hi": "आधिकारिक कुंजी अनुसार 5 सार्थक अंक होंगे।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 16,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A mass of 0.005 kg is measured using a scale with an uncertainty of 0.0001 kg. If the mass is used in a calculation where the uncertainty in derived quantity needs to be calculated, what is the maximum possible percentage uncertainty in the derived quantity if the quantity is proportional to m2?",
+   "hi": "0.005 kg का द्रव्यमान 0.0001 kg की अनिश्चितता वाले पैमाने का उपयोग करके मापा जाता है। यदि द्रव्यमान का उपयोग उस गणना में किया जाता है जहाँ व्युत्पन्न राशि में अनिश्चितता की गणना करने की आवश्यकता होती है, तो व्युत्पन्न राशि में अधिकतम संभव प्रतिशत अनिश्चितता कितनी होगी यदि राशि m2 के समानुपाती हो?"
+  },
+  "options": {
+   "en": [
+    "10%",
+    "0.1%",
+    "2%",
+    "4%"
+   ],
+   "hi": [
+    "10%",
+    "0.1%",
+    "2%",
+    "4%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Percentage uncertainty in m is 2%; in m² it is 4%.",
+   "hi": "m में 2% और m² में 4% अनिश्चितता होगी।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 67,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following combinations represents a derived unit?",
+   "hi": "निम्नलिखित में से कौन-सा संयोजन एक व्युत्पन्न मात्रक निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "Metre, Kilogram, Ampere",
+    "Kelvin, Mole, Ampere",
+    "Metre, Second, Kilogram",
+    "Volt, Newton, Joule"
+   ],
+   "hi": [
+    "मीटर, किलोग्राम, एम्पीयर",
+    "केल्वि न, मोल, एम्पीयर",
+    "मीटर, सेकंड, किलोग्राम",
+    "वोल्ट, न्यूटन, जूल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Volt, Newton and Joule are derived units.",
+   "hi": "वोल्ट, न्यूटन, जूल व्युत्पन्न मात्रक हैं।"
+  },
+  "sourceShiftNo": 4
+ }
+]

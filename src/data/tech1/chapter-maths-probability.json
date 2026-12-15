@@ -1,0 +1,648 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If (18 cos θ + 5 sin θ)/(5 cos θ + 4 sin θ) = 2, then find the value of cot θ.",
+   "hi": "यदि (18 cos θ + 5 sin θ)/(5 cos θ + 4 sin θ) = 2 है, तो cot θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "1/3",
+    "3/8",
+    "1/7"
+   ],
+   "hi": [
+    "3/5",
+    "1/3",
+    "3/8",
+    "1/7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "18cosθ+5sinθ = 2(5cosθ+4sinθ) gives 8cosθ=3sinθ, so cotθ=3/8.",
+   "hi": "समीकरण से 8cosθ=3sinθ मिलता है, इसलिए cotθ=3/8 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The odds against an event is 7 : 4 and the odds in favour of another event is 8 : 5. If both the events are independent, then the probability that at least one of the event will happen is:",
+   "hi": "किसी घटना के न होने की सम्भावना 7 : 4 है और अन्य घटना के होने की सम्भावना 8 : 5 है। यदि दोनों घटनाएँ स्वतंत्र हैं, तो कम से कम एक घटना के घटित होने की प्रायिकता क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "35/143",
+    "76/143",
+    "88/143",
+    "108/143"
+   ],
+   "hi": [
+    "35/143",
+    "76/143",
+    "88/143",
+    "108/143"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(A)=4/11, P(B)=8/13; P(at least one)=1−(7/11)(5/13)=108/143.",
+   "hi": "P(A)=4/11, P(B)=8/13; कम से कम एक की प्रायिकता 108/143 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the height of a tower is √3 times its shadow, then the angle of elevation of the top of the tower is equal to:",
+   "hi": "यदि किसी टॉवर की ऊँचाई उसकी छाया की √3 गुनी है, तो टॉवर के शीर्ष का उन्नयन कोण कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "30°",
+    "90°",
+    "60°",
+    "45°"
+   ],
+   "hi": [
+    "30°",
+    "90°",
+    "60°",
+    "45°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "tanθ = height/shadow = √3, so θ=60°.",
+   "hi": "tanθ = ऊँचाई/छाया = √3, इसलिए θ=60° है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If U = { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, and B = { 2, 4, 6, 8 }, then the number of elements in the set B′ is:",
+   "hi": "यदि U = { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, तथा B = { 2, 4, 6, 8 } हो, तो समुच्चय B′ में अवयवों की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "9",
+    "8",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "9",
+    "8",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "B′ = {1,3,5,7,9} has 5 elements.",
+   "hi": "B′ = {1,3,5,7,9} में 5 अवयव हैं।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A and B are two independent events. If P(A) = 0.4 and P(B) = 0.6, then the P(A or B) is equal to:",
+   "hi": "A और B, दो स्वतंत्र घटनाएं हैं। यदि P(A) = 0.4 है और P(B) = 0.6 है, तो P(A या B) _______ होगा।"
+  },
+  "options": {
+   "en": [
+    "0.66",
+    "0.78",
+    "0.68",
+    "0.76"
+   ],
+   "hi": [
+    "0.66",
+    "0.78",
+    "0.68",
+    "0.76"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(A or B)=0.4+0.6−0.24=0.76.",
+   "hi": "P(A या B)=0.4+0.6−0.24=0.76 है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A tower stands vertically on the ground. From a point on the ground, 30 m away from the foot of the tower, the angle of elevation of the top of the tower is 30°. What is the height (in metres) of the tower?",
+   "hi": "एक टॉवर जमीन पर लंबवत खड़ा है। जमीन पर एक बिंदु से, टॉवर के आधार से 30 m दूर, टॉवर के शीर्ष का उन्नयन कोण 30° है। टॉवर की ऊंचाई (m में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "30√3",
+    "15√3",
+    "20√3",
+    "10√3"
+   ],
+   "hi": [
+    "30√3",
+    "15√3",
+    "20√3",
+    "10√3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "tan30°=h/30, so h=30/√3=10√3 m.",
+   "hi": "tan30°=h/30 से h=10√3 m मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "If an event has odds in favour 4 : 5, then the probability that the event will NOT occur is:",
+   "hi": "यदि किसी घटना के घटित होने का अनुकूल संयोगानुपात 4 : 5 है, तो इस घटना के घटित न होने की प्रायिकता क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "1/5",
+    "4/5",
+    "5/9",
+    "4/9"
+   ],
+   "hi": [
+    "1/5",
+    "4/5",
+    "5/9",
+    "4/9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "Odds in favour 4:5, so P(not occur)=5/(4+5)=5/9.",
+   "hi": "अनुकूल संयोगानुपात 4:5 है, इसलिए न घटित होने की प्रायिकता 5/9 है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Find the value of the given expression: cosA/(1 − tanA) + sin²A/(sinA − cosA) + 2sinA − cosA",
+   "hi": "दिए गए व्यंजक का मान ज्ञात करें: cosA/(1 − tanA) + sin²A/(sinA − cosA) + 2sinA − cosA"
+  },
+  "options": {
+   "en": [
+    "3sinA",
+    "sinA",
+    "3cosA",
+    "cosA"
+   ],
+   "hi": [
+    "3sinA",
+    "sinA",
+    "3cosA",
+    "cosA"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Simplifying cosA/(1−tanA)+sin²A/(sinA−cosA)+2sinA−cosA gives 3sinA.",
+   "hi": "व्यंजक को सरल करने पर 3sinA मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Sets | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "If A = {3, 5, 7, 9, 11}, B = {7, 9, 11, 13}, C = {11, 13, 15}, find A ∩ (B ∪ C).",
+   "hi": "यदि A = { 3, 5, 7, 9, 11 }, B = {7, 9, 11, 13}, C = {11, 13, 15} है, तो A ∩ (B ∪ C) का मान ज्ञात कीजिये।"
+  },
+  "options": {
+   "en": [
+    "{7, 9, 11}",
+    "{3, 5, 7, 9, 11}",
+    "{5, 7, 9, 11}",
+    "{3, 7, 9, 11}"
+   ],
+   "hi": [
+    "{7, 9, 11}",
+    "{3, 5, 7, 9, 11}",
+    "{5, 7, 9, 11}",
+    "{3, 7, 9, 11}"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "B∪C={7,9,11,13,15}; A∩(B∪C)={7,9,11}.",
+   "hi": "A∩(B∪C)={7,9,11} है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The probability that a student passes a Mathematics test is 3/4 and the probability that he passes both the Mathematics and a Physics test is 13/36. The probability that he passes at least one test is 5/6. What is the probability that he passes the Physics test?",
+   "hi": "एक विद्यार्थी के गणित परीक्षा उत्तीर्ण करने की प्रायिकता 3/4 है और गणित तथा भौतिकी दोनों परीक्षाएँ उत्तीर्ण करने की प्रायिकता 13/36 है। कम से कम एक परीक्षा उत्तीर्ण करने की प्रायिकता 5/6 है। उसके भौतिकी परीक्षा उत्तीर्ण करने की प्रायिकता क्या है?"
+  },
+  "options": {
+   "en": [
+    "5/36",
+    "4/9",
+    "7/9",
+    "5/9"
+   ],
+   "hi": [
+    "5/36",
+    "4/9",
+    "7/9",
+    "5/9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(Physics)=5/6−3/4+13/36=4/9.",
+   "hi": "भौतिकी उत्तीर्ण प्रायिकता 4/9 है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the angle of elevation of the sun changes from 30° to 45°, the length of the shadow of a pillar decreases by 80 m. The height of the pillar is:",
+   "hi": "यदि सूर्य का उन्नयन कोण 30° से 45° हो जाता है, तो एक स्तंंभ की छाया की लंबाई 80 m कम हो जाती है। स्तंंभ की ऊंचाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "40(√3 + 1) m",
+    "30(√3 + 1) m",
+    "10(√6 + 1) m",
+    "20(√3 + 1) m"
+   ],
+   "hi": [
+    "40(√3 + 1) m",
+    "30(√3 + 1) m",
+    "10(√6 + 1) m",
+    "20(√3 + 1) m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "h(√3−1)=80 gives h=40(√3+1) m (options printed in cm in source).",
+   "hi": "h=40(√3+1) m मिलता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A coin is thrown eight times. The probability of getting exactly five tails is:",
+   "hi": "एक सिक्के को आठ बार उछाला जाता है। ठीक पाँच बार पट (tails) प्राप्त होने की प्रायिकता _______ होगी।"
+  },
+  "options": {
+   "en": [
+    "0.22",
+    "0.11",
+    "0.78",
+    "0.28"
+   ],
+   "hi": [
+    "0.22",
+    "0.11",
+    "0.78",
+    "0.28"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(5 tails)=C(8,5)/2⁸=56/256≈0.22.",
+   "hi": "प्रायिकता = 56/256 ≈ 0.22 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Sets | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If X= { a, b, c, d } and Y = { f, b, d, g}, find X ∩ Y.",
+   "hi": "यदि X= { a, b, c, d } और Y = { f, b, d, g} हो, तो X ∩ Y ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "{ a, c}",
+    "{ g, f }",
+    "{ a, b, c, d, g, f }",
+    "{ b, d }"
+   ],
+   "hi": [
+    "{ a, c}",
+    "{ g, f }",
+    "{ a,b, c, d, g, f }",
+    "{ b, d }"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "X∩Y = {b, d}.",
+   "hi": "X∩Y = {b, d} है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Two dice (both numbered 1 to 6) are rolled, simultaneously. What is the probability of observing a sum of 8?",
+   "hi": "दो पासे (दोनों 1 से 6 तक अंकित) एक साथ फेंकेके जाते हैं। योग के रूप में 8 आने की प्रायिकता क्या है?"
+  },
+  "options": {
+   "en": [
+    "5/36",
+    "7/36",
+    "5/6",
+    "1/6"
+   ],
+   "hi": [
+    "5/36",
+    "7/36",
+    "5/6",
+    "1/6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "Sum 8 outcomes 5 out of 36, probability 5/36.",
+   "hi": "योग 8 की प्रायिकता 5/36 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A bag contains balls numbered from 1 to 42. One ball is drawn at random from these balls. The probability that its number is a multiple of 7 or 8 is:",
+   "hi": "एक थैले में 1 से 42 तक की संख्या वाली गेंदें हैं। इन गेंदों में से एक गेंद यादृच्छिक (random) रूप से निकाली जाती है। इसकी क्या प्रायिकता है कि इसकी संख्या 7 या 8 की गुणज होगी?"
+  },
+  "options": {
+   "en": [
+    "22/42",
+    "13/22",
+    "11/22",
+    "11/42"
+   ],
+   "hi": [
+    "22/42",
+    "13/22",
+    "11/22",
+    "11/42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "Multiples of 7 or 8 up to 42: 6+5=11, probability 11/42.",
+   "hi": "7 या 8 के गुणज 11 हैं, प्रायिकता 11/42 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Sets | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If C = { 2, 4, 6, 8, 10, 12, 14, 16 }, and D = {5, 10, 15, 20 }, then the number of elements in the set D - C is:",
+   "hi": "यदि C = { 2, 4, 6, 8, 10, 12, 14, 16 }, तथा D = {5, 10, 15, 20 } है, तो समुच्चय D - C में अवयवों की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "D−C={5,15,20} has 3 elements.",
+   "hi": "D−C में 3 अवयव हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Simplify (1/sin²A − 1), where 0 < A ≤ 90°.",
+   "hi": "(1/sin²A − 1) को सरल कीजिए, जहाँ 0 < A ≤ 90° है।"
+  },
+  "options": {
+   "en": [
+    "cot²A",
+    "sec²A",
+    "tan²A",
+    "cos²A"
+   ],
+   "hi": [
+    "cot²A",
+    "sec²A",
+    "tan²A",
+    "cos²A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "1/sin²A − 1 = cot²A (official tick corrected).",
+   "hi": "1/sin²A − 1 = cot²A होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 98,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If tan θ = 8/15, then the value of √((1 − sin θ)/(1 + sin θ)) is:",
+   "hi": "यदि tan θ = 8/15 है, तो √((1 − sin θ)/(1 + sin θ)) का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "3/4",
+    "5/7",
+    "3/7"
+   ],
+   "hi": [
+    "3/5",
+    "3/4",
+    "5/7",
+    "3/7"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "tanθ=8/15 gives sinθ=8/17; √((1−sinθ)/(1+sinθ))=3/5.",
+   "hi": "मान 3/5 मिलता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If three cards are drawn one by one randomly from a pack of 52 cards, then what is the probability that three of them are jack?",
+   "hi": "यदि ताश के 52 पत्तोंों की एक गड्डी में से एक-एक करके तीन पत्ते यादृच्छिक रूप से निकाले जाते हैं, तो इसकी क्या प्रायिकता है कि उनमें से तीन पत्ते ग़ुलाम के हों?"
+  },
+  "options": {
+   "en": [
+    "3/5525",
+    "1/5525",
+    "4/555",
+    "3/552"
+   ],
+   "hi": [
+    "3/5525",
+    "1/5525",
+    "4/555",
+    "3/552"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(3 jacks)=C(4,3)/C(52,3)=4/22100=1/5525.",
+   "hi": "प्रायिकता 1/5525 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

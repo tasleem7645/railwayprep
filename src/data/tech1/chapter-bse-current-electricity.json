@@ -1,0 +1,648 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 13,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the voltage across a conductor is doubled while keeping the resistance constant, what happens to the current through the conductor?",
+   "hi": "यदि किसी चालक में वोल्टता दोगुनी कर दी जाए तथा प्रतिरोध को नियत रखा जाए, तो चालक में प्रवाहित धारा पर क्या प्रभाव होगा?"
+  },
+  "options": {
+   "en": [
+    "It doubles",
+    "It remains constant",
+    "It increases four times",
+    "It halves"
+   ],
+   "hi": [
+    "यह दोगुनी हो जाएगी",
+    "यह नियत रहेगी",
+    "यह चार गुना बढ़ जाएगी",
+    "यह आधी हो जाएगी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "By Ohm's law I=V/R; doubling V doubles the current.",
+   "hi": "ओम के नियम I=V/R से वोल्टता दोगुनी होने पर धारा दोगुनी होती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 20,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The quality factor Q of a series RLC circuit at resonance is a measure of the ______________.",
+   "hi": "अनुनाद पर श्रेणी RLC परिपथ का गुणता कारक Q ____________ का माप है।"
+  },
+  "options": {
+   "en": [
+    "total impedance of the circuit",
+    "energy stored in the circuit",
+    "resonance frequency",
+    "rate of energy loss relative to energy stored"
+   ],
+   "hi": [
+    "परिपथ की कुल प्रतिबाधा",
+    "परिपथ में संग्रहीत ऊर्जा",
+    "अनुनाद आवृत्ति",
+    "संग्रहित ऊर्जा के सापेक्षिक ऊर्जा हानि की दर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Q factor measures energy stored relative to energy lost per cycle.",
+   "hi": "Q गुणांक संग्रहित ऊर्जा के सापेक्ष ऊर्जा हानि की दर मापता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 56,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the formula for the heat produced in a conductor due to the electric current flowing through it?",
+   "hi": "किसी चालक में प्रवाहित विद्युत धारा के कारण उत्पन्न ऊष्मा का सूत्र कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "H = IR²t",
+    "H = I²R/t",
+    "H = IRt",
+    "H = I²Rt"
+   ],
+   "hi": [
+    "H = IR²t",
+    "H = I²R/t",
+    "H = IRt",
+    "H = I²Rt"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Joule's law of heating: H = I²Rt.",
+   "hi": "जूल के ताप नियम से H = I²Rt होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 68,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an AC circuit, if the power factor is 1, it means that ______.",
+   "hi": "एसी (AC) परिपथ में, यदि शक्ति गुणक 1 है, तो इसका अर्थ है कि ______।"
+  },
+  "options": {
+   "en": [
+    "all power is reactive power",
+    "the circuit is purely resistive",
+    "the circuit is purely inductive",
+    "the circuit is purely capacitive"
+   ],
+   "hi": [
+    "समस्त शक्ति प्रतिघाती शक्ति है",
+    "परिपथ पूरी तरह से प्रतिरोधक है",
+    "परिपथ पूरी तरह से प्रेरणिक है",
+    "परिपथ पूरी तरह से कैपेसिटिव (capacitive) है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Power factor 1 means voltage and current are in phase: purely resistive circuit.",
+   "hi": "शक्ति गुणक 1 का अर्थ है परिपथ शुद्ध प्रतिरोधक है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 61,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following statements is true regarding the factors affecting the resistance of a conductor?",
+   "hi": "किसी चालक के प्रतिरोध को प्रभावित करने वाले कारकों के बारे में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Resistance increases with an increase in the temperature for most metals.",
+    "Resistance is independent of the conductor's length.",
+    "Resistance is inversely proportional to the resistivity of the material.",
+    "Resistance is directly proportional to the cross-sectional area of the conductor."
+   ],
+   "hi": [
+    "अधिकांश धातुओं के लिए तापमान में वृद्धि के साथ प्रतिरोध बढ़ता है।",
+    "प्रतिरोध, चालक की लंबाई से स्वतंत्र होता है।",
+    "प्रतिरोध, पदार्थ की प्रतिरोधकता के व्युत्क्रमानुपाती होता है।",
+    "प्रतिरोध, चालक के अनुप्रस्थ काट क्षेत्रफल के अनुक्रमानुपाती होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "For most metals resistance increases with temperature.",
+   "hi": "अधिकांश धातुओं का प्रतिरोध तापमान के साथ बढ़ता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 72,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "What will happen to the power consumed by a device if the current flowing through it is doubled while the resistance remains constant?",
+   "hi": "किसी उपकरण द्वारा खपत की गई शक्ति पर क्या प्रभाव पड़ेगा यदि उसमें प्रवाहित धारा को दोगुना कर दिया जाए जबकि प्रतिरोध स्थिर रहे?"
+  },
+  "options": {
+   "en": [
+    "Power will double.",
+    "Power will quadruple.",
+    "Power will remain the same.",
+    "Power will decrease."
+   ],
+   "hi": [
+    "शक्ति दोगुनी हो जाएगी।",
+    "शक्ति चौगुनी हो जाएगी।",
+    "शक्ति उतनी ही रहेगी।",
+    "शक्ति घट जाएगी।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "P=I²R; doubling current quadruples power.",
+   "hi": "P=I²R; धारा दोगुनी होने पर शक्ति चौगुनी होती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 73,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following is true for resistors in parallel?",
+   "hi": "समानांतर क्रम में प्रतिरोधकों के लिए निम्नलिखित में से कौन-सा सही है?"
+  },
+  "options": {
+   "en": [
+    "The equivalent resistance is greater than the smallest resistance.",
+    "The equivalent resistance is the sum of all resistances.",
+    "They have the same current.",
+    "They have the same voltage."
+   ],
+   "hi": [
+    "तुल्य प्रतिरोध सबसे छोटे प्रतिरोध से बड़ा होता है।",
+    "तुल्य प्रतिरोध सभी प्रतिरोधों का योग होता है।",
+    "उनमें समान धारा होती है।",
+    "उनमें समान वोल्टता होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Resistors in parallel have the same voltage across them.",
+   "hi": "समानांतर प्रतिरोधकों पर वोल्टता समान होती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 77,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A device operates with a current of 2 A and a voltage of 12 V. What is the energy consumed in 5 minutes?",
+   "hi": "एक युक्ति 2 A धारा और 12 V वोल्टता पर प्रचालित है। 5 मिनट में कितनी ऊर्जा की खपत होगी?"
+  },
+  "options": {
+   "en": [
+    "1440 J",
+    "7200 J",
+    "14400 J",
+    "720 J"
+   ],
+   "hi": [
+    "1440 J",
+    "7200 J",
+    "14400 J",
+    "720 J"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Energy = VIt = 12×2×300 = 7200 J.",
+   "hi": "ऊर्जा = 12×2×300 = 7200 J है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 95,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which property of the material of a conductor determines its resistivity?",
+   "hi": "किसी चालक के पदार्थ का कौन-सा गुण, उसकी प्रतिरोधकता निर्धारित करता है?"
+  },
+  "options": {
+   "en": [
+    "Melting point",
+    "Electrical conductivity",
+    "Temperature coefficient",
+    "Density"
+   ],
+   "hi": [
+    "गलनांक",
+    "विद्युत चालकता",
+    "ताप गुणांक",
+    "घनत्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Resistivity is inverse of electrical conductivity of material.",
+   "hi": "प्रतिरोधकता पदार्थ की विद्युत चालकता का व्युत्क्रम है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 32,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A copper wire has resistance R. If its radius is reduced to half while keeping the length constant, what will be the new resistance?",
+   "hi": "एक तांबे के तार का प्रतिरोध R है। यदि इसकी लंबाई को स्थिर रखते हुए इसकी त्रिज्या आधी कर दी जाए, तो नया प्रतिरोध कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "2R",
+    "4R",
+    "R",
+    "16R"
+   ],
+   "hi": [
+    "2R",
+    "4R",
+    "R",
+    "16R"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "R∝1/r²; radius halved makes resistance 4R.",
+   "hi": "त्रिज्या आधी होने पर प्रतिरोध 4R हो जाता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 48,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Two resistors, R1 = 10 Ω and R2 = 20 Ω, are connected in series to a 12-V battery. What is the voltage across R2?",
+   "hi": "दो प्रतिरोधक, R1 = 10 Ω और R2 = 20 Ω, एक 12-V ​बैटरी से श्रेणीक्रम में जुड़े हुए हैं।​ R2​​ मे वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "4 V",
+    "16 V",
+    "8 V",
+    "12 V"
+   ],
+   "hi": [
+    "4 V",
+    "16 V",
+    "8 V",
+    "12 V"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Current=12/30=0.4 A; V across R2=0.4×20=8 V.",
+   "hi": "R2 पर वोल्टता 8 V है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 64,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A 60-W lightbulb operates on a 120-V source. What is the current flowing through the bulb?",
+   "hi": "एक 60-W का प्रकाशबल्ब 120-V स्रोत पर प्रज्वलित होता है। बल्ब में प्रवाहित होने वाली धारा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "0.5 A",
+    "1 A",
+    "2 A",
+    "1.5 A"
+   ],
+   "hi": [
+    "0.5 A",
+    "1 A",
+    "2 A",
+    "1.5 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "I=P/V=60/120=0.5 A.",
+   "hi": "धारा = 60/120 = 0.5 A है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 66,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In a purely capacitive AC circuit, the power consumed over a complete cycle is _______.",
+   "hi": "एक विशुद्ध रूप से संधारित्रीय एसी (AC) परिपथ में, एक पूरे चक्र में खपत की गई शक्ति _______ होती है।"
+  },
+  "options": {
+   "en": [
+    "minimum but not zero",
+    "maximum",
+    "zero",
+    "equal to the apparent power"
+   ],
+   "hi": [
+    "न्यूनतम लेकिन शून्य नहीं",
+    "अधिकतम",
+    "शून्य",
+    "आभासी शक्ति के बराबर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Pure capacitor consumes zero average power over a cycle.",
+   "hi": "शुद्ध संधारित्र की औसत शक्ति शून्य होती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 71,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the resistance R is constant and the voltage V across a resistor is tripled, how does the power P change?",
+   "hi": "यदि प्रतिरोध R स्थिर है और प्रतिरोधक पर वोल्टता V तीन गुनी की जाती है, तो शक्ति P में क्या परिवर्तन होता है?"
+  },
+  "options": {
+   "en": [
+    "It increases by nine times.",
+    "It increases by one-third of its original.",
+    "It increases by three times.",
+    "It decreases by three times."
+   ],
+   "hi": [
+    "यह नौ गुना बढ़ जाती है।",
+    "यह अपने मूल से एक तिहाई बढ़ जाती है।",
+    "यह तीन गुना बढ़ जाती है।",
+    "यह तीन गुना कम हो जाती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "P=V²/R; tripling V increases power nine times.",
+   "hi": "P=V²/R; वोल्टता तिगुनी होने पर शक्ति नौ गुनी होती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 2,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a parallel circuit, if one of the resistors R1 is removed, the total resistance of the circuit will _____.",
+   "hi": "एक समानांतर परिपथ में, यदि एक प्रतिरोधक R1 को हटा दिया जाए, तो परिपथ का कुल प्रतिरोध _____।"
+  },
+  "options": {
+   "en": [
+    "decrease",
+    "be zero",
+    "increase",
+    "remain the same"
+   ],
+   "hi": [
+    "घटेगा",
+    "शून्य हो जाएगा",
+    "बढ़ेगा",
+    "समान रहेगा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Removing a parallel resistor increases total resistance.",
+   "hi": "समानांतर प्रतिरोधक हटाने से कुल प्रतिरोध बढ़ता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 4,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the power factor for a purely inductive or purely capacitive AC circuit?",
+   "hi": "विशुद्ध प्रेरणिक या विशुद्ध संधारित्री (capacitive) AC परिपथ के लिए शक्ति गुणक कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "0.5",
+    "−1"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "0.5",
+    "−1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Pure inductive/capacitive circuit power factor is 0.",
+   "hi": "शुद्ध प्रेरणिक/संधारित्रीय परिपथ का शक्ति गुणक 0 है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 11,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following materials are generally used for electrical transmission lines due to their low resistivity?",
+   "hi": "निम्न में से कौन-से पदार्थ, प्राय: निम्न प्रतिरोधकता के कारण विद्युत पारेषण लाइनों (electrical transmission lines) के लिए उपयोग किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Gold and silver",
+    "Lead and tin",
+    "Tungsten and iron",
+    "Copper and aluminium"
+   ],
+   "hi": [
+    "सोना और चांदी",
+    "सीसा और टिन",
+    "टंगस्टन और लोहा",
+    "तांबा और ऐलुमिनियम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Copper and aluminium are used for transmission lines due to low resistivity/cost.",
+   "hi": "ताँबा और ऐलुमिनियम पारेषण लाइनों में उपयोग होते हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 79,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which factor does NOT affect the resistivity of a material?",
+   "hi": "कौन-सा कारक किसी पदार्थ की प्रतिरोधकता को प्रभावित नहीं करता है?"
+  },
+  "options": {
+   "en": [
+    "Atomic structure",
+    "Material type",
+    "Length of the conductor",
+    "Temperature"
+   ],
+   "hi": [
+    "परमाणु संरचना",
+    "पदार्थ का प्रकार",
+    "चालक की लंबाई",
+    "तापमान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Resistivity does not depend on conductor length.",
+   "hi": "प्रतिरोधकता चालक की लंबाई पर निर्भर नहीं करती।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 96,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Two resistors, R1 and R2, are connected in series across a voltage source. If the power dissipated by R1 is 4 times the power dissipated by R2, what is the ratio of their resistances R1 : R2?",
+   "hi": "दो प्रतिरोधक, R1 और R2, एक वोल्टता स्रोत से श्रेणीक्रम में जुड़े हुए हैं। यदि R1 द्वारा क्षयित शक्ति, R2 द्वारा क्षयित शक्ति की 4 गुना है, तो उनके प्रतिरोधों R1: R2 का अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1 : 4",
+    "16 : 1",
+    "1 : 16",
+    "4 : 1"
+   ],
+   "hi": [
+    "1 : 4",
+    "16 : 1",
+    "1 : 16",
+    "4 : 1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Series current same, P∝R, so R1:R2=4:1.",
+   "hi": "श्रेणी में P∝R, इसलिए अनुपात 4:1 है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

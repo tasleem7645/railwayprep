@@ -1,0 +1,410 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 79,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which menu option allows you to change the height and width of cells in MS-Excel?",
+   "hi": "कौन-सा मेनू ऑप्शन आपको MS-Excel में सेलों (cells) की ऊंचाई और चौड़ाई बदलने की सुविधा देता है?"
+  },
+  "options": {
+   "en": [
+    "Format",
+    "Review",
+    "Insert",
+    "Page Layout"
+   ],
+   "hi": [
+    "Format",
+    "Review",
+    "Insert",
+    "Page Layout"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Format menu changes row height and column width in Excel.",
+   "hi": "Excel में Format मेनू से सेल की ऊँचाई-चौड़ाई बदलती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 85,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "How can a user define cell address in an MS Excel sheet?",
+   "hi": "एमएस एक्सेल (MS Excel) शीट में कोई यूजर, सेल एड्रेस को कैसे परिभाषित कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "Column letter plus row number",
+    "Column letter plus row letter",
+    "Column number plus row letter",
+    "Column number plus row number"
+   ],
+   "hi": [
+    "कॉलम (column) लेटर प्लस रो (row) नंबर",
+    "कॉलम (column) लेटर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) नंबर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Cell address = column letter + row number, e.g. B5.",
+   "hi": "सेल एड्रेस = कॉलम अक्षर + रो नंबर होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 97,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Match the options from Group A with Group B regarding Auto Fill Options in MS-Excel sheets. Group A Group B 1. Copy Cells. I. Copy only the cell formatting 2. Fill Formatting Only II. Copy the entire contents of the cell, including the formulas and the formatting 3. Fill Without Formatting III. Copy the contents of the cell, including the formulas but not the formatting",
+   "hi": "एमएस-एक्सेल शीट (MS-Excel sheets) में ऑटो फिल (Auto Fill) विकल्प के संबंध में समूह A के विकल्पोंों को समूह B के साथ सुमेलित कीजिए। समूह A समूह B 1. कॉपी सेल्स (Copy Cells) I. केवल सेल फॉर्मेटिंग कॉपी करता है 2. फिल फॉर्मेटिंग ओनली (Fill Formatting Only) II. फॉर्मूला और फॉर्मेटिंग सहित सेल के संपूर्ण कंटेंट की कॉपी करता है 3. फिल विदाउट फॉर्मेटिंग (Fill Without Formatting) III. सेल के कंटेंट की कॉपी करता है, जिसमें फॉर्मूला शामिल होते हैं, लेकिन फॉर्मेटिंग नहीं"
+  },
+  "options": {
+   "en": [
+    "1-II, 2-III, 3-I",
+    "1-III, 2-I, 3-II",
+    "1-II, 2-I, 3-III",
+    "1-I, 2-II, 3-III"
+   ],
+   "hi": [
+    "1-II, 2-III, 3-I",
+    "1-III, 2-I, 3-II",
+    "1-II, 2-I, 3-III",
+    "1-I, 2-II, 3-III"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Copy Cells–II, Fill Formatting Only–I, Fill Without Formatting–III.",
+   "hi": "सही मिलान 1-II, 2-I, 3-III है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 47,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "How do you sort data in Microsoft (MS) Excel in ascending or descending order?",
+   "hi": "आप माइक्रोसॉफ्ट (MS) एक्सेल में डेटा को आरोही या अवरोही क्रम में कैसे क्रमबद्ध करते हैं?"
+  },
+  "options": {
+   "en": [
+    "By selecting 'Sort' from the Format menu",
+    "By selecting the data range, then choosing 'Sort' from the Data menu and specifying the sorting criteria and order",
+    "By right-clicking on the data and selecting 'Sort' from the context menu",
+    "By clicking on the 'Sort' button in the toolbar"
+   ],
+   "hi": [
+    "फ़ॉर्मेट मेनू से 'Sort' सलेक्ट करके",
+    "डेटा रेंज सलेक्ट करके, फिर डेटा मेनू से 'Sort' सलेक्ट करके और सॉर्टिंग क्राइटेरिया और आर्डर निर्दिष्ट करके",
+    "डेटा पर राइट-क्लिक करके और कॉन्टेक्स्ट मेनू से 'Sort' सलेक्ट करके",
+    "टूलबार में 'Sort' बटन पर क्लिक करके"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Select data range, then Data → Sort and specify criteria/order.",
+   "hi": "डेटा चुनकर Data → Sort से क्रमबद्ध किया जाता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 70,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "What does the 'IF' function do in MS-Excel?",
+   "hi": "एमएस एक्सेल (MS-Excel) में 'IF' फ़ंंक्शन क्या करता है?"
+  },
+  "options": {
+   "en": [
+    "It sorts the data.",
+    "It sums up the data.",
+    "It checks a condition and returns one value if true and another if false.",
+    "It filters the data."
+   ],
+   "hi": [
+    "यह डेटा को सॉर्ट (sorts) करता है।",
+    "यह डेटा का योग (sum) देता है।",
+    "यह कंडीशन की जाँच करता है और यदि सत्य है तो एक मान (value) देता है और यदि असत्य है तो दूसरा मान (value) देता है।",
+    "यह डेटा को फ़ि ल्टर करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "IF checks a condition and returns value for true/false.",
+   "hi": "IF शर्त जाँचकर सत्य/असत्य पर अलग मान देता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 86,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following methods is used to create a custom series in MS-Excel?",
+   "hi": "MS-Excel में कस्टम श्रृंखला (custom series) बनाने के लिए निम्नलिखित में से किस विधि का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Using Data Validation",
+    "Using Conditional Formatting",
+    "Using Sort & Filter",
+    "Using the Fill Handle and dragging"
+   ],
+   "hi": [
+    "डेटा वैलिडेशन (Data Validation) का उपयोग करना",
+    "कंडीशनल फॉर्मेटिंग (Conditional Formatting) का उपयोग करना",
+    "सॉर्ट एंड फिल्टर (Sort & Filter) का उपयोग करना",
+    "फिल हैंडल (Fill Handle) का उपयोग करना और ड्रैग करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Custom series is created using Fill Handle by dragging.",
+   "hi": "Fill Handle को ड्रैग करके custom series बनती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 17,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "When you first open a spreadsheet software, what is usually displayed?",
+   "hi": "जब आप पहली बार कोई स्प्रेडशीट सॉफ्टवेयर खोलते हैं तो प्राय: क्या प्रदर्शित होता है?"
+  },
+  "options": {
+   "en": [
+    "A blank spreadsheet with grids and cells",
+    "A presentation slide",
+    "A blank document",
+    "A blank page without any grids"
+   ],
+   "hi": [
+    "ग्रिड एवं सेल वाली एक खाली (blank) स्प्रेडशीट",
+    "एक प्रेजेंटेटेशन स्लाइड",
+    "एक खाली (blank) डॉक्यूमेंट",
+    "बिना किसी ग्रिड वाला एक खाली (blank) पेज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Spreadsheet opens with blank grid of cells.",
+   "hi": "स्प्रेडशीट खाली ग्रिड और सेलों के साथ खुलती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 24,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following methods can be used to delete multiple columns simultaneously in Excel?",
+   "hi": "एक्सेल (Excel) में एक साथ कई कॉलमों को डिलीट करने के लिए निम्नलिखित में से किस विधि का उपयोग किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Use the \"Find and Replace\" feature",
+    "Select the columns, then right-click and press \"Delete\"",
+    "Select the columns, then press the Delete key",
+    "Use the \"Clear\" option from the Home tab"
+   ],
+   "hi": [
+    "\"फाइंड एंड रिप्लेस\" फीचर का उपयोग करें",
+    "कॉलम चुनें, फिर राइट-क्लिक करें और \"डिलीट\" दबाएँ",
+    "कॉलम चुनें, फिर डिलीट कुंजी दबाएँ",
+    "होम टैब से \"क्लि यर\" विकल्प का उपयोग करें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Select columns, right-click and choose Delete.",
+   "hi": "कॉलम चुनकर right-click → Delete करें।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 43,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "What is the purpose of setting a print area in a spreadsheet?",
+   "hi": "स्प्रेडशीट में प्रिंट एरिया निर्धारित करने का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To highlight the area with colours",
+    "To define the range of cells to be printed",
+    "To freeze rows and columns",
+    "To adjust the font size"
+   ],
+   "hi": [
+    "पंक्ति यों और स्तंंभों को फ़्रीज़ करना",
+    "प्रिंट किए जाने वाले सेलों की रेंज निर्धारित करना",
+    "कलर से एरिया को हाइलाइट करना",
+    "फ़ॉन्ट आकार समायोजित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Print area defines range of cells to be printed.",
+   "hi": "Print area प्रिंट होने वाले सेलों की रेंज तय करता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 42,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What type of chart is used to compare parts of a whole in MS-Excel?",
+   "hi": "एमएस-एक्सेल (MS-Excel) में किसी समष्टि (whole) के भागों की तुलना करने के लिए किस प्रकार के चार्ट का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pie Chart",
+    "Line Chart",
+    "Histogram",
+    "Column Chart"
+   ],
+   "hi": [
+    "पाई चार्ट (Pie Chart)",
+    "लाइन चार्ट (Line Chart)",
+    "हिस्टोग्राम (Histogram)",
+    "कॉलम चार्ट (Column Chart)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Pie chart compares parts of a whole.",
+   "hi": "Pie chart समष्टि के भागों की तुलना करता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 47,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following file formats can be used while saving a workbook in MS Excel 2019 that is compatible with all other spreadsheet software programs?",
+   "hi": "MS Excel 2019 में वर्कबुक को सेव करते समय निम्नलिखित में से किस फ़ाइल फॉर्मेट का उपयोग किया जा सकता है जो अन्य सभी स्प्रेडशीट सॉफ़्टवेयर प्रोग्रामों (spreadsheet software programs) के साथ सुसंगत है?"
+  },
+  "options": {
+   "en": [
+    "Portable Document Format (.pdf)",
+    "Microsoft Excel Spreadsheet XML (.xlsx)",
+    "Microsoft Excel Spreadsheet Beta (.xlsb)",
+    "Comma-separated values (.csv)"
+   ],
+   "hi": [
+    "पोर्टेबल डॉक्यूमेंट फॉर्मेट (.pdf) {(Portable Document Format) (.pdf)}",
+    "माइक्रोसॉफ्ट एक्सेल स्प्रेडशीट XML (.xlsx) {(Microsoft Excel Spreadsheet XML) (.xlsx)}",
+    "माइक्रोसॉफ्ट एक्सेल स्प्रेडशीट बीटा (.xlsb) {(Microsoft Excel Spreadsheet Beta) (.xlsb)}",
+    "कॉमा-सेपरेटेड वैल्यू (.csv) {(Comma-separated values) (.csv)}"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "CSV format is compatible with all spreadsheet software.",
+   "hi": "CSV सभी स्प्रेडशीट सॉफ्टवेयर के अनुकूल है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 48,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What happens if you enter a date that MS-Excel does NOT recognise?",
+   "hi": "यदि आप कोई ऐसी दिनांक एंटर (enter) करते हैं जिसे एमएस एक्सेल (MS-Excel) नहीं पहचानता, तो क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "MS-Excel treats it as a text.",
+    "MS-Excel displays an error message.",
+    "MS-Excel automatically corrects the format.",
+    "MS-Excel deletes the content."
+   ],
+   "hi": [
+    "एमएस एक्सेल (MS-Excel) इसे एक टेक्स्ट के रूप में मानता है।",
+    "एमएस एक्सेल (MS-Excel) एक त्रुटि संदेश (error message) प्रदर्शित करता है।",
+    "एमएस एक्सेल (MS-Excel) स्वत: ही फॉर्मेट को सही कर लेता है।",
+    "एमएस एक्सेल (MS-Excel) कंटेंट को डिलीट कर देता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Unrecognised date is treated as text by Excel.",
+   "hi": "अज्ञात दिनांक को Excel टेक्स्ट मानता है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

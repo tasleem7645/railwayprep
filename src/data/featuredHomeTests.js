@@ -2,13 +2,14 @@
 // Full 3,068-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 3068,
+  total: 3117,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
   // Patched by scripts/generateGroupD2024Metadata.mjs as 2024 data lands.
   'groupd-2024': 723,
   'tech3-2024': 115,
+  'tech1-2024': 49,
   'ntpc-grad-2024': 282,
   'ntpc-ug-2024': 368,
   'ntpc-grad-2024-cbt2': 12,
@@ -185,8 +186,9 @@ export function loadFullRailwayTests() {
       import('./ntpcGrad2024TestsData'),
       import('./ntpcCbt2TestsData'),
       import('./tech3TestsData'),
+      import('./tech1TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -198,6 +200,7 @@ export function loadFullRailwayTests() {
         ...(g24.NTPC_GRAD_2024_TESTS || []),
         ...(ntpcCbt2.NTPC_CBT2_TESTS || []),
         ...(tech3.TECH3_TESTS || []),
+        ...(tech1.TECH1_TESTS || []),
       ]))
       .catch((err) => {
         catalogPromise = null;

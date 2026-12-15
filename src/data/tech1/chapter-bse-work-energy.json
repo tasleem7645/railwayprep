@@ -1,0 +1,750 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 3,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following forces does NOT conserve mechanical energy?",
+   "hi": "निम्नलिखित में से किस बल द्वारा यांत्रिक ऊर्जा का संरक्षण नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Gravitational force",
+    "Frictional force",
+    "Spring force",
+    "Electrostatic force"
+   ],
+   "hi": [
+    "गुरुत्वाकर्षण बल",
+    "घर्षण बल",
+    "स्प्रिंग बल",
+    "स्थिरवैद्युत बल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Friction is non-conservative, so mechanical energy is not conserved.",
+   "hi": "घर्षण असंरक्षी बल है, इसलिए यांत्रिक ऊर्जा संरक्षित नहीं रहती।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 7,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A 5 kg object is pushed with a constant horizontal force of 20 N across a rough surface with a coefficient of kinetic friction μk= 0.2 for a distance of 10 m. What is the net work done on the object? (Given: acceleration due to gravity g = 10 m/s²)",
+   "hi": "5 kg की एक वस्तु को 20 N के नियत क्षैतिज बल से गतिज घर्षण गुणांक μk= 0.2 वाले रूक्ष पृष्ठ पर 10 m की दूरी तक धकेला जाता है। वस्तु पर किया गया शुद्ध कार्य कितना है? (दिया गया है: गुरुत्वीय त्वरण g = 10 m/s²)"
+  },
+  "options": {
+   "en": [
+    "60 J",
+    "160 J",
+    "100 J",
+    "120 J"
+   ],
+   "hi": [
+    "60 J",
+    "160 J",
+    "100 J",
+    "120 J"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Work by force = 200 J; friction work = −0.2×5×10×10 = −100 J; net = 100 J.",
+   "hi": "बल का कार्य 200 J, घर्षण का कार्य −100 J, शुद्ध कार्य 100 J है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 46,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Physics Basics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the role of chemically inactive gases in a light bulb?",
+   "hi": "लाइट बल्ब में रासायनिक रूप से निष्क्रि य गैसों की क्या भूमिका होती है?"
+  },
+  "options": {
+   "en": [
+    "To cool the filament",
+    "To reduce the bulb's light output",
+    "To prolong the life of the filament",
+    "To increase the filament's temperature"
+   ],
+   "hi": [
+    "फिलामेंट को ठंडा करना",
+    "बल्ब के लाइट उत्पादन को कम करना",
+    "फिलामेंट का जीवनकाल बढ़ाना",
+    "फिलामेंट का तापमान बढ़ाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physics Basics",
+   "keyConcept": "Physics Basics",
+   "en": "Inert gas slows filament evaporation and prolongs filament life.",
+   "hi": "निष्क्रिय गैस फिलामेंट का वाष्पीकरण घटाकर उसका जीवन बढ़ाती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 69,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electric Motor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an electric motor, what is the purpose of the commutator?",
+   "hi": "विद्युत मोटर में दिक्परिवर्तक (commutator) का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase the motor speed",
+    "To reverse the direction of current in the armature",
+    "To decrease the motor speed",
+    "To supply current to the armature"
+   ],
+   "hi": [
+    "मोटर की गति बढ़ाना",
+    "आर्मेचर में धारा की दिशा को उलटना",
+    "मोटर की गति को कम करना",
+    "आर्मेचर को धारा की आपूर्ति करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electric Motor",
+   "keyConcept": "Electric Motor",
+   "en": "Commutator reverses armature current direction every half rotation.",
+   "hi": "दिक्परिवर्तक आर्मेचर धारा की दिशा उलटता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 74,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A car engine generates a force of 10000 N to move the car 1.2 km in 2 minutes. What is the power of the engine?",
+   "hi": "एक कार का इंजन 10000 N का बल उत्पन्न करता है जिससे कार 2 मिनट में 1.2 km चलती है। इंजन की शक्ति कितनी है?"
+  },
+  "options": {
+   "en": [
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
+   ],
+   "hi": [
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "P = F×d/t = 10000×1200/120 = 100 kW.",
+   "hi": "P = 10000×1200/120 = 100 kW है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 75,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When the displacement of a spring is reduced to half its original value, and the spring constant remains unchanged, what happens to the spring's potential energy?",
+   "hi": "जब किसी स्प्रिंग का विस्थापन उसके मूल मान से आधा हो जाता है, तथा स्प्रिंग स्थिरांक अपरिवर्तित रहता है, तो स्प्रिंग की स्थितिज ऊर्जा पर क्या प्रभाव होता है?"
+  },
+  "options": {
+   "en": [
+    "It decreases to 1/2 of its original value",
+    "It decreases to 1/4 of its original value",
+    "It increases to 2 times its original value",
+    "It remains unchanged"
+   ],
+   "hi": [
+    "यह अपने मूल मान की 1/2 रह जाती है",
+    "यह अपने मूल मान की 1/4 रह जाती है",
+    "यह बढ़कर अपने मूल मान की 2 गुना हो जाती है",
+    "यह अपरिवर्तित रहती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Spring PE ∝ x²; halving x makes PE one-fourth.",
+   "hi": "स्प्रिंग स्थितिज ऊर्जा x² के अनुक्रमानुपाती है; x आधा होने पर ऊर्जा एक-चौथाई रहती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 87,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the case of a conservative force, the potential energy _______.",
+   "hi": "संरक्षी बल की स्थिति में, स्थितिज ऊर्जा _______."
+  },
+  "options": {
+   "en": [
+    "can be defined for any configuration of the system",
+    "depends on the work done by friction",
+    "is zero",
+    "is path dependent"
+   ],
+   "hi": [
+    "सिस्टम के किसी भी विन्यास के लिए परिभाषित की जा सकती है",
+    "घर्षण द्वारा किए गए कार्य पर निर्भर करती है",
+    "शून्य होती है",
+    "पथ पर निर्भर होती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Potential energy for a conservative force is defined for any configuration and is path independent.",
+   "hi": "संरक्षी बल के लिए स्थितिज ऊर्जा किसी भी विन्यास हेतु परिभाषित होती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 21,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following is true according to the work-energy theorem?",
+   "hi": "कार्य-ऊर्जा प्रमेय के अनुसार निम्नलिखित में से कौन-सा विकल्प सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Work done on an object can either increase or decrease its kinetic energy",
+    "The work done on an object is always positive",
+    "Work done on an object always increases its kinetic energy",
+    "Kinetic energy is always conserved"
+   ],
+   "hi": [
+    "किसी वस्तु पर किया गया कार्य उसकी गतिज ऊर्जा को बढ़ा या घटा सकता है",
+    "किसी वस्तु पर किया गया कार्य सदैव धनात्मक होता है",
+    "किसी वस्तु पर किया गया कार्य सदैव उसकी गतिज ऊर्जा को बढ़ाता है",
+    "गतिज ऊर्जा सदैव संरक्षित रहती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Net work equals change in kinetic energy; it can increase or decrease KE.",
+   "hi": "शुद्ध कार्य गतिज ऊर्जा परिवर्तन के बराबर होता है; KE बढ़ या घट सकती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 23,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The work done by non-conservative forces in a closed loop is ______.",
+   "hi": "बंद लूप में असंरक्षी बलों द्वारा किया गया कार्य ______ होता है।"
+  },
+  "options": {
+   "en": [
+    "always zero",
+    "independent of the path",
+    "dependent on the path",
+    "negative"
+   ],
+   "hi": [
+    "सदैव शून्य (always zero)",
+    "पथ से स्वतंत्र (independent of the path)",
+    "पथ पर निर्भर (dependent on the path)",
+    "ऋणात्मक (negative)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Work by non-conservative forces depends on the path.",
+   "hi": "असंरक्षी बलों का कार्य पथ पर निर्भर करता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 93,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Kinematics | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A particle starts from rest and accelerates uniformly along a straight line with acceleration a. After a time t, its velocity is v. If the particle continues to accelerate for the next 2t, what will be the ratio of the distance travelled in the first t seconds to that in the next 2t seconds?",
+   "hi": "एक कण विरामावस्था से प्रारंभ होता है और त्वरण a से एक सरल रेखा के अनुदिश एकसमान रूप से त्वरित होता है। t समय के बाद, इसका वेग v है। यदि कण अगले 2t के लिए त्वरित होता है, तो प्रथम t सेकंड में तय की गई दूरी और अगले 2t सेकंड में तय की गई दूरी का अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1 : 8",
+    "1 : 12",
+    "1 : 6",
+    "1 : 4"
+   ],
+   "hi": [
+    "1 : 8",
+    "1 : 12",
+    "1 : 6",
+    "1 : 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Kinematics",
+   "keyConcept": "Kinematics",
+   "en": "Distance in first t : next 2t = ½at² : 4at² = 1:8.",
+   "hi": "पहले t और अगले 2t की दूरी का अनुपात 1:8 है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 96,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The work done by a variable force is given by which of the following?",
+   "hi": "एक परिवर्तनशील बल द्वारा किया गया कार्य निम्नलिखित में से किसके द्वारा व्यक्त किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "W = F·cosθ",
+    "W = F·d",
+    "W = ∫F dx",
+    "W = (1/2)mv²"
+   ],
+   "hi": [
+    "W = F·cosθ",
+    "W = F·d",
+    "W = ∫F dx",
+    "W = (1/2)mv²"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Work by variable force W = ∫F dx.",
+   "hi": "परिवर्तनशील बल का कार्य W = ∫F dx होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 40,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A particle is subjected to a variable force F(x)=6x N, where x is in metres. What is the work done in moving the particle from x=0 m to x=3 m?",
+   "hi": "एक कण पर एक परिवर्तनशील बल F(x)=6x N लगाया जाता है, जहाँ x मीटर में है। कण को ​x=0 m से x=3 m तक ले जाने में किया गया कार्य कितना है?"
+  },
+  "options": {
+   "en": [
+    "54 J",
+    "9 J",
+    "18 J",
+    "27 J"
+   ],
+   "hi": [
+    "54 J",
+    "9 J",
+    "18 J",
+    "27 J"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "W=∫₀³6x dx = 3x²|₀³ = 27 J.",
+   "hi": "W=∫6x dx = 27 J है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 51,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Which of the following correctly expresses the relationship between power, force, time and distance?",
+   "hi": "निम्नलिखित में से कौन-सा, शक्ति, बल, समय और दूरी के बीच संबंध को सही ढंग से व्यक्त करता है?"
+  },
+  "options": {
+   "en": [
+    "P = F/d × t",
+    "P = F × t/d",
+    "P = F × d × t",
+    "P = F × d/t"
+   ],
+   "hi": [
+    "P = F/d × t",
+    "P = F × t/d",
+    "P = F × d × t",
+    "P = F × d/t"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Power P = Work/time = F×d/t.",
+   "hi": "शक्ति P = F×d/t होती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 56,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electric Motor | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The basic principle behind the working of an electric motor is the interaction between the ________.",
+   "hi": "किसी विद्युत मोटर (electric motor) की कार्य प्रणाली के पीछे का मूल क्रि याशीलता सिद्धांंत, ________ के बीच की परस्पर क्रि या है।"
+  },
+  "options": {
+   "en": [
+    "magnetic field and current-carrying conductors",
+    "magnetic field and heat energy",
+    "electric field and gravitational field",
+    "electric potential and light energy"
+   ],
+   "hi": [
+    "चुंबकीय क्षेत्र और धारा-वाही चालकों",
+    "चुंबकीय क्षेत्र और ऊष्मीय ऊर्जा",
+    "विद्युत क्षेत्र और गुरुत्वाकर्षण क्षेत्र",
+    "विद्युत विभव और प्रकाश ऊर्जा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Electric Motor",
+   "keyConcept": "Electric Motor",
+   "en": "Motor works by interaction of magnetic field and current-carrying conductors.",
+   "hi": "मोटर चुंबकीय क्षेत्र और धारावाही चालकों की परस्पर क्रिया से चलती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 62,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If a machine does 3000 J of work in 15 seconds, what is the power output of the machine?",
+   "hi": "यदि एक मशीन 15 सेकंड में 3000 J कार्य करती है, तो मशीन का शक्ति आउटपुट (power output) कितना है?"
+  },
+  "options": {
+   "en": [
+    "450 W",
+    "5 W",
+    "200 W",
+    "5 mW"
+   ],
+   "hi": [
+    "450 W",
+    "5 W",
+    "200 W",
+    "5 mW"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Power = 3000/15 = 200 W.",
+   "hi": "शक्ति = 3000/15 = 200 W है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 89,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Kinematics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A 2 kg object is dropped from a height of 10 m. Assuming no air resistance, what will be the object's speed just before it hits the ground?",
+   "hi": "2 kg भार की एक वस्तु को 10 m की ऊंचाई से गिराया जाता है। यह मानते हुए कि कोई वायु प्रतिरोध नहीं है, भूमि से टकराने से ठीक पहले वस्तु की चाल क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "25 m/s",
+    "20 m/s",
+    "14 m/s",
+    "10 m/s"
+   ],
+   "hi": [
+    "25 m/s",
+    "20 m/s",
+    "14 m/s",
+    "10 m/s"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Kinematics",
+   "keyConcept": "Kinematics",
+   "en": "v=√(2gh)=√200≈14 m/s.",
+   "hi": "v=√(2gh)≈14 m/s है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 96,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "What is the work done when a constant force of 20 N is applied at an angle of 30° to the direction of displacement of 13 m?",
+   "hi": "जब 20 N का एक नियत बल 13 m के विस्थापन की दिशा में 30° के कोण पर लगाया जाता है, तो किया गया कार्य कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "390 Joules",
+    "225 Joules",
+    "260 Joules",
+    "185 Joules"
+   ],
+   "hi": [
+    "390 जूल",
+    "225 जूल",
+    "260 जूल",
+    "185 जूल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "W=Fd cos30°=20×13×0.866≈225 J.",
+   "hi": "कार्य ≈225 J है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 22,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A car of mass m accelerates uniformly from rest under a constant force F. After traveling a distance d, what is the kinetic energy of the car?",
+   "hi": "m द्रव्यमान की एक कार नियत बल F के अधीन विरामावस्था से एकसमान रूप से त्वरित होती है। d दूरी तय करने के बाद, कार की गतिज ऊर्जा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "(F×d)/2",
+    "F×d",
+    "2×F×d",
+    "(F×d)/m"
+   ],
+   "hi": [
+    "(F×d)/2",
+    "F×d",
+    "2×F×d",
+    "(F×d)/m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Work-energy theorem: KE = F×d.",
+   "hi": "गतिज ऊर्जा = F×d होती है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 64,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Kinematics | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A particle of mass m starts from rest and moves with a constant acceleration a along a straight line. What is the relationship between the distance travelled x and the kinetic energy K of the particle?",
+   "hi": "m द्रव्यमान का एक कण विरामावस्था से प्रारंभ होता है और एक सीधी रेखा के अनुदिश अपरिवर्ती त्वरण a के साथ गति करता है। कण द्वारा तय की गई दूरी x और गतिज ऊर्जा K के बीच क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "K ∝ √x",
+    "K ∝ x²",
+    "K ∝ x",
+    "K ∝ x³"
+   ],
+   "hi": [
+    "K ∝ √x",
+    "K ∝ x²",
+    "K ∝ x",
+    "K ∝ x³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Kinematics",
+   "keyConcept": "Kinematics",
+   "en": "K = max ∝ x for constant acceleration from rest.",
+   "hi": "नियत त्वरण में K ∝ x होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 77,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A machine performs work W in time t, and its power output is P. If the machine’s power output is doubled, how much time will it take to perform the same amount of work?",
+   "hi": "एक मशीन t समय में W कार्य करती है और इसकी शक्ति निर्गत (power output) P है। यदि मशीन की शक्ति निर्गत को दोगुना कर दिया जाए, तो उतना ही कार्य करने में उसे कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "t/2",
+    "t/4",
+    "2t",
+    "t"
+   ],
+   "hi": [
+    "t/2",
+    "t/4",
+    "2t",
+    "t"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Power doubled, same work takes t/2 time.",
+   "hi": "शक्ति दोगुनी होने पर समय t/2 लगेगा।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 80,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "If a body falls freely under gravity from rest, what fraction of its initial potential energy has been converted into kinetic energy when it has fallen to half of its initial height?",
+   "hi": "यदि कोई पिंड विरामावस्था से, गुरुत्व के प्रभाव में स्वतंत्र रूप से नीचे गिरता है, तो अपनी आरंभिक ऊंचाई के आधे भाग तक गिरने पर इसकी आरंभिक स्थितिज ऊर्जा का कितना भाग गतिज ऊर्जा में परिवर्तित हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "1/2",
+    "7/8",
+    "1/4",
+    "3/4"
+   ],
+   "hi": [
+    "1/2",
+    "7/8",
+    "1/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Falling half height converts half initial PE into KE.",
+   "hi": "आधी ऊँचाई गिरने पर आधी स्थितिज ऊर्जा गतिज बनती है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 85,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is the correct equation for power (P) in terms of energy (E) and time (t)?",
+   "hi": "ऊर्जा (E) और समय (t) के पदों में शक्ति (P) के लिए निम्नलिखित में से कौन-सा समीकरण सही है?"
+  },
+  "options": {
+   "en": [
+    "P = E/t",
+    "P = E/t2",
+    "P = E + t",
+    "P = E × t"
+   ],
+   "hi": [
+    "P = E/t",
+    "P = E/t2",
+    "P = E + t",
+    "P = E × t"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Power P = Energy/time = E/t.",
+   "hi": "शक्ति P = E/t होती है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

@@ -42,8 +42,15 @@ export function isGuestDemoTest(test) {
     return test.groupDShiftNo === 1;
   }
   if (test.isFreeDemo) return true;
+  if (test.examYear === 'tech1-2024' || String(test.id || '').startsWith('rrb-tech1-')) {
+    // Grade-I Signal: explicit accessTier decides (handled above); exact
+    // numeric fallback only — never id substrings ('shift1' leak).
+    return test.tech1ShiftNo === 1 && test.category !== 'chapter-wise';
+  }
   if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
-    return test.tech3ShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('-s1-');
+    // Exact numeric only: id.includes('shift1') made Grade-III shifts
+    // 10-19 guest-free; intended guest tier is Shift 1 only.
+    return test.tech3ShiftNo === 1;
   }
   if (test.examYear === 'ntpc-grad-2025' || test.examYear === 'ntpc-grad-2024' || test.exam?.includes('Graduate')) {
     return test.ntpcGradShiftNo === 1;
@@ -71,6 +78,9 @@ export function isLoginFreeTest(test) {
   if (isGroupDTest(test)) {
     if (test.category === 'chapter-wise') return false;
     return test.groupDShiftNo === 2 || test.groupDShiftNo === 3;
+  }
+  if (test.examYear === 'tech1-2024' || String(test.id || '').startsWith('rrb-tech1-')) {
+    return test.tech1ShiftNo === 2 && test.category !== 'chapter-wise';
   }
   if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
     return test.tech3ShiftNo === 2 || test.tech3ShiftNo === 3;

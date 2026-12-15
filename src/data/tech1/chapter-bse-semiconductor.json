@@ -1,0 +1,692 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 15,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The p-type material is formed by doping a pure germanium or silicon crystal with impurity atoms having _____ valence electrons. The element most frequently used for this purpose is _______.",
+   "hi": "p-टाइप पदार्थ, शुद्ध जर्मेनियम या सिलिकॉन क्रि स्टल को _____ संयोजी इलेक्ट्रॉन वाले अपद्रव्य परमाणुओं के साथ अपमिश्रण द्वारा बनाया जाता है। इस उद्देश्य के लिए सबसे अधिक उपयोग किया जाने वाला तत्व __________ है।"
+  },
+  "options": {
+   "en": [
+    "three; gallium",
+    "five; antimony",
+    "five; arsenic",
+    "three; phosphorus"
+   ],
+   "hi": [
+    "तीन; गैलियम",
+    "पांच; आर्सेनिक",
+    "पांच; ऐन्टि मनी",
+    "तीन; फास्फोरस"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Trivalent impurity (three valence electrons), commonly gallium, makes p-type material.",
+   "hi": "त्रिसंयोजक अपद्रव्य (तीन संयोजी इलेक्ट्रॉन), प्रायः गैलियम, p-टाइप बनाता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 25,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements is correct for p-n junction diode?",
+   "hi": "निम्नलिखित में से कौन-सा कथन p-n जंक्शन डायोड के लिए सही है?"
+  },
+  "options": {
+   "en": [
+    "There is less barrier potential at higher junction temperature.",
+    "There is no relation between barrier potential and junction temperature.",
+    "When diode is conducting, junction temperature is lower than ambient temperature.",
+    "There is higher barrier potential at higher junction temperature."
+   ],
+   "hi": [
+    "उच्च जंक्शन तापमान पर अवरोध विभव (barrier potential) कम होता है।",
+    "अवरोध विभव (barrier potential) और जंक्शन तापमान के बीच कोई संबंध नहीं है।",
+    "जब डायोड चालन कर रहा होता है, तो जंक्शन का तापमान, परिवेश के तापमान से कम होता है।",
+    "उच्च जंक्शन तापमान पर अवरोध विभव (barrier potential) अधिक होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Barrier potential decreases as junction temperature increases.",
+   "hi": "जंक्शन तापमान बढ़ने पर अवरोध विभव कम होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 48,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements correctly describes the static characteristics of transistors in common emitter configuration?",
+   "hi": "निम्नलिखित में से कौन-सा कथन सामान्य उत्सर्जक विन्यास में ट्रांंजिस्टर की स्थैतिक विशेषताओं का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "There is a phase shift of π/2 between the input and output voltage.",
+    "There is a phase shift of π between the input and output voltage.",
+    "There is a phase shift of 3π/2 between the input and output voltage.",
+    "There is no phase shift between the input and output voltage."
+   ],
+   "hi": [
+    "इनपुट और आउटपुट वोल्टता के बीच π/2 का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच π का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच 3π/2 का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच कोई कला विस्थापन नहीं होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "In CE configuration output is 180° (π) out of phase with input.",
+   "hi": "CE विन्यास में आउटपुट इनपुट से π कला-विस्थापित होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 92,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following correctly describes the most useful biasing conditions of the emitter-base and base-collector junctions (common base configuration) for a Bipolar Junction Transistor (BJT) among its different modes of operation?",
+   "hi": "निम्नलिखित में से कौन-सा, किसी द्विध्रुवी जंक्शन ट्रांंजिस्टर (Bipolar Junction Transistor - BJT) के लिए इसके विभिन्न प्रचालन विधाओं में एमिटर-बेस (emitter-base) और बेस-कलेक्टर जंक्शनों (उभयनिष्ठ आधार विन्यास) की सबसे उपयोगी बायसिंग स्थितियों का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "Active Mode: Emitter-base junction is reverse-biased, and base-collector junction is forward-biased.",
+    "Active Mode: Emitter-base junction is forward-biased, and base-collector junction is reverse-biased.",
+    "Cut-off Mode: Both emitter-base and base-collector junctions are forward-biased.",
+    "Saturation Mode: Both emitter-base and base-collector junctions are reverse-biased."
+   ],
+   "hi": [
+    "अंतक विधा: एमिटर-बेस और बेस-कलेक्टर जंक्शन दोनों अग्र-बायसित होते हैं।",
+    "सक्रि य विधा: एमिटर-बेस जंक्शन, अग्र-बायसित होता है, और बेस-कलेक्टर जंक्शन, पश्च-बायसित होता है।",
+    "सक्रि य विधा: एमिटर-बेस जंक्शन, पश्च-बायसित होता है, और बेस-कलेक्टर जंक्शन, अग्र-बायसित होता है।",
+    "संतृप्ति विधा: एमिटर-बेस और बेस-कलेक्टर जंक्शन दोनों पश्च-बायसित होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "Active mode: emitter-base forward biased, base-collector reverse biased.",
+   "hi": "Active mode में emitter-base अग्र-बायसित और base-collector पश्च-बायसित होता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 7,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following orders is correct for the doping level in transistors?",
+   "hi": "ट्रांंजिस्टर में डोपिंग (doping) स्तर के लिए निम्नलिखित में से कौन-सा क्रम सही है?"
+  },
+  "options": {
+   "en": [
+    "Emitter < base < collector",
+    "Base < emitter < collector",
+    "Collector < base < emitter",
+    "Base < collector < emitter"
+   ],
+   "hi": [
+    "कलेक्टर < बेस < एमिटर",
+    "एमिटर < बेस < कलेक्टर",
+    "बेस < एमिटर < कलेक्टर",
+    "बेस < कलेक्टर < एमिटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "Doping order: base < collector < emitter.",
+   "hi": "डोपिंग क्रम: बेस < कलेक्टर < एमिटर है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 9,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following statements is correct about a transistor?",
+   "hi": "ट्रांंजिस्टर के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Emitter region is much thinner as compared to base and collector.",
+    "All the three regions emitter, base and collector have the same size.",
+    "Collector region is much thinner as compared to emitter and base.",
+    "Base region is much thinner as compared to emitter and collector."
+   ],
+   "hi": [
+    "एमिटर क्षेत्र, बेस और कलेक्टर की तुलना में बहुत पतला होता है।",
+    "एमिटर, बेस और कलेक्टर तीनों क्षेत्रों का आकार समान होता है।",
+    "कलेक्टर क्षेत्र, एमिटर और बेस की तुलना में बहुत पतला होता है।",
+    "बेस क्षेत्र, एमिटर और कलेक्टर की तुलना में बहुत पतला होता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "Base region is much thinner than emitter and collector.",
+   "hi": "बेस क्षेत्र एमिटर और कलेक्टर से बहुत पतला होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 48,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The band gap between conduction and valence band in metals is:",
+   "hi": "धातुओं में चालन और संयोजकता बैंड के बीच बैंड अंतराल ____________ होता है।"
+  },
+  "options": {
+   "en": [
+    "0 eV",
+    "6.0 eV",
+    "0.7 eV",
+    "1.1 eV"
+   ],
+   "hi": [
+    "0 eV",
+    "6.0 eV",
+    "0.7 eV",
+    "1.1 eV"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "In metals conduction and valence bands overlap; band gap is 0 eV.",
+   "hi": "धातुओं में बैंड अंतराल 0 eV होता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 99,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The brightness of the LED depends on _____; when the source voltage is much _____ than diode voltage, then the brightness of the LED is approximately constant.",
+   "hi": "LED की द्युति_____ पर निर्भर करती है; जब स्रोत वोल्टता, डायोड वोल्टता (diode voltage) से बहुत _____ होती है, तो LED की द्युति लगभग स्थिर होती है।"
+  },
+  "options": {
+   "en": [
+    "temperature; smaller",
+    "temperature; greater",
+    "current; greater",
+    "current; smaller"
+   ],
+   "hi": [
+    "तापमान; कम (temperature; smaller)",
+    "तापमान; अधिक (temperature; greater)",
+    "धारा; अधिक (current; greater)",
+    "धारा; कम (current; smaller)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "LED brightness depends on current; when source voltage is much greater than diode voltage it stays nearly constant.",
+   "hi": "LED की चमक धारा पर निर्भर करती है; स्रोत वोल्टता अधिक होने पर लगभग स्थिर रहती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 10,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Select the correct option for the band gap energies of Ge, Si and GaAs. Where E(Ge) = band gap energy of Ge, E(Si) = band gap energy of Si and E(GaAs) = band gap energy of GaAs",
+   "hi": "Ge, Si और GaAs की बैंड अंतराल ऊर्जाओं (band gap energies) के संबंध में सही विकल्प का चयन कीजिए। जहाँ E(Ge) = Ge की बैंड अंतराल ऊर्जा, E(Si) = Si की बैंड अंतराल ऊर्जा और E(GaAs) = GaAs की बैंड अंतराल ऊर्जा"
+  },
+  "options": {
+   "en": [
+    "E(GaAs) > E (Si) > E (Ge)",
+    "E(Ge) > E (GaAs) > E (Si)",
+    "E(GaAs) > E (Ge) > E (Si)",
+    "E(Ge) > E (Si) > E (GaAs)"
+   ],
+   "hi": [
+    "E(GaAs) > E (Si) > E (Ge)",
+    "E(Ge) > E (GaAs) > E (Si)",
+    "E(GaAs) > E (Ge) > E (Si)",
+    "E(Ge) > E (Si) > E (GaAs)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Band gaps: GaAs (1.42 eV) > Si (1.1 eV) > Ge (0.7 eV).",
+   "hi": "बैंड अंतराल क्रम GaAs > Si > Ge है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 15,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Digital Electronics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Find the Boolean expression for the given logic gate circuit diagram where inputs are A and B.",
+   "hi": "दिए गए लॉजिक गेट परिपथ आरेख के लिए बूलीय व्यंंजक (Boolean expression) ज्ञात कीजिए, जहाँ इनपुट A और B हैं।"
+  },
+  "options": {
+   "en": [
+    "AB̅",
+    "AB",
+    "A+B̅",
+    "A+B"
+   ],
+   "hi": [
+    "AB̅",
+    "AB",
+    "A+B̅",
+    "A+B"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Digital Electronics",
+   "keyConcept": "Digital Electronics",
+   "en": "Two NAND gates feeding a NOT gate simplify to Y = AB.",
+   "hi": "परिपथ सरल करने पर Y = AB मिलता है।"
+  },
+  "image": "/images/tech1-2024/logic-nand-not.svg",
+  "image_hi": "/images/tech1-2024/logic-nand-not.svg",
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 31,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Digital Electronics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Find the Boolean expression for the output Y if inputs are A and B.",
+   "hi": "यदि इनपुट A और B हैं तो आउटपुट Y के लिए बूलीय व्यंंजक (Boolean expression) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "B",
+    "A+B",
+    "AB",
+    "A"
+   ],
+   "hi": [
+    "B",
+    "A+B",
+    "AB",
+    "A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Digital Electronics",
+   "keyConcept": "Digital Electronics",
+   "en": "Gate network simplifies to Y = B.",
+   "hi": "गेट परिपथ सरल करने पर Y = B मिलता है।"
+  },
+  "image": "/images/tech1-2024/logic-complex.svg",
+  "image_hi": "/images/tech1-2024/logic-complex.svg",
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 37,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Digital Electronics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In the given logic circuit, if the initial input is 0, then what will be the output of A and B, respectively?",
+   "hi": "दिए गए लॉजिक परिपथ में यदि प्रारंभिक इनपुट 0 है, तो क्रमशः A और B का आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "0, 0",
+    "1, 1",
+    "1, 0",
+    "0, 1"
+   ],
+   "hi": [
+    "0, 0",
+    "1, 1",
+    "1, 0",
+    "0, 1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Digital Electronics",
+   "keyConcept": "Digital Electronics",
+   "en": "With input Y=0, gate outputs A=0 and B=0.",
+   "hi": "इनपुट 0 पर A=0 और B=0 मिलता है।"
+  },
+  "image": "/images/tech1-2024/logic-y0.svg",
+  "image_hi": "/images/tech1-2024/logic-y0.svg",
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 70,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Digital Electronics | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The given logic gate diagram is equivalent to _____.",
+   "hi": "दिया गया लॉजिक गेट आरेख किसके समतुल्य है?"
+  },
+  "options": {
+   "en": [
+    "NAND GATE",
+    "OR GATE",
+    "NOR GATE",
+    "AND GATE"
+   ],
+   "hi": [
+    "NAND गेट",
+    "OR गेट",
+    "NOR गेट",
+    "AND गेट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Digital Electronics",
+   "keyConcept": "Digital Electronics",
+   "en": "NOT A AND NOT B = NOR gate equivalent.",
+   "hi": "परिपथ NOR गेट के समतुल्य है।"
+  },
+  "image": "/images/tech1-2024/logic-nor.svg",
+  "image_hi": "/images/tech1-2024/logic-nor.svg",
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 74,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "If the temperature of the surrounding medium increases, it will result in a/an _____ in the resistance of the thermistor and a/an _____ in the current.",
+   "hi": "यदि परिवेशी माध्यम के तापमान में वृद्धि होती है, तो इसके परिणामस्वरूप थर्मिस्टर के प्रतिरोध में _____ और धारा में _____ होगी।"
+  },
+  "options": {
+   "en": [
+    "increase; increase",
+    "decrease; increase",
+    "decrease; decrease",
+    "increase; decrease"
+   ],
+   "hi": [
+    "वृद्धि ; वृद्धि",
+    "कमी; वृद्धि",
+    "कमी; कमी",
+    "वृद्धि ; कमी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Thermistor resistance decreases and current increases with temperature.",
+   "hi": "तापमान बढ़ने पर थर्मिस्टर प्रतिरोध घटता और धारा बढ़ती है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 19,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "When p-n junction diode is biased, which of the following statements is correct?",
+   "hi": "जब p-n जंक्शन डायोड अभिनत (biased) होता है, तो निम्न में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "Depletion layer gets wider when it is reverse biased.",
+    "Depletion layer gets narrower only when diode is forward biased and remains constant when it is reverse biased.",
+    "Depletion layer gets narrower when it is reverse biased.",
+    "Depletion layer gets wider only when diode is forward biased and remains constant when it is reverse biased."
+   ],
+   "hi": [
+    "विपरीत अभिनत होने पर हास स्तर चौड़ा होता है।",
+    "हास स्तर तभी संकीर्ण होता है जब डायोड अग्र अभिनत होता है और विपरीत अभिनत होने पर स्थिर रहता है।",
+    "विपरीत अभिनत होने पर हास स्तर संकीर्ण होता है।",
+    "हास स्तर तभी चौड़ा होता है जब डायोड अग्र अभिनत होता है और विपरीत अभिनत होने पर स्थिर रहता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Depletion layer widens in reverse bias.",
+   "hi": "विपरीत अभिनत में हास स्तर चौड़ा होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 23,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an intrinsic semiconductor, Fermi energy level _____.",
+   "hi": "एक नैज अर्धचालक में, फर्मी ऊर्जा स्तर _____।"
+  },
+  "options": {
+   "en": [
+    "lies above the conduction band",
+    "lies below the valence band",
+    "in the middle of the conduction band",
+    "lies mid-way between the conduction band and valence band"
+   ],
+   "hi": [
+    "चालन बैंड के ऊपर होता है",
+    "संयोजकता बैंड के नीचे होता है",
+    "चालन बैंड के मध्य में होता है",
+    "चालन बैंड और संयोजकता बैंड के बीच में होता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Fermi level in intrinsic semiconductor lies mid-way between bands.",
+   "hi": "नैज अर्धचालक में फर्मी स्तर दोनों बैंडों के बीच होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 39,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blanks. A thermistor can have region of ________ determined by the construction material or the temperature of the material. The change in temperature can be due to internal effects such as current through the thermistor or due to external effects of _____.",
+   "hi": "रिक्त स्थानों को भरने के लिए सबसे उपयुक्त विकल्प का चयन कीजिए। थर्मिस्टर में ____________ का क्षेत्र हो सकता है जो निर्माण पदार्थ या पदार्थ के ताप द्वारा निर्धारित होता है। ताप में परिवर्तन, आंतरिक प्रभावों जैसे कि थर्मिस्टर के माध्यम से धारा या __________ के बाह्य प्रभावों के कारण हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "positive temperature coefficients; heating only",
+    "positive or negative temperature coefficients; heating or cooling",
+    "negative temperature coefficients; cooling only",
+    "positive or negative temperature coefficients; heating only"
+   ],
+   "hi": [
+    "धनात्मक ताप गुणांक; केवल तापन",
+    "धनात्मक या ऋणात्मक ताप गुणांक; तापन या शीतलन",
+    "ऋणात्मक ताप गुणांक; केवल शीतलन",
+    "धनात्मक या ऋणात्मक ताप गुणांक; केवल तापन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Thermistor can have positive or negative coefficient; heating or cooling.",
+   "hi": "थर्मिस्टर में धनात्मक या ऋणात्मक गुणांक; तापन या शीतलन हो सकता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 43,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "At 25°C, the barrier potential for germanium is approximately equal to:",
+   "hi": "25°C पर, जर्मेनियम के लिए अवरोध विभव (barrier potential) लगभग कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "0.3 V",
+    "0.7 V",
+    "0.1 V",
+    "1.1 V"
+   ],
+   "hi": [
+    "0.3 V",
+    "0.7 V",
+    "0.1 V",
+    "1.1 V"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Germanium barrier potential at 25°C is about 0.3 V.",
+   "hi": "जर्मेनियम अवरोध विभव लगभग 0.3 V है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 51,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements correctly describes the energy band diagram for conductors, semiconductors, and insulators?",
+   "hi": "निम्नलिखित में से कौन-सा कथन चालकों, अर्धचालकों और विद्युतरोधियों के लिए ऊर्जा बैंड (energy band) आरेख का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "Conductors have a wide forbidden gap, semiconductors have a narrow-forbidden gap, and insulators have no forbidden gap.",
+    "Conductors have no forbidden gap, semiconductors have a narrow-forbidden gap, and insulators have a wide forbidden gap.",
+    "Conductors have a narrow-forbidden gap, semiconductors have no forbidden gap, and insulators have a wide forbidden gap.",
+    "Conductors have a wide forbidden gap, semiconductors have no forbidden gap, and insulators have a narrow-forbidden gap."
+   ],
+   "hi": [
+    "चालकों में संकीर्ण वर्जित अंतराल होता है, अर्धचालकों में कोई वर्जित अंतराल नहीं होता है, तथा विद्युतरोधियों में व्यापक वर्जित अंतराल होता है।",
+    "चालकों में कोई वर्जित अंतराल नहीं होता है, अर्धचालकों में संकीर्ण वर्जित अंतराल होता है, तथा विद्युतरोधियों में व्यापक वर्जित अंतराल होता है।",
+    "चालकों में व्यापक वर्जित अंतराल होता है, अर्धचालकों में कोई वर्जित अंतराल नहीं होता है, तथा विद्युतरोधियों में संकीर्ण वर्जित अंतराल होता है।",
+    "चालकों में व्यापक वर्जित अंतराल होता है, अर्धचालकों में संकीर्ण वर्जित अंतराल होता है, तथा विद्युतरोधियों में कोई वर्जित अंतराल नहीं होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Conductors no gap, semiconductors narrow gap, insulators wide gap.",
+   "hi": "चालक में अंतराल नहीं, अर्धचालक में संकीर्ण, विद्युतरोधी में व्यापक अंतराल होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 71,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the given circuit, if the input voltage lies between +E1 and −E2, then output is zero. Input and output characteristics are shown below. The region between +E1 and −E2 is known as _____.",
+   "hi": "दिए गए परिपथ में, यदि इनपुट वोल्टता +E1 और −E2 के बीच है, तो आउटपुट शून्य है। इनपुट और आउटपुट विशेषताएँ नीचे दी गई हैं। Input wave form = इनपुट तरंगरूप Output wave form = आउटपुट तरंंगरूप +E1 और −E2 के बीच के क्षेत्र को _____ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "active zone",
+    "cut off zone",
+    "saturation zone",
+    "dead zone"
+   ],
+   "hi": [
+    "सक्रिय जोन",
+    "कट ऑफ जोन",
+    "संतृप्ति जोन",
+    "डेड जोन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Region between +E1 and −E2 with zero output is dead zone.",
+   "hi": "यह क्षेत्र dead zone कहलाता है।"
+  },
+  "image": "/images/tech1-2024/clipper-deadzone.svg",
+  "image_hi": "/images/tech1-2024/clipper-deadzone.svg",
+  "sourceShiftNo": 4
+ }
+]

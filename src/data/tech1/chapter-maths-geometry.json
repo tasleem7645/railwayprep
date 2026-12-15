@@ -1,0 +1,614 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an isosceles triangle, the vertex angle measures 132°. What is the measure of each of the base angles?",
+   "hi": "यदि किसी समद्विबाहु त्रिभुज में, शीर्ष कोण का माप 132° है, तो प्रत्येक आधार कोण का माप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11° and 8°",
+    "24° and 24°",
+    "27° and 21°",
+    "4° and 10°"
+   ],
+   "hi": [
+    "11° और 8°",
+    "24° और 24°",
+    "27° और 21°",
+    "4° और 10°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Base angles are equal: (180°−132°)/2 = 24° each.",
+   "hi": "आधार कोण बराबर होते हैं: (180°−132°)/2 = 24° प्रत्येक।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The distance of the point P(2, 3) from the x-axis is",
+   "hi": "x-अक्ष से बिंदु P(2, 3) की दूरी कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Distance from x-axis equals |y-coordinate| = 3.",
+   "hi": "x-अक्ष से दूरी |y-निर्देशांक| = 3 होती है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The points (-5, 1), (1, k) and (4, -2) are collinear if the value of k is",
+   "hi": "k का मान ______होने पर बिंदु (-5, 1), (1, k) और (4, -2) संरेख होंगे।"
+  },
+  "options": {
+   "en": [
+    "-1",
+    "2",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "-1",
+    "2",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Slope equality gives k = −1 for collinear points.",
+   "hi": "संरेखता की शर्त से k = −1 मिलता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "△ABC is such that AB = 5 cm, BC = 4 cm and CA = 4.5 cm. △XYZ is similar to △ABC. If YZ = 8 cm, then find the perimeter of △XYZ.",
+   "hi": "△ABC इस प्रकार है कि AB = 5 cm, BC = 4 cm और CA = 4.5 cm है। △XYZ, △ABC के समरूप है। यदि YZ = 8 cm है, तो △XYZ का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28 cm",
+    "27 cm",
+    "26 cm",
+    "25 cm"
+   ],
+   "hi": [
+    "28 cm",
+    "27 cm",
+    "26 cm",
+    "25 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Scale factor = 8/4 = 2; perimeter = 2×(5+4+4.5) = 27 cm.",
+   "hi": "पैमाना गुणक 2 है; परिमाप = 2×13.5 = 27 cm है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "If the points A(1, 2), B(4, 3), C(1, 0) and D(k, -1) are the vertices of a parallelogram then, the value of k is :",
+   "hi": "यदि बिंदु A(1, 2), B(4, 3), C(1, 0) और D(k, -1) एक समांतर चतुर्भुज के शीर्ष हैं, तो k का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "-1",
+    "-2"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "-1",
+    "-2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Midpoints of diagonals coincide: (1+1)/2=(4+k)/2 gives k=−2.",
+   "hi": "विकर्णों के मध्यबिंदु समान होने से k=−2 मिलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In △PQR, 3∠P = 4∠Q = 6∠R, then find the value of ((2∠P − ∠Q + 3∠R)/5).",
+   "hi": "△PQR में, 3∠P = 4∠Q = 6∠R है, तो ((2∠P − ∠Q + 3∠R)/5) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "44°",
+    "30°",
+    "72°",
+    "65°"
+   ],
+   "hi": [
+    "44°",
+    "30°",
+    "72°",
+    "65°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Angles are 80°, 60°, 40°; (2∠P−∠Q+3∠R)/5 = 44°.",
+   "hi": "कोण 80°,60°,40° हैं; व्यंजक का मान 44° है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "The coordinates of the centroid of the triangle ABC whose vertices are A(-5, 7), B(-4, -5) and C(4, 5), is",
+   "hi": "एक त्रिभुज ABC के शीर्ष A(-5, 7), B(-4, -5) और C(4, 5) हैं, इसके केन्द्रक के निर्देशांक कौन-से होंगे?"
+  },
+  "options": {
+   "en": [
+    "(−5/3, 7/3)",
+    "(−7/3, 5/3)",
+    "(−4/3, 7/3)",
+    "(−5/3, −7/3)"
+   ],
+   "hi": [
+    "(−5/3, 7/3)",
+    "(−7/3, 5/3)",
+    "(−4/3, 7/3)",
+    "(−5/3, −7/3)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Centroid = ((−5−4+4)/3, (7−5+5)/3) = (−5/3, 7/3).",
+   "hi": "केन्द्रक (−5/3, 7/3) है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In an isosceles triangle, the vertex angle measures 76°. What is the measure of each of the base angles?",
+   "hi": "यदि किसी समद्विबाहु त्रिभुज में, शीर्ष कोण का माप 76° है, तो प्रत्येक आधार कोण का माप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "32° and 49°",
+    "55° and 49°",
+    "52° and 52°",
+    "43° and 62°"
+   ],
+   "hi": [
+    "32° और 49°",
+    "55° और 49°",
+    "52° और 52°",
+    "43° और 62°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Base angles = (180°−76°)/2 = 52° each.",
+   "hi": "आधार कोण (180°−76°)/2 = 52° प्रत्येक हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In an isosceles △ABC, AC = BC, if each of the two equal angles of △ABC is 9 degrees less than two-fifth of the third angle. Find the value of ((2∠C − 3∠A + ∠B)/2).",
+   "hi": "एक समद्विबाहु △ABC में, AC = BC है, यदि △ABC के दो समान कोणों में से प्रत्येक कोण, तीसरे कोण के 2/5 भाग से 9 डिग्री कम है, तो ((2∠C − 3∠A + ∠B)/2) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "75°",
+    "35°",
+    "45°"
+   ],
+   "hi": [
+    "60°",
+    "75°",
+    "35°",
+    "45°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Equal angles are 35° each and third angle 110°; expression value is 75°.",
+   "hi": "समान कोण 35° और तीसरा कोण 110° है; व्यंजक का मान 75° है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The ratio of the lengths of two corresponding sides of two similar triangles is 6 : 2. The ratio of the areas of these two triangles, in the order mentioned, is:",
+   "hi": "दो समरूप त्रिभुजों की दो संगत भुजाओं की लंबाइयों का अनुपात 6 : 2 है। इन दो त्रिभुजों के क्षेत्रफलों का अनुपात, उल्लि खित क्रम में, कितना है?"
+  },
+  "options": {
+   "en": [
+    "6 : 2",
+    "6√6 : 2",
+    "36 : 4",
+    "37 : 5"
+   ],
+   "hi": [
+    "6 : 2",
+    "6√6 : 2",
+    "36 : 4",
+    "37 : 5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Area ratio = square of side ratio = 36:4.",
+   "hi": "क्षेत्रफल अनुपात भुजा अनुपात का वर्ग = 36:4 है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The distance between the points (0, 3) and (–3, 0) is :",
+   "hi": "बिंदुओं (0, 3) और (–3, 0) के बीच की दूरी कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "3 units",
+    "3√2 units",
+    "6 units",
+    "2√3 units"
+   ],
+   "hi": [
+    "3 इकाई",
+    "3√2 इकाई",
+    "6 इकाई",
+    "2√3 इकाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Distance = √(3²+3²)=3√2 units.",
+   "hi": "दूरी = 3√2 इकाई है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The point (9, 0), (9, 6), (-9, 6) and (-9, 0) are the vertices of a _________.",
+   "hi": "बिंदु (9, 0), (9, 6), (-9, 6) और (-9, 0) एक _________ के शीर्ष हैं।"
+  },
+  "options": {
+   "en": [
+    "square",
+    "rectangle",
+    "trepezium",
+    "rhombus"
+   ],
+   "hi": [
+    "वर्ग",
+    "आयत",
+    "समलंब",
+    "समचतुर्भुज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Sides 18 and 6 with right angles form a rectangle.",
+   "hi": "भुजाएँ 18 और 6 हैं, आकृति आयत है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The area of the triangle ABC with the vertices A(-5, 7), B(-4, -5) and C(4, 5) is",
+   "hi": "A(-5, 7), B(-4, -5) और C(4, 5) शीर्षों वाले त्रिभुज ABC का क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "53 sq. units",
+    "63 sq. units",
+    "36 sq. units",
+    "35 sq. units"
+   ],
+   "hi": [
+    "53 वर्ग इकाई",
+    "63 वर्ग इकाई",
+    "36 वर्ग इकाई",
+    "35 वर्ग इकाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Area by shoelace formula = 53 sq. units.",
+   "hi": "त्रिभुज का क्षेत्रफल 53 वर्ग इकाई है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The shadow of an 8 m tall building is of length 6 m on the ground. Which of the following is the distance of the end point of the shadow from the top of the building?",
+   "hi": "8 m ऊँची इमारत की परछाई जमीन पर 6 m लंबी है। इमारत के शीर्ष से परछाई के अंतिम बिंदु की दूरी निम्नलिखित में से कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "9 m",
+    "12 m",
+    "6 m",
+    "10 m"
+   ],
+   "hi": [
+    "9 m",
+    "12 m",
+    "6 m",
+    "10 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Distance=√(8²+6²)=10 m.",
+   "hi": "दूरी = 10 m है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The area of a quadrilateral whose vertices are (3, 0), (4, 5), (-1, 4) and (-2,-1) taken in order, is:",
+   "hi": "एक चतुर्भुज जिसके शीर्ष क्रमशः (3, 0), (4, 5), (-1, 4) और (-2,-1) हैं, उसका क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "48 sq.units",
+    "30 sq.units",
+    "24 sq.units",
+    "12 sq.units"
+   ],
+   "hi": [
+    "48 वर्ग इकाई",
+    "30 वर्ग इकाई",
+    "24 वर्ग इकाई",
+    "12 वर्ग इकाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Shoelace formula gives quadrilateral area 24 sq. units.",
+   "hi": "चतुर्भुज का क्षेत्रफल 24 वर्ग इकाई है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Let C1 and C2 be two circles which do not externally touch and intersect each other and O1, and O2 be the centers of the circles, respectively. Let AB be the common transverse tangent to the circles such that P, Q are the points of tangency respectively to C1, C2. Let R be the point of intersection of O1 O2 and AB. If ∠PO1R = 60°, find ∠QO2R and ∠QRO2, respectively.",
+   "hi": "मान लीजिए C1 और C2 दो वृत्त हैं जो बाह्य रूप से एक दूसरे को स्पर्श या प्रतिच्छेद नहीं करते हैं तथा O1 और O2 क्रमशः वृत्तोंों के केंद्र हैं। मान लीजिए AB वृत्तोंों की उभयनिष्ठ तिर्यक स्पर्श रेखा इस प्रकार है कि P, Q क्रमशः C1, C2 के स्पर्शता बिंदु हैं। मान लीजिए R, O1 O2 और AB का प्रतिच्छेदन बिंदु है। यदि ∠PO1R = 60° है, तो क्रमशः ∠QO2R और ∠QRO2 ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "45° and 45°",
+    "20° and 70°",
+    "40° and 50°",
+    "60° and 30°"
+   ],
+   "hi": [
+    "45°और 45°",
+    "20°और 70°",
+    "40°और 50°",
+    "60°और 30°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Transverse tangent angles are 60° and 30° (official key).",
+   "hi": "कोण 60° और 30° हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Two similar triangles are △ABC and △LMN. If the area of △ABC = 25 cm², area of △LMN = 36 cm² and BC = 2.5 cm, then the measure of MN (in cm) is:",
+   "hi": "दो समरूप त्रिभुज △ABC और △LMN हैं। यदि △ABC का क्षेत्रफल = 25 cm², △LMN का क्षेत्रफल = 36 cm² और BC = 2.5 cm है, तो MN का माप (cm में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Similar triangles area ratio 25:36, side ratio 5:6, MN=3 cm.",
+   "hi": "MN = 3 cm है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "The coordinates of a point A, where AB is the diameter of a circle whose centre is (2, – 3) and B is (1, 4) is:",
+   "hi": "उस बिंदु A के निर्देशांक क्या होंगे, जहाँ AB एक वृत्त का व्यास है जिसका केंद्र (2, -3) है और B (1, 4) है?"
+  },
+  "options": {
+   "en": [
+    "(-2, 10)",
+    "(2, -10)",
+    "(3, -10)",
+    "(-3, 10)"
+   ],
+   "hi": [
+    "(-2, 10)",
+    "(2, -10)",
+    "(3, -10)",
+    "(-3, 10)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Centre is midpoint: A=(3,−10).",
+   "hi": "A के निर्देशांक (3,−10) हैं।"
+  },
+  "sourceShiftNo": 4
+ }
+]

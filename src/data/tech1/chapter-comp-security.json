@@ -1,0 +1,376 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 11,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Networks | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The most common topologies used in LAN networks are _____________.",
+   "hi": "लैन (LAN) नेटवर्क में प्रयुक्त सबसे सामान्य टोपोलॉजी _____________ हैं।"
+  },
+  "options": {
+   "en": [
+    "bus, ring, and star",
+    "mesh and ring only",
+    "wired, wireless, and virtual",
+    "insider threats, LAN sockets, viruses and malware"
+   ],
+   "hi": [
+    "बस, रिंग और स्टार (bus, ring, and star)",
+    "केवल मेश और रिंग (mesh and ring only)",
+    "वायर्ड, वायरलेस और वर्चुअल (wired, wireless, and virtual)",
+    "अंदरूनी खतरे, LAN सॉकेट, वायरस और मैलवेयर (insider threats, LAN sockets, viruses and malware)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Computer Networks",
+   "keyConcept": "Computer Networks",
+   "en": "Bus, ring and star are the most common LAN topologies.",
+   "hi": "LAN की सामान्य टोपोलॉजी bus, ring और star हैं।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 34,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which feature is commonly found in modern anti-virus software to help with real-time threat detection?",
+   "hi": "रियल टाइम खतरे का पता लगाने में सहायता करने के लिए, आधुनिक एंटी-वायरस सॉफ़्टवेयर (modern anti-virus software) में सामान्यतः कौन-सा फीचर पाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Manual updates",
+    "Cloud-based detection",
+    "Offline scanning",
+    "Passive scanning"
+   ],
+   "hi": [
+    "मैनुअल अपडेट (Manual updates)",
+    "क्लाउड-बेस्ड डिटेक्शन (Cloud-based detection)",
+    "ऑफलाइन स्कैनिंग (Offline scanning)",
+    "पैसिव स्कैनिंग (Passive scanning)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Cloud-based detection helps real-time threat detection in modern antivirus.",
+   "hi": "आधुनिक antivirus में cloud-based detection रियल-टाइम खतरा पहचान में मदद करता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 13,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which type of virus is designed to attach itself to documents and spread through macros in programs like Microsoft Word or Excel?",
+   "hi": "निम्नलिखित में से किस प्रकार का वायरस, माइक्रोसॉफ्ट वर्ड या एक्सेल जैसे प्रोग्रामों में डॉक्यूमेंट्स (documents) से जुड़ने तथा मैक्रोज़ (macros) के माध्यम से फैलने के लिए डिज़ाइन किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Polymorphic Virus",
+    "Network Virus",
+    "Resident Virus",
+    "Macro Virus"
+   ],
+   "hi": [
+    "पॉलीमॉर्फिक वायरस (Polymorphic Virus)",
+    "नेटवर्क वायरस (Network Virus)",
+    "रेजिडेंट वायरस (Resident Virus)",
+    "मैक्रो वायरस (Macro Virus)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Macro virus spreads through macros in Word/Excel documents.",
+   "hi": "Macro virus Word/Excel दस्तावेज़ों के macros से फैलता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 90,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which type of virus attaches itself to executable files and spreads when the file is run?",
+   "hi": "निम्नलिखित में से किस प्रकार का वायरस एक्सेक्यूटेबल (executable) फाइलों से जुड़ जाता है और फाइल रन करने पर फैलता है?"
+  },
+  "options": {
+   "en": [
+    "Macro Virus",
+    "Polymorphic Virus",
+    "Boot Sector Virus",
+    "File Infector Virus"
+   ],
+   "hi": [
+    "मैक्रो वायरस (Macro Virus)",
+    "पॉलीमॉर्फिक वायरस (Polymorphic Virus)",
+    "बूट सेक्टर वायरस (Boot Sector Virus)",
+    "फाइल इंफेक्टर वायरस (File Infector Virus)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "File infector virus attaches to executable files.",
+   "hi": "File infector virus executable फाइलों से जुड़ता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 91,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Networks | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Which of the following is NOT a disadvantage of LAN?",
+   "hi": "निम्नलिखित में से कौन-सा, लैन (LAN) का एक दोष नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It can face security issues if the central server is not properly secured.",
+    "It has high data transmission rates.",
+    "It has a high initial setup cost.",
+    "It restricts the size of the network."
+   ],
+   "hi": [
+    "यदि केंद्रीय सर्वर को उचित रूप से सुरक्षित नहीं किया गया है, तो इसमें सुरक्षा संबंधी समस्याएँ आ सकती हैं। (It can face security issues if the central server is not properly secured.)",
+    "इसकी डेटा पारेषण दर उच्च है। (It has high data transmission rates.)",
+    "इसकी प्रारंभिक स्थापन लागत बहुत अधिक है। (It has a high initial setup cost.)",
+    "यह नेटवर्क के आकार को प्रतिबंधित करता है। (It restricts the size of the network.)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Computer Networks",
+   "keyConcept": "Computer Networks",
+   "en": "High data transmission rate is an advantage, not disadvantage, of LAN.",
+   "hi": "उच्च डेटा दर LAN का लाभ है, दोष नहीं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 8,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "How can a computer virus affect a system's functionality?",
+   "hi": "कंप्यूटर वायरस किसी सिस्टम की कार्यक्षमता को किस प्रकार प्रभावित कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "By accelerating system boot time",
+    "By optimizing system updates",
+    "By causing software to malfunction or crash",
+    "By improving hardware performance"
+   ],
+   "hi": [
+    "सिस्टम बूट समय को त्वरित करके",
+    "सिस्टम अपडेट को ऑप्टिमाइज करके",
+    "सॉफ़्टवेयर में खराबी या क्रैश उत्पन्न करके",
+    "हार्डवेयर प्रदर्शन में सुधार करके"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Virus can cause software to malfunction or crash.",
+   "hi": "वायरस सॉफ्टवेयर में खराबी या क्रैश उत्पन्न कर सकता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 75,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "What action should be taken if an antivirus software detects a virus?",
+   "hi": "यदि कोई एंटीवायरस सॉफ़्टवेयर, किसी वायरस का पता लगाता है, तो क्या कार्रवाई की जानी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Follow the software’s instructions to quarantine or remove the virus.",
+    "Ignore the warning and continue using the computer.",
+    "Delete the infected files immediately.",
+    "Perform a system backup before taking any action."
+   ],
+   "hi": [
+    "वायरस को पृथक करने या हटाने के लिए सॉफ़्टवेयर के निर्देशों का पालन करें।",
+    "चेतावनी पर ध्यान न दें और कंप्यूटर का उपयोग जारी रखें।",
+    "संक्रमित फाइलों को तुरंत डिलीट कर दें।",
+    "कोई भी कार्रवाई करने से पहले सिस्टम बैकअप अवश्य ले लें।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Follow antivirus instructions to quarantine/remove virus.",
+   "hi": "Antivirus निर्देशानुसार वायरस को quarantine/remove करें।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 88,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "The long form of DAC and MAC is:",
+   "hi": "डीएसी (DAC) और एमएसी (MAC) के पूर्ण रूप क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "Direct Access Control and Mandatory Access Control",
+    "Discretionary Access Control and Multiple Access Control",
+    "Discretionary Access Control and Mandatory Access Control",
+    "Direct Access Control and Multiple Access Control"
+   ],
+   "hi": [
+    "डायरेक्ट एक्सेस कंट्रोल और मैनडेटरी एक्सेस कंट्रोल (Direct Access Control and Mandatory Access Control)",
+    "डिस्क्रेशनरी एक्सेस कंट्रोल और मल्टीपल एक्सेस कंट्रोल (Discretionary Access Control and Multiple Access Control)",
+    "डिस्क्रेशनरी एक्सेस कंट्रोल और मैनडेटरी एक्सेस कंट्रोल (Discretionary Access Control and Mandatory Access Control)",
+    "डायरेक्ट एक्सेस कंट्रोल और मल्टीपल एक्सेस कंट्रोल (Direct Access Control and Multiple Access Control)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "DAC=Discretionary Access Control, MAC=Mandatory Access Control.",
+   "hi": "DAC और MAC के पूर्ण रूप यही हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 34,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does real-time protection in antivirus software do?",
+   "hi": "एंटीवायरस सॉफ़्टवेयर (antivirus software) में रीयल-टाइम सुरक्षा क्या करती है?"
+  },
+  "options": {
+   "en": [
+    "Continuously monitors and scans files for malware",
+    "Provides updates for new antivirus versions",
+    "Scans files only when manually initiated",
+    "Creates a backup of important files"
+   ],
+   "hi": [
+    "मैलवेयर के लिए फाइलों की निरंतर निगरानी और स्कैन करता है (Continuously monitors and scans files for malware)",
+    "नवीन एंटीवायरस संस्करणों के लिए अपडेट प्रदान करता है (Provides updates for new antivirus versions)",
+    "फाइलों को केवल मैन्युअल रूप से प्रारंभ करने पर ही स्कैन करता है (Scans files only when manually initiated)",
+    "महत्वपूर्ण फाइलों का बैकअप बनाता है (Creates a backup of important files)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Real-time protection continuously monitors/scans files for malware.",
+   "hi": "Real-time protection फाइलों की निरंतर निगरानी करता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 37,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following malware symptoms indicate that your computer may be infected? I. Slow computer performance II. Erratic computer behaviour III. Unexplained data loss IV. Frequent computer crashes",
+   "hi": "निम्नलिखित में से कौन-से मैलवेयर लक्षण दर्शाते हैं कि आपका कंप्यूटर संक्रमित हो सकता है? I. कंप्यूटर का धीमा प्रदर्शन II. कंप्यूटर का अनियमित व्यवहार III. अस्पष्टीकृत (Unexplained) डेटा हानि IV. बार-बार कंप्यूटर क्रैश होना"
+  },
+  "options": {
+   "en": [
+    "I, II, III, and IV",
+    "III and IV only",
+    "II, III and IV only",
+    "I and II only"
+   ],
+   "hi": [
+    "I, II, III और IV",
+    "केवल III और IV",
+    "केवल II, III और IV",
+    "केवल I और II"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "All four symptoms indicate malware infection.",
+   "hi": "चारों लक्षण मैलवेयर संक्रमण दर्शाते हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 97,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Networks | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which type of network topology is commonly used in Wide Area Networks (WANs)?",
+   "hi": "वाइड एरिया नेटवर्क (WANs) में आमतौर पर किस प्रकार की नेटवर्क टोपोलॉजी (network topology) का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Bus",
+    "Ring",
+    "Star",
+    "Mesh"
+   ],
+   "hi": [
+    "बस (Bus)",
+    "रिंग (Ring)",
+    "स्टार (Star)",
+    "मेश (Mesh)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Computer Networks",
+   "keyConcept": "Computer Networks",
+   "en": "Mesh topology is commonly used in WANs.",
+   "hi": "WAN में mesh topology उपयोग होती है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

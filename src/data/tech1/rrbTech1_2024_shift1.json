@@ -1,0 +1,3306 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The estimated rate of unemployment for the year 2018–19 in urban areas was _______%.",
+   "hi": "शहरी क्षेत्रोंों में वर्ष 2018-19 के लिए बेरोजगारी की अनुमानित दर _______% थी।"
+  },
+  "options": {
+   "en": [
+    "7.7",
+    "5.2",
+    "6.8",
+    "9"
+   ],
+   "hi": [
+    "7.7",
+    "5.2",
+    "6.8",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Economy",
+   "en": "PLFS estimated urban unemployment rate for 2018–19 was 7.7%.",
+   "hi": "PLFS के अनुसार 2018–19 में शहरी बेरोजगारी दर 7.7% थी।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Tamper Protection is a feature that prevents unauthorised apps from changing your security settings. Which of the following Operating Systems supports the same?",
+   "hi": "टैम्पर प्रोटेक्शन (Tamper Protection) एक ऐसा फीचर है जो अनधिकृत ऐप्स को आपकी सुरक्षा सेटिंग बदलने से रोकता है। निम्नलिखित में से कौन-सा ऑपरेटिंग सिस्टम इसे सपोर्ट करता है?"
+  },
+  "options": {
+   "en": [
+    "Windows 10",
+    "Windows XP",
+    "Linux",
+    "Windows Vista"
+   ],
+   "hi": [
+    "विंडोज 10 (Windows 10)",
+    "विंडोज एक्सपी (Windows XP)",
+    "लिनक्स (Linux)",
+    "विंडोज विस्टा (Windows Vista)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Tamper Protection is a Windows Security feature of Windows 10 (and later).",
+   "hi": "Tamper Protection Windows 10 की Windows Security सुविधा है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following forces does NOT conserve mechanical energy?",
+   "hi": "निम्नलिखित में से किस बल द्वारा यांत्रिक ऊर्जा का संरक्षण नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Gravitational force",
+    "Frictional force",
+    "Spring force",
+    "Electrostatic force"
+   ],
+   "hi": [
+    "गुरुत्वाकर्षण बल",
+    "घर्षण बल",
+    "स्प्रिंग बल",
+    "स्थिरवैद्युत बल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Friction is non-conservative, so mechanical energy is not conserved.",
+   "hi": "घर्षण असंरक्षी बल है, इसलिए यांत्रिक ऊर्जा संरक्षित नहीं रहती।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an isosceles triangle, the vertex angle measures 132°. What is the measure of each of the base angles?",
+   "hi": "यदि किसी समद्विबाहु त्रिभुज में, शीर्ष कोण का माप 132° है, तो प्रत्येक आधार कोण का माप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11° and 8°",
+    "24° and 24°",
+    "27° and 21°",
+    "4° and 10°"
+   ],
+   "hi": [
+    "11° और 8°",
+    "24° और 24°",
+    "27° और 21°",
+    "4° और 10°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Base angles are equal: (180°−132°)/2 = 24° each.",
+   "hi": "आधार कोण बराबर होते हैं: (180°−132°)/2 = 24° प्रत्येक।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. Intel 8051 microcontroller has _____ 16-bit timer/counter registers.",
+   "hi": "रिक्त स्थान भरने के लिए सबसे उपयुक्त विकल्प चुनें। इंटेल 8051 माइक्रोकंट्रोलर (microcontroller) में _____ 16-बिट टाइमर/काउंटर (16-bit timer/counter) रजिस्टर होते हैं।"
+  },
+  "options": {
+   "en": [
+    "three",
+    "one",
+    "two",
+    "four"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "8051 has two 16-bit timer/counter registers (Timer 0 and Timer 1).",
+   "hi": "8051 में दो 16-बिट टाइमर/काउंटर रजिस्टर होते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When multiplying 3.24 by 0.006, how many significant figures should the result have?",
+   "hi": "3.24 को 0.006 से गुणा करने पर परिणाम में कितने सार्थक अंक (significant figures) होंगे?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "0.006 has one significant figure, so the result is reported to 1 significant figure.",
+   "hi": "0.006 में एक सार्थक अंक है, इसलिए परिणाम 1 सार्थक अंक तक होगा।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A 5 kg object is pushed with a constant horizontal force of 20 N across a rough surface with a coefficient of kinetic friction μk= 0.2 for a distance of 10 m. What is the net work done on the object? (Given: acceleration due to gravity g = 10 m/s²)",
+   "hi": "5 kg की एक वस्तु को 20 N के नियत क्षैतिज बल से गतिज घर्षण गुणांक μk= 0.2 वाले रूक्ष पृष्ठ पर 10 m की दूरी तक धकेला जाता है। वस्तु पर किया गया शुद्ध कार्य कितना है? (दिया गया है: गुरुत्वीय त्वरण g = 10 m/s²)"
+  },
+  "options": {
+   "en": [
+    "60 J",
+    "160 J",
+    "100 J",
+    "120 J"
+   ],
+   "hi": [
+    "60 J",
+    "160 J",
+    "100 J",
+    "120 J"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Work by force = 200 J; friction work = −0.2×5×10×10 = −100 J; net = 100 J.",
+   "hi": "बल का कार्य 200 J, घर्षण का कार्य −100 J, शुद्ध कार्य 100 J है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Identify the correct order of steps to configure your web browser. I. Enable cookies in your web browser II. Enable scripts to disable or replace context menus (Mozilla Firefox only) III. Enable file download on IE 11 running on Windows 2012 IV. Enable JavaScript for your web browser",
+   "hi": "अपने वेब ब्राउज़र को कॉन्फ़िगर (configure) करने के लिए चरणों का सही क्रम पहचानें। I. अपने वेब ब्राउज़र में कुकीज़ (cookies) सक्षम (Enable) करें II. संदर्भ मेनू (context menus) को अक्षम या प्रतिस्थापित करने के लिए स्क्रि प्ट सक्षम करें (केवल मोज़ि ला फ़ायरफ़ॉक्स) III.विुंुंडोज 2012 पर चल रहे IE 11 पर फ़ाइल डाउनलोड सक्षम करें IV. अपने वेब ब्राउज़र के लिए जावास्क्रि प्ट (JavaScript) सक्षम करें"
+  },
+  "options": {
+   "en": [
+    "IV, III, II, I '",
+    "III, II, IV, I",
+    "IV, I, III, II",
+    "I, II, III, IV"
+   ],
+   "hi": [
+    "IV, III, II, I '",
+    "III, II, IV, I",
+    "IV, I, III, II",
+    "I, II, III, IV"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Correct sequence is IV, I, III, II as per browser configuration steps.",
+   "hi": "ब्राउज़र कॉन्फ़िगरेशन का सही क्रम IV, I, III, II है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electronics Basics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the full form of PCB?",
+   "hi": "PCB का फुल फॉर्म क्या है?"
+  },
+  "options": {
+   "en": [
+    "Picture Circuit Board",
+    "Printed Circuit Board",
+    "Printed Control Board",
+    "Picture Control Board"
+   ],
+   "hi": [
+    "पिक्चर सर्किट बोर्ड (Picture Circuit Board)",
+    "प्रिंटेड सर्किट बोर्ड (Printed Circuit Board)",
+    "प्रिंटेड कंट्रोल बोर्ड (Printed Control Board)",
+    "पिक्चर कंट्रोल बोर्ड (Picture Control Board)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electronics Basics",
+   "keyConcept": "Electronics Basics",
+   "en": "PCB stands for Printed Circuit Board.",
+   "hi": "PCB का पूर्ण रूप Printed Circuit Board है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The distance of the point P(2, 3) from the x-axis is",
+   "hi": "x-अक्ष से बिंदु P(2, 3) की दूरी कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Distance from x-axis equals |y-coordinate| = 3.",
+   "hi": "x-अक्ष से दूरी |y-निर्देशांक| = 3 होती है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Networks | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The most common topologies used in LAN networks are _____________.",
+   "hi": "लैन (LAN) नेटवर्क में प्रयुक्त सबसे सामान्य टोपोलॉजी _____________ हैं।"
+  },
+  "options": {
+   "en": [
+    "bus, ring, and star",
+    "mesh and ring only",
+    "wired, wireless, and virtual",
+    "insider threats, LAN sockets, viruses and malware"
+   ],
+   "hi": [
+    "बस, रिंग और स्टार (bus, ring, and star)",
+    "केवल मेश और रिंग (mesh and ring only)",
+    "वायर्ड, वायरलेस और वर्चुअल (wired, wireless, and virtual)",
+    "अंदरूनी खतरे, LAN सॉकेट, वायरस और मैलवेयर (insider threats, LAN sockets, viruses and malware)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Computer Networks",
+   "keyConcept": "Computer Networks",
+   "en": "Bus, ring and star are the most common LAN topologies.",
+   "hi": "LAN की सामान्य टोपोलॉजी bus, ring और star हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "An open water drum is in the form of a cylinder. The height of the drum is 79 m and its internal diameter is 78 m. Find the area (in m², rounded off to one decimal place) that needs to be painted if one wants to paint the inside of the drum. Take π = 22/7.",
+   "hi": "एक बेलनाकार, पानी का खुला ड्रम है। ड्रम की ऊंचाई 79 m और इसका भीतरी व्यास 78 m है। यदि कोई ड्रम को अंदर से पेंट करना चाहता है, तो पेंट किया जाने वाला क्षेत्रफल (m2 में, एक दशमलव स्थान तक पूर्णांकित मान) ज्ञात करें। ( लीजिए)"
+  },
+  "options": {
+   "en": [
+    "24130.8",
+    "24155.7",
+    "24126.7",
+    "24146.6"
+   ],
+   "hi": [
+    "24130.8",
+    "24155.7",
+    "24126.7",
+    "24146.6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Inside area = 2πrh + πr² with r=39, h=79 gives 24146.6 m².",
+   "hi": "भीतरी क्षेत्रफल = 2πrh + πr², r=39, h=79 से 24146.6 m² मिलता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the voltage across a conductor is doubled while keeping the resistance constant, what happens to the current through the conductor?",
+   "hi": "यदि किसी चालक में वोल्टता दोगुनी कर दी जाए तथा प्रतिरोध को नियत रखा जाए, तो चालक में प्रवाहित धारा पर क्या प्रभाव होगा?"
+  },
+  "options": {
+   "en": [
+    "It doubles",
+    "It remains constant",
+    "It increases four times",
+    "It halves"
+   ],
+   "hi": [
+    "यह दोगुनी हो जाएगी",
+    "यह नियत रहेगी",
+    "यह चार गुना बढ़ जाएगी",
+    "यह आधी हो जाएगी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "By Ohm's law I=V/R; doubling V doubles the current.",
+   "hi": "ओम के नियम I=V/R से वोल्टता दोगुनी होने पर धारा दोगुनी होती है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'grep' command in the Linux operating system?",
+   "hi": "लिनक्स ऑपरेटिंग सिस्टम (Linux operating system) में 'grep' कमांड का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "To rename files",
+    "To display the calendar",
+    "To display system processes",
+    "To search for a specific pattern in a file"
+   ],
+   "hi": [
+    "फाइलों का नाम बदलना",
+    "कैलेंडर डिस्प्ले करना",
+    "सिस्टम प्रोसेस डिस्प्ले करना",
+    "किसी फाइल में विशिष्ट पैटर्न की खोज करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "grep searches for a pattern in files in Linux.",
+   "hi": "Linux में grep फाइल में पैटर्न खोजता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The p-type material is formed by doping a pure germanium or silicon crystal with impurity atoms having _____ valence electrons. The element most frequently used for this purpose is _______.",
+   "hi": "p-टाइप पदार्थ, शुद्ध जर्मेनियम या सिलिकॉन क्रि स्टल को _____ संयोजी इलेक्ट्रॉन वाले अपद्रव्य परमाणुओं के साथ अपमिश्रण द्वारा बनाया जाता है। इस उद्देश्य के लिए सबसे अधिक उपयोग किया जाने वाला तत्व __________ है।"
+  },
+  "options": {
+   "en": [
+    "three; gallium",
+    "five; antimony",
+    "five; arsenic",
+    "three; phosphorus"
+   ],
+   "hi": [
+    "तीन; गैलियम",
+    "पांच; आर्सेनिक",
+    "पांच; ऐन्टि मनी",
+    "तीन; फास्फोरस"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Trivalent impurity (three valence electrons), commonly gallium, makes p-type material.",
+   "hi": "त्रिसंयोजक अपद्रव्य (तीन संयोजी इलेक्ट्रॉन), प्रायः गैलियम, p-टाइप बनाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 901 903 ? 913 921 931",
+   "hi": "दी गई शृंंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 901 903? 913 921 931"
+  },
+  "options": {
+   "en": [
+    "909",
+    "906",
+    "907",
+    "905"
+   ],
+   "hi": [
+    "909",
+    "906",
+    "907",
+    "905"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number Series",
+   "keyConcept": "Number Series",
+   "en": "Differences increase by 2: +2,+4,+6,+8,+10, so missing term is 907.",
+   "hi": "अंतर 2 से बढ़ता है: +2,+4,+6,+8,+10, इसलिए लुप्त पद 907 है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If (18 cos θ + 5 sin θ)/(5 cos θ + 4 sin θ) = 2, then find the value of cot θ.",
+   "hi": "यदि (18 cos θ + 5 sin θ)/(5 cos θ + 4 sin θ) = 2 है, तो cot θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "1/3",
+    "3/8",
+    "1/7"
+   ],
+   "hi": [
+    "3/5",
+    "1/3",
+    "3/8",
+    "1/7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "18cosθ+5sinθ = 2(5cosθ+4sinθ) gives 8cosθ=3sinθ, so cotθ=3/8.",
+   "hi": "समीकरण से 8cosθ=3sinθ मिलता है, इसलिए cotθ=3/8 है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which rule is commonly used to determine the direction of the induced EMF in a conductor moving in a magnetic field?",
+   "hi": "चुंबकीय क्षेत्र में गतिमान चालक में प्रेरित EMF की दिशा निर्धारित करने के लिए प्राय: किस नियम का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Ampere's Law",
+    "Fleming's Left-Hand Rule",
+    "Lenz's Law",
+    "Fleming's Right-Hand Rule"
+   ],
+   "hi": [
+    "ऐम्पीयर का नियम",
+    "फ्लेमिंग का बाएं हाथ का नियम",
+    "लेन्ज़ का नियम",
+    "फ्लेमिंग का दाएं हाथ का नियम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Fleming's Right-Hand Rule gives direction of induced EMF (generator rule).",
+   "hi": "प्रेरित EMF की दिशा फ्लेमिंग के दाएँ हाथ के नियम से मिलती है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which Article of the Indian Constitution provides that the state shall take steps, to secure the participation of workers in the management of industry?",
+   "hi": "भारतीय संविधान का कौन-सा अनुच्छेद यह प्रावधान करता है कि राज्य उद्योग के प्रबंधन में श्रमिकों की भागीदारी सुनिश्चित करने के लिए कदम उठाएगा?"
+  },
+  "options": {
+   "en": [
+    "Article 45B",
+    "Article 44C",
+    "Article 42A",
+    "Article 43A"
+   ],
+   "hi": [
+    "अनुच्छेद 45B",
+    "अनुच्छेद 44C",
+    "अनुच्छेद 42A",
+    "अनुच्छेद 43A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Indian Polity",
+   "keyConcept": "Indian Polity",
+   "en": "Article 43A directs the State to secure workers' participation in management.",
+   "hi": "अनुच्छेद 43A उद्योग प्रबंधन में श्रमिकों की भागीदारी से संबंधित है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The quality factor Q of a series RLC circuit at resonance is a measure of the ______________.",
+   "hi": "अनुनाद पर श्रेणी RLC परिपथ का गुणता कारक Q ____________ का माप है।"
+  },
+  "options": {
+   "en": [
+    "total impedance of the circuit",
+    "energy stored in the circuit",
+    "resonance frequency",
+    "rate of energy loss relative to energy stored"
+   ],
+   "hi": [
+    "परिपथ की कुल प्रतिबाधा",
+    "परिपथ में संग्रहीत ऊर्जा",
+    "अनुनाद आवृत्ति",
+    "संग्रहित ऊर्जा के सापेक्षिक ऊर्जा हानि की दर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Q factor measures energy stored relative to energy lost per cycle.",
+   "hi": "Q गुणांक संग्रहित ऊर्जा के सापेक्ष ऊर्जा हानि की दर मापता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In SI units, what is the unit of angular momentum?",
+   "hi": "एसआई (SI) प्रणाली में कोणीय संवेग का मात्रक कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
+   ],
+   "hi": [
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Angular momentum unit is kg m² s⁻¹.",
+   "hi": "कोणीय संवेग का मात्रक kg m² s⁻¹ है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Word | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Match the word templates from group A with their types in group B. Group A Group B I. Planners and trackers A. Questionnaire II. Marketing assets B. Flyers III. Surveys C. Planning sheets",
+   "hi": "समूह A के वर्ड टेम्पलेट्स (word templates) का समूह B में उनके प्रकारों से मिलान कीजिए। समूह A समूह B I. प्लानर और ट्रैकर (Planners and trackers) A. प्रश्नावली (Questionnaire) II. मार्केटिंग एसेट्स (Marketing assets) B. फ़्लायर्स (Flyers) III. सर्वे (Surveys) C. प्लानिंग शीट (Planning sheets)"
+  },
+  "options": {
+   "en": [
+    "I-A, II-C, III-B",
+    "I-A, II-B, III-C",
+    "I-B, II-C, III-A",
+    "I-C, II-B, III-A"
+   ],
+   "hi": [
+    "I-A, II-C, III-B",
+    "I-A, II-B, III-C",
+    "I-B, II-C, III-A",
+    "I-C, II-B, III-A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "MS Word",
+   "keyConcept": "MS Word",
+   "en": "Planners/trackers are planning sheets, marketing assets are flyers, surveys are questionnaires.",
+   "hi": "Planners/trackers–planning sheets, marketing assets–flyers, surveys–questionnaire सही मिलान है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Pairs | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the following number-pairs, the second number is obtained by applying certain mathematical operations to the first number. Which numbers should replace X and Y so that the pattern followed by the two numbers on the left side of :: is same as that on the right side of ::? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) X : 16.2 :: 23 : Y",
+   "hi": "निम्नलिखित संख्या-युग्मोंों में, पहली संख्या पर कुछ गणितीय संक्रि याएँ लागू करके दूसरी संख्या प्राप्त की जाती है। X और Y को किन संख्याओं द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के बायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न :: के दायीं ओर की दो संख्याओं द्वारा अनुसरित पैटर्न के समान हो? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना पूर्णांकों पर संक्रि याएँ की जानी चाहिए। उदाहरण के लिए 13 लीजिए – 13 पर संक्रि याएँ जैसे कि 13 में जोड़/घटाव/गुणा इत्यादि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है।) X : 16.2 :: 23 : Y"
+  },
+  "options": {
+   "en": [
+    "X=19, Y=22.2",
+    "X=17, Y=22.2",
+    "X=19, Y=21.2",
+    "X=17, Y=21.2"
+   ],
+   "hi": [
+    "X=19, Y=22.2",
+    "X=17, Y=22.2",
+    "X=19, Y=21.2",
+    "X=17, Y=21.2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number Pairs",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern of the given pairs gives X=17 and Y=22.2.",
+   "hi": "दिए गए युग्मों के पैटर्न से X=17 और Y=22.2 मिलता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In microprocessor 8085, which of the following is a 16-bit register?",
+   "hi": "माइक्रोप्रोसेसर 8085 में, निम्नलिखित में से कौन सा 16-बिट रजिस्टर होता है?"
+  },
+  "options": {
+   "en": [
+    "Z register",
+    "W register",
+    "Flag register",
+    "Stack pointer"
+   ],
+   "hi": [
+    "Z रजिस्टर (Z register)",
+    "W रजिस्टर (W register)",
+    "फ्लैग रजिस्टर (Flag register)",
+    "स्टैक पॉइंटर (Stack pointer)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "Stack Pointer (SP) is a 16-bit register in 8085.",
+   "hi": "8085 में Stack Pointer 16-बिट रजिस्टर है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Semiconductor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements is correct for p-n junction diode?",
+   "hi": "निम्नलिखित में से कौन-सा कथन p-n जंक्शन डायोड के लिए सही है?"
+  },
+  "options": {
+   "en": [
+    "There is less barrier potential at higher junction temperature.",
+    "There is no relation between barrier potential and junction temperature.",
+    "When diode is conducting, junction temperature is lower than ambient temperature.",
+    "There is higher barrier potential at higher junction temperature."
+   ],
+   "hi": [
+    "उच्च जंक्शन तापमान पर अवरोध विभव (barrier potential) कम होता है।",
+    "अवरोध विभव (barrier potential) और जंक्शन तापमान के बीच कोई संबंध नहीं है।",
+    "जब डायोड चालन कर रहा होता है, तो जंक्शन का तापमान, परिवेश के तापमान से कम होता है।",
+    "उच्च जंक्शन तापमान पर अवरोध विभव (barrier potential) अधिक होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Semiconductor",
+   "keyConcept": "Semiconductor",
+   "en": "Barrier potential decreases as junction temperature increases.",
+   "hi": "जंक्शन तापमान बढ़ने पर अवरोध विभव कम होता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'Subject line' in an email?",
+   "hi": "ईमेल में 'सब्जेक्ट लाइन' का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To include attachments with the email",
+    "To provide a detailed explanation of the email content",
+    "To give a brief summary of the email's topic",
+    "To list the recipients of the email"
+   ],
+   "hi": [
+    "ईमेल के साथ अटैचमेंट शामिल करना",
+    "ईमेल के कंटेंट का विस्तृृत विवरण प्रदान करना",
+    "ईमेल के विषय का संक्षिप्त सारांश देना",
+    "ईमेल के प्राप्तकर्ताओं की सूची देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "Subject line gives a brief summary of the email topic.",
+   "hi": "Subject line ईमेल के विषय का संक्षिप्त सार देती है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The odds against an event is 7 : 4 and the odds in favour of another event is 8 : 5. If both the events are independent, then the probability that at least one of the event will happen is:",
+   "hi": "किसी घटना के न होने की सम्भावना 7 : 4 है और अन्य घटना के होने की सम्भावना 8 : 5 है। यदि दोनों घटनाएँ स्वतंत्र हैं, तो कम से कम एक घटना के घटित होने की प्रायिकता क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "35/143",
+    "76/143",
+    "88/143",
+    "108/143"
+   ],
+   "hi": [
+    "35/143",
+    "76/143",
+    "88/143",
+    "108/143"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(A)=4/11, P(B)=8/13; P(at least one)=1−(7/11)(5/13)=108/143.",
+   "hi": "P(A)=4/11, P(B)=8/13; कम से कम एक की प्रायिकता 108/143 है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Fundamentals | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does the clock speed of a CPU measure?",
+   "hi": "सीपीयू (CPU) की क्लॉक स्पीड (clock speed) क्या मापती है?"
+  },
+  "options": {
+   "en": [
+    "The temperature of the CPU",
+    "The amount of cache memory",
+    "The number of instructions executed per second",
+    "The amount of data processed per second"
+   ],
+   "hi": [
+    "सीपीयू का तापमान (The temperature of the CPU)",
+    "कैश मेमोरी की मात्रा (The amount of cache memory)",
+    "प्रति सेकंड निष्पादित निर्देशों की संख्या (The number of instructions executed per second)",
+    "प्रति सेकंड संसाधित डेटा की मात्रा (The amount of data processed per second)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Computer Fundamentals",
+   "keyConcept": "Computer Fundamentals",
+   "en": "Clock speed measures instructions executed per second.",
+   "hi": "Clock speed प्रति सेकंड निष्पादित निर्देशों की संख्या मापती है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Data Interpretation | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Study the given pie-chart and answer the question that follows. Monthly percentage expenditure of a Sultan is given in the pie-chart. What is the monthly expenditure on Food by the Sultan (in ₹) if the total monthly expenditure of the Sultan is ₹10,000?",
+   "hi": "दिए गए पाई-चार्ट का अध्ययन कीजिए और प्रश्न का उत्तर दीजिए। पाई-चार्ट में, किसी सुल्तान का मासिक प्रतिशत व्यय दिया गया है। expenditure of Sultan = सुल्तान का व्यय, Education = शिक्षा, Food = भोजन, Rent = किराया, bills = बिल यदि सुल्तान का कुल मासिक व्यय ₹10,000 है, तो सुल्तान द्वारा भोजन पर किया जाने वाला मासिक व्यय (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "2000",
+    "7700",
+    "2500",
+    "1700"
+   ],
+   "hi": [
+    "2000",
+    "7700",
+    "2500",
+    "1700"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "Food is 25% of ₹10,000 = ₹2,500.",
+   "hi": "भोजन पर व्यय ₹10,000 का 25% = ₹2,500 है।"
+  },
+  "image": "/images/tech1-2024/pie-sultan.svg",
+  "image_hi": "/images/tech1-2024/pie-sultan.svg"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements about the accuracy or precision of electronic instruments is correct?",
+   "hi": "इलेक्ट्रॉनिक उपकरणों की यथार्थता या परिशुद्धता के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The precision is the degree to which the repeated measurement gives the same result.",
+    "The accuracy and precision are the degree to which the measurement gives the same value.",
+    "The accuracy of the measurement is getting the same value for respective measurements.",
+    "The precision is the degree to which the repeated measurement gives quoted value."
+   ],
+   "hi": [
+    "परिशुद्धता वह मात्रा है जिससे बार-बार का माप समान परिणाम देता है।",
+    "यथार्थता और परिशुद्धता वह मात्रा है जिससे माप समान मान देता है।",
+    "माप की यथार्थता संबंधित मापों के लिए समान मान प्राप्त करना है।",
+    "परिशुद्धता वह मात्रा है जिससे बार-बार का माप उद्धृत मान देता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Precision is closeness of repeated measurements to each other.",
+   "hi": "परिशुद्धता बार-बार के मापों की आपसी निकटता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet Coding | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "UDVA is related to CLDI in a certain way based on the English alphabetical order. In the same way, AJBG is related to IRJO. To which of the following options is YHZE related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर UDVA किसी निश्चित तरीके से CLDI से संबंधित है। उसी प्रकार, AJBG, IRJO से संबंधित है। समान तर्क का पालन करते हुए, YHZE निम्नलिखित में से किस विकल्प से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "GPHM",
+    "GTFY",
+    "GHYT",
+    "GBHY"
+   ],
+   "hi": [
+    "GPHM",
+    "GTFY",
+    "GHYT",
+    "GBHY"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Alphabet Coding",
+   "keyConcept": "Alphabet Coding",
+   "en": "Letter shifts follow the same pattern, giving GPHM for YHZE.",
+   "hi": "अक्षर-विस्थापन के समान पैटर्न से YHZE का कोड GPHM है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Email | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If you need to attach a large file that exceeds the email provider's limit, what is a common solution?",
+   "hi": "यदि आपको कोई बड़ी फ़ाइल अटैच करनी है जो ईमेल प्रदाता की सीमा (email provider's limit) से अधिक है, तो इसका सामान्य समाधान क्या है?"
+  },
+  "options": {
+   "en": [
+    "Reduce the file's resolution.",
+    "Break the file into smaller parts and send multiple emails.",
+    "Use a cloud storage service and share the link.",
+    "Compress the file into a .zip format."
+   ],
+   "hi": [
+    "फ़ाइल का रिज़ॉल्यूशन कम करें।",
+    "फ़ाइल को छोटे भागों में विभाजित करें और कई ईमेल भेजें।",
+    "क्लाउड स्टोरेज सर्विस का उपयोग करें और लिंक शेयर करें।",
+    "फ़ाइल को .zip फ़ॉर्मेट में कंप्रेस करें।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Email",
+   "keyConcept": "Internet and Email",
+   "en": "Use cloud storage and share the download link for a large file.",
+   "hi": "बड़ी फाइल के लिए cloud storage का link साझा करना सही समाधान है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The value of √144 + √0.04 − √9 =",
+   "hi": "निम्नलिखित का मान क्या है? √144 + √0.04 − √9 ="
+  },
+  "options": {
+   "en": [
+    "6.96",
+    "11.42",
+    "9.2",
+    "8.82"
+   ],
+   "hi": [
+    "6.96",
+    "11.42",
+    "9.2",
+    "8.82"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "√144+√0.04−√9 = 12+0.2−3 = 9.2.",
+   "hi": "√144+√0.04−√9 = 12+0.2−3 = 9.2 है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Computer Security | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which feature is commonly found in modern anti-virus software to help with real-time threat detection?",
+   "hi": "रियल टाइम खतरे का पता लगाने में सहायता करने के लिए, आधुनिक एंटी-वायरस सॉफ़्टवेयर (modern anti-virus software) में सामान्यतः कौन-सा फीचर पाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Manual updates",
+    "Cloud-based detection",
+    "Offline scanning",
+    "Passive scanning"
+   ],
+   "hi": [
+    "मैनुअल अपडेट (Manual updates)",
+    "क्लाउड-बेस्ड डिटेक्शन (Cloud-based detection)",
+    "ऑफलाइन स्कैनिंग (Offline scanning)",
+    "पैसिव स्कैनिंग (Passive scanning)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Computer Security",
+   "keyConcept": "Computer Security",
+   "en": "Cloud-based detection helps real-time threat detection in modern antivirus.",
+   "hi": "आधुनिक antivirus में cloud-based detection रियल-टाइम खतरा पहचान में मदद करता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The product of two consecutive positive integers is 277. If the smaller of these two integers is represented by x, which of the options below will correspond to the equation for finding out the value of x?",
+   "hi": "दो क्रमागत धनात्मक पूर्णांकों का गुणनफल 277 है। यदि इन दो पूर्णांकों में से छोटे पूर्णांक को x द्वारा दर्शाया जाता है, तो नीचे दिए गए विकल्पोंों में से कौन सा विकल्प x का मान ज्ञात करने के समीकरण के अनुरूप होगा?"
+  },
+  "options": {
+   "en": [
+    "x2 + x + 277 = 0",
+    "x2 - x + 277 = 0",
+    "x2 - x - 277 = 0",
+    "x2 + x - 277 = 0"
+   ],
+   "hi": [
+    "x2 + x + 277 = 0",
+    "x2 - x + 277 = 0",
+    "x2 - x - 277 = 0",
+    "x2 + x - 277 = 0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x(x+1)=277 gives x²+x−277=0.",
+   "hi": "x(x+1)=277 से x²+x−277=0 मिलता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which SI base unit is directly derived from the definition of ampere?",
+   "hi": "कौन-सा SI मूल मात्रक, ऐम्पीयर की परिभाषा से सीधे व्युत्पन्न किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Watt",
+    "Volt",
+    "Ohm",
+    "Coulomb"
+   ],
+   "hi": [
+    "वॉट",
+    "वोल्ट",
+    "ओम",
+    "कूलॉम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Coulomb = ampere × second, derived directly from ampere definition.",
+   "hi": "कूलॉम = ऐम्पियर × सेकंड, ऐम्पियर की परिभाषा से सीधे व्युत्पन्न है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If 16th and 20th terms of an A.P. be 385 and 441 respectively, then its 90th term is:",
+   "hi": "यदि किसी समांतर श्रेणी (A.P.) का 16वाँ तथा 20वाँ पद क्रमशः 385 तथा 441 है, तो उसका 90वाँ पद ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1419",
+    "1423",
+    "1421",
+    "1420"
+   ],
+   "hi": [
+    "1419",
+    "1423",
+    "1421",
+    "1420"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "d=(441−385)/4=14; a90 = 385+74×14 = 1421.",
+   "hi": "d=14; 90वाँ पद = 385+74×14 = 1421 है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "M, S, A, F, J, H and D are seven family members living in the same apartment. M is S’s husband. H is J’s wife. S is the mother of J and daughter of A. D is the brother of H. F is the wife of A. How is D related to J?",
+   "hi": "M, S, A, F, J, H और D एक ही अपार्टमेंट में रहने वाले परिवार के सात सदस्य हैं। M, S का पति है। H, J की पत्नी है। S, J की माता है और A की पुत्री है। D, H का भाई है। F, A की पत्नी है। D का J से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife’s brother",
+    "Father",
+    "Husband",
+    "Brother"
+   ],
+   "hi": [
+    "पत्नी की भाई",
+    "पिता",
+    "पति",
+    "भाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "D is the brother of J's wife H, so D is J's wife's brother.",
+   "hi": "D, J की पत्नी H का भाई है, इसलिए पत्नी का भाई है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The HCF and the LCM of two numbers are 12 and 300, respectively. If one of the numbers is 4/9 times of the other, what is the smaller number?",
+   "hi": "दो संख्याओं का HCF और LCM क्रमशः 12 और 300 हैं। यदि एक संख्या दूसरी संख्या की 4/9 गुनी हो, तो छोटी संख्या कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "88",
+    "49",
+    "40",
+    "69"
+   ],
+   "hi": [
+    "88",
+    "49",
+    "40",
+    "69"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Let numbers be 4x and 9x; product = HCF×LCM = 3600 gives x=10, smaller number = 40.",
+   "hi": "संख्याएँ 4:9 अनुपात में हैं और गुणनफल=HCF×LCM=3600 से छोटी संख्या 40 मिलती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Conclusions | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Read the given statement and conclusions carefully and decide which of the given conclusions follow(s) from the statement. Statement: Book-reading is a very healthy habit because it keeps our learning process alive even after our college or school education. Conclusions: I. Nowadays, e-books are gaining far more popularity than hardcovers. II. Students gain a lot of knowledge and improve language by keeping the habit of book-reading alive.",
+   "hi": "दिए गए कथन और निष्कर्षों को ध्यानपूर्वक पढ़िए और तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/ से निष्कर्ष, कथन का अनुसरण करता/करते है/हैं। कथन: पुस्तक पढ़ना एक बहुत ही अच्छी आदत है क्योंोंकि यह हमारे कॉलेज या स्कूली शिक्षा के बाद भी हमारी सीखने की प्रक्रि या को जीवित रखती है। निष्कर्ष: I. आजकल, हार्डकवर (hardcovers) पुस्तकों की तुलना में ई-पुस्तकें कहीं अधिक लोकप्रियता प्राप्त कर रही हैं। II. पुस्तक पढ़ने की आदत को जीवित रखकर विद्यार्थी बहुत ज्ञान प्राप्त करते हैं और भाषा में सुधार करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows",
+    "Neither conclusion I nor II follows",
+    "Only conclusion II follows",
+    "Both the conclusions follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है",
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "दोनों निष्कर्ष अनुसरण करते हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Statement and Conclusions",
+   "keyConcept": "Statement and Conclusions",
+   "en": "Only conclusion II follows from the statement.",
+   "hi": "केवल निष्कर्ष II कथन का अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian History | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "By which of the following Acts did the rule of the East India Company end in India, and the rule of the crown begin?",
+   "hi": "निम्नलिखित में से किस अधिनियम के द्वारा भारत में ईस्ट इंडिया कंपनी का शासन समाप्त हो गया और ताज (crown) का शासन शुरू हुआ?"
+  },
+  "options": {
+   "en": [
+    "Government of India Act of 1858",
+    "Regulating Act of 1813",
+    "Pitt’s India Act of 1784",
+    "Government of India Act of 1853"
+   ],
+   "hi": [
+    "1858 का भारत सरकार अधिनियम",
+    "1813 का रेगुलेटिंग एक्ट",
+    "1784 का पिट्स इंडिया एक्ट",
+    "1853 का भारत सरकार अधिनियम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Indian History",
+   "keyConcept": "Indian History",
+   "en": "Government of India Act 1858 ended Company rule and began Crown rule.",
+   "hi": "1858 के भारत सरकार अधिनियम से कंपनी शासन समाप्त और ताज शासन शुरू हुआ।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The derived unit for electrical conductance, the Siemens (S), can be expressed in terms of SI base units as _________.",
+   "hi": "विद्युत चालकता के लिए व्युत्पन्न मात्रक, सीमेन्स (S), को SI आधार मात्रकों के रूप में किस प्रकार व्यक्त किया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "kg⁻¹⋅m⁻²⋅s³⋅A²",
+    "kg⋅m²⋅s⁻³⋅A⁻¹",
+    "kg⋅m²⋅s⁻³⋅A⁻²",
+    "kg⁻¹⋅m²⋅s³⋅A²"
+   ],
+   "hi": [
+    "kg⁻¹⋅m⁻²⋅s³⋅A²",
+    "kg⋅m²⋅s⁻³⋅A⁻¹",
+    "kg⋅m²⋅s⁻³⋅A⁻²",
+    "kg⁻¹⋅m²⋅s³⋅A²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "Siemens = A/V = kg⁻¹·m⁻²·s³·A² in SI base units.",
+   "hi": "सीमेन्स = A/V = kg⁻¹·m⁻²·s³·A² है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a certain code language, ‘R + S’ means ‘R is the mother of S’, ‘R @ S’ means ‘R is the husband of S’, ‘R # S’ means ‘R is the sister of S’ and ‘R % S’ means ‘R is the father of S’. How is N related to P if ‘M # N + O % P @ Q # T’?",
+   "hi": "एक निश्चित कूट भाषा में, 'R + S' का अर्थ है, 'R, S की माता है', 'R @ S' का अर्थ है, 'R, S का पति है', 'R # S' का अर्थ है, 'R, S की बहन है' और 'R % S' का अर्थ है, 'R, S का पिता है'। यदि 'M # N + O % P @ Q # T' है, तो N, P से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father’s sister",
+    "Mother",
+    "Sister",
+    "Father’s mother"
+   ],
+   "hi": [
+    "पिता की बहन",
+    "माता",
+    "बहन",
+    "पिता की माँ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "N is mother of O, O is father of P, so N is P's father's mother.",
+   "hi": "N, O की माँ है और O, P का पिता है, इसलिए N पिता की माँ है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Data Sufficiency | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Question: A, B, C, D and E are sitting around a circular table facing the centre. Who sits to the immediate right of A? Statement (I): Only one person sits between D and C. E sits to the immediate right of D. Statement (II): B sits to the immediate left of D. Only one person sits between B and E. Only one person sits between E and C.",
+   "hi": "इस प्रश्न में एक प्रश्न के बाद दो कथन क्रमांक (I) और (II) दिए गए हैं। आपको यह निर्धारित करना है कि कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़ें और उचित उत्तर का निर्धारण करें। प्रश्न: A, B, C, D और E एक गोलाकार मेज के परित: केंद्र की ओर अभिमुख होकर बैठे हैं। A के ठीक दाएँ कौन बैठा है? कथन (I): D और C के बीच केवल एक व्यक्ति बैठा है। E, D के ठीक दाएँ पड़ोस में बैठा है। कथन (II): B, D के ठीक बाएँ में बैठा है। B और E के बीच केवल एक व्यक्ति बैठा है। E और C के बीच केवल एक व्यक्ति बैठा है।"
+  },
+  "options": {
+   "en": [
+    "Data in statements I and II together are sufficient to answer the question.",
+    "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+    "Data in statements I and II together are NOT sufficient to answer the question.",
+    "Data in Statement II alone is sufficient to answer the question while data in statement I is not."
+   ],
+   "hi": [
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Data Sufficiency",
+   "keyConcept": "Data Sufficiency",
+   "en": "Statement II alone is sufficient to answer the seating question.",
+   "hi": "केवल कथन II प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the height of a tower is √3 times its shadow, then the angle of elevation of the top of the tower is equal to:",
+   "hi": "यदि किसी टॉवर की ऊँचाई उसकी छाया की √3 गुनी है, तो टॉवर के शीर्ष का उन्नयन कोण कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "30°",
+    "90°",
+    "60°",
+    "45°"
+   ],
+   "hi": [
+    "30°",
+    "90°",
+    "60°",
+    "45°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "tanθ = height/shadow = √3, so θ=60°.",
+   "hi": "tanθ = ऊँचाई/छाया = √3, इसलिए θ=60° है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Physics Basics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the role of chemically inactive gases in a light bulb?",
+   "hi": "लाइट बल्ब में रासायनिक रूप से निष्क्रि य गैसों की क्या भूमिका होती है?"
+  },
+  "options": {
+   "en": [
+    "To cool the filament",
+    "To reduce the bulb's light output",
+    "To prolong the life of the filament",
+    "To increase the filament's temperature"
+   ],
+   "hi": [
+    "फिलामेंट को ठंडा करना",
+    "बल्ब के लाइट उत्पादन को कम करना",
+    "फिलामेंट का जीवनकाल बढ़ाना",
+    "फिलामेंट का तापमान बढ़ाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physics Basics",
+   "keyConcept": "Physics Basics",
+   "en": "Inert gas slows filament evaporation and prolongs filament life.",
+   "hi": "निष्क्रिय गैस फिलामेंट का वाष्पीकरण घटाकर उसका जीवन बढ़ाती है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Awards and Honours | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Who has been honoured with the Goldman Environmental Prize 2024?",
+   "hi": "गोल्डमैन पर्यावरण पुरस्कार 2024 से किसे सम्मानित किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Jadav Payeng",
+    "Alok Shukla",
+    "Maneka Gandhi",
+    "Medha Patkar"
+   ],
+   "hi": [
+    "मेधा पाटकर",
+    "आलोक शुक्ला",
+    "जादव पायेंग",
+    "मेनका गाँधी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Awards and Honours",
+   "keyConcept": "Awards and Honours",
+   "en": "Alok Shukla received the Goldman Environmental Prize 2024.",
+   "hi": "आलोक शुक्ला को गोल्डमैन पर्यावरण पुरस्कार 2024 मिला।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements correctly describes the static characteristics of transistors in common emitter configuration?",
+   "hi": "निम्नलिखित में से कौन-सा कथन सामान्य उत्सर्जक विन्यास में ट्रांंजिस्टर की स्थैतिक विशेषताओं का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "There is a phase shift of π/2 between the input and output voltage.",
+    "There is a phase shift of π between the input and output voltage.",
+    "There is a phase shift of 3π/2 between the input and output voltage.",
+    "There is no phase shift between the input and output voltage."
+   ],
+   "hi": [
+    "इनपुट और आउटपुट वोल्टता के बीच π/2 का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच π का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच 3π/2 का कला विस्थापन होता है।",
+    "इनपुट और आउटपुट वोल्टता के बीच कोई कला विस्थापन नहीं होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "In CE configuration output is 180° (π) out of phase with input.",
+   "hi": "CE विन्यास में आउटपुट इनपुट से π कला-विस्थापित होता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units and Measurement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When dividing 0.00456 by 0.12, how many significant figures should the result be reported with?",
+   "hi": "0.00456 को 0.12 से विभाजित करते समय परिणाम में कितने सार्थक अंक (significant figures) दर्शाए जाने चाहिए?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Units and Measurement",
+   "keyConcept": "Units and Measurement",
+   "en": "0.12 has 2 significant figures, so result is reported to 2 significant figures.",
+   "hi": "0.12 में 2 सार्थक अंक हैं, इसलिए परिणाम 2 सार्थक अंकों तक होगा।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Statistics | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The mean and the standard deviation of 25 observations were given as 42 and 5, respectively. Later it was found that one of the observations was incorrectly entered as 10, when its correct value was 210. What would have been the correct standard deviation?",
+   "hi": "25 प्रेक्षणों का माध्य और मानक विचलन क्रमशः 42 और 5 दिया गया। बाद में यह पाया गया कि एक प्रेक्षण को 10 के रूप में गलत तरीके से दर्ज किया गया था, जबकि इसका सही मान 210 था। सही मानक विचलन क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "√1049",
+    "√1050",
+    "√1048",
+    "√1047"
+   ],
+   "hi": [
+    "√1049",
+    "√1050",
+    "√1048",
+    "√1047"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Statistics",
+   "keyConcept": "Statistics",
+   "en": "Corrected variance = 1049, so standard deviation = √1049.",
+   "hi": "संशोधित प्रसरण 1049 है, इसलिए मानक विचलन √1049 है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Word | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following options is used to search for help topics in MS-Word 2021?",
+   "hi": "MS-Word 2021 में हेल्प टॉपिक्स (help topics) को सर्च करने के लिए निम्नलिखित में से किस ऑप्शन का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Access 'Help' from the 'View' tab.",
+    "Go to the 'File' tab and select 'Help'.",
+    "Click the 'Help' button in the Ribbon.",
+    "Use the 'Tell me what you want to do' search box."
+   ],
+   "hi": [
+    "'View' टैब से 'Help' को एक्सेस करें।",
+    "'File' टैब पर जाएँ और 'Help' सेलेक्ट करें।",
+    "रिबन में 'Help' बटन पर क्लिक करें।",
+    "'Tell me what you want to do' सर्च बॉक्स का उपयोग करें।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "MS Word",
+   "keyConcept": "MS Word",
+   "en": "'Tell me what you want to do' search box is used to search help topics in Word 2021.",
+   "hi": "Word 2021 में help खोजने के लिए 'Tell me' search box उपयोग होता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Quadratic Equation | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The quadratic equation whose roots are 9 and 11 is:",
+   "hi": "वह द्विघात समीकरण ज्ञात कीजिए, जिसके मूल 9 और 11 हैं।"
+  },
+  "options": {
+   "en": [
+    "x2 - 20x + 99 = 0",
+    "x2 + 20x + 100 = 0",
+    "x2 - 20x + 98 = 0",
+    "x2 + 20x - 99 = 0"
+   ],
+   "hi": [
+    "x2 - 20x + 99 = 0",
+    "x2 + 20x + 100 = 0",
+    "x2 - 20x + 98 = 0",
+    "x2 + 20x - 99 = 0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Quadratic Equation",
+   "keyConcept": "Quadratic Equation",
+   "en": "(x−9)(x−11)=0 gives x²−20x+99=0.",
+   "hi": "(x−9)(x−11)=0 से x²−20x+99=0 मिलता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following options is NOT used to perform the next animation or advance to the next slide in MS PowerPoint?",
+   "hi": "एमएस पॉवरपॉइंट में अगला एनीमेशन परफॉर्म करने या अगली स्लाइड पर जाने के लिए कौन-सा विकल्प प्रयुक्त नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Enter",
+    "Shift+F5",
+    "N",
+    "Page Down"
+   ],
+   "hi": [
+    "Enter",
+    "Shift+F5",
+    "N",
+    "Page Down"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "MS PowerPoint",
+   "keyConcept": "MS PowerPoint",
+   "en": "Shift+F5 starts slideshow from current slide; it does not advance animation/slide.",
+   "hi": "Shift+F5 वर्तमान स्लाइड से slideshow शुरू करता है, अगली स्लाइड नहीं लाता।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Number System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Convert binary number 1101.1101 into decimal equivalent.",
+   "hi": "बाइनरी संख्या 1101.1101 को दशमलव समतुल्य में परिवर्तित करें।"
+  },
+  "options": {
+   "en": [
+    "12.8125",
+    "13.8125",
+    "12.625",
+    "13.625"
+   ],
+   "hi": [
+    "12.8125",
+    "13.8125",
+    "12.625",
+    "13.625"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "1101.1101₂ = 13 + 0.8125 = 13.8125.",
+   "hi": "1101.1101₂ = 13.8125 होता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simplification | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Evaluate: 1/((5/6) + (2/4)) ÷ 4/29",
+   "hi": "निम्नलिखित का मान निकालिए: 1/((5/6) + (2/4)) ÷ 4/29"
+  },
+  "options": {
+   "en": [
+    "5 5/16",
+    "5 7/16",
+    "5 1/2",
+    "5 9/16"
+   ],
+   "hi": [
+    "5 5/16",
+    "5 7/16",
+    "5 1/2",
+    "5 9/16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "1/(5/6+2/4)=3/4; (3/4)÷(4/29)=87/16=5 7/16.",
+   "hi": "1/(5/6+2/4)=3/4; (3/4)÷(4/29)=5 7/16 है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Current Electricity | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the formula for the heat produced in a conductor due to the electric current flowing through it?",
+   "hi": "किसी चालक में प्रवाहित विद्युत धारा के कारण उत्पन्न ऊष्मा का सूत्र कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "H = IR²t",
+    "H = I²R/t",
+    "H = IRt",
+    "H = I²Rt"
+   ],
+   "hi": [
+    "H = IR²t",
+    "H = I²R/t",
+    "H = IRt",
+    "H = I²Rt"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Current Electricity",
+   "keyConcept": "Current Electricity",
+   "en": "Joule's law of heating: H = I²Rt.",
+   "hi": "जूल के ताप नियम से H = I²Rt होता है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Internet and Browser | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The Mozilla Firefox/Google Chrome/Microsoft Edge requires support for the __________ protocol.",
+   "hi": "मोज़ि ला फायरफॉक्स/गूगल क्रोम/माइक्रोसॉफ्ट एज (Mozilla Firefox/Google Chrome/Microsoft Edge) को __________ प्रोटोकॉल के लिए सपोर्ट की आवश्यकता होती है।"
+  },
+  "options": {
+   "en": [
+    "HTTP 2.1",
+    "HTTP 3.1",
+    "HTTP 1.1",
+    "HTTP 1.2"
+   ],
+   "hi": [
+    "HTTP 2.1",
+    "HTTP 3.1",
+    "HTTP 1.1",
+    "HTTP 1.2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Internet and Browser",
+   "keyConcept": "Internet and Browser",
+   "en": "Browsers require HTTP/1.1 protocol support.",
+   "hi": "ब्राउज़रों को HTTP/1.1 प्रोटोकॉल समर्थन चाहिए।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Odd One Out | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा अक्षर-समूह उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, व्यंंजनों/स्वरों की संख्या या अक्षर-समूह में उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "EIRV",
+    "XBIO",
+    "KOVB",
+    "AELR"
+   ],
+   "hi": [
+    "EIRV",
+    "XBIO",
+    "KOVB",
+    "AELR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "EIRV, KOVB and AELR follow +4 letter steps; XBIO does not.",
+   "hi": "EIRV, KOVB, AELR में +4 का क्रम है; XBIO अलग है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Thermocouple | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the form of the emf produced in thermocouple? (where Δ t =difference in temperature between the hot thermocouple junction and the reference junction of the thermocouple and a, b are constants)",
+   "hi": "थर्मोकपल में उत्पन्न EMF का रूप क्या है? (जहाँ Δt = गर्म थर्मोकपल जंक्शन और संदर्भ जंक्शन के बीच तापमान का अंतर है तथा a, b स्थिरांक हैं)"
+  },
+  "options": {
+   "en": [
+    "E = a/(Δt)²",
+    "E = b·e^(−aΔt)",
+    "E = a(Δt)",
+    "E = a(Δt) + b(Δt)²"
+   ],
+   "hi": [
+    "E = a/(Δt)²",
+    "E = b·e^(−aΔt)",
+    "E = a(Δt)",
+    "E = a(Δt) + b(Δt)²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Thermocouple",
+   "keyConcept": "Thermocouple",
+   "en": "Thermocouple emf E = a(Δt) + b(Δt)².",
+   "hi": "थर्मोकपल EMF E = a(Δt) + b(Δt)² होता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "How do you view hidden files and folders in File Explorer in the Windows OS?",
+   "hi": "विंडोज ऑपरेटिंग सिस्टम में फाइल एक्सप्लोरर (File Explorer) में, छिपी हुई फाइलों और फोल्डरों को किस प्रकार देखा जाता हैं?"
+  },
+  "options": {
+   "en": [
+    "Go to 'View' -> Select 'Show hidden items'",
+    "Right-click -> Select 'View hidden files'",
+    "Go to 'Settings' -> Select 'Hidden files'",
+    "Go to 'Edit' -> Select 'Show hidden items'"
+   ],
+   "hi": [
+    "'View' पर जाएँ -> 'Show hidden items' सेलेक्ट करें",
+    "राइट-क्लिक करें -> 'View hidden files' सेलेक्ट करें",
+    "'Settings' पर जाएँ -> 'Hidden files' सेलेक्ट करें",
+    "'Edit' पर जाएँ -> 'Show hidden items' सेलेक्ट करें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "View tab → Show → Hidden items displays hidden files/folders.",
+   "hi": "View टैब से 'Show hidden items' चुनने पर छिपी फाइलें दिखती हैं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Science and Space | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the name of the astronaut who was selected for the Axiom-4 mission to the International Space Station (ISS) in August 2024?",
+   "hi": "अगस्त 2024 में अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS) के लिए एक्सि ओम-4 मिशन के लिए चुने गए अंतरिक्ष यात्री का नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Sharmila Bhattacharya",
+    "Ashwin Vasavada",
+    "Kamlesh Lulla",
+    "Shubhanshu Shukla"
+   ],
+   "hi": [
+    "शर्मिला भट्टाचार्य",
+    "कमलेश लुल्ला",
+    "अश्विन वासवदा",
+    "शुभांशु शुक्ला"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Science and Space",
+   "keyConcept": "Science and Space",
+   "en": "Shubhanshu Shukla was selected for Axiom-4 mission to ISS.",
+   "hi": "Axiom-4 मिशन के लिए शुभांशु शुक्ला चुने गए थे।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g., 13 – Operations on 13 such as adding/deleting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) (5, 9, 52) (11, 7, 90)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ एक-दूसरे से संबंधित हैं। (नोट: संख्याओं को उसके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रि या की जानी चाहिए। उदाहरण के लिए 13 - संक्रि या जैसे कि जोड़ना/घटाना/गुणा करना आदि को 13 पर किया जा सकता है। 13 को 1 और 3 में तोड़कर और फिर 1 और 3 पर गणितीय संक्रि याएँ करने की अनुमति नहीं है) (5, 9, 52) (11, 7, 90)"
+  },
+  "options": {
+   "en": [
+    "(7, 13, 98)",
+    "(14, 4, 63)",
+    "(8, 11, 95)",
+    "(9, 6, 65)"
+   ],
+   "hi": [
+    "(7, 13, 98)",
+    "(14, 4, 63)",
+    "(8, 11, 95)",
+    "(9, 6, 65)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number Sets",
+   "keyConcept": "Number Sets",
+   "en": "Same relation as given sets is satisfied by (9, 6, 65).",
+   "hi": "दिए गए समुच्चयों का संबंध (9, 6, 65) में मिलता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What does the middle finger represent in Fleming's Left-Hand Rule?",
+   "hi": "फ्लेमिंग के बाएं हाथ के नियम में मध्यमा उंगली क्या दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Direction of magnetic field",
+    "Direction of induced EMF",
+    "Direction of current",
+    "Direction of force"
+   ],
+   "hi": [
+    "चुंबकीय क्षेत्र की दिशा",
+    "प्रेरित ईएमएफ (EMF) की दिशा",
+    "धारा की दिशा",
+    "बल की दिशा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "In Fleming's Left-Hand Rule, middle finger shows current direction (FBI: Force, Field, Current).",
+   "hi": "फ्लेमिंग बाएँ हाथ नियम में मध्यमा उंगली धारा की दिशा दर्शाती है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Sports | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "After Indian Hockey Federation was dismissed in 2008 by IOA, _________ was formed.",
+   "hi": "आईओए (IOA) द्वारा 2008 में इंडियन हॉकी फेडरेशन को समाप्त करने के बाद, ________ का गठन किया गया था।"
+  },
+  "options": {
+   "en": [
+    "Indian Hockey",
+    "Hockey India",
+    "Hockey Association",
+    "National Hockey Federation"
+   ],
+   "hi": [
+    "इंडियन हॉकी",
+    "हॉकी इंडिया",
+    "हॉकी एसोसिएशन",
+    "नेशनल हॉकी फेडरेशन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sports",
+   "keyConcept": "Sports",
+   "en": "Hockey India was formed in 2009 after IHF was dismissed in 2008.",
+   "hi": "2008 में IHF समाप्त होने के बाद Hockey India का गठन हुआ।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements regarding the microprocessor 8085 is NOT correct?",
+   "hi": "माइक्रोप्रोसेसर 8085 के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It has serial I/O control, which allows serial communication.",
+    "It has a mechanism by which it is possible to increase its interrupt handling capacity.",
+    "It can be used to implement three chip microcomputers with supporting I/O devices like IC 8155 and IC 8355.",
+    "It does not provide control signal (IO/M, RD, WR) to control the bus cycles, hence external bus controller is required."
+   ],
+   "hi": [
+    "इसमें सीरियल I/O कंट्रोल होता है, जो सीरियल संचार की सुविधा प्रदान करता है।",
+    "इसमें एक ऐसा तंत्र होता है जिसके द्वारा इंटरप्ट को हैंडल करने की इसकी क्षमता में वृद्धि संभव है।",
+    "इसका उपयोग IC 8155 और IC 8355 जैसे I/O डिवाइस का सपोर्ट करने वाले तीन चिप माइक्रो कंप्यूटरों को कार्यान्वि त करने के लिए किया जा सकता है।",
+    "यह बस चक्रोंों (bus cycles) को नियंत्रित करने के लिए नियंत्रण संकेत प्रदान नहीं करता है, इसलिए बाह्य बस नियंत्रक (external bus controller) की आवश्यकता होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "8085 provides IO/M, RD and WR control signals, so that statement is not correct.",
+   "hi": "8085 IO/M, RD, WR नियंत्रण संकेत देता है, इसलिए वह कथन सही नहीं है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the function of the 'AutoFit' feature in MS PowerPoint?",
+   "hi": "एमएस पॉवरपॉइंट में 'AutoFit' फंक्शन का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "Automatically adjusts the size of the text to fit the text box",
+    "Automatically adds bullet points to text",
+    "Changes the text colour based on the slide background",
+    "Aligns text to the centre of the text box"
+   ],
+   "hi": [
+    "टेक्स्ट के आकार को टेक्स्ट बॉक्स में फिट करने के लिए स्वत: समायोजित करता है",
+    "टेक्स्ट में बुलेट पॉइंट को स्वत: जोड़ता है",
+    "स्लाइड बैकग्राउंड के आधार पर टेक्स्ट का रंग बदलता है",
+    "टेक्स्ट को टेक्स्ट बॉक्स के केंद्र में संरेखित करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS PowerPoint",
+   "keyConcept": "MS PowerPoint",
+   "en": "AutoFit automatically adjusts text size to fit the text box.",
+   "hi": "AutoFit टेक्स्ट का आकार बॉक्स के अनुसार स्वतः समायोजित करता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the given map, the location of the Simlipal National Park is shown at:",
+   "hi": "दिए गए मानचित्र में, सिमलीपाल राष्ट्रीय उद्यान का स्थान किससे दर्शाया गया है?"
+  },
+  "options": {
+   "en": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ],
+   "hi": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Geography",
+   "keyConcept": "Geography",
+   "en": "Simlipal National Park (Odisha) is marked at C on the map.",
+   "hi": "सिमलीपाल राष्ट्रीय उद्यान (ओडिशा) मानचित्र में C पर दर्शाया गया है।"
+  },
+  "image": "/images/tech1-2024/map-simlipal.svg",
+  "image_hi": "/images/tech1-2024/map-simlipal.svg"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "AC Circuits | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an AC circuit, if the power factor is 1, it means that ______.",
+   "hi": "एसी (AC) परिपथ में, यदि शक्ति गुणक 1 है, तो इसका अर्थ है कि ______।"
+  },
+  "options": {
+   "en": [
+    "all power is reactive power",
+    "the circuit is purely resistive",
+    "the circuit is purely inductive",
+    "the circuit is purely capacitive"
+   ],
+   "hi": [
+    "समस्त शक्ति प्रतिघाती शक्ति है",
+    "परिपथ पूरी तरह से प्रतिरोधक है",
+    "परिपथ पूरी तरह से प्रेरणिक है",
+    "परिपथ पूरी तरह से कैपेसिटिव (capacitive) है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "AC Circuits",
+   "keyConcept": "AC Circuits",
+   "en": "Power factor 1 means voltage and current are in phase: purely resistive circuit.",
+   "hi": "शक्ति गुणक 1 का अर्थ है परिपथ शुद्ध प्रतिरोधक है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electric Motor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In an electric motor, what is the purpose of the commutator?",
+   "hi": "विद्युत मोटर में दिक्परिवर्तक (commutator) का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase the motor speed",
+    "To reverse the direction of current in the armature",
+    "To decrease the motor speed",
+    "To supply current to the armature"
+   ],
+   "hi": [
+    "मोटर की गति बढ़ाना",
+    "आर्मेचर में धारा की दिशा को उलटना",
+    "मोटर की गति को कम करना",
+    "आर्मेचर को धारा की आपूर्ति करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electric Motor",
+   "keyConcept": "Electric Motor",
+   "en": "Commutator reverses armature current direction every half rotation.",
+   "hi": "दिक्परिवर्तक आर्मेचर धारा की दिशा उलटता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? 18 A 6 B 11 C 8 D 6 = ?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 18 A 6 B 11 C 8 D 6 =?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "33",
+    "36",
+    "34"
+   ],
+   "hi": [
+    "35",
+    "33",
+    "36",
+    "34"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "18÷6×11+8−6 = 33+2 = 35.",
+   "hi": "18÷6×11+8−6 = 35 होता है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What was the unemployment rate (UR) in urban areas as of January – March 2024 for persons of age 15 years and above?",
+   "hi": "जनवरी-मार्च 2024 तक की स्थिति के अनुसार, शहरी क्षेत्रोंों में 15 वर्ष और उससे अधिक आयु के व्यक्ति यों के लिए बेरोजगारी दर (UR) कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "67.18%",
+    "6.7%",
+    "48.35%",
+    "53.25%"
+   ],
+   "hi": [
+    "67.18%",
+    "6.7%",
+    "48.35%",
+    "53.25%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Economy",
+   "en": "Urban unemployment rate (15+) in Jan–Mar 2024 was 6.7%.",
+   "hi": "जनवरी–मार्च 2024 में शहरी बेरोजगारी दर 6.7% थी।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Word | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which option in the Print dialog box allows you to specify the range of pages to print in Microsoft Word 2010?",
+   "hi": "माइक्रोसॉफ्ट वर्ड (Microsoft Word) 2010 में प्रिंट करने के लिए प्रिंट डायलॉग बॉक्स में कौन-सा विकल्प आपको पेज की रेंज को स्पेसिफ़ाई (specify) करने की सुविधा प्रदान करता है?"
+  },
+  "options": {
+   "en": [
+    "Printer",
+    "Pages",
+    "Orientation",
+    "Copies"
+   ],
+   "hi": [
+    "प्रिंटर (Printer)",
+    "पेज (Pages)",
+    "ओरिएंटेशन (Orientation)",
+    "कॉपी (Copies)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MS Word",
+   "keyConcept": "MS Word",
+   "en": "'Pages' option in Print dialog specifies page range.",
+   "hi": "Print dialog में 'Pages' विकल्प पेज रेंज तय करता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following terms will replace the question mark (?) in the given series to make it logically complete? PU16 QV18 RW22 SX28 ?",
+   "hi": "प्रतिस्थापित करेगा? PU16 QV18 RW22 SX28?"
+  },
+  "options": {
+   "en": [
+    "TZ36",
+    "TZ37",
+    "TY36",
+    "TY37"
+   ],
+   "hi": [
+    "TZ36",
+    "TZ37",
+    "TY36",
+    "TY37"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Letter Series",
+   "keyConcept": "Letter Series",
+   "en": "Letters increase by 1 and numbers by +2,+4,+6,+8, giving TY36.",
+   "hi": "अक्षर +1 और संख्या +2,+4,+6,+8 से TY36 मिलता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A car engine generates a force of 10000 N to move the car 1.2 km in 2 minutes. What is the power of the engine?",
+   "hi": "एक कार का इंजन 10000 N का बल उत्पन्न करता है जिससे कार 2 मिनट में 1.2 km चलती है। इंजन की शक्ति कितनी है?"
+  },
+  "options": {
+   "en": [
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
+   ],
+   "hi": [
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "P = F×d/t = 10000×1200/120 = 100 kW.",
+   "hi": "P = 10000×1200/120 = 100 kW है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "When the displacement of a spring is reduced to half its original value, and the spring constant remains unchanged, what happens to the spring's potential energy?",
+   "hi": "जब किसी स्प्रिंग का विस्थापन उसके मूल मान से आधा हो जाता है, तथा स्प्रिंग स्थिरांक अपरिवर्तित रहता है, तो स्प्रिंग की स्थितिज ऊर्जा पर क्या प्रभाव होता है?"
+  },
+  "options": {
+   "en": [
+    "It decreases to 1/2 of its original value",
+    "It decreases to 1/4 of its original value",
+    "It increases to 2 times its original value",
+    "It remains unchanged"
+   ],
+   "hi": [
+    "यह अपने मूल मान की 1/2 रह जाती है",
+    "यह अपने मूल मान की 1/4 रह जाती है",
+    "यह बढ़कर अपने मूल मान की 2 गुना हो जाती है",
+    "यह अपरिवर्तित रहती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Spring PE ∝ x²; halving x makes PE one-fourth.",
+   "hi": "स्प्रिंग स्थितिज ऊर्जा x² के अनुक्रमानुपाती है; x आधा होने पर ऊर्जा एक-चौथाई रहती है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Coordinate Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The points (-5, 1), (1, k) and (4, -2) are collinear if the value of k is",
+   "hi": "k का मान ______होने पर बिंदु (-5, 1), (1, k) और (4, -2) संरेख होंगे।"
+  },
+  "options": {
+   "en": [
+    "-1",
+    "2",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "-1",
+    "2",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coordinate Geometry",
+   "keyConcept": "Coordinate Geometry",
+   "en": "Slope equality gives k = −1 for collinear points.",
+   "hi": "संरेखता की शर्त से k = −1 मिलता है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If U = { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, and B = { 2, 4, 6, 8 }, then the number of elements in the set B′ is:",
+   "hi": "यदि U = { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, तथा B = { 2, 4, 6, 8 } हो, तो समुच्चय B′ में अवयवों की संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "9",
+    "8",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "9",
+    "8",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "B′ = {1,3,5,7,9} has 5 elements.",
+   "hi": "B′ = {1,3,5,7,9} में 5 अवयव हैं।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Probability | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A and B are two independent events. If P(A) = 0.4 and P(B) = 0.6, then the P(A or B) is equal to:",
+   "hi": "A और B, दो स्वतंत्र घटनाएं हैं। यदि P(A) = 0.4 है और P(B) = 0.6 है, तो P(A या B) _______ होगा।"
+  },
+  "options": {
+   "en": [
+    "0.66",
+    "0.78",
+    "0.68",
+    "0.76"
+   ],
+   "hi": [
+    "0.66",
+    "0.78",
+    "0.68",
+    "0.76"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Probability",
+   "keyConcept": "Probability",
+   "en": "P(A or B)=0.4+0.6−0.24=0.76.",
+   "hi": "P(A या B)=0.4+0.6−0.24=0.76 है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which menu option allows you to change the height and width of cells in MS-Excel?",
+   "hi": "कौन-सा मेनू ऑप्शन आपको MS-Excel में सेलों (cells) की ऊंचाई और चौड़ाई बदलने की सुविधा देता है?"
+  },
+  "options": {
+   "en": [
+    "Format",
+    "Review",
+    "Insert",
+    "Page Layout"
+   ],
+   "hi": [
+    "Format",
+    "Review",
+    "Insert",
+    "Page Layout"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Format menu changes row height and column width in Excel.",
+   "hi": "Excel में Format मेनू से सेल की ऊँचाई-चौड़ाई बदलती है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "If the heights of two cones are in the ratio 11 : 9 and their diameters are in the ratio 6 : 11, what is the ratio of their volumes?",
+   "hi": "यदि दो शंकुओं की ऊँचाई का अनुपात 11 : 9 है और उनके व्यास का अनुपात 6 : 11 है। उनके आयतन का अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "11 : 3",
+    "11 : 4",
+    "3 : 11",
+    "4 : 11"
+   ],
+   "hi": [
+    "11 : 3",
+    "11 : 4",
+    "3 : 11",
+    "4 : 11"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mensuration",
+   "keyConcept": "Mensuration",
+   "en": "Volume ratio = (6/11)²×(11/9) = 4:11.",
+   "hi": "आयतन अनुपात = (6/11)²×(11/9) = 4:11 है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A voltmeter has a uniform scale with 100 divisions; the full-scale reading is 300 V and 1/10 of a scale division can be estimated with a fair degree of certainty. Determine the resolution of the instrument in volt.",
+   "hi": "एक वोल्टमीटर में 100 प्रभागों (divisions) वाला एक समान पैमाना है; पूर्ण-पैमाने पर पाठ्यांंक 300 V है और पैमाने का 1/10 प्रभाग पर्याप्त निश्चितता के साथ प्राक्कलित किया जा सकता है। वोल्ट में उपकरण का रिज़ॉल्यूशन (resolution) निर्धारित करें।"
+  },
+  "options": {
+   "en": [
+    "0.1 V",
+    "0.5 V",
+    "0.2 V",
+    "0.3 V"
+   ],
+   "hi": [
+    "0.1 V",
+    "0.5 V",
+    "0.2 V",
+    "0.3 V"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Each division = 3 V; resolution = 3/10 = 0.3 V.",
+   "hi": "प्रत्येक प्रभाग 3 V है; resolution = 0.3 V है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Arithmetic Progression | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The first and last terms of an A.P. are 28 and 31. If the sum of its terms is 236, then the number of terms will be?",
+   "hi": "एक समांतर श्रेणी के प्रथम और अंतिम पद 28 और 31 हैं। यदि इसके पदों का योगफल 236 है, तो पदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "11",
+    "6",
+    "5"
+   ],
+   "hi": [
+    "8",
+    "11",
+    "6",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Arithmetic Progression",
+   "keyConcept": "Arithmetic Progression",
+   "en": "n/2 × (28+31) = 236 gives n = 8.",
+   "hi": "n/2 × (28+31) = 236 से n = 8 मिलता है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. (Left) 6 2 8 # 7 \\ 2 L % 9 3 3 \\ / + H 2 $ S P # H (Right) How many such symbols are there that are immediately preceded by a letter and immediately followed by a number?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंृंखला का संदर्भ लीजिए और नीचे दिए गए प्रश्न के उत्तर दीजिए। (बाएं) 6 2 8 # 7 \\ 2 L % 9 3 3 \\ / + H 2 $ S P # H (दाएं) यहाँ ऐसे कुल कितने प्रतीक हैं जिनके ठीक पहले एक अक्षर है और ठीक बाद एक संख्या है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Two",
+    "Four",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "दो",
+    "चार",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Series",
+   "keyConcept": "Series",
+   "en": "Only one symbol is preceded by a letter and followed by a number.",
+   "hi": "केवल एक प्रतीक के पहले अक्षर और बाद में संख्या है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Six people P, Q, R, S, T and U live on six different floors of the same building. The bottom-most floor of the building is numbered as 1; the floor above it is numbered as 2 and so on. The topmost floor is numbered as 6. P lives on an even-numbered floor but not on floor number 4. Only two people live between S and P. R lives immediately below T. U lives on an even-numbered floor. Q does not live on the bottom-most floor. How many people live between Q and S?",
+   "hi": "छ: व्यक्ति P, Q, R, S, T और U एक ही इमारत की छ: अलग-अलग मंजिलों पर रहते हैं। इमारत की सबसे निचली मंजिल की संख्या 1 है; इसके ऊपर की मंजिल को 2 के रूप में और इसी तरह आगे भी संख्यांंकित किया गया है। सबसे ऊपरी मंजिल की संख्या 6 है। P एक सम संख्या वाली मंजिल पर रहता है, लेकिन मंजिल संख्या 4 पर नहीं। S और P के बीच केवल दो व्यक्ति रहते हैं। R, T के ठीक नीचे रहता है। U एक सम संख्या वाली मंजिल पर रहता है। Q सबसे निचली मंजिल पर नहीं रहता है। Q और S के बीच कितने व्यक्ति रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Seating Arrangement",
+   "keyConcept": "Seating Arrangement",
+   "en": "Solving floor conditions, one person lives between the given pair.",
+   "hi": "मंजिल शर्तों को हल करने पर बीच में एक व्यक्ति रहता है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "How can a user define cell address in an MS Excel sheet?",
+   "hi": "एमएस एक्सेल (MS Excel) शीट में कोई यूजर, सेल एड्रेस को कैसे परिभाषित कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "Column letter plus row number",
+    "Column letter plus row letter",
+    "Column number plus row letter",
+    "Column number plus row number"
+   ],
+   "hi": [
+    "कॉलम (column) लेटर प्लस रो (row) नंबर",
+    "कॉलम (column) लेटर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) नंबर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Cell address = column letter + row number, e.g. B5.",
+   "hi": "सेल एड्रेस = कॉलम अक्षर + रो नंबर होता है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a school there are 26 teachers who teach mathematics or physics. Of these, 14 teach mathematics and 6 teach both physics and mathematics. How many teach only physics?",
+   "hi": "एक स्कूल में 26 शिक्षक हैं जो गणित या भौतिकी पढ़ाते हैं। इनमें से 14 शिक्षक गणित पढ़ाते हैं और 6 शिक्षक भौतिकी और गणित दोनों पढ़ाते हैं। कितने शिक्षक केवल भौतिकी पढ़ाते हैं?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "12",
+    "10",
+    "14"
+   ],
+   "hi": [
+    "8",
+    "12",
+    "10",
+    "14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Only physics = 26 − 14 = 12 teachers.",
+   "hi": "केवल भौतिकी पढ़ाने वाले = 26 − 14 = 12 शिक्षक हैं।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work and Energy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In the case of a conservative force, the potential energy _______.",
+   "hi": "संरक्षी बल की स्थिति में, स्थितिज ऊर्जा _______."
+  },
+  "options": {
+   "en": [
+    "can be defined for any configuration of the system",
+    "depends on the work done by friction",
+    "is zero",
+    "is path dependent"
+   ],
+   "hi": [
+    "सिस्टम के किसी भी विन्यास के लिए परिभाषित की जा सकती है",
+    "घर्षण द्वारा किए गए कार्य पर निर्भर करती है",
+    "शून्य होती है",
+    "पथ पर निर्भर होती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Work and Energy",
+   "keyConcept": "Work and Energy",
+   "en": "Potential energy for a conservative force is defined for any configuration and is path independent.",
+   "hi": "संरक्षी बल के लिए स्थितिज ऊर्जा किसी भी विन्यास हेतु परिभाषित होती है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A metal rod of length 1.5 m moves with a velocity of 10 m/s through a uniform magnetic field of 2 T. What is the magnitude of the induced EMF if the rod moves at an angle of 60° to the magnetic field?",
+   "hi": "1.5 m लंबाई की एक धातु की छड़ 2 T के एकसमान चुंबकीय क्षेत्र में 10 m/s के वेग से गतिमान है। यदि छड़, चुंबकीय क्षेत्र से 60° के कोण पर गतिमान हो, तो प्रेरित ईएमएफ (EMF) का परिमाण कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "30 volts",
+    "36 volts",
+    "18 volts",
+    "26 volts"
+   ],
+   "hi": [
+    "30 वोल्ट",
+    "36 वोल्ट",
+    "18 वोल्ट",
+    "26 वोल्ट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "EMF = Blv sin60° = 2×1.5×10×0.866 ≈ 26 V.",
+   "hi": "EMF = Blv sin60° ≈ 26 V है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History and Culture | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is an ancient Jain text written by Acharya Umaswami that explains the Jain philosophy in the most systematic form acceptable to all sects of Jainism?",
+   "hi": "निम्नलिखित में से कौन-सा ग्रंंथ आचार्य उमास्वामी द्वारा रचित एक प्राचीन जैन ग्रंंथ है जो जैन धर्म के सभी संप्रदायों को स्वीकार्य सबसे व्यवस्थित रूप में जैन दर्शन की व्याख्या करता है?"
+  },
+  "options": {
+   "en": [
+    "Svayambhu Stotra",
+    "Atthapahuda",
+    "Tattvarthasutra",
+    "Pravacanasara"
+   ],
+   "hi": [
+    "स्वयंभू स्तोत्र (Svayambhu Stotra)",
+    "अष्टपाहुड (Atthapahuda)",
+    "तत्त्वार्थसूत्र (Tattvarthasutra)",
+    "प्रवचनसार (Pravacanasara)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "History and Culture",
+   "keyConcept": "History and Culture",
+   "en": "Tattvarthasutra by Acharya Umaswami is the systematic Jain text.",
+   "hi": "आचार्य उमास्वामी का तत्त्वार्थसूत्र जैन दर्शन का व्यवस्थित ग्रंथ है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following household appliances uses the principle of electromagnetic induction?",
+   "hi": "निम्नलिखित में से किस घरेलू उपकरण में विद्युत चुंबकीय प्रेरण के सिद्धांत का उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Toaster",
+    "Refrigerator",
+    "Electric Fan",
+    "Electric Iron"
+   ],
+   "hi": [
+    "टोस्टर",
+    "रेफ्रि जरेटर",
+    "इलेक्ट्रिक पंखा",
+    "इलेक्ट्रिक आयरन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Electric fan motor works on electromagnetic induction principle.",
+   "hi": "इलेक्ट्रिक पंखा विद्युतचुंबकीय प्रेरण सिद्धांत पर कार्य करता है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Electromagnetism | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following will NOT produce an induced current in a coil?",
+   "hi": "निम्नलिखित में से कौन-सा, कुंडली में प्रेरित धारा उत्पन्न नहीं करेगा?"
+  },
+  "options": {
+   "en": [
+    "Moving the coil towards a stationary magnet",
+    "Rotating the coil within a magnetic field",
+    "Increasing the number of turns in the coil while changing the magnetic flux",
+    "Moving the coil parallel to the magnetic field lines"
+   ],
+   "hi": [
+    "कुंडली को स्थैतिक चुंबक की ओर ले जाना",
+    "कुंडली को चुंबकीय क्षेत्र में घुमाना",
+    "चुंबकीय अभिवाह में परिवर्तन के साथ कुंडली में फेरों की संख्या बढ़ाना",
+    "कुंडली को चुंबकीय क्षेत्र रेखाओं के समानांतर गतिमान करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electromagnetism",
+   "keyConcept": "Electromagnetism",
+   "en": "Moving parallel to field lines causes no flux change, so no induced current.",
+   "hi": "क्षेत्र रेखाओं के समानांतर गति से अभिवाह नहीं बदलता, इसलिए प्रेरित धारा नहीं बनती।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Transistor | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following correctly describes the most useful biasing conditions of the emitter-base and base-collector junctions (common base configuration) for a Bipolar Junction Transistor (BJT) among its different modes of operation?",
+   "hi": "निम्नलिखित में से कौन-सा, किसी द्विध्रुवी जंक्शन ट्रांंजिस्टर (Bipolar Junction Transistor - BJT) के लिए इसके विभिन्न प्रचालन विधाओं में एमिटर-बेस (emitter-base) और बेस-कलेक्टर जंक्शनों (उभयनिष्ठ आधार विन्यास) की सबसे उपयोगी बायसिंग स्थितियों का सही वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "Active Mode: Emitter-base junction is reverse-biased, and base-collector junction is forward-biased.",
+    "Active Mode: Emitter-base junction is forward-biased, and base-collector junction is reverse-biased.",
+    "Cut-off Mode: Both emitter-base and base-collector junctions are forward-biased.",
+    "Saturation Mode: Both emitter-base and base-collector junctions are reverse-biased."
+   ],
+   "hi": [
+    "अंतक विधा: एमिटर-बेस और बेस-कलेक्टर जंक्शन दोनों अग्र-बायसित होते हैं।",
+    "सक्रि य विधा: एमिटर-बेस जंक्शन, अग्र-बायसित होता है, और बेस-कलेक्टर जंक्शन, पश्च-बायसित होता है।",
+    "सक्रि य विधा: एमिटर-बेस जंक्शन, पश्च-बायसित होता है, और बेस-कलेक्टर जंक्शन, अग्र-बायसित होता है।",
+    "संतृप्ति विधा: एमिटर-बेस और बेस-कलेक्टर जंक्शन दोनों पश्च-बायसित होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transistor",
+   "keyConcept": "Transistor",
+   "en": "Active mode: emitter-base forward biased, base-collector reverse biased.",
+   "hi": "Active mode में emitter-base अग्र-बायसित और base-collector पश्च-बायसित होता है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Choose the correct statement related to government expenditure.",
+   "hi": "सरकारी व्यय से संबंधित सही कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Revenue expenditure directly contributes to GDP growth.",
+    "Revenue expenditure impacts assets liability of the government.",
+    "Revenue expenditure does not impact assets liability of the government.",
+    "Capital expenditure directly contributes to GDP growth."
+   ],
+   "hi": [
+    "राजस्व व्यय प्रत्यक्ष रूप से GDP की वृद्धि में योगदान देता है।",
+    "राजस्व व्यय सरकार की आस्ति देयता को प्रभावित करता है।",
+    "राजस्व व्यय सरकार की आस्ति देयता को प्रभावित नहीं करता है।",
+    "पूंजीगत व्यय प्रत्यक्ष रूप से GDP की वृद्धि में योगदान देता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Economy",
+   "en": "Capital expenditure creates assets and directly contributes to GDP growth.",
+   "hi": "पूंजीगत व्यय परिसंपत्ति बनाकर GDP वृद्धि में योगदान देता है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements is true about the accuracy of an analog to digital (A/D) converter?",
+   "hi": "एनालॉग से डिजिटल (A/D) कनवर्टर की यथार्थता के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "A dual-slope integrating-type A/D converter has the same accuracy as a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a very small accuracy than a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a higher accuracy than a single-slope integrating-type A/D converter.",
+    "A dual-slope integrating-type A/D converter has a small accuracy than a single-slope integrating-type A/D converter."
+   ],
+   "hi": [
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर के समान होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में बहुत कम होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में अधिक होती है।",
+    "एक डुअल स्लोप (dual-slope) वाले एकीकृत-प्रकार (integrating-type) के A/D कनवर्टर की यथार्थता सिंगल स्लोप वाले एकीकृत-प्रकार के A/D कनवर्टर की तुलना में कम होती है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Dual-slope integrating ADC has higher accuracy than single-slope type.",
+   "hi": "Dual-slope ADC की यथार्थता single-slope से अधिक होती है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "△ABC is such that AB = 5 cm, BC = 4 cm and CA = 4.5 cm. △XYZ is similar to △ABC. If YZ = 8 cm, then find the perimeter of △XYZ.",
+   "hi": "△ABC इस प्रकार है कि AB = 5 cm, BC = 4 cm और CA = 4.5 cm है। △XYZ, △ABC के समरूप है। यदि YZ = 8 cm है, तो △XYZ का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28 cm",
+    "27 cm",
+    "26 cm",
+    "25 cm"
+   ],
+   "hi": [
+    "28 cm",
+    "27 cm",
+    "26 cm",
+    "25 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Geometry",
+   "keyConcept": "Geometry",
+   "en": "Scale factor = 8/4 = 2; perimeter = 2×(5+4+4.5) = 27 cm.",
+   "hi": "पैमाना गुणक 2 है; परिमाप = 2×13.5 = 27 cm है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Measurement Instruments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "The voltage range of resistance-voltage divider is limited to a few:",
+   "hi": "प्रतिरोधक-वोल्टता विभाजक की वोल्टता सीमा कुछ ________तक सीमित होती है।"
+  },
+  "options": {
+   "en": [
+    "Micro volts",
+    "Milli Volts",
+    "Volts",
+    "Kilo Volts"
+   ],
+   "hi": [
+    "माइक्रो वोल्ट (Micro volts)",
+    "मिली वोल्ट (Milli Volts)",
+    "वोल्ट (Volts)",
+    "किलो वोल्ट (Kilo Volts)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Measurement Instruments",
+   "keyConcept": "Measurement Instruments",
+   "en": "Resistance voltage divider range is limited to a few kilo volts.",
+   "hi": "प्रतिरोधक वोल्टता विभाजक की सीमा कुछ किलो वोल्ट तक होती है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "MS Excel | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Match the options from Group A with Group B regarding Auto Fill Options in MS-Excel sheets. Group A Group B 1. Copy Cells. I. Copy only the cell formatting 2. Fill Formatting Only II. Copy the entire contents of the cell, including the formulas and the formatting 3. Fill Without Formatting III. Copy the contents of the cell, including the formulas but not the formatting",
+   "hi": "एमएस-एक्सेल शीट (MS-Excel sheets) में ऑटो फिल (Auto Fill) विकल्प के संबंध में समूह A के विकल्पोंों को समूह B के साथ सुमेलित कीजिए। समूह A समूह B 1. कॉपी सेल्स (Copy Cells) I. केवल सेल फॉर्मेटिंग कॉपी करता है 2. फिल फॉर्मेटिंग ओनली (Fill Formatting Only) II. फॉर्मूला और फॉर्मेटिंग सहित सेल के संपूर्ण कंटेंट की कॉपी करता है 3. फिल विदाउट फॉर्मेटिंग (Fill Without Formatting) III. सेल के कंटेंट की कॉपी करता है, जिसमें फॉर्मूला शामिल होते हैं, लेकिन फॉर्मेटिंग नहीं"
+  },
+  "options": {
+   "en": [
+    "1-II, 2-III, 3-I",
+    "1-III, 2-I, 3-II",
+    "1-II, 2-I, 3-III",
+    "1-I, 2-II, 3-III"
+   ],
+   "hi": [
+    "1-II, 2-III, 3-I",
+    "1-III, 2-I, 3-II",
+    "1-II, 2-I, 3-III",
+    "1-I, 2-II, 3-III"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "MS Excel",
+   "keyConcept": "MS Excel",
+   "en": "Copy Cells–II, Fill Formatting Only–I, Fill Without Formatting–III.",
+   "hi": "सही मिलान 1-II, 2-I, 3-III है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "CRT | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. For a given accelerating voltage Ea and for particular dimensions of CRT, the deflection of the electron beam is _____ to the deflecting voltage.",
+   "hi": "रिक्त स्थान को भरने के लिए सबसे उपयुक्त विकल्प का चयन करें। निर्दिष्ट त्वरित वोल्टता Ea और CRT के विशेष आयामों के लिए, इलेक्ट्रॉन पुंज का विक्षेपण, विक्षेपण वोल्टता _____ होता है।"
+  },
+  "options": {
+   "en": [
+    "independent",
+    "directly proportional",
+    "inversely proportional",
+    "square proportional"
+   ],
+   "hi": [
+    "स्वतंत्र (independent)",
+    "के अनुक्रमानुपाती (directly proportional)",
+    "के व्युत्क्रमानुपाती (inversely proportional)",
+    "के वर्गानुपाती (square proportional)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CRT",
+   "keyConcept": "CRT",
+   "en": "Deflection is directly proportional to deflecting voltage.",
+   "hi": "विक्षेपण, विक्षेपण वोल्टता के अनुक्रमानुपाती होता है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Arguments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: The Government of State A is planning to shut down all markets by 7 pm. Arguments: I. Incidents of shoplifting and attempted robberies have increased especially during night time. II. Many people get time to shop only after office hours.",
+   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन-सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: राज्य A की सरकार 7 pm तक सभी बाजारों को बंद करने की योजना बना रही है। तर्क: I. उठाईगिरी और चोरी (shoplifting and attempted) के प्रयास की घटनाओं में विशेष रूप से रात के समय, में वृद्धि हुई है। II. कई लोगों को कार्य समय (office hours) के बाद ही शॉपिंग करने का समय मिल पाता है।"
+  },
+  "options": {
+   "en": [
+    "Both I and II strengthen the statement.",
+    "I weakens while II strengthens the statement.",
+    "Both I and II weaken the statement.",
+    "II weakens while I strengthens the statement."
+   ],
+   "hi": [
+    "तर्क I और II दोनों कथन को मजबूत करते हैं।",
+    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।",
+    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
+    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Statement and Arguments",
+   "keyConcept": "Statement and Arguments",
+   "en": "Argument I strengthens and argument II weakens the statement.",
+   "hi": "तर्क I कथन को मजबूत और तर्क II कमजोर करता है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "Basics of Computers",
+  "subject": "Basics of Computers",
+  "topic": "Operating System | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "What is the purpose of the 'Sleep' option in the Windows OS?",
+   "hi": "विंडोज ऑपरेटिंग सिस्टम में 'Sleep' विकल्प का क्या कार्य है?"
+  },
+  "options": {
+   "en": [
+    "To shut down the system",
+    "To restart the system",
+    "To save all open documents and programs while reducing power consumption",
+    "To delete temporary files"
+   ],
+   "hi": [
+    "सिस्टम को बंद करना",
+    "सिस्टम को रिस्टार्ट करना",
+    "बिजली की खपत कम करते हुए सभी खुले डॉक्यूमेंट और प्रोग्रामों को सेव करना",
+    "अस्थायी फाइलों को डिलीट करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Operating System",
+   "keyConcept": "Operating System",
+   "en": "Sleep saves session in RAM while reducing power consumption.",
+   "hi": "Sleep सत्र को RAM में रखकर बिजली खपत कम करता है।"
+  }
+ }
+]

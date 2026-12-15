@@ -28,6 +28,7 @@ export const TEST_CYCLE_META = {
   'groupd-2024': { cen: 'CEN 08/2024', heldIn: 'Nov 2025–Feb 2026' },
   'groupd-2025': { cen: 'CEN 09/2025', heldIn: 'Aug 2026' },
   'tech3-2024': { cen: 'CEN 02/2024', heldIn: 'Dec 2024' },
+  'tech1-2024': { cen: 'CEN 02/2024', heldIn: 'Dec 2024' },
 };
 
 export function getTestCycleMeta(test) {

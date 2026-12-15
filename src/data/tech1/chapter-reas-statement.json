@@ -1,0 +1,682 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Conclusions | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Read the given statement and conclusions carefully and decide which of the given conclusions follow(s) from the statement. Statement: Book-reading is a very healthy habit because it keeps our learning process alive even after our college or school education. Conclusions: I. Nowadays, e-books are gaining far more popularity than hardcovers. II. Students gain a lot of knowledge and improve language by keeping the habit of book-reading alive.",
+   "hi": "दिए गए कथन और निष्कर्षों को ध्यानपूर्वक पढ़िए और तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/ से निष्कर्ष, कथन का अनुसरण करता/करते है/हैं। कथन: पुस्तक पढ़ना एक बहुत ही अच्छी आदत है क्योंोंकि यह हमारे कॉलेज या स्कूली शिक्षा के बाद भी हमारी सीखने की प्रक्रि या को जीवित रखती है। निष्कर्ष: I. आजकल, हार्डकवर (hardcovers) पुस्तकों की तुलना में ई-पुस्तकें कहीं अधिक लोकप्रियता प्राप्त कर रही हैं। II. पुस्तक पढ़ने की आदत को जीवित रखकर विद्यार्थी बहुत ज्ञान प्राप्त करते हैं और भाषा में सुधार करते हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows",
+    "Neither conclusion I nor II follows",
+    "Only conclusion II follows",
+    "Both the conclusions follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है",
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "दोनों निष्कर्ष अनुसरण करते हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Statement and Conclusions",
+   "keyConcept": "Statement and Conclusions",
+   "en": "Only conclusion II follows from the statement.",
+   "hi": "केवल निष्कर्ष II कथन का अनुसरण करता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Data Sufficiency | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Question: A, B, C, D and E are sitting around a circular table facing the centre. Who sits to the immediate right of A? Statement (I): Only one person sits between D and C. E sits to the immediate right of D. Statement (II): B sits to the immediate left of D. Only one person sits between B and E. Only one person sits between E and C.",
+   "hi": "इस प्रश्न में एक प्रश्न के बाद दो कथन क्रमांक (I) और (II) दिए गए हैं। आपको यह निर्धारित करना है कि कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़ें और उचित उत्तर का निर्धारण करें। प्रश्न: A, B, C, D और E एक गोलाकार मेज के परित: केंद्र की ओर अभिमुख होकर बैठे हैं। A के ठीक दाएँ कौन बैठा है? कथन (I): D और C के बीच केवल एक व्यक्ति बैठा है। E, D के ठीक दाएँ पड़ोस में बैठा है। कथन (II): B, D के ठीक बाएँ में बैठा है। B और E के बीच केवल एक व्यक्ति बैठा है। E और C के बीच केवल एक व्यक्ति बैठा है।"
+  },
+  "options": {
+   "en": [
+    "Data in statements I and II together are sufficient to answer the question.",
+    "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+    "Data in statements I and II together are NOT sufficient to answer the question.",
+    "Data in Statement II alone is sufficient to answer the question while data in statement I is not."
+   ],
+   "hi": [
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Data Sufficiency",
+   "keyConcept": "Data Sufficiency",
+   "en": "Statement II alone is sufficient to answer the seating question.",
+   "hi": "केवल कथन II प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Odd One Out | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा अक्षर-समूह उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, व्यंंजनों/स्वरों की संख्या या अक्षर-समूह में उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "EIRV",
+    "XBIO",
+    "KOVB",
+    "AELR"
+   ],
+   "hi": [
+    "EIRV",
+    "XBIO",
+    "KOVB",
+    "AELR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "EIRV, KOVB and AELR follow +4 letter steps; XBIO does not.",
+   "hi": "EIRV, KOVB, AELR में +4 का क्रम है; XBIO अलग है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 86,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Sets | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a school there are 26 teachers who teach mathematics or physics. Of these, 14 teach mathematics and 6 teach both physics and mathematics. How many teach only physics?",
+   "hi": "एक स्कूल में 26 शिक्षक हैं जो गणित या भौतिकी पढ़ाते हैं। इनमें से 14 शिक्षक गणित पढ़ाते हैं और 6 शिक्षक भौतिकी और गणित दोनों पढ़ाते हैं। कितने शिक्षक केवल भौतिकी पढ़ाते हैं?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "12",
+    "10",
+    "14"
+   ],
+   "hi": [
+    "8",
+    "12",
+    "10",
+    "14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Only physics = 26 − 14 = 12 teachers.",
+   "hi": "केवल भौतिकी पढ़ाने वाले = 26 − 14 = 12 शिक्षक हैं।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 99,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Arguments | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: The Government of State A is planning to shut down all markets by 7 pm. Arguments: I. Incidents of shoplifting and attempted robberies have increased especially during night time. II. Many people get time to shop only after office hours.",
+   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन-सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: राज्य A की सरकार 7 pm तक सभी बाजारों को बंद करने की योजना बना रही है। तर्क: I. उठाईगिरी और चोरी (shoplifting and attempted) के प्रयास की घटनाओं में विशेष रूप से रात के समय, में वृद्धि हुई है। II. कई लोगों को कार्य समय (office hours) के बाद ही शॉपिंग करने का समय मिल पाता है।"
+  },
+  "options": {
+   "en": [
+    "Both I and II strengthen the statement.",
+    "I weakens while II strengthens the statement.",
+    "Both I and II weaken the statement.",
+    "II weakens while I strengthens the statement."
+   ],
+   "hi": [
+    "तर्क I और II दोनों कथन को मजबूत करते हैं।",
+    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।",
+    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
+    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Statement and Arguments",
+   "keyConcept": "Statement and Arguments",
+   "en": "Argument I strengthens and argument II weakens the statement.",
+   "hi": "तर्क I कथन को मजबूत और तर्क II कमजोर करता है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 20,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All parks are grounds. Some grounds are museums. No museum is a theatre. Conclusions: (I) All museums are parks. (II) No ground is a theatre.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको मानना है कि कथनों में दी गई जानकारी सत्य है, चाहे वह सामान्यतः ज्ञात तथ्योंों से अलग प्रतीत होती हो और निश्चय करना है कि दिए गए निष्कर्षों में से कौन-सा/कौन-से निष्कर्ष तार्किक रूप से कथनों का अनुसरण करता है/करते हैं। कथन: सभी पार्क, मैदान हैं। कुछ मैदान, संग्रहालय हैं। कोई संग्रहालय, थिएटर नहीं है। निष्कर्ष: (I) सभी संग्रहालय, पार्क हैं। (II) कोई मैदान, थिएटर नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows.",
+    "Neither conclusion I nor II follows.",
+    "Only conclusion II follows.",
+    "Both conclusions I and II follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष I अनुसरण करता है।",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
+    "केवल निष्कर्ष II अनुसरण करता है।",
+    "निष्कर्ष I और II दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Neither conclusion I nor II logically follows.",
+   "hi": "न तो निष्कर्ष I और न ही II अनुसरण करता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 25,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Data Sufficiency | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Question: Five people V, W, X, Y and Z are sitting in a straight row, facing north. Who sits to the immediate left of Z? Statement (I): Both V and X are immediate neighbours of Y. V sits at one of the extreme ends of the row. Statement (II): Z sits to the immediate left of W. W sits at one of the extreme ends of the row.",
+   "hi": "इस प्रश्न में एक प्रश्न के बाद दो कथन क्रमांक (I) और (II) दिए गए हैं। आपको यह निर्धारित करना है कि कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़ें और उचित उत्तर का निर्धारण करें। प्रश्न: पाँच व्यक्ति V, W, X, Y और Z एक सीधी पंक्ति में उत्तर की ओर अभिमुख होकर बैठे हैं। Z के ठीक बाएँ कौन बैठा है? कथन (I): V और X दोनों Y के निकट पड़ोसी हैं। V पंक्ति के किसी एक छोर पर अंत में बैठा है। कथन (II): Z, W के ठीक बाएँ पड़ोस में बैठा है। W पंक्ति के किसी एक छोर पर अंत में बैठा है।"
+  },
+  "options": {
+   "en": [
+    "Data in either statement I alone or statement II alone are sufficient to answer the question.",
+    "Data in statement II alone is sufficient to answer the question while data in statement I is not.",
+    "Data in statements I and II together are sufficient to answer the question.",
+    "Data in statement I alone is sufficient to answer the question while data in statement II is not."
+   ],
+   "hi": [
+    "या तो कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है या कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Data Sufficiency",
+   "keyConcept": "Data Sufficiency",
+   "en": "Both statements together are sufficient to answer.",
+   "hi": "दोनों कथन एक साथ उत्तर के लिए पर्याप्त हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 34,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Arguments | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: The Government of country B has urged its citizens to invest in rain water harvesting and avail subsidies in doing so. Arguments: I. Ground water resources have been continuously depleting in country B. II. Country B experiences heavy rainfall during the monsoon season leading to flooding in many low-lying areas.",
+   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: देश B की सरकार ने अपने नागरिकों से वर्षा-जल के संचयन में निवेश करने और ऐसा करके सब्सि डी का लाभ उठाने का आग्रह किया है। तर्क: I. देश B में भूजल-संसाधन लगातार कम हो रहे हैं। II. देश B मानसून के मौसम के दौरान भारी वर्षा हुआ करती है जिससे कई निचले इलाकों में बाढ़ आ जाती है।"
+  },
+  "options": {
+   "en": [
+    "Both I and II weaken the statement.",
+    "Both I and II strengthen the statement.",
+    "II weakens while I strengthens the statement.",
+    "I weakens while II strengthens the statement."
+   ],
+   "hi": [
+    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
+    "तर्क I और II दोनों कथन को मजबूत करते हैं।",
+    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।",
+    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Statement and Arguments",
+   "keyConcept": "Statement and Arguments",
+   "en": "Both arguments strengthen the rainwater harvesting statement.",
+   "hi": "दोनों तर्क कथन को मजबूत करते हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Sets | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "In a survey of 350 students in a college, 150 students were found to be taking tea and 225 taking coffee, 100 were taking both tea and coffee. Find how many students were taking neither tea nor coffee?",
+   "hi": "एक कॉलेज में 350 विद्यार्थियों के सर्वेक्षण में पाया गया कि 150 विद्यार्थी चाय और 225 कॉफी लेते थे, 100 विद्यार्थी चाय और कॉफी दोनों लेते थे। कितने विद्यार्थी न तो चाय लेते थे और न ही कॉफी लेते थे?"
+  },
+  "options": {
+   "en": [
+    "85",
+    "65",
+    "75",
+    "55"
+   ],
+   "hi": [
+    "85",
+    "65",
+    "75",
+    "55"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Neither = 350−(150+225−100)=75 students.",
+   "hi": "न चाय न कॉफी = 350−275 = 75 विद्यार्थी हैं।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Conclusions | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Read the given statement and conclusions carefully and decide which of the given conclusions follow(s) from the statement. Statement: A father said to his children, 'Today is a bright sunny day, so let us have breakfast at the beach and then go to the museum you all were very eager to see.' Conclusions: (i) All family picnics should be planned only on bright sunny days. (ii) Science museums are very educative as well as entertaining for children.",
+   "hi": "दिए गए कथन और निष्कर्षों को ध्यानपूर्वक पढ़िए और तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथन का अनुसरण करता/करते है/हैं। कथन: एक पिता ने अपने बच्चोंों से कहा कि, 'आज तेज धूप वाला दिन है, तो चलो समुद्र तट पर नाश्ता करते हैं और फिर उस संग्रहालय में जाते हैं जिसे देखने के लिए तुम सब बहुत उत्सुक थे'। निष्कर्ष: (i) सभी पारिवारिक पिकनिक की योजना केवल तेज धूप वाले दिनों में ही बनानी चाहिए। (ii) विज्ञान संग्रहालय बच्चोंों के लिए बहुत शिक्षाप्रद होने के साथ-साथ मनोरंजक भी हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (i) nor (ii) follows",
+    "Only conclusion (ii) follows",
+    "Only conclusion (i) follows",
+    "Both conclusions follow"
+   ],
+   "hi": [
+    "न तो निष्कर्ष (i) और न ही (ii) अनुसरण करता है",
+    "केवल निष्कर्ष (i) अनुसरण करता है",
+    "केवल निष्कर्ष (ii) अनुसरण करता है",
+    "दोनों निष्कर्ष अनुसरण करते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Statement and Conclusions",
+   "keyConcept": "Statement and Conclusions",
+   "en": "Neither conclusion (i) nor (ii) follows from the statement.",
+   "hi": "न तो निष्कर्ष (i) और न ही (ii) अनुसरण करता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 78,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Odd One Out | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster pair.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मोंों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा अक्षर-समूह युग्म उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, व्यंंजनों/स्वरों की संख्या या अक्षर-समूह युग्म में उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "OH-MT",
+    "SL-RX",
+    "RK-QW",
+    "LE-KQ"
+   ],
+   "hi": [
+    "OH-MT",
+    "SL-RX",
+    "RK-QW",
+    "LE-KQ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "OH-MT does not follow the letter-shift pattern of the other pairs.",
+   "hi": "OH-MT अन्य युग्मों के अक्षर पैटर्न का पालन नहीं करता।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 14,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Arguments | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: For the fifth consecutive day, the government announced an increase in the price of petrol by ₹2. Arguments: I. The international market has reduced fuel production. II.Taxes on petrol imports have increased.",
+   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: सरकार ने लगातार पाँचवें दिन भी पेट्रोल के दाम में ₹2 की बढ़ोतरी का ऐलान किया। तर्क: I. अंतर्राष्ट्रीय बाजार ने ईंधन-उत्पादन घटा दिया है। II. पेट्रोल के आयात पर कर बढ़ गया है।"
+  },
+  "options": {
+   "en": [
+    "II weakens while I strengthens the statement.",
+    "Both I and II weaken the statement.",
+    "I weakens while II strengthens the statement.",
+    "Both I and II strengthen the statement."
+   ],
+   "hi": [
+    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।",
+    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
+    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।",
+    "तर्क I और II दोनों कथन को मजबूत करते हैं।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Statement and Arguments",
+   "keyConcept": "Statement and Arguments",
+   "en": "Both arguments strengthen the petrol price increase statement.",
+   "hi": "दोनों तर्क कथन को मजबूत करते हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: All roofs are sheds. No shed is a window. No shed is an door. Conclusions: (I) No roof is a window. (II) Some doors are windows.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही यह सामान्यतः ज्ञात तथ्योंों से भिन्न प्रतीत होती हो, तय कीजिए कि कौन सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी छत, शेड हैं। कोई भी शेड, खिड़की नहीं है। कोई भी शेड, दरवाजा नहीं है।. निष्कर्ष: (I) कोई भी छत, खिड़की नहीं है। (II) कुछ दरवाजे, खिड़कियॉं हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusion (I) follows.",
+   "hi": "केवल निष्कर्ष (I) अनुसरण करता है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Sets | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In a class of 37 students, 25 like to play cricket and 16 like to play football. Also, each student likes to play at least one of the two games. How many students like to play both cricket and football ?",
+   "hi": "37 विद्यार्थियों की एक कक्षा में, 25 को क्रि केट खेलना पसंद है और 16 को फुटबॉल खेलना पसंद है। साथ ही, प्रत्येक विद्यार्थी को दोनों खेलों में से कम से कम एक खेल खेलना पसंद है। कितने विद्यार्थियों को क्रि केट और फुटबॉल दोनों खेल खेलना पसंद है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "6",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "6",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Both games = 25+16−37 = 4 students.",
+   "hi": "दोनों खेल पसंद करने वाले 4 विद्यार्थी हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Odd One Out | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster pair.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मोंों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा अक्षर-समूह युग्म उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, व्यंंजनों/स्वरों की संख्या या अक्षर-समूह युग्म में उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "EX-OK",
+    "ZS-JF",
+    "IB-PO",
+    "MF-WS"
+   ],
+   "hi": [
+    "EX-OK",
+    "ZS-JF",
+    "IB-PO",
+    "MF-WS"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "IB-PO does not follow the letter-pair pattern of others.",
+   "hi": "IB-PO अन्य युग्मों के पैटर्न से अलग है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Data Sufficiency | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Question: Six people sit in two parallel rows. In Row 1- A, B and C sit facing towards north and in Row 2 - P, Q and R sit facing the south. Each person in a row faces a person in the other row. Who sits at the right extreme end of Row 1? Statement (I): R sits to the immediate left of Q. Q faces A. B sits to the immediate left of A. Statement (II): Only one person sits between B and C. B faces an immediate neighbour of Q.",
+   "hi": "इस प्रश्न में एक प्रश्न के बाद दो कथन क्रमांक (I) और (II) दिए गए हैं। आपको यह निर्धारित करना है कि कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़ें और उचित उत्तर का निर्धारण करें। प्रश्न: छ: व्यक्ति दो समानांतर पंक्ति यों में बैठे हैं। पंक्ति 1 में - A, B और C उत्तर की ओर अभिमुख होकर बैठे हैं और पंक्ति 2 में - P, Q और R दक्षि ण की ओर अभिमुख होकर बैठे हैं। एक पंक्ति में बैठा प्रत्येक व्यक्ति दूसरी पंक्ति में बैठे किसी व्यक्ति के सामने बैठा है। पंक्ति 1 के दाएँ छोर पर अंत में कौन बैठा है? कथन (I): R, Q के ठीक बाएँ पड़ोस में बैठा है। Q, A के सामने बैठा है। B, A के ठीक बाएँ पड़ोस में बैठा है। कथन (II): B और C के बीच केवल एक व्यक्ति बैठा है। B, Q के निकट पड़ोसी के सामने बैठा है।"
+  },
+  "options": {
+   "en": [
+    "Data in statements I and II together are NOT sufficient to answer the question.",
+    "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+    "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+    "Data in statements I and II together are sufficient to answer the question."
+   ],
+   "hi": [
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Data Sufficiency",
+   "keyConcept": "Data Sufficiency",
+   "en": "Statement I alone is sufficient to answer.",
+   "hi": "केवल कथन I पर्याप्त है।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 3,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Sets | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In a survey of 260 students in a school, 100 were listed as taking apple juice, 150 as taking orange juice and 75 were listed as taking both apple as well as orange juice. Find how many students were taking neither apple juice nor orange juice.",
+   "hi": "एक स्कूल में 260 विद्यार्थियों के सर्वेक्षण में, 100 को सेब का जूस लेने वाले, 150 को संतरे का जूस लेने वाले और 75 को सेब और संतरे दोनों का जूस लेने वाले के रूप में सूचीबद्ध किया गया था। कितने विद्यार्थी न तो सेब का जूस लेते थे और न ही संतरे का जूस लेते थे।"
+  },
+  "options": {
+   "en": [
+    "75",
+    "85",
+    "65",
+    "95"
+   ],
+   "hi": [
+    "75",
+    "85",
+    "65",
+    "95"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Neither = 260−(100+150−75)=85 students.",
+   "hi": "न सेब न संतरा जूस = 85 विद्यार्थी हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 7,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Statement and Arguments | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: A minister of country X said, “Shifting to clean sources of energy has become an obvious choice in recent times.” Arguments: I. Every year, country X has been witnessing more and more air pollution. II. The prices for coal and natural gasses have increased significantly over the past years.",
+   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: देश X के एक मंत्री ने कहा, \"हाल के दिनों में ऊर्जा के स्वच्छ स्रोतों के प्रति बदलाव एक स्पष्ट पसंद बन गया है।\" तर्क: I. हर साल, देश X अधिक से अधिक वायु-प्रदूषण की गवाही दे रहा है। II. पिछले वर्षों में कोयले और प्राकृतिक गैसों की कीमतों में काफी वृद्धि हुई है।"
+  },
+  "options": {
+   "en": [
+    "Both I and II strengthen the statement.",
+    "Both I and II weaken the statement.",
+    "II weakens while I strengthens the statement.",
+    "I weakens while II strengthens the statement."
+   ],
+   "hi": [
+    "तर्क I और II दोनों कथन को मजबूत करते हैं।",
+    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
+    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।",
+    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Statement and Arguments",
+   "keyConcept": "Statement and Arguments",
+   "en": "Both arguments strengthen the clean energy statement.",
+   "hi": "दोनों तर्क कथन को मजबूत करते हैं।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 29,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Data Sufficiency | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Question: Five people A, B, C, D and E are sitting in a straight row, facing north. Who sits second to the right of A? Statement (I): The number of people sitting to the right of A is equal to the number of people sitting to the left of A. One person sits between A and B. D sits to the immediate left of B. Statement (II): E sits at the extreme left end of the row. Only one person sits between E and A. B sits to the immediate right of D.",
+   "hi": "इस प्रश्न में एक प्रश्न के बाद दो कथन क्रमांक (I) और (II) दिए गए हैं। आपको यह निर्धारित करना है कि कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़ें और उचित उत्तर का निर्धारण करें। प्रश्न: पाँच व्यक्ति A, B, C, D और E एक सीधी पंक्ति में उत्तर की ओर अभिमुख होकर बैठे हैं। A के दाएँ से दूसरे स्थान पर कौन बैठा है? कथन (I): A के दाएँ बैठे व्यक्ति यों की संख्या A के बाएँ बैठे व्यक्ति यों की संख्या के बराबर है। A और B के बीच एक व्यक्ति बैठा है। D, B के ठीक बाएँ बैठा है। कथन (II) : E पंक्ति के बाएँ छोर पर अंत में बैठा है। E और A के बीच केवल एक व्यक्ति बैठा है। B, D के ठीक दाएँ पड़ोस में बैठा है।"
+  },
+  "options": {
+   "en": [
+    "Data in statements I and II together are sufficient to answer the question.",
+    "Data in Statement I alone is sufficient to answer the question while data in statement II is not.",
+    "Data in Statement II alone is sufficient to answer the question while data in statement I is not.",
+    "Data in either statement I alone or statement II alone are sufficient to answer the question."
+   ],
+   "hi": [
+    "कथन I और II में दी गई जानकारी एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "या तो कथन I में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है या कथन II में दी गई जानकारी अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Data Sufficiency",
+   "keyConcept": "Data Sufficiency",
+   "en": "Either statement alone is sufficient (official key).",
+   "hi": "कोई भी एक कथन अकेले पर्याप्त है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Odd One Out | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which letter-cluster DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा अक्षर-समूह उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, व्यंंजनों/स्वरों की संख्या या अक्षर-समूह में उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "UXEK",
+    "JMTZ",
+    "CFMS",
+    "QXEG"
+   ],
+   "hi": [
+    "UXEK",
+    "JMTZ",
+    "CFMS",
+    "QXEG"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "QXEG does not follow letter pattern of other clusters.",
+   "hi": "QXEG अन्य समूहों के पैटर्न से अलग है।"
+  },
+  "sourceShiftNo": 4
+ }
+]

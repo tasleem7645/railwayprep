@@ -1,0 +1,342 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 5,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. Intel 8051 microcontroller has _____ 16-bit timer/counter registers.",
+   "hi": "रिक्त स्थान भरने के लिए सबसे उपयुक्त विकल्प चुनें। इंटेल 8051 माइक्रोकंट्रोलर (microcontroller) में _____ 16-बिट टाइमर/काउंटर (16-bit timer/counter) रजिस्टर होते हैं।"
+  },
+  "options": {
+   "en": [
+    "three",
+    "one",
+    "two",
+    "four"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "8051 has two 16-bit timer/counter registers (Timer 0 and Timer 1).",
+   "hi": "8051 में दो 16-बिट टाइमर/काउंटर रजिस्टर होते हैं।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 24,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "In microprocessor 8085, which of the following is a 16-bit register?",
+   "hi": "माइक्रोप्रोसेसर 8085 में, निम्नलिखित में से कौन सा 16-बिट रजिस्टर होता है?"
+  },
+  "options": {
+   "en": [
+    "Z register",
+    "W register",
+    "Flag register",
+    "Stack pointer"
+   ],
+   "hi": [
+    "Z रजिस्टर (Z register)",
+    "W रजिस्टर (W register)",
+    "फ्लैग रजिस्टर (Flag register)",
+    "स्टैक पॉइंटर (Stack pointer)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "Stack Pointer (SP) is a 16-bit register in 8085.",
+   "hi": "8085 में Stack Pointer 16-बिट रजिस्टर है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 65,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 19 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following statements regarding the microprocessor 8085 is NOT correct?",
+   "hi": "माइक्रोप्रोसेसर 8085 के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "It has serial I/O control, which allows serial communication.",
+    "It has a mechanism by which it is possible to increase its interrupt handling capacity.",
+    "It can be used to implement three chip microcomputers with supporting I/O devices like IC 8155 and IC 8355.",
+    "It does not provide control signal (IO/M, RD, WR) to control the bus cycles, hence external bus controller is required."
+   ],
+   "hi": [
+    "इसमें सीरियल I/O कंट्रोल होता है, जो सीरियल संचार की सुविधा प्रदान करता है।",
+    "इसमें एक ऐसा तंत्र होता है जिसके द्वारा इंटरप्ट को हैंडल करने की इसकी क्षमता में वृद्धि संभव है।",
+    "इसका उपयोग IC 8155 और IC 8355 जैसे I/O डिवाइस का सपोर्ट करने वाले तीन चिप माइक्रो कंप्यूटरों को कार्यान्वि त करने के लिए किया जा सकता है।",
+    "यह बस चक्रोंों (bus cycles) को नियंत्रित करने के लिए नियंत्रण संकेत प्रदान नहीं करता है, इसलिए बाह्य बस नियंत्रक (external bus controller) की आवश्यकता होती है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "8085 provides IO/M, RD and WR control signals, so that statement is not correct.",
+   "hi": "8085 IO/M, RD, WR नियंत्रण संकेत देता है, इसलिए वह कथन सही नहीं है।"
+  },
+  "sourceShiftNo": 1
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 36,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Select the most appropriate options to fill in the blanks. Microprocessor 8085 has ________ address line, hence it can access ________ of the memory.",
+   "hi": "रिक्त स्थान भरने के लिए सबसे उपयुक्त विकल्प चुनें। माइक्रोप्रोसेसर 8085 में ________ एड्रेस लाइन होती हैं, इसलिए यह मेमोरी का ________ तक अभिगमन (एक्सेस) कर सकता है।"
+  },
+  "options": {
+   "en": [
+    "16; 32 kilobytes",
+    "8; 32 kilobytes",
+    "8; 64 kilobytes",
+    "16; 64 kilobytes"
+   ],
+   "hi": [
+    "16; 32 किलोबाइट",
+    "8; 32 किलोबाइट",
+    "8; 64 किलोबाइट",
+    "16; 64 किलोबाइट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "8085 has 16 address lines and can access 64 KB memory.",
+   "hi": "8085 में 16 एड्रेस लाइनें हैं और यह 64 KB मेमोरी एक्सेस कर सकता है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 66,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Intel 8051 microcontroller is a/an:",
+   "hi": "इंटेल 8051 माइक्रोकंट्रोलर एक _____ है।"
+  },
+  "options": {
+   "en": [
+    "64-bit microcontroller",
+    "16-bit microcontroller",
+    "24-bit microcontroller",
+    "8-bit microcontroller"
+   ],
+   "hi": [
+    "64-बिट माइक्रोकंट्रोलर",
+    "16-बिट माइक्रोकंट्रोलर",
+    "24-बिट माइक्रोकंट्रोलर",
+    "8-बिट माइक्रोकंट्रोलर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "Intel 8051 is an 8-bit microcontroller.",
+   "hi": "Intel 8051 एक 8-बिट माइक्रोकंट्रोलर है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 92,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 19 Dec 2024 Shift 2",
+  "question": {
+   "en": "Select the most appropriate option to fill in the blank. Intel 8051 microcontroller has _________ internal RAM.",
+   "hi": "रिक्त स्थान को भरने के लिए सबसे उपयुक्त विकल्प का चयन करें। इंटेल 8051 माइक्रोकंट्रोलर में _________ इंटर्नल RAM होती है।"
+  },
+  "options": {
+   "en": [
+    "64-byte",
+    "128-byte",
+    "32-byte",
+    "16-byte"
+   ],
+   "hi": [
+    "64-बाइट",
+    "128-बाइट",
+    "32-बाइट",
+    "16-बाइट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "8051 has 128-byte internal RAM.",
+   "hi": "8051 में 128-बाइट internal RAM होती है।"
+  },
+  "sourceShiftNo": 2
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 28,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 19 Dec 2024 Shift 3",
+  "question": {
+   "en": "Intel 8051 provides _____ interrupt structures and 8052 provides _____ interrupt structures.",
+   "hi": "इंटेल 8051 _____ इंटरप्ट स्ट्रक्चर (interrupt structures) प्रदान करता है और 8052 _____ इंटरप्ट स्ट्रक्चर प्रदान करता है।"
+  },
+  "options": {
+   "en": [
+    "6; 7",
+    "4; 5",
+    "7; 8",
+    "5; 6"
+   ],
+   "hi": [
+    "6; 7",
+    "4; 5",
+    "7; 8",
+    "5; 6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "8051 provides 6 interrupt structures (incl. reset) and 8052 provides 7 as per official key.",
+   "hi": "आधिकारिक कुंजी अनुसार 8051 में 6 और 8052 में 7 इंटरप्ट संरचनाएँ हैं।"
+  },
+  "sourceShiftNo": 3
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 6,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "In Microprocessor 8085 Address/Data buffer is a/an ________ buffer.",
+   "hi": "माइक्रोप्रोसेसर 8085 में, एड्रेस/डेटा बफर (Address/Data buffer) एक ________ बफर होता है।"
+  },
+  "options": {
+   "en": [
+    "16 bit and unidirectional",
+    "8 bit and bi-directional",
+    "16 bit and bi-directional",
+    "8 bit and unidirectional"
+   ],
+   "hi": [
+    "16 बिट और एकदिशिक",
+    "8 बिट और द्वि-दिशिक",
+    "16 बिट और द्वि-दिशिक",
+    "8 बिट और एकदिशिक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "Address/Data buffer is 8-bit and bi-directional.",
+   "hi": "Address/Data buffer 8-बिट द्वि-दिशिक होता है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microprocessor 8085 | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Microprocessor 8085 operates on clock cycle with ______ duty cycle.",
+   "hi": "माइक्रोप्रोसेसर 8085, ______ ड्यूटी चक्र के साथ क्लॉक चक्र (clock cycle) पर ऑपरेट (operate) होता है।"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "50%",
+    "10%",
+    "75%"
+   ],
+   "hi": [
+    "25%",
+    "50%",
+    "10%",
+    "75%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Microprocessor 8085",
+   "keyConcept": "Microprocessor 8085",
+   "en": "8085 clock operates with 50% duty cycle.",
+   "hi": "8085 क्लॉक 50% duty cycle पर चलती है।"
+  },
+  "sourceShiftNo": 4
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 45,
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Microcontroller 8051 | 20 Dec 2024 Shift 1",
+  "question": {
+   "en": "Which of the following is NOT the member of microcontroller Intel 8051 series?",
+   "hi": "निम्नलिखित में से कौन-सा, माइक्रोकंट्रोलर इंटेल 8051 श्रृंृंखला में शामिल नहीं है?"
+  },
+  "options": {
+   "en": [
+    "80C31BH",
+    "8044AH",
+    "80C51BH",
+    "87C51"
+   ],
+   "hi": [
+    "80C31BH",
+    "8044AH",
+    "80C51BH",
+    "87C51"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Microcontroller 8051",
+   "keyConcept": "Microcontroller 8051",
+   "en": "8044AH is not a member of Intel 8051 series.",
+   "hi": "8044AH 8051 श्रृंखला का सदस्य नहीं है।"
+  },
+  "sourceShiftNo": 4
+ }
+]
