@@ -73,6 +73,8 @@ export default function AuthModal({
   const [email, setEmail] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [refCode, setRefCode] = useState('');
   const [showRef, setShowRef] = useState(false);
   const [examPreferences, setExamPreferences] = useState(() => loadExamPreferences());
@@ -516,11 +518,16 @@ export default function AuthModal({
       setErrorMsg(pwError);
       return;
     }
+    if (password !== confirmPassword) {
+      setErrorMsg('New password and confirm password do not match. Please re-enter both passwords.');
+      return;
+    }
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setPassword('');
+      setConfirmPassword('');
       setSuccessMsg('Password updated. You can now sign in with your new password.');
       setMode('login');
       if (onAuthSuccess && data?.user) {
@@ -542,6 +549,8 @@ export default function AuthModal({
     setErrorMsg('');
     setSuccessMsg('');
     setShowPassword(false);
+    setConfirmPassword('');
+    setShowConfirmPassword(false);
     setOtpDigits(['', '', '', '', '', '']);
     setTurnstileToken('');
     setTurnstileResetKey((k) => k + 1);
@@ -944,6 +953,38 @@ export default function AuthModal({
                 )}
               </div>
             )}
+          </div>
+        )}
+
+        {mode === 'reset' && (
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label htmlFor="auth-confirm-password" className="text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                Confirm New Password
+              </label>
+            </div>
+            <div className="relative">
+              <Lock className={iconClass} aria-hidden="true" />
+              <input
+                id="auth-confirm-password"
+                type={showConfirmPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-enter your new password"
+                autoComplete="new-password"
+                required
+                className={`${inputClass} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword((v) => !v)}
+                aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                aria-pressed={showConfirmPassword}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] cursor-pointer"
+              >
+                {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
         )}
 

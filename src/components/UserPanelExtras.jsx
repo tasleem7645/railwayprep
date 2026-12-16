@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Trophy, Users, Crown, Gift, Bell, Flame, Moon, Sun, Languages, LifeBuoy, Ticket, Wallet, TrendingUp, Check } from 'lucide-react';
+import { Trophy, Users, Crown, Gift, Bell, Flame, Moon, Sun, Languages, LifeBuoy, Ticket, Wallet, TrendingUp, Check, KeyRound, Lock, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { myGroupHistory } from '../utils/groupTest';
 import { getStoredTheme, setTheme } from '../utils/theme';
@@ -156,6 +156,87 @@ function Toggle({ label, desc, value, onChange }) {
     </button></div>;
 }
 
+const validateNewPassword = (pw) => {
+  const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
+  if (!pw || pw.length < 8) return 'Password must be at least 8 characters long.';
+  if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must include both letters and numbers.';
+  if (common.includes(pw.toLowerCase())) return 'Please choose a less common password.';
+  return '';
+};
+
+function PasswordField({ id, label, value, onChange, autoComplete, placeholder }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div>
+      <label htmlFor={id} className="block text-xs font-bold text-[#5B6570] dark:text-slate-400">{label}</label>
+      <div className="relative mt-1">
+        <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7A8794] pointer-events-none" aria-hidden="true" />
+        <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)}
+          autoComplete={autoComplete} placeholder={placeholder} required className={input + ' pl-9 pr-11'} />
+        <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? `Hide ${label}` : `Show ${label}`} aria-pressed={show}
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] cursor-pointer">
+          {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function ChangePasswordCard({ user }) {
+  const [current, setCurrent] = useState('');
+  const [next, setNext] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const providers = user?.app_metadata?.providers || (user?.app_metadata?.provider ? [user.app_metadata.provider] : []);
+  const identityProviders = (user?.identities || []).map((i) => i.provider);
+  const knownProviders = [...new Set([...providers, ...identityProviders])];
+  const hasEmailPassword = knownProviders.length === 0 || knownProviders.includes('email');
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError(''); setSuccess('');
+    if (!current) { setError('Please enter your current password.'); return; }
+    const pwError = validateNewPassword(next);
+    if (pwError) { setError(pwError); return; }
+    if (next === current) { setError('New password must be different from your current password.'); return; }
+    if (next !== confirm) { setError('New password and confirm password do not match. Please re-enter both passwords.'); return; }
+    setBusy(true);
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password: next, current_password: current });
+      if (updateError) throw updateError;
+      setCurrent(''); setNext(''); setConfirm('');
+      setSuccess('Password changed successfully. Use your new password the next time you log in.');
+    } catch (err) {
+      const msg = String(err?.message || '');
+      setError(/current password|invalid login credentials/i.test(msg)
+        ? 'Current password is incorrect. Please check and try again.'
+        : (msg || 'Could not change password. Please try again.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className={card}>
+      <div className={title}><KeyRound className="inline w-5 h-5 text-[#C24E0A] mr-1" />Change Password</div>
+      {!hasEmailPassword ? (
+        <p className={sub + ' mt-1'}>You sign in with Google, so there is no RailwayPrep password to change. Your account stays protected by your Google account.</p>
+      ) : (
+        <form onSubmit={submit} className="mt-3 space-y-3">
+          <PasswordField id="change-current-password" label="Current Password" value={current} onChange={setCurrent} autoComplete="current-password" placeholder="Enter your current password" />
+          <PasswordField id="change-new-password" label="New Password" value={next} onChange={setNext} autoComplete="new-password" placeholder="At least 8 characters" />
+          <PasswordField id="change-confirm-password" label="Confirm New Password" value={confirm} onChange={setConfirm} autoComplete="new-password" placeholder="Re-enter your new password" />
+          {error && <p className="rounded-xl bg-[#FFF1F2] dark:bg-[#2A1218] p-3 text-[13px] font-bold text-[#BE123C] dark:text-rose-300" role="alert">{error}</p>}
+          {success && <p className="rounded-xl bg-[#EEF5FC] dark:bg-[#1B2230] p-3 text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]" role="status">{success}</p>}
+          <button type="submit" className={btn} disabled={busy || !current || !next || !confirm}>{busy ? 'Changing…' : 'Change Password'}</button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 export function SettingsExtras({ user, profile, onRefreshProfile }) {
   const [name, setName] = useState(profile?.full_name || '');
   const [goal, setGoal] = useState(profile?.daily_goal_questions || 20);
@@ -193,6 +274,7 @@ export function SettingsExtras({ user, profile, onRefreshProfile }) {
         <button type="button" className={btn} onClick={() => saveProfile({ full_name: name.trim() }, 'Profile saved.')}><Check className="inline w-4 h-4" /> Save</button></div>
         <p className={sub + ' mt-2'}>Zone, category and gender are in Leaderboard Settings below.</p>
       </div>
+      <ChangePasswordCard user={user} />
       <div className={card}><div className={title}><Flame className="inline w-5 h-5 text-[#C24E0A] mr-1" />Daily Goal</div>
         <p className={sub + ' mt-1'}>Questions to practise every day. Your streak grows when you study daily.</p>
         <div className="mt-3 grid grid-cols-4 gap-2">{[10, 20, 30, 50].map((g) => (
