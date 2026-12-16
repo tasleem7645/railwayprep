@@ -219,7 +219,7 @@ export function ChangePasswordCard({ user }) {
   };
 
   return (
-    <div className={card}>
+    <div className={card} id="change-password-card">
       <div className={title}><KeyRound className="inline w-5 h-5 text-[#C24E0A] mr-1" />Change Password</div>
       {!hasEmailPassword ? (
         <p className={sub + ' mt-1'}>You sign in with Google, so there is no RailwayPrep password to change. Your account stays protected by your Google account.</p>

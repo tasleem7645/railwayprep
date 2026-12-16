@@ -90,6 +90,15 @@ function getSupabase() {
   return supabasePromise;
 }
 
+function isPasswordRecoveryArrival() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return /type=recovery/i.test(`${window.location.search || ''}${window.location.hash || ''}`);
+  } catch {
+    return false;
+  }
+}
+
 function hasStoredSupabaseAuth() {
   if (typeof window === 'undefined') return false;
   try {
@@ -905,8 +914,16 @@ export default function App() {
   const [legalModalTab, setLegalModalTab] = useState(null);
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalMessage, setAuthModalMessage] = useState('');
+  // Capture recovery arrival synchronously, before Supabase consumes and
+  // cleans the URL hash — otherwise the reset screen never opens and the
+  // student lands logged-in on the homepage.
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(() => isPasswordRecoveryArrival());
+  const [authModalMessage, setAuthModalMessage] = useState(() =>
+    isPasswordRecoveryArrival() ? 'Set a new password.' : ''
+  );
+  const [authModalInitialMode, setAuthModalInitialMode] = useState(() =>
+    isPasswordRecoveryArrival() ? 'reset' : 'login'
+  );
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [hasPassPro, setHasPassPro] = useState(false);
   const [authResolved, setAuthResolved] = useState(() => !hasStoredSupabaseAuth());
@@ -1000,6 +1017,7 @@ export default function App() {
   const hideAdsForUser = isPaidPro || !authResolved;
 
   const openAuthPrompt = (msg = '') => {
+    setAuthModalInitialMode('login');
     setAuthModalMessage(msg);
     setIsAuthModalOpen(true);
   };
@@ -1361,6 +1379,7 @@ export default function App() {
 
         const { data } = sb.auth.onAuthStateChange((event, newSession) => {
           if (event === 'PASSWORD_RECOVERY') {
+            setAuthModalInitialMode('reset');
             setAuthModalMessage('Set a new password.');
             setIsAuthModalOpen(true);
           }
@@ -2307,6 +2326,7 @@ export default function App() {
         loadingTestId={loadingTestId}
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
+        onLogout={handleLogout}
       />
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
@@ -2995,6 +3015,7 @@ export default function App() {
         loadingTestId={loadingTestId}
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
+        onLogout={handleLogout}
       />
 
       {/* Full-screen Explore selector: bottom-nav centre button */}
@@ -3143,6 +3164,7 @@ export default function App() {
         {/* Auth Login / Sign Up Modal */}
         {isAuthModalOpen && (
           <AuthModal
+            initialMode={authModalInitialMode}
             initialMessage={authModalMessage}
             onClose={() => {
               pendingAuthLaunchRef.current = null;
