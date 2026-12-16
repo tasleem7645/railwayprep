@@ -1,6 +1,6 @@
 // Supabase Edge Function: Cryptographically verify Razorpay payment signature & auto-activate Pass Pro
 // Deploy: supabase functions deploy verify-razorpay-payment
-// Required Secrets: RAZORPAY_KEY_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY
+// Required Secrets: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
 
     // Replay/upgrade guard: only a pending payment row owned by this user can
     // activate a plan, and the plan length comes from that row's plan_key.
-    const { data: existing } = await adminClient
+    let { data: existing } = await adminClient
       .from('pass_pro_payments')
       .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id')
       .eq('razorpay_order_id', razorpay_order_id)
@@ -97,10 +97,63 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (!existing) {
-      return new Response(JSON.stringify({ error: 'Payment order not found for this account' }), {
-        status: 404,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      // Self-heal: signature is already valid, so if the pending row is
+      // missing (e.g. order-time insert failed), rebuild it from the
+      // Razorpay order/payment records instead of stranding a paid user.
+      const RAZORPAY_KEY_ID = Deno.env.get('RAZORPAY_KEY_ID') || '';
+      let recovered = null;
+      if (RAZORPAY_KEY_ID) {
+        try {
+          const basicAuth = btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`);
+          const [orderRes, payRes] = await Promise.all([
+            fetch(`https://api.razorpay.com/v1/orders/${razorpay_order_id}`, {
+              headers: { Authorization: `Basic ${basicAuth}` },
+            }),
+            fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
+              headers: { Authorization: `Basic ${basicAuth}` },
+            }),
+          ]);
+          const order = await orderRes.json().catch(() => null);
+          const payment = await payRes.json().catch(() => null);
+          const notes = order?.notes || {};
+          if (
+            orderRes.ok && payRes.ok &&
+            notes.user_id === user.id &&
+            payment?.order_id === razorpay_order_id &&
+            (payment?.status === 'captured' || payment?.status === 'authorized') &&
+            Number(payment?.amount) === Number(order?.amount)
+          ) {
+            const { data: insRow, error: insErr } = await adminClient
+              .from('pass_pro_payments')
+              .insert({
+                user_id: user.id,
+                user_email: user.email || notes.user_email || '',
+                amount: Number(order.amount) / 100,
+                currency: order.currency || 'INR',
+                plan_key: notes.plan_key || 'pass_pro_annual',
+                wallet_used_inr: Number(notes.wallet_used_inr || 0),
+                payment_method: 'razorpay',
+                razorpay_order_id,
+                utr_or_payment_id: `order_${razorpay_order_id}`,
+                notes: 'Recovered at verify (pending row was missing)',
+                status: 'pending',
+              })
+              .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+              .maybeSingle();
+            if (insErr) console.error('verify recovery insert failed', insErr);
+            recovered = insRow;
+          }
+        } catch (recoverErr) {
+          console.error('verify recovery failed', recoverErr);
+        }
+      }
+      if (!recovered) {
+        return new Response(JSON.stringify({ error: 'Payment order not found for this account' }), {
+          status: 404,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      existing = recovered;
     }
     if (existing.status === 'approved') {
       // Idempotent retry of the same payment: do not extend expiry again.
@@ -140,7 +193,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    await adminClient
+    const { error: profileErr } = await adminClient
       .from('profiles')
       .update({
         is_pass_pro: true,
@@ -151,6 +204,14 @@ Deno.serve(async (req) => {
         updated_at: nowIso,
       })
       .eq('id', user.id);
+
+    if (profileErr) {
+      console.error('profile activation failed', profileErr);
+      return new Response(
+        JSON.stringify({ error: 'Payment verified but activation failed. Please contact support with your payment ID.' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     if (payRow?.id && Number(payRow.wallet_used_inr || 0) > 0) {
       try {
