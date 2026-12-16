@@ -59,7 +59,11 @@ export default function AuthModal({
 }) {
   // 'login' | 'signup' | 'forgot' | 'reset' | 'otp'
   const [mode, setMode] = useState(() =>
-    isPasswordRecoveryUrl() ? 'reset' : initialMode === 'signup' ? 'signup' : 'login'
+    isPasswordRecoveryUrl() || initialMode === 'reset'
+      ? 'reset'
+      : initialMode === 'signup'
+        ? 'signup'
+        : 'login'
   );
   const [isDark, setIsDark] = useState(() => {
     try {

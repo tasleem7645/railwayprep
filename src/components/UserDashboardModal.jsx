@@ -5,7 +5,7 @@ import {
   Copy, Check, Share2, Send, Gift, Users, Flame, Flag, Trash2,
   BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer,
   Bell, WifiOff, AlertTriangle, Wallet, Bookmark, ChevronRight, Settings,
-  NotebookPen, ClipboardList, ArrowLeftRight, Moon, Sun
+  NotebookPen, ClipboardList, ArrowLeftRight, Moon, Sun, KeyRound
 } from 'lucide-react';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
@@ -156,6 +156,12 @@ export default function UserDashboardModal({
     );
     setNestedProfileField(null);
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  };
+  const openChangePassword = () => {
+    openSection('settings');
+    window.setTimeout(() => {
+      document.getElementById('change-password-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
   };
   const [attempts, setAttempts] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -891,6 +897,25 @@ export default function UserDashboardModal({
           {/* OVERVIEW & PROGRESS TAB (Option 1 + Option 5 Bento Cockpit) */}
           {activeTab === 'overview' && (
             <div className="space-y-4">
+              {/* Account actions — visible immediately, no tab hunting */}
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={openChangePassword}
+                  className="min-h-[50px] px-4 py-3 rounded-xl bg-white dark:bg-[#141822] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
+                  <span>Change Password</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="min-h-[50px] px-4 py-3 rounded-xl bg-white dark:bg-[#141822] hover:bg-[#FFF1F2] dark:hover:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185] border border-[#BE123C]/50 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <LogOut className="w-4 h-4 shrink-0" />
+                  <span>Logout</span>
+                </button>
+              </div>
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#EA580C]/10 via-rose-500/10 to-white dark:from-[#EA580C]/20 dark:via-rose-500/10 dark:to-[#141822] border border-[#EA580C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
