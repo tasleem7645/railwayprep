@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_ONLY_ROUTES, SEO_ROUTES } from '../src/utils/seoConfig.js';
+import { SEO_ROUTES } from '../src/utils/seoConfig.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -35,12 +35,13 @@ test('AuthModal implements clean 1-Page 1-Step Minimalist UI (Light + Dark) with
   assert.ok(src.includes('asPage = false'), 'AuthModal must support dedicated asPage route rendering');
 });
 
-test('Dedicated /login and /signup routes are wired in APP_ONLY_ROUTES and App.jsx without polluting sitemap', () => {
-  assert.equal(APP_ONLY_ROUTES.login?.noindex, true, 'login route must be noindex');
-  assert.equal(APP_ONLY_ROUTES.signup?.noindex, true, 'signup route must be noindex');
-  const sitemapRoutes = new Set(SEO_ROUTES.map((r) => r.routeKey));
-  assert.equal(sitemapRoutes.has('login'), false, 'login must stay out of SEO_ROUTES/sitemap');
-  assert.equal(sitemapRoutes.has('signup'), false, 'signup must stay out of SEO_ROUTES/sitemap');
+test('Dedicated /login and /signup routes build cleanly as noindex app shells excluded from sitemap', () => {
+  const loginRoute = SEO_ROUTES.find((r) => r.routeKey === 'login');
+  const signupRoute = SEO_ROUTES.find((r) => r.routeKey === 'signup');
+  assert.equal(loginRoute?.noindex, true, 'login route must be noindex');
+  assert.equal(loginRoute?.excludeFromSitemap, true, 'login must stay out of sitemap.xml');
+  assert.equal(signupRoute?.noindex, true, 'signup route must be noindex');
+  assert.equal(signupRoute?.excludeFromSitemap, true, 'signup must stay out of sitemap.xml');
 
   const appSrc = fs.readFileSync(path.join(rootDir, 'src', 'App.jsx'), 'utf8');
   assert.ok(appSrc.includes("activeTab === 'login' || activeTab === 'signup'"), 'App.jsx missing dedicated /login & /signup page mount');

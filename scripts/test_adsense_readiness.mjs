@@ -38,6 +38,8 @@ test('every URL in public/sitemap.xml is unique, indexable, and has >= 200 stati
     '/hi/telegram-daily-question',
     '/challenge',
     '/leaderboard',
+    '/login',
+    '/signup',
   ];
   for (const w of excludedWidgets) {
     assert.equal(locs.includes(w), false, `Widget/app-only route ${w} must stay out of sitemap.xml`);
@@ -58,7 +60,7 @@ test('every URL in public/sitemap.xml is unique, indexable, and has >= 200 stati
 });
 
 test('widget/utility routes still build cleanly with noindex, follow', () => {
-  for (const routePath of ['/daily-quiz-widget', '/hi/daily-quiz-widget', '/telegram-daily-question', '/hi/telegram-daily-question', '/challenge', '/leaderboard']) {
+  for (const routePath of ['/daily-quiz-widget', '/hi/daily-quiz-widget', '/telegram-daily-question', '/hi/telegram-daily-question', '/challenge', '/leaderboard', '/login', '/signup']) {
     const file = htmlFileForUrlPath(routePath);
     assert.ok(fs.existsSync(file), `Missing static HTML fallback for ${routePath}`);
     const html = fs.readFileSync(file, 'utf8');

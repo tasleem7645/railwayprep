@@ -1141,6 +1141,15 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नॉर्मलाइज़ेशन कैलकुलेटर</a> · <a href="/hi/rrb" style="color:#1D6FB8;">सभी 21 RRB ज़ोन पोर्टल</a> · <a href="/notes" style="color:#1D6FB8;">NCERT विज्ञान नोट्स</a></p>
         </section>
       </article>`;
+  } else if (route.routeKey === 'login' || route.routeKey === 'signup') {
+    const isSignup = route.routeKey === 'signup';
+    mainInner = `
+      <article style="background:#ffffff;color:#111827;border:1px solid #E2E8F0;border-radius:12px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isSignup ? 'Sign Up' : 'Sign In'}</p>
+        <h1 style="color:#111827;">${isSignup ? 'Create your free RailwayPrep account' : 'Sign in to RailwayPrep'}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p><a href="/" style="color:#EA580C;font-weight:700;">Continue to RailwayPrep PRO</a></p>
+      </article>`;
   } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock' || route.routeKey === 'cutoff-predictor' || route.routeKey === 'shift-wise-marks-analysis') {
     const isChallenge = route.routeKey === 'challenge';
     const isLeaderboard = route.routeKey === 'leaderboard';

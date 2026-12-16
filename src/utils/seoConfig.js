@@ -1119,6 +1119,30 @@ export const SEO_ROUTES = [
     excludeFromSitemap: true,
   },
   {
+    routeKey: 'login',
+    path: '/login',
+    title: 'Sign In | RailwayPrep PRO',
+    description: 'Sign in to RailwayPrep PRO to attempt All-India Live Tests, track ranks, and sync progress across devices.',
+    keywords: 'RailwayPrep login, RRB mock test sign in',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+  {
+    routeKey: 'signup',
+    path: '/signup',
+    title: 'Create Free Account | RailwayPrep PRO',
+    description: 'Create your free RailwayPrep PRO student account for CBT mock tests, live contests, PYQs, and smart revision tools.',
+    keywords: 'RailwayPrep signup, create free RRB mock test account',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+  {
     // Leaderboard landing: generated as a static app shell (like challenge)
     // so Cloudflare serves /leaderboard directly instead of redirecting to
     // home via a _redirects rewrite to /index.html. Kept out of the sitemap
@@ -1130,6 +1154,30 @@ export const SEO_ROUTES = [
       'All India leaderboard ranked by best mock test score on RailwayPrep. Every student who attempts a test is included automatically.',
     keywords: 'RRB mock test leaderboard, all India rank railway test',
     changefreq: 'daily',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+  {
+    routeKey: 'login',
+    path: '/login',
+    title: 'Sign In | RailwayPrep PRO',
+    description: 'Sign in to RailwayPrep PRO to attempt All-India Live Tests, track ranks, and sync progress across devices.',
+    keywords: 'RailwayPrep login, RRB mock test sign in',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+  {
+    routeKey: 'signup',
+    path: '/signup',
+    title: 'Create Free Account | RailwayPrep PRO',
+    description: 'Create your free RailwayPrep PRO student account for CBT mock tests, live contests, PYQs, and smart revision tools.',
+    keywords: 'RailwayPrep signup, create free RRB mock test account',
+    changefreq: 'monthly',
     priority: '0.1',
     ogType: 'website',
     noindex: true,
@@ -1566,8 +1614,6 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // Cloudflare clean-URL redirect /leaderboard to the home page.)
 export const APP_ONLY_ROUTES = {
   admin: { routeKey: 'admin', path: '/admin', title: 'Admin Panel | RailwayPrep PRO', description: 'RailwayPrep admin panel and CMS.', keywords: '', noindex: true },
-  login: { routeKey: 'login', path: '/login', title: 'Sign In | RailwayPrep PRO', description: 'Sign in to RailwayPrep PRO to attempt live tests, track ranks and save progress.', keywords: '', noindex: true },
-  signup: { routeKey: 'signup', path: '/signup', title: 'Create Account | RailwayPrep PRO', description: 'Create your free RailwayPrep PRO account for mock tests, live contests and answer keys.', keywords: '', noindex: true },
 };
 
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
