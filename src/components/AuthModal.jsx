@@ -57,7 +57,7 @@ export default function AuthModal({
   asPage = false,
   onSwitchRoute = null,
 }) {
-  // 'login' | 'signup' | 'forgot' | 'reset'
+  // 'login' | 'signup' | 'forgot' | 'reset' | 'otp'
   const [mode, setMode] = useState(() =>
     isPasswordRecoveryUrl() ? 'reset' : initialMode === 'signup' ? 'signup' : 'login'
   );
@@ -82,6 +82,10 @@ export default function AuthModal({
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileStatus, setTurnstileStatus] = useState({ enabled: false, ready: false, failed: false });
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
+  const [otpEmail, setOtpEmail] = useState('');
+  const [resendIn, setResendIn] = useState(0);
+  const otpInputRefs = useRef([]);
 
   // Google sign-in cannot run inside the app WebView, so in the Android
   // app we skip the GIS button and use the browser + deep-link flow.
@@ -113,7 +117,7 @@ export default function AuthModal({
   useEffect(() => {
     if (isPasswordRecoveryUrl()) return;
     if (initialMode === 'signup' || initialMode === 'login') {
-      setMode((prev) => (prev === 'reset' || prev === 'forgot' ? prev : initialMode));
+      setMode((prev) => (prev === 'reset' || prev === 'forgot' || prev === 'otp' ? prev : initialMode));
     }
   }, [initialMode]);
 
@@ -147,6 +151,22 @@ export default function AuthModal({
     });
     return () => data?.subscription?.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (mode !== 'otp' || resendIn <= 0) return undefined;
+    const t = setTimeout(() => setResendIn((v) => Math.max(0, v - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [mode, resendIn]);
+
+  const openOtpStep = (targetEmail, message) => {
+    setOtpEmail(targetEmail);
+    setOtpDigits(['', '', '', '', '', '']);
+    setResendIn(60);
+    setErrorMsg('');
+    setSuccessMsg(message || `We sent a 6-digit verification code to ${targetEmail}. Enter it below to verify your account.`);
+    setMode('otp');
+    setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
+  };
 
   const handleGisCredential = useCallback(async (response) => {
     if (!response?.credential) {
@@ -310,10 +330,10 @@ export default function AuthModal({
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose?.();
+        } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          throw new Error('An account with this email already exists. Please log in instead.');
         } else {
-          setSuccessMsg(
-            'Account created. Please open the verification link sent to your email inbox, or log in directly.'
-          );
+          openOtpStep(email.trim());
         }
       } else {
         const rawIdentifier = email.trim();
@@ -322,6 +342,16 @@ export default function AuthModal({
             email: rawIdentifier,
             password,
           });
+          if (error && /not confirmed|confirm your email|email.*confirm/i.test(error.message || '')) {
+            try {
+              await supabase.auth.resend({ type: 'signup', email: rawIdentifier });
+            } catch {}
+            openOtpStep(
+              rawIdentifier,
+              `Your email is not verified yet. We sent a new 6-digit verification code to ${rawIdentifier}.`
+            );
+            return;
+          }
           if (error) throw error;
           trackEvent('login', { method: 'email' });
           if (onAuthSuccess) onAuthSuccess(data.session);
@@ -356,6 +386,97 @@ export default function AuthModal({
       }
     } catch (err) {
       setErrorMsg(err.message || 'Authentication failed. Please check your details and password.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOtpChange = (index, raw) => {
+    const digit = String(raw || '').replace(/\D/g, '').slice(-1);
+    setOtpDigits((prev) => {
+      const next = [...prev];
+      next[index] = digit;
+      return next;
+    });
+    if (digit && index < 5) otpInputRefs.current[index + 1]?.focus();
+  };
+
+  const handleOtpKeyDown = (index, e) => {
+    if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
+      otpInputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOtpPaste = (e) => {
+    const text = (e.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+    if (!text) return;
+    e.preventDefault();
+    const next = ['', '', '', '', '', ''];
+    text.split('').forEach((d, i) => { next[i] = d; });
+    setOtpDigits(next);
+    otpInputRefs.current[Math.min(text.length, 5)]?.focus();
+  };
+
+  const handleResendOtp = async () => {
+    if (resendIn > 0 || loading || !otpEmail) return;
+    setErrorMsg('');
+    setSuccessMsg('');
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email: otpEmail });
+      if (error) throw error;
+      setOtpDigits(['', '', '', '', '', '']);
+      setResendIn(60);
+      setSuccessMsg(`A new verification code has been sent to ${otpEmail}.`);
+      setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
+    } catch (err) {
+      setErrorMsg(
+        /rate|too many|wait/i.test(err?.message || '')
+          ? 'Please wait a minute before requesting a new code.'
+          : 'Could not resend the code. Please check your email address and try again.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    const token = otpDigits.join('');
+    setErrorMsg('');
+    setSuccessMsg('');
+    if (token.length !== 6) {
+      setErrorMsg('Please enter the complete 6-digit verification code.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: otpEmail,
+        token,
+        type: 'signup',
+      });
+      if (error) throw error;
+      let session = data?.session || null;
+      if (!session && password) {
+        const { data: loginData } = await supabase.auth.signInWithPassword({
+          email: otpEmail,
+          password,
+        });
+        session = loginData?.session || null;
+      }
+      trackEvent('sign_up_verified', { method: 'email_otp' });
+      saveExamPreferences(examPreferences);
+      if (session && onAuthSuccess) onAuthSuccess(session);
+      onClose?.();
+    } catch (err) {
+      setErrorMsg(
+        /expired/i.test(err?.message || '')
+          ? 'This code has expired. Please tap Resend code to get a new one.'
+          : 'Invalid verification code. Please check the code in your email and try again.'
+      );
+      setOtpDigits(['', '', '', '', '', '']);
+      setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
     } finally {
       setLoading(false);
     }
@@ -421,6 +542,7 @@ export default function AuthModal({
     setErrorMsg('');
     setSuccessMsg('');
     setShowPassword(false);
+    setOtpDigits(['', '', '', '', '', '']);
     setTurnstileToken('');
     setTurnstileResetKey((k) => k + 1);
     if (asPage && onSwitchRoute && (next === 'login' || next === 'signup')) {
@@ -508,14 +630,18 @@ export default function AuthModal({
         ? 'Create your free account'
         : mode === 'forgot'
           ? 'Reset your password'
-          : 'Set a new password';
+          : mode === 'otp'
+            ? 'Verify your email'
+            : 'Set a new password';
 
   const subtitle =
     initialMessage ||
     (mode === 'forgot'
       ? 'Enter your email address to receive a password reset link.'
-      : mode === 'reset'
-        ? 'Choose a new password for your account.'
+      : mode === 'otp'
+        ? `Enter the 6-digit code sent to ${otpEmail || 'your email address'}.`
+        : mode === 'reset'
+          ? 'Choose a new password for your account.'
         : mode === 'signup'
           ? 'Get ₹40 Study Wallet bonus + free mock tests & answer keys.'
           : 'Sign in with Google, Email ID or Mobile Number.');
@@ -537,18 +663,19 @@ export default function AuthModal({
 
       {/* Top Navigation & Close Row (Zero Overlap) */}
       <div className="flex items-center justify-between gap-2 mb-3">
-        {(mode === 'forgot' || mode === 'reset' || asPage) ? (
+        {(mode === 'forgot' || mode === 'reset' || mode === 'otp' || asPage) ? (
           <button
             type="button"
             onClick={() => {
-              if (mode === 'forgot' || mode === 'reset') switchMode('login');
+              if (mode === 'otp') switchMode('signup');
+              else if (mode === 'forgot' || mode === 'reset') switchMode('login');
               else onClose?.();
             }}
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] cursor-pointer"
-            aria-label={mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Back to home'}
+            aria-label={mode === 'otp' ? 'Back to sign up' : mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Back to home'}
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>{mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Home'}</span>
+            <span>{mode === 'otp' ? 'Change email' : mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Home'}</span>
           </button>
         ) : (
           <div className="flex items-center gap-2">
@@ -629,7 +756,7 @@ export default function AuthModal({
 
       {/* Primary Google Sign-In */}
       {googleSlot}
-      {(mode === 'forgot' || mode === 'reset') && (
+      {(mode === 'forgot' || mode === 'reset' || mode === 'otp') && (
         <div ref={googleBtnContainerRef} className="w-full h-0 overflow-hidden" />
       )}
 
@@ -658,10 +785,38 @@ export default function AuthModal({
             ? handleForgotPassword
             : mode === 'reset'
               ? handleResetPassword
-              : handleEmailAuth
+              : mode === 'otp'
+                ? handleVerifyOtp
+                : handleEmailAuth
         }
         className="space-y-3"
       >
+        {mode === 'otp' && (
+          <div>
+            <label className={labelClass}>Verification Code</label>
+            <div className="grid grid-cols-6 gap-2" onPaste={handleOtpPaste}>
+              {otpDigits.map((digit, i) => (
+                <input
+                  key={i}
+                  ref={(el) => { otpInputRefs.current[i] = el; }}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete={i === 0 ? 'one-time-code' : 'off'}
+                  aria-label={`Verification code digit ${i + 1}`}
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleOtpChange(i, e.target.value)}
+                  onKeyDown={(e) => handleOtpKeyDown(i, e)}
+                  className="w-full h-12 sm:h-14 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-center text-[20px] font-bold text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition"
+                />
+              ))}
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+              Check your inbox and spam folder. The code is valid for a limited time — please do not share it with anyone.
+            </p>
+          </div>
+        )}
+
         {mode === 'signup' && (
           <div>
             <label htmlFor="auth-full-name" className={labelClass}>
@@ -683,7 +838,7 @@ export default function AuthModal({
           </div>
         )}
 
-        {mode !== 'reset' && (
+        {mode !== 'reset' && mode !== 'otp' && (
           <div>
             <label htmlFor="auth-email" className={labelClass}>
               {mode === 'login' ? 'Email ID or Mobile Number' : 'Email Address'}
@@ -727,7 +882,7 @@ export default function AuthModal({
           </div>
         )}
 
-        {mode !== 'forgot' && (
+        {mode !== 'forgot' && mode !== 'otp' && (
           <div>
             <div className="flex items-center justify-between gap-2 mb-1">
               <label htmlFor="auth-password" className="text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
@@ -848,7 +1003,7 @@ export default function AuthModal({
           </>
         )}
 
-        {mode !== 'reset' && (
+        {mode !== 'reset' && mode !== 'otp' && (
           <TurnstileWidget
             action={`auth_${mode}`}
             theme={isDark ? 'dark' : 'light'}
@@ -871,9 +1026,29 @@ export default function AuthModal({
                 ? 'Create Free Account'
                 : mode === 'forgot'
                   ? 'Send Reset Link'
-                  : 'Update Password'}
+                  : mode === 'otp'
+                    ? 'Verify & Continue'
+                    : 'Update Password'}
         </button>
       </form>
+
+      {mode === 'otp' && (
+        <div className="mt-3 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+          Did not receive the code?{' '}
+          {resendIn > 0 ? (
+            <span className="font-semibold">Resend in {resendIn}s</span>
+          ) : (
+            <button
+              type="button"
+              onClick={handleResendOtp}
+              disabled={loading}
+              className="font-semibold text-[#EA580C] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50"
+            >
+              Resend code
+            </button>
+          )}
+        </div>
+      )}
 
       {(mode === 'forgot' || mode === 'reset') && (
         <div className="mt-3 text-center">
