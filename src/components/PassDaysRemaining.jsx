@@ -10,10 +10,10 @@ export function getPassDays(profile) {
   if (Number.isNaN(expiry.getTime())) return null;
   const daysLeft = Math.max(0, Math.ceil((expiry.getTime() - Date.now()) / 86400000));
   const passType = resolvePassType(profile);
-  let totalDays = passType.totalDays || 365;
+  let totalDays = passType.totalDays || 547;
   if (passType.key === 'points') totalDays = Math.max(7, Math.ceil(daysLeft / 7) * 7);
   if (passType.key === 'coupon') totalDays = Math.max(7, daysLeft);
-  if (passType.key === 'admin_grant') totalDays = Math.max(365, daysLeft);
+  if (passType.key === 'admin_grant') totalDays = Math.max(547, daysLeft);
   const sourceLabel = passType.label;
   totalDays = Math.max(totalDays, daysLeft, 1);
   const usedDays = Math.max(0, totalDays - daysLeft);

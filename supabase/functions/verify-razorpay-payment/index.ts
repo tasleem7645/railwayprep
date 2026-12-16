@@ -117,7 +117,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 365;
+    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 547;
     const expiryIso = new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: payRow } = await adminClient

@@ -2,7 +2,7 @@
 // every leaderboard remains ordered strictly by performance.
 export const PASS_TYPES = {
   maha_pack_vip: {
-    key: 'maha_pack_vip', label: 'Maha Pack VIP', shortLabel: 'VIP', tierLabel: 'Golden Tier', totalDays: 365, vip: true, premium: true,
+    key: 'maha_pack_vip', label: 'Maha Pack VIP', shortLabel: 'VIP', tierLabel: 'Golden Tier', totalDays: 547, vip: true, premium: true,
     badgeClass: 'bg-gradient-to-r from-[#7C4A03] via-[#B7791F] to-[#F6C453] text-[#2A1A00] border border-[#FFE08A] shadow-[0_2px_14px_rgba(217,164,65,0.55)]',
     rowClass: 'border-[#D9A441] bg-gradient-to-r from-[#FFF7D6] via-[#FFFBEB] to-white shadow-[0_8px_26px_rgba(217,164,65,0.28)]',
     avatarClass: 'bg-gradient-to-br from-[#8A5A00] via-[#D9A441] to-[#FFE08A] text-[#2A1A00] ring-2 ring-[#F6C453] shadow-[0_0_14px_rgba(217,164,65,0.55)]',
@@ -11,7 +11,7 @@ export const PASS_TYPES = {
     accentClass: 'text-[#B7791F]', tintClass: 'bg-[#FFF3C4] text-[#7C4A03]',
   },
   pass_pro_annual: {
-    key: 'pass_pro_annual', label: 'Pass Pro Annual', shortLabel: 'Pass Pro', tierLabel: 'Silver Tier', totalDays: 365, vip: true, premium: true,
+    key: 'pass_pro_annual', label: 'Pass Pro (18M)', shortLabel: 'Pass Pro', tierLabel: 'Silver Tier', totalDays: 547, vip: true, premium: true,
     badgeClass: 'bg-gradient-to-r from-[#64748B] via-[#CBD5E1] to-[#F8FAFC] text-[#1E293B] border border-[#94A3B8] shadow-[0_2px_12px_rgba(100,116,139,0.35)]',
     rowClass: 'border-[#94A3B8] bg-gradient-to-r from-[#F1F5F9] via-white to-[#E2E8F0] shadow-[0_6px_22px_rgba(100,116,139,0.20)]',
     avatarClass: 'bg-gradient-to-br from-[#64748B] via-[#CBD5E1] to-white text-[#1E293B] ring-2 ring-[#94A3B8] shadow-[0_0_12px_rgba(148,163,184,0.45)]',
@@ -47,7 +47,7 @@ export const PASS_TYPES = {
     accentClass: 'text-[#BE185D]', tintClass: 'bg-[#FCE7F3] text-[#9D174D]',
   },
   admin_grant: {
-    key: 'admin_grant', label: 'Admin Granted', shortLabel: 'Admin Granted', tierLabel: 'Purple Tier', totalDays: 365, vip: true, premium: true,
+    key: 'admin_grant', label: 'Admin Granted', shortLabel: 'Admin Granted', tierLabel: 'Purple Tier', totalDays: 547, vip: true, premium: true,
     badgeClass: 'bg-gradient-to-r from-[#581C87] via-[#7C3AED] to-[#C084FC] text-white border border-[#E9D5FF] shadow-[0_2px_12px_rgba(124,58,237,0.38)]',
     rowClass: 'border-[#A855F7] bg-gradient-to-r from-[#FAF5FF] to-white shadow-[0_6px_20px_rgba(124,58,237,0.18)]',
     avatarClass: 'bg-gradient-to-br from-[#581C87] to-[#C084FC] text-white ring-2 ring-[#A855F7] shadow-[0_0_12px_rgba(168,85,247,0.42)]',

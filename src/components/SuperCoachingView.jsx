@@ -1569,7 +1569,7 @@ export default function SuperCoachingView({
                         onClick={handleDownloadClick}
                         className="min-h-[44px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-black shrink-0 cursor-pointer transition-colors"
                       >
-                        {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹49)'}
+                        {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹99 · 18M)'}
                       </button>
                     </div>
                   </div>

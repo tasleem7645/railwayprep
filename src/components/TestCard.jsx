@@ -150,7 +150,7 @@ export default function TestCard({
             className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
           >
             <Lock className="w-3.5 h-3.5" />
-            <span>Unlock with Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
+            <span>Unlock with Pass Pro (<span className="line-through opacity-75">₹{MONETIZATION_CONFIG.payments.passProRegularPrice || 350}</span> ₹{MONETIZATION_CONFIG.payments.passProPrice} · 18M)</span>
           </button>
         </div>
       ) : hasAttempt ? (

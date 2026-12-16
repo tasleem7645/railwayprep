@@ -21,12 +21,12 @@ export function buildReceiptNo(payment: Record<string, unknown>): string {
 
 export function resolvePlanDisplayName(p: Record<string, unknown>): string {
   const notes = String(p.notes || '').toUpperCase();
-  const amt = Number(p.amount || 49);
-  if (notes.includes('MAHA') || amt >= 120) return 'Railway Maha Pack VIP (365 Days)';
+  const amt = Number(p.amount || 99);
+  if (notes.includes('MAHA') || amt >= 120) return 'Railway Maha Pack VIP (547 Days)';
   if (notes.includes('15D') || notes.includes('EXPRESS') || (amt > 0 && amt <= 25)) {
     return 'Exam Express / CBAT Pass (15 Days)';
   }
-  return 'RailwayPrep Pass Pro (365 Days)';
+  return 'RailwayPrep Pass Pro (547 Days · 18M)';
 }
 
 export function enrichPayment(p: Record<string, unknown>, profileName?: string) {

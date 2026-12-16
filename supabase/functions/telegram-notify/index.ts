@@ -107,7 +107,7 @@ function buildPaymentCard(p: Record<string, unknown>, studentName = '') {
     `💳 <b>Pass Pro Payment Request</b>\n` +
     `• Receipt: <code>${escHtml(receipt)}</code>\n` +
     `• Student: <b>${escHtml(name)}</b> (<code>${escHtml(p.user_email || 'Unknown')}</code>)\n` +
-    `• Amount: <b>₹${escHtml(p.amount ?? 49)}</b> (${escHtml(p.payment_method || 'upi_utr')})\n` +
+    `• Amount: <b>₹${escHtml(p.amount ?? 99)}</b> (${escHtml(p.payment_method || 'upi_utr')})\n` +
     `• UTR / Ref: <code>${escHtml(p.utr_or_payment_id || '-')}</code>\n` +
     `• Submitted: ${escHtml(istTime)} IST` +
     notesLine;
@@ -180,13 +180,13 @@ async function approvePaymentRecord(
 
   const nowIso = new Date().toISOString();
   const notesUpper = String(pRow.notes || '').toUpperCase();
-  const amtNum = Number(pRow.amount || 49);
+  const amtNum = Number(pRow.amount || 99);
   const explicitPlan = String(pRow.plan_key || '').trim();
   const validityDays = explicitPlan === 'cbat_express_15d'
     ? 15
     : (explicitPlan === 'pass_pro_annual' || explicitPlan === 'maha_pack_vip')
-      ? 365
-      : (notesUpper.includes('15D') || notesUpper.includes('EXPRESS') || (amtNum > 0 && amtNum <= 25) ? 15 : 365);
+      ? 547
+      : (notesUpper.includes('15D') || notesUpper.includes('EXPRESS') || (amtNum > 0 && amtNum <= 25) ? 15 : 547);
   const expiresIso = new Date(Date.now() + validityDays * 86400 * 1000).toISOString();
 
   const { error: upPayErr } = await adminClient
@@ -658,7 +658,7 @@ async function handleTelegramWebhookUpdate(
     }
 
     const nowIso = new Date().toISOString();
-    const expiresIso = new Date(Date.now() + 365 * 86400 * 1000).toISOString();
+    const expiresIso = new Date(Date.now() + 547 * 86400 * 1000).toISOString();
     await adminClient
       .from('profiles')
       .update({
@@ -675,7 +675,7 @@ async function handleTelegramWebhookUpdate(
     await tgCall(botToken, 'sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `👑 <b>Pass Pro Granted!</b>\n• Student: <b>${escHtml(uRow.full_name || targetEmail)}</b> (<code>${escHtml(targetEmail)}</code>)\n• Plan: <b>${wantPaid ? 'paid' : 'admin_grant'}</b> (${wantAdFree ? 'Ad-Free' : 'With Ads'})\n• Valid: 365 Days + Google Sheet Synced`,
+      text: `👑 <b>Pass Pro Granted!</b>\n• Student: <b>${escHtml(uRow.full_name || targetEmail)}</b> (<code>${escHtml(targetEmail)}</code>)\n• Plan: <b>${wantPaid ? 'paid' : 'admin_grant'}</b> (${wantAdFree ? 'Ad-Free' : 'With Ads'})\n• Valid: 547 Days (18 Months) + Google Sheet Synced`,
     });
     return jsonRes({ ok: true, cmd, granted: targetEmail, ad_free: wantAdFree });
   }
@@ -869,7 +869,7 @@ Deno.serve(async (req) => {
       if (!matchPay) {
         return jsonRes({ ok: true, matched: false, utr: rawUtr });
       }
-      if (bankAmount > 0 && bankAmount < Number(matchPay.amount || 49)) {
+      if (bankAmount > 0 && bankAmount < Number(matchPay.amount || 99)) {
         await tgCall(BOT_TOKEN, 'sendMessage', {
           chat_id: ADMIN_CHAT_ID,
           parse_mode: 'HTML',
@@ -891,7 +891,7 @@ Deno.serve(async (req) => {
             `🤖 <b>Auto-Verified ₹${escHtml(matchPay.amount)} via Bank Email!</b>\n` +
             `• Student: <code>${escHtml(matchPay.user_email)}</code>\n` +
             `• UTR: <code>${escHtml(rawUtr)}</code>\n` +
-            `• Pass Pro 365 Days Unlocked + Google Sheet &amp; Email Receipt Sent!`,
+            `• Pass Pro 547 Days (18M) Unlocked + Google Sheet &amp; Email Receipt Sent!`,
         });
       }
       return jsonRes({ ok: true, matched: true, approved: res.ok, payment_id: matchPay.id });

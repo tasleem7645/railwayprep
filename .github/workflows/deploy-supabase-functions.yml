@@ -13,6 +13,7 @@ on:
       - 'supabase/functions/verify-razorpay-payment/**'
       - 'supabase/functions/razorpay-webhook/**'
       - 'supabase/functions/ai-tutor/**'
+      - 'supabase/functions/mobile-password-auth/**'
       - '.github/workflows/deploy-supabase-functions.yml'
       - 'supabase_admin_ledger_fix.sql'
       - 'supabase_ai_tutor_cache.sql'
@@ -25,6 +26,7 @@ on:
       - 'supabase/migrations/20261214_consent_adsense_and_site_visits.sql'
       - 'supabase/migrations/20261214_admin_full_access_v3.sql'
       - 'supabase/migrations/20261214_security_advisor_hardening.sql'
+      - 'supabase/migrations/20261216_new_year_18m_offer_and_mobile_auth.sql'
   workflow_dispatch:
 
 jobs:
@@ -63,6 +65,7 @@ jobs:
           npx -y supabase functions deploy verify-razorpay-payment --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy razorpay-webhook --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy ai-tutor --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy mobile-password-auth --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
       - name: Apply Admin Ledger & AI Cache SQL via Management API
         if: steps.check_token.outputs.ready == 'true'
@@ -84,6 +87,7 @@ jobs:
               'supabase/migrations/20261214_consent_adsense_and_site_visits.sql',
               'supabase/migrations/20261214_admin_full_access_v3.sql',
               'supabase/migrations/20261214_security_advisor_hardening.sql',
+              'supabase/migrations/20261216_new_year_18m_offer_and_mobile_auth.sql',
           ):
               if not os.path.exists(fname):
                   continue

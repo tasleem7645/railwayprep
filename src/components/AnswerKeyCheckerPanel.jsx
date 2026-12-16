@@ -940,8 +940,8 @@ export default function AnswerKeyCheckerPanel({
   const walletBalanceInr = getEffectiveWalletBalance(profile, user);
   const passProQuote = computeWalletCheckoutQuote({
     planKey: 'pass_pro_annual',
-    basePrice: 49,
-    walletBalance: user ? walletBalanceInr : 10,
+    basePrice: 99,
+    walletBalance: user ? walletBalanceInr : 40,
     useWallet: true,
   });
 
@@ -3955,13 +3955,13 @@ export default function AnswerKeyCheckerPanel({
         <div className="rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#252B3B] rp-keep-dark p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#EA580C] text-[10px] font-black uppercase tracking-wider">
-              Pass Pro · ₹49 / Year Only
+              1 Yr + 6M Free · ₹350 → ₹99 Only
             </span>
             <h3 className="text-base sm:text-xl font-extrabold text-white">
               Boost Your CBT-2 Rank with 3,110+ Mock Tests &amp; 21,483+ Solved PYQs
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Full-length TCS iON / Digialm interface mocks, shift-wise PYQ practice, and ad-free notes.
+              Full-length TCS iON / Digialm interface mocks, shift-wise PYQ practice, and ₹40 Signup + ₹40/Refer bonus.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -3977,7 +3977,7 @@ export default function AnswerKeyCheckerPanel({
               onClick={() => onOpenPassPro?.('answer_key_strip')}
               className="min-h-[42px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer shadow-xs"
             >
-              Unlock Pass Pro ₹49/yr →
+              Unlock 18M Pass Pro (₹99) →
             </button>
           </div>
         </div>

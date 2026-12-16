@@ -10,6 +10,7 @@ import {
   EyeOff,
   ChevronDown,
   ArrowLeft,
+  Phone,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import {
@@ -32,6 +33,13 @@ import {
 import { isAndroidApp } from '../utils/appUpdateCheck';
 import { startGoogleSignInInApp } from '../utils/androidAppAuth';
 import { getStoredTheme, THEME_EVENT } from '../utils/theme';
+
+const normalizeIndianMobileInput = (raw = '') => {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : '';
+};
 
 const isPasswordRecoveryUrl = () => {
   try {
@@ -63,6 +71,7 @@ export default function AuthModal({
   const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [mobileNumber, setMobileNumber] = useState('');
   const [password, setPassword] = useState('');
   const [refCode, setRefCode] = useState('');
   const [showRef, setShowRef] = useState(false);
@@ -276,12 +285,17 @@ export default function AuthModal({
         }
         const pwError = validatePassword(password);
         if (pwError) throw new Error(pwError);
+        const cleanedMobile = mobileNumber.trim() ? normalizeIndianMobileInput(mobileNumber) : '';
+        if (mobileNumber.trim() && !cleanedMobile) {
+          throw new Error('Please enter a valid 10-digit Indian mobile number (starts with 6–9).');
+        }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
             data: {
               full_name: fullName.trim(),
+              phone: cleanedMobile || null,
               referred_by_code: refCode.trim() ? refCode.trim().toUpperCase() : null,
               exam_preferences: examPreferences,
               exam_goal: examById(examPreferences[0])?.label || null,
@@ -292,7 +306,7 @@ export default function AuthModal({
         });
         if (error) throw error;
         saveExamPreferences(examPreferences);
-        trackEvent('sign_up', { method: 'email' });
+        trackEvent('sign_up', { method: cleanedMobile ? 'email_mobile' : 'email' });
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose?.();
@@ -302,17 +316,46 @@ export default function AuthModal({
           );
         }
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
-        if (error) throw error;
-        trackEvent('login', { method: 'email' });
-        if (onAuthSuccess) onAuthSuccess(data.session);
-        onClose?.();
+        const rawIdentifier = email.trim();
+        if (rawIdentifier.includes('@')) {
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: rawIdentifier,
+            password,
+          });
+          if (error) throw error;
+          trackEvent('login', { method: 'email' });
+          if (onAuthSuccess) onAuthSuccess(data.session);
+          onClose?.();
+        } else {
+          const normalizedMobile = normalizeIndianMobileInput(rawIdentifier);
+          if (!normalizedMobile) {
+            throw new Error('Enter a valid email ID or 10-digit mobile number.');
+          }
+          const { data: fnData, error: fnErr } = await supabase.functions.invoke('mobile-password-auth', {
+            body: { identifier: normalizedMobile, password },
+          });
+          if (fnErr || !fnData?.session) {
+            let serverMsg = fnData?.error || '';
+            if (!serverMsg && fnErr?.context?.json) {
+              try {
+                const parsed = await fnErr.context.json();
+                serverMsg = parsed?.error || '';
+              } catch {}
+            }
+            throw new Error(serverMsg || 'Invalid mobile number or password.');
+          }
+          const { data: sessData, error: sessErr } = await supabase.auth.setSession({
+            access_token: fnData.session.access_token,
+            refresh_token: fnData.session.refresh_token,
+          });
+          if (sessErr) throw sessErr;
+          trackEvent('login', { method: 'mobile' });
+          if (onAuthSuccess) onAuthSuccess(sessData?.session || fnData.session);
+          onClose?.();
+        }
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Authentication failed. Please check email and password.');
+      setErrorMsg(err.message || 'Authentication failed. Please check your details and password.');
     } finally {
       setLoading(false);
     }
@@ -473,7 +516,9 @@ export default function AuthModal({
       ? 'Enter your email address to receive a password reset link.'
       : mode === 'reset'
         ? 'Choose a new password for your account.'
-        : 'Practice mock tests, live contests and answer keys.');
+        : mode === 'signup'
+          ? 'Get ₹40 Study Wallet bonus + free mock tests & answer keys.'
+          : 'Sign in with Google, Email ID or Mobile Number.');
 
   const cardContent = (
     <div
@@ -641,18 +686,41 @@ export default function AuthModal({
         {mode !== 'reset' && (
           <div>
             <label htmlFor="auth-email" className={labelClass}>
-              Email Address
+              {mode === 'login' ? 'Email ID or Mobile Number' : 'Email Address'}
             </label>
             <div className="relative">
               <Mail className={iconClass} aria-hidden="true" />
               <input
                 id="auth-email"
-                type="email"
+                type={mode === 'login' ? 'text' : 'email'}
+                inputMode={mode === 'login' ? 'text' : 'email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                autoComplete="email"
+                placeholder={mode === 'login' ? 'you@example.com or 10-digit mobile' : 'you@example.com'}
+                autoComplete={mode === 'login' ? 'username' : 'email'}
                 required
+                className={inputClass}
+              />
+            </div>
+          </div>
+        )}
+
+        {mode === 'signup' && (
+          <div>
+            <label htmlFor="auth-mobile" className={labelClass}>
+              Mobile Number <span className="font-normal text-[#94A3B8] dark:text-[#64748B]">(Optional · for mobile login)</span>
+            </label>
+            <div className="relative">
+              <Phone className={iconClass} aria-hidden="true" />
+              <input
+                id="auth-mobile"
+                type="tel"
+                inputMode="numeric"
+                maxLength={14}
+                value={mobileNumber}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                placeholder="10-digit mobile number (e.g. 9876543210)"
+                autoComplete="tel-national"
                 className={inputClass}
               />
             </div>

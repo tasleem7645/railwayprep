@@ -6,22 +6,22 @@ import { drawQrCodeOnCanvas } from './qrCanvas.js';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig.js';
 
 export function generateOrderCode(user, fallbackSeed = '') {
-  const raw = String(user?.id || user?.email || fallbackSeed || 'VIP49').replace(/[^a-zA-Z0-9]/g, '');
-  const tail = raw.slice(0, 6).toUpperCase() || 'VIP49';
+  const raw = String(user?.id || user?.email || fallbackSeed || 'VIP99').replace(/[^a-zA-Z0-9]/g, '');
+  const tail = raw.slice(0, 6).toUpperCase() || 'VIP99';
   return `RP${tail}`;
 }
 
 export function buildUpiPaymentUri({
   upiId,
   payeeName = 'RailwayPrep PRO',
-  amount = 49,
+  amount = 99,
   orderNote = 'RailwayPrepVIP',
   appScheme = 'upi', // 'upi' | 'gpay' | 'phonepe' | 'paytm'
 }) {
   // Keep literal '@' in VPA per NPCI UPI deep-linking spec
   const cleanId = String(upiId || '').trim().replace(/[^a-zA-Z0-9._@-]/g, '');
   const cleanPn = encodeURIComponent(String(payeeName || 'RailwayPrep PRO').trim());
-  const cleanAm = encodeURIComponent(String(Number(amount) || 49));
+  const cleanAm = encodeURIComponent(String(Number(amount) || 99));
   const cleanTn = encodeURIComponent(String(orderNote || 'RailwayPrepVIP').trim());
   const query = `pa=${cleanId}&pn=${cleanPn}&am=${cleanAm}&cu=INR&tn=${cleanTn}`;
 
@@ -67,8 +67,8 @@ function buildReceiptData({ payment, user, profile, planName, validityDays }) {
   const issuedAt = payment?.verified_at || payment?.created_at || new Date().toISOString();
   const validUntil = profile?.pass_pro_expires_at
     ? new Date(profile.pass_pro_expires_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-    : `${validityDays || payments.passProValidityDays || 365} Days from Approval`;
-  const amountInr = Number(payment?.amount || payments.passProPrice || 49);
+    : `${validityDays || payments.passProValidityDays || 547} Days from Approval`;
+  const amountInr = Number(payment?.amount || payments.passProPrice || 99);
   const receiptNo = `RP-${String(payment?.id || utr).replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase()}`;
   const studentName =
     profile?.full_name || user?.user_metadata?.full_name || (user?.email ? user.email.split('@')[0] : 'Aspirant');
@@ -83,7 +83,7 @@ function buildReceiptData({ payment, user, profile, planName, validityDays }) {
     validUntil,
     studentName,
     studentEmail,
-    planName: planName || `RailwayPrep Pass Pro (${validityDays || payments.passProValidityDays || 365} Days VIP)`,
+    planName: planName || `RailwayPrep Pass Pro (${validityDays || payments.passProValidityDays || 547} Days VIP)`,
     upiId: payments.upiId || 'railwayprep@pz',
     brandName: business.brandName || 'RailwayPrep PRO',
     websiteUrl: business.websiteUrl || 'https://railwayprep.com',

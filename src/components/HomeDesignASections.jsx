@@ -185,7 +185,7 @@ export default function HomeDesignASections({
                 ALL RRB EXAMS
               </span>
               <h2 className="mt-3 text-[26px] sm:text-[32px] font-bold leading-tight" style={{ color: '#FFFFFF' }}>
-                Pass Pro ₹49/year
+                Pass Pro 1 Yr + 6M Free · ₹99 (Was ₹350)
               </h2>
               <ul className="mt-3 space-y-2 text-[14.5px] sm:text-[15.5px] text-white/90">
                 <li className="flex items-start gap-2">

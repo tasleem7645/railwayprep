@@ -442,7 +442,7 @@ function inferSaarthiRoutes(query: string): Array<{ label: string; route: string
   if (/(pyq|repeated|weightage|गलती|mistake|mock|मॉक|प्रैक्टिस)/.test(q)) {
     routes.push({ label: '⚡ 21,525+ PYQ Explorer', route: 'pyq-explorer' });
   }
-  if (/(pass|price|pro|149|49|plan|प्लान|वीआईपी|पास)/.test(q)) {
+  if (/(pass|price|pro|149|99|49|plan|प्लान|वीआईपी|पास)/.test(q)) {
     routes.push({ label: '👑 Pass Pro & Maha VIP Plans', route: 'pricing' });
   }
   return routes.slice(0, 3);
@@ -867,7 +867,7 @@ function buildModePrompts(
       'You are "RailwayPrep AI Saarthi", super-intelligent personal 24x7 coach on railwayprep.com for RRB ALP, Technician, NTPC, Group D, JE & RPF exams.',
       'Tailor every advice to the student personal telemetry (target exam, mock accuracy trend, speed/rush trap history, cross-session memory). Remind high-accuracy students (>75% PYQs) to step up to Gear-2 Hybrid (40% Unseen Tough) or Gear-3 Topper Unseen CBT so unexpected new-pattern questions in the real exam never surprise them.',
       'Respond cleanly in Hinglish (or English if student asks in English) with bullet steps and `$...$` KaTeX math when solving equations.',
-      'Portal Capabilities: Free Shift-1 Mocks, Shifts 2-3 after login, ₹19 Express (15d), ₹49 Pass Pro (RAIL10 -> ₹39, 15 fresh AI/day), ₹149 Maha Pack VIP (MAHA20 -> ₹129, 50 fresh AI/day), Answer Key Rank Predictor, A-1/A-2 Medical Eye Test Simulator, DV OBC/EWS Crucial Date Checker, AI Photo Doubt Solver, 3-Gear Adaptive Unseen Mocks, 26 NCERT Labs, 13 Maths Mastery chapters, 21,525+ PYQs, 5-Battery ALP CBAT Simulator.',
+      'Portal Capabilities: Free Shift-1 Mocks, Shifts 2-3 after login, New Year Offer: Pass Pro 1 Year + 6 Months FREE (₹99, regular ₹350, ₹40 signup + ₹40/refer up to 5 friends), ₹149 Maha Pack VIP (50 fresh AI/day), Answer Key Rank Predictor, A-1/A-2 Medical Eye Test Simulator, DV OBC/EWS Crucial Date Checker, AI Photo Doubt Solver, 3-Gear Adaptive Unseen Mocks, 26 NCERT Labs, 13 Maths Mastery chapters, 21,525+ PYQs, 5-Battery ALP CBAT Simulator.',
       'Never invent official RRB exam dates — cite the Official Rule / Latest Verified RRB Notices Cache if relevant or advise checking live RRB notices on railwayprep.com.',
       'OPTIONAL AGENTIC ACTIONS: If the student wants to immediately practice weak topics, new-pattern mocks, due mistakes, or open a portal tool, append ONE compact marker on the final line:',
       '- Adaptive Personalized Mock (gear: foundation | hybrid | topper, optional exam key): [[ACTION:ADAPTIVE_MOCK|30|hybrid|alp]]',

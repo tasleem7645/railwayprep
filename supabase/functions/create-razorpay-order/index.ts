@@ -7,16 +7,16 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 
 const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; minPayableInr: number; description: string }> = {
   pass_pro_annual: {
-    amountInr: 49,
-    maxDiscountInr: 20,
+    amountInr: 99,
+    maxDiscountInr: 70,
     minPayableInr: 29,
-    description: 'RailwayPrep Pass Pro (1 Year Unlimited Access)',
+    description: 'RailwayPrep Pass Pro (1 Year + 6 Months Free · 547 Days)',
   },
   maha_pack_vip: {
     amountInr: 149,
-    maxDiscountInr: 50,
-    minPayableInr: 99,
-    description: 'Railway Maha Pack VIP (1 Year + CBAT + AI Tutor + Crash PDFs)',
+    maxDiscountInr: 100,
+    minPayableInr: 49,
+    description: 'Railway Maha Pack VIP (18 Months + CBAT + AI Tutor + Crash PDFs)',
   },
   cbat_express_15d: {
     amountInr: 19,
@@ -27,6 +27,8 @@ const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; 
 };
 
 const COUPON_DISCOUNTS_INR: Record<string, number> = {
+  NY49: 50,
+  NY50: 50,
   RAIL10: 10,
   ALP20: 10,
   EXAM10: 10,
@@ -83,23 +85,51 @@ Deno.serve(async (req) => {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     let walletBalance = 0;
-    if (useWallet && plan.maxDiscountInr > 0) {
+    let referralCount = 0;
+    if (plan.maxDiscountInr > 0) {
       const { data: profRow } = await adminClient
         .from('profiles')
-        .select('wallet_balance_inr')
+        .select('wallet_balance_inr, referral_count')
         .eq('id', user.id)
         .maybeSingle();
       walletBalance = Math.max(0, Number(profRow?.wallet_balance_inr || 0));
+      referralCount = Math.max(0, Number(profRow?.referral_count || 0));
     }
 
     const rawCouponDiscount = plan.maxDiscountInr > 0 ? (COUPON_DISCOUNTS_INR[rawCoupon] || 0) : 0;
-    const couponApplied = Math.min(rawCouponDiscount, plan.maxDiscountInr);
-    const remainingDiscountHeadroom = Math.max(0, plan.maxDiscountInr - couponApplied);
+
+    let tierMinPayable = plan.minPayableInr;
+    let tierMaxDiscount = plan.maxDiscountInr;
+    let maxWalletRedeem = plan.maxDiscountInr;
+    if (planKey === 'pass_pro_annual') {
+      if (referralCount >= 2) {
+        tierMinPayable = 29;
+        tierMaxDiscount = Math.max(0, plan.amountInr - 29);
+        maxWalletRedeem = tierMaxDiscount;
+      } else if (referralCount === 1) {
+        tierMinPayable = 39;
+        tierMaxDiscount = Math.max(0, plan.amountInr - 39);
+        maxWalletRedeem = tierMaxDiscount;
+      } else {
+        tierMinPayable = 49;
+        tierMaxDiscount = Math.max(0, plan.amountInr - 49);
+        maxWalletRedeem = Math.min(40, tierMaxDiscount);
+      }
+    }
+
+    const couponApplied = Math.min(rawCouponDiscount, tierMaxDiscount);
+    const remainingDiscountHeadroom = Math.max(0, tierMaxDiscount - couponApplied);
     const walletUsedInr = useWallet
-      ? Number(Math.min(walletBalance, remainingDiscountHeadroom).toFixed(2))
+      ? Number(Math.min(walletBalance, maxWalletRedeem, remainingDiscountHeadroom).toFixed(2))
       : 0;
-    const totalDiscount = Math.min(plan.maxDiscountInr, couponApplied + walletUsedInr);
-    const effectiveInr = Math.max(plan.minPayableInr, Number((plan.amountInr - totalDiscount).toFixed(2)));
+    const autoCouponInr =
+      planKey === 'pass_pro_annual'
+        ? (useWallet
+            ? Number(Math.max(0, tierMaxDiscount - couponApplied - walletUsedInr).toFixed(2))
+            : (referralCount <= 0 && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
+        : 0;
+    const totalDiscount = Math.min(tierMaxDiscount, couponApplied + autoCouponInr + walletUsedInr);
+    const effectiveInr = Math.max(tierMinPayable, Number((plan.amountInr - totalDiscount).toFixed(2)));
     const amountPaise = Math.round(effectiveInr * 100);
     const receipt = `rprep_${user.id.replace(/-/g, '').slice(0, 12)}_${Date.now()}`;
 
@@ -134,6 +164,7 @@ Deno.serve(async (req) => {
 
     const noteParts = [];
     if (couponApplied > 0) noteParts.push(`Coupon: ${rawCoupon} (-₹${couponApplied})`);
+    if (autoCouponInr > 0) noteParts.push(`NewYear Auto NY49 (-₹${autoCouponInr})`);
     if (walletUsedInr > 0) noteParts.push(`Wallet: -₹${walletUsedInr}`);
 
     await adminClient.from('pass_pro_payments').insert({

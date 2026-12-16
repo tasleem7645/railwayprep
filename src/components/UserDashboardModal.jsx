@@ -1250,7 +1250,7 @@ export default function UserDashboardModal({
                             : 'bg-[#EA580C]/10 text-[#EA580C]'
                         }`}
                       >
-                        {hasPassPro ? 'PRO ACTIVE' : '₹49/YR'}
+                        {hasPassPro ? 'PRO ACTIVE' : '₹99 · 18M'}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-between text-xs">
@@ -1263,7 +1263,7 @@ export default function UserDashboardModal({
                       <div className="text-right">
                         <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Referrals</div>
                         <div className="text-sm font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">
-                          {profile?.referral_count || 0} / 4 Friends
+                          {profile?.referral_count || 0} / 5 Friends
                         </div>
                       </div>
                     </div>
@@ -1779,7 +1779,11 @@ export default function UserDashboardModal({
                           </span>
                         </>
                       ) : (
-                        <span>₹49<span className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">/year</span></span>
+                        <span className="flex items-baseline gap-1.5">
+                          <span>₹99</span>
+                          <span className="text-xs text-[#94A3B8] line-through">₹350</span>
+                          <span className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">/ 18 Months (1 Yr + 6M Free)</span>
+                        </span>
                       )}
                     </div>
                     <div className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-1">3,110+ Mock Tests · 21,483+ PYQs · Ad-Free PDF Notes</div>
@@ -1875,7 +1879,7 @@ export default function UserDashboardModal({
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="text-[#5B6570] dark:text-[#94A3B8]">Verified Referrals</div>
                   <div className="text-[#EA580C] dark:text-[#FF8A3D] font-black text-sm mt-1">
-                    {profile?.referral_count || 0} / 4 Friends (+₹5/friend)
+                    {profile?.referral_count || 0} / 5 Friends (+₹40/friend)
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
@@ -1887,12 +1891,7 @@ export default function UserDashboardModal({
                   <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
                     {hasPassPro
                       ? 'Pass Pro active'
-                      : `Pay ₹${computeWalletCheckoutQuote({
-                          planKey: 'pass_pro_annual',
-                          basePrice: 49,
-                          walletBalance: getEffectiveWalletBalance(profile, user),
-                          useWallet: true,
-                        }).finalPayable} for 1-Yr Pass Pro`}
+                      : 'Applies automatically at Pass Pro checkout'}
                   </div>
                 </div>
               </div>
@@ -1903,7 +1902,7 @@ export default function UserDashboardModal({
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-black text-[#1D6FB8] dark:text-[#60A5FA] uppercase tracking-wide">
                       <Gift className="w-4 h-4" />
-                      <span>Direct Referral Invite Link (Refer 4 Friends = 90 Days Free Pro)</span>
+                      <span>Direct Referral Invite Link (₹40 Signup + ₹40/Refer Upto 5 Friends)</span>
                     </div>
                     <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
                       Share this direct link with friends. When they sign up and verify through it, your count updates automatically.

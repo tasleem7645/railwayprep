@@ -195,20 +195,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [manualPayOpen, setManualPayOpen] = useState(false);
   const [manualPay, setManualPay] = useState({
     email: '',
-    amount: 49,
+    amount: 99,
     planKey: 'pass_pro_annual',
     method: 'manual_upi',
     utr: '',
-    days: 365,
+    days: 547,
     adFree: true,
     note: '',
   });
   const [rollbackConfirmId, setRollbackConfirmId] = useState(null);
   const [pricingForm, setPricingForm] = useState({
     active: false,
-    passProPrice: '49',
+    passProPrice: '99',
     mahaPackPrice: '149',
-    flashBadge: 'FLASH SALE',
+    flashBadge: '1 YR + 6M FREE',
   });
   const [maintenanceForm, setMaintenanceForm] = useState({ enabled: false, message: '' });
 
@@ -248,9 +248,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       if (map.pricing_config) {
         setPricingForm({
           active: Boolean(map.pricing_config.active),
-          passProPrice: String(map.pricing_config.passProPrice ?? '49'),
+          passProPrice: String(map.pricing_config.passProPrice ?? '99'),
           mahaPackPrice: String(map.pricing_config.mahaPackPrice ?? '149'),
-          flashBadge: map.pricing_config.flashBadge || 'FLASH SALE',
+          flashBadge: map.pricing_config.flashBadge || '1 YR + 6M FREE',
         });
       }
       if (map.maintenance) {
@@ -1233,7 +1233,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     <p className="text-xs font-black uppercase tracking-wider text-[#EA580C]">Add Direct / Manual Paid Transaction (Auto-Activates Ad-Free Pass Pro)</p>
                     <div className="grid sm:grid-cols-3 gap-2">
                       <input className={inputCls} placeholder="Student registered email *" value={manualPay.email} onChange={(e) => setManualPay((s) => ({ ...s, email: e.target.value }))} />
-                      <input type="number" className={inputCls} placeholder="Amount INR (e.g. 49)" value={manualPay.amount} onChange={(e) => setManualPay((s) => ({ ...s, amount: Number(e.target.value) }))} />
+                      <input type="number" className={inputCls} placeholder="Amount INR (e.g. 99)" value={manualPay.amount} onChange={(e) => setManualPay((s) => ({ ...s, amount: Number(e.target.value) }))} />
                       <select className={inputCls} value={manualPay.planKey} onChange={(e) => setManualPay((s) => ({ ...s, planKey: e.target.value }))}>
                         <option value="pass_pro_annual">Pass Pro Annual</option>
                         <option value="maha_pack_vip">Maha Pack VIP</option>
@@ -1245,7 +1245,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         <option value="bank_transfer">Bank IMPS / NEFT</option>
                       </select>
                       <input className={inputCls} placeholder="UTR / Ref ID (optional)" value={manualPay.utr} onChange={(e) => setManualPay((s) => ({ ...s, utr: e.target.value }))} />
-                      <input type="number" className={inputCls} placeholder="Days (365)" value={manualPay.days} onChange={(e) => setManualPay((s) => ({ ...s, days: Number(e.target.value) }))} />
+                      <input type="number" className={inputCls} placeholder="Days (547)" value={manualPay.days} onChange={(e) => setManualPay((s) => ({ ...s, days: Number(e.target.value) }))} />
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="flex items-center gap-2 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
@@ -1261,17 +1261,17 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           onClick={() => act('manual-pay', async () => {
                             const { error } = await supabase.rpc('admin_manual_payment', {
                               p_email: manualPay.email.trim(),
-                              p_amount: Number(manualPay.amount || 49),
+                              p_amount: Number(manualPay.amount || 99),
                               p_plan_key: manualPay.planKey,
                               p_method: manualPay.method,
                               p_utr: manualPay.utr.trim(),
-                              p_days: Number(manualPay.days || 365),
+                              p_days: Number(manualPay.days || 547),
                               p_ad_free: Boolean(manualPay.adFree),
                               p_note: manualPay.note.trim() || 'Manual payment recorded by admin',
                             });
                             if (error) throw error;
                             setManualPayOpen(false);
-                            setManualPay({ email: '', amount: 49, planKey: 'pass_pro_annual', method: 'manual_upi', utr: '', days: 365, adFree: true, note: '' });
+                            setManualPay({ email: '', amount: 99, planKey: 'pass_pro_annual', method: 'manual_upi', utr: '', days: 547, adFree: true, note: '' });
                           }, 'Manual payment recorded & Pass Pro activated!')}
                         >
                           Save &amp; Activate
@@ -1448,9 +1448,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       className={btnCls}
                       onClick={() => saveSetting('pricing_config', {
                         active: Boolean(pricingForm.active),
-                        passProPrice: Number(pricingForm.passProPrice) || 49,
+                        passProPrice: Number(pricingForm.passProPrice) || 99,
                         mahaPackPrice: Number(pricingForm.mahaPackPrice) || 149,
-                        flashBadge: pricingForm.flashBadge.trim() || 'FLASH SALE',
+                        flashBadge: pricingForm.flashBadge.trim() || '1 YR + 6M FREE',
                       })}
                     >
                       Save Dynamic Pricing
@@ -1461,9 +1461,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         setPricingForm((s) => ({ ...s, active: false }));
                         saveSetting('pricing_config', {
                           active: false,
-                          passProPrice: Number(pricingForm.passProPrice) || 49,
+                          passProPrice: Number(pricingForm.passProPrice) || 99,
                           mahaPackPrice: Number(pricingForm.mahaPackPrice) || 149,
-                          flashBadge: pricingForm.flashBadge.trim() || 'FLASH SALE',
+                          flashBadge: pricingForm.flashBadge.trim() || '1 YR + 6M FREE',
                         });
                       }}
                     >

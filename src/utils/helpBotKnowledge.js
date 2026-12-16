@@ -7,11 +7,11 @@ export const HELP_TOPICS = [
   {
     id: 'pass-price',
     label: 'Pass Pro price',
-    keywords: ['pass pro', 'price', 'kitne ka', 'kitna', 'cost', '49', 'plan', 'premium', 'pro lena', 'pro chahiye', 'subscription'],
+    keywords: ['pass pro', 'price', 'kitne ka', 'kitna', 'cost', '99', 'plan', 'premium', 'pro lena', 'pro chahiye', 'subscription'],
     answer:
-      'Pass Pro is ₹49 for a full year. It unlocks all mock tests and PYQs, removes ads, and raises the AI Saarthi limit to 15 questions a day. There is no auto-debit — you renew only if you choose to.',
+      'Limited-Time Offer: Pass Pro is ₹99 (cut from ₹350) for 1 Year + 6 Months FREE (18 months full access). You also earn ₹40 Welcome Bonus on signup + ₹40 per friend referral (up to 5 friends). No auto-debit.',
     answerHi:
-      'Pass Pro poore ek saal ke liye sirf 49 rupaye ka hai. Isse saare mock test aur PYQ khul jate hain, ads hat jate hain, aur AI Saarthi ki limit roz 15 sawal ho jati hai. Koi auto-debit nahi hai, renew aapki marzi se hoga.',
+      'Limited-Time Offer: Pass Pro sirf ₹99 mein (₹350 ki jagah) poore 1 saal + 6 mahine FREE (18 months) ke liye mil raha hai. Signup par ₹40 bonus aur har friend refer par ₹40 (up to 5 friends) bhi milte hain. Koi auto-debit nahi hai.',
     actions: [{ label: 'View Pass Pro', type: 'pass' }, { label: 'Pricing page', route: 'pricing' }],
   },
   {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import GlobalLiveContestBar from './components/GlobalLiveContestBar';
+import GlobalNewYearPromoBar from './components/GlobalNewYearPromoBar';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
@@ -113,6 +114,7 @@ const CoreStrengthsBanner = lazyWithRetry(() => import('./components/CoreStrengt
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
 const AppDownloadPopup = lazyWithRetry(() => import('./components/AppDownloadPopup'), lazy);
+const ReferralWelcomeBanner = lazyWithRetry(() => import('./components/ReferralWelcomeBanner'), lazy);
 const AdBanner = lazyWithRetry(() => import('./components/AdBanner'), lazy);
 const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestModal'), lazy);
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
@@ -2340,6 +2342,16 @@ export default function App() {
         onOpenMenu={handleOpenMenu}
       />
 
+      <GlobalNewYearPromoBar
+        activeTab={activeTab}
+        suppressed={Boolean(
+          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+        )}
+        isPaidPro={isPaidPro}
+        onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
+        onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
+      />
+
       <GlobalLiveContestBar
         activeTab={activeTab}
         suppressed={Boolean(
@@ -2372,22 +2384,12 @@ export default function App() {
           />
         )}
         {!session?.user && pendingRefCode && (
-          <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-emerald-200 font-semibold text-center sm:text-left">
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono font-black">
-                  REF: {pendingRefCode}
-                </span>
-                <span>🎁 Friend Invite Applied! Free Account Login par Shifts 2 & 3 turant unlock honge.</span>
-              </div>
-              <button
-                onClick={() => openAuthPrompt(`Invite code ${pendingRefCode} applied. Use one-click Google login to unlock Shifts 2 and 3 free:`)}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
-              >
-                Claim Free Account →
-              </button>
-            </div>
-          </div>
+          <Suspense fallback={null}>
+            <ReferralWelcomeBanner
+              refCode={pendingRefCode}
+              onClaimSignup={(msg) => openAuthPrompt(msg)}
+            />
+          </Suspense>
         )}
         <Suspense
           fallback={<RouteLoadingFallback route={activeTab} />}

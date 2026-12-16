@@ -27,7 +27,7 @@ test('AnswerKeyCheckerPanel implements Option 1+5 Input Cockpit, Option 2+4 Resu
     'Saved Checks on This Device',
     '3-Step Digialm Check Guide',
     'All Public Data &amp; Answer Key Tools',
-    'Unlock Pass Pro ₹49/yr',
+    'Unlock 18M Pass Pro (₹99)',
   ]) {
     assert.ok(panel.includes(label), `Missing Landing Cockpit section: ${label}`);
   }

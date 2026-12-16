@@ -89,57 +89,57 @@ test('Paramedical post benchmarks and minimum qualifying marks compute cleanly',
   assert.deepEqual(getParamedicalMinimumQualifying('ST', 100), { category: 'ST', minPct: 25, minMarks: 25 });
 });
 
-test('Study Wallet strictly enforces partial redemption so 1-Year plans always require payment', () => {
-  // Welcome gift ₹10 alone on ₹49 Pass Pro -> ₹39 payable
+test('Study Wallet strictly enforces partial redemption & 18-Month checkout floor', () => {
+  // Welcome gift ₹40 alone on ₹99 Pass Pro (public quote mode) -> ₹59 payable
   const welcomeQuote = computeWalletCheckoutQuote({
     planKey: 'pass_pro_annual',
-    basePrice: 49,
+    basePrice: 99,
     walletBalance: WALLET_WELCOME_GIFT_INR,
     couponDiscountInr: 0,
     useWallet: true,
   });
-  assert.equal(welcomeQuote.walletApplied, 10);
-  assert.equal(welcomeQuote.finalPayable, 39);
+  assert.equal(welcomeQuote.walletApplied, 40);
+  assert.equal(welcomeQuote.finalPayable, 59);
   assert.equal(welcomeQuote.remainingWallet, 0);
 
-  // Even with huge wallet (₹100) + PARA10 coupon (₹10), Pass Pro 1-Yr must stay >= ₹29
-  const paraCoupon = resolvePassProCoupon('PARA10', 49);
+  // Huge wallet (₹240) + PARA10 coupon (₹10) on ₹99 Pass Pro -> max discount ₹70, floor ₹29 mandatory
+  const paraCoupon = resolvePassProCoupon('PARA10', 99);
   assert.equal(paraCoupon.valid, true);
   assert.equal(paraCoupon.discountInr, 10);
 
   const cappedAnnualQuote = computeWalletCheckoutQuote({
     planKey: 'pass_pro_annual',
-    basePrice: 49,
-    walletBalance: 100,
+    basePrice: 99,
+    walletBalance: 240,
     couponDiscountInr: paraCoupon.discountInr,
     useWallet: true,
   });
-  assert.equal(cappedAnnualQuote.totalDiscount, 20);
+  assert.equal(cappedAnnualQuote.totalDiscount, 70);
   assert.equal(cappedAnnualQuote.finalPayable, 29);
-  assert.equal(cappedAnnualQuote.walletApplied, 10);
-  assert.equal(cappedAnnualQuote.remainingWallet, 90);
+  assert.equal(cappedAnnualQuote.walletApplied, 60);
+  assert.equal(cappedAnnualQuote.remainingWallet, 180);
 
-  // Wallet-only ₹100 on Pass Pro 1-Yr -> max ₹20 wallet used, ₹29 real payment mandatory
+  // Wallet-only ₹240 on Pass Pro 18M -> max ₹70 wallet used, ₹29 real payment mandatory
   const walletOnlyCapped = computeWalletCheckoutQuote({
     planKey: 'pass_pro_annual',
-    basePrice: 49,
-    walletBalance: 100,
+    basePrice: 99,
+    walletBalance: 240,
     couponDiscountInr: 0,
     useWallet: true,
   });
-  assert.equal(walletOnlyCapped.walletApplied, 20);
+  assert.equal(walletOnlyCapped.walletApplied, 70);
   assert.equal(walletOnlyCapped.finalPayable, 29);
 
-  // Maha Pack VIP ₹149 -> max ₹50 discount, min ₹99 real payment mandatory
+  // Maha Pack VIP ₹149 -> max ₹100 discount, min ₹49 real payment mandatory
   const mahaCapped = computeWalletCheckoutQuote({
     planKey: 'maha_pack_vip',
     basePrice: 149,
-    walletBalance: 200,
+    walletBalance: 240,
     couponDiscountInr: 20,
     useWallet: true,
   });
-  assert.equal(mahaCapped.totalDiscount, 50);
-  assert.equal(mahaCapped.finalPayable, 99);
+  assert.equal(mahaCapped.totalDiscount, 100);
+  assert.equal(mahaCapped.finalPayable, 49);
 
   // 15-Day Express ₹19 -> ₹0 wallet/coupon discount, full ₹19 payable
   const expressQuote = computeWalletCheckoutQuote({

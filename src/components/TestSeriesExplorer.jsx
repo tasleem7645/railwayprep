@@ -414,7 +414,7 @@ export default function TestSeriesExplorer({
   }, [displayedItems, getTestAccess, isGuestDemoTest, attemptSummaries]);
 
   const selectedYearObj = yearOptions.find((y) => y.key === effectiveYearKey) || null;
-  const annualPrice = MONETIZATION_CONFIG.payments?.plans?.pass_pro_annual?.price || 49;
+  const annualPrice = MONETIZATION_CONFIG.payments?.plans?.pass_pro_annual?.price || 99;
 
   return (
     <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[85vh] text-[#111827] dark:text-[#F8FAFC]">

@@ -30,8 +30,8 @@ const TELEGRAM_TEMPLATES = [
     text: '⚡ Today’s 10-Min Bilingual Railway Speed Quiz + Current Affairs Capsule is Live!\n\nKeep your daily streak alive & earn Pass Pro points.\n\nPlay Today: https://railwayprep.com/daily-quiz',
   },
   {
-    label: '👑 Pass Pro ₹49',
-    text: '👑 Pass Pro Annual Access — Just ₹49/Year!\n\nUnlock 3,110+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Zero-Ad Study Notes.\n\nUnlock Now: https://railwayprep.com/mock-tests',
+    label: '👑 Pass Pro 18M ₹99',
+    text: '👑 Pass Pro Limited Offer — 1 Year + 6 Months FREE! ₹350 -> Just ₹99!\n\nPlus ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends). Unlock 3,110+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Ad-Free Notes.\n\nClaim Now: https://railwayprep.com/pricing',
   },
 ];
 

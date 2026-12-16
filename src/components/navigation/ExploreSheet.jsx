@@ -330,8 +330,8 @@ export default function ExploreSheet({
           >
             <Crown className="w-5 h-5 text-[#FF9E5E] shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-bold leading-snug truncate">Pass Pro</span>
-              <span className="block text-[12.5px] text-slate-300 leading-snug truncate">Plans &amp; pricing — ₹49/year</span>
+              <span className="block text-[15px] font-bold leading-snug truncate">Pass Pro (1 Yr + 6M Free)</span>
+              <span className="block text-[12.5px] text-slate-300 leading-snug truncate">Limited offer — ₹99 (was ₹350)</span>
             </span>
             <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
           </button>

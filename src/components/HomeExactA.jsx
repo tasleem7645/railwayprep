@@ -185,12 +185,14 @@ export default function HomeExactA({
         ...adminSlides,
         ...rewardSlide,
         {
-          pill: isPaidPro ? 'PASS PRO ACTIVE' : 'LIMITED OFFER · ₹49/YEAR',
+          pill: isPaidPro ? 'PASS PRO ACTIVE' : 'NEW YEAR · 1 YR + 6M FREE',
           title: isPaidPro
             ? 'Pass Pro Active — Full Unlimited Access'
-            : 'Pass Pro Unlimited Access — ₹49/Year Only',
-          desc: `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`,
-          cta: isPaidPro ? 'Explore All Mock Tests' : 'Unlock ₹49 Pass Pro',
+            : 'Pass Pro 18 Months — ₹99 Only (Regular ₹350)',
+          desc: isPaidPro
+            ? `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`
+            : `All ${TEST_COUNT_LABEL} Mocks, ${PYQ_COUNT_LABEL} PYQs + ₹40 Signup Bonus & ₹40/Refer (Upto 5 Friends)`,
+          cta: isPaidPro ? 'Explore All Mock Tests' : 'Claim ₹99 Offer',
           icon: Award,
           onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
         },

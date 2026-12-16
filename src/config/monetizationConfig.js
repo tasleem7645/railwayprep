@@ -90,19 +90,19 @@ export const MONETIZATION_CONFIG = {
     payeeName: 'RailwayPrep PRO',
     upiQrImage: '/upi-payzapp-qr.jpg', // Static PayZapp QR asset in public/
     enableManualUpiFallback: true, // Enable Direct UPI App + QR + 12-digit UTR checkout
-    passProPrice: 49, // In INR (₹49 for 1 Year Pass Pro — all mock tests, NCERT Pro labs & solved PDFs)
-    passProRegularPrice: 499, // Strikethrough comparison price in INR
-    passProValidityDays: 365,
+    passProPrice: 99, // New Year Offer in INR (~~₹350~~ ₹99 for 18 Months / 547 Days Pass Pro)
+    passProRegularPrice: 350, // Strikethrough comparison price in INR
+    passProValidityDays: 547, // 1 Year + 6 Months FREE (18 Months)
     plans: {
       pass_pro_annual: {
         key: 'pass_pro_annual',
-        name: 'RailwayPrep Pass Pro',
-        badge: 'Most Popular',
-        price: 49,
-        regularPrice: 499,
-        validityDays: 365,
-        tagNote: '',
-        tagline: 'All 3,110+ Bilingual Mocks, PYQs, CBAT Psycho, NCERT Labs & A4 PDFs (1 Year)',
+        name: 'RailwayPrep Pass Pro (18M)',
+        badge: 'New Year Offer',
+        price: 99,
+        regularPrice: 350,
+        validityDays: 547,
+        tagNote: '[NEW YEAR 18M]',
+        tagline: '1 Year + 6 Months FREE (547 Days) · 3,110+ Mocks, 21,483+ PYQs, NCERT Labs & PDFs',
       },
       maha_pack_vip: {
         key: 'maha_pack_vip',
@@ -110,12 +110,14 @@ export const MONETIZATION_CONFIG = {
         badge: 'All-In-One VIP',
         price: 149,
         regularPrice: 999,
-        validityDays: 365,
-        tagNote: '[MAHA VIP]',
-        tagline: '1 Year All-India VIP + CBAT Pro + Unlimited AI Trick Tutor + Crash PDFs',
+        validityDays: 547,
+        tagNote: '[MAHA VIP 18M]',
+        tagline: '18 Months All-India VIP + CBAT Pro + Unlimited AI Trick Tutor + Crash PDFs',
       },
     },
     coupons: [
+      { code: 'NY49', discountInr: 50, label: 'New Year Limited Offer — Checkout Special', active: true },
+      { code: 'NY50', discountInr: 50, label: 'New Year Limited Offer — Flat ₹50 OFF', active: true },
       { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF', active: true },
       { code: 'PARA10', discountInr: 10, label: 'Paramedical Key Special — ₹10 OFF', active: true },
       { code: 'GIFT10', discountInr: 10, label: 'Welcome Gift — ₹10 OFF', active: true },
@@ -124,12 +126,13 @@ export const MONETIZATION_CONFIG = {
       { code: 'MAHA20', discountInr: 20, label: 'Maha Pack — Flat ₹20 OFF', active: true },
     ],
     wallet: {
-      welcomeGiftInr: 10,
-      referralBonusInr: 5,
-      maxReferralWalletCapInr: 50,
+      welcomeGiftInr: 40,
+      referralBonusInr: 40,
+      maxReferralsForWallet: 5,
+      maxReferralWalletCapInr: 200,
       planCaps: {
-        pass_pro_annual: { maxDiscountInr: 20, minPayableInr: 29 },
-        maha_pack_vip: { maxDiscountInr: 50, minPayableInr: 99 },
+        pass_pro_annual: { maxDiscountInr: 70, minPayableInr: 29 },
+        maha_pack_vip: { maxDiscountInr: 100, minPayableInr: 49 },
       },
     },
     whatsappSupportNumber: '', // Optional verified support WhatsApp number (digits with country code)
@@ -262,7 +265,7 @@ export const MONETIZATION_CONFIG = {
 
 export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONFIG.payments.passProPrice) => {
   const cleanCode = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-  const base = Number(basePrice || 49);
+  const base = Number(basePrice || 99);
   if (!cleanCode) {
     return { valid: false, code: '', discountInr: 0, finalPrice: base, message: '' };
   }
@@ -271,8 +274,8 @@ export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONF
   if (!hit) {
     return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'Invalid ya expired promo code.' };
   }
-  const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 19)));
-  const finalPrice = Math.max(19, base - discountInr);
+  const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 29)));
+  const finalPrice = Math.max(29, base - discountInr);
   return {
     valid: true,
     code: hit.code,

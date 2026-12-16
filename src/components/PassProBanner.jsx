@@ -67,8 +67,8 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
           <Award className="w-5 h-5" aria-hidden="true" />
         </span>
         <p className="flex-1 min-w-0 text-[14.5px] font-bold text-white leading-snug">
-          Unlock all tests with Pass Pro <span className="whitespace-nowrap text-[#FB923C]">₹49/year</span>
-          <span className="block text-[12px] font-medium text-slate-300">One-time payment for 12 months. No auto-debit.</span>
+          1 Yr + 6M FREE · Pass Pro <span className="text-slate-400 line-through font-semibold">₹350</span> <span className="whitespace-nowrap text-[#FB923C]">₹99</span>
+          <span className="block text-[12px] font-medium text-slate-300">18 Months unlimited access + ₹40 Signup &amp; ₹40/Refer. No auto-debit.</span>
         </p>
         <button type="button" onClick={open} className="shrink-0 min-h-[42px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer touch-manipulation">
           Unlock Pass Pro
@@ -80,8 +80,8 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
   if (variant === 'light') {
     return (
       <section aria-label="Pass Pro" className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs p-5 sm:p-6">
-        <span className="inline-block px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-extrabold tracking-wide">₹49/year</span>
-        <h2 className="mt-3 text-[22px] sm:text-[24px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">Less than a cup of tea, for a full year</h2>
+        <span className="inline-block px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-extrabold tracking-wide">1 Yr + 6M FREE · ₹350 → ₹99</span>
+        <h2 className="mt-3 text-[22px] sm:text-[24px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">18 Months Unlimited Access + ₹40 Signup Bonus</h2>
         <div className="mt-3.5 flex flex-wrap gap-2">
           {['3,110+ Mock Tests', '21,483+ PYQs', 'Zero Ads (Paid)', 'Weak-Topic Analysis'].map((chip) => (
             <span key={chip} className="px-3 py-1.5 rounded-lg bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[12.5px] font-semibold text-[#102A43] dark:text-slate-200">{chip}</span>
@@ -90,7 +90,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
         <button type="button" onClick={open} className="mt-4 w-full sm:w-auto min-h-[48px] px-7 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[14.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation">
           Unlock Pass Pro <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
-        <p className="mt-2.5 text-[12px] text-[#475569] dark:text-[#94A3B8]">One-time payment for 12 months. No auto-debit.</p>
+        <p className="mt-2.5 text-[12px] text-[#475569] dark:text-[#94A3B8]">One-time ₹99 payment for 18 months (₹40 Signup + ₹40/Refer up to 5 friends). No auto-debit.</p>
       </section>
     );
   }
@@ -101,10 +101,10 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
       <div className="lg:flex lg:items-center lg:gap-10">
         <div className="flex-1 min-w-0">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C24E0A] text-white text-[10.5px] font-extrabold tracking-[0.08em]">
-            <Award className="w-3.5 h-3.5" aria-hidden="true" /> PASS PRO — ₹49/YEAR
+            <Award className="w-3.5 h-3.5" aria-hidden="true" /> PASS PRO — 1 YR + 6M FREE · ₹350 → ₹99
           </span>
           <h2 className="mt-3.5 text-[26px] sm:text-[30px] font-extrabold leading-tight" style={{ color: '#FFFFFF' }}>
-            One Year of Complete Preparation
+            18 Months of Complete Preparation + ₹40 Bonus
           </h2>
           <ul className="mt-3.5 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[14.5px] text-white/90">
             {BENEFITS.map((b) => (
@@ -113,7 +113,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
               </li>
             ))}
           </ul>
-          <p className="mt-3.5 text-[12.5px] text-white/70">One-time payment for 12 months. No auto-debit.</p>
+          <p className="mt-3.5 text-[12.5px] text-white/70">Limited New Year Offer: 18 Months (547 Days) + ₹40 Signup &amp; ₹40/Refer (Max 5). No auto-debit.</p>
         </div>
         <button type="button" onClick={open} className="mt-6 lg:mt-0 w-full lg:w-auto shrink-0 min-h-[52px] px-8 rounded-lg bg-white text-[#102A43] text-[15.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer hover:bg-[#FFF3EC] transition-colors touch-manipulation">
           Unlock Pass Pro <ArrowRight className="w-4 h-4" aria-hidden="true" />

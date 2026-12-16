@@ -16,6 +16,10 @@ import {
   downloadPaymentReceiptPng,
   printPaymentReceiptPdf,
 } from '../utils/paymentReceiptGenerator';
+import {
+  buildReferralShareMessage,
+  downloadReferralPosterPng,
+} from '../utils/referralPosterGenerator';
 import { trackEvent } from '../analytics';
 import { TEST_COUNT_LABEL } from '../constants';
 import { isAdFreeUser } from '../utils/passType';
@@ -82,6 +86,7 @@ export default function PassProModal({
   );
   const [copiedUPI, setCopiedUPI] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [copiedYt, setCopiedYt] = useState(false);
   const [showQR, setShowQR] = useState(true);
   const [qrMode, setQrMode] = useState('dynamic'); // 'dynamic' | 'payzapp'
   const [qrImgFailed, setQrImgFailed] = useState(false);
@@ -109,12 +114,12 @@ export default function PassProModal({
 
   const activePlan = planCatalog[selectedPlanKey] || {
     key: 'pass_pro_annual',
-    name: 'RailwayPrep Pass Pro',
+    name: 'RailwayPrep Pass Pro (18M)',
     price: payments.passProPrice,
     regularPrice: payments.passProRegularPrice,
     validityDays: payments.passProValidityDays,
-    tagNote: '',
-    tagline: `All ${TEST_COUNT_LABEL} mock tests, NCERT labs and solved PDFs, ad-free`,
+    tagNote: '[NEW YEAR 18M]',
+    tagline: `1 Year + 6 Months FREE (547 Days) · All ${TEST_COUNT_LABEL} mock tests, NCERT labs and solved PDFs`,
   };
 
   const markCheckoutIntentStarted = () => {
@@ -147,9 +152,11 @@ export default function PassProModal({
     walletBalance,
     couponDiscountInr: couponRes.discountInr || 0,
     useWallet: Boolean(user && useWallet),
+    referralCount: Number(profile?.referral_count || 0),
+    autoCheckoutOffer: Boolean(user && activeTab === 'paid'),
   });
   const effectivePrice = checkoutQuote.finalPayable;
-  const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP49');
+  const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP99');
   const upiIntentUrl = hasRealUpi
     ? buildUpiPaymentUri({
         upiId: payments.upiId,
@@ -193,7 +200,7 @@ export default function PassProModal({
   const handleApplyCoupon = async (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
       setAppliedCoupon(null);
-      setCouponMsg('Coupons apply to the ₹49 Pass Pro and ₹149 Maha Pack plans.');
+      setCouponMsg(`Coupons apply to the ₹${payments.passProPrice} Pass Pro (18M) and ₹149 Maha Pack plans.`);
       return;
     }
     const codeToCheck = typeof rawCode === 'string' ? rawCode : couponInput;
@@ -318,9 +325,18 @@ export default function PassProModal({
     setTimeout(() => setCopiedRef(false), 2500);
   };
 
-  const shareText = `Practice ${TEST_COUNT_LABEL} bilingual CBT mock tests and NCERT Science notes for Railway ALP, Group D and NTPC free on RailwayPrep. Join with my link:\n${refLink}`;
+  const shareText = buildReferralShareMessage({ refCode, refLink, channel: 'whatsapp' });
+  const tgShareText = buildReferralShareMessage({ refCode, refLink, channel: 'telegram' });
+  const ytShareText = buildReferralShareMessage({ refCode, refLink, channel: 'youtube' });
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(`Railway ALP / Group D / NTPC — ${TEST_COUNT_LABEL} free CBT mock tests on RailwayPrep`)}`;
+  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(tgShareText)}`;
+
+  const handleCopyYtCaption = () => {
+    trackEvent('referral_share', { channel: 'youtube_caption' });
+    navigator.clipboard?.writeText(ytShareText);
+    setCopiedYt(true);
+    setTimeout(() => setCopiedYt(false), 2500);
+  };
 
   const handleRazorpayCheckout = async () => {
     setErrorMsg('');
@@ -351,7 +367,7 @@ export default function PassProModal({
           body: {
             planKey: activePlan.key,
             couponCode: activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid ? appliedCoupon.code : '',
-            useWallet: checkoutQuote.walletApplied > 0,
+            useWallet: Boolean(user && useWallet),
           },
         });
         if (!fnErr && orderData?.order_id) {
@@ -396,7 +412,7 @@ export default function PassProModal({
               }
             );
             if (!verifyErr && verifyData?.verified) {
-              setSuccessMsg('Payment verified. Your one-year Pass Pro is now active.');
+              setSuccessMsg('Payment verified. Your 18-Month Pass Pro (1 Year + 6 Months Free) is now active.');
               if (onUnlockSuccess) onUnlockSuccess();
               return;
             }
@@ -405,10 +421,9 @@ export default function PassProModal({
           if (response?.razorpay_payment_id) {
             const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
             const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
-            const payNotes =
-              activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-                ? `${planNotePrefix}${walletTag}Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.couponApplied}) | Ref: ${orderCode}`
-                : `${planNotePrefix}${walletTag}Ref: ${orderCode}`;
+            const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
+            const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
+            const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
             const { data: insRow } = await supabase
               .from('pass_pro_payments')
               .insert({
@@ -466,10 +481,9 @@ export default function PassProModal({
     try {
       const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
       const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
-      const payNotes =
-        activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-          ? `${planNotePrefix}${walletTag}Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.couponApplied}) | Ref: ${orderCode}`
-          : `${planNotePrefix}${walletTag}Ref: ${orderCode}`;
+      const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
+      const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
+      const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
       const basePaymentPayload = {
         user_id: user.id,
         user_email: user.email,
@@ -715,18 +729,18 @@ export default function PassProModal({
                 Unlock All {TEST_COUNT_LABEL} Mocks &amp; PYQs
               </h2>
               <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-1">
-                21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs for 365 days. Paid Pass Pro is 100% ad-free; points/referral PRO keeps ads.
+                New Year Limited Offer: 1 Year + 6 Months FREE (547 Days) — 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
               </p>
               {isPaidPro && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Your Pass Pro is active. Refer friends to earn Study Wallet credit and points.</span>
+                  <span>Your Pass Pro is active. Refer friends to earn ₹40 Study Wallet bonus per invite.</span>
                 </div>
               )}
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>90-day referral pass active. Upgrade to ₹{payments.passProPrice}/year for a full ad-free year.</span>
+                  <span>90-day referral pass active. Upgrade for ₹{payments.passProPrice} (was ₹{payments.passProRegularPrice || 350}) for 18 months ad-free.</span>
                 </div>
               )}
             </div>
@@ -745,13 +759,13 @@ export default function PassProModal({
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <span>Refer 4 Friends</span>
+                  <span>Refer Friends</span>
                   <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase ${activeTab === 'referral' ? 'bg-[#16A34A] text-white' : 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'}`}>
-                    Free
+                    +₹40 Each
                   </span>
                 </span>
                 <span className={`text-[10px] font-semibold ${activeTab === 'referral' ? 'text-white/90' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>
-                  90 days, first {maxSeats} students
+                  ₹40 signup + ₹40/refer (max 5)
                 </span>
               </button>
 
@@ -766,45 +780,51 @@ export default function PassProModal({
                     : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
                 }`}
               >
-                <span>{isPaidPro ? 'Pass Pro Status' : `Pay ₹${payments.passProPrice} / Year`}</span>
+                <span>
+                  {isPaidPro ? (
+                    'Pass Pro Status'
+                  ) : (
+                    <>
+                      Offer <span className="line-through opacity-75">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice}
+                    </>
+                  )}
+                </span>
                 <span className={`text-[10px] font-semibold ${activeTab === 'paid' ? 'text-white/90' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>
-                  {isPaidPro ? 'Active plan and receipt' : 'One-time payment, ad-free'}
+                  {isPaidPro ? 'Active plan and receipt' : '1 Yr + 6M Free (18 Months)'}
                 </span>
               </button>
             </div>
 
-            {/* TAB 1: REFERRAL ENGINE (Option 4 Circle Progress UI) */}
+            {/* TAB 1: REFERRAL ENGINE (5-Friend ₹40+₹40 Circle Progress UI + Poster Studio) */}
             {activeTab === 'referral' && (
               <div className="space-y-4">
                 <div className="p-3.5 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631]">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                       <Gift className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" aria-hidden="true" />
-                      <span>Invite 4 Friends = 90 Days PRO + ₹5 Each</span>
+                      <span>₹40 Signup + ₹40 Per Refer (Up to 5 Friends)</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white font-black text-[10px] tabular-nums">
-                      {campaignActive ? `${seatsLeft} of ${maxSeats} seats left` : 'All seats filled'}
+                      {campaignActive ? `${seatsLeft} Bonus Seats Left` : 'Wallet Active'}
                     </span>
                   </div>
                   <p className="text-[11.5px] text-[#334155] dark:text-[#CBD5E1] mt-1.5 leading-relaxed">
-                    {campaignActive
-                      ? 'Earn ₹5 Study Wallet credit for every verified signup. Complete 4 referrals to unlock 90-day Pass Pro free. Wallet covers up to ₹20 of the ₹49 1-year Pass Pro (min payable ₹29).'
-                      : 'Earn ₹5 Study Wallet credit per verified signup and redeem up to ₹20 towards the ₹49 1-year Pass Pro.'}
+                    Every student gets <b>₹40 Welcome Bonus</b> on free signup plus <b>₹40 Study Wallet credit</b> per verified friend referral (up to 5 friends = <b>₹240 total wallet</b>) + 90-day Pro bonus at 4 referrals!
                   </p>
                 </div>
 
                 {!user ? (
                   <div className="p-5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-center space-y-3">
                     <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                      Create your free student account to receive your personal referral link.
+                      Create your free student account to claim your <b>₹40 Signup Bonus</b> and get your personal invite link &amp; share poster.
                     </p>
                     <button
                       type="button"
-                      onClick={() => onOpenAuth && onOpenAuth('Please sign in or create a free account to get your referral link.')}
+                      onClick={() => onOpenAuth && onOpenAuth('Please sign in or create a free account to claim your ₹40 bonus and referral link.')}
                       className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                     >
                       <LogIn className="w-4 h-4" />
-                      <span>Sign In and Get My Referral Link</span>
+                      <span>Sign In &amp; Claim ₹40 + Invite Link</span>
                     </button>
                   </div>
                 ) : (
@@ -813,20 +833,20 @@ export default function PassProModal({
                       <div className="flex items-center justify-between text-xs mb-3">
                         <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                           <Users className="w-4 h-4 text-[#EA580C]" />
-                          <span>Referral Progress</span>
+                          <span>5-Friend Wallet Progress</span>
                         </span>
                         <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80] tabular-nums">
-                          {Math.min(4, refCount)} / 4 Completed
+                          {Math.min(5, refCount)} / 5 Completed
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-2 mb-2.5 text-center">
-                        {[1, 2, 3, 4].map((step) => {
+                      <div className="grid grid-cols-5 gap-1.5 mb-2.5 text-center">
+                        {[1, 2, 3, 4, 5].map((step) => {
                           const done = refCount >= step;
                           return (
                             <div key={step} className="flex flex-col items-center gap-1">
                               <span
-                                className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all ${
+                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all ${
                                   done
                                     ? 'bg-[#16A34A] border-[#16A34A] text-white'
                                     : 'bg-white dark:bg-[#141822] border-dashed border-[#DFE3E8] dark:border-[#334155] text-[#64748B] dark:text-[#94A3B8]'
@@ -834,18 +854,18 @@ export default function PassProModal({
                               >
                                 {done ? <Check className="w-4 h-4" /> : step}
                               </span>
-                              <span className="text-[10.5px] font-bold text-[#111827] dark:text-[#E2E8F0]">
+                              <span className="text-[10px] font-bold text-[#111827] dark:text-[#E2E8F0]">
                                 {done ? 'Done' : `Friend ${step}`}
                               </span>
-                              <span className="text-[10px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
-                                {step === 4 ? '90 Days' : '+₹5'}
+                              <span className="text-[9.5px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
+                                {step === 4 ? '+₹40+90d' : '+₹40'}
                               </span>
                             </div>
                           );
                         })}
                       </div>
                       <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] text-center">
-                        Only new sign-ups with a verified email are counted. {refCount >= 4 ? 'Target completed!' : `${4 - refCount} more ${4 - refCount === 1 ? 'invite' : 'invites'} to unlock 90 days free.`}
+                        Verified sign-ups credit ₹40 immediately. {refCount >= 5 ? 'Maximum 5-friend reward unlocked (₹240 total wallet)!' : `${5 - refCount} more verified ${5 - refCount === 1 ? 'friend' : 'friends'} to earn ₹${(5 - refCount) * 40} extra wallet credit.`}
                       </p>
                     </div>
 
@@ -887,6 +907,32 @@ export default function PassProModal({
                         <Send className="w-4 h-4" />
                         <span>Share on Telegram</span>
                       </a>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          downloadReferralPosterPng({
+                            refCode,
+                            refLink,
+                            userName: profile?.full_name || user?.user_metadata?.full_name || '',
+                          });
+                          trackEvent('referral_poster_download', { code: refCode });
+                        }}
+                        className="min-h-[42px] py-2 px-3 rounded-xl bg-[#181B22] hover:bg-[#252936] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#FF9E5E]" />
+                        <span>Download Offer Poster (PNG + QR)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCopyYtCaption}
+                        className="min-h-[42px] py-2 px-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        {copiedYt ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5 text-[#EA580C]" />}
+                        <span>{copiedYt ? 'Caption Copied!' : 'Copy Group / YT Comment Post'}</span>
+                      </button>
                     </div>
                   </div>
                 )}
@@ -935,17 +981,20 @@ export default function PassProModal({
                             >
                               {pl.key === 'pass_pro_annual' && (
                                 <span className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[9px] font-black uppercase whitespace-nowrap">
-                                  Most Popular
+                                  1 Yr + 6M Free
                                 </span>
                               )}
                               <div className="text-[11px] font-extrabold leading-tight mt-0.5 text-[#111827] dark:text-[#F8FAFC]">
-                                {pl.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro 1 Yr'}
+                                {pl.key === 'maha_pack_vip' ? 'Maha Pack VIP (18M)' : 'Pass Pro (18M)'}
                               </div>
                               <div className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
-                                {pl.key === 'maha_pack_vip' ? 'All Exams + Unlimited AI' : 'CBAT Included Free'}
+                                {pl.key === 'maha_pack_vip' ? 'All Exams + Unlimited AI' : '547 Days · CBAT Free'}
                               </div>
-                              <div className="text-base font-black mt-1 tabular-nums text-[#111827] dark:text-white">
-                                ₹{pl.price}
+                              <div className="text-base font-black mt-1 tabular-nums text-[#111827] dark:text-white flex items-baseline gap-1.5">
+                                <span>₹{pl.price}</span>
+                                {pl.regularPrice > pl.price && (
+                                  <span className="text-[11px] font-bold text-[#94A3B8] line-through">₹{pl.regularPrice}</span>
+                                )}
                               </div>
                             </button>
                           );
@@ -976,8 +1025,8 @@ export default function PassProModal({
                       </div>
                       <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                         {checkoutQuote.walletAllowedOnPlan
-                          ? `Up to ₹${checkoutQuote.maxDiscountInr} max discount · min payable ₹${checkoutQuote.minPayableInr}`
-                          : 'Wallet applies to 1-year Pass Pro (₹49) and Maha Pack (₹149)'}
+                          ? 'Applied automatically toward your 18-Month Pass Pro or Maha VIP checkout'
+                          : `Wallet applies to Pass Pro (₹${payments.passProPrice}) and Maha Pack (₹149)`}
                       </div>
                     </div>
                     {checkoutQuote.walletAllowedOnPlan && walletBalance > 0 && (
@@ -1053,32 +1102,41 @@ export default function PassProModal({
                 <div className="p-4 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631] space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <div className="text-lg font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">
-                        Total payable ₹{effectivePrice}
+                      <div className="text-lg font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums flex flex-wrap items-baseline gap-1.5">
+                        <span>Total payable ₹{effectivePrice}</span>
+                        {activePlan.regularPrice > effectivePrice && (
+                          <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] line-through">
+                            ₹{activePlan.regularPrice}
+                          </span>
+                        )}
                         {checkoutQuote.totalDiscount > 0 && (
-                          <span className="ml-1.5 text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
-                            (plan ₹{activePlan.price})
+                          <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                            (offer ₹{activePlan.price})
                           </span>
                         )}
                       </div>
                       <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1]">
-                        {activePlan.validityDays} days one-time payment · No auto-debit
+                        {activePlan.validityDays} days (1 Year + 6 Months Free) · One-time payment · No auto-debit
                       </p>
                     </div>
                     <span className="rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-white">
-                      No Auto-Debit
+                      {checkoutQuote.autoCouponApplied > 0 ? 'Gift Auto-Applied' : 'No Auto-Debit'}
                     </span>
                   </div>
                   {checkoutQuote.totalDiscount > 0 && (
                     <div className="text-[11px] font-extrabold text-[#15803D] dark:text-[#4ADE80]">
                       You save ₹{checkoutQuote.totalDiscount}
                       {checkoutQuote.walletApplied > 0 ? ` (wallet −₹${checkoutQuote.walletApplied}` : ''}
-                      {checkoutQuote.walletApplied > 0 && checkoutQuote.couponApplied > 0 ? ' + ' : ''}
-                      {checkoutQuote.couponApplied > 0
-                        ? `${checkoutQuote.walletApplied > 0 ? '' : ' ('}coupon −₹${checkoutQuote.couponApplied}`
-                        : ''}
-                      {checkoutQuote.walletApplied > 0 || checkoutQuote.couponApplied > 0 ? ')' : ''}
-                      {checkoutQuote.walletApplied > 0 ? ` · ₹${checkoutQuote.remainingWallet} remains in wallet` : ''}
+                      {checkoutQuote.walletApplied > 0 && checkoutQuote.autoCouponApplied > 0 ? ` + New Year gift ${checkoutQuote.autoCouponCode} −₹${checkoutQuote.autoCouponApplied}` : ''}
+                      {checkoutQuote.walletApplied === 0 && checkoutQuote.autoCouponApplied > 0 ? ` (New Year gift ${checkoutQuote.autoCouponCode} −₹${checkoutQuote.autoCouponApplied}` : ''}
+                      {checkoutQuote.manualCouponApplied > 0 ? ` + coupon −₹${checkoutQuote.manualCouponApplied}` : ''}
+                      {(checkoutQuote.walletApplied > 0 || checkoutQuote.couponApplied > 0) ? ')' : ''}
+                      {checkoutQuote.walletApplied > 0 && checkoutQuote.remainingWallet > 0 ? ` · ₹${checkoutQuote.remainingWallet} remains in wallet` : ''}
+                    </div>
+                  )}
+                  {!user && (
+                    <div className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">
+                      Sign in free to apply your ₹40 Study Wallet bonus &amp; unlock checkout benefits.
                     </div>
                   )}
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/90 dark:bg-[#141822] text-[#111827] dark:text-[#E2E8F0] border border-[#DFE3E8] dark:border-[#252B3B] text-[10.5px] font-bold">
@@ -1119,10 +1177,10 @@ export default function PassProModal({
                     <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {hasRealUpi ? (
                         <>
-                          Sign in to pay ₹{payments.passProPrice} by UPI to <b className="text-[#111827] dark:text-white font-mono">{payments.upiId}</b> and activate Pass Pro on your account.
+                          Sign in free to claim your ₹40 Study Wallet bonus, unlock checkout offers, and activate 18-Month Pass Pro via UPI (<b className="text-[#111827] dark:text-white font-mono">{payments.upiId}</b>).
                         </>
                       ) : (
-                        <>Sign in to purchase Pass Pro and unlock one year of access on your account.</>
+                        <>Sign in to unlock Pass Pro (1 Year + 6 Months Free) on your account.</>
                       )}
                     </p>
                     <button

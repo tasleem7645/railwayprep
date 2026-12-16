@@ -50,7 +50,7 @@ export default function ProFeatureGate({
           className="mt-4 inline-flex items-center gap-2 min-h-[48px] px-5 py-2.5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-extrabold text-sm cursor-pointer touch-manipulation transition-colors"
         >
           <Crown className="w-4 h-4" aria-hidden="true" />
-          <span>Unlock with Pass Pro (₹49) or 4 Referrals</span>
+          <span>Unlock with Pass Pro (1 Yr + 6M Free · ₹99)</span>
         </button>
       </div>
     </div>

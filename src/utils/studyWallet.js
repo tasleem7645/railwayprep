@@ -1,31 +1,67 @@
 /**
- * Study Wallet & Welcome Gift Engine (₹10 Welcome Gift + +₹5 Verified Referral).
- * Strictly enforces partial redemption caps so 1-Year plans always require
- * a real payment (min ₹29 on ₹49 Pass Pro, min ₹99 on ₹149 Maha Pack).
+ * Study Wallet & New Year Limited Offer Engine
+ * Public offer: ₹350 -> ₹99 for 1 Year + 6 Months Free (547 Days),
+ * ₹40 Signup Bonus + ₹40 Per Verified Friend Referral (up to 5 friends = ₹240 max wallet).
+ * Checkout resolves user's silent tier seamlessly on the payment page.
  */
 
-export const WALLET_WELCOME_GIFT_INR = 10;
-export const WALLET_REFERRAL_BONUS_INR = 5;
-export const WALLET_REFERRAL_CAP_INR = 50;
+export const WALLET_WELCOME_GIFT_INR = 40;
+export const WALLET_REFERRAL_BONUS_INR = 40;
+export const WALLET_REFERRAL_COUNT_CAP = 5;
+export const WALLET_REFERRAL_CAP_INR = 200; // 5 × ₹40 = ₹200 (+ ₹40 signup = ₹240 max)
+export const PASS_PRO_OFFER_VALIDITY_DAYS = 547; // 1 Year + 6 Months Bonus
 
 export const WALLET_PLAN_CAPS = {
-  pass_pro_annual: { basePrice: 49, maxDiscountInr: 20, minPayableInr: 29 },
-  maha_pack_vip: { basePrice: 149, maxDiscountInr: 50, minPayableInr: 99 },
+  pass_pro_annual: { basePrice: 99, maxDiscountInr: 70, minPayableInr: 29 },
+  maha_pack_vip: { basePrice: 149, maxDiscountInr: 100, minPayableInr: 49 },
 };
 
 const SCRATCH_REVEALED_KEY = 'railwayprep_ak_gift_scratched_v1';
 
 export function getWalletPlanCap(planKey = 'pass_pro_annual', basePriceOverride = null) {
   const cap = WALLET_PLAN_CAPS[planKey] || WALLET_PLAN_CAPS.pass_pro_annual;
-  const basePrice = Math.max(1, Number(basePriceOverride || cap.basePrice || 49));
+  const basePrice = Math.max(1, Number(basePriceOverride || cap.basePrice || 99));
   const minPayableInr = Math.min(basePrice, Math.max(19, Number(cap.minPayableInr || 29)));
   const maxDiscountInr = Math.max(0, Math.min(Number(cap.maxDiscountInr || 0), basePrice - minPayableInr));
   return { basePrice, maxDiscountInr, minPayableInr };
 }
 
+export function resolveSilentCheckoutTier(referralCount = 0, basePrice = 99) {
+  const refs = Math.max(0, Number(referralCount || 0));
+  const base = Math.max(19, Number(basePrice || 99));
+  if (refs >= 2) {
+    const floor = Math.min(base, 29);
+    return {
+      tierKey: 'vip_2plus_referrals',
+      tierLabel: 'Top Referrer VIP Benefit',
+      tierFloorInr: floor,
+      tierMaxDiscountInr: Math.max(0, base - floor),
+      maxWalletRedeemInr: Math.max(0, base - floor),
+    };
+  }
+  if (refs === 1) {
+    const floor = Math.min(base, 39);
+    return {
+      tierKey: 'unlocked_1_referral',
+      tierLabel: '1-Friend Referral Benefit',
+      tierFloorInr: floor,
+      tierMaxDiscountInr: Math.max(0, base - floor),
+      maxWalletRedeemInr: Math.max(0, base - floor),
+    };
+  }
+  const floor = Math.min(base, 49);
+  return {
+    tierKey: 'new_year_auto',
+    tierLabel: 'New Year Gift Auto-Applied',
+    tierFloorInr: floor,
+    tierMaxDiscountInr: Math.max(0, base - floor),
+    maxWalletRedeemInr: Math.min(WALLET_WELCOME_GIFT_INR, Math.max(0, base - floor)),
+  };
+}
+
 /**
  * Pure checkout calculator combining optional coupon + Study Wallet balance
- * while strictly enforcing minimum real payable floor.
+ * and silent checkout-only tier resolution (0 refer -> ₹49, 1 refer -> ₹39, 2+ -> ₹29).
  */
 export function computeWalletCheckoutQuote({
   planKey = 'pass_pro_annual',
@@ -33,9 +69,53 @@ export function computeWalletCheckoutQuote({
   walletBalance = 0,
   couponDiscountInr = 0,
   useWallet = true,
+  referralCount = 0,
+  autoCheckoutOffer = false,
 } = {}) {
   const { basePrice: base, maxDiscountInr, minPayableInr } = getWalletPlanCap(planKey, basePrice);
   const availWallet = Math.max(0, Number(walletBalance || 0));
+
+  if (autoCheckoutOffer && planKey === 'pass_pro_annual') {
+    const tier = resolveSilentCheckoutTier(referralCount, base);
+    const rawCoupon = tier.tierMaxDiscountInr > 0 ? Math.max(0, Number(couponDiscountInr || 0)) : 0;
+    const manualCouponApplied = Number(Math.min(rawCoupon, tier.tierMaxDiscountInr).toFixed(2));
+    const remainingHeadroom = Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied);
+    const walletRedeemCap = Math.min(tier.maxWalletRedeemInr, remainingHeadroom);
+    const maxWalletUsable = Number(Math.min(availWallet, walletRedeemCap).toFixed(2));
+    const walletApplied = useWallet ? maxWalletUsable : 0;
+
+    // Auto-apply New Year checkout gift silently so signed-in checkout resolves to the tier payable
+    // without deducting more wallet than the user actually owns.
+    const autoCouponApplied = useWallet
+      ? Number(Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied - walletApplied).toFixed(2))
+      : (referralCount <= 0 && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
+
+    const couponApplied = Number((manualCouponApplied + autoCouponApplied).toFixed(2));
+    const totalDiscount = Number(Math.min(tier.tierMaxDiscountInr, couponApplied + walletApplied).toFixed(2));
+    const finalPayable = Number(Math.max(tier.tierFloorInr, base - totalDiscount).toFixed(2));
+    const remainingWallet = Number(Math.max(0, availWallet - walletApplied).toFixed(2));
+
+    return {
+      planKey,
+      basePrice: base,
+      maxDiscountInr: tier.tierMaxDiscountInr,
+      minPayableInr: tier.tierFloorInr,
+      tierKey: tier.tierKey,
+      tierLabel: tier.tierLabel,
+      availableWallet: Number(availWallet.toFixed(2)),
+      manualCouponApplied,
+      autoCouponApplied,
+      autoCouponCode: autoCouponApplied > 0 ? 'NY49' : '',
+      couponApplied,
+      maxWalletUsable,
+      walletApplied,
+      totalDiscount,
+      finalPayable,
+      remainingWallet,
+      walletAllowedOnPlan: tier.tierMaxDiscountInr > 0,
+    };
+  }
+
   const rawCoupon = maxDiscountInr > 0 ? Math.max(0, Number(couponDiscountInr || 0)) : 0;
   const couponApplied = Number(Math.min(rawCoupon, maxDiscountInr).toFixed(2));
   const headroomForWallet = Math.max(0, maxDiscountInr - couponApplied);
@@ -50,7 +130,12 @@ export function computeWalletCheckoutQuote({
     basePrice: base,
     maxDiscountInr,
     minPayableInr,
+    tierKey: 'standard',
+    tierLabel: '',
     availableWallet: Number(availWallet.toFixed(2)),
+    manualCouponApplied: couponApplied,
+    autoCouponApplied: 0,
+    autoCouponCode: '',
     couponApplied,
     maxWalletUsable,
     walletApplied,
@@ -67,7 +152,7 @@ export function getEffectiveWalletBalance(profile = null, user = null) {
     const val = Number(profile.wallet_balance_inr);
     if (Number.isFinite(val)) return Math.max(0, Number(val.toFixed(2)));
   }
-  // Graceful display before SQL migration runs: show ₹10 welcome credit ready for new/verified accounts
+  // Fallback display before profile hydration: ₹40 signup bonus ready for registered accounts
   return WALLET_WELCOME_GIFT_INR;
 }
 

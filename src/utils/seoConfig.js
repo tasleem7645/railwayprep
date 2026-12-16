@@ -1365,10 +1365,10 @@ export const SEO_ROUTES = [
   {
     routeKey: 'pricing',
     path: '/pricing',
-    title: 'RailwayPrep Pass Pro Pricing — ₹49/Year Unlimited Mocks',
+    title: 'RailwayPrep Pass Pro Pricing — 1 Yr + 6M Free at ₹99 (Was ₹350)',
     description:
-      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 3,110+ CBT mock tests, 21,483+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
-    keywords: 'RailwayPrep Pass Pro price, affordable RRB test series pass 49',
+      'Limited New Year Offer: Pass Pro 1 Year + 6 Months FREE (18 Months) at ₹99 (regular ₹350) + ₹40 Signup & ₹40/Refer Bonus: unlock 3,110+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+    keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
     ogType: 'website',

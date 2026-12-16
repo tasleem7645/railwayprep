@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ ok: true, skipped: 'Payment not pending' }), { status: 200 });
     }
 
-    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 365;
+    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 547;
     const expiryIso = new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: orderRow } = await adminClient

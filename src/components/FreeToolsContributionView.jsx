@@ -36,10 +36,10 @@ function Cta({nav,lang,shareText,path}) {
   const hi = lang==='hi';
   return <section className="rounded-2xl border border-[#F3C9A8] bg-[#FFF7F0] p-5 space-y-3">
     <h2 className="text-xl font-black text-[#102A43]">{hi?'अब मुफ़्त मॉक टेस्ट दें':'Start a Free Mock Test'}</h2>
-    <p className="text-sm text-[#3D4A57]">{hi?'बिना लॉगिन पहला मॉक टेस्ट शुरू करें। यदि आपको यह उपयोगी लगे, तो PRO केवल ₹49 में पूरे एक वर्ष के लिए उपलब्ध है, सभी परीक्षाओं के साथ और बिना किसी ऑटो-डेबिट के।':'Start your first mock test without logging in. If you find it useful, PRO is available for just ₹49 for a full year, covering all exams, with no auto-debit.'}</p>
+    <p className="text-sm text-[#3D4A57]">{hi?'बिना लॉगिन पहला मॉक टेस्ट शुरू करें। यदि आपको यह उपयोगी लगे, तो PRO सीमित समय में ₹99 (₹350 की जगह) में पूरे 1 वर्ष + 6 महीने FREE (18 महीने) के लिए उपलब्ध है, ₹40 Signup + ₹40/Refer बोनस के साथ।':'Start your first mock test without logging in. Limited-time New Year Offer: Pass Pro 1 Year + 6 Months FREE (18 Months) at ₹99 (was ₹350), plus ₹40 Signup Bonus + ₹40/Refer up to 5 friends!'}</p>
     <div className="flex flex-wrap gap-2">
       <button onClick={()=>nav('mock-tests')} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'मुफ़्त मॉक टेस्ट शुरू करें':'Start a Free Mock Test'}</button>
-      <button onClick={()=>nav('pricing')} className="px-4 py-2.5 rounded-xl border border-[#C9DCEC] text-[#102A43] font-bold">{hi?'PRO ₹49/वर्ष देखें':'View PRO at ₹49/year'}</button>
+      <button onClick={()=>nav('pricing')} className="px-4 py-2.5 rounded-xl border border-[#C9DCEC] text-[#102A43] font-bold">{hi?'18M PRO ₹99 ऑफर देखें':'View 18M Offer — ₹99'}</button>
     </div>
     {shareText && <Share text={shareText} path={path} />}
   </section>;
