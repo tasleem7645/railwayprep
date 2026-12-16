@@ -35,7 +35,7 @@ export function enrichPayment(p: Record<string, unknown>, profileName?: string) 
     receipt_no: buildReceiptNo(p),
     student_name: profileName || String(p.user_email || '').split('@')[0] || 'Aspirant',
     plan_name: resolvePlanDisplayName(p),
-    payee_account: 'railwayprep@pz (MD)',
+    payee_account: String(p.payment_method || '').toLowerCase() === 'razorpay' ? 'Razorpay Online Checkout' : 'RailwayPrep PRO',
     created_at_ist: toIstString(p.created_at as string | null),
     verified_at_ist: toIstString(p.verified_at as string | null),
     month_ym: toMonthYm((p.verified_at || p.created_at) as string | null),

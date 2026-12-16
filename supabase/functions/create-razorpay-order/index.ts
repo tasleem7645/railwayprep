@@ -38,9 +38,35 @@ const COUPON_DISCOUNTS_INR: Record<string, number> = {
 };
 
 Deno.serve(async (req) => {
-  const corsHeaders = getCorsHeaders(req, { methods: 'POST, OPTIONS' });
+  const corsHeaders = getCorsHeaders(req, { methods: 'GET, POST, OPTIONS' });
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
+  }
+
+  if (req.method === 'GET') {
+    const rzpKeyId = (Deno.env.get('RAZORPAY_KEY_ID') || '').trim();
+    const rzpSecret = (Deno.env.get('RAZORPAY_KEY_SECRET') || '').trim();
+    const configured = Boolean(rzpKeyId && rzpSecret);
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        configured,
+        key_id: configured ? rzpKeyId : '',
+        mode: rzpKeyId.startsWith('rzp_live_')
+          ? 'live'
+          : rzpKeyId.startsWith('rzp_test_')
+            ? 'test'
+            : 'unset',
+      }),
+      {
+        status: 200,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
   }
 
   try {

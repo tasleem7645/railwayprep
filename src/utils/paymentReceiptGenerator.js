@@ -84,7 +84,9 @@ function buildReceiptData({ payment, user, profile, planName, validityDays }) {
     studentName,
     studentEmail,
     planName: planName || `RailwayPrep Pass Pro (${validityDays || payments.passProValidityDays || 547} Days VIP)`,
-    upiId: payments.upiId || 'railwayprep@pz',
+    paymentChannel: String(payment?.payment_method || '').toLowerCase() === 'razorpay'
+      ? 'Razorpay Checkout (UPI / Cards / NetBanking)'
+      : 'Razorpay / Verified Online Checkout',
     brandName: business.brandName || 'RailwayPrep PRO',
     websiteUrl: business.websiteUrl || 'https://railwayprep.com',
     verifyUrl: `https://railwayprep.com/pricing?receipt=${encodeURIComponent(receiptNo)}`,
@@ -179,8 +181,8 @@ export function downloadPaymentReceiptPng(opts) {
   drawRoundedRect(ctx, 76, 382, W - 152, 510, 24, 'rgba(15, 23, 42, 0.92)', 'rgba(51, 65, 85, 0.7)');
   const rows = [
     ['Receipt Number', d.receiptNo],
-    ['UPI UTR / Reference ID', d.utr],
-    ['Payment Channel', `UPI Direct (${d.upiId} • Payee: MD)`],
+    ['Payment / Reference ID', d.utr],
+    ['Payment Channel', d.paymentChannel],
     ['Student Name', d.studentName],
     ['Registered Email', d.studentEmail],
     ['Date & Time (IST)', d.issuedAtFormatted],
@@ -221,7 +223,7 @@ export function downloadPaymentReceiptPng(opts) {
 
   ctx.fillStyle = '#5EEAD4';
   ctx.font = 'bold 19px monospace';
-  ctx.fillText(`Verify Ref: ${d.receiptNo}  •  UPI: ${d.upiId}`, 316, 1122);
+  ctx.fillText(`Verify Ref: ${d.receiptNo}  •  Verified Online Receipt`, 316, 1122);
 
   const link = document.createElement('a');
   link.download = `${d.receiptNo}-RailwayPrep-Receipt.png`;
@@ -283,8 +285,8 @@ export function printPaymentReceiptPdf(opts) {
     </div>
     <table>
       <tr><td>Receipt Number</td><td class="mono">${esc(d.receiptNo)}</td></tr>
-      <tr><td>UPI UTR / Reference ID</td><td class="mono">${esc(d.utr)}</td></tr>
-      <tr><td>Payment Method</td><td>UPI Direct (${esc(d.upiId)} &bull; Payee: MD)</td></tr>
+      <tr><td>Payment / Reference ID</td><td class="mono">${esc(d.utr)}</td></tr>
+      <tr><td>Payment Method</td><td>${esc(d.paymentChannel)}</td></tr>
       <tr><td>Aspirant Name</td><td>${esc(d.studentName)}</td></tr>
       <tr><td>Account Email</td><td>${esc(d.studentEmail)}</td></tr>
       <tr><td>Date &amp; Time (IST)</td><td>${esc(d.issuedAtFormatted)}</td></tr>

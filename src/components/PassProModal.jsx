@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  X, Crown, CheckCircle2, Copy, Check, Smartphone,
+  X, Crown, CheckCircle2, Copy, Check, CreditCard,
   ArrowRight, Clock, AlertCircle, ShieldCheck, LogIn, Gift,
   Share2, Send, Users, ShieldOff, Lock,
   Download, Printer, FileText, Wallet
@@ -9,10 +9,8 @@ import { MONETIZATION_CONFIG, isPlaceholderValue, resolvePassProCoupon } from '.
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout } from '../utils/razorpayLoader';
-import { drawQrCodeOnCanvas } from '../utils/qrCanvas';
 import {
   generateOrderCode,
-  buildUpiPaymentUri,
   downloadPaymentReceiptPng,
   printPaymentReceiptPdf,
 } from '../utils/paymentReceiptGenerator';
@@ -84,14 +82,9 @@ export default function PassProModal({
   const [selectedPlanKey, setSelectedPlanKey] = useState(
     planCatalog[initialPlanKey] ? initialPlanKey : 'pass_pro_annual'
   );
-  const [copiedUPI, setCopiedUPI] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [copiedYt, setCopiedYt] = useState(false);
-  const [showQR, setShowQR] = useState(true);
-  const [qrMode, setQrMode] = useState('dynamic'); // 'dynamic' | 'payzapp'
-  const [qrImgFailed, setQrImgFailed] = useState(false);
   const [refreshingPayment, setRefreshingPayment] = useState(false);
-  const [utrInput, setUtrInput] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponMsg, setCouponMsg] = useState('');
@@ -104,13 +97,11 @@ export default function PassProModal({
       return false;
     }
   });
-  const [submitting, setSubmitting] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [pendingPayment, setPendingPayment] = useState(null);
-  const utrInputRef = React.useRef(null);
-  const dynamicCanvasRef = React.useRef(null);
+  const [runtimeRzp, setRuntimeRzp] = useState({ checked: false, configured: false, keyId: '', mode: '' });
 
   const activePlan = planCatalog[selectedPlanKey] || {
     key: 'pass_pro_annual',
@@ -128,10 +119,9 @@ export default function PassProModal({
     } catch {}
   };
 
-  const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
-  const hasRealUpi = Boolean(
-    payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId)
-  );
+  const envRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId) ? payments.razorpayKeyId : '';
+  const resolvedRazorpayKey = envRazorpayKey || runtimeRzp.keyId || '';
+  const hasRazorpayKey = Boolean(resolvedRazorpayKey || runtimeRzp.configured);
   const walletBalance = getEffectiveWalletBalance(profile, user);
   const couponRes = useMemo(() => {
     if (activePlan.key === 'cbat_express_15d' || !appliedCoupon?.valid) {
@@ -157,16 +147,31 @@ export default function PassProModal({
   });
   const effectivePrice = checkoutQuote.finalPayable;
   const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP99');
-  const upiIntentUrl = hasRealUpi
-    ? buildUpiPaymentUri({
-        upiId: payments.upiId,
-        payeeName: payments.payeeName,
-        amount: effectivePrice,
-        orderNote: appliedCoupon?.valid ? `${orderCode}-${appliedCoupon.code}` : orderCode,
-        appScheme: 'upi',
+
+  useEffect(() => {
+    if (envRazorpayKey || activeTab !== 'paid') return undefined;
+    let live = true;
+    const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
+    const sbKey = import.meta.env?.VITE_SUPABASE_ANON_KEY || 'sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU';
+    fetch(`${sbUrl}/functions/v1/create-razorpay-order`, {
+      method: 'GET',
+      headers: sbKey ? { apikey: sbKey } : {},
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!live) return;
+        setRuntimeRzp({
+          checked: true,
+          configured: Boolean(data?.configured),
+          keyId: data?.key_id || '',
+          mode: data?.mode || '',
+        });
       })
-    : '';
-  const qrImgSrc = payments.upiQrImage || '';
+      .catch(() => {
+        if (live) setRuntimeRzp((prev) => ({ ...prev, checked: true }));
+      });
+    return () => { live = false; };
+  }, [envRazorpayKey, activeTab]);
 
   useEffect(() => {
     if (initialTab === 'paid' || initialTab === 'referral') {
@@ -182,20 +187,6 @@ export default function PassProModal({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
-
-  useEffect(() => {
-    if (!showQR || !upiIntentUrl || activeTab !== 'paid') return;
-    if (qrMode !== 'dynamic' && !qrImgFailed) return;
-    const canvas = dynamicCanvasRef.current;
-    if (!canvas) return;
-    try {
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawQrCodeOnCanvas(ctx, upiIntentUrl, 0, 0, canvas.width, '#0F172A', '#FFFFFF');
-      }
-    } catch {}
-  }, [qrMode, qrImgFailed, showQR, upiIntentUrl, activeTab, user?.id]);
 
   const handleApplyCoupon = async (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
@@ -248,31 +239,6 @@ export default function PassProModal({
     setCouponMsg(res.message || 'Invalid coupon code.');
   };
 
-  const handleDownloadCurrentQr = () => {
-    markCheckoutIntentStarted();
-    if (qrMode === 'dynamic' || qrImgFailed) {
-      const canvas = dynamicCanvasRef.current;
-      if (!canvas) return;
-      const a = document.createElement('a');
-      a.download = `RailwayPrep-UPI-Rs${effectivePrice}-${orderCode}.png`;
-      a.href = canvas.toDataURL('image/png');
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      trackEvent('upi_qr_downloaded', { mode: 'dynamic', amount: effectivePrice });
-      return;
-    }
-    if (qrImgSrc) {
-      const a = document.createElement('a');
-      a.download = 'RailwayPrep-PayZapp-QR.jpg';
-      a.href = qrImgSrc;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      trackEvent('upi_qr_downloaded', { mode: 'payzapp', amount: effectivePrice });
-    }
-  };
-
   const refCode = profile?.referral_code || '';
   const refLink = refCode ? `${window.location.origin}/?ref=${refCode}` : window.location.origin;
   const refCount = profile?.referral_count || 0;
@@ -297,15 +263,6 @@ export default function PassProModal({
     if (!user?.id) return;
     fetchLatestPayment();
   }, [user?.id, fetchLatestPayment]);
-
-  const handleCopyUPI = () => {
-    if (!hasRealUpi) return;
-    markCheckoutIntentStarted();
-    navigator.clipboard?.writeText(payments.upiId);
-    trackEvent('upi_id_copied', { upi_id: payments.upiId, amount: effectivePrice });
-    setCopiedUPI(true);
-    setTimeout(() => setCopiedUPI(false), 2500);
-  };
 
   const handleRefreshPaymentStatus = async () => {
     if (refreshingPayment) return;
@@ -345,11 +302,8 @@ export default function PassProModal({
       if (onOpenAuth) onOpenAuth('Please sign in to your free account to unlock Pass Pro.');
       return;
     }
-    if (!hasRazorpayKey) {
-      setErrorMsg('Online card checkout is not available yet. You can pay by UPI below and submit your UTR, or unlock 90 days free by referring 4 friends.');
-      return;
-    }
 
+    markCheckoutIntentStarted();
     trackEvent('pass_pro_click', {
       plan: activePlan.key,
       action: 'checkout_start',
@@ -358,10 +312,10 @@ export default function PassProModal({
     });
     setCheckoutBusy(true);
     try {
-      const RazorpaySDK = await loadRazorpayCheckout();
       let orderPayload = null;
+      let orderErrMsg = '';
 
-      // Try server-side authoritative Razorpay Order creation first
+      // Server-side authoritative Razorpay Order creation
       try {
         const { data: orderData, error: fnErr } = await supabase.functions.invoke('create-razorpay-order', {
           body: {
@@ -372,31 +326,47 @@ export default function PassProModal({
         });
         if (!fnErr && orderData?.order_id) {
           orderPayload = orderData;
+        } else {
+          if (orderData?.error) {
+            orderErrMsg = orderData.error;
+          } else if (fnErr?.context?.json) {
+            try {
+              const parsed = await fnErr.context.json();
+              orderErrMsg = parsed?.error || '';
+            } catch {}
+          }
+          if (!orderErrMsg && fnErr?.message) orderErrMsg = fnErr.message;
         }
       } catch (edgeErr) {
-        console.warn('Edge function create-razorpay-order unavailable, using standard checkout:', edgeErr);
+        console.warn('Edge function create-razorpay-order unavailable:', edgeErr);
       }
 
-      // Never open an unverifiable checkout: without a server-created order
-      // there is no signature to verify, so payment would strand in manual
-      // pending. Fail closed and point the student at the UPI/UTR path.
       if (!orderPayload?.order_id) {
         setErrorMsg(
-          'Online checkout is not available right now. Please pay by UPI below and submit your UTR — Pass Pro is activated after manual verification.'
+          orderErrMsg ||
+            'Razorpay checkout is not configured on the server yet. Add RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET in Supabase Secrets and retry.'
         );
         return;
       }
 
+      const checkoutKey = orderPayload.key_id || resolvedRazorpayKey;
+      if (!checkoutKey) {
+        setErrorMsg('Razorpay Key ID is missing. Configure RAZORPAY_KEY_ID in Supabase Secrets to open checkout.');
+        return;
+      }
+
+      const RazorpaySDK = await loadRazorpayCheckout();
       const options = {
-        key: orderPayload?.key_id || payments.razorpayKeyId,
-        amount: orderPayload?.amount || effectivePrice * 100,
-        currency: orderPayload?.currency || 'INR',
-        ...(orderPayload?.order_id ? { order_id: orderPayload.order_id } : {}),
+        key: checkoutKey,
+        amount: orderPayload.amount || effectivePrice * 100,
+        currency: orderPayload.currency || 'INR',
+        order_id: orderPayload.order_id,
         name: payments.payeeName || 'RailwayPrep PRO',
-        description: orderPayload?.description || 'RailwayPrep Pass Pro — 1 Year',
+        description: orderPayload.description || 'RailwayPrep Pass Pro (1 Year + 6 Months Free)',
         prefill: {
           name: profile?.full_name || '',
           email: user.email || '',
+          ...(profile?.phone ? { contact: profile.phone } : {}),
         },
         theme: { color: '#C24E0A' },
         handler: async function (response) {
@@ -412,7 +382,12 @@ export default function PassProModal({
               }
             );
             if (!verifyErr && verifyData?.verified) {
-              setSuccessMsg('Payment verified. Your 18-Month Pass Pro (1 Year + 6 Months Free) is now active.');
+              try {
+                localStorage.removeItem('railwayprep_checkout_started_ts');
+              } catch {}
+              setAbandonedCheckout(false);
+              setSuccessMsg('Payment verified! Your 18-Month Pass Pro (1 Year + 6 Months Free) is now active.');
+              fetchLatestPayment().catch(() => {});
               if (onUnlockSuccess) onUnlockSuccess();
               return;
             }
@@ -455,101 +430,9 @@ export default function PassProModal({
       });
       rzp.open();
     } catch (err) {
-      setErrorMsg(err?.message || 'We could not open the checkout. Please try the UPI option below.');
+      setErrorMsg(err?.message || 'Unable to launch Razorpay Checkout right now. Please try again.');
     } finally {
       setCheckoutBusy(false);
-    }
-  };
-
-  const handleVerifyUTR = async (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-
-    if (!user) {
-      if (onOpenAuth) onOpenAuth('Please sign in to your free account before submitting your payment reference.');
-      return;
-    }
-
-    const cleanUTR = utrInput.replace(/\s+/g, '').trim();
-    if (cleanUTR.length < 10 || !/^[A-Za-z0-9]{10,24}$/.test(cleanUTR)) {
-      setErrorMsg('Please enter the correct 12-digit UPI UTR / transaction reference number (letters and digits only, at least 10 characters).');
-      utrInputRef.current?.focus();
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
-      const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
-      const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
-      const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
-      const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
-      const basePaymentPayload = {
-        user_id: user.id,
-        user_email: user.email,
-        amount: effectivePrice,
-        payment_method: 'upi_utr',
-        utr_or_payment_id: cleanUTR,
-        notes: payNotes,
-        status: 'pending',
-      };
-      let { data, error } = await supabase
-        .from('pass_pro_payments')
-        .insert({
-          ...basePaymentPayload,
-          plan_key: activePlan.key,
-          wallet_used_inr: checkoutQuote.walletApplied,
-        })
-        .select()
-        .single();
-
-      // Schema-lag fallback so Personal UPI UTR submission succeeds even if wallet columns are still propagating
-      if (
-        error &&
-        (error.code === '42703' ||
-          error.code === 'PGRST204' ||
-          /wallet_used_inr|plan_key|schema cache/i.test(String(error.message || '')))
-      ) {
-        ({ data, error } = await supabase
-          .from('pass_pro_payments')
-          .insert(basePaymentPayload)
-          .select()
-          .single());
-      }
-
-      if (error) {
-        if (error.code === '23505') {
-          throw new Error('This UTR number has already been submitted. If you have paid again, please submit the new transaction reference.');
-        }
-        throw error;
-      }
-
-      try {
-        localStorage.removeItem('railwayprep_checkout_started_ts');
-      } catch {}
-      setAbandonedCheckout(false);
-
-      // Funnel key event — plan/amount only, NEVER the UTR value.
-      trackEvent('payment_utr_submit', {
-        plan: activePlan.key,
-        amount: effectivePrice,
-      });
-      trackEvent('upi_utr_submitted', {
-        amount: effectivePrice,
-        upi_id: payments.upiId,
-        coupon: appliedCoupon?.valid ? appliedCoupon.code : '',
-      });
-      if (data?.id) {
-        supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: data.id } }).catch(() => {});
-        supabase.functions.invoke('telegram-notify', { body: { mode: 'payment_alert', payment_id: data.id } }).catch(() => {});
-      }
-      setPendingPayment(data);
-      setUtrInput('');
-    } catch (err) {
-      setErrorMsg(err.message || 'We could not submit your UTR. Please try again.');
-      utrInputRef.current?.focus();
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -1163,29 +1046,14 @@ export default function PassProModal({
                   </div>
                 )}
 
-                {pendingPayment?.status === 'rejected' && !errorMsg && (
-                  <div className="p-3 rounded-xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 text-[#9A3412] dark:text-[#FDBA74] text-[11px] flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#EA580C]" />
-                    <span>
-                      Your previous UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) could not be verified. Please check the amount paid and submit the correct 12-digit UTR again.
-                    </span>
-                  </div>
-                )}
-
                 {!user ? (
                   <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3 text-center">
                     <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                      {hasRealUpi ? (
-                        <>
-                          Sign in free to claim your ₹40 Study Wallet bonus, unlock checkout offers, and activate 18-Month Pass Pro via UPI (<b className="text-[#111827] dark:text-white font-mono">{payments.upiId}</b>).
-                        </>
-                      ) : (
-                        <>Sign in to unlock Pass Pro (1 Year + 6 Months Free) on your account.</>
-                      )}
+                      Sign in free to claim your ₹40 Study Wallet bonus, unlock checkout offers, and pay securely via Razorpay (UPI, GPay, PhonePe, Cards &amp; NetBanking).
                     </p>
                     <button
                       type="button"
-                      onClick={() => onOpenAuth && onOpenAuth('Please sign in to purchase Pass Pro.')}
+                      onClick={() => onOpenAuth && onOpenAuth('Please sign in to unlock Pass Pro via Razorpay.')}
                       className="w-full py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
                     >
                       <LogIn className="w-4 h-4" />
@@ -1193,240 +1061,49 @@ export default function PassProModal({
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    {hasRazorpayKey && (
-                      <button
-                        type="button"
-                        disabled={checkoutBusy}
-                        onClick={handleRazorpayCheckout}
-                        className="w-full py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
-                      >
-                        <Lock className="w-4 h-4" />
-                        <span>
-                          {checkoutBusy
-                            ? 'Opening Secure Checkout…'
-                            : `Pay ₹${effectivePrice} Instantly via Razorpay`}
-                        </span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    )}
+                  <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                        <CreditCard className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                        <span>Razorpay Secure Checkout</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[10px] font-black text-[#15803D] dark:text-[#4ADE80]">
+                        <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                        Instant Auto-Activation
+                      </span>
+                    </div>
 
-                    {hasRealUpi && (
-                      <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div>
-                            <h3 className="text-sm font-black text-[#111827] dark:text-[#F8FAFC]">
-                              Step 1 — Pay via UPI QR ({payments.upiId})
-                            </h3>
-                            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                              Pay fixed amount ₹{effectivePrice} using QR code or UPI app.
-                            </p>
-                          </div>
-                          <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#141822] text-[#111827] dark:text-[#E2E8F0] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-mono font-bold">
-                            Ref: {orderCode}
-                          </span>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px]">
-                          <button
-                            type="button"
-                            onClick={() => { setQrMode('dynamic'); setShowQR(true); }}
-                            className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all ${
-                              qrMode === 'dynamic'
-                                ? 'bg-[#EA580C] text-white'
-                                : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
-                            }`}
-                          >
-                            Dynamic ₹{effectivePrice} QR
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => { setQrMode('payzapp'); setShowQR(true); }}
-                            className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all ${
-                              qrMode === 'payzapp'
-                                ? 'bg-[#EA580C] text-white'
-                                : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
-                            }`}
-                          >
-                            PayZapp QR
-                          </button>
-                        </div>
-
-                        {showQR && (
-                          <div className="p-3.5 rounded-xl bg-white border border-[#DFE3E8] text-slate-950 text-center max-w-[248px] mx-auto shadow-xs">
-                            {qrMode === 'payzapp' && qrImgSrc && !qrImgFailed ? (
-                              <img
-                                src={qrImgSrc}
-                                alt="PayZapp UPI QR Code for railwayprep@pz"
-                                onError={() => setQrImgFailed(true)}
-                                className="w-44 h-44 mx-auto object-contain rounded-lg"
-                              />
-                            ) : (
-                              <canvas
-                                ref={dynamicCanvasRef}
-                                width={184}
-                                height={184}
-                                aria-label={`Dynamic UPI QR Code for ₹${effectivePrice} to ${payments.upiId}`}
-                                className="w-44 h-44 mx-auto"
-                              />
-                            )}
-                            <div className="text-xs font-extrabold mt-1.5 text-slate-900">
-                              {qrMode === 'dynamic'
-                                ? `Scan with any UPI app — ₹${effectivePrice}`
-                                : `Scan and pay ₹${effectivePrice}`}
-                            </div>
-                            <div className="text-[11px] font-mono text-slate-600 break-all">{payments.upiId}</div>
-                            <button
-                              type="button"
-                              onClick={handleDownloadCurrentQr}
-                              className="mt-2 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#181B22] text-white rp-keep-white text-[10px] font-bold hover:bg-[#252936] cursor-pointer"
-                            >
-                              <Download className="w-3 h-3" />
-                              <span>Save QR Image</span>
-                            </button>
-                          </div>
-                        )}
-
-                        <div className="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-xs gap-2">
-                          <div className="min-w-0">
-                            <div className="text-[10px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">UPI ID</div>
-                            <div className="font-mono text-[#111827] dark:text-[#F8FAFC] font-extrabold text-sm break-all">{payments.upiId}</div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={handleCopyUPI}
-                            className="px-3 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/50 hover:bg-orange-100 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
-                          >
-                            {copiedUPI ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                            <span>{copiedUPI ? 'Copied' : 'Copy UPI'}</span>
-                          </button>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <div className="text-[10px] font-extrabold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
-                            Pay ₹{effectivePrice} directly in your UPI app
-                          </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                            {[
-                              { id: 'gpay', label: `GPay ₹${effectivePrice}`, scheme: 'gpay' },
-                              { id: 'phonepe', label: `PhonePe ₹${effectivePrice}`, scheme: 'phonepe' },
-                              { id: 'paytm', label: `Paytm ₹${effectivePrice}`, scheme: 'paytm' },
-                              { id: 'upi', label: 'Any UPI App', scheme: 'upi', accent: true },
-                            ].map((app) => (
-                              <a
-                                key={app.id}
-                                href={buildUpiPaymentUri({
-                                  upiId: payments.upiId,
-                                  payeeName: payments.payeeName,
-                                  amount: effectivePrice,
-                                  orderNote: appliedCoupon?.valid ? `${orderCode}-${appliedCoupon.code}` : orderCode,
-                                  appScheme: app.scheme,
-                                })}
-                                onClick={() => {
-                                  markCheckoutIntentStarted();
-                                  trackEvent('pass_pro_click', {
-                                    plan: activePlan.key,
-                                    action: 'checkout_start',
-                                    method: 'upi_app',
-                                    amount: effectivePrice,
-                                  });
-                                  trackEvent('upi_intent_click', {
-                                    app: app.id,
-                                    upi_id: payments.upiId,
-                                    amount: effectivePrice,
-                                    plan: activePlan.key,
-                                  });
-                                }}
-                                className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                                  app.accent
-                                    ? 'bg-orange-50 dark:bg-orange-950/40 border-[#EA580C] text-[#EA580C]'
-                                    : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C]'
-                                }`}
-                              >
-                                <Smartphone className="w-3 h-3 shrink-0" />
-                                <span>{app.label}</span>
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-
-                        <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
-                          If your UPI app warns on the fixed-amount QR, switch to <b className="text-[#111827] dark:text-white">PayZapp QR</b> or pay <b className="text-[#111827] dark:text-white">{payments.upiId}</b> manually.
-                        </p>
-
-                        <form
-                          onSubmit={handleVerifyUTR}
-                          aria-label="Submit UPI Transaction Reference Number"
-                          className="pt-3 border-t border-[#DFE3E8] dark:border-[#252B3B] space-y-2"
+                    <div className="flex flex-wrap gap-1.5 text-[10.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                      {['UPI / GPay / PhonePe', 'Paytm', 'Debit & Credit Cards', 'NetBanking'].map((m) => (
+                        <span
+                          key={m}
+                          className="px-2 py-1 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]"
                         >
-                          <h3 className="text-sm font-black text-[#111827] dark:text-[#F8FAFC]">Step 2 — Verify 12-Digit UTR</h3>
-                          <label
-                            htmlFor="passpro-utr-input"
-                            className="block text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]"
-                          >
-                            12-digit UPI UTR / transaction reference <span aria-hidden="true" className="text-[#EA580C]">*</span>
-                          </label>
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <input
-                              ref={utrInputRef}
-                              id="passpro-utr-input"
-                              name="utr"
-                              type="text"
-                              inputMode="numeric"
-                              autoCorrect="off"
-                              autoCapitalize="none"
-                              spellCheck={false}
-                              enterKeyHint="done"
-                              value={utrInput}
-                              onChange={(e) => {
-                                setUtrInput(e.target.value);
-                                if (errorMsg) setErrorMsg('');
-                              }}
-                              placeholder="Enter 12-Digit UTR / Ref No."
-                              required
-                              minLength={10}
-                              maxLength={24}
-                              aria-invalid={Boolean(errorMsg)}
-                              aria-describedby="passpro-utr-help"
-                              className="flex-1 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#2A3347] text-sm font-mono text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#EA580C]"
-                            />
-                            <button
-                              type="submit"
-                              disabled={submitting}
-                              className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-extrabold text-xs shrink-0 cursor-pointer disabled:opacity-60 transition-colors"
-                            >
-                              {submitting ? 'Submitting…' : 'Verify UTR'}
-                            </button>
-                          </div>
-                          <p id="passpro-utr-help" className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
-                            Enter the 12-digit UTR shown on your payment receipt. Activation happens after manual verification (not instant).
-                          </p>
-                        </form>
-                      </div>
-                    )}
+                          {m}
+                        </span>
+                      ))}
+                    </div>
 
-                    {!hasRazorpayKey && !hasRealUpi && (
-                      <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3 text-center">
-                        <div className="text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center justify-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-                          <span>Online Payment Is Temporarily Unavailable</span>
-                        </div>
-                        <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                          Card and UPI checkout will be enabled soon. You can unlock 90 days of Pass Pro free by{' '}
-                          <strong className="text-[#111827] dark:text-white">referring 4 friends</strong>, or contact us at{' '}
-                          <span className="font-mono text-[#EA580C]">{community.emailContact}</span>.
-                        </p>
-                        {campaignActive && (
-                          <button
-                            type="button"
-                            onClick={openReferralTab}
-                            className="w-full py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs cursor-pointer"
-                          >
-                            Refer 4 Friends to Unlock Free
-                          </button>
-                        )}
-                      </div>
-                    )}
+                    <button
+                      type="button"
+                      disabled={checkoutBusy}
+                      onClick={handleRazorpayCheckout}
+                      className="w-full min-h-[48px] py-3.5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+                    >
+                      <Lock className="w-4 h-4" />
+                      <span>
+                        {checkoutBusy
+                          ? 'Opening Secure Razorpay Checkout…'
+                          : `Pay ₹${effectivePrice} Instantly via Razorpay`}
+                      </span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed text-center">
+                      {!hasRazorpayKey && runtimeRzp.checked
+                        ? 'Finalizing Razorpay server keys — once RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET are saved in Supabase Secrets, checkout opens here instantly.'
+                        : 'Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment.'}
+                    </p>
                   </div>
                 )}
 

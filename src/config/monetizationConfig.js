@@ -1,7 +1,7 @@
 // ==========================================
 // RAILWAYPREP PORTAL - CENTRAL MONETIZATION, KYC & BRAND CONFIG
 // Fill business.legalEntityName, business.registeredAddress, business.supportPhone,
-// and payments.razorpayKeyId / payments.upiId right before final Razorpay KYC submission.
+// and set VITE_RAZORPAY_KEY_ID (+ Supabase RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET).
 // ==========================================
 
 const envRazorpayKey =
@@ -86,10 +86,10 @@ export const MONETIZATION_CONFIG = {
 
   // 1. PAYMENTS & PASS PRO SUBSCRIPTION (INR)
   payments: {
-    upiId: 'railwayprep@pz', // Verified PayZapp UPI ID
+    upiId: '', // Personal UPI disabled — Razorpay-only checkout
     payeeName: 'RailwayPrep PRO',
-    upiQrImage: '/upi-payzapp-qr.jpg', // Static PayZapp QR asset in public/
-    enableManualUpiFallback: true, // Enable Direct UPI App + QR + 12-digit UTR checkout
+    upiQrImage: '', // Personal static QR removed
+    enableManualUpiFallback: false, // Manual UPI/QR disabled; Razorpay handles UPI, Cards, Wallets & NetBanking
     passProPrice: 99, // New Year Offer in INR (~~₹350~~ ₹99 for 18 Months / 547 Days Pass Pro)
     passProRegularPrice: 350, // Strikethrough comparison price in INR
     passProValidityDays: 547, // 1 Year + 6 Months FREE (18 Months)

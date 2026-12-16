@@ -16,12 +16,12 @@ export const HELP_TOPICS = [
   },
   {
     id: 'payment-upi',
-    label: 'How to pay (UPI)',
-    keywords: ['payment', 'pay', 'upi', 'utr', 'paisa', 'paise', 'kaise karu payment', 'activate', 'paid', 'qr'],
+    label: 'How to pay (Razorpay / UPI / Cards)',
+    keywords: ['payment', 'pay', 'upi', 'razorpay', 'card', 'paisa', 'paise', 'kaise karu payment', 'activate', 'paid', 'qr'],
     answer:
-      'Pay by UPI on the Pass Pro screen, then enter your UTR (transaction reference) number there. Your Pass is activated after verification, usually within a few hours. Keep the UTR safe until activation is confirmed.',
+      'Open Pass Pro checkout and click Pay via Razorpay — you can pay instantly with GPay, PhonePe, Paytm, any UPI ID, Debit/Credit Card, or NetBanking. Pass Pro unlocks automatically right after payment verification.',
     answerHi:
-      'Pass Pro screen par UPI se payment kijiye, phir wahi apna UTR number daliye. Verification ke baad, aam taur par kuch ghanton mein, aapka Pass activate ho jayega. Activation confirm hone tak UTR sambhal kar rakhiye.',
+      'Pass Pro screen par "Pay Instantly via Razorpay" par click kijiye — aap GPay, PhonePe, Paytm, kisi bhi UPI, Card ya NetBanking se turant payment kar sakte hain. Payment verify hote hi Pass Pro apne aap activate ho jayega.',
     actions: [{ label: 'Open Pass Pro payment', type: 'pass' }],
   },
   {

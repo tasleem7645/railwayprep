@@ -70,7 +70,7 @@ test('PricingPageView integrates Hero Live Savings Calculator, Direct Tabs, Feat
   );
 });
 
-test('PassProModal preserves Razorpay, Direct UPI/UTR, Study Wallet, Coupons, Receipts, Referrals, and quality button classes', () => {
+test('PassProModal enforces Razorpay-only Checkout (zero Personal UPI/PayZapp QR), Study Wallet, Coupons, Receipts, Referrals, and quality button classes', () => {
   const modalSrc = fs.readFileSync(path.join(rootDir, 'src/components/PassProModal.jsx'), 'utf8');
 
   for (const symbol of [
@@ -78,15 +78,19 @@ test('PassProModal preserves Razorpay, Direct UPI/UTR, Study Wallet, Coupons, Re
     'computeWalletCheckoutQuote',
     'create-razorpay-order',
     'verify-razorpay-payment',
+    'loadRazorpayCheckout',
     'preview_discount_coupon',
     'pass_pro_payments',
     'downloadPaymentReceiptPng',
     'printPaymentReceiptPdf',
-    'drawQrCodeOnCanvas',
     'RAIL10',
     'bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white',
     'bg-[#1D6FB8] hover:bg-[#185C99] text-white rp-keep-white',
   ]) {
     assert.ok(modalSrc.includes(symbol), `PassProModal missing preserved symbol: ${symbol}`);
+  }
+
+  for (const removed of ['railwayprep@pz', 'PayZapp', 'handleVerifyUTR', 'upi-payzapp-qr']) {
+    assert.equal(modalSrc.includes(removed), false, `PassProModal must remove personal UPI artifact "${removed}"`);
   }
 });

@@ -168,12 +168,7 @@ export default function PassProValueSection({
         </div>
 
         <p className="mt-4 text-xs leading-5 text-[#64748B] dark:text-[#94A3B8]">
-          {hasManualUpi && !hasRazorpayKey
-            ? 'Payment is made by UPI. After paying, submit your 12-digit UTR in the Pass Pro dialog; access is activated on your account after manual verification, so activation is not instant.'
-            : hasManualUpi
-              ? 'Pay online via Razorpay, or directly by UPI with your 12-digit UTR for manual verification. Direct UPI activation is completed after verification and is not instant.'
-              : 'Access is activated on your account after payment verification.'}{' '}
-          Pass Pro is a one-time payment for {validityDays} days — it does not renew
+          Payments are processed securely online via Razorpay (UPI, GPay, PhonePe, Cards &amp; NetBanking) with instant account activation upon verification. Pass Pro is a one-time payment for {validityDays} days — it does not renew
           automatically and no further amount is charged when it expires.
         </p>
       </div>

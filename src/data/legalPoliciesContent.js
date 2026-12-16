@@ -18,15 +18,12 @@ export function getPublicBusinessMeta() {
     telegramChannelUrl: community?.telegramChannelUrl || 'https://t.me/RailwayPrep_Official',
     telegramGroupName: community?.telegramGroupName || '@RailwayPrepDiscuss',
     telegramGroupUrl: community?.telegramGroupUrl || 'https://t.me/RailwayPrepDiscuss',
-    passProPrice: payments?.passProPrice || 49,
-    // Payment path actually enabled in this build: Razorpay checkout only
-    // appears when a real key id is configured; otherwise checkout is
-    // direct UPI + manually verified UTR. Policy wording follows this.
-    hasRazorpayCheckout: !isPlaceholderValue(payments?.razorpayKeyId),
-    hasManualUpi: Boolean(payments?.enableManualUpiFallback && !isPlaceholderValue(payments?.upiId)),
-    upiId: payments?.upiId || '',
-    passProRegularPrice: payments?.passProRegularPrice || 499,
-    passProValidityDays: payments?.passProValidityDays || 365,
+  hasRazorpayCheckout: true,
+    hasManualUpi: false,
+    upiId: '',
+    passProPrice: payments?.passProPrice || 99,
+    passProRegularPrice: payments?.passProRegularPrice || 350,
+    passProValidityDays: payments?.passProValidityDays || 547,
   };
 }
 
@@ -106,17 +103,8 @@ export function getLegalPolicySections() {
         {
           heading: '3. Payment Processing & Security',
           paragraphs: [
-            ...(meta.hasRazorpayCheckout
-              ? [
-                  `Online checkout payments for Pass Pro memberships (INR ₹${meta.passProPrice}) are processed through Razorpay (an RBI-authorized, PCI-DSS compliant payment aggregator) using TLS/HTTPS encryption.`,
-                ]
-              : []),
-            ...(meta.hasManualUpi
-              ? [
-                  `Pass Pro can also be paid by direct UPI transfer to ${meta.upiId}. After paying, you submit the 12-digit UPI UTR / transaction reference number in the Pass Pro dialog, and our team manually verifies it against the received payment before activating your account. Direct UPI activation is therefore not instant.`,
-                ]
-              : []),
-            `${meta.brandName} does NOT collect, process, or store your debit/credit card numbers, CVV, net-banking passwords, or UPI PINs on our servers. We only store payment confirmation metadata (UTR / payment ID, transaction status, plan amount, and activation timestamp) to unlock your subscription and generate support records.`,
+            `Online checkout payments for Pass Pro memberships (INR ₹${meta.passProPrice}) are processed securely through Razorpay (an RBI-authorized, PCI-DSS compliant payment aggregator supporting UPI, GPay, PhonePe, Paytm, Debit/Credit Cards & NetBanking) using TLS/HTTPS encryption.`,
+            `${meta.brandName} does NOT collect, process, or store your debit/credit card numbers, CVV, net-banking passwords, or UPI PINs on our servers. We only store Razorpay order/payment IDs, transaction status, plan amount, and activation timestamp to unlock your subscription and generate support records.`,
           ],
         },
         {
@@ -130,7 +118,7 @@ export function getLegalPolicySections() {
         {
           heading: '5. Data Sharing, Retention & Account Deletion',
           paragraphs: [
-            `We do NOT sell, rent, or trade student personal information to third-party telemarketers or data brokers. Data is shared strictly with essential infrastructure providers (Supabase for authentication/database hosting and Cloudflare for edge security/delivery${meta.hasRazorpayCheckout ? ', and Razorpay for checkout processing' : ''}).`,
+            `We do NOT sell, rent, or trade student personal information to third-party telemarketers or data brokers. Data is shared strictly with essential infrastructure providers (Supabase for authentication/database hosting, Cloudflare for edge security/delivery, and Razorpay for checkout processing).`,
             `You may request permanent deletion of your ${meta.brandName} account and associated cloud test history at any time by emailing ${meta.supportEmail} from your registered email address. Verified deletion requests are completed within 7 business days.`,
           ],
         },
@@ -160,10 +148,8 @@ export function getLegalPolicySections() {
         {
           heading: '3. Account Integrity & Pricing (INR)',
           paragraphs: [
-            `Accounts are licensed for single-student personal usage. Pass Pro pricing is listed clearly in Indian Rupees (INR ₹) at ₹${meta.passProPrice} per ${meta.passProValidityDays}-day annual term (promotional rate compared against standard ₹${meta.passProRegularPrice} annual tier). Final payable amounts are displayed transparently prior to checkout confirmation.`,
-            meta.hasRazorpayCheckout
-              ? 'Activation follows successful payment verification. If you pay by direct UPI instead of online checkout, activation happens only after you submit your 12-digit UTR and it is manually verified.'
-              : `Payment is made by direct UPI transfer to ${meta.upiId}. Activation happens only after you submit your 12-digit UTR in the Pass Pro dialog and it is manually verified against the received payment; direct UPI activation is not instant.`,
+            `Accounts are licensed for single-student personal usage. Pass Pro pricing is listed clearly in Indian Rupees (INR ₹) at ₹${meta.passProPrice} per ${meta.passProValidityDays}-day term (promotional rate compared against standard ₹${meta.passProRegularPrice} tier). Final payable amounts are displayed transparently prior to Razorpay checkout confirmation.`,
+            'Payments are processed online through Razorpay, and Pass Pro access activates automatically upon cryptographic signature / webhook verification.',
           ],
         },
         {
@@ -243,16 +229,7 @@ export function getLegalPolicySections() {
         {
           heading: '2. Delivery Method & Activation Timeline',
           paragraphs: [
-            ...(meta.hasRazorpayCheckout
-              ? [
-                  '• Online Checkout: Upon successful checkout and payment verification, Pass Pro access is provisioned digitally onto your registered RailwayPrep PRO account.',
-                ]
-              : []),
-            ...(meta.hasManualUpi
-              ? [
-                  `• Direct UPI Payment: Pay to ${meta.upiId} and submit your 12-digit UTR in the Pass Pro dialog. Access is activated after our team manually verifies the UTR against the received payment, so direct UPI activation is not instant. Keep your UTR until activation is confirmed.`,
-                ]
-              : []),
+            '• Razorpay Online Checkout: Upon successful payment and cryptographic verification via Razorpay (UPI, GPay, PhonePe, Cards, or NetBanking), Pass Pro access is provisioned digitally onto your registered RailwayPrep PRO account immediately.',
             '• Access Location: Once activated, you receive online dashboard access to all unlocked mock tests, pro visual science chapters, and browser-generated A4 PDF exports—accessible 24×7 from mobile, tablet, or desktop browsers.',
           ],
         },

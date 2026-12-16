@@ -91,9 +91,7 @@ export default function PricingPageView({
     },
     {
       q: 'How is Pass Pro delivered after payment?',
-      a: hasRazorpayKey
-        ? 'All RailwayPrep products are 100% digital. After successful online checkout and payment verification, access unlocks directly on your logged-in portal account. If you pay by direct UPI instead, submit your 12-digit UTR in the Pass Pro dialog — activation happens after manual UTR verification, not instantly.'
-        : `All RailwayPrep products are 100% digital. Pay by direct UPI (${payments.upiId}) and submit your 12-digit UTR in the Pass Pro dialog; access unlocks on your logged-in account after manual UTR verification. Direct UPI activation is not instant.`,
+      a: 'All RailwayPrep products are 100% digital. Pay via Razorpay Secure Checkout (UPI, GPay, PhonePe, Paytm, Debit/Credit Cards & NetBanking) — upon payment verification, Pass Pro unlocks instantly on your logged-in portal account.',
     },
     {
       q: 'Can I unlock Pass Pro without paying?',
@@ -614,14 +612,10 @@ export default function PricingPageView({
                   <Lock className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
                 </span>
                 <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC] break-all">
-                  {hasDirectUpi ? `Direct UPI (${payments.upiId})` : 'Secure Online Checkout'}
+                  Razorpay Secure Checkout
                 </div>
                 <p className="mt-1 text-xs leading-5 text-[#475569] dark:text-[#94A3B8]">
-                  {hasRazorpayKey && hasDirectUpi
-                    ? `Pay via Razorpay (Cards/UPI) or directly via PayZapp QR (${payments.upiId}) with 12-digit UTR.`
-                    : hasDirectUpi
-                    ? `Pay ₹${annualPrice} via GPay, PhonePe, Paytm or PayZapp (${payments.upiId}) and submit 12-digit UTR for manual verification.`
-                    : 'Secure online payment verification with zero hidden surcharges.'}
+                  Pay instantly via UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, Wallets or NetBanking with PCI-DSS security.
                 </p>
               </div>
 
@@ -629,9 +623,9 @@ export default function PricingPageView({
                 <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center">
                   <Zap className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" aria-hidden="true" />
                 </span>
-                <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC]">100% Digital Delivery</div>
+                <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC]">Instant Digital Activation</div>
                 <p className="mt-1 text-xs leading-5 text-[#475569] dark:text-[#94A3B8]">
-                  Zero shipping fees. Direct UPI orders unlock after UTR verification.{' '}
+                  Zero shipping fees. Access unlocks immediately after verified checkout.{' '}
                   <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#EA580C] font-bold underline">
                     Delivery Policy
                   </a>

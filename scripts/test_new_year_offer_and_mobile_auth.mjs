@@ -149,6 +149,13 @@ test('Email or Mobile + Password Auth, Server Order Function & Verification Edge
   assert.ok(orderFn.includes('amountInr: 99'), 'create-razorpay-order must set pass_pro_annual amountInr: 99');
   assert.ok(orderFn.includes('referral_count'), 'create-razorpay-order must evaluate server referral_count');
   assert.ok(orderFn.includes('NY49'), 'create-razorpay-order must record silent New Year NY49 discount');
+  assert.ok(orderFn.includes("req.method === 'GET'"), 'create-razorpay-order must expose GET readiness endpoint for Razorpay key_id');
+
+  // Personal UPI & PayZapp QR strictly removed
+  assert.equal(MONETIZATION_CONFIG.payments.enableManualUpiFallback, false);
+  assert.equal(MONETIZATION_CONFIG.payments.upiId, '');
+  assert.equal(MONETIZATION_CONFIG.payments.upiQrImage, '');
+  assert.equal(fs.existsSync(path.join(rootDir, 'public/upi-payzapp-qr.jpg')), false, 'Personal PayZapp QR image must be deleted');
 
   for (const fnRel of [
     'supabase/functions/verify-razorpay-payment/index.ts',

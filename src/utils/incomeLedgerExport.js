@@ -59,7 +59,7 @@ function triggerCsvDownload(filename, headers, rows) {
 export function exportIncomeProofCsv(payments = [], profiles = []) {
   const nameById = new Map((profiles || []).map((u) => [String(u.id), u.full_name || '']));
   const { payments: payCfg } = MONETIZATION_CONFIG;
-  const payeeLabel = `${payCfg.upiId || 'railwayprep@pz'} (MD / RailwayPrep PRO)`;
+  const payeeLabel = payCfg.upiId ? `${payCfg.upiId} (RailwayPrep PRO)` : 'Razorpay Payment Gateway (RailwayPrep PRO)';
 
   const headers = [
     'Receipt No',
@@ -183,7 +183,7 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
   <div class="hdr">
     <div>
       <div style="font-size:20px;font-weight:900">${escHtml(business.brandName || 'RailwayPrep PRO')} &mdash; Digital Education Revenue Ledger</div>
-      <div style="color:#475569;margin-top:4px">Source of Income Proof Statement &bull; UPI Handle: <b class="mono">${escHtml(payCfg.upiId || 'railwayprep@pz')}</b> (Beneficiary: MD)</div>
+      <div style="color:#475569;margin-top:4px">Source of Income Proof Statement &bull; Gateway: <b>Razorpay / Verified Online Settlements</b> (Beneficiary: RailwayPrep PRO)</div>
     </div>
     <div style="text-align:right;font-size:11px;color:#475569">
       <div>Generated: <b>${escHtml(formatIstDateTime(new Date().toISOString()))}</b></div>
