@@ -1566,6 +1566,8 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // Cloudflare clean-URL redirect /leaderboard to the home page.)
 export const APP_ONLY_ROUTES = {
   admin: { routeKey: 'admin', path: '/admin', title: 'Admin Panel | RailwayPrep PRO', description: 'RailwayPrep admin panel and CMS.', keywords: '', noindex: true },
+  login: { routeKey: 'login', path: '/login', title: 'Sign In | RailwayPrep PRO', description: 'Sign in to RailwayPrep PRO to attempt live tests, track ranks and save progress.', keywords: '', noindex: true },
+  signup: { routeKey: 'signup', path: '/signup', title: 'Create Account | RailwayPrep PRO', description: 'Create your free RailwayPrep PRO account for mock tests, live contests and answer keys.', keywords: '', noindex: true },
 };
 
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to

@@ -1087,7 +1087,7 @@ export default function App() {
   useEffect(() => {
     if (!idleWidgetsReady || !authResolved || session?.user || isAndroidApp()) return undefined;
     if (isAnswerKeyOrCheckerRoute(activeTab)) return undefined;
-    if (['admin', 'pricing', 'not-found', 'embed/daily-quiz'].includes(activeTab)) return undefined;
+    if (['admin', 'login', 'signup', 'pricing', 'not-found', 'embed/daily-quiz'].includes(activeTab)) return undefined;
     if (activeTest || isAuthModalOpen || isPassProOpen || testResult || isDashboardOpen) {
       return undefined;
     }
@@ -1333,7 +1333,11 @@ export default function App() {
 
   // Listen to Supabase Auth State only when Auth modal opens or session/OAuth state already exists
   useEffect(() => {
-    const shouldLoadAuthNow = isAuthModalOpen || hasStoredSupabaseAuth();
+    const shouldLoadAuthNow =
+      isAuthModalOpen ||
+      _activeTab === 'login' ||
+      _activeTab === 'signup' ||
+      hasStoredSupabaseAuth();
     if (!shouldLoadAuthNow) return undefined;
 
     let active = true;
@@ -1378,7 +1382,7 @@ export default function App() {
       active = false;
       subscription?.unsubscribe?.();
     };
-  }, [idleWidgetsReady, isAuthModalOpen]);
+  }, [idleWidgetsReady, isAuthModalOpen, _activeTab]);
 
   // Auto-push Mistake Notebook, PYQ Progress, Streaks & Topic Stats to Cloud on change
   useEffect(() => {
@@ -1665,6 +1669,17 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user?.id]);
+
+  // Redirect already signed-in users away from standalone /login and /signup pages
+  useEffect(() => {
+    if (!session?.user?.id) return;
+    if (_activeTab !== 'login' && _activeTab !== 'signup') return;
+    const isRecovery = /type=recovery/i.test(`${window.location.search || ''}${window.location.hash || ''}`);
+    if (!isRecovery) {
+      setActiveTab('home', '');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id, _activeTab]);
 
   const handleCloseActiveTest = () => {
     // Closing keeps any autosaved progress resumable on homepage/list, while stopping auto-reopen on reload.
@@ -2475,6 +2490,26 @@ export default function App() {
               </div>
             </>
           )}
+          {(activeTab === 'login' || activeTab === 'signup') && (
+            <AuthModal
+              asPage
+              initialMode={activeTab === 'signup' ? 'signup' : 'login'}
+              initialMessage={authModalMessage}
+              onClose={() => {
+                setActiveTab('home', '');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onSwitchRoute={(nextMode) => {
+                setActiveTab(nextMode === 'signup' ? 'signup' : 'login', '');
+              }}
+              onAuthSuccess={(newSession) => {
+                setSession(newSession);
+                if (newSession?.user?.id) fetchUserProfile(newSession.user.id);
+                setActiveTab('home', '');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
           {activeTab === 'admin' && (
             <AdminPanel user={session?.user || null} onNavigateTab={handleNavigateFromFooter} />
           )}
@@ -2995,6 +3030,7 @@ export default function App() {
             suppressed={Boolean(
               activeTest || isPassProOpen || isAuthModalOpen || loadingTestId ||
               testResult || activeTab === 'pricing' || activeTab === 'admin' ||
+              activeTab === 'login' || activeTab === 'signup' ||
               isAnswerKeyOrCheckerRoute(activeTab)
             )}
             canInstallPwa={Boolean(deferredInstallPrompt)}
@@ -3214,7 +3250,13 @@ export default function App() {
             cookie banner) so help is visible from the first paint. It
             minimises to an icon while a test, Pass Pro or auth is open. */}
         <AiSaarthiWidget
-            minimised={Boolean(activeTest || isPassProOpen || isAuthModalOpen)}
+            minimised={Boolean(
+              activeTest ||
+                isPassProOpen ||
+                isAuthModalOpen ||
+                _activeTab === 'login' ||
+                _activeTab === 'signup'
+            )}
             user={session?.user || null}
             lang={selectedLang}
             activeTab={_activeTab}

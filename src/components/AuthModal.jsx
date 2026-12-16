@@ -5,13 +5,10 @@ import {
   Lock,
   User,
   AlertCircle,
-  Award,
   CheckCircle2,
-  Gift,
   Eye,
   EyeOff,
   ChevronDown,
-  ShieldCheck,
   ArrowLeft,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
@@ -23,12 +20,18 @@ import {
   shouldUseGoogleIdentityServices,
 } from '../utils/googleIdentityAuth';
 import { trackEvent } from '../analytics';
-import ExamPreferencePicker from './ExamPreferencePicker';
 import TurnstileWidget from './TurnstileWidget';
 import { verifyTurnstileAtEdge } from '../utils/turnstile';
-import { loadExamPreferences, saveExamPreferences, examById } from '../utils/examPreferences';
+import {
+  EXAM_BOARDS,
+  EXAM_CATALOG,
+  loadExamPreferences,
+  saveExamPreferences,
+  examById,
+} from '../utils/examPreferences';
 import { isAndroidApp } from '../utils/appUpdateCheck';
 import { startGoogleSignInInApp } from '../utils/androidAppAuth';
+import { getStoredTheme, THEME_EVENT } from '../utils/theme';
 
 const isPasswordRecoveryUrl = () => {
   try {
@@ -38,10 +41,25 @@ const isPasswordRecoveryUrl = () => {
   }
 };
 
-export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' }) {
-  // 'login' | 'signup' | 'forgot' | 'reset' (reset = set new password after
-  // opening the Supabase recovery email link, which lands with type=recovery)
-  const [mode, setMode] = useState(() => (isPasswordRecoveryUrl() ? 'reset' : 'login'));
+export default function AuthModal({
+  onClose,
+  onAuthSuccess,
+  initialMessage = '',
+  initialMode = 'login',
+  asPage = false,
+  onSwitchRoute = null,
+}) {
+  // 'login' | 'signup' | 'forgot' | 'reset'
+  const [mode, setMode] = useState(() =>
+    isPasswordRecoveryUrl() ? 'reset' : initialMode === 'signup' ? 'signup' : 'login'
+  );
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return document.documentElement.classList.contains('dark') || getStoredTheme() === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -75,6 +93,31 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   }, [onAuthSuccess, onClose]);
 
   useEffect(() => {
+    const syncTheme = (e) => {
+      const next = e?.detail?.theme || getStoredTheme();
+      setIsDark(next === 'dark' || document.documentElement.classList.contains('dark'));
+    };
+    window.addEventListener(THEME_EVENT, syncTheme);
+    return () => window.removeEventListener(THEME_EVENT, syncTheme);
+  }, []);
+
+  useEffect(() => {
+    if (isPasswordRecoveryUrl()) return;
+    if (initialMode === 'signup' || initialMode === 'login') {
+      setMode((prev) => (prev === 'reset' || prev === 'forgot' ? prev : initialMode));
+    }
+  }, [initialMode]);
+
+  useEffect(() => {
+    if (asPage) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onCloseRef.current?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [asPage]);
+
+  useEffect(() => {
     try {
       const pendingRef = localStorage.getItem('railwayprep_pending_ref');
       if (pendingRef) {
@@ -82,10 +125,12 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         setShowRef(true);
         setMode((prev) => (prev === 'reset' ? prev : 'signup'));
       }
-    } catch (e) {}
+    } catch {}
   }, []);
 
-  useEffect(() => { saveExamPreferences(examPreferences, { silent: true }); }, [examPreferences]);
+  useEffect(() => {
+    saveExamPreferences(examPreferences, { silent: true });
+  }, [examPreferences]);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -107,8 +152,6 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const payload = buildSupabaseIdTokenPayload(response.credential, rawNonceRef.current);
       const { data, error } = await supabase.auth.signInWithIdToken(payload);
       if (error) throw error;
-      // Google sign-in covers both new and returning users; GA4 'login'
-      // with method=google (sign_up is only distinguishable for email).
       if (data?.session) trackEvent('login', { method: 'google' });
       if (onAuthSuccessRef.current && data?.session) {
         onAuthSuccessRef.current(data.session);
@@ -158,7 +201,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         );
         window.google.accounts.id.renderButton(container, {
           type: 'standard',
-          theme: 'outline',
+          theme: isDark ? 'filled_black' : 'outline',
           size: 'large',
           text: 'continue_with',
           shape: 'rectangular',
@@ -175,15 +218,13 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     return () => {
       cancelled = true;
     };
-  }, [useGis, handleGisCredential]);
+  }, [useGis, handleGisCredential, isDark]);
 
   const handleGoogleOAuthFallback = async () => {
     setErrorMsg('');
     setLoading(true);
     try {
       if (inAndroidApp) {
-        // Opens Google sign-in in the system browser and returns to the
-        // app through a deep link (see utils/androidAppAuth.js).
         await startGoogleSignInInApp();
         setLoading(false);
         return;
@@ -195,20 +236,17 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         },
       });
       if (error) throw error;
-    } catch (err) {
-      // Never show a raw technical error to students.
-      setErrorMsg('Google sign-in could not be completed. Please try again, or log in with your email and password below.');
+    } catch {
+      setErrorMsg('Google sign-in could not be completed. Please try again, or log in with email below.');
       setLoading(false);
     }
   };
 
-  // Free-tier substitute for leaked-password protection: basic strength
-  // check on signup/reset (min 8 chars, letter + number, common list).
   const validatePassword = (pw) => {
     const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
-    if (!pw || pw.length < 8) return 'Your password must be at least 8 characters long.';
-    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Your password must include both letters and numbers, for example Ram2026@rail.';
-    if (common.includes(pw.toLowerCase())) return 'That password is too common. Please choose a different one.';
+    if (!pw || pw.length < 8) return 'Password must be at least 8 characters long.';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must include both letters and numbers.';
+    if (common.includes(pw.toLowerCase())) return 'Please choose a less common password.';
     return '';
   };
 
@@ -257,10 +295,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         trackEvent('sign_up', { method: 'email' });
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
-          onClose();
+          onClose?.();
         } else {
           setSuccessMsg(
-            'Your account has been created. Please open the verification link sent to your email inbox, or log in directly.'
+            'Account created. Please open the verification link sent to your email inbox, or log in directly.'
           );
         }
       } else {
@@ -271,10 +309,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         if (error) throw error;
         trackEvent('login', { method: 'email' });
         if (onAuthSuccess) onAuthSuccess(data.session);
-        onClose();
+        onClose?.();
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Authentication failed. Please check email & password.');
+      setErrorMsg(err.message || 'Authentication failed. Please check email and password.');
     } finally {
       setLoading(false);
     }
@@ -285,7 +323,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setErrorMsg('');
     setSuccessMsg('');
     if (!email.trim()) {
-      setErrorMsg('Please enter your registered email address first, then request the reset link.');
+      setErrorMsg('Please enter your registered email address first.');
       return;
     }
     setLoading(true);
@@ -296,10 +334,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       });
       if (error) throw error;
       setSuccessMsg(
-        'A password reset link has been sent. Open the link in your email inbox (please also check the spam folder) to set a new password.'
+        'Reset link sent. Check your inbox (and spam folder) to set a new password.'
       );
     } catch (err) {
-      setErrorMsg(err.message || 'The reset link could not be sent. Please check your email address and try again.');
+      setErrorMsg(err.message || 'Could not send reset link. Please check your email and try again.');
     } finally {
       setLoading(false);
     }
@@ -319,7 +357,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const { data, error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setPassword('');
-      setSuccessMsg('Your password has been updated. You can now log in with your new password.');
+      setSuccessMsg('Password updated. You can now sign in with your new password.');
       setMode('login');
       if (onAuthSuccess && data?.user) {
         const { data: sessionData } = await supabase.auth.getSession();
@@ -328,7 +366,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err.message ||
-          'Your password could not be updated. The reset link may have expired — please request a new one.'
+          'Could not update password. The reset link may have expired — please request a new one.'
       );
     } finally {
       setLoading(false);
@@ -342,15 +380,33 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setShowPassword(false);
     setTurnstileToken('');
     setTurnstileResetKey((k) => k + 1);
+    if (asPage && onSwitchRoute && (next === 'login' || next === 'signup')) {
+      onSwitchRoute(next);
+    }
+  };
+
+  const handleTargetExamChange = (e) => {
+    const val = e.target.value;
+    if (!val) {
+      setExamPreferences([]);
+      return;
+    }
+    setExamPreferences((prev) => [val, ...prev.filter((id) => id !== val)]);
   };
 
   const inputClass =
-    'w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-[#DCE6F0] text-[15px] text-[#102A43] placeholder:text-[#8CA0B5] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/15 transition';
-  const labelClass = 'block text-[14px] font-bold text-[#102A43] mb-1.5';
-  const iconClass = 'w-5 h-5 text-[#5B6B7C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
+    'w-full h-11 pl-10 pr-3.5 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-[14.5px] text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition';
+  const labelClass = 'block text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1';
+  const iconClass = 'w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
-  const pwScore = !password ? 0 : (password.length >= 8 ? 1 : 0) + (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) + (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
-  const pwLabel = ['', 'Weak', 'Good', 'Strong'][pwScore] || '';
+  const pwScore = !password
+    ? 0
+    : (password.length >= 8 ? 1 : 0) +
+      (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) +
+      (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
+  const pwLabel = ['', 'Weak', 'Fair', 'Good'][pwScore] || '';
+  const selectedExamId = examPreferences[0] || '';
+
   const googleSlot = (mode === 'login' || mode === 'signup') && (
     <>
       <div
@@ -366,9 +422,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           type="button"
           onClick={handleGoogleOAuthFallback}
           disabled={loading}
-          className="w-full min-h-[50px] rounded-2xl bg-white hover:bg-[#F7FAFD] text-[#102A43] border border-[#DCE6F0] font-extrabold text-[15.5px] flex items-center justify-center gap-3 transition-colors cursor-pointer disabled:opacity-60"
+          className="w-full h-11 rounded-xl bg-white dark:bg-[#1C2230] hover:bg-[#F8FAFC] dark:hover:bg-[#252B3B] text-[#111827] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] font-semibold text-[14.5px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60"
         >
-          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
             <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
@@ -378,197 +434,434 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         </button>
       )}
       {gisState === 'ready' && (
-        <div className="mt-2 text-center">
-          <button type="button" onClick={handleGoogleOAuthFallback} disabled={loading} className="text-[12px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50">
-            Having trouble with the Google button? Use alternate Google sign-in
+        <div className="mt-1.5 text-center">
+          <button
+            type="button"
+            onClick={handleGoogleOAuthFallback}
+            disabled={loading}
+            className="text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] underline underline-offset-2 cursor-pointer disabled:opacity-50"
+          >
+            Use alternate Google sign-in
           </button>
         </div>
       )}
       {inAndroidApp && (
-        <p className="mt-2 text-center text-[12.5px] leading-relaxed text-[#5B6B7C]">
-          Google sign-in opens securely in your browser and brings you back to the app.
+        <p className="mt-1.5 text-center text-[12px] text-[#64748B] dark:text-[#94A3B8]">
+          Opens safely in browser and returns to the app.
         </p>
       )}
-      <div className="flex items-center gap-3 my-4" aria-hidden="true">
-        <div className="flex-1 h-px bg-[#DCE6F0]" />
-        <span className="text-[13px] font-semibold text-[#8CA0B5]">or continue with email</span>
-        <div className="flex-1 h-px bg-[#DCE6F0]" />
+      <div className="flex items-center gap-3 my-3.5" aria-hidden="true">
+        <div className="flex-1 h-px bg-[#E2E8F0] dark:bg-[#252B3B]" />
+        <span className="text-[12px] font-medium text-[#94A3B8] dark:text-[#64748B]">or</span>
+        <div className="flex-1 h-px bg-[#E2E8F0] dark:bg-[#252B3B]" />
       </div>
     </>
   );
 
-  return (
-    <div className="fixed inset-0 z-[70] bg-[#102A43]/50 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#E3EAF2] rounded-[28px] p-4 sm:p-7 shadow-[0_24px_60px_rgba(16,42,67,0.28)] relative my-auto">
-        <button onClick={onClose} className="absolute top-3 right-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] transition-colors cursor-pointer" aria-label="Close login modal">
-          <X className="w-5 h-5" />
-        </button>
-        {(mode === 'forgot' || mode === 'reset') && (
-          <button type="button" onClick={() => switchMode('login')} className="absolute top-3 left-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] cursor-pointer" aria-label="Back to login">
-            <ArrowLeft className="w-5 h-5" />
+  const heading =
+    mode === 'login'
+      ? 'Sign in to RailwayPrep'
+      : mode === 'signup'
+        ? 'Create your free account'
+        : mode === 'forgot'
+          ? 'Reset your password'
+          : 'Set a new password';
+
+  const subtitle =
+    initialMessage ||
+    (mode === 'forgot'
+      ? 'Enter your email address to receive a password reset link.'
+      : mode === 'reset'
+        ? 'Choose a new password for your account.'
+        : 'Practice mock tests, live contests and answer keys.');
+
+  const cardContent = (
+    <div
+      className={
+        asPage
+          ? 'w-full max-w-[420px] bg-white dark:bg-[#141822] border border-[#E2E8F0] dark:border-[#252B3B] rounded-2xl p-5 sm:p-7 shadow-[0_8px_30px_rgba(15,23,42,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] relative'
+          : 'w-full sm:max-w-[420px] max-h-[94dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#141822] border-t sm:border border-[#E2E8F0] dark:border-[#252B3B] rounded-t-3xl sm:rounded-2xl px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-7 shadow-[0_-12px_40px_rgba(15,23,42,0.18)] sm:shadow-[0_24px_60px_rgba(15,23,42,0.22)] relative'
+      }
+    >
+      {!asPage && (
+        <div
+          className="sm:hidden w-10 h-1 rounded-full bg-[#CBD5E1] dark:bg-[#334155] mx-auto mb-3"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Top Navigation & Close Row (Zero Overlap) */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        {(mode === 'forgot' || mode === 'reset' || asPage) ? (
+          <button
+            type="button"
+            onClick={() => {
+              if (mode === 'forgot' || mode === 'reset') switchMode('login');
+              else onClose?.();
+            }}
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] cursor-pointer"
+            aria-label={mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Back to home'}
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>{mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Home'}</span>
           </button>
+        ) : (
+          <div className="flex items-center gap-2">
+            <img
+              src="/logo.webp"
+              alt="RailwayPrep"
+              width="28"
+              height="28"
+              className="w-7 h-7 rounded-lg object-cover border border-[#E2E8F0] dark:border-[#252B3B]"
+            />
+            <span className="text-[15px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+              RailwayPrep
+            </span>
+          </div>
         )}
 
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-2">
-            <img src="/logo.webp" alt="RailwayPrep PRO" width="40" height="40" className="w-10 h-10 rounded-xl object-cover border border-[#E3EAF2] bg-white" />
-            <p className="text-[19px] font-extrabold tracking-tight text-[#102A43]">RailwayPrep <span className="text-[#C24E0A]">PRO</span></p>
+        {!asPage ? (
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-[#F8FAFC] dark:bg-[#1C2230] border border-[#E2E8F0] dark:border-[#2E3648] text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] transition-colors cursor-pointer"
+            aria-label="Close login modal"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        ) : (
+          <div className="flex items-center gap-2">
+            <img
+              src="/logo.webp"
+              alt="RailwayPrep"
+              width="26"
+              height="26"
+              className="w-6 h-6 rounded-md object-cover border border-[#E2E8F0] dark:border-[#252B3B]"
+            />
+            <span className="text-[14px] font-bold text-[#111827] dark:text-[#F8FAFC]">RailwayPrep</span>
           </div>
-          <h2 className="mt-3 text-[25px] sm:text-[28px] leading-tight font-extrabold tracking-tight text-[#102A43]">
-            {mode === 'login' ? 'Welcome Back' : mode === 'signup' ? 'Create Your Free Account' : mode === 'forgot' ? 'Reset Your Password' : 'Set a New Password'}
-          </h2>
-          <p className="mx-auto mt-1.5 max-w-[340px] text-[14px] leading-relaxed text-[#5B6B7C]">
-            {initialMessage || (mode === 'forgot' ? 'Enter your registered email address and we will send you a secure reset link.' : mode === 'reset' ? 'Choose a new password for your RailwayPrep account.' : 'Prepare for RRB, SSC and other government exams')}
-          </p>
+        )}
+      </div>
+
+      {/* Calm Institutional Header */}
+      <div className="text-center mb-4">
+        <h2 className="font-display text-[21px] sm:text-[23px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+          {heading}
+        </h2>
+        <p className="mt-1 text-[13px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+          {subtitle}
+        </p>
+      </div>
+
+      {/* Mode Switcher */}
+      {(mode === 'login' || mode === 'signup') && (
+        <div
+          className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#252B3B] mb-4"
+          role="tablist"
+          aria-label="Login or sign up"
+        >
+          {[
+            ['login', 'Login'],
+            ['signup', 'Sign Up'],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={mode === value}
+              onClick={() => switchMode(value)}
+              className={`min-h-[38px] rounded-lg text-[14px] font-bold cursor-pointer transition ${
+                mode === value
+                  ? 'bg-white dark:bg-[#1E2433] text-[#111827] dark:text-[#F8FAFC] shadow-xs'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
+      )}
 
-        <div className="mt-5">
-          {googleSlot}
-          {(mode === 'forgot' || mode === 'reset') && (
-            <div ref={googleBtnContainerRef} className="w-full h-0 overflow-hidden" />
-          )}
+      {/* Primary Google Sign-In */}
+      {googleSlot}
+      {(mode === 'forgot' || mode === 'reset') && (
+        <div ref={googleBtnContainerRef} className="w-full h-0 overflow-hidden" />
+      )}
 
-          {(mode === 'login' || mode === 'signup') && (
-            <div className="grid grid-cols-2 gap-1 p-1.5 rounded-2xl bg-[#EAF2FB] mb-4" role="tablist" aria-label="Login or sign up">
-              {[['login', 'Login'], ['signup', 'Sign Up']].map(([value, label]) => (
-                <button key={value} type="button" role="tab" aria-selected={mode === value} onClick={() => switchMode(value)} className={`min-h-[42px] rounded-xl text-[15.5px] font-extrabold cursor-pointer transition ${mode === value ? 'bg-white text-[#102A43] shadow-[0_2px_8px_rgba(16,42,67,0.10)]' : 'text-[#5B6B7C] hover:text-[#102A43]'}`}>{label}</button>
-              ))}
+      {errorMsg && (
+        <div
+          className="mb-3.5 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-[12.5px] leading-relaxed flex items-start gap-2"
+          role="alert"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+      {successMsg && (
+        <div
+          className="mb-3.5 p-3 rounded-xl bg-slate-50 dark:bg-[#1C2230] border border-slate-200 dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] text-[12.5px] leading-relaxed flex items-start gap-2"
+          role="status"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#EA580C]" aria-hidden="true" />
+          <span>{successMsg}</span>
+        </div>
+      )}
+
+      <form
+        onSubmit={
+          mode === 'forgot'
+            ? handleForgotPassword
+            : mode === 'reset'
+              ? handleResetPassword
+              : handleEmailAuth
+        }
+        className="space-y-3"
+      >
+        {mode === 'signup' && (
+          <div>
+            <label htmlFor="auth-full-name" className={labelClass}>
+              Full Name
+            </label>
+            <div className="relative">
+              <User className={iconClass} aria-hidden="true" />
+              <input
+                id="auth-full-name"
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Enter your full name"
+                autoComplete="name"
+                required
+                className={inputClass}
+              />
             </div>
-          )}
+          </div>
+        )}
 
-          {errorMsg && (
-            <div className="mb-4 p-3.5 rounded-2xl bg-[#FDF0F0] border border-[#F3D2D2] text-[#B42318] text-[13px] leading-relaxed flex items-start gap-2" role="alert">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" /><span>{errorMsg}</span>
+        {mode !== 'reset' && (
+          <div>
+            <label htmlFor="auth-email" className={labelClass}>
+              Email Address
+            </label>
+            <div className="relative">
+              <Mail className={iconClass} aria-hidden="true" />
+              <input
+                id="auth-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+                className={inputClass}
+              />
             </div>
-          )}
-          {successMsg && (
-            <div className="mb-4 p-3.5 rounded-2xl bg-[#E7F8EE] border border-[#CBE9D6] text-[#14532D] text-[13px] leading-relaxed flex items-start gap-2" role="status">
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" /><span>{successMsg}</span>
-            </div>
-          )}
+          </div>
+        )}
 
-          <form onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth} className="space-y-3.5">
-            {mode === 'signup' && (
-              <div>
-                <label htmlFor="auth-full-name" className={labelClass}>Full Name</label>
-                <div className="relative">
-                  <User className={iconClass} aria-hidden="true" />
-                  <input id="auth-full-name" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" autoComplete="name" required className={inputClass} />
-                </div>
-              </div>
-            )}
-            {mode !== 'reset' && (
-              <div>
-                <label htmlFor="auth-email" className={labelClass}>Email</label>
-                <div className="relative">
-                  <Mail className={iconClass} aria-hidden="true" />
-                  <input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required className={inputClass} />
-                </div>
-              </div>
-            )}
-            {mode !== 'forgot' && (
-              <div>
-                <label htmlFor="auth-password" className={labelClass}>{mode === 'reset' ? 'New Password' : 'Password'}</label>
-                <div className="relative">
-                  <Lock className={iconClass} aria-hidden="true" />
-                  <input id="auth-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 8 characters'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={6} required className={`${inputClass} pr-12`} />
-                  <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F2F6FA] transition-colors cursor-pointer">
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
-                {mode !== 'login' && (
-                  <>
-                    <div className="mt-2 flex items-center gap-2" aria-hidden="true">
-                      {[1, 2, 3].map((i) => (
-                        <span key={i} className={`h-1.5 flex-1 rounded-full ${pwScore >= i ? (pwScore === 1 ? 'bg-[#B42318]' : pwScore === 2 ? 'bg-[#B45309]' : 'bg-[#0F766E]') : 'bg-[#E3EAF2]'}`} />
-                      ))}
-                      {pwLabel && <span className="text-[12px] font-bold text-[#5B6B7C]">{pwLabel}</span>}
-                    </div>
-                    <p className="mt-1.5 text-[12.5px] text-[#5B6B7C]">Minimum 8 characters with letters and numbers</p>
-                  </>
+        {mode !== 'forgot' && (
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label htmlFor="auth-password" className="text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                {mode === 'reset' ? 'New Password' : 'Password'}
+              </label>
+              {mode === 'login' && (
+                <button
+                  type="button"
+                  onClick={() => switchMode('forgot')}
+                  className="text-[12.5px] font-semibold text-[#EA580C] hover:underline underline-offset-2 cursor-pointer"
+                >
+                  Forgot password?
+                </button>
+              )}
+            </div>
+            <div className="relative">
+              <Lock className={iconClass} aria-hidden="true" />
+              <input
+                id="auth-password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={mode === 'login' ? 'Enter your password' : 'At least 8 characters'}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                minLength={6}
+                required
+                className={`${inputClass} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            {mode !== 'login' && password.length > 0 && (
+              <div className="mt-1.5 flex items-center gap-2" aria-hidden="true">
+                {[1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    className={`h-1 flex-1 rounded-full ${
+                      pwScore >= i
+                        ? pwScore === 1
+                          ? 'bg-red-500'
+                          : pwScore === 2
+                            ? 'bg-amber-500'
+                            : 'bg-slate-700 dark:bg-slate-300'
+                        : 'bg-[#E2E8F0] dark:bg-[#252B3B]'
+                    }`}
+                  />
+                ))}
+                {pwLabel && (
+                  <span className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+                    {pwLabel}
+                  </span>
                 )}
               </div>
             )}
+          </div>
+        )}
 
-            {mode === 'login' && (
-              <div className="text-right -mt-1">
-                <button type="button" onClick={() => switchMode('forgot')} className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer">Forgot password?</button>
-              </div>
-            )}
-
-            {mode === 'signup' && (
-              <>
-                <div>
-                  <p className={labelClass}>Your Exams <span className="font-semibold text-[#8CA0B5]">(Optional — choose all that apply)</span></p>
-                  <ExamPreferencePicker value={examPreferences} onChange={setExamPreferences} />
-                </div>
-
-                <div>
-                  <button type="button" onClick={() => setShowRef((v) => !v)} aria-expanded={showRef} className="flex items-center gap-1.5 text-[14px] font-bold text-[#33506E] cursor-pointer">
-                    Have a referral code? <span className="font-semibold text-[#8CA0B5]">(Optional)</span>
-                    <ChevronDown className={`w-4 h-4 transition-transform ${showRef ? 'rotate-180' : ''}`} aria-hidden="true" />
-                  </button>
-                  {showRef && (
-                    <div className="relative mt-2">
-                      <Gift className={iconClass} aria-hidden="true" />
-                      <input id="auth-ref-code" type="text" value={refCode} onChange={(e) => setRefCode(e.target.value.toUpperCase())} placeholder="Referral code (optional)" className={`${inputClass} font-mono uppercase`} />
-                    </div>
-                  )}
-                  {refCode && (
-                    <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-bold">
-                      <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Invite code {refCode} applied — Shifts 2 &amp; 3 unlock after sign-up.
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex items-start gap-2.5 rounded-2xl bg-[#FFF1E8] border border-[#F5CDB2] px-4 py-3">
-                  <Gift className="w-5 h-5 shrink-0 text-[#C24E0A] mt-0.5" aria-hidden="true" />
-                  <p className="text-[13.5px] leading-snug font-bold text-[#7A3A08]">Welcome gift: ₹10 Study Wallet credit towards Pass Pro, plus Shifts 2 &amp; 3 free.</p>
-                </div>
-
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-[13px] font-semibold text-[#33506E]">
-                  {['Free mock tests', 'All India rank', 'Daily quiz & streak', 'Smart notes'].map((b) => (
-                    <li key={b} className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 shrink-0 text-[#0F766E]" aria-hidden="true" />{b}</li>
+        {mode === 'signup' && (
+          <>
+            <div>
+              <label htmlFor="auth-target-exam" className={labelClass}>
+                Target Exam <span className="font-normal text-[#94A3B8] dark:text-[#64748B]">(Optional)</span>
+              </label>
+              <div className="relative">
+                <select
+                  id="auth-target-exam"
+                  value={selectedExamId}
+                  onChange={handleTargetExamChange}
+                  className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-[14px] text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 appearance-none cursor-pointer transition"
+                >
+                  <option value="">Select exam (optional)</option>
+                  {EXAM_BOARDS.map((board) => (
+                    <optgroup key={board} label={board}>
+                      {EXAM_CATALOG.filter((item) => item.board === board).map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.label} — {item.sub}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
-                </ul>
-              </>
-            )}
-
-            {mode !== 'reset' && (
-              <TurnstileWidget
-                action={`auth_${mode}`}
-                theme="light"
-                resetKey={turnstileResetKey}
-                onTokenChange={setTurnstileToken}
-                onStatusChange={setTurnstileStatus}
-              />
-            )}
-
-            <button type="submit" disabled={loading} className="w-full min-h-[52px] rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-[16px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60">
-              {loading ? 'Please wait…' : mode === 'login' ? 'Login' : mode === 'signup' ? 'Create Free Account' : mode === 'forgot' ? 'Send Password Reset Link' : 'Set New Password'}
-            </button>
-          </form>
-
-          {(mode === 'forgot' || mode === 'reset') && (
-            <div className="mt-4 text-center">
-              <button type="button" onClick={() => switchMode('login')} className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer">Back to Login</button>
+                </select>
+                <ChevronDown
+                  className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
-          )}
-        </div>
 
-        <p className="mt-4 flex items-start justify-center gap-1.5 text-center text-[13px] leading-relaxed text-[#5B6B7C]">
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#0F766E]" aria-hidden="true" />
-          <span>Your data stays private. No spam, ever. By continuing, you agree to our{' '}
-            <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">Terms</a>{' '}and{' '}
-            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">Privacy Policy</a>.
-          </span>
-        </p>
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowRef((v) => !v)}
+                aria-expanded={showRef}
+                className="text-[12.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] underline underline-offset-2 cursor-pointer"
+              >
+                {showRef ? 'Hide referral code' : 'Have a referral code?'}
+              </button>
+              {showRef && (
+                <div className="mt-2">
+                  <input
+                    id="auth-ref-code"
+                    type="text"
+                    value={refCode}
+                    onChange={(e) => setRefCode(e.target.value.toUpperCase())}
+                    placeholder="Enter referral code (optional)"
+                    className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-[13.5px] font-mono uppercase text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#EA580C]"
+                  />
+                </div>
+              )}
+            </div>
+          </>
+        )}
 
-        <div className="mt-4 flex items-center justify-center gap-2 border-t border-[#E3EAF2] pt-4">
-          <Award className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
-          <p className="text-[14px] font-extrabold text-[#102A43]">Pass Pro ₹49/year — all tests and PYQs</p>
+        {mode !== 'reset' && (
+          <TurnstileWidget
+            action={`auth_${mode}`}
+            theme={isDark ? 'dark' : 'light'}
+            resetKey={turnstileResetKey}
+            onTokenChange={setTurnstileToken}
+            onStatusChange={setTurnstileStatus}
+          />
+        )}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full h-11 sm:h-12 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-[15px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+        >
+          {loading
+            ? 'Please wait…'
+            : mode === 'login'
+              ? 'Sign In'
+              : mode === 'signup'
+                ? 'Create Free Account'
+                : mode === 'forgot'
+                  ? 'Send Reset Link'
+                  : 'Update Password'}
+        </button>
+      </form>
+
+      {(mode === 'forgot' || mode === 'reset') && (
+        <div className="mt-3 text-center">
+          <button
+            type="button"
+            onClick={() => switchMode('login')}
+            className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] underline underline-offset-2 cursor-pointer"
+          >
+            Back to login
+          </button>
         </div>
-      </div>
+      )}
+
+      <p className="mt-3.5 text-center text-[11.5px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+        By continuing, you agree to our{' '}
+        <a
+          href="/terms-and-conditions"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-[#111827] dark:hover:text-[#F8FAFC]"
+        >
+          Terms of Service
+        </a>{' '}
+        and{' '}
+        <a
+          href="/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-[#111827] dark:hover:text-[#F8FAFC]"
+        >
+          Privacy Policy
+        </a>
+        .
+      </p>
+    </div>
+  );
+
+  if (asPage) {
+    return (
+      <section
+        aria-label={heading}
+        className="min-h-[calc(100dvh-10rem)] bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-8 sm:py-12 flex items-center justify-center transition-colors"
+      >
+        {cardContent}
+      </section>
+    );
+  }
+
+  return (
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose?.();
+      }}
+      className="fixed inset-0 z-[70] bg-[#0F172A]/55 dark:bg-black/75 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto overscroll-contain"
+    >
+      {cardContent}
     </div>
   );
 }
