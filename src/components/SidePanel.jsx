@@ -33,6 +33,7 @@ import {
   ChevronRight,
   ChevronUp,
   Menu,
+  LogOut,
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
@@ -77,6 +78,7 @@ export default function SidePanel({
   loadingTestId = null,
   canInstallApp = false,
   onInstallApp = null,
+  onLogout = null,
 }) {
   const [dark, setDark] = useState(() => getStoredTheme() === 'dark');
   const [showMoreNav, setShowMoreNav] = useState(false);
@@ -601,6 +603,16 @@ export default function SidePanel({
               </button>
             )}
           </div>
+        )}
+        {user && onLogout && (
+          <button
+            type="button"
+            onClick={() => run(onLogout)}
+            className="w-full min-h-[40px] mt-1 rounded-xl border border-[#EF4444]/50 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 text-[#FCA5A5] hover:text-white text-[13.5px] font-bold flex items-center justify-center gap-2 cursor-pointer touch-manipulation transition-colors"
+          >
+            <LogOut className="w-4 h-4" aria-hidden="true" />
+            <span>Logout</span>
+          </button>
         )}
       </div>
     </div>

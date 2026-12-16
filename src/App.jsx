@@ -2326,6 +2326,7 @@ export default function App() {
         loadingTestId={loadingTestId}
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
+        onLogout={handleLogout}
       />
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
@@ -3014,6 +3015,7 @@ export default function App() {
         loadingTestId={loadingTestId}
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
+        onLogout={handleLogout}
       />
 
       {/* Full-screen Explore selector: bottom-nav centre button */}
