@@ -399,7 +399,7 @@ export default function PassProModal({
             const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
             const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
             const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
-            const { data: insRow } = await supabase
+            const { data: insRow, error: insErr } = await supabase
               .from('pass_pro_payments')
               .insert({
                 user_id: user.id,
@@ -418,8 +418,14 @@ export default function PassProModal({
               setPendingPayment(insRow);
               supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: insRow.id } }).catch(() => {});
               supabase.functions.invoke('telegram-notify', { body: { mode: 'payment_alert', payment_id: insRow.id } }).catch(() => {});
+            } else if (insErr) {
+              console.warn('Pending payment record insert failed:', insErr);
             }
-            if (onUnlockSuccess) onUnlockSuccess();
+            setErrorMsg(
+              `Payment received (Payment ID: ${response.razorpay_payment_id}) but activation is pending. ` +
+                'Please wait a minute and reopen the app; if Pass Pro is still not active, contact support with this Payment ID. Do not pay again.'
+            );
+            fetchLatestPayment().catch(() => {});
           }
         },
       };

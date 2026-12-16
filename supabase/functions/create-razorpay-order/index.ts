@@ -193,7 +193,7 @@ Deno.serve(async (req) => {
     if (autoCouponInr > 0) noteParts.push(`NewYear Auto NY49 (-₹${autoCouponInr})`);
     if (walletUsedInr > 0) noteParts.push(`Wallet: -₹${walletUsedInr}`);
 
-    await adminClient.from('pass_pro_payments').insert({
+    const { error: insertErr } = await adminClient.from('pass_pro_payments').insert({
       user_id: user.id,
       user_email: user.email || '',
       amount: effectiveInr,
@@ -206,6 +206,17 @@ Deno.serve(async (req) => {
       notes: noteParts.length ? noteParts.join(' | ') : null,
       status: 'pending',
     });
+
+    if (insertErr) {
+      // Never open checkout without a pending row: verify-razorpay-payment
+      // can only approve an existing pending row, so a silent insert
+      // failure here means a paid student never gets activated.
+      console.error('pass_pro_payments insert failed', insertErr);
+      return new Response(
+        JSON.stringify({ error: 'Could not record the payment order. Please try again in a minute.' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     return new Response(
       JSON.stringify({

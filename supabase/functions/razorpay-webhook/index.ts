@@ -61,14 +61,41 @@ Deno.serve(async (req) => {
 
     // Replay/upgrade guard: only a pending row activates, plan length from
     // plan_key, and no activation from notes.user_id alone.
-    const { data: existing } = await adminClient
+    let { data: existing } = await adminClient
       .from('pass_pro_payments')
       .select('id, user_id, status, plan_key, wallet_used_inr, utr_or_payment_id')
       .eq('razorpay_order_id', orderId)
       .maybeSingle();
 
     if (!existing) {
-      return new Response(JSON.stringify({ ok: true, skipped: 'No matching payment row' }), { status: 200 });
+      // Self-heal from order notes (set server-side at order creation) so a
+      // captured payment still activates even if the pending row insert
+      // failed at checkout time.
+      const notes = payment?.notes || {};
+      if (notes.user_id && payment?.status === 'captured') {
+        const { data: insRow, error: insErr } = await adminClient
+          .from('pass_pro_payments')
+          .insert({
+            user_id: notes.user_id,
+            user_email: notes.user_email || '',
+            amount: Number(payment.amount || 0) / 100,
+            currency: payment.currency || 'INR',
+            plan_key: notes.plan_key || 'pass_pro_annual',
+            wallet_used_inr: Number(notes.wallet_used_inr || 0),
+            payment_method: 'razorpay',
+            razorpay_order_id: orderId,
+            utr_or_payment_id: `order_${orderId}`,
+            notes: 'Recovered at webhook (pending row was missing)',
+            status: 'pending',
+          })
+          .select('id, user_id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+          .maybeSingle();
+        if (insErr) console.error('webhook recovery insert failed', insErr);
+        existing = insRow;
+      }
+      if (!existing) {
+        return new Response(JSON.stringify({ ok: true, skipped: 'No matching payment row' }), { status: 200 });
+      }
     }
     if (existing.status === 'approved') {
       return new Response(JSON.stringify({ ok: true, already_approved: true }), { status: 200 });
