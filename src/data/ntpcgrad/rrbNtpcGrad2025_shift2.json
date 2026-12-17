@@ -1509,8 +1509,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "A triangle ABC with sides 3 cm, 4 cm and 5 cm is revolved about the side 3 cm. Find the volume of the solid so obtained. (Use ![fig](/crops/ntpcgrad/en_9dd7d33039f9.webp) )",
-      "hi": "भुजाओं 3 cm, 4 cm और 5 cm वाले एक त्रिभुज ABC को 3 cm भुजा वाली भुजा के परितः घुमाया जाता है।\nइस प्रकार प्राप्त ठोस का आयतन ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_9dd7d33039f9.webp) उपयोग कीजिए)"
+      "en": "A triangle ABC with sides 3 cm, 4 cm and 5 cm is revolved about the side 3 cm. Find the volume of the solid so obtained. (Use $\\pi = 3.14$ )",
+      "hi": "भुजाओं 3 cm, 4 cm और 5 cm वाले एक त्रिभुज ABC को 3 cm भुजा वाली भुजा के परितः घुमाया जाता है।\nइस प्रकार प्राप्त ठोस का आयतन ज्ञात कीजिए। ( $\\pi = 3.14$ उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -1577,21 +1577,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_7bcafe76020c.webp)\n![fig](/crops/ntpcgrad/en_a307aa410f8b.webp)",
-      "hi": "निम्नलिखित व्यंजक को सरल कीजिए:\n![fig](/crops/ntpcgrad/hi_a307aa410f8b.webp)"
+      "en": "Simplify the following expression:\n$\\left[3.75 + \\frac{4}{5}\\right] - \\left[3.5 - \\frac{8}{20}\\right]$",
+      "hi": "निम्नलिखित व्यंजक को सरल कीजिए:\n$\\left[3.75 + \\frac{4}{5}\\right] - \\left[3.5 - \\frac{8}{20}\\right]$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_dc489ec37d00.webp)",
-        "![fig](/crops/ntpcgrad/en_69512aa951fd.webp)",
-        "![fig](/crops/ntpcgrad/en_af4453ed40aa.webp)",
-        "![fig](/crops/ntpcgrad/en_bf4c7720080a.webp)"
+        "1.4",
+        "1.5",
+        "1.45",
+        "1.35"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_dc489ec37d00.webp)",
-        "![fig](/crops/ntpcgrad/hi_69512aa951fd.webp)",
-        "![fig](/crops/ntpcgrad/hi_af4453ed40aa.webp)",
-        "![fig](/crops/ntpcgrad/hi_bf4c7720080a.webp)"
+        "1.4",
+        "1.5",
+        "1.45",
+        "1.35"
       ]
     },
     "correctIndex": 2,
@@ -1747,8 +1747,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_27ced820b666.webp)",
-      "hi": "नीचे दिए गए आंकड़ो का बहुलक ज्ञात कीजिए। [ अपना उत्तर 2 दशमलव स्थानों तक पुर्णांकित कीजिए।]\n![fig](/crops/ntpcgrad/hi_c1f8b8027a1b.webp)"
+      "en": "What is the mode of the data given below? [Give your answer correct to 2 decimal places.]\n\n| Age in years | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 | 80-90 |\n|---|---|---|---|---|---|---|---|\n| No. of patients | 36 | 29 | 35 | 22 | 18 | 38 | 26 |",
+      "hi": "नीचे दिए गए आंकड़ो का बहुलक ज्ञात कीजिए। [ अपना उत्तर 2 दशमलव स्थानों तक पुर्णांकित कीजिए।]\n\n\n| वर्ष में आयु | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 | 80-90 |\n|---|---|---|---|---|---|---|---|\n| रोगियों की संख्या | 36 | 29 | 35 | 22 | 18 | 38 | 26 |"
     },
     "options": {
       "en": [
@@ -1849,21 +1849,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_403d8fbfbd9c.webp)",
-      "hi": "निम्नलिखित को सरल कीजिए:"
+      "en": "Simplify: $\\frac{\\sqrt[3]{2744}}{\\sqrt[4]{256}} \\times \\frac{2}{42} \\times 72$",
+      "hi": "निम्नलिखित को सरल कीजिए:\n\n$\\frac{\\sqrt[3]{2744}}{\\sqrt[4]{256}} \\times \\frac{2}{42} \\times 72$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_94ccb39895dc.webp)",
-        "![fig](/crops/ntpcgrad/en_99f3370cd273.webp)",
-        "![fig](/crops/ntpcgrad/en_e4f247de85ef.webp)",
-        "![fig](/crops/ntpcgrad/en_712360def546.webp)"
+        "10",
+        "5",
+        "12",
+        "17"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_94ccb39895dc.webp)",
-        "![fig](/crops/ntpcgrad/hi_99f3370cd273.webp)",
-        "![fig](/crops/ntpcgrad/hi_e4f247de85ef.webp)",
-        "![fig](/crops/ntpcgrad/hi_712360def546.webp)"
+        "10",
+        "5",
+        "12",
+        "17"
       ]
     },
     "correctIndex": 2,
@@ -1873,9 +1873,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_7cbf005eb79c.webp",
-    "image": "/crops/ntpcgrad/hi_7cbf005eb79c.webp"
+    }
   },
   {
     "id": 55,
@@ -1885,8 +1883,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_e89e0b6fa510.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_60153beb6367.webp) है, तो y का मान ज्ञात कीजिए।"
+      "en": "If $15\\% \\text{ of } 80 - \\frac{3}{6} \\times \\sqrt[3]{216} \\times \\sqrt{36} = y$, then the value of y is:",
+      "hi": "यदि $15\\% \\text{ of } 80 - \\frac{3}{6} \\times \\sqrt[3]{216} \\times \\sqrt{36} = y$ है, तो y का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1987,21 +1985,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_6777ed0f56ec.webp)",
-      "hi": "रेखा AB, रेखा CD के समांतर है। एक तिर्यक रेखा PQ, AB को M पर और CD को N पर प्रतिच्छेदित करती है।\nयदि ![fig](/crops/ntpcgrad/hi_0c99d52fae19.webp) और ![fig](/crops/ntpcgrad/hi_99db47ba818c.webp) है, तो ![fig](/crops/ntpcgrad/hi_2bcbac1a3a86.webp) का मान ज्ञात कीजिए।"
+      "en": "Line AB is parallel to line CD. A transversal PQ intersects AB at M and CD at N. If $\\angle PMB = (5x)^\\circ$, $\\angle BMN = (3x + 2y)^\\circ$ and $\\angle DNQ = (x + 3y)^\\circ$, then find the value of $\\angle BMN$.",
+      "hi": "रेखा AB, रेखा CD के समांतर है। एक तिर्यक रेखा PQ, AB को M पर और CD को N पर प्रतिच्छेदित करती है।\nयदि $\\angle PMB = (5x)^\\circ$, $\\angle BMN = (3x + 2y)^\\circ$ और $\\angle DNQ = (x + 3y)^\\circ$ है, तो $\\angle BMN$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_0cd1c5147962.webp)",
-        "![fig](/crops/ntpcgrad/en_237ebdd4ff5c.webp)",
-        "![fig](/crops/ntpcgrad/en_16ede1f41aa2.webp)",
-        "![fig](/crops/ntpcgrad/en_1e5073d736c4.webp)"
+        "98°",
+        "100°",
+        "112°",
+        "105°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_0cd1c5147962.webp)",
-        "![fig](/crops/ntpcgrad/hi_237ebdd4ff5c.webp)",
-        "![fig](/crops/ntpcgrad/hi_16ede1f41aa2.webp)",
-        "![fig](/crops/ntpcgrad/hi_1e5073d736c4.webp)"
+        "98°",
+        "100°",
+        "112°",
+        "105°"
       ]
     },
     "correctIndex": 3,
@@ -2225,8 +2223,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_47ba941b4c16.webp)",
-      "hi": "![fig](/crops/ntpcgrad/hi_018969b96721.webp) को सरल कीजिए।"
+      "en": "Simplify: $\\frac{732 \\times 732 \\times 732 + 268 \\times 268 \\times 268}{73.2 \\times 73.2 + 26.8 \\times 26.8 - 73.2 \\times 26.8}$",
+      "hi": "$\\frac{732 \\times 732 \\times 732 + 268 \\times 268 \\times 268}{73.2 \\times 73.2 + 26.8 \\times 26.8 - 73.2 \\times 26.8}$ को सरल कीजिए।"
     },
     "options": {
       "en": [
@@ -2259,8 +2257,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "Side PQ of a cyclic quadrilateral PQRS is produced to the point T. If\n![fig](/crops/ntpcgrad/en_7a5524adb152.webp) , then the measure of ![fig](/crops/ntpcgrad/en_3a0ce8aad772.webp)",
-      "hi": "एक चक्रीय चतुर्भुज PQRS की भुजा PQ को बिंदु T तक बढ़ाया जाता है। यदि ![fig](/crops/ntpcgrad/hi_76da15b1620c.webp) है, तो\n![fig](/crops/ntpcgrad/hi_3a0ce8aad772.webp) की माप ज्ञात कीजिए।"
+      "en": "Side PQ of a cyclic quadrilateral PQRS is produced to the point T. If\n$\\angle RQT = 58^\\circ$ , then the measure of $\\angle PSR$",
+      "hi": "एक चक्रीय चतुर्भुज PQRS की भुजा PQ को बिंदु T तक बढ़ाया जाता है। यदि $\\angle RQT = 58^\\circ$ है, तो\n$\\angle PSR$ की माप ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2293,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 2)",
     "question": {
-      "en": "A conical tent is to be made for a school event. The radius of the base is 7 metres, and the height of the tent is 24 metres. A decorative cloth is to be used to cover the entire curved surface area of the tent. The cloth costs ₹40 per square metre. What will be the total cost of the cloth required?\n![fig](/crops/ntpcgrad/en_e14971aed609.webp)",
-      "hi": "एक विद्यालय कार्यक्रम के लिए एक शंक्वाकार टेंट लगाया जाना है। टेंट की आधार त्रिज्या 7 मीटर है, और ऊं चाई 24 मीटर है। टेंट के संपूर्ण वक्रित पृष्ठ क्षेत्रफल को कवर करने के लिए एक सजावटी कपड़े का उपयोग किया जाना है कपड़े की कीमत ₹40 प्रति वर्ग मीटर है। आवश्यक कपड़े की कु ल लागत ज्ञात कीजिए।\n![fig](/crops/ntpcgrad/hi_5021f2e4ebfa.webp) का उपयोग कीजिए ![fig](/crops/ntpcgrad/hi_970cb1541dda.webp)"
+      "en": "A conical tent is to be made for a school event. The radius of the base is 7 metres, and the height of the tent is 24 metres. A decorative cloth is to be used to cover the entire curved surface area of the tent. The cloth costs ₹40 per square metre. What will be the total cost of the cloth required?\n(Use $\\pi = \\frac{22}{7}$)",
+      "hi": "एक विद्यालय कार्यक्रम के लिए एक शंक्वाकार टेंट लगाया जाना है। टेंट की आधार त्रिज्या 7 मीटर है, और ऊं चाई 24 मीटर है। टेंट के संपूर्ण वक्रित पृष्ठ क्षेत्रफल को कवर करने के लिए एक सजावटी कपड़े का उपयोग किया जाना है कपड़े की कीमत ₹40 प्रति वर्ग मीटर है। आवश्यक कपड़े की कु ल लागत ज्ञात कीजिए।\n($\\pi = \\frac{22}{7}$ का उपयोग कीजिए )"
     },
     "options": {
       "en": [
