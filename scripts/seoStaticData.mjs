@@ -357,6 +357,64 @@ EXAM_LANDING_STATIC['hi/rrb-je'] = {
   ],
 };
 
+// SSC GD landing static mirror (pattern verified from the official SSC
+// Constable (GD) 2026 notice, ssc.gov.in 01.12.2025). syllabusIds is empty:
+// SSC is not part of railwaySyllabusData, patternRows renders instead.
+EXAM_LANDING_STATIC['ssc-gd'] = {
+  crumb: 'SSC GD Constable',
+  heading: 'SSC GD Constable — Exam Pattern, Syllabus & Previous-Year Mock Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-gd', label: 'SSC GD free full mocks (60 shifts)' },
+    { href: '/mock-tests?exam=ssc-gd', label: 'SSC GD sectional & chapter-wise tests' },
+  ],
+  guide: { href: '/ssc-gd', label: 'SSC GD pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD answer key score checker' },
+  otherExam: { href: '/rrb-group-d', label: 'RRB Group D (Level-1)' },
+  patternTitle: 'SSC GD CBT Exam Pattern',
+  patternNote: 'One computer-based test, Matriculation (10th) level: 80 questions, 160 marks, 60 minutes, +2 for correct and −0.25 for wrong. Part-D is your choice of English or Hindi — different question sets, locked for the paper. 60 shifts of the 2026 cycle are available here as 567 bilingual tests (67 free); 11 shifts are not publicly available, so this is not every shift.',
+  patternRows: [
+    ['A', 'General Intelligence & Reasoning', '20', '40'],
+    ['B', 'General Knowledge & General Awareness', '20', '40'],
+    ['C', 'Elementary Mathematics', '20', '40'],
+    ['D', 'English OR Hindi (your choice)', '20', '40'],
+  ],
+  faqs: [
+    ['What is the SSC GD Constable exam pattern?', 'The CBT has 80 questions for 160 marks in 60 minutes: Reasoning, GK & Awareness, Elementary Maths and English/Hindi — 20 questions (40 marks) each. Every correct answer gives +2 marks and every wrong answer deducts 0.25 marks.'],
+    ['Is Part-D English or Hindi in SSC GD?', 'You choose one. Part-D English and Part-D Hindi are different question sets, not translations of each other. On RailwayPrep you pick your Part-D language on the test start screen and it stays locked for that attempt, like the real exam; Parts A–C can still be switched between Hindi and English.'],
+    ['How many SSC GD shifts are available here?', '60 shifts of the 2026 cycle (held April–May 2026) — as 60 full mocks, 240 sectional tests and 267 chapter-wise sets, 567 tests in total. 11 shifts are not publicly available, so this is not every shift of the cycle.'],
+    ['Which SSC GD tests are free?', '67 tests are free: the full papers and sectional tests of 28 April Shift 1, 28 April Shift 3 and 29 April Shift 3, plus Part 1 of every chapter-wise set. The remaining shifts and parts unlock with Pass Pro.'],
+    ['What are the SSC GD qualifying marks?', 'As per the official notice, the minimum qualifying percentage in the CBT is 30% for UR, 25% for OBC/EWS and 20% for all other categories. Final selection also includes PET/PST, medical examination and document verification.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-gd'] = {
+  ...EXAM_LANDING_STATIC['ssc-gd'], lang: 'hi',
+  crumb: 'SSC GD कांस्टेबल',
+  heading: 'SSC GD कांस्टेबल — परीक्षा पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-gd', label: 'SSC GD मुफ़्त फुल मॉक (60 शिफ्ट)' },
+    { href: '/mock-tests?exam=ssc-gd', label: 'SSC GD सेक्शनल व अध्यायवार टेस्ट' },
+  ],
+  guide: { href: '/hi/ssc-gd', label: 'SSC GD पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/rrb-group-d', label: 'RRB Group D (लेवल-1)' },
+  patternTitle: 'SSC GD CBT परीक्षा पैटर्न',
+  patternNote: 'एक कंप्यूटर आधारित परीक्षा, मैट्रिक (10वीं) स्तर: 80 प्रश्न, 160 अंक, 60 मिनट, सही पर +2 और गलत पर −0.25। Part-D में English या हिंदी आपकी पसंद है — अलग-अलग प्रश्न सेट, पूरे पेपर के लिए लॉक। यहाँ 2026 चक्र की 60 शिफ्ट 567 द्विभाषी टेस्ट के रूप में उपलब्ध हैं (67 मुफ़्त); 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए यह हर शिफ्ट नहीं है।',
+  patternRows: [
+    ['A', 'सामान्य बुद्धिमत्ता व तर्कशक्ति (Reasoning)', '20', '40'],
+    ['B', 'सामान्य ज्ञान व सामान्य जागरूकता (GK)', '20', '40'],
+    ['C', 'प्रारंभिक गणित (Maths)', '20', '40'],
+    ['D', 'English या हिंदी (आपकी पसंद)', '20', '40'],
+  ],
+  faqs: [
+    ['SSC GD कांस्टेबल का परीक्षा पैटर्न क्या है?', 'CBT में 60 मिनट में 160 अंकों के 80 प्रश्न होते हैं: Reasoning, GK व जागरूकता, प्रारंभिक गणित और English/हिंदी — प्रत्येक 20 प्रश्न (40 अंक)। हर सही उत्तर पर +2 अंक और हर गलत उत्तर पर 0.25 अंक कटते हैं।'],
+    ['SSC GD में Part-D English होता है या हिंदी?', 'आप एक चुनते हैं। Part-D English और Part-D हिंदी अलग-अलग प्रश्न सेट हैं, एक-दूसरे का अनुवाद नहीं। RailwayPrep पर आप टेस्ट शुरू करने वाली स्क्रीन पर Part-D भाषा चुनते हैं और वह उस प्रयास के लिए लॉक रहती है, असली परीक्षा की तरह; Part A–C हिंदी और English के बीच बदले जा सकते हैं।'],
+    ['यहाँ SSC GD की कितनी शिफ्ट उपलब्ध हैं?', '2026 चक्र (अप्रैल–मई 2026 में आयोजित) की 60 शिफ्ट — 60 फुल मॉक, 240 सेक्शनल टेस्ट और 267 अध्यायवार सेट के रूप में, कुल 567 टेस्ट। 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए यह चक्र की हर शिफ्ट नहीं है।'],
+    ['कौन-से SSC GD टेस्ट मुफ़्त हैं?', '67 टेस्ट मुफ़्त हैं: 28 अप्रैल शिफ्ट 1, 28 अप्रैल शिफ्ट 3 और 29 अप्रैल शिफ्ट 3 के फुल पेपर व सेक्शनल टेस्ट, साथ ही हर अध्यायवार सेट का Part 1। शेष शिफ्ट और भाग Pass Pro से खुलते हैं।'],
+    ['SSC GD में न्यूनतम अर्हक अंक कितने हैं?', 'आधिकारिक नोटिस के अनुसार CBT में न्यूनतम अर्हक प्रतिशत UR के लिए 30%, OBC/EWS के लिए 25% और अन्य सभी श्रेणियों के लिए 20% है। अंतिम चयन में PET/PST, चिकित्सा परीक्षा और दस्तावेज़ सत्यापन भी शामिल हैं।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {

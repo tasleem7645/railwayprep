@@ -33,7 +33,7 @@ test('SuperCoachingView implements Option 1+4+5 Notes & PDF Hub, 3-Pillar switch
     'FREE_PDF_PACKS',
     'buildFreePdfSheetHtml',
     'AI Formula & Trap Explainer',
-    'Explore 3,110+ Mock Tests',
+    'Explore 3,680+ Mock Tests',
     'Check Answer Key Rank',
   ]) {
     assert.ok(src.includes(feature), `Missing Notes/PDF hub feature: ${feature}`);

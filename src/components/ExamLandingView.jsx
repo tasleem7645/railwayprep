@@ -11,6 +11,7 @@ import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 import { NtpcQuickAnswerBox, NtpcFunnelTiles } from './NtpcExamWindow';
+import SscGdLandingView from './SscGdLandingView';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
@@ -590,6 +591,11 @@ function trSubject(name, lang) {
 }
 
 export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }) {
+  // SSC GD has its own landing (different board/pattern); never fall through
+  // to the Railway EXAM_PAGES default below.
+  if (routeKey === 'ssc-gd' || routeKey === 'hi/ssc-gd') {
+    return <SscGdLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
+  }
   const lang = String(routeKey).startsWith('hi/') ? 'hi' : 'en';
   const baseKey = lang === 'hi' ? String(routeKey).slice(3) : routeKey;
   const page = { ...(EXAM_PAGES[baseKey] || EXAM_PAGES['rrb-ntpc']), ...(lang === 'hi' ? HINDI_PAGES[baseKey] || {} : {}) };

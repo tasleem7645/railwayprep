@@ -31,7 +31,7 @@ export function buildReferralShareMessage({
 
   if (channel === 'youtube') {
     return [
-      `RRB ALP / NTPC / Group D / JE — 3,110+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
+      `RRB ALP / NTPC / Group D / JE — 3,680+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
       `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — ₹99 only (Regular ₹350)`,
       `₹40 Welcome Bonus on Signup + ₹40 per Refer (up to 5 Friends)`,
       cleanCode ? `Use Invite Code: ${cleanCode} -> ${targetUrl}` : `Join Free -> ${targetUrl}`,
@@ -43,7 +43,7 @@ export function buildReferralShareMessage({
       `🚆 RailwayPrep PRO — New Year 18-Month Limited Offer!`,
       ``,
       `✅ 1 Year + 6 Months FREE (547 Days Full Access)`,
-      `🔥 ₹350 cut -> Only ₹99 (3,110+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
+      `🔥 ₹350 cut -> Only ₹99 (3,680+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
       `🎁 ₹40 Welcome Bonus on Free Signup + ₹40 Per Refer (Up to 5 Friends)`,
       ``,
       cleanCode ? `🎟️ Invite Code: ${cleanCode}` : '',
@@ -58,7 +58,7 @@ export function buildReferralShareMessage({
     ``,
     `🎁 *₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)*`,
     `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> ₹99 Only*`,
-    `✅ 3,110+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF) + 21,483+ Solved PYQs + NCERT Notes`,
+    `✅ 3,680+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF) + 21,483+ Solved PYQs + NCERT Notes`,
     ``,
     cleanCode ? `🎟️ *Invite Code:* ${cleanCode}` : '',
     `👉 *Join Free & Claim ₹40 Bonus:* ${targetUrl}`,
@@ -131,7 +131,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
 
   ctx.fillStyle = '#CBD5E1';
   ctx.font = '600 26px system-ui, -apple-system, sans-serif';
-  ctx.fillText('18 Months Full Access · 3,110+ Mocks · 21,483+ PYQs · NCERT Labs & PDFs', 56, 316);
+  ctx.fillText('18 Months Full Access · 3,680+ Mocks · 21,483+ PYQs · NCERT Labs & PDFs', 56, 316);
 
   // Central Offer Price Hero Card
   drawRoundRect(ctx, 56, 368, SIZE - 112, 238, 30);

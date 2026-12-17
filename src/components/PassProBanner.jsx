@@ -9,7 +9,7 @@ import PassTypeBadge from './PassTypeBadge';
 // no fake strikethrough discount, no competitor comparison.
 // Ad-free is for paid Pass Pro only.
 const BENEFITS = [
-  'All 3,110+ Mock Tests unlocked',
+  'All 3,680+ Mock Tests unlocked',
   '21,483+ PYQs with solutions',
   'Zero ads with paid Pass Pro',
   'Detailed weak-topic analysis',
@@ -83,7 +83,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
         <span className="inline-block px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-extrabold tracking-wide">1 Yr + 6M FREE · ₹350 → ₹99</span>
         <h2 className="mt-3 text-[22px] sm:text-[24px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">18 Months Unlimited Access + ₹40 Signup Bonus</h2>
         <div className="mt-3.5 flex flex-wrap gap-2">
-          {['3,110+ Mock Tests', '21,483+ PYQs', 'Zero Ads (Paid)', 'Weak-Topic Analysis'].map((chip) => (
+          {['3,680+ Mock Tests', '21,483+ PYQs', 'Zero Ads (Paid)', 'Weak-Topic Analysis'].map((chip) => (
             <span key={chip} className="px-3 py-1.5 rounded-lg bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[12.5px] font-semibold text-[#102A43] dark:text-slate-200">{chip}</span>
           ))}
         </div>

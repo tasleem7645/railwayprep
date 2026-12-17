@@ -2,7 +2,8 @@
 // Full 3,068-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 3117,
+  total: 3684,
+  'ssc-gd-2026': 567,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -36,6 +37,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   technician: 115,
   je: 274,
   rpf: 366,
+  'ssc-gd': 567,
 };
 
 import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';
@@ -187,8 +189,9 @@ export function loadFullRailwayTests() {
       import('./ntpcCbt2TestsData'),
       import('./tech3TestsData'),
       import('./tech1TestsData'),
+      import('./sscGd2026TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -201,6 +204,7 @@ export function loadFullRailwayTests() {
         ...(ntpcCbt2.NTPC_CBT2_TESTS || []),
         ...(tech3.TECH3_TESTS || []),
         ...(tech1.TECH1_TESTS || []),
+        ...(sscGd.SSC_GD_2026_TESTS || []),
       ]))
       .catch((err) => {
         catalogPromise = null;

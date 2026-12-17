@@ -17,6 +17,9 @@ const questionModules = import.meta.glob([
   './tech3/*.json',
   './tech1/*.json',
   './trades/*.json',
+  // SSC GD 2026 shift files + pooled chapter files.
+  './sscgd/*.json',
+  './sscgd/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();
