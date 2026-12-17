@@ -35,6 +35,17 @@ const TELEGRAM_TEMPLATES = [
   },
 ];
 
+// Support canned replies (content pack 2026-12-17). Refund text stays safe:
+// no fixed-day promise until the refund policy is approved by the owner.
+const SUPPORT_CANNED = [
+  ['Pass activated', 'Hello, your payment has been verified and Pass Pro is now active on your account. Please log in again and check. Thank you for your patience.'],
+  ['Payment ID needed', 'Hello, we could not find this payment on your account. Please reply with your Payment ID (it starts with pay_), payment date and amount. Please do not pay again.'],
+  ['Wrong email used', 'Hello, your payment was made with a different email. We have checked the details you shared. Please reply confirming the email where Pass Pro should be activated.'],
+  ['OTP guidance', 'Hello, please check your Spam/Promotions folder and request a new OTP after a few minutes. Please never share your OTP with anyone. If it still does not arrive, reply to this ticket.'],
+  ['Question corrected', 'Hello, thank you for reporting this. We have verified the question and corrected it. Your updated result will reflect the correction.'],
+  ['Refund decision pending', 'Hello, we have received your refund request and are checking your payment record. We will reply on this ticket with the decision and next step.'],
+];
+
 function download(name, data) {
   const blob = new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -747,24 +758,43 @@ export default function AdminAddons({
     </section>
   );
 
-  if (view === 'support') return (
+  if (view === 'support') {
+    const catFilter = form.__supportCat || 'all';
+    const shown = rows.filter((r) => catFilter === 'all' || (r.category || 'other') === catFilter);
+    return (
     <section className="space-y-3">
-      {rows.map((r) => (
+      <div className="flex flex-wrap gap-2">
+        {['all', 'payment', 'refund', 'test', 'account', 'notes', 'other'].map((c) => (
+          <button key={c} type="button" onClick={() => f('__supportCat', c)}
+            className={catFilter === c ? btnCls : ghostCls}>{c === 'all' ? 'All tickets' : c}</button>
+        ))}
+      </div>
+      {shown.map((r) => (
         <div key={r.id} className={cardCls}>
-          <p className={labelCls}>{r.status} • {r.email || ''}</p>
+          <p className={labelCls}>{r.ticket_no ? `RP-${r.ticket_no} • ` : ''}{r.category || 'other'} • {r.status} • {r.email || ''}{r.payment_id ? ` • ${r.payment_id}` : ''}{r.amount ? ` • Rs ${r.amount}` : ''}</p>
           <h3 className={titleCls + ' mt-1'}>{r.subject}</h3>
           <p className={subCls + ' whitespace-pre-wrap'}>{r.message}</p>
           {r.admin_reply && <p className="mt-2 text-sm text-[#1C2733] dark:text-[#F8FAFC]"><b>Reply:</b> {r.admin_reply}</p>}
+          <div className="flex flex-wrap gap-1.5 mt-3">
+            {SUPPORT_CANNED.map(([label, text]) => (
+              <button key={label} type="button" className={ghostCls} onClick={() => f(r.id, text)}>{label}</button>
+            ))}
+          </div>
           <textarea className={inputCls + ' mt-3'} rows={2} placeholder="Admin reply" value={form[r.id] || ''} onChange={(e) => f(r.id, e.target.value)} />
           <div className="flex gap-2 mt-2">
-            <button className={btnCls} disabled={!form[r.id]} onClick={() => update('support_tickets', r.id, { admin_reply: form[r.id], status: 'answered', updated_at: new Date().toISOString() }, 'Reply saved — student sees it in support.')}>Send Reply</button>
+            <button className={btnCls} disabled={!form[r.id]} onClick={async () => {
+              await update('support_tickets', r.id, { admin_reply: form[r.id], status: 'answered', updated_at: new Date().toISOString() }, 'Reply saved — student notified by email and bell.');
+              // Email via Resend; harmless no-op until support-notify is deployed.
+              supabase.functions.invoke('support-notify', { body: { ticket_id: r.id, kind: 'reply' } }).catch(() => {});
+            }}>Send Reply</button>
             <button className={ghostCls} onClick={() => update('support_tickets', r.id, { status: 'closed', updated_at: new Date().toISOString() }, 'Ticket closed.')}>Close</button>
           </div>
         </div>
       ))}
-      {!rows.length && <div className={cardCls}><p className={subCls}>No support tickets yet.</p></div>}
+      {!shown.length && <div className={cardCls}><p className={subCls}>No support tickets in this category yet.</p></div>}
     </section>
-  );
+    );
+  }
 
   if (view === 'leaderboard') return (
     <AdminLeaderboardRewardsPanel

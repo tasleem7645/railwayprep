@@ -1369,7 +1369,8 @@ export default function PassProModal({
                     </button>
 
                     <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed text-center">
-                      Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment. Need help? Email {SUPPORT_EMAIL}.
+                      Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment. Paid but Pass not active?{' '}
+                      <a href="/support?cat=payment" onClick={(e) => { if (!e.metaKey && !e.ctrlKey && onNavigateRoute) { e.preventDefault(); if (!isPage && onClose) onClose(); onNavigateRoute('support', '?cat=payment'); } }} className="text-[#EA580C] font-bold hover:underline">Payment help</a>{' '}or email {SUPPORT_EMAIL}.
                     </p>
                   </div>
                 )}

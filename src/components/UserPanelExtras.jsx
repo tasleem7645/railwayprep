@@ -294,10 +294,9 @@ export function SettingsExtras({ user, profile, onRefreshProfile }) {
           <button type="button" className={ghost} onClick={() => { const l = lang === 'hi' ? 'en' : 'hi'; setLang(l); try { localStorage.setItem('railwayprep_lang_pref_v1', l); } catch {} setNote(l === 'hi' ? 'Study content language: Hindi. Refresh a test to apply.' : 'Study content language: English. Refresh a test to apply.'); }}><Languages className="inline w-4 h-4 mr-1" />Content: {lang === 'hi' ? 'Hindi' : 'English'}</button>
         </div>
       </div>
-      <div className={card}><div className={title}><LifeBuoy className="inline w-5 h-5 text-[#1D6FB8] mr-1" />Support</div>
-        <input className={input + ' mt-3'} value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} placeholder="Subject" aria-label="Support subject" />
-        <textarea className={input + ' mt-2 py-3 min-h-[88px]'} value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="Describe your problem" aria-label="Support message" />
-        <button type="button" className={btn + ' mt-2'} disabled={!support.subject.trim() || !support.message.trim()} onClick={submitSupport}>Send Support Request</button>
+      <div className={card}><div className={title}><LifeBuoy className="inline w-5 h-5 text-[#1D6FB8] mr-1" />Help &amp; Support</div>
+        <p className="text-[13px] text-[#5B6570] dark:text-slate-400 mt-2">Payment, Pass, test or account issue — instant answers and ticket tracking in one place.</p>
+        <a href="/support" className={btn + ' mt-3 inline-block'}>Open Help &amp; Support</a>
         {tickets.length > 0 && <div className="mt-4 space-y-2">{tickets.map((t) => (
           <div key={t.id} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3"><div className="flex justify-between gap-2"><b className="text-sm text-[#102A43] dark:text-[#F8FAFC]">{t.subject}</b><span className="text-xs font-black uppercase text-[#EA580C]">{t.status}</span></div>
           <p className="text-[13px] text-[#5B6570] dark:text-slate-400 mt-1">{t.message}</p>
