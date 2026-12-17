@@ -1,17 +1,6 @@
 {
-  "updated_at_ist": "2026-12-17T22:58:53.550410+05:30",
+  "updated_at_ist": "2026-12-18T02:56:35.883505+05:30",
   "notices": [
-    {
-      "uid": "2c278ff72644fbe7",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: Result of CBAT & Candidates shortlisted for Document Verification under CEN 01/2025.",
-      "source": "RRB Bhopal",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797510536534result.pdf/examsDocuments",
-      "published": "17-12-2026",
-      "dt_iso": "2026-12-17T23:59:00+05:30"
-    },
     {
       "uid": "a087c15a5a87789a",
       "kind": "official_rrb",
@@ -20,6 +9,17 @@
       "headline": "CEN 01/2025: Schedule for DV & Medical Examination",
       "source": "RRB Ahmedabad",
       "link": "https://rrb.indianrailways.gov.in/-/image/1797509468451Schedule_of_document_verification_for_CEN_01-2025_(ALP).pdf/examsDocuments",
+      "published": "17-12-2026",
+      "dt_iso": "2026-12-17T23:59:00+05:30"
+    },
+    {
+      "uid": "2c278ff72644fbe7",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Result of CBAT & Candidates shortlisted for Document Verification under CEN 01/2025.",
+      "source": "RRB Bhopal",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797510536534result.pdf/examsDocuments",
       "published": "17-12-2026",
       "dt_iso": "2026-12-17T23:59:00+05:30"
     },
@@ -42,39 +42,6 @@
       "headline": "CEN 01/2025: CEN 01/2025-ALP-Provisional Result and Notice for the candidates shortlisted for Document Verification",
       "source": "RRB Bilaspur",
       "link": "https://rrb.indianrailways.gov.in/-/image/179751256564401-2025_ALP_shortlisted_for_DV.pdf/examsDocuments",
-      "published": "17-12-2026",
-      "dt_iso": "2026-12-17T23:59:00+05:30"
-    },
-    {
-      "uid": "545c8ffaa8e5ed20",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Document Verification",
-      "headline": "CEN 01/2025: CLICK HERE TO VIEW DOCUMENT VERIFICATION SCHEDULE FOR CEN 01/2025 ALP",
-      "source": "RRB Mumbai",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797504020415CEN_01_2025_ALP_DV_SCHEDULE.pdf/examsDocuments",
-      "published": "17-12-2026",
-      "dt_iso": "2026-12-17T23:59:00+05:30"
-    },
-    {
-      "uid": "d8c661f80f9d0545",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: Result of candidates shortlisted for Document Verification (DV)",
-      "source": "RRB Ranchi",
-      "link": "https://rrb.indianrailways.gov.in/-/image/179749345010527-RANCHI-RRB_ALP_CBAT_CEN_01_2025_Publishing_report-v1.0_(1).pdf/examsDocuments",
-      "published": "17-12-2026",
-      "dt_iso": "2026-12-17T23:59:00+05:30"
-    },
-    {
-      "uid": "1d9390f60f1c7d16",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: View cut-off marks for CBT2 +CBAT",
-      "source": "RRB Ranchi",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797493616160ALP_cut_off_marks.pdf/examsDocuments",
       "published": "17-12-2026",
       "dt_iso": "2026-12-17T23:59:00+05:30"
     },
@@ -123,6 +90,39 @@
       "dt_iso": "2026-12-17T23:59:00+05:30"
     },
     {
+      "uid": "545c8ffaa8e5ed20",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Document Verification",
+      "headline": "CEN 01/2025: CLICK HERE TO VIEW DOCUMENT VERIFICATION SCHEDULE FOR CEN 01/2025 ALP",
+      "source": "RRB Mumbai",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797504020415CEN_01_2025_ALP_DV_SCHEDULE.pdf/examsDocuments",
+      "published": "17-12-2026",
+      "dt_iso": "2026-12-17T23:59:00+05:30"
+    },
+    {
+      "uid": "d8c661f80f9d0545",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Result of candidates shortlisted for Document Verification (DV)",
+      "source": "RRB Ranchi",
+      "link": "https://rrb.indianrailways.gov.in/-/image/179749345010527-RANCHI-RRB_ALP_CBAT_CEN_01_2025_Publishing_report-v1.0_(1).pdf/examsDocuments",
+      "published": "17-12-2026",
+      "dt_iso": "2026-12-17T23:59:00+05:30"
+    },
+    {
+      "uid": "1d9390f60f1c7d16",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: View cut-off marks for CBT2 +CBAT",
+      "source": "RRB Ranchi",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797493616160ALP_cut_off_marks.pdf/examsDocuments",
+      "published": "17-12-2026",
+      "dt_iso": "2026-12-17T23:59:00+05:30"
+    },
+    {
       "uid": "492b5efc49ddf8f5",
       "kind": "official_rrb",
       "cen": "09/2026",
@@ -152,28 +152,6 @@
       "headline": "CEN 01/2025: Result of Computer Based Aptitude Test and Notice for Document Verification, cutoff marks CEN 01-2025",
       "source": "RRB Prayagraj",
       "link": "https://rrb.indianrailways.gov.in/-/image/1797438930159Result_and_cut_off_ALP_under_CEN_01_2025.pdf/examsDocuments",
-      "published": "16-12-2026",
-      "dt_iso": "2026-12-16T23:59:00+05:30"
-    },
-    {
-      "uid": "cb766f39f47e2107",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Document Verification",
-      "headline": "CEN 01/2025: Shortlisted Candidates for DV for the post of ALP Under CEN 01/2025",
-      "source": "RRB Ajmer",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797506336157CEN01_2025_ALP_Result_for_DV_16.12.2026.pdf/examsDocuments",
-      "published": "16-12-2026",
-      "dt_iso": "2026-12-16T23:59:00+05:30"
-    },
-    {
-      "uid": "e0695fb2c4c6a2d0",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: CUT OFF for Shortlisted for DV Under CEN 01/2025 ASSISTANT LOCO PILOT (ALP)",
-      "source": "RRB Ajmer",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797506741775CEN01_2025_ALP_Cutoff_for_DV_16.12.2026.pdf/examsDocuments",
       "published": "16-12-2026",
       "dt_iso": "2026-12-16T23:59:00+05:30"
     },
@@ -244,6 +222,39 @@
       "dt_iso": "2026-12-16T23:59:00+05:30"
     },
     {
+      "uid": "dda52065ee506bc3",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Result of Computer Based Aptitude Test, cut off marks and list of candidates shortlisted for Document Verification for the post of ALP.",
+      "source": "RRB Bhubaneswar",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797477665044final_Result_and_Cutoff_Marks__ALP_CEN_No_01-2025.pdf/examsDocuments",
+      "published": "16-12-2026",
+      "dt_iso": "2026-12-16T23:59:00+05:30"
+    },
+    {
+      "uid": "cb766f39f47e2107",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Document Verification",
+      "headline": "CEN 01/2025: Shortlisted Candidates for DV for the post of ALP Under CEN 01/2025",
+      "source": "RRB Ajmer",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797506336157CEN01_2025_ALP_Result_for_DV_16.12.2026.pdf/examsDocuments",
+      "published": "16-12-2026",
+      "dt_iso": "2026-12-16T23:59:00+05:30"
+    },
+    {
+      "uid": "e0695fb2c4c6a2d0",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: CUT OFF for Shortlisted for DV Under CEN 01/2025 ASSISTANT LOCO PILOT (ALP)",
+      "source": "RRB Ajmer",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797506741775CEN01_2025_ALP_Cutoff_for_DV_16.12.2026.pdf/examsDocuments",
+      "published": "16-12-2026",
+      "dt_iso": "2026-12-16T23:59:00+05:30"
+    },
+    {
       "uid": "7389d87397f8db0b",
       "kind": "official_rrb",
       "cen": "05/2025",
@@ -262,17 +273,6 @@
       "headline": "CEN 02/2024: Link to download E-call letter for ADV-5 of Technician Gr.III",
       "source": "RRB Ahmedabad",
       "link": "https://rrb.digialm.com/EForms/configuredHtml/2667/92089/login.html",
-      "published": "16-12-2026",
-      "dt_iso": "2026-12-16T23:59:00+05:30"
-    },
-    {
-      "uid": "6208e1b82741fd6c",
-      "kind": "official_rrb",
-      "cen": "02/2024",
-      "category": "Document Verification",
-      "headline": "CEN 02/2024: Link to download E-call letter for ADV-7 of Technician Gr.I",
-      "source": "RRB Ahmedabad",
-      "link": "https://rrb.digialm.com/EForms/configuredHtml/2667/92088/login.html",
       "published": "16-12-2026",
       "dt_iso": "2026-12-16T23:59:00+05:30"
     }
