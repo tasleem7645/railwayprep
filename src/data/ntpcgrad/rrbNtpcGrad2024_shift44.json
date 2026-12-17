@@ -1412,16 +1412,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_efa3fe6d64d4.webp)",
-        "![fig](/crops/ntpcgrad2024/en_37efc2465d28.webp)",
-        "![fig](/crops/ntpcgrad2024/en_32d286467272.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e32c7002c2b2.webp)"
+        "$410\\sqrt{3}$",
+        "$412\\sqrt{3}$",
+        "$402\\sqrt{3}$",
+        "$401\\sqrt{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_efa3fe6d64d4.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_37efc2465d28.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_32d286467272.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e32c7002c2b2.webp)"
+        "$410\\sqrt{3}$",
+        "$412\\sqrt{3}$",
+        "$402\\sqrt{3}$",
+        "$401\\sqrt{3}$"
       ]
     },
     "correctIndex": 3,
@@ -1514,16 +1514,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_357486cd3acf.webp)",
-        "![fig](/crops/ntpcgrad2024/en_513e55f796fe.webp)",
-        "![fig](/crops/ntpcgrad2024/en_037f5fec7cb7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2bdd178cab1a.webp)"
+        "$\\frac{192}{19}$",
+        "$\\frac{187}{19}$",
+        "$\\frac{188}{19}$",
+        "$\\frac{182}{19}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_357486cd3acf.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_513e55f796fe.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_037f5fec7cb7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2bdd178cab1a.webp)"
+        "$\\frac{192}{19}$",
+        "$\\frac{187}{19}$",
+        "$\\frac{188}{19}$",
+        "$\\frac{182}{19}$"
       ]
     },
     "correctIndex": 0,
@@ -1611,21 +1611,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_d14a4e4acba5.webp)",
-      "hi": "समीकरण ![fig](/crops/ntpcgrad2024/hi_19f4ad2f97dd.webp) के मूलों का गुणनफल कितना है?"
+      "en": "What is the product of the roots of the equation $kx^3 - 5x^2 - 12x + k = 0$?",
+      "hi": "समीकरण $kx^3 - 5x^2 - 12x + k = 0$ के मूलों का गुणनफल कितना है?"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_05d6c8b18cb7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3fec38e42a4d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_43c964e2ac77.webp)",
-        "![fig](/crops/ntpcgrad2024/en_44cd61a64b0f.webp) ![fig](/crops/ntpcgrad2024/en_4c8b75450bd2.webp)"
+        "$-\\frac{1}{12}$",
+        "$-1$",
+        "$\\frac{1}{12}$",
+        "1"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_05d6c8b18cb7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3fec38e42a4d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_43c964e2ac77.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_44cd61a64b0f.webp) ![fig](/crops/ntpcgrad2024/hi_4c8b75450bd2.webp)"
+        "$-\\frac{1}{12}$",
+        "$-1$",
+        "$\\frac{1}{12}$",
+        "1"
       ]
     },
     "correctIndex": 1,
@@ -1645,8 +1645,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_bca3c2c32719.webp)",
-      "hi": "नीचे दिए गए आंकड़ों का बहुलक ज्ञात कीजिए। [दशमलव के 2 स्थानों तक पूर्णांकित]"
+      "en": "What is the mode of the data given below? [Give your answer correct to 2 decimal places.]\n\n| Age in years | 10-20 | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 |\n|---|---|---|---|---|---|---|---|\n| No. of patients | 16 | 21 | 14 | 34 | 37 | 32 | 13 |",
+      "hi": "नीचे दिए गए आंकड़ों का बहुलक ज्ञात कीजिए। [दशमलव के 2 स्थानों तक पूर्णांकित]\n\n| वर्ष में आयु | 10-20 | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 |\n|---|---|---|---|---|---|---|---|\n| रोगियों की संख्या | 16 | 21 | 14 | 34 | 37 | 32 | 13 |"
     },
     "options": {
       "en": [
@@ -1669,9 +1669,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option D (53.75) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प D (53.75) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad2024/hi_9a1857ce27aa.webp",
-    "image": "/crops/ntpcgrad2024/hi_9a1857ce27aa.webp"
+    }
   },
   {
     "id": 49,
@@ -1715,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_03a49fc13286.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_4ed26c584b1d.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_4b35f7aed967.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\frac{x+1}{x} = 33$, then $\\frac{x^2+1}{x^2}$ is:",
+      "hi": "यदि $\\frac{x+1}{x} = 33$ है, तो $\\frac{x^2+1}{x^2}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1817,21 +1815,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_694fb25863a0.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_efc6f8ee8040.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_ff02cec242f0.webp) का मान ज्ञात कीजिए।"
+      "en": "Solve for $\\theta$: $\\frac{\\cos\\theta}{1 - \\sin\\theta} + \\frac{\\cos\\theta}{1 + \\sin\\theta} = 4$",
+      "hi": "यदि $\\frac{\\cos\\theta}{1 - \\sin\\theta} + \\frac{\\cos\\theta}{1 + \\sin\\theta} = 4$ है, तो $\\theta$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_6f51fd67f2ed.webp)",
-        "![fig](/crops/ntpcgrad2024/en_6aa2879340f2.webp)",
-        "![fig](/crops/ntpcgrad2024/en_425ed4ce3fba.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8b44945d44cb.webp)"
+        "$30^\\circ$",
+        "$90^\\circ$",
+        "$60^\\circ$",
+        "$45^\\circ$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_6f51fd67f2ed.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_6aa2879340f2.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_425ed4ce3fba.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_8b44945d44cb.webp)"
+        "$30^\\circ$",
+        "$90^\\circ$",
+        "$60^\\circ$",
+        "$45^\\circ$"
       ]
     },
     "correctIndex": 2,
@@ -1987,21 +1985,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c1fdb1caccc5.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_bea525e09e99.webp) और ![fig](/crops/ntpcgrad2024/hi_3f2f327ed1c1.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_fe2a6c6b23c8.webp) जहां ![fig](/crops/ntpcgrad2024/hi_0f41feb17f5f.webp) है, का मान ज्ञात कीजिए।"
+      "en": "If $a^2 + b^2 = 132$ and $a \\times b = 36$, then find $\\frac{(a-b)}{(a+b)}$, where $a > b$.",
+      "hi": "यदि $a^2 + b^2 = 132$ और $a \\times b = 36$ है, तो $\\frac{(a-b)}{(a+b)}$, जहां $a > b$ है, का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_692856fe6007.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0959247aa415.webp)",
-        "![fig](/crops/ntpcgrad2024/en_547449de91f8.webp)",
-        "![fig](/crops/ntpcgrad2024/en_4225fb5478f2.webp)"
+        "$\\sqrt{\\frac{5}{17}}$",
+        "$\\sqrt{\\frac{11}{17}}$",
+        "$\\sqrt{\\frac{5}{11}}$",
+        "$\\sqrt{\\frac{17}{37}}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_692856fe6007.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0959247aa415.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_547449de91f8.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_4225fb5478f2.webp)"
+        "$\\sqrt{\\frac{5}{17}}$",
+        "$\\sqrt{\\frac{11}{17}}$",
+        "$\\sqrt{\\frac{5}{11}}$",
+        "$\\sqrt{\\frac{17}{37}}$"
       ]
     },
     "correctIndex": 0,
@@ -2055,8 +2053,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_fac4b4c9e34b.webp)",
-      "hi": "39 km की दूरी तय करते समय, एक व्यक्ति ने देखा कि 5 घंटे 5 मिनट तक साइकिल चलाने के बाद, उसके द्वारा तय की गई दूरी, शेष दूरी की ![fig](/crops/ntpcgrad2024/hi_aa276f63ab18.webp) थी। उसकी चाल (km/hr में, एक दशमलव स्थान तक पूर्णांकित) कितनी थी?"
+      "en": "While covering a distance of 39 km, a man noticed that after cycling for 5 hour 5 minutes, the distance covered by him was $\\frac{5}{4}$ of the remaining distance. What was his speed (in km/hr, rounded off to one decimal place)?",
+      "hi": "39 km की दूरी तय करते समय, एक व्यक्ति ने देखा कि 5 घंटे 5 मिनट तक साइकिल चलाने के बाद, उसके द्वारा तय की गई दूरी, शेष दूरी की $\\frac{5}{4}$ थी। उसकी चाल (km/hr में, एक दशमलव स्थान तक पूर्णांकित) कितनी थी?"
     },
     "options": {
       "en": [
@@ -2089,8 +2087,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_afda37cdc3ed.webp)",
-      "hi": "40 का 60%, 15 के ![fig](/crops/ntpcgrad2024/hi_9338e5611f36.webp) से कितना अधिक है?"
+      "en": "By how much is 60% of 40 greater than $\\frac{3}{5}$ of 15?",
+      "hi": "40 का 60%, 15 के $\\frac{3}{5}$ से कितना अधिक है?"
     },
     "options": {
       "en": [
@@ -2293,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "The total surface area of a cylinder is 396 cm 2 , and its radius is 7 cm. Find the volume (in cm 3 ) of the cylinder.\n![fig](/crops/ntpcgrad2024/en_fbe7192c3995.webp)",
-      "hi": "एक बेलन का संपूर्ण पृष्ठीय क्षेत्रफल 396 cm 2 है, और इसकी त्रिज्या 7 cm है। बेलन का आयतन (cm 3 में) ज्ञात कीजिए।\n![fig](/crops/ntpcgrad2024/hi_bc1640028f19.webp) का उपयोग कीजिए)"
+      "en": "The total surface area of a cylinder is 396 cm 2 , and its radius is 7 cm. Find the volume (in cm 3 ) of the cylinder.\nUse $\\pi = \\frac{22}{7}$",
+      "hi": "एक बेलन का संपूर्ण पृष्ठीय क्षेत्रफल 396 cm 2 है, और इसकी त्रिज्या 7 cm है। बेलन का आयतन (cm 3 में) ज्ञात कीजिए।\n$\\left(\\pi = \\frac{22}{7}\\right)$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -2565,8 +2563,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 3)",
     "question": {
-      "en": "In this question, a group of number/symbol is coded using letter codes as per the codes given below and the conditions which follow. The correct combination of codes (following only the condition/s that applies) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\ni) If the first element is a consonant and the third is a vowel, the codes for these two (the first and the third elements) are to be interchanged. ii) If the first element is vowel and the fourth letter is a consonant, the first and fourth elements are to be coded as the code for the vowel. iii) If the second and third elements the consonants, both are to be coded as the code for the third element.\nBased on the above instructions, what would be the code for ‘OBAHMQ’?",
-      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\ni) यदि पहला अवयव व्यंजन है और तीसरा स्वर है, तो इन दोनों (पहले और तीसरे अवयव) के कू ट को आपस में बदला जाना चाहिए। ii) यदि पहला अवयव स्वर है और चौथा अक्षर व्यंजन है, तो पहले और चौथे अवयव को स्वर के कू ट के रूप में कू टबद्ध किया जाना चाहिए। iii) यदि दूसरा और तीसरा अवयव व्यंजन हैं, तो दोनों को तीसरे अवयव के कू ट के रूप में कू टबद्ध किया जाना चाहिए।\nउपरोक्त निर्देशों के आधार पर, ‘OBAHMQ’ के लिए कू ट क्या होगा?"
+      "en": "In this question, a group of number/symbol is coded using letter codes as per the codes given below and the conditions which follow. The correct combination of codes (following only the condition/s that applies) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\ni) If the first element is a consonant and the third is a vowel, the codes for these two (the first and the third elements) are to be interchanged. ii) If the first element is vowel and the fourth letter is a consonant, the first and fourth elements are to be coded as the code for the vowel. iii) If the second and third elements the consonants, both are to be coded as the code for the third element.\nBased on the above instructions, what would be the code for ‘OBAHMQ’?\n\n| Number/symbol | R | E | A | U | M | D | F | P | Q | I | O | H | N | W | Z | B |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Code | # | 7 | 6 | \\$ | 8 | % | * | 5 | 9 | 4 | © | @ | d | 3 | 2 | 1 |",
+      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\ni) यदि पहला अवयव व्यंजन है और तीसरा स्वर है, तो इन दोनों (पहले और तीसरे अवयव) के कू ट को आपस में बदला जाना चाहिए। ii) यदि पहला अवयव स्वर है और चौथा अक्षर व्यंजन है, तो पहले और चौथे अवयव को स्वर के कू ट के रूप में कू टबद्ध किया जाना चाहिए। iii) यदि दूसरा और तीसरा अवयव व्यंजन हैं, तो दोनों को तीसरे अवयव के कू ट के रूप में कू टबद्ध किया जाना चाहिए।\nउपरोक्त निर्देशों के आधार पर, ‘OBAHMQ’ के लिए कू ट क्या होगा?\n\n| संख्या/प्रतीक | R | E | A | U | M | D | F | P | Q | I | O | H | N | W | Z | B |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| कोड | # | 7 | 6 | \\$ | 8 | % | * | 5 | 9 | 4 | © | @ | d | 3 | 2 | 1 |"
     },
     "options": {
       "en": [
@@ -2589,10 +2587,7 @@
       "keyConcept": "Coding-Decoding & Letter Series",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option B (©16©89) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प B (©16©89) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_c5d28fcfd2d6.webp",
-    "image": "/crops/ntpcgrad2024/en_c5d28fcfd2d6.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_c5d28fcfd2d6.webp"
+    }
   },
   {
     "id": 76,
