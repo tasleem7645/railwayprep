@@ -1475,21 +1475,21 @@
     "subject": "Mathematics",
     "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "Find the value of m, satisfying equation:",
-      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।"
+      "en": "Find the value of m, satisfying equation:\n\n$\\left(\\frac{13}{10}\\right)^4 \\times \\left(\\frac{10}{13}\\right)^{16} \\times \\left(\\frac{13}{10}\\right)^{17} = \\left(\\frac{10}{13}\\right)^{3m+18}$",
+      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।\n\n$\\left(\\frac{13}{10}\\right)^4 \\times \\left(\\frac{10}{13}\\right)^{16} \\times \\left(\\frac{13}{10}\\right)^{17} = \\left(\\frac{10}{13}\\right)^{3m+18}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_57b60ff5cbcc.webp)",
-        "![fig](/crops/ntpcgrad/en_1bd447b34dc0.webp)",
-        "![fig](/crops/ntpcgrad/en_9487010e2bde.webp)",
-        "![fig](/crops/ntpcgrad/en_0837564b2bee.webp)"
+        "$-\\frac{29}{3}$",
+        "$-\\frac{33}{3}$",
+        "$-\\frac{24}{3}$",
+        "$-\\frac{23}{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_57b60ff5cbcc.webp)",
-        "![fig](/crops/ntpcgrad/hi_1bd447b34dc0.webp)",
-        "![fig](/crops/ntpcgrad/hi_9487010e2bde.webp)",
-        "![fig](/crops/ntpcgrad/hi_0837564b2bee.webp)"
+        "$-\\frac{29}{3}$",
+        "$-\\frac{33}{3}$",
+        "$-\\frac{24}{3}$",
+        "$-\\frac{23}{3}$"
       ]
     },
     "correctIndex": 3,
@@ -1499,10 +1499,7 @@
       "keyConcept": "Algebra & Equations",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad/en_2a55ced1d73a.webp",
-    "image": "/crops/ntpcgrad/en_2a55ced1d73a.webp",
-    "image_hi": "/crops/ntpcgrad/hi_2a55ced1d73a.webp"
+    }
   },
   {
     "id": 44,
@@ -1512,21 +1509,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_6a36044d47c8.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_966cec960eec.webp) है, तो ![fig](/crops/ntpcgrad/hi_f8173bf97484.webp) का मान ज्ञात कीजिए।"
+      "en": "If $a = 7 + 4\\sqrt{3}$, then evaluate $\\left(a^3 + \\frac{1}{a^3}\\right)$.",
+      "hi": "यदि $a = 7 + 4\\sqrt{3}$ है, तो $\\left(a^3 + \\frac{1}{a^3}\\right)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_8e6d41a7487e.webp)",
-        "![fig](/crops/ntpcgrad/en_f86cda0d97ae.webp)",
-        "![fig](/crops/ntpcgrad/en_0027754c56f5.webp)",
-        "![fig](/crops/ntpcgrad/en_1878bc6957b8.webp)"
+        "$1560\\sqrt{3}$",
+        "$-1560\\sqrt{3}$",
+        "2702",
+        "-2702"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_8e6d41a7487e.webp)",
-        "![fig](/crops/ntpcgrad/hi_f86cda0d97ae.webp)",
-        "![fig](/crops/ntpcgrad/hi_0027754c56f5.webp)",
-        "![fig](/crops/ntpcgrad/hi_1878bc6957b8.webp)"
+        "$1560\\sqrt{3}$",
+        "$-1560\\sqrt{3}$",
+        "2702",
+        "-2702"
       ]
     },
     "correctIndex": 2,
@@ -1546,8 +1543,8 @@
     "subject": "Mathematics",
     "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_14ec5cf81b87.webp)",
-      "hi": "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के ![fig](/crops/ntpcgrad/hi_cd234fa9df63.webp) पर बेचने पर अमन को 25% की हानि होती है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 77% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।"
+      "en": "By selling an article at $\\frac{3}{10}$ of its actual selling price, Aman incurs a loss of 25%. If he sells it at 77% of its actual selling price, then the profit percentage is:",
+      "hi": "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के $\\frac{3}{10}$ पर बेचने पर अमन को 25% की हानि होती है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 77% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1580,21 +1577,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_88ce8ae930d2.webp)",
-      "hi": "द्विघात व्यंजक ![fig](/crops/ntpcgrad/hi_ac3dbee32112.webp) का अधिकतम मान ज्ञात कीजिए, जहां ![fig](/crops/ntpcgrad/hi_398da855a416.webp) है।"
+      "en": "Find the maximum value of the quadratic expression $Ax^2 + Bx + C = 0$, where $A < 0$.",
+      "hi": "द्विघात व्यंजक $Ax^2 + Bx + C = 0$ का अधिकतम मान ज्ञात कीजिए, जहां $A < 0$ है।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_f3cf78bde4bb.webp)",
-        "![fig](/crops/ntpcgrad/en_3907d0bbdd86.webp)",
-        "![fig](/crops/ntpcgrad/en_73fbb73dd36b.webp)",
-        "![fig](/crops/ntpcgrad/en_adede3e8c61e.webp)"
+        "$\\frac{4AC - B^2}{4A}$",
+        "$\\frac{4AC - B^2}{4}$",
+        "$\\frac{B^2 - AC}{4A}$",
+        "$\\frac{AC - B^2}{4A}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_f3cf78bde4bb.webp)",
-        "![fig](/crops/ntpcgrad/hi_3907d0bbdd86.webp)",
-        "![fig](/crops/ntpcgrad/hi_73fbb73dd36b.webp)",
-        "![fig](/crops/ntpcgrad/hi_adede3e8c61e.webp)"
+        "$\\frac{4AC - B^2}{4A}$",
+        "$\\frac{4AC - B^2}{4}$",
+        "$\\frac{B^2 - AC}{4A}$",
+        "$\\frac{AC - B^2}{4A}$"
       ]
     },
     "correctIndex": 0,
@@ -1620,15 +1617,15 @@
     "options": {
       "en": [
         "5758",
-        "![fig](/crops/ntpcgrad/en_2ddcee7c119b.webp)",
+        "$5762\\sqrt{3}$",
         "5716",
-        "![fig](/crops/ntpcgrad/en_5471bd48c802.webp)"
+        "$5766\\sqrt{3}$"
       ],
       "hi": [
         "5758",
-        "![fig](/crops/ntpcgrad/hi_2ddcee7c119b.webp)",
+        "$5762\\sqrt{3}$",
         "5716",
-        "![fig](/crops/ntpcgrad/hi_5471bd48c802.webp)"
+        "$5766\\sqrt{3}$"
       ]
     },
     "correctIndex": 3,
@@ -1750,21 +1747,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_7f2aca6b4fa9.webp)",
+      "en": "If the mean proportional of two numbers is 14 and their third proportional is 112, then the numbers are:",
       "hi": "यदि दो संख्याओं का माध्यानुपाती 14 है तथा तृतीयानुपाती 112 है, तो वे संख्याएं ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_78054d835653.webp)",
-        "![fig](/crops/ntpcgrad/en_34b6f3a27be3.webp)",
-        "![fig](/crops/ntpcgrad/en_b5520a3c81eb.webp)",
-        "![fig](/crops/ntpcgrad/en_c65c158d3800.webp)"
+        "7, 28",
+        "14, 14",
+        "4, 44",
+        "4, 49"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_78054d835653.webp)",
-        "![fig](/crops/ntpcgrad/hi_34b6f3a27be3.webp)",
-        "![fig](/crops/ntpcgrad/hi_b5520a3c81eb.webp)",
-        "![fig](/crops/ntpcgrad/hi_c65c158d3800.webp)"
+        "7, 28",
+        "14, 14",
+        "4, 44",
+        "4, 49"
       ]
     },
     "correctIndex": 0,
@@ -1789,16 +1786,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_0bc016b35869.webp)",
-        "![fig](/crops/ntpcgrad/en_c86d0dc5e7b7.webp)",
-        "![fig](/crops/ntpcgrad/en_e4f247de85ef.webp)",
-        "![fig](/crops/ntpcgrad/en_c4c006570c88.webp)"
+        "24",
+        "36",
+        "12",
+        "48"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_0bc016b35869.webp)",
-        "![fig](/crops/ntpcgrad/hi_c86d0dc5e7b7.webp)",
-        "![fig](/crops/ntpcgrad/hi_e4f247de85ef.webp)",
-        "![fig](/crops/ntpcgrad/hi_c4c006570c88.webp)"
+        "24",
+        "36",
+        "12",
+        "48"
       ]
     },
     "correctIndex": 0,
@@ -1852,8 +1849,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_f5a6603aed2a.webp)",
-      "hi": "यदि निम्नलिखित आंकड़ों का माध्य 41 है, तो X का मान ज्ञात कीजिए।"
+      "en": "If the mean of the following data is 41, then the value of X is:\n\n| xi | 30 | 40 | 55 | 95 |\n|---|---|---|---|---|\n| fi | 31 | X | 50 | 17 |",
+      "hi": "यदि निम्नलिखित आंकड़ों का माध्य 41 है, तो X का मान ज्ञात कीजिए।\n\n| xi | 30 | 40 | 55 | 95 |\n|---|---|---|---|---|\n| fi | 31 | X | 50 | 17 |"
     },
     "options": {
       "en": [
@@ -1876,9 +1873,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (1277) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (1277) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_9ec5d7f392c4.webp",
-    "image": "/crops/ntpcgrad/hi_9ec5d7f392c4.webp"
+    }
   },
   {
     "id": 55,
@@ -1888,21 +1883,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_582720a5cd8c.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_dd8110d38181.webp) है, तो ![fig](/crops/ntpcgrad/hi_bf266b0ccdf2.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\operatorname{cosec}A = \\frac{5}{3}$, then find the value of $\\frac{9(1 + \\cot^2 A)}{80(1 - \\sec A)(1 + \\sec A)}$.",
+      "hi": "यदि $\\operatorname{cosec}A = \\frac{5}{3}$ है, तो $\\frac{9(1 + \\cot^2 A)}{80(1 - \\sec A)(1 + \\sec A)}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_3d2801a4d5c7.webp)",
-        "![fig](/crops/ntpcgrad/en_275e79b60bbe.webp)",
-        "![fig](/crops/ntpcgrad/en_49388aed66ce.webp)",
-        "![fig](/crops/ntpcgrad/en_a8c534a30955.webp)"
+        "$\\frac{-7}{9}$",
+        "$\\frac{3}{7}$",
+        "$\\frac{5}{7}$",
+        "$\\frac{-5}{9}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_3d2801a4d5c7.webp)",
-        "![fig](/crops/ntpcgrad/hi_275e79b60bbe.webp)",
-        "![fig](/crops/ntpcgrad/hi_49388aed66ce.webp)",
-        "![fig](/crops/ntpcgrad/hi_a8c534a30955.webp)"
+        "$\\frac{-7}{9}$",
+        "$\\frac{3}{7}$",
+        "$\\frac{5}{7}$",
+        "$\\frac{-5}{9}$"
       ]
     },
     "correctIndex": 3,
@@ -2058,21 +2053,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_06ade9f2cbf0.webp)",
-      "hi": "यदि वृत्त का व्यास 14 cm है, तो वृत्त की परिधि ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_832077a42504.webp) का उपयोग कीजिए)"
+      "en": "If the diameter of a circle is 14 cm, then what is the circumference of the circle? (Use $\\pi = \\frac{22}{7}$)",
+      "hi": "यदि वृत्त का व्यास 14 cm है, तो वृत्त की परिधि ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_67c9b52edf98.webp)",
-        "![fig](/crops/ntpcgrad/en_60b335fbaaf3.webp)",
-        "![fig](/crops/ntpcgrad/en_0ca06cca4bdb.webp)",
-        "![fig](/crops/ntpcgrad/en_bd8061ebfcac.webp)"
+        "36 cm",
+        "22 cm",
+        "24 cm",
+        "44 cm"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_67c9b52edf98.webp)",
-        "![fig](/crops/ntpcgrad/hi_60b335fbaaf3.webp)",
-        "![fig](/crops/ntpcgrad/hi_0ca06cca4bdb.webp)",
-        "![fig](/crops/ntpcgrad/hi_bd8061ebfcac.webp)"
+        "36 cm",
+        "22 cm",
+        "24 cm",
+        "44 cm"
       ]
     },
     "correctIndex": 3,
@@ -2228,8 +2223,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_d6f0656b4290.webp)",
-      "hi": "यदि किसी चतुर्भुज PQRS के ![fig](/crops/ntpcgrad/hi_b27de3a34a5e.webp) और ![fig](/crops/ntpcgrad/hi_234b65d7b1ef.webp) को क्रम से लेने पर उनका अनुपात 4 : 3 : 7 :\n6 हो, तो चतुर्भुज PQRS किस प्रकार का होगा?"
+      "en": "If $\\angle P$, $\\angle Q$, $\\angle R$ and $\\angle S$ of a quadrilateral PQRS, taken in order, are in the ratio 4:3:7:6, then quadrilateral PQRS will be of which type?",
+      "hi": "यदि किसी चतुर्भुज PQRS के $\\angle P$, $\\angle Q$, $\\angle R$ और $\\angle S$ को क्रम से लेने पर उनका अनुपात 4 : 3 : 7 :\n6 हो, तो चतुर्भुज PQRS किस प्रकार का होगा?"
     },
     "options": {
       "en": [
@@ -2364,8 +2359,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_f44a2ba8e73f.webp)",
-      "hi": "विकल्पों में दिए गए a, b, c के कौन-से मान निम्नलिखित समीकरण को संतुष्ट करते हैं?"
+      "en": "Which of the values of a, b, c given in the options satisfy the following equations?\n\n$3a - 4b + 2c = -9$\n\n$-4a + 4b + 10c = 32$\n\n$-a + 2b - 7c = -7$",
+      "hi": "विकल्पों में दिए गए a, b, c के कौन-से मान निम्नलिखित समीकरण को संतुष्ट करते हैं?\n\n$3a - 4b + 2c = -9$\n\n$-4a + 4b + 10c = 32$\n\n$-a + 2b - 7c = -7$"
     },
     "options": {
       "en": [
@@ -2388,9 +2383,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A ((1, 4, 2)) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A ((1, 4, 2)) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_c9927054bd0f.webp",
-    "image": "/crops/ntpcgrad/hi_c9927054bd0f.webp"
+    }
   },
   {
     "id": 70,

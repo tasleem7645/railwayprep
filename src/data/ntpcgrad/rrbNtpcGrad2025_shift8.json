@@ -1475,8 +1475,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_cb14c154a377.webp)",
-      "hi": "यदि निम्नलिखित बंटन का माध्य 55 है, तो (7x + 5y) का मान ज्ञात कीजिए।"
+      "en": "What is the value of $(7x + 5y)$, if mean of the following distribution is 55?\n\n| Class | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 | Total |\n|---|---|---|---|---|---|---|\n| Frequency | 4 | 19 | x | 5 | y | 64 |",
+      "hi": "यदि निम्नलिखित बंटन का माध्य 55 है, तो (7x + 5y) का मान ज्ञात कीजिए।\n\n| वर्ग | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 | कुल |\n|---|---|---|---|---|---|---|\n| बारंबारता | 4 | 19 | x | 5 | y | 64 |"
     },
     "options": {
       "en": [
@@ -1499,9 +1499,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (214) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (214) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_cc54e2a2023a.webp",
-    "image": "/crops/ntpcgrad/hi_cc54e2a2023a.webp"
+    }
   },
   {
     "id": 44,
@@ -1579,8 +1577,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_11473c86e6f2.webp)",
-      "hi": "पानी से भरे एक अर्धगोलाकार टंकी को एक पाइप के माध्यम से 115.5 लीटर प्रति सेकं ड की दर से खाली किया जाता है। यदि टंकी की आंतरिक त्रिज्या 31.5 m है, तो टंकी का 50% पानी बाहर निकालने में लगने वाला समय ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_cb44df57ee32.webp) का उपयोग कीजिए)"
+      "en": "A hemispherical tank filled with water is being emptied through a pipe at a rate of 115.5 litres per second. If the tank has an internal radius of 31.5 m, determine the time required to drain 50% of the tank's water. (Use $\\pi = \\frac{22}{7}$)",
+      "hi": "पानी से भरे एक अर्धगोलाकार टंकी को एक पाइप के माध्यम से 115.5 लीटर प्रति सेकं ड की दर से खाली किया जाता है। यदि टंकी की आंतरिक त्रिज्या 31.5 m है, तो टंकी का 50% पानी बाहर निकालने में लगने वाला समय ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -1749,8 +1747,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "In the given figure, lines l, m, and n are parallel to one another. Find the value of x + y.",
-      "hi": "दी गई आकृ ति में, रेखाएँ l, m और n एक-दूसरे के समांतर हैं। x + y का मान ज्ञात कीजिए।"
+      "en": "In the given figure, lines l, m, and n are parallel to one another. Find the value of x + y.\n\n![fig](/images/ntpc-recreated/batch3-shift8-id51-l-m-n-parallel.svg)",
+      "hi": "दी गई आकृ ति में, रेखाएँ l, m और n एक-दूसरे के समांतर हैं। x + y का मान ज्ञात कीजिए।\n\n![fig](/images/ntpc-recreated/batch3-shift8-id51-l-m-n-parallel.svg)"
     },
     "options": {
       "en": [
@@ -1774,9 +1772,9 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (100°) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (100°) सही उत्तर है।"
     },
-    "image_en": "/crops/ntpcgrad/en_a0d18d4c09cb.webp",
-    "image": "/crops/ntpcgrad/en_a0d18d4c09cb.webp",
-    "image_hi": "/crops/ntpcgrad/hi_a0d18d4c09cb.webp"
+    "image_en": "/images/ntpc-recreated/batch3-shift8-id51-l-m-n-parallel.svg",
+    "image": "/images/ntpc-recreated/batch3-shift8-id51-l-m-n-parallel.svg",
+    "image_hi": "/images/ntpc-recreated/batch3-shift8-id51-l-m-n-parallel.svg"
   },
   {
     "id": 52,
@@ -2126,21 +2124,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_1aeea0ab803b.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_dc17b58b91ac.webp) और ![fig](/crops/ntpcgrad/hi_38a47bd0490e.webp) है, तो ![fig](/crops/ntpcgrad/hi_94237315381d.webp) का मान ज्ञात कीजिए।"
+      "en": "If $a = \\frac{1}{14}$, $b = \\frac{1}{14}$ and $c = -\\frac{1}{7}$, the value of $a^3 + b^3 + c^3$ is:",
+      "hi": "यदि $a = \\frac{1}{14}$, $b = \\frac{1}{14}$ और $c = -\\frac{1}{7}$ है, तो $a^3 + b^3 + c^3$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_9aedab513f34.webp)",
-        "![fig](/crops/ntpcgrad/en_5c83a7bebb88.webp)",
-        "![fig](/crops/ntpcgrad/en_9837ebcbefc0.webp)",
-        "![fig](/crops/ntpcgrad/en_51e3f9e9acd5.webp)"
+        "$\\frac{-1}{1372}$",
+        "$\\frac{3}{1372}$",
+        "$\\frac{-3}{1372}$",
+        "$\\frac{1}{1372}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_9aedab513f34.webp)",
-        "![fig](/crops/ntpcgrad/hi_5c83a7bebb88.webp)",
-        "![fig](/crops/ntpcgrad/hi_9837ebcbefc0.webp)",
-        "![fig](/crops/ntpcgrad/hi_51e3f9e9acd5.webp)"
+        "$\\frac{-1}{1372}$",
+        "$\\frac{3}{1372}$",
+        "$\\frac{-3}{1372}$",
+        "$\\frac{1}{1372}$"
       ]
     },
     "correctIndex": 2,
@@ -2262,8 +2260,8 @@
     "subject": "Mathematics",
     "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_d328e5b53eff.webp)",
-      "hi": "एक वस्तु को उसके अंकित मूल्य के ![fig](/crops/ntpcgrad/hi_e2c480c5a119.webp) पर बेचने पर अमन को 21% की हानि होती है। यदि वह उसे अंकित मूल्य के 56% पर बेचता है, तो लाभ प्रतिशत कितना होगा?"
+      "en": "By selling an article at $\\frac{2}{5}$ of its marked price, Aman incurs a loss of 21%. If he sells it at 56% of its marked price, then the profit percentage is:",
+      "hi": "एक वस्तु को उसके अंकित मूल्य के $\\frac{2}{5}$ पर बेचने पर अमन को 21% की हानि होती है। यदि वह उसे अंकित मूल्य के 56% पर बेचता है, तो लाभ प्रतिशत कितना होगा?"
     },
     "options": {
       "en": [
@@ -2330,8 +2328,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_118cf9d0e7db.webp)",
-      "hi": "निम्नलिखित को सरल कीजिए:\n![fig](/crops/ntpcgrad/hi_ac990a76d316.webp)"
+      "en": "Simplify: $\\frac{4.8 \\times 0.36 \\times 0.28}{0.08 \\times 0.12}$",
+      "hi": "निम्नलिखित को सरल कीजिए:\n$\\frac{4.8 \\times 0.36 \\times 0.28}{0.08 \\times 0.12}$"
     },
     "options": {
       "en": [
