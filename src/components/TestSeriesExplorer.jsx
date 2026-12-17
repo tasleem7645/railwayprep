@@ -124,7 +124,8 @@ export default function TestSeriesExplorer({
     return map;
   }, [annotatedCatalog, isCatalogLoading]);
 
-  const isAllExams = currentSel.examKey === 'all';
+  // SSC and Railway stay in separate sections — no mixed 'All Exams' list.
+  const isAllExams = false;
   const effectiveExam = useMemo(() => {
     if (isAllExams) return null;
     if (currentSel.examKey) {
@@ -416,6 +417,49 @@ export default function TestSeriesExplorer({
   const selectedYearObj = yearOptions.find((y) => y.key === effectiveYearKey) || null;
   const annualPrice = MONETIZATION_CONFIG.payments?.plans?.pass_pro_annual?.price || 99;
 
+  // Railway and SSC exams are separate sections (user rule 2026-12-17):
+  // same flow/design, but the two boards' lists never mix.
+  const examGroups = [
+    {
+      label: 'Railway Exams',
+      exams: EXAM_CATALOG_DEFS.filter((e) => !e.key.startsWith('ssc-'))
+        .sort((a, b) => {
+          const rank = (k) => (k === 'ntpc-grad' ? 0 : k === 'ntpc-ug' ? 1 : 2);
+          return rank(a.key) - rank(b.key);
+        }),
+    },
+    {
+      label: 'SSC Exams',
+      exams: EXAM_CATALOG_DEFS.filter((e) => e.key.startsWith('ssc-')),
+    },
+  ];
+  const renderExamPill = (ex) => {
+    const active = effectiveExam?.key === ex.key;
+    const cnt = examCounts[ex.key] || 0;
+    return (
+      <button
+        key={ex.key}
+        type="button"
+        onClick={() => updateSel({
+          examKey: ex.key,
+          cbtKey: null,
+          yearKey: null,
+          modeKey: null,
+          sectionKey: null,
+          tradeKey: null,
+        })}
+        className={pillCls(active)}
+      >
+        <span>{ex.shortTitle.replace('RRB ', '')}</span>
+        {cnt > 0 && (
+          <span className={`text-[10px] font-bold tabular-nums ${active ? 'text-white/90' : 'text-[#5B6570] dark:text-[#94A3B8]'}`}>
+            ({cnt})
+          </span>
+        )}
+      </button>
+    );
+  };
+
   return (
     <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[85vh] text-[#111827] dark:text-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
@@ -474,45 +518,15 @@ export default function TestSeriesExplorer({
                 <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                   Exam
                 </span>
-                <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
-                  {[...EXAM_CATALOG_DEFS]
-                    .sort((a, b) => {
-                      const rank = (k) => (k === 'ntpc-grad' ? 0 : k === 'ntpc-ug' ? 1 : 2);
-                      return rank(a.key) - rank(b.key);
-                    })
-                    .map((ex) => {
-                    const active = !isAllExams && effectiveExam?.key === ex.key;
-                    const cnt = examCounts[ex.key] || 0;
-                    return (
-                      <button
-                        key={ex.key}
-                        type="button"
-                        onClick={() => updateSel({
-                          examKey: ex.key,
-                          cbtKey: null,
-                          yearKey: null,
-                          modeKey: null,
-                          sectionKey: null,
-                          tradeKey: null,
-                        })}
-                        className={pillCls(active)}
-                      >
-                        <span>{ex.shortTitle.replace('RRB ', '')}</span>
-                        {cnt > 0 && (
-                          <span className={`text-[10px] font-bold tabular-nums ${active ? 'text-white/90' : 'text-[#5B6570] dark:text-[#94A3B8]'}`}>
-                            ({cnt})
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => updateSel({ examKey: 'all', cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null })}
-                    className={pillCls(isAllExams)}
-                  >
-                    All Exams
-                  </button>
+                <div className="flex-1 min-w-0 space-y-2">
+                  {examGroups.map((group) => (
+                    <div key={group.label} className="flex flex-wrap items-center gap-1.5">
+                      <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:mr-1">
+                        {group.label}
+                      </span>
+                      {group.exams.map(renderExamPill)}
+                    </div>
+                  ))}
                 </div>
               </div>
 

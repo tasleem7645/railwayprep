@@ -12,6 +12,7 @@ import TelegramCta from './TelegramCta';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 import { NtpcQuickAnswerBox, NtpcFunnelTiles } from './NtpcExamWindow';
 import SscGdLandingView from './SscGdLandingView';
+import SscMtsLandingView from './SscMtsLandingView';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
@@ -595,6 +596,9 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   // to the Railway EXAM_PAGES default below.
   if (routeKey === 'ssc-gd' || routeKey === 'hi/ssc-gd') {
     return <SscGdLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
+  }
+  if (routeKey === 'ssc-mts' || routeKey === 'hi/ssc-mts') {
+    return <SscMtsLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
   }
   const lang = String(routeKey).startsWith('hi/') ? 'hi' : 'en';
   const baseKey = lang === 'hi' ? String(routeKey).slice(3) : routeKey;

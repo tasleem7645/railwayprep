@@ -190,7 +190,7 @@ export default function HomeDesignASections({
               <ul className="mt-3 space-y-2 text-[14.5px] sm:text-[15.5px] text-white/90">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  Unlock all 3,680+ Mock Tests &amp; 21,483+ PYQs
+                  Unlock all 4,090+ Mock Tests &amp; 21,483+ PYQs
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
