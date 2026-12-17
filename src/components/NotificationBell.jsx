@@ -101,6 +101,7 @@ export default function NotificationBell({ user = null, profile = null }) {
           {!items.length && !personal.length && <p className="text-sm text-[#5B6570]">No notifications yet.</p>}
           <div className="border-t border-[#E4EAF1] pt-3 space-y-2">
             <p className="font-bold text-sm text-[#102A43]">Have a coupon?</p>
+            <p className="text-[12px] text-[#5B6570]">Free-days / points codes apply here. Discount codes apply at Pass Pro checkout — do not redeem them here.</p>
             <div className="flex gap-2">
               <input className="flex-1 min-w-0 rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" placeholder="Coupon code" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} />
               <button className="rounded-full bg-[#C24E0A] px-4 text-sm font-extrabold text-white cursor-pointer" disabled={!coupon}

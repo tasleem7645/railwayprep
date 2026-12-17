@@ -465,6 +465,13 @@ export default function PassProModal({
           ondismiss: () => {
             if (checkoutSettled) return;
             checkoutSettled = true;
+            // Tell the server this attempt was abandoned so the pending row
+            // becomes Incomplete Checkout instead of sitting in admin as a
+            // fake Pending Approval. Fire-and-forget: if it fails, age-based
+            // expiry and the next order creation clean it up.
+            supabase.functions.invoke('create-razorpay-order', {
+              body: { action: 'mark_checkout_closed', orderId: orderPayload.order_id, outcome: 'dismissed' },
+            }).catch(() => {});
             releaseBusy();
             setErrorMsg(
               'Checkout was closed before payment. No payment was completed — ' +
@@ -557,6 +564,11 @@ export default function PassProModal({
       rzp.on('payment.failed', (resp) => {
         checkoutSettled = true;
         console.warn('Razorpay payment failed:', resp?.error);
+        // Mark the attempt failed server-side (a retry inside checkout that
+        // later succeeds still activates — verify accepts failed rows).
+        supabase.functions.invoke('create-razorpay-order', {
+          body: { action: 'mark_checkout_closed', orderId: orderPayload.order_id, outcome: 'failed' },
+        }).catch(() => {});
         releaseBusy();
         setErrorMsg(
           'The payment could not be completed. If any amount was deducted, it is ' +

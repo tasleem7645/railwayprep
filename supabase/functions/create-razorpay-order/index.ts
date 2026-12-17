@@ -98,6 +98,36 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json().catch(() => ({}));
+
+    // Checkout abandoned/failed: the frontend reports the terminal outcome
+    // so the pending row stops looking like a payment awaiting approval.
+    // Only the owner's own still-pending, order-only row can be closed; a
+    // row with a real payment id is never touched here, and a later captured
+    // payment still activates from expired/failed via verify/webhook.
+    if (body.action === 'mark_checkout_closed') {
+      const orderId = typeof body.orderId === 'string' ? body.orderId.trim() : '';
+      const outcome = body.outcome === 'failed' ? 'failed' : 'expired';
+      if (!orderId) {
+        return new Response(JSON.stringify({ error: 'Missing orderId' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const svc = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const { data: closed } = await svc
+        .from('pass_pro_payments')
+        .update({ status: outcome })
+        .eq('razorpay_order_id', orderId)
+        .eq('user_id', user.id)
+        .eq('status', 'pending')
+        .like('utr_or_payment_id', 'order_%')
+        .select('id')
+        .maybeSingle();
+      return new Response(JSON.stringify({ ok: true, closed: Boolean(closed), status: outcome }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     if (typeof body.planKey === 'string' && body.planKey && !PLAN_CATALOG[body.planKey]) {
       // Unknown/retired plan (e.g. old cbat_express_15d clients): refuse
       // instead of silently charging for a different plan.
@@ -208,7 +238,9 @@ Deno.serve(async (req) => {
       wallet_used_inr: walletUsedInr,
       payment_method: 'razorpay',
       razorpay_order_id: orderData.id,
-      utr_or_payment_id: `order_${orderData.id}`,
+      // Order id already starts with `order_`; store it as-is (the old
+      // `order_${id}` produced the confusing `order_order_…` in admin).
+      utr_or_payment_id: orderData.id,
       notes: noteParts.length ? noteParts.join(' | ') : null,
       status: 'pending',
     });
@@ -223,6 +255,19 @@ Deno.serve(async (req) => {
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+
+    // Duplicate-attempt guard: earlier still-pending order-only attempts for
+    // the same plan are superseded by this fresh order, so admin never sees
+    // a pile of abandoned checkouts. If an old checkout was somehow paid,
+    // verify/webhook still activate from the expired row.
+    await adminClient
+      .from('pass_pro_payments')
+      .update({ status: 'expired' })
+      .eq('user_id', user.id)
+      .eq('plan_key', planKey)
+      .eq('status', 'pending')
+      .like('utr_or_payment_id', 'order_%')
+      .neq('razorpay_order_id', orderData.id);
 
     return new Response(
       JSON.stringify({

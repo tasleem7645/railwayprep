@@ -23,6 +23,15 @@ export default function ShiftQuestionAdmin({ setMsg }) {
 
   const review = async (item, action) => {
     const e = edits[item.id] || {};
+    if (action === 'approve') {
+      const opts = (e.options ?? (item.options || []).join('\n')).split('\n').map((x) => x.trim()).filter(Boolean);
+      const correct = e.correct === undefined || e.correct === '' ? item.correct_option : Number(e.correct);
+      if (opts.length < 2) { setMsg?.('Error: Add at least 2 options before approving.'); return; }
+      if (correct === null || correct === undefined || correct === '' || Number(correct) < 0 || Number(correct) >= opts.length) {
+        setMsg?.('Error: Confirm the correct option before approving — an approved question without an answer enters the Expected Test broken.');
+        return;
+      }
+    }
     setBusy(item.id);
     const { error } = await supabase.rpc('admin_review_shift_question', {
       p_id: item.id, p_action: action,
@@ -60,8 +69,8 @@ export default function ShiftQuestionAdmin({ setMsg }) {
               </p>
               <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B6570] dark:text-[#94A3B8]">By <strong className="text-[#1C2733] dark:text-[#F8FAFC]">{it.display_name}</strong><ContributorRoleBadge role={it.contributor_role} badge={it.contributor_badge} short /> • {new Date(it.created_at).toLocaleString('en-IN')}</p>
             </div>
-            <textarea className={inputCls} rows={2} value={e.question ?? it.question_text} onChange={(ev) => set({ question: ev.target.value })} />
-            <textarea className={inputCls} rows={4} placeholder="Options, one per line"
+            <textarea className={inputCls} rows={2} disabled={it.status !== 'pending' && it.status !== 'duplicate'} value={e.question ?? it.question_text} onChange={(ev) => set({ question: ev.target.value })} />
+            <textarea className={inputCls} rows={4} placeholder="Options, one per line" disabled={it.status !== 'pending' && it.status !== 'duplicate'}
               value={e.options ?? (it.options || []).join('\n')} onChange={(ev) => set({ options: ev.target.value })} />
             {it.photo_data && <img src={it.photo_data} alt="Submitted question" className="max-h-56 rounded-xl border border-[#DFE3E8] dark:border-[#2A3347]" />}
             {it.explanation && <p className="text-[13px] text-[#33506E] dark:text-[#CBD5E1]">{it.explanation}</p>}
@@ -91,6 +100,7 @@ export default function ShiftQuestionAdmin({ setMsg }) {
                 <select className={inputCls + ' !w-auto'} value={e.points ?? 10} onChange={(ev) => set({ points: ev.target.value })}>
                   {[5, 10, 15, 20, 30].map((p) => <option key={p} value={p}>{p} points reward</option>)}
                 </select>
+                <input className={inputCls + ' !w-auto flex-1 min-w-[180px]'} placeholder="Admin note (shown to contributor, e.g. reject reason)" value={e.note || ''} onChange={(ev) => set({ note: ev.target.value })} />
                 <button className={btnCls} disabled={busy === it.id} onClick={() => review(it, 'approve')}>
                   <CheckCircle2 className="inline w-4 h-4 mr-1" />Approve & Reward
                 </button>

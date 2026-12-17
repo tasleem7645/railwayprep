@@ -76,13 +76,33 @@ function applySourceFilters(raw, spec, rootOverrideSection = null) {
   return derived;
 }
 
+// Live Static Overrides must apply on every question-load path (CBT,
+// PYQ Explorer, Personal Mock, Chapter Mastery…), not only hydrateTest.
+// Cached fetch (60s) + 800ms timeout so a slow network never blocks tests.
+async function withQuestionOverrides(testId, questions) {
+  if (!testId || !Array.isArray(questions) || !questions.length) return questions;
+  try {
+    const overridePromise = Promise.all([
+      import('../lib/supabaseClient'),
+      import('../utils/cmsBridge'),
+    ]).then(async ([{ supabase }, { fetchQuestionOverrides, applyQuestionOverridesToList }]) => {
+      const overrides = await fetchQuestionOverrides(supabase);
+      return applyQuestionOverridesToList(testId, questions, overrides);
+    });
+    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(questions), 800));
+    return await Promise.race([overridePromise, timeoutPromise]);
+  } catch {
+    return questions;
+  }
+}
+
 export async function loadTestQuestions(test) {
   if (!test) return [];
   if (Array.isArray(test.questions)) {
-    return test.questions;
+    return withQuestionOverrides(test.id, test.questions);
   }
   if (testQuestionsCache.has(test.id)) {
-    return testQuestionsCache.get(test.id);
+    return withQuestionOverrides(test.id, testQuestionsCache.get(test.id));
   }
 
   const source = test.questionSource;
@@ -126,7 +146,7 @@ export async function loadTestQuestions(test) {
   }
 
   testQuestionsCache.set(test.id, derived);
-  return derived;
+  return withQuestionOverrides(test.id, derived);
 }
 
 export async function hydrateTest(test) {

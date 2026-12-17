@@ -33,6 +33,7 @@ import TelegramCta from './TelegramCta';
 import ContinueTestsSection from './ContinueTestsSection';
 import CmsPublished from './CmsPublished';
 import { parseCmsQuizPayload } from '../utils/cmsBridge';
+import { filterLiveCmsRows } from '../utils/cmsPublish';
 import CurrentAffairsCapsuleCard from './CurrentAffairsCapsuleCard';
 import InstantMcqDigestPanel from './InstantMcqDigestPanel';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
@@ -181,7 +182,7 @@ export default function DailyQuizView({
       )
       .then(({ data }) => {
         if (!alive) return;
-        const parsed = (data || []).map(parseCmsQuizPayload).filter(Boolean);
+        const parsed = filterLiveCmsRows(data).map(parseCmsQuizPayload).filter(Boolean);
         setCmsQuizzes(parsed);
       })
       .catch(() => {});

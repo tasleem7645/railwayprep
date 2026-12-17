@@ -5,6 +5,7 @@ import {
 import { supabase } from '../lib/supabaseClient';
 import AdminDrilldownPanel from './AdminDrilldownPanel';
 import AdminLeaderboardRewardsPanel from './AdminLeaderboardRewardsPanel';
+import { EXAM_CATALOG } from '../utils/examPreferences';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -14,7 +15,9 @@ const labelCls = 'text-[11px] font-black uppercase tracking-wider text-[#EA580C]
 const titleCls = 'font-extrabold text-[#1C2733] dark:text-[#F8FAFC]';
 const subCls = 'text-sm text-[#5B6570] dark:text-[#94A3B8]';
 
-const SEGMENTS = ['all', 'rrb-alp', 'rrb-ntpc-grad', 'rrb-ntpc-ug', 'rrb-group-d', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl', 'ssc-chsl', 'up-police', 'ctet', 'banking', 'upsc'];
+// Segments must cover every exam preference id students can choose,
+// otherwise those students can never be targeted.
+const SEGMENTS = ['all', ...EXAM_CATALOG.map((e) => e.id)];
 
 const TELEGRAM_TEMPLATES = [
   {
@@ -30,8 +33,8 @@ const TELEGRAM_TEMPLATES = [
     text: '⚡ Today’s 10-Min Bilingual Railway Speed Quiz + Current Affairs Capsule is Live!\n\nKeep your daily streak alive & earn Pass Pro points.\n\nPlay Today: https://railwayprep.com/daily-quiz',
   },
   {
-    label: '👑 Pass Pro 18M ₹99',
-    text: '👑 Pass Pro Limited Offer — 1 Year + 6 Months FREE! ₹350 -> Just ₹99!\n\nPlus ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends). Unlock 4,090+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Ad-Free Notes.\n\nClaim Now: https://railwayprep.com/pricing',
+    label: '👑 Pass Pro 18M — Pay ₹49',
+    text: '👑 Pass Pro Limited Offer — 1 Year + 6 Months FREE! Base ₹99, pay just ₹49 with wallet + auto offer.\n\nPlus ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends). Unlock 4,090+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Ad-Free Notes.\n\nClaim Now: https://railwayprep.com/pricing',
   },
 ];
 
@@ -88,6 +91,8 @@ export default function AdminAddons({
   const [pickerSearch, setPickerSearch] = useState('');
   const [student, setStudent] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [loadingRows, setLoadingRows] = useState(true);
+  const [threadMsgs, setThreadMsgs] = useState({});
 
   const f = (k, v) => setForm((s) => ({ ...s, [k]: v }));
 
@@ -104,6 +109,12 @@ export default function AdminAddons({
   }[view];
 
   useEffect(() => {
+    // Clear the previous module's rows immediately: rendering coupon rows
+    // with banner Hide/Delete buttons (wrong table, wrong id) is dangerous.
+    setRows([]);
+    setLive(null);
+    setAiData(null);
+    setLoadingRows(true);
     setSearch('');
     setPickerSearch('');
     if (view === 'qbank' && prefillQbank) {
@@ -125,6 +136,8 @@ export default function AdminAddons({
   }, [view, prefillQbank]);
 
   const load = useCallback(async () => {
+    setLoadingRows(true);
+    try {
     if (view === 'live' || view === 'report') {
       const { data, error } = await supabase.rpc(view === 'live' ? 'admin_live_stats' : 'admin_daily_report');
       if (error) setMsg(`Error: ${error.message}`);
@@ -147,7 +160,25 @@ export default function AdminAddons({
     if (tableFor) {
       const { data, error } = await supabase.from(tableFor).select('*').order('created_at', { ascending: false }).limit(200);
       if (error) setMsg(`Error: ${error.message}`);
-      else setRows(data || []);
+      else {
+        setRows(data || []);
+        if (view === 'support' && data?.length) {
+          // Student thread replies live in support_ticket_messages; without
+          // loading them the admin never sees the student's follow-up.
+          const { data: msgs } = await supabase
+            .from('support_ticket_messages')
+            .select('id,ticket_id,sender,message,created_at')
+            .in('ticket_id', data.map((r) => r.id))
+            .order('created_at', { ascending: true })
+            .limit(500);
+          const grouped = {};
+          (msgs || []).forEach((m) => { (grouped[m.ticket_id] ||= []).push(m); });
+          setThreadMsgs(grouped);
+        }
+      }
+    }
+    } finally {
+      setLoadingRows(false);
     }
   }, [view, tableFor, setMsg]);
 
@@ -268,7 +299,7 @@ export default function AdminAddons({
             </div>
           </div>
         ))}
-        {!rows.length && <div className={cardCls}><p className={subCls}>No notifications sent yet.</p></div>}
+        {!rows.length && <div className={cardCls}><p className={subCls}>{loadingRows ? 'Loading…' : 'No notifications sent yet.'}</p></div>}
       </div>
     </section>
   );
@@ -305,7 +336,7 @@ export default function AdminAddons({
           <button className={ghostCls} disabled={!form.message} onClick={() => { navigator.clipboard?.writeText(form.message); setMsg('Copied — paste in Telegram channel.'); }}>
             <Copy className="inline w-3.5 h-3.5 mr-1" />Copy
           </button>
-          <a className={ghostCls + ' inline-flex items-center gap-1'} href="https://t.me/RailwayPrep_Official" target="_blank" rel="noreferrer">
+          <a className={ghostCls + ' inline-flex items-center gap-1'} href={`https://t.me/${String(form.channel || '@RailwayPrep_Official').replace('@', '')}`} target="_blank" rel="noreferrer">
             Open <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -316,7 +347,7 @@ export default function AdminAddons({
             <p className={labelCls}>{r.channel} • {r.status}</p>
             <p className="mt-1 text-sm text-[#1C2733] dark:text-[#E2E8F0] whitespace-pre-wrap">{r.message}</p>
             <div className="flex flex-wrap gap-2 mt-3">
-              {r.status === 'queued' && (
+              {(r.status === 'queued' || r.status === 'failed') && (
                 <button className={btnCls + ' !min-h-[38px] !py-1.5 !text-[12px]'} disabled={busy} onClick={() => publishTelegramNow({ channel: r.channel, message: r.message, queue_id: r.id })}>
                   <Send className="inline w-3.5 h-3.5 mr-1" />Publish Live Now
                 </button>
@@ -327,7 +358,7 @@ export default function AdminAddons({
             </div>
           </div>
         ))}
-        {!rows.length && <div className={cardCls}><p className={subCls}>No queued or sent posts yet.</p></div>}
+        {!rows.length && <div className={cardCls}><p className={subCls}>{loadingRows ? 'Loading…' : 'No queued or sent posts yet.'}</p></div>}
       </div>
     </section>
   );
@@ -357,7 +388,7 @@ export default function AdminAddons({
             </div>
             {prefillQbank && (
               <div className="rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#2B1D14] px-3 py-2 text-[12px] font-semibold text-[#C24E0A] dark:text-[#FDBA74]">
-                Prefilled from Question Error Queue{prefillQbank.source_ref ? ` (Ref: ${prefillQbank.source_ref})` : ''}. Update details &amp; save into Question Bank.
+                Prefilled from Question Error Queue{prefillQbank.source_ref ? ` (Ref: ${prefillQbank.source_ref})` : ''}. The preview may be truncated — paste the full question and options before saving. This adds a corrected copy to QBank; to fix the original test question, use Live Static Override.
               </div>
             )}
             <div className="grid grid-cols-2 gap-3">
@@ -379,6 +410,10 @@ export default function AdminAddons({
             </div>
             <textarea className={inputCls} rows={2} placeholder="Detailed Explanation" value={form.explanation || ''} onChange={(e) => f('explanation', e.target.value)} />
             <button className={btnCls} disabled={busy || !form.question} onClick={() => {
+              const opts = (form.optionsText || '').split('\n').map((x) => x.trim()).filter(Boolean);
+              const ci = Number(form.correct_index || 0);
+              if (opts.length < 2) { setMsg('Error: Add at least 2 options (one per line). A question with fewer options is silently dropped for students.'); return; }
+              if (!Number.isInteger(ci) || ci < 0 || ci >= opts.length) { setMsg(`Error: Correct option must be between 0 and ${opts.length - 1} (0 = A) for ${opts.length} options.`); return; }
               const row = {
                 exam: form.exam || 'RRB',
                 subject: form.subject || 'General',
@@ -386,8 +421,8 @@ export default function AdminAddons({
                 topic: form.topic || '',
                 source_ref: form.source_ref || null,
                 question: form.question,
-                options: (form.optionsText || '').split('\n').map((x) => x.trim()).filter(Boolean),
-                correct_index: Number(form.correct_index || 0),
+                options: opts,
+                correct_index: ci,
                 explanation: form.explanation || '',
                 status: form.status || 'active',
                 updated_at: new Date().toISOString(),
@@ -522,14 +557,22 @@ export default function AdminAddons({
           </div>
 
           <textarea className={inputCls + ' font-mono !text-xs'} rows={3} placeholder="Selected Question IDs (auto-populated from checkboxes above, or paste UUIDs 1 per line)" value={form.qids || ''} onChange={(e) => f('qids', e.target.value)} />
-          <button className={btnCls} disabled={busy || !form.title || !selectedQidList.length} onClick={() => insert('custom_mock_tests', {
-            title: form.title,
-            exam: form.exam || 'RRB ALP',
-            question_ids: selectedQidList,
-            duration_minutes: Number(form.duration || Math.max(10, selectedQidList.length)),
-            status: form.status || 'published',
-            created_by: user?.id,
-          }, 'Mock test saved. Published tests go live immediately on /mock-tests.')}>
+          <button className={btnCls} disabled={busy || !form.title || !selectedQidList.length} onClick={() => {
+            const poolIds = new Set(qbankPool.map((q) => String(q.id)));
+            const uniqueIds = [...new Set(selectedQidList.map(String))];
+            const unknown = uniqueIds.filter((id) => !poolIds.has(id));
+            if (unknown.length) { setMsg(`Error: ${unknown.length} pasted question ID(s) are not in the active QBank pool and would be silently dropped for students. Remove them or add those questions first.`); return; }
+            const duration = Number(form.duration || Math.max(10, uniqueIds.length));
+            if (!Number.isFinite(duration) || duration < 5) { setMsg('Error: Duration must be at least 5 minutes.'); return; }
+            insert('custom_mock_tests', {
+              title: form.title,
+              exam: form.exam || 'RRB ALP',
+              question_ids: uniqueIds,
+              duration_minutes: duration,
+              status: form.status || 'published',
+              created_by: user?.id,
+            }, 'Mock test saved. Published tests go live immediately on /mock-tests.');
+          }}>
             Save Custom Mock Test ({selectedQidList.length} Qs)
           </button>
         </div>
@@ -547,7 +590,7 @@ export default function AdminAddons({
               </div>
             </div>
           ))}
-          {!rows.length && <div className={cardCls}><p className={subCls}>No custom mock tests created yet.</p></div>}
+          {!rows.length && <div className={cardCls}><p className={subCls}>{loadingRows ? 'Loading…' : 'No custom mock tests created yet.'}</p></div>}
         </div>
       </section>
     );
@@ -556,7 +599,7 @@ export default function AdminAddons({
   if (view === 'banners' || view === 'coupons') return (
     <section className="grid lg:grid-cols-2 gap-4 items-start">
       <div className={cardCls + ' space-y-3'}>
-        <h2 className={titleCls}>{view === 'banners' ? 'Banner Scheduler (Live Homepage Carousel)' : 'Coupons & Checkout Offers'}</h2>
+        <h2 className={titleCls}>{view === 'banners' ? 'Banner Scheduler (Homepage Notice Board)' : 'Coupons & Checkout Offers'}</h2>
         {view === 'banners' ? (
           <>
             <input className={inputCls} placeholder="Banner headline" value={form.title || ''} onChange={(e) => f('title', e.target.value)} />
@@ -566,13 +609,22 @@ export default function AdminAddons({
               <input type="datetime-local" className={inputCls} value={form.starts || ''} onChange={(e) => f('starts', e.target.value)} />
               <input type="datetime-local" className={inputCls} value={form.ends || ''} onChange={(e) => f('ends', e.target.value)} />
             </div>
-            <button className={btnCls} disabled={busy || !form.title} onClick={() => insert('banner_schedule', {
-              title: form.title,
-              body: form.body || '',
-              link: form.link || null,
-              starts_at: form.starts ? new Date(form.starts).toISOString() : new Date().toISOString(),
-              ends_at: form.ends ? new Date(form.ends).toISOString() : null,
-            }, 'Banner scheduled and wired to Homepage carousel.')}>Schedule Banner</button>
+            {/pass pro|new year|₹\s?99/i.test(`${form.title || ''} ${form.body || ''}`) && (
+              <p className="text-xs font-bold text-[#B45309] dark:text-[#FBBF24]">Note: Pass Pro offer banners are already shown by the built-in offer board, so this banner will not appear in the notice rotation. Use a different headline for exam updates.</p>
+            )}
+            <button className={btnCls} disabled={busy || !form.title} onClick={() => {
+              const starts = form.starts ? new Date(form.starts) : new Date();
+              const ends = form.ends ? new Date(form.ends) : null;
+              if (ends && ends <= starts) { setMsg('Error: Banner end time must be after the start time.'); return; }
+              if (ends && ends <= new Date()) { setMsg('Error: Banner end time is already past — it would never show.'); return; }
+              insert('banner_schedule', {
+                title: form.title,
+                body: form.body || '',
+                link: form.link || null,
+                starts_at: starts.toISOString(),
+                ends_at: ends ? ends.toISOString() : null,
+              }, 'Banner scheduled for the Homepage notice board (latest 5 active banners rotate).');
+            }}>Schedule Banner</button>
           </>
         ) : (
           <>
@@ -587,13 +639,21 @@ export default function AdminAddons({
               <input type="number" className={inputCls} placeholder="Max uses (optional)" value={form.max_uses || ''} onChange={(e) => f('max_uses', e.target.value)} />
               <input type="date" className={inputCls} value={form.expires || ''} onChange={(e) => f('expires', e.target.value)} />
             </div>
-            <button className={btnCls} disabled={busy || !form.code} onClick={() => insert('coupons', {
-              code: form.code,
-              kind: form.kind || 'free_days',
-              value: Number(form.value || 7),
-              max_uses: form.max_uses ? Number(form.max_uses) : null,
-              expires_at: form.expires ? new Date(form.expires).toISOString() : null,
-            }, 'Coupon created. Discount codes work directly in Pass Pro checkout.')}>Create Coupon</button>
+            <button className={btnCls} disabled={busy || !form.code} onClick={() => {
+              const kind = form.kind || 'free_days';
+              const value = Number(form.value || 0);
+              if (!Number.isFinite(value) || value <= 0) { setMsg('Error: Coupon value must be more than 0.'); return; }
+              if (kind === 'discount' && value > 75) { setMsg('Error: Discount coupon cannot exceed 75%.'); return; }
+              if (form.max_uses && Number(form.max_uses) <= 0) { setMsg('Error: Max uses must be more than 0, or leave it blank for unlimited.'); return; }
+              insert('coupons', {
+                code: form.code.trim().toUpperCase(),
+                kind,
+                value,
+                max_uses: form.max_uses ? Number(form.max_uses) : null,
+                // Expiry date means end of that day in IST, not 05:30 AM.
+                expires_at: form.expires ? new Date(`${form.expires}T23:59:59+05:30`).toISOString() : null,
+              }, 'Coupon created. Discount codes work directly in Pass Pro checkout; free-days/points codes are redeemed from the bell.');
+            }}>Create Coupon</button>
           </>
         )}
       </div>
@@ -601,7 +661,10 @@ export default function AdminAddons({
         {rows.map((r) => (
           <div key={r.id || r.code} className={cardCls}>
             <h3 className={titleCls}>{r.title || r.code}</h3>
-            <p className={subCls}>{r.exam || r.body || `${r.kind} • value ${r.value} • used ${r.used_count}${r.max_uses ? `/${r.max_uses}` : ''}`} • {r.status || (r.active ? 'active' : 'inactive')}</p>
+            <p className={subCls}>{r.exam || r.body || `${r.kind} • value ${r.value} • used ${r.used_count}${r.max_uses ? `/${r.max_uses}` : ''}`} • {r.status || (r.active ? 'active' : 'inactive')}
+              {view === 'banners' && r.starts_at ? ` • ${new Date(r.starts_at).toLocaleString('en-IN')}${r.ends_at ? ` → ${new Date(r.ends_at).toLocaleString('en-IN')}` : ' → no end date'}` : ''}
+              {view === 'coupons' && r.expires_at ? ` • expires ${new Date(r.expires_at).toLocaleDateString('en-IN')}` : ''}
+            </p>
             <div className="flex gap-2 mt-2">
               {view === 'coupons' ? (
                 <button className={ghostCls} onClick={() => act(async () => {
@@ -619,7 +682,7 @@ export default function AdminAddons({
             </div>
           </div>
         ))}
-        {!rows.length && <div className={cardCls}><p className={subCls}>Nothing created yet.</p></div>}
+        {!rows.length && <div className={cardCls}><p className={subCls}>{loadingRows ? 'Loading…' : 'Nothing created yet.'}</p></div>}
       </div>
     </section>
   );
@@ -774,7 +837,17 @@ export default function AdminAddons({
           <p className={labelCls}>{r.ticket_no ? `RP-${r.ticket_no} • ` : ''}{r.category || 'other'} • {r.status} • {r.email || ''}{r.payment_id ? ` • ${r.payment_id}` : ''}{r.amount ? ` • Rs ${r.amount}` : ''}</p>
           <h3 className={titleCls + ' mt-1'}>{r.subject}</h3>
           <p className={subCls + ' whitespace-pre-wrap'}>{r.message}</p>
-          {r.admin_reply && <p className="mt-2 text-sm text-[#1C2733] dark:text-[#F8FAFC]"><b>Reply:</b> {r.admin_reply}</p>}
+          {(threadMsgs[r.id] || []).length > 0 && (
+            <div className="mt-2 space-y-1.5">
+              {(threadMsgs[r.id] || []).map((m) => (
+                <p key={m.id} className={`text-sm rounded-xl px-3 py-2 ${m.sender === 'admin' ? 'bg-[#ECFDF5] dark:bg-[#0F2419] text-[#1C2733] dark:text-[#F8FAFC]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#1C2733] dark:text-[#F8FAFC]'}`}>
+                  <b>{m.sender === 'admin' ? 'Admin' : 'Student'}:</b> {m.message}
+                  <span className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">{new Date(m.created_at).toLocaleString('en-IN')}</span>
+                </p>
+              ))}
+            </div>
+          )}
+          {r.admin_reply && !(threadMsgs[r.id] || []).length && <p className="mt-2 text-sm text-[#1C2733] dark:text-[#F8FAFC]"><b>Reply:</b> {r.admin_reply}</p>}
           <div className="flex flex-wrap gap-1.5 mt-3">
             {SUPPORT_CANNED.map(([label, text]) => (
               <button key={label} type="button" className={ghostCls} onClick={() => f(r.id, text)}>{label}</button>
@@ -782,7 +855,7 @@ export default function AdminAddons({
           </div>
           <textarea className={inputCls + ' mt-3'} rows={2} placeholder="Admin reply" value={form[r.id] || ''} onChange={(e) => f(r.id, e.target.value)} />
           <div className="flex gap-2 mt-2">
-            <button className={btnCls} disabled={!form[r.id]} onClick={async () => {
+            <button className={btnCls} disabled={!form[r.id] || busy} onClick={async () => {
               await update('support_tickets', r.id, { admin_reply: form[r.id], status: 'answered', updated_at: new Date().toISOString() }, 'Reply saved — student notified by email and bell.');
               // Email via Resend; harmless no-op until support-notify is deployed.
               supabase.functions.invoke('support-notify', { body: { ticket_id: r.id, kind: 'reply' } }).catch(() => {});
@@ -823,15 +896,16 @@ export default function AdminAddons({
         <div className="flex flex-wrap gap-2">
           <button className={btnCls} onClick={() => download(`railwayprep-daily-report-${live?.date || 'today'}.json`, live || {})}>Download Daily Report</button>
           <button className={ghostCls} onClick={() => act(async () => {
-            const tables = ['profiles', 'pass_pro_payments', 'cms_content', 'site_settings', 'admin_notifications', 'coupons', 'support_tickets', 'question_bank_admin', 'custom_mock_tests', 'banner_schedule'];
-            const out = {};
+            const tables = ['profiles', 'pass_pro_payments', 'cms_content', 'site_settings', 'admin_notifications', 'coupons', 'support_tickets', 'support_ticket_messages', 'question_bank_admin', 'custom_mock_tests', 'banner_schedule', 'question_overrides', 'leaderboard_exclusions', 'telegram_queue', 'admin_activity_log', 'shift_question_submissions', 'points_ledger', 'wallet_transactions'];
+            const out = { _meta: { exported_at: new Date().toISOString(), note: 'Partial export: max 2,000 rows per table, latest first where ordered by the database. This is not a full database backup — use Supabase backups for restore.', truncated_tables: [] } };
             for (const t of tables) {
               const { data, error } = await supabase.from(t).select('*').limit(2000);
               if (error) throw error;
               out[t] = data;
+              if ((data || []).length >= 2000) out._meta.truncated_tables.push(t);
             }
             download(`railwayprep-backup-${new Date().toISOString().slice(0, 10)}.json`, out);
-          }, 'Backup export downloaded.', true)}>Export Backup JSON</button>
+          }, 'Partial backup export downloaded (max 2,000 rows/table — see _meta note in file).', true)}>Export Partial Backup JSON</button>
           <button className={ghostCls} onClick={load}>Refresh</button>
         </div>
       </div>
@@ -843,7 +917,7 @@ export default function AdminAddons({
             <p className="mt-1 text-[12px] text-[#5B6570] dark:text-[#94A3B8] break-all">{JSON.stringify(r.detail)}</p>
           </div>
         ))}
-        {!rows.length && <div className={cardCls}><p className={subCls}>No admin activity logged yet.</p></div>}
+        {!rows.length && <div className={cardCls}><p className={subCls}>{loadingRows ? 'Loading…' : 'No admin activity logged yet.'}</p></div>}
       </div>
     </section>
   );

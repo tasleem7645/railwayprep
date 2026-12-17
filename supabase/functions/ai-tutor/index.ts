@@ -379,18 +379,62 @@ async function recordDailyUsage(
   memoryUsageFallback.set(userId, { day, fresh: nextFresh, cached: nextCached });
   if (!useDb) return;
   try {
-    await adminClient.from('ai_tutor_daily_usage').upsert(
-      {
+    // fresh_calls is owned by the atomic reserve RPC; writing a stale
+    // read+1 here would undo a parallel request's reservation.
+    const { data: updated } = await adminClient
+      .from('ai_tutor_daily_usage')
+      .update({ cache_hits: nextCached, last_model: modelUsed, updated_at: new Date().toISOString() })
+      .eq('user_id', userId)
+      .eq('usage_date', day)
+      .select('user_id');
+    if (!updated?.length) {
+      await adminClient.from('ai_tutor_daily_usage').insert({
         user_id: userId,
         usage_date: day,
         fresh_calls: nextFresh,
         cache_hits: nextCached,
         last_model: modelUsed,
         updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'user_id,usage_date' }
-    );
+      });
+    }
   } catch {}
+}
+
+// Atomic fresh-quota reserve: increments in DB before the AI call so
+// parallel requests cannot all pass a read-check-write limit. Returns the
+// new count, or null when the limit is reached. Falls back to the read
+// value if the RPC is not deployed yet (pre-migration), preserving old
+// behaviour instead of breaking AI.
+async function reserveFreshCall(
+  adminClient: SupabaseClient,
+  userId: string,
+  day: string,
+  limit: number,
+  usage: { fresh: number; useDb: boolean }
+): Promise<number | null> {
+  const fallback = () => (usage.fresh < limit ? usage.fresh + 1 : null);
+  let reserved: number | null;
+  if (!usage.useDb) {
+    reserved = fallback();
+  } else {
+    try {
+      const { data, error } = await adminClient.rpc('increment_ai_fresh_usage', {
+        p_user_id: userId,
+        p_day: day,
+        p_limit: limit,
+      });
+      if (error) reserved = fallback();
+      else {
+        const n = Number(data);
+        reserved = n > 0 ? n : null;
+      }
+    } catch {
+      reserved = fallback();
+    }
+  }
+  // Later code reports/records usage.fresh + 1; align it with the reserve.
+  if (reserved !== null) usage.fresh = reserved - 1;
+  return reserved;
 }
 
 async function getLiveNoticesBrief(): Promise<string> {
@@ -1340,7 +1384,8 @@ Deno.serve(async (req) => {
         });
       }
 
-      if (usage.fresh >= limits.freshLimit) {
+      const reservedFresh = await reserveFreshCall(adminClient, userId, today, limits.freshLimit, usage);
+      if (reservedFresh === null) {
         return jsonRes(
           {
             ok: false,
@@ -1461,7 +1506,8 @@ Deno.serve(async (req) => {
         } catch {}
       }
 
-      if (usage.fresh >= limits.freshLimit) {
+      const reservedFresh = await reserveFreshCall(adminClient, userId, today, limits.freshLimit, usage);
+      if (reservedFresh === null) {
         return jsonRes(
           {
             ok: false,
@@ -1585,7 +1631,8 @@ Deno.serve(async (req) => {
         });
       }
 
-      if (usage.fresh >= limits.freshLimit) {
+      const reservedFresh = await reserveFreshCall(adminClient, userId, today, limits.freshLimit, usage);
+      if (reservedFresh === null) {
         return jsonRes(
           {
             ok: false,
@@ -1704,7 +1751,8 @@ Deno.serve(async (req) => {
         });
       }
 
-      if (usage.fresh < limits.freshLimit) {
+      const reservedImg = await reserveFreshCall(adminClient, userId, today, limits.freshLimit, usage);
+      if (reservedImg !== null) {
         const builtForImg = buildModePrompts(mode, body, langLabel);
         const vImgRes = await invokeGeminiVision({
           imageUrl: questionImage,
@@ -1811,8 +1859,9 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Cache miss -> enforce fresh quota
-    if (usage.fresh >= limits.freshLimit) {
+    // Cache miss -> enforce fresh quota (atomic reserve)
+    const reservedMain = await reserveFreshCall(adminClient, userId, today, limits.freshLimit, usage);
+    if (reservedMain === null) {
       return jsonRes(
         {
           ok: false,

@@ -48,6 +48,8 @@ export default function AdminOverridesView({
     setForm((prev) => ({
       ...prev,
       question_uid: prefill.question_uid || prefill.source_ref || '',
+      test_id: prefill.test_id || '',
+      question_no: prefill.question_no ?? '',
       question_en: prefill.question_en || prefill.question || '',
       explanation_en: prefill.explanation_en || prefill.explanation || '',
     }));
@@ -64,6 +66,21 @@ export default function AdminOverridesView({
     try {
       const optsEn = form.optionsEnText.split('\n').map((s) => s.trim()).filter(Boolean);
       const optsHi = form.optionsHiText.split('\n').map((s) => s.trim()).filter(Boolean);
+      // Validate instead of silently dropping a 1-option edit or saving a
+      // correct_index that points outside the new options.
+      if (optsEn.length === 1 || optsHi.length === 1) {
+        throw new Error('Options need at least 2 lines in each language, or leave options blank to keep the originals.');
+      }
+      if (optsEn.length >= 2 && optsHi.length >= 2 && optsEn.length !== optsHi.length) {
+        throw new Error(`English has ${optsEn.length} options but Hindi has ${optsHi.length}. Keep the same count and A-D order in both languages.`);
+      }
+      if (form.correct_index !== '') {
+        const ci = Number(form.correct_index);
+        const optCount = optsEn.length >= 2 ? optsEn.length : 4;
+        if (!Number.isInteger(ci) || ci < 0 || ci >= optCount) {
+          throw new Error(`Correct option index must be between 0 and ${optCount - 1} (0 = A).`);
+        }
+      }
       const payload = {
         question_uid: uid,
         test_id: form.test_id.trim() || (uid.includes('::') ? uid.split('::')[0] : null),
