@@ -70,7 +70,7 @@ test('LiveTestsView & LeaderboardView remove ServiceHub click-walls and follow P
   }
 
   assert.ok(liveSrc.includes('rp-keep-dark'), 'LiveTestsView missing .rp-keep-dark hero strip');
-  assert.ok(liveSrc.includes('3,680+ CBT Mock'), 'LiveTestsView missing 3,680+ Mock promotion');
+  assert.ok(liveSrc.includes('4,090+ CBT Mock'), 'LiveTestsView missing 4,090+ Mock promotion');
   assert.ok(liveSrc.includes('cutoff-predictor'), 'LiveTestsView missing Digialm Answer Key Checker promotion');
   assert.ok(lbSrc.includes('exportLeaderboardPdf'), 'LeaderboardView missing Export PDF support');
   assert.ok(lbSrc.includes('LEADERBOARD_PERIOD_OPTIONS'), 'LeaderboardView must use shared flexible periods');

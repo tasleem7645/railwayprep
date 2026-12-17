@@ -1,9 +1,10 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 3,684-test catalog (3,117 RRB + 567 SSC GD) loads lazily on first interaction, idle, or non-home navigation.
+// Full 4,093-test catalog (3,117 RRB + 567 SSC GD + 409 SSC MTS) loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 3684,
+  total: 4093,
   'ssc-gd-2026': 567,
+  'ssc-mts-2025': 409,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -26,11 +27,11 @@ export const HOME_CATALOG_COUNTS = {
   'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (3,684 tests = 3,117 RRB + 567 SSC GD, verified 2026-12-17):
+// Real per-exam counts from the full catalog (4,093 tests = 3,117 RRB + 567 SSC GD + 409 SSC MTS, verified 2026-12-17):
 // NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27;
 // so NTPC Grad 459, NTPC UG 620); ALP 459; Group D 775 (2025 52 + 2024 723);
 // Technician 164 (Grade III 115 + Grade I 49); JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129);
-// RPF 366 (SI 113 + Constable 253); SSC GD 567.
+// RPF 366 (SI 113 + Constable 253); SSC GD 567; SSC MTS 409.
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
@@ -40,6 +41,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   je: 274,
   rpf: 366,
   'ssc-gd': 567,
+  'ssc-mts': 409,
 };
 
 import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';
@@ -192,8 +194,9 @@ export function loadFullRailwayTests() {
       import('./tech3TestsData'),
       import('./tech1TestsData'),
       import('./sscGd2026TestsData'),
+      import('./sscMts2025TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd, sscMts]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -207,6 +210,7 @@ export function loadFullRailwayTests() {
         ...(tech3.TECH3_TESTS || []),
         ...(tech1.TECH1_TESTS || []),
         ...(sscGd.SSC_GD_2026_TESTS || []),
+        ...(sscMts.SSC_MTS_2025_TESTS || []),
       ]))
       .catch((err) => {
         catalogPromise = null;

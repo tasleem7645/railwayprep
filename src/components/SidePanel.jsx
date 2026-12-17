@@ -349,12 +349,23 @@ export default function SidePanel({
             badge="⚡ TRENDING"
             onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })}
           />
+          {/* SSC is its own section, separate from Railway exams */}
+          <p className="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+            SSC Exams
+          </p>
           <NavItem
             icon={ShieldCheck}
             label="SSC GD Mock Tests"
             tab="ssc-gd"
             badge="✨ NEW"
             onClick={() => go({ tab: 'ssc-gd', search: '' })}
+          />
+          <NavItem
+            icon={ShieldCheck}
+            label="SSC MTS Mock Tests"
+            tab="ssc-mts"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-mts', search: '' })}
           />
           <NavItem
             icon={Radio}
