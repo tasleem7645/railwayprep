@@ -56,3 +56,7 @@
 
 # Guessed short URL for the Answer Key Checker -> canonical tools route
 /answer-key-checker /tools/rrb-answer-key-calculator 301
+
+# Help & Support hub is an app-only SPA route (no static SEO page);
+# serve the SPA shell so direct /support links work.
+/support /index.html 200
