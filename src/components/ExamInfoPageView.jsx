@@ -17,6 +17,13 @@ import {
   getExamInfoPage,
 } from '../data/examInfoData';
 import { NTPC_POSTS } from '../data/ntpcPostData';
+import {
+  ALP_CBAT_DV_CHECKLIST,
+  ALP_CBAT_FAQS,
+  ALP_CBAT_LAST_UPDATED,
+  ALP_CBAT_SCORECARD,
+  ALP_CBAT_ZONES,
+} from '../data/alpCbatResultData';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 
@@ -111,6 +118,179 @@ const KIND_GUIDANCE = {
   },
 };
 
+// ALP CEN 01/2025 CBAT result + scorecard update block, shown only on
+// /rrb-alp-result. CBAT has no answer key — the scorecard shows marks
+// only — so this is an information + official-link section, not a checker.
+function AlpCbatResultSection({ nav, user, onOpenAuth }) {
+  const outZones = ALP_CBAT_ZONES.filter((z) => z.status === 'out');
+  return (
+    <>
+      <section className={`mt-5 ${SEO_CARD} p-5 sm:p-6 border-l-4 border-l-[#EA580C]`} aria-label="ALP CBAT result quick answer">
+        <SectionHeading
+          icon={BadgeCheck}
+          eyebrow="Quick answer · CEN 01/2025"
+          title="ALP CBAT result out — scorecard live today, 2:00 PM"
+          sub={`The CBAT result and Document Verification shortlist started coming zone-wise on ${ALP_CBAT_SCORECARD.resultDate}. ${outZones.length} of 20 RRB regions have published their lists so far. Your individual scorecard is live from ${ALP_CBAT_SCORECARD.scorecardFrom}, for ${ALP_CBAT_SCORECARD.scorecardDays} days.`}
+        />
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14.5px]">
+          <div className={`${SEO_MUTED} p-3.5`}>
+            <strong className="block text-[#111827] dark:text-[#F8FAFC]">Scorecard login</strong>
+            <span className="text-[#475569] dark:text-[#CBD5E1]">{ALP_CBAT_SCORECARD.loginNeeds} on the official Digialm link.</span>
+          </div>
+          <div className={`${SEO_MUTED} p-3.5`}>
+            <strong className="block text-[#111827] dark:text-[#F8FAFC]">Scorecard shows</strong>
+            <span className="text-[#475569] dark:text-[#CBD5E1]">{ALP_CBAT_SCORECARD.shows.join(' · ')}. No answer key — marks only.</span>
+          </div>
+          <div className={`${SEO_MUTED} p-3.5`}>
+            <strong className="block text-[#111827] dark:text-[#F8FAFC]">Final merit formula</strong>
+            <span className="text-[#475569] dark:text-[#CBD5E1]">{ALP_CBAT_SCORECARD.formula}. Minimum T-score {ALP_CBAT_SCORECARD.minTScore} in each battery to qualify.</span>
+          </div>
+          <div className={`${SEO_MUTED} p-3.5`}>
+            <strong className="block text-[#111827] dark:text-[#F8FAFC]">Next stage</strong>
+            <span className="text-[#475569] dark:text-[#CBD5E1]">Document Verification, then Medical Examination (A-1 standard). DV date and venue come in your e-call letter.</span>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a
+            href={ALP_CBAT_SCORECARD.loginUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[48px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[15px] px-6 py-3 rounded-xl"
+          >
+            <IdCard className="w-5 h-5" aria-hidden="true" /> Open official CBAT scorecard login
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#alp-cbat-zone-result"
+            className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl"
+          >
+            <ListChecks className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Check zone-wise result
+          </a>
+        </div>
+        <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+          Download your scorecard before the {ALP_CBAT_SCORECARD.scorecardDays}-day link closes. RailwayPrep never asks for your registration number or date of birth — login happens only on the official Digialm page.
+        </p>
+      </section>
+
+      <section className="mt-5" aria-label="Start your preparation">
+        <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#F8FAFC]">Start your preparation now — free</h2>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <LinkTile href="/mock-tests?exam=alp" onClick={nav('mock-tests')} icon={Play} tone="orange" title="Free ALP mock tests" sub="CBT-1 & CBT-2 bilingual shift papers" />
+          <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="green" title="Today's Daily Quiz" sub="10 bilingual questions, free" />
+          <LinkTile href="/tools/rrb-alp-answer-key-calculator" onClick={nav('tools/rrb-alp-answer-key-calculator')} icon={ClipboardCheck} tone="blue" title="Answer Key Checker" sub="For CBT stages — score, rank & cutoff" />
+          <LinkTile href="/notes" onClick={nav('notes')} icon={BookOpen} tone="navy" title="Smart Notes" sub="Maths, Reasoning & Science chapters" />
+        </div>
+        {!user && onOpenAuth && (
+          <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5 flex flex-wrap items-center gap-3 justify-between`}>
+            <p className="text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-xl">
+              <strong className="text-[#111827] dark:text-[#F8FAFC]">Free signup benefits:</strong> save your mock-test rank, track weak topics, resume tests and notes where you left off, and get result updates for your exam.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenAuth('signup')}
+              className="inline-flex items-center gap-2 min-h-[44px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[14px] px-5 py-2.5 rounded-xl"
+            >
+              Sign up free <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section id="alp-cbat-zone-result" className="mt-8 scroll-mt-24">
+        <SectionHeading
+          icon={Landmark}
+          eyebrow="Zone-wise status"
+          title="ALP CBAT result — zone-wise DV shortlist"
+          sub={`Result out for ${outZones.length} regions. For zones marked Awaited, the list has not been published yet — check your official RRB website. Category-wise cutoff marks are in each zone's official result PDF.`}
+        />
+        <div className={`mt-4 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden sm:hidden`}>
+          {ALP_CBAT_ZONES.map((z) => (
+            <div key={z.name} className="px-4 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-semibold text-[15px] text-[#111827] dark:text-[#F8FAFC]">{z.name}</span>
+                {z.status === 'out' ? (
+                  <Chip tone="green" icon={BadgeCheck}>Result out</Chip>
+                ) : (
+                  <Chip tone="amber">Awaited</Chip>
+                )}
+              </div>
+              <div className="mt-1.5 flex items-center justify-between gap-3 text-[13.5px]">
+                <span className="text-[#475569] dark:text-[#94A3B8] flex-1 min-w-0">
+                  {z.shortlisted ? `${z.shortlisted.toLocaleString('en-IN')} shortlisted for DV` : 'List not published yet'}
+                </span>
+                <a href={z.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#C24E0A] dark:text-[#FB923C] shrink-0">
+                  {z.linkLabel} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className={`mt-4 ${SEO_TABLE_WRAP} hidden sm:block`}>
+          <table className="w-full text-[14.5px]">
+            <thead>
+              <tr className="border-b border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1A202C] text-left">
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">RRB region</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Status</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC] text-right">Shortlisted</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Official link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ALP_CBAT_ZONES.map((z) => (
+                <tr key={z.name} className="border-b border-[#E5E7EB] dark:border-[#252B3B] last:border-0 hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C]">
+                  <td className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">{z.name}</td>
+                  <td className="px-4 py-3">
+                    {z.status === 'out' ? (
+                      <Chip tone="green" icon={BadgeCheck}>Result out</Chip>
+                    ) : (
+                      <Chip tone="amber">Awaited</Chip>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums font-semibold text-[#111827] dark:text-[#F8FAFC]">
+                    {z.shortlisted ? z.shortlisted.toLocaleString('en-IN') : '—'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <a href={z.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#C24E0A] dark:text-[#FB923C] hover:underline">
+                      {z.linkLabel} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers in the result PDF are in ascending order, not merit order. Last checked: {ALP_CBAT_LAST_UPDATED}.
+        </p>
+      </section>
+
+      <section className={`mt-8 ${SEO_CARD} p-5 sm:p-6`}>
+        <SectionHeading icon={Stethoscope} eyebrow="Next stage" title="Document Verification & Medical checklist" />
+        <div className="mt-4">
+          <StepList steps={ALP_CBAT_DV_CHECKLIST.map((item) => ({ desc: item }))} />
+        </div>
+        <p className="mt-4 text-[15px]">
+          <a href="/tools/rrb-document-verification-checker" onClick={nav('tools/rrb-document-verification-checker')} className="inline-flex items-center gap-1.5 font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">
+            Open the free DV & certificate checker <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <SectionHeading icon={FileText} eyebrow="FAQs" title="ALP CBAT result & scorecard — common questions" />
+        <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
+          {ALP_CBAT_FAQS.map((faq) => (
+            <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+              <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+              <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
 function formatDateKey(key) {
   return key
     .replace(/([A-Z])/g, ' $1')
@@ -196,7 +376,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
               </span>
             ))}
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[#7DD3FC] text-[11px] font-bold">
-              <CalendarDays className="w-3 h-3" aria-hidden="true" /> Last updated: {EXAM_INFO_LAST_UPDATED}
+              <CalendarDays className="w-3 h-3" aria-hidden="true" /> Last updated: {exam.key === 'alp' && kind === 'result' ? ALP_CBAT_LAST_UPDATED : EXAM_INFO_LAST_UPDATED}
             </span>
           </div>
 
@@ -204,7 +384,9 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             {exam.name} {heading}
           </h1>
           <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-slate-300 leading-relaxed max-w-3xl">
-            {guidance.intro(exam)}
+            {exam.key === 'alp' && kind === 'result'
+              ? 'RRB ALP CEN 01/2025 CBAT result and DV shortlist are out zone-wise from 16 December 2026. Your individual CBAT scorecard is live from 17 December 2026, 2:00 PM IST for 15 days — official login link, zone-wise result status and DV checklist below.'
+              : guidance.intro(exam)}
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2.5">
@@ -225,6 +407,10 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             </a>
           </div>
         </header>
+
+        {exam.key === 'alp' && kind === 'result' && (
+          <AlpCbatResultSection nav={nav} user={user} onOpenAuth={onOpenAuth} />
+        )}
 
         <InlineMiniPyqQuiz
           examKey={exam.key}
