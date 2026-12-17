@@ -155,6 +155,7 @@ const TEST_TRACKS = [
   { id: 'tech3', examId: 'technician', label: 'Technician Grade III', sub: 'Single CBT', search: '?exam=tech3' },
   { id: 'tech1', examId: 'technician', label: 'Technician Grade I (Signal)', sub: 'CEN 02/2024 · Held Dec 2024', search: '?exam=tech3&cbt=gr1-cbt&year=2024' },
   { id: 'ssc-gd', label: 'SSC GD Constable', sub: '2026 · 60 shifts · 567 tests', search: '?exam=ssc-gd' },
+  { id: 'ssc-mts', label: 'SSC MTS & Havaldar', sub: '2025 · 16 shifts · 200 tests', search: '?exam=ssc-mts' },
 ];
 
 function testTrackItems(track) {
@@ -209,6 +210,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('PYQ Practice', `${pyqCountLabel || ''} previous-year questions`, { tab: 'pyq-explorer', search: '' }),
           item('Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
+          item('SSC MTS Mock Tests', '16 shifts (2025) · 200 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
         ]),
         ...TEST_TRACKS.map((t) => rail(
           t.id, t.label, t.sub,

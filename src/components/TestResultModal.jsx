@@ -41,6 +41,7 @@ import { supabase } from '../lib/supabaseClient';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { computeWeakTopics } from '../utils/weakTopicInsight';
 import { computeAdvancedResultAnalysis } from '../utils/advancedResultAnalysis';
+import { computeTestScore, mtsQualifyingPct } from '../utils/testScoring';
 import {
   computeTestSpeedReport,
   classifyQuestionSpeed,
@@ -275,11 +276,12 @@ export default function TestResultModal({
     }
   });
 
-  const posMarks = test.positiveMarks || 1;
+  const posMarks = test.positiveMarks ?? 1;
   const negMarks = test.negativeMarks ?? 0.33;
-  const rawScore = correctCount * posMarks - wrongCount * negMarks;
-  const finalScore = Math.max(0, parseFloat(rawScore.toFixed(2)));
-  const negativeDeducted = parseFloat((wrongCount * negMarks).toFixed(2));
+  const scored = computeTestScore(test, answers);
+  const finalScore = scored.score;
+  const displayMaxMarks = scored.maxMarks;
+  const negativeDeducted = scored.negativeDeducted;
   const accuracy =
     correctCount + wrongCount > 0
       ? Math.round((correctCount / (correctCount + wrongCount)) * 100)
@@ -307,7 +309,7 @@ export default function TestResultModal({
       const z = localStorage.getItem('railwayprep_user_rrb_zone');
       savedZone = z && z !== 'ALL' ? z : '';
     } catch {}
-    const bench = getCutoffBenchmark(test, savedZone || 'ALL');
+    const bench = getCutoffBenchmark({ ...test, maxMarks: displayMaxMarks }, savedZone || 'ALL');
     const needsZone = bench.mode !== 'qualifying' && !savedZone;
     const catTarget = bench.cutoffs[savedCat] ?? bench.cutoffs.UR;
     const evalRes = evaluateCutoffStatus(finalScore, catTarget, bench.maxMarks);
@@ -913,7 +915,7 @@ export default function TestResultModal({
             {activeTab !== 'overview' && (
               <div className="hidden xl:flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-[#242936] border border-[#323949] text-xs font-bold tabular-nums mr-1">
                 <span>
-                  Score <strong className="text-[#4ADE80]">{finalScore}/{test.maxMarks}</strong>
+                  Score <strong className="text-[#4ADE80]">{finalScore}/{displayMaxMarks}</strong>
                 </span>
                 {liveRank && (
                   <>
@@ -1123,14 +1125,14 @@ export default function TestResultModal({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
-                        Total Score
+                        {scored.sessionI && scored.sessionII ? 'Session-II Merit Score' : 'Total Score'}
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
                         <span className="font-display text-4xl sm:text-[42px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums leading-none">
                           {finalScore}
                         </span>
                         <span className="text-base font-bold text-[#68707A] dark:text-[#94A3B8] tabular-nums">
-                          /{test.maxMarks}
+                          /{displayMaxMarks}
                         </span>
                       </div>
                     </div>
@@ -1156,7 +1158,7 @@ export default function TestResultModal({
                       <span className="text-[#16A34A] dark:text-[#4ADE80]">
                         {savedCutoffContext.savedCat} Target: {savedCutoffContext.catTarget}
                       </span>
-                      <span className="text-[#5B6570] dark:text-[#94A3B8]">{test.maxMarks}</span>
+                      <span className="text-[#5B6570] dark:text-[#94A3B8]">{displayMaxMarks}</span>
                     </div>
                     <div className="relative h-3 rounded-full bg-[#EEF2F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] overflow-visible">
                       <div
@@ -1357,8 +1359,8 @@ export default function TestResultModal({
                     <div className="space-y-0.5">
                       <div className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                         {wrongCount > 0
-                          ? `Save ${wrongCount} Mistakes & Score (${finalScore}/${test.maxMarks}) + Unlock Shifts 2–3 FREE`
-                          : `Save Your Score (${finalScore}/${test.maxMarks}) & Track All-India Rank FREE`}
+                          ? `Save ${wrongCount} Mistakes & Score (${finalScore}/${displayMaxMarks}) + Unlock Shifts 2–3 FREE`
+                          : `Save Your Score (${finalScore}/${displayMaxMarks}) & Track All-India Rank FREE`}
                       </div>
                       <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">
                         Sign in free with Google in 1 tap so your Mistake Notebook, study streak &amp; shift rank stay synced across devices.
@@ -1370,8 +1372,8 @@ export default function TestResultModal({
                     onClick={() =>
                       onOpenAuth(
                         wrongCount > 0
-                          ? `Save your ${wrongCount} mistakes & score (${finalScore}/${test.maxMarks}) + unlock Shifts 2 and 3 FREE!`
-                          : `Save your score (${finalScore}/${test.maxMarks}) & unlock Shifts 2 and 3 FREE!`
+                          ? `Save your ${wrongCount} mistakes & score (${finalScore}/${displayMaxMarks}) + unlock Shifts 2 and 3 FREE!`
+                          : `Save your score (${finalScore}/${displayMaxMarks}) & unlock Shifts 2 and 3 FREE!`
                       )
                     }
                     className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 rp-keep-white"
@@ -1441,10 +1443,41 @@ export default function TestResultModal({
                 </section>
               )}
 
+              {scored.sessionI && scored.sessionII && (
+                <section className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs" aria-label="SSC MTS session scores">
+                  <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">SSC MTS Session Scores</h2>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[scored.sessionI, scored.sessionII].map((sess) => {
+                      const pct = mtsQualifyingPct(savedCutoffContext.savedCat);
+                      const need = Math.ceil((sess.maxMarks * pct) / 100);
+                      const qualified = sess.score >= need;
+                      return (
+                        <div key={sess.key} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">{sess.label}</div>
+                          <div className="mt-1 text-2xl font-extrabold tabular-nums text-[#102A43] dark:text-[#F8FAFC]">{sess.score}<span className="text-sm text-[#68707A]">/{sess.maxMarks}</span></div>
+                          <div className="mt-1 text-xs text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
+                            Correct {sess.correct} · Wrong {sess.wrong} · Skipped {sess.unattempted}
+                            {sess.key === 'I' ? ' · No negative marking' : ` · Negative deducted ${sess.negativeDeducted}`}
+                          </div>
+                          <div className={`mt-2 inline-flex px-2.5 py-1 rounded-full text-[11px] font-extrabold ${qualified ? 'bg-[#DCFCE7] text-[#15803D] dark:bg-[#16A34A]/20 dark:text-[#4ADE80]' : 'bg-[#FEE2E2] text-[#B91C1C] dark:bg-[#DC2626]/20 dark:text-[#F87171]'}`}>
+                            {qualified ? `Qualifying ${pct}% cleared (${savedCutoffContext.savedCat} needs ${need})` : `Below qualifying ${pct}% (${savedCutoffContext.savedCat} needs ${need})`}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[#5B6570] dark:text-[#94A3B8]">
+                    Merit is decided on Session-II only. Session-I is qualifying, and the minimum qualifying percentage applies to both sessions. The final cutoff is state-wise — check it with the{' '}
+                    <a href="/tools/ssc-mts-answer-key-calculator" className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">SSC MTS Answer Key Checker</a>.
+                    {' '}Combined total: {scored.totalScore}/{scored.totalMaxMarks}.
+                  </p>
+                </section>
+              )}
+
               {/* ROW 2 (OPTION 2 DUAL SPLIT): Category Expected Cutoff | Section Mastery & Toggleable Table */}
               <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                 <div className="lg:col-span-6">
-                  <ExpectedCutoffCard test={test} finalScore={finalScore} />
+                  <ExpectedCutoffCard test={{ ...test, maxMarks: displayMaxMarks }} finalScore={finalScore} />
                 </div>
 
                 {/* Section Mastery Bento Card + Option 5 Table Switch */}
@@ -1854,7 +1887,7 @@ export default function TestResultModal({
                       Challenge Friends (1v1 CBT)
                     </h2>
                     <span className="text-xs font-bold text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
-                      {finalScore}/{test.maxMarks} · {accuracy}%
+                      {finalScore}/{displayMaxMarks} · {accuracy}%
                     </span>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -2494,7 +2527,7 @@ export default function TestResultModal({
           rrbZone={certEligibility?.rrb_zone || profile?.rrb_zone || ''}
           rank={certEligibility?.rank || liveRank || 1}
           totalParticipants={certEligibility?.total_participants || totalParticipants || 1}
-          scoreDisplay={`${finalScore}/${test.maxMarks}`}
+          scoreDisplay={`${finalScore}/${displayMaxMarks}`}
           accuracy={accuracy}
           percentile={certEligibility?.percentile || displayPercentile}
           certCode={certEligibility?.cert_code || ''}

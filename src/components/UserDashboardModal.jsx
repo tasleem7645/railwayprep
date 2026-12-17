@@ -1141,7 +1141,7 @@ export default function UserDashboardModal({
                         <div className="mt-1.5 text-xs text-[#5B6570] dark:text-[#94A3B8]">
                           {latestAttempt
                             ? `Last attempted ${new Date(latestAttempt.created_at).toLocaleDateString('en-IN')}`
-                            : '3,680+ mock tests are ready when you are.'}
+                            : '3,880+ mock tests are ready when you are.'}
                         </div>
                       </div>
                       <button
@@ -1814,7 +1814,7 @@ export default function UserDashboardModal({
                         </span>
                       )}
                     </div>
-                    <div className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-1">3,680+ Mock Tests · 21,483+ PYQs · Ad-Free PDF Notes</div>
+                    <div className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-1">3,880+ Mock Tests · 21,483+ PYQs · Ad-Free PDF Notes</div>
                     {hasPassPro && profile && (
                       <div className="mt-3 max-w-md">
                         <PassDaysRemaining profile={profile} onRenew={() => { onClose(); onOpenPassPro(); }} />
@@ -1970,7 +1970,7 @@ export default function UserDashboardModal({
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`Practise 3,680+ free Railway ALP, NTPC and Group D mock tests in a real TCS iON CBT-style interface. Join using my invite link:\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`Practise 3,880+ free Railway ALP, NTPC and Group D mock tests in a real TCS iON CBT-style interface. Join using my invite link:\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
@@ -1980,7 +1980,7 @@ export default function UserDashboardModal({
                         <span>Share on WhatsApp</span>
                       </a>
                       <a
-                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 3,680+ CBT Mock Tests Free Practice 👇')}`}
+                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 3,880+ CBT Mock Tests Free Practice 👇')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
