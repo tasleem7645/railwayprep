@@ -90,6 +90,59 @@ function getSupabase() {
   return supabasePromise;
 }
 
+// Signup -> payment is a page journey (/signup|/login -> /pass-pro), never a
+// modal. When checkout sends a guest to auth we remember the intent (also in
+// sessionStorage, so a Google redirect round-trip returns to /pass-pro).
+const PASS_PRO_INTENT_KEY = 'rp_passpro_intent_v1';
+const PASS_PRO_INTENT_TTL_MS = 30 * 60 * 1000;
+
+function savePassProIntent(intent) {
+  try {
+    sessionStorage.setItem(PASS_PRO_INTENT_KEY, JSON.stringify({ ...intent, at: Date.now() }));
+  } catch {}
+}
+function readPassProIntent() {
+  try {
+    const raw = sessionStorage.getItem(PASS_PRO_INTENT_KEY);
+    if (!raw) return null;
+    const intent = JSON.parse(raw);
+    if (!intent || Date.now() - Number(intent.at || 0) > PASS_PRO_INTENT_TTL_MS) {
+      sessionStorage.removeItem(PASS_PRO_INTENT_KEY);
+      return null;
+    }
+    return {
+      tab: intent.tab === 'referral' ? 'referral' : 'paid',
+      planKey: intent.planKey || 'pass_pro_annual',
+    };
+  } catch {
+    return null;
+  }
+}
+function clearPassProIntent() {
+  try {
+    sessionStorage.removeItem(PASS_PRO_INTENT_KEY);
+  } catch {}
+}
+
+// Preload funnel chunks on intent (hover / touch / focus / route entry) so
+// the first click never waits on a lazy-chunk download.
+const preloadedFunnelChunks = new Set();
+function preloadFunnelChunk(key, loader) {
+  if (preloadedFunnelChunks.has(key)) return;
+  preloadedFunnelChunks.add(key);
+  try {
+    loader().catch(() => preloadedFunnelChunks.delete(key));
+  } catch {
+    preloadedFunnelChunks.delete(key);
+  }
+}
+const preloadAuthChunk = () =>
+  preloadFunnelChunk('auth', () => import('./components/AuthModal'));
+const preloadPassProChunk = () =>
+  preloadFunnelChunk('pass-pro', () => import('./components/PassProPageView'));
+const preloadPricingChunk = () =>
+  preloadFunnelChunk('pricing', () => import('./components/PricingPageView'));
+
 function isPasswordRecoveryArrival() {
   if (typeof window === 'undefined') return false;
   try {
@@ -127,7 +180,7 @@ const ReferralWelcomeBanner = lazyWithRetry(() => import('./components/ReferralW
 const AdBanner = lazyWithRetry(() => import('./components/AdBanner'), lazy);
 const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestModal'), lazy);
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
-const PassProModal = lazyWithRetry(() => import('./components/PassProModal'), lazy);
+const PassProPageView = lazyWithRetry(() => import('./components/PassProPageView'), lazy);
 const SuperCoachingView = lazyWithRetry(() => import('./components/SuperCoachingView'), lazy);
 const DailyQuizView = lazyWithRetry(() => import('./components/DailyQuizView'), lazy);
 const SyllabusView = lazyWithRetry(() => import('./components/SyllabusView'), lazy);
@@ -197,6 +250,7 @@ function resolveAppRoute(pathname = '/', hash = '') {
   if (cleanPath === 'embed/daily-quiz' || cleanHash === 'embed/daily-quiz') {
     return 'embed/daily-quiz';
   }
+  if (cleanPath === 'pass-pro' || cleanHash === 'pass-pro') return 'pass-pro';
   const isKnown = (k) =>
     Boolean(k) && (VALID_ROUTE_KEYS.includes(k) || APP_ONLY_ROUTES[k] || ROUTE_ALIASES[k]);
   if (isKnown(cleanPath)) return resolveRouteFromLocation(pathname, hash);
@@ -207,13 +261,16 @@ function resolveAppRoute(pathname = '/', hash = '') {
 
 function applySpecialRouteSeo(routeKey) {
   if (typeof document === 'undefined') return;
-  if (routeKey === 'not-found') {
+  if (routeKey === 'pass-pro') {
+    document.title = 'Pass Pro Checkout | RailwayPrep PRO';
+  } else if (routeKey === 'not-found') {
     document.title = 'Page Not Found | RailwayPrep PRO';
   } else if (routeKey === 'embed/daily-quiz') {
     document.title = 'Railway Daily Quiz Widget | RailwayPrep PRO';
   } else {
     return;
   }
+  // pass-pro is a checkout step, not a landing page: keep it out of the index.
   let robots = document.head.querySelector('meta[name="robots"]');
   if (!robots) {
     robots = document.createElement('meta');
@@ -659,6 +716,11 @@ export default function App() {
       _setActiveTab(resolved);
       applyDocumentSeo(resolved);
       applySpecialRouteSeo(resolved);
+      if (resolved === 'pass-pro') {
+        const sp = new URLSearchParams(window.location.search);
+        setPassProInitialTab(sp.get('tab') === 'referral' ? 'referral' : 'paid');
+        setPassProInitialPlanKey(sp.get('plan') || 'pass_pro_annual');
+      }
       const nextChallenge = parseChallengeParam(window.location.search);
       if (nextChallenge) setChallengeParam(nextChallenge);
       if (resolved === 'mock-tests') {
@@ -899,13 +961,32 @@ export default function App() {
   }, []);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
-  const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [passProInitialTab, setPassProInitialTab] = useState(null);
   const [passProInitialPlanKey, setPassProInitialPlanKey] = useState('pass_pro_annual');
+  const passProReturnTabRef = useRef(null);
+  // Derived "funnel page is open" flags: every existing suppression rule
+  // (promo bars, app popup, Saarthi, update banner, One-Tap) keeps working
+  // unchanged now that these are pages instead of modals.
+  const isPassProOpen = activeTab === 'pass-pro';
   const openPassProModal = (tab = null, planKey = 'pass_pro_annual') => {
-    setPassProInitialTab(tab === 'paid' || tab === 'referral' ? tab : null);
-    setPassProInitialPlanKey(planKey || 'pass_pro_annual');
-    setIsPassProOpen(true);
+    const nextTab = tab === 'referral' ? 'referral' : 'paid';
+    const nextPlan = planKey || 'pass_pro_annual';
+    if (!['pass-pro', 'login', 'signup'].includes(activeTab)) passProReturnTabRef.current = activeTab;
+    setPassProInitialTab(nextTab);
+    setPassProInitialPlanKey(nextPlan);
+    preloadPassProChunk();
+    preloadAuthChunk();
+    const sp = new URLSearchParams();
+    if (nextTab === 'referral') sp.set('tab', 'referral');
+    if (nextPlan !== 'pass_pro_annual') sp.set('plan', nextPlan);
+    setActiveTab('pass-pro', sp.toString() ? `?${sp.toString()}` : '');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
+  };
+  const closePassProPage = () => {
+    const backTab = passProReturnTabRef.current;
+    passProReturnTabRef.current = null;
+    setActiveTab(backTab && backTab !== 'pass-pro' ? backTab : 'pricing', '');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
   };
   const [focusTimerOpen, setFocusTimerOpen] = useState(false);
   const [publicStats, setPublicStats] = useState(null);
@@ -917,7 +998,7 @@ export default function App() {
   // Capture recovery arrival synchronously, before Supabase consumes and
   // cleans the URL hash — otherwise the reset screen never opens and the
   // student lands logged-in on the homepage.
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(() => isPasswordRecoveryArrival());
+  const isAuthModalOpen = activeTab === 'login' || activeTab === 'signup';
   const [authModalMessage, setAuthModalMessage] = useState(() =>
     isPasswordRecoveryArrival() ? 'Set a new password.' : ''
   );
@@ -1016,11 +1097,103 @@ export default function App() {
   const [siteOverrides, setSiteOverrides] = useState({ pricingConfig: null, maintenance: null, featureFlags: null });
   const hideAdsForUser = isPaidPro || !authResolved;
 
-  const openAuthPrompt = (msg = '') => {
-    setAuthModalInitialMode('login');
-    setAuthModalMessage(msg);
-    setIsAuthModalOpen(true);
+  // Auth is a full page (/login, /signup). Checkout passes mode:'signup'
+  // plus a Pass Pro intent so success returns to /pass-pro (see below).
+  const pendingPassProIntentRef = useRef(null);
+  const authSuccessNavAtRef = useRef(0);
+  const openAuthPrompt = (msg = '', opts = {}) => {
+    const mode = opts?.mode === 'signup' ? 'signup' : 'login';
+    if (opts?.passProIntent) {
+      pendingPassProIntentRef.current = opts.passProIntent;
+      savePassProIntent(opts.passProIntent);
+    }
+    setAuthModalInitialMode(mode);
+    setAuthModalMessage(msg || '');
+    preloadAuthChunk();
+    preloadPassProChunk();
+    setActiveTab(mode, '');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
   };
+
+  // After login / signup / OTP / Google success: if the student came from
+  // Pass Pro checkout, take them straight back to the /pass-pro page.
+  const consumePassProIntent = useCallback(() => {
+    const intent = pendingPassProIntentRef.current || readPassProIntent();
+    if (!intent) return false;
+    pendingPassProIntentRef.current = null;
+    clearPassProIntent();
+    if (pendingAuthLaunchRef.current) return false; // a pending test wins
+    openPassProModal(intent.tab, intent.planKey);
+    return true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
+
+  const handleAuthSuccess = useCallback(
+    (newSession, { fromAuthPage = false, reason = '' } = {}) => {
+      setSession(newSession);
+      if (newSession?.user?.id) fetchUserProfile(newSession.user.id);
+      // Password reset stays on the page so the student sees the confirmation.
+      if (reason === 'password-reset') return;
+      authSuccessNavAtRef.current = Date.now();
+      setAuthModalMessage('');
+      setAuthModalInitialMode('login');
+      if (consumePassProIntent()) return;
+      if (fromAuthPage) {
+        setActiveTab('home', '');
+        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [consumePassProIntent]
+  );
+
+  // Google OAuth fallback returns via full-page redirect to the origin:
+  // the stored intent survives in sessionStorage and is consumed here.
+  useEffect(() => {
+    if (!session?.user?.id) return;
+    if (activeTab === 'pass-pro') return;
+    if (readPassProIntent()) consumePassProIntent();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id]);
+
+  // Password-recovery arrival lands on the /login page in reset mode.
+  useEffect(() => {
+    if (isPasswordRecoveryArrival()) setActiveTab('login', '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Preload funnel chunks on CTA intent (hover / touch / focus) anywhere in
+  // the app, and on entering pricing / auth / pass-pro routes.
+  useEffect(() => {
+    if (activeTab === 'pricing' || activeTab === 'pass-pro' || isAuthModalOpen) {
+      preloadPassProChunk();
+      preloadAuthChunk();
+    }
+    if (activeTab === 'pass-pro') preloadPricingChunk();
+  }, [activeTab, isAuthModalOpen]);
+
+  useEffect(() => {
+    const onIntent = (e) => {
+      const el = e.target?.closest?.('a, button');
+      if (!el) return;
+      const href = el.getAttribute?.('href') || '';
+      const text = (el.textContent || '').slice(0, 80);
+      if (/pass-pro|pricing/.test(href) || /pass pro|unlock|buy|₹\s?49|refer/i.test(text)) {
+        preloadPassProChunk();
+        preloadAuthChunk();
+      } else if (/login|signup/.test(href) || /sign in|log ?in|sign up|create.*account/i.test(text)) {
+        preloadAuthChunk();
+      }
+    };
+    document.addEventListener('pointerover', onIntent, { passive: true });
+    document.addEventListener('touchstart', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    return () => {
+      document.removeEventListener('pointerover', onIntent);
+      document.removeEventListener('touchstart', onIntent);
+      document.removeEventListener('focusin', onIntent);
+    };
+  }, []);
 
   // Capture ?ref=CODE referral links & Search Console verification immediately
   useEffect(() => {
@@ -1145,6 +1318,7 @@ export default function App() {
             if (!error && data?.session) {
               setSession(data.session);
               fetchUserProfile(data.session.user.id);
+              consumePassProIntent();
               trackEvent('login', { method: 'google_onetap' });
               showAppToast('Signed in with Google! Your progress & Shifts 2–3 are unlocked.');
             }
@@ -1381,7 +1555,7 @@ export default function App() {
           if (event === 'PASSWORD_RECOVERY') {
             setAuthModalInitialMode('reset');
             setAuthModalMessage('Set a new password.');
-            setIsAuthModalOpen(true);
+            setActiveTab('login', '');
           }
           setSession(newSession);
           if (newSession?.user?.id) {
@@ -1682,7 +1856,6 @@ export default function App() {
     if (!session?.user?.id || !pendingAuthLaunchRef.current) return;
     const pending = pendingAuthLaunchRef.current;
     pendingAuthLaunchRef.current = null;
-    setIsAuthModalOpen(false);
     if (pending.isResume && pending.testId) {
       handleResumeTest(pending.testId);
     } else if (pending.test) {
@@ -2365,7 +2538,7 @@ export default function App() {
       <GlobalNewYearPromoBar
         activeTab={activeTab}
         suppressed={Boolean(
-          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
         )}
         isPaidPro={isPaidPro}
         onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
@@ -2375,7 +2548,7 @@ export default function App() {
       <GlobalLiveContestBar
         activeTab={activeTab}
         suppressed={Boolean(
-          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
         )}
         onOpenLiveTests={() => {
           setActiveTab('live-tests', '');
@@ -2392,7 +2565,7 @@ export default function App() {
           <TestSeriesPromo
             activeTab={activeTab}
             suppressed={Boolean(
-              activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+              activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
             )}
             onNavigateTab={handleNavigateFromFooter}
             onOpenFreeTests={(search) => {
@@ -2514,22 +2687,34 @@ export default function App() {
           )}
           {(activeTab === 'login' || activeTab === 'signup') && (
             <AuthModal
-              asPage
-              initialMode={activeTab === 'signup' ? 'signup' : 'login'}
+              pageMode
+              initialMode={
+                authModalInitialMode === 'reset'
+                  ? 'reset'
+                  : activeTab === 'signup'
+                    ? 'signup'
+                    : 'login'
+              }
               initialMessage={authModalMessage}
               onClose={() => {
+                // AuthModal also calls onClose right after a successful
+                // sign-in; handleAuthSuccess has already navigated then.
+                if (Date.now() - authSuccessNavAtRef.current < 3000) return;
+                pendingPassProIntentRef.current = null;
+                clearPassProIntent();
+                pendingAuthLaunchRef.current = null;
+                setAuthModalMessage('');
+                setAuthModalInitialMode('login');
                 setActiveTab('home', '');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onSwitchRoute={(nextMode) => {
+                setAuthModalInitialMode(nextMode === 'signup' ? 'signup' : 'login');
                 setActiveTab(nextMode === 'signup' ? 'signup' : 'login', '');
               }}
-              onAuthSuccess={(newSession) => {
-                setSession(newSession);
-                if (newSession?.user?.id) fetchUserProfile(newSession.user.id);
-                setActiveTab('home', '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onAuthSuccess={(newSession, meta) =>
+                handleAuthSuccess(newSession, { fromAuthPage: true, reason: meta?.reason })
+              }
             />
           )}
           {activeTab === 'admin' && (
@@ -2894,6 +3079,38 @@ export default function App() {
             />
           )}
 
+          {/* Pass Pro checkout is a proper page step (/pass-pro), not a modal.
+              Same props the old PassProModal received, plus page navigation. */}
+          {activeTab === 'pass-pro' && (
+            <PassProPageView
+              user={session?.user || null}
+              profile={profile}
+              hasPassPro={hasPassPro}
+              campaignStatus={campaignStatus}
+              sitePricing={siteOverrides?.pricingConfig}
+              initialTab={passProInitialTab || 'paid'}
+              initialPlanKey={passProInitialPlanKey}
+              onClose={closePassProPage}
+              onOpenAuth={(msg, opts) =>
+                openAuthPrompt(
+                  'Create your free account or sign in — the next step is Pass Pro checkout.',
+                  {
+                    mode: 'signup',
+                    passProIntent: {
+                      tab:
+                        opts?.tab === 'referral' || passProInitialTab === 'referral'
+                          ? 'referral'
+                          : 'paid',
+                      planKey: opts?.planKey || passProInitialPlanKey,
+                    },
+                  }
+                )
+              }
+              onUnlockSuccess={() => session?.user?.id && fetchUserProfile(session.user.id)}
+              onNavigateRoute={setActiveTab}
+            />
+          )}
+
           {isStudyGuideRoute(activeTab) && (
             <>
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
@@ -2962,7 +3179,7 @@ export default function App() {
       {/* Permanent instant updates: auto-refresh on new deploy, deferred
           while a test, payment, login or result flow is open. */}
       <UpdateManager
-        critical={Boolean(activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult)}
+        critical={Boolean(activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing')}
       />
 
       {/* Mobile Sticky Bottom Navigation */}
@@ -3038,7 +3255,9 @@ export default function App() {
       {idleWidgetsReady && (
         <Suspense fallback={null}>
           <CookieConsentBanner
-            suppressed={!!activeTest}
+            suppressed={Boolean(
+              activeTest || isPassProOpen || isAuthModalOpen || activeTab === 'pricing'
+            )}
             onOpenPrivacy={() => {
               setActiveTab('privacy-policy');
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3131,48 +3350,6 @@ export default function App() {
               const existing = getSavedSession(customQuiz.id);
               setActiveSavedSession(existing);
               setActiveTest(existing?.testSnapshot || customQuiz);
-            }}
-          />
-        )}
-
-        {/* Pass Pro Subscription Modal */}
-        {isPassProOpen && (
-          <PassProModal 
-            user={session?.user || null}
-            profile={profile}
-            hasPassPro={hasPassPro}
-            campaignStatus={campaignStatus}
-            sitePricing={siteOverrides?.pricingConfig}
-            initialTab={passProInitialTab}
-            initialPlanKey={passProInitialPlanKey}
-            onClose={() => {
-              setIsPassProOpen(false);
-              setPassProInitialTab(null);
-              setPassProInitialPlanKey('pass_pro_annual');
-            }} 
-            onOpenAuth={(msg) => {
-              setIsPassProOpen(false);
-              setPassProInitialTab(null);
-              setPassProInitialPlanKey('pass_pro_annual');
-              openAuthPrompt(msg);
-            }}
-            onUnlockSuccess={() => session?.user?.id && fetchUserProfile(session.user.id)}
-            onNavigateRoute={setActiveTab}
-          />
-        )}
-
-        {/* Auth Login / Sign Up Modal */}
-        {isAuthModalOpen && (
-          <AuthModal
-            initialMode={authModalInitialMode}
-            initialMessage={authModalMessage}
-            onClose={() => {
-              pendingAuthLaunchRef.current = null;
-              setIsAuthModalOpen(false);
-            }}
-            onAuthSuccess={(newSession) => {
-              setSession(newSession);
-              if (newSession?.user?.id) fetchUserProfile(newSession.user.id);
             }}
           />
         )}
@@ -3273,11 +3450,13 @@ export default function App() {
         {/* AI Saarthi renders immediately on load (not idle-gated like the
             cookie banner) so help is visible from the first paint. It
             minimises to an icon while a test, Pass Pro or auth is open. */}
+        {!isPassProOpen && !isAuthModalOpen && (
         <AiSaarthiWidget
             minimised={Boolean(
               activeTest ||
                 isPassProOpen ||
                 isAuthModalOpen ||
+                _activeTab === 'pricing' ||
                 _activeTab === 'login' ||
                 _activeTab === 'signup'
             )}
@@ -3294,6 +3473,7 @@ export default function App() {
               setIsMistakeModalOpen(true);
             }}
         />
+        )}
       </Suspense>
 
       {appToast && (
@@ -3301,7 +3481,11 @@ export default function App() {
           key={appToast.id}
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(var(--rp-bottomnav-h,59px)+14px)] md:bottom-6 z-[90] w-[min(26rem,calc(100vw-24px))] flex items-start gap-3 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_8px_32px_rgba(16,42,67,0.18)] px-4 py-3.5"
+          className={`fixed left-1/2 -translate-x-1/2 z-[var(--rp-z-toast)] w-[min(26rem,calc(100vw-24px))] flex items-start gap-3 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_8px_32px_rgba(16,42,67,0.18)] px-4 py-3.5 ${
+            isPassProOpen || isAuthModalOpen
+              ? 'top-[calc(env(safe-area-inset-top,0px)+12px)]'
+              : 'bottom-[calc(var(--rp-bottomnav-h,59px)+14px)] md:bottom-6'
+          }`}
         >
           <span className="flex w-8 h-8 shrink-0 items-center justify-center rounded-full bg-[#FFF3EC] text-[#C24E0A]" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>

@@ -60,7 +60,6 @@ export default function PricingPageView({
     ? Number(sitePricing.mahaPackPrice)
     : Number(payments.plans?.maha_pack_vip?.price || 149);
   const mahaValidity = payments.plans?.maha_pack_vip?.validityDays || 547;
-  const regularAnnualPrice = Number(payments.plans?.pass_pro_annual?.regularPrice || payments.passProRegularPrice || 350);
 
   const [activeSection, setActiveSection] = useState('all');
   const [openFaq, setOpenFaq] = useState(0);
@@ -72,22 +71,31 @@ export default function PricingPageView({
     trackEvent('pricing_view', { has_pass_pro: hasPassPro });
   }, [hasPassPro]);
 
-  const actualWallet = user ? getEffectiveWalletBalance(profile, user) : WALLET_WELCOME_GIFT_INR;
+  // Signed-in: real balance, or null while the profile loads (show —, never
+  // invent ₹40). Guest: the ₹40 welcome wallet they get on free signup.
+  const actualWalletRaw = user ? getEffectiveWalletBalance(profile, user) : WALLET_WELCOME_GIFT_INR;
+  const walletKnown = actualWalletRaw !== null;
+  const actualWallet = actualWalletRaw ?? 0;
   const calcQuote = useMemo(() => {
     const base = calcPlanKey === 'maha_pack_vip' ? mahaPrice : annualPrice;
+    // Same inputs as the /pass-pro checkout quote, including the auto
+    // checkout offer and referral tier, so the estimate matches the
+    // payable there (Pass Pro: base ₹99 -> pay ₹49, not ₹59).
     return computeWalletCheckoutQuote({
       planKey: calcPlanKey,
       basePrice: base,
       walletBalance: actualWallet,
       couponDiscountInr: applyRail10 ? 10 : 0,
       useWallet: applyWallet,
+      referralCount: Number(profile?.referral_count || 0),
+      autoCheckoutOffer: calcPlanKey === 'pass_pro_annual',
     });
-  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet]);
+  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet, profile?.referral_count]);
 
   const faqs = useMemo(() => [
     {
       q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-      a: `New Year Limited Offer: Pass Pro costs ₹${annualPrice} (regular ₹${regularAnnualPrice}) for ${annualValidity} days (1 Year + 6 Months FREE = 18 Months full access). Zero hidden charges or auto-recurring mandates.`,
+      a: `Pass Pro base price is ₹${annualPrice} for ${annualValidity} days (1 Year + 6 Months FREE = 18 Months full access). With your ₹40 Study Wallet + ₹10 auto gift, you pay ₹49. Zero hidden charges or auto-recurring mandates.`,
     },
     {
       q: 'How is Pass Pro delivered after payment?',
@@ -130,17 +138,17 @@ export default function PricingPageView({
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-1 text-[10.5px] font-black uppercase tracking-wider text-white">
                   <Tag className="w-3 h-3" aria-hidden="true" />
-                  1 Yr + 6M FREE · ₹350 → ₹{annualPrice}
+                  1 Yr + 6M FREE · ₹{annualPrice} → Pay ₹49
                 </span>
               </div>
 
               <h1 className="mt-4 font-display text-[28px] sm:text-[38px] font-black tracking-tight text-white leading-[1.12]">
-                1 Year + 6 Months FREE — Just ₹{annualPrice} <span className="text-slate-400 line-through text-[22px] sm:text-[26px]">₹{regularAnnualPrice}</span>
+                1 Year + 6 Months FREE — Pay ₹49 <span className="text-slate-400 text-[18px] sm:text-[22px]">(base ₹{annualPrice})</span>
               </h1>
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-300 max-w-2xl">
                 Limited-Time New Year Offer: unlock all {TEST_COUNT_LABEL} bilingual CBT mocks, {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
                 <strong className="text-white tabular-nums">18 Months ({annualValidity} Days)</strong> — plus{' '}
-                <strong className="text-[#4ADE80]">₹40 Signup Bonus + ₹40 per Refer (up to 5 friends)</strong>.
+                <strong className="text-[#4ADE80]">₹40 Study Wallet + ₹10 auto gift = pay ₹49</strong> (plus ₹40 per refer, up to 5 friends).
               </p>
 
               <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
@@ -184,8 +192,8 @@ export default function PricingPageView({
 
               <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Estimator plan selection">
                 {[
-                  { key: 'pass_pro_annual', title: 'Pass Pro (18M)', price: annualPrice, regular: regularAnnualPrice, tag: '1Yr+6M Free' },
-                  { key: 'maha_pack_vip', title: 'Maha Pack VIP', price: mahaPrice, regular: 999, tag: 'Unlimited AI' },
+                  { key: 'pass_pro_annual', title: 'Pass Pro (18M)', price: annualPrice, tag: 'Pay ₹49' },
+                  { key: 'maha_pack_vip', title: 'Maha Pack VIP', price: mahaPrice, tag: 'Unlimited AI' },
                 ].map((opt) => {
                   const active = calcPlanKey === opt.key;
                   return (
@@ -207,8 +215,8 @@ export default function PricingPageView({
                       </div>
                       <div className="mt-1 text-[18px] font-black text-[#111827] dark:text-[#F8FAFC] flex items-baseline gap-1">
                         <span>₹{opt.price}</span>
-                        {opt.regular > opt.price && (
-                          <span className="text-[11px] font-semibold text-[#94A3B8] line-through">₹{opt.regular}</span>
+                        {opt.key === 'pass_pro_annual' && (
+                          <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">→ pay ₹49</span>
                         )}
                       </div>
                     </button>
@@ -240,7 +248,7 @@ export default function PricingPageView({
                       className="accent-[#EA580C] rounded"
                     />
                     <Wallet className="w-3.5 h-3.5 text-[#0EA5E9]" aria-hidden="true" />
-                    <span>{user ? `Study Wallet (₹${actualWallet})` : `Welcome Wallet (₹${actualWallet})`}</span>
+                    <span>{user ? `Study Wallet (${walletKnown ? `₹${actualWallet}` : 'loading…'})` : `Welcome Wallet (₹${actualWallet} on signup)`}</span>
                   </span>
                   <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
                     -₹{calcQuote.walletApplied}
@@ -262,18 +270,18 @@ export default function PricingPageView({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', calcPlanKey)}
+              <a
+                href={calcPlanKey === 'maha_pack_vip' ? '/pass-pro?plan=maha_pack_vip' : '/pass-pro'}
+                onClick={() => trackEvent('pricing_cta_click', { target: 'pass_pro_page', plan: calcPlanKey })}
                 className="mt-3 w-full min-h-[46px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <span>
                   {isPaidAdFree
                     ? 'Pass Pro Active — Manage Plan'
-                    : `Proceed to Checkout — ₹${calcQuote.finalPayable}`}
+                    : `Proceed to Checkout — Pay ₹${calcQuote.finalPayable}`}
                 </span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -289,12 +297,12 @@ export default function PricingPageView({
               <PassTypeBadge profile={profile} />
               {!isPaidAdFree && (
                 <span className="rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:text-amber-300">
-                  Ads shown on non-paid PRO · Upgrade to ₹{annualPrice}/yr for 100% Ad-Free
+                  Ads shown on non-paid PRO · Upgrade — pay ₹49 for 18 months, 100% Ad-Free
                 </span>
               )}
             </div>
             <div className="mt-3 max-w-xl">
-              <PassDaysRemaining profile={profile} fetchOwn={!profile} onRenew={() => onOpenPassPro?.('paid', 'pass_pro_annual')} />
+              <PassDaysRemaining profile={profile} fetchOwn={!profile} onRenew={() => { window.location.href = '/pass-pro'; }} />
             </div>
           </section>
         )}
@@ -383,17 +391,14 @@ export default function PricingPageView({
                 </h2>
                 <div className="mt-3 flex items-baseline gap-2 tabular-nums">
                   <span className="text-[36px] font-black tracking-tight text-[#111827] dark:text-[#F8FAFC]">
-                    ₹{annualPrice}
-                  </span>
-                  <span className="text-lg font-bold text-[#94A3B8] line-through">
-                    ₹{regularAnnualPrice}
+                    Pay ₹49
                   </span>
                   <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
-                    / 18 Months ({annualValidity}d)
+                    / 18 Months ({annualValidity} days)
                   </span>
                 </div>
                 <p className="mt-1 text-[12px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
-                  Limited New Year Offer · ₹40 Signup + ₹40/Refer · Zero auto-debit
+                  Base ₹{annualPrice} − ₹40 Study Wallet − ₹10 auto gift · Zero auto-debit
                 </p>
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#111827] dark:text-[#E2E8F0]">
                   {[
@@ -410,14 +415,14 @@ export default function PricingPageView({
                   ))}
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
+              <a
+                href="/pass-pro"
+                onClick={() => trackEvent('pricing_cta_click', { target: 'pass_pro_page', plan: 'pass_pro_annual' })}
                 className="mt-6 w-full min-h-[48px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <span>{isPaidAdFree ? 'Manage Pass Pro' : `Get 18-Month Pass Pro — ₹${annualPrice}`}</span>
+                <span>{isPaidAdFree ? 'Manage Pass Pro' : 'Get 18-Month Pass Pro — Pay ₹49'}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </article>
 
             {/* Tier 3: Maha Pack VIP */}
@@ -441,13 +446,13 @@ export default function PricingPageView({
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                  For aspirants targeting ALP, JE, Technician &amp; Station Master with unlimited AI guidance.
+                  A separate VIP pack (not included in Pass Pro) for aspirants who want unlimited AI guidance. CBAT practice is free inside Pass Pro.
                 </p>
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#CBD5E1]">
                   {[
-                    'Includes everything unlocked in Pass Pro (18M)',
+                    'Everything unlocked in Pass Pro (18M), plus VIP extras',
                     'Unlimited AI Trick Tutor & Question Doubt Solver',
-                    'CBAT Psycho Test Suite & Priority Shift Crash PDFs',
+                    'Priority Shift Crash PDFs & VIP support',
                     `Use Study Wallet balance (up to ₹240 earned) + RAIL10`,
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
@@ -457,14 +462,14 @@ export default function PricingPageView({
                   ))}
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
+              <a
+                href="/pass-pro?plan=maha_pack_vip"
+                onClick={() => trackEvent('pricing_cta_click', { target: 'pass_pro_page', plan: 'maha_pack_vip' })}
                 className="mt-6 w-full min-h-[46px] rounded-xl bg-[#181B22] hover:bg-[#242936] dark:bg-[#1C2230] dark:hover:bg-[#262E40] dark:border dark:border-[#334155] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Sparkles className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
                 <span>Unlock Maha Pack — ₹{mahaPrice}</span>
-              </button>
+              </a>
             </article>
           </section>
         )}
@@ -497,15 +502,15 @@ export default function PricingPageView({
                     Claim ₹40 in your Study Wallet on signup and earn +₹40 per verified friend (up to 5 friends = ₹240 total wallet!). Invite {referral.requiredCount} friends to also unlock a 90-day PRO bonus (paid Pass Pro removes ads).
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenPassPro?.('referral')}
+                <a
+                  href="/pass-pro?tab=referral"
+                  onClick={() => trackEvent('pricing_cta_click', { target: 'pass_pro_page', plan: 'referral' })}
                   className="mt-5 w-full sm:w-auto self-start min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <Gift className="w-4 h-4" aria-hidden="true" />
                   <span>Open Referral Tracker</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
 
               <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 flex flex-col justify-between shadow-xs">
@@ -549,7 +554,7 @@ export default function PricingPageView({
                     Side-by-Side Feature Comparison
                   </h2>
                   <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                    Transparent INR plan breakdown across Free, Pass Pro (₹{annualPrice}), and Maha Pack VIP (₹{mahaPrice}).
+                    Transparent INR plan breakdown across Free, Pass Pro (base ₹{annualPrice}, pay ₹49), and the separate Maha Pack VIP (₹{mahaPrice}).
                   </p>
                 </div>
               </div>
@@ -559,7 +564,7 @@ export default function PricingPageView({
                     <tr className="bg-[#FAF9F6] dark:bg-[#0B0E14] border-b border-[#DFE3E8] dark:border-[#252B3B] text-[11.5px] font-black uppercase tracking-wide text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 sm:px-5">Platform Feature</th>
                       <th className="py-3 px-4 text-center">Free (₹0)</th>
-                      <th className="py-3 px-4 text-center text-[#EA580C]">Pass Pro (₹{annualPrice})</th>
+                      <th className="py-3 px-4 text-center text-[#EA580C]">Pass Pro (Pay ₹49)</th>
                       <th className="py-3 px-4 text-center">Maha Pack (₹{mahaPrice})</th>
                     </tr>
                   </thead>
@@ -597,7 +602,7 @@ export default function PricingPageView({
             <PassProValueSection
               placement="pricing"
               annualPriceOverride={annualPrice}
-              onGetPassPro={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
+              onGetPassPro={() => { window.location.href = '/pass-pro'; }}
               onStartFreeMock={onStartFreeTest}
             />
           </section>

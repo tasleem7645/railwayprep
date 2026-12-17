@@ -45,3 +45,12 @@ export function loadRazorpayCheckout() {
 
   return checkoutPromise;
 }
+
+// Fire-and-forget warm-up: call when the paid tab opens / checkout intent is
+// shown so the SDK download overlaps with the student reading the price,
+// instead of starting only after order creation. Failures are swallowed —
+// the real checkout attempt calls loadRazorpayCheckout() again and surfaces
+// any error there.
+export function preloadRazorpayCheckout() {
+  loadRazorpayCheckout().catch(() => {});
+}

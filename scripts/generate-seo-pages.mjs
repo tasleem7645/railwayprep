@@ -146,7 +146,7 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/rrb-rpf', label: 'RPF SI & Constable' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
-    { href: '/pricing', label: `Pricing (₹${meta.passProPrice})` },
+    { href: '/pricing', label: 'Pricing (Pay ₹49)' },
     { href: '/tools', label: 'Tools' },
     { href: '/books', label: 'Books' },
   ];
@@ -638,8 +638,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
-        <h2>Pass Pro Annual VIP — ₹${meta.passProPrice} INR / ${meta.passProValidityDays} Days (Regular ₹${meta.passProRegularPrice})</h2>
-        <p>Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
+        <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
+        <p>Pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift on the ₹${meta.passProPrice} base price. Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -648,8 +648,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro Annual', `₹${meta.passProPrice} / Year`, `${TEST_COUNT_LABEL} mocks, 21,483+ PYQs, 15 ITI trades &amp; A4 PDFs`, '100% Ad-Free'],
-            ['Maha Pack VIP', '₹149 / Year', 'All Pass Pro features + CBAT Psycho Pro + AI Trick Tutor', '100% Ad-Free'],
+            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
+            ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
         <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a>, <a href="/refund-policy">Refund Policy</a>, and <a href="/contact-us">Student Support</a> for UPI or Razorpay billing assistance.</p>
@@ -1166,12 +1166,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नॉर्मलाइज़ेशन कैलकुलेटर</a> · <a href="/hi/rrb" style="color:#1D6FB8;">सभी 21 RRB ज़ोन पोर्टल</a> · <a href="/notes" style="color:#1D6FB8;">NCERT विज्ञान नोट्स</a></p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'login' || route.routeKey === 'signup') {
+  } else if (route.routeKey === 'login' || route.routeKey === 'signup' || route.routeKey === 'pass-pro') {
     const isSignup = route.routeKey === 'signup';
     mainInner = `
       <article style="background:#ffffff;color:#111827;border:1px solid #E2E8F0;border-radius:12px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isSignup ? 'Sign Up' : 'Sign In'}</p>
-        <h1 style="color:#111827;">${isSignup ? 'Create your free RailwayPrep account' : 'Sign in to RailwayPrep'}</h1>
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${route.routeKey === 'pass-pro' ? 'Pass Pro Checkout' : isSignup ? 'Sign Up' : 'Sign In'}</p>
+        <h1 style="color:#111827;">${route.routeKey === 'pass-pro' ? 'RailwayPrep Pass Pro — pay ₹49 for 18 months' : isSignup ? 'Create your free RailwayPrep account' : 'Sign in to RailwayPrep'}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p><a href="/" style="color:#EA580C;font-weight:700;">Continue to RailwayPrep PRO</a></p>
       </article>`;
@@ -1802,7 +1802,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">All 17 Free Railway Exam Calculators, Normalization &amp; Tools</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
-            <li><a href="/pricing" style="color:#5eead4;">Pass Pro Annual Plan (₹${meta.passProPrice}/Year INR)</a> or Free 4-Referral Unlock</li>
+            <li><a href="/pass-pro" style="color:#5eead4;">Pass Pro Plan (Pay ₹49 / 18 Months, base ₹${meta.passProPrice})</a> or Free 4-Referral Unlock</li>
           </ul>
         </section>
       </article>`;

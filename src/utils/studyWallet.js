@@ -1,6 +1,7 @@
 /**
  * Study Wallet & New Year Limited Offer Engine
- * Public offer: ₹350 -> ₹99 for 1 Year + 6 Months Free (547 Days),
+ * Public offer: base ₹99, pay ₹49 with ₹40 Study Wallet + ₹10 auto gift
+ * for 18 months / 547 days (1 Year + 6 Months Free),
  * ₹40 Signup Bonus + ₹40 Per Verified Friend Referral (up to 5 friends = ₹240 max wallet).
  * Checkout resolves user's silent tier seamlessly on the payment page.
  */
@@ -105,6 +106,11 @@ export function computeWalletCheckoutQuote({
       availableWallet: Number(availWallet.toFixed(2)),
       manualCouponApplied,
       autoCouponApplied,
+      // True when the wallet balance is below ₹40 and the auto offer covers
+      // more than the ₹10 gift to still reach the ₹49 offer price. UI must
+      // then label it "offer price ₹49", not a ₹40 wallet + ₹10 gift split
+      // the student does not actually have.
+      autoOfferCoversWalletGap: autoCouponApplied > 10,
       autoCouponCode: autoCouponApplied > 0 ? 'NY49' : '',
       couponApplied,
       maxWalletUsable,
@@ -135,6 +141,7 @@ export function computeWalletCheckoutQuote({
     availableWallet: Number(availWallet.toFixed(2)),
     manualCouponApplied: couponApplied,
     autoCouponApplied: 0,
+    autoOfferCoversWalletGap: false,
     autoCouponCode: '',
     couponApplied,
     maxWalletUsable,
@@ -146,14 +153,24 @@ export function computeWalletCheckoutQuote({
   };
 }
 
+/**
+ * Real wallet balance, or null when it is not known yet (signed in but the
+ * profile has not loaded). Never invent a ₹40 fallback: a student who has
+ * already spent the signup bonus must not be shown ₹40 again. Callers show
+ * a loading/— state for null and use 0 for quote math (the auto offer still
+ * resolves Pass Pro to the ₹49 offer price; the server quote is final).
+ */
 export function getEffectiveWalletBalance(profile = null, user = null) {
   if (!user) return 0;
   if (profile && profile.wallet_balance_inr !== undefined && profile.wallet_balance_inr !== null) {
     const val = Number(profile.wallet_balance_inr);
     if (Number.isFinite(val)) return Math.max(0, Number(val.toFixed(2)));
   }
-  // Fallback display before profile hydration: ₹40 signup bonus ready for registered accounts
-  return WALLET_WELCOME_GIFT_INR;
+  return null;
+}
+
+export function isWalletBalanceKnown(profile = null, user = null) {
+  return getEffectiveWalletBalance(profile, user) !== null;
 }
 
 export function isSurpriseGiftScratched() {

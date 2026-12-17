@@ -41,6 +41,52 @@ const normalizeIndianMobileInput = (raw = '') => {
   return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : '';
 };
 
+// Errors we wrote ourselves are already student-ready copy; anything coming
+// raw from Supabase / the network is mapped to professional copy below and
+// the raw detail is only logged, never shown.
+const userError = (message) => {
+  const err = new Error(message);
+  err.isUserFacing = true;
+  return err;
+};
+
+const friendlyAuthError = (err, fallback) => {
+  if (err?.isUserFacing) return err.message;
+  const raw = String(err?.message || '');
+  if (raw) console.warn('Auth error detail:', raw);
+  if (/invalid login credentials|invalid email or password/i.test(raw)) {
+    return 'Incorrect email/mobile or password. Please check and try again, or tap Forgot password.';
+  }
+  if (/already registered|already exists|user already/i.test(raw)) {
+    return 'An account with this email already exists. Please log in instead.';
+  }
+  if (/email not confirmed|not confirmed|confirm your email/i.test(raw)) {
+    return 'Your email is not verified yet. Please enter the verification code we sent you.';
+  }
+  if (/password.*(weak|short|at least|characters)|weak password/i.test(raw)) {
+    return 'Please choose a stronger password — at least 8 characters with letters and numbers.';
+  }
+  if (/invalid email|email.*invalid|unable to validate email/i.test(raw)) {
+    return 'Please enter a valid email address.';
+  }
+  if (/rate limit|too many|over.*limit|wait.*seconds/i.test(raw)) {
+    return 'Too many attempts. Please wait a minute and try again.';
+  }
+  if (/expired|otp.*invalid|invalid.*token|token.*invalid/i.test(raw)) {
+    return 'This code is invalid or has expired. Please tap Resend code to get a new one.';
+  }
+  if (/captcha|turnstile|security verification/i.test(raw)) {
+    return 'Security verification could not be completed. Please try again.';
+  }
+  if (/failed to fetch|network|load failed|timeout/i.test(raw)) {
+    return 'Network problem. Please check your internet connection and try again.';
+  }
+  if (/signups? (are )?disabled|signup.*not allowed/i.test(raw)) {
+    return 'New sign-ups are temporarily unavailable. Please try again in a little while.';
+  }
+  return fallback;
+};
+
 const isPasswordRecoveryUrl = () => {
   try {
     return /type=recovery/i.test(`${window.location.search || ''}${window.location.hash || ''}`);
@@ -54,9 +100,14 @@ export default function AuthModal({
   onAuthSuccess,
   initialMessage = '',
   initialMode = 'login',
-  asPage = false,
+  asPage: asPageProp = false,
+  // Signup -> payment is a page journey: pageMode renders the same form as a
+  // proper page card (no overlay/backdrop, back link to home) on /login and
+  // /signup. asPage is kept as a legacy alias.
+  pageMode = false,
   onSwitchRoute = null,
 }) {
+  const asPage = asPageProp || pageMode;
   // 'login' | 'signup' | 'forgot' | 'reset' | 'otp'
   const [mode, setMode] = useState(() =>
     isPasswordRecoveryUrl() || initialMode === 'reset'
@@ -92,6 +143,7 @@ export default function AuthModal({
   const [otpEmail, setOtpEmail] = useState('');
   const [resendIn, setResendIn] = useState(0);
   const otpInputRefs = useRef([]);
+  const otpVerifyingRef = useRef(false);
 
   // Google sign-in cannot run inside the app WebView, so in the Android
   // app we skip the GIS button and use the browser + deep-link flow.
@@ -165,6 +217,7 @@ export default function AuthModal({
   }, [mode, resendIn]);
 
   const openOtpStep = (targetEmail, message) => {
+    otpVerifyingRef.current = false;
     setOtpEmail(targetEmail);
     setOtpDigits(['', '', '', '', '', '']);
     setResendIn(60);
@@ -194,8 +247,10 @@ export default function AuthModal({
       if (onCloseRef.current) onCloseRef.current();
     } catch (err) {
       setErrorMsg(
-        err?.message ||
+        friendlyAuthError(
+          err,
           'Google sign-in failed. Please try again, or log in with your email and password below.'
+        )
       );
       setLoading(false);
       try {
@@ -293,7 +348,7 @@ export default function AuthModal({
     });
     if (!check.ok) {
       setTurnstileResetKey((k) => k + 1);
-      throw new Error(check.error || 'Security verification failed. Please retry.');
+      throw userError(check.error || 'Security verification failed. Please retry.');
     }
   };
 
@@ -307,13 +362,13 @@ export default function AuthModal({
       await ensureHumanCheck(`auth_${mode}`);
       if (mode === 'signup') {
         if (!fullName.trim()) {
-          throw new Error('Please enter your full name.');
+          throw userError('Please enter your full name.');
         }
         const pwError = validatePassword(password);
-        if (pwError) throw new Error(pwError);
+        if (pwError) throw userError(pwError);
         const cleanedMobile = mobileNumber.trim() ? normalizeIndianMobileInput(mobileNumber) : '';
         if (mobileNumber.trim() && !cleanedMobile) {
-          throw new Error('Please enter a valid 10-digit Indian mobile number (starts with 6–9).');
+          throw userError('Please enter a valid 10-digit Indian mobile number (starts with 6–9).');
         }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
@@ -337,7 +392,7 @@ export default function AuthModal({
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose?.();
         } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-          throw new Error('An account with this email already exists. Please log in instead.');
+          throw userError('An account with this email already exists. Please log in instead.');
         } else {
           openOtpStep(email.trim());
         }
@@ -365,7 +420,7 @@ export default function AuthModal({
         } else {
           const normalizedMobile = normalizeIndianMobileInput(rawIdentifier);
           if (!normalizedMobile) {
-            throw new Error('Enter a valid email ID or 10-digit mobile number.');
+            throw userError('Enter a valid email ID or 10-digit mobile number.');
           }
           const { data: fnData, error: fnErr } = await supabase.functions.invoke('mobile-password-auth', {
             body: { identifier: normalizedMobile, password },
@@ -378,7 +433,7 @@ export default function AuthModal({
                 serverMsg = parsed?.error || '';
               } catch {}
             }
-            throw new Error(serverMsg || 'Invalid mobile number or password.');
+            throw userError(serverMsg || 'Invalid mobile number or password.');
           }
           const { data: sessData, error: sessErr } = await supabase.auth.setSession({
             access_token: fnData.session.access_token,
@@ -391,20 +446,39 @@ export default function AuthModal({
         }
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Authentication failed. Please check your details and password.');
+      setErrorMsg(friendlyAuthError(err, 'Authentication failed. Please check your details and password.'));
     } finally {
       setLoading(false);
     }
   };
 
+  // Auto-submit as soon as the 6th digit lands (typed, pasted or filled by
+  // the keyboard's one-time-code suggestion) — no extra tap in the funnel.
+  const maybeAutoSubmitOtp = (digits) => {
+    const token = digits.join('');
+    if (token.length === 6 && !otpVerifyingRef.current) {
+      handleVerifyOtp(null, token);
+    }
+  };
+
   const handleOtpChange = (index, raw) => {
-    const digit = String(raw || '').replace(/\D/g, '').slice(-1);
-    setOtpDigits((prev) => {
-      const next = [...prev];
-      next[index] = digit;
-      return next;
-    });
-    if (digit && index < 5) otpInputRefs.current[index + 1]?.focus();
+    const incoming = String(raw || '').replace(/\D/g, '');
+    if (!incoming) {
+      setOtpDigits((prev) => {
+        const next = [...prev];
+        next[index] = '';
+        return next;
+      });
+      return;
+    }
+    // One-time-code autofill / paste-into-box delivers several digits at
+    // once: spread them from this box instead of keeping only the last one.
+    const next = [...otpDigits];
+    incoming.slice(0, 6 - index).split('').forEach((d, i) => { next[index + i] = d; });
+    setOtpDigits(next);
+    const focusAt = Math.min(index + incoming.length, 5);
+    if (focusAt !== index) otpInputRefs.current[focusAt]?.focus();
+    maybeAutoSubmitOtp(next);
   };
 
   const handleOtpKeyDown = (index, e) => {
@@ -421,6 +495,7 @@ export default function AuthModal({
     text.split('').forEach((d, i) => { next[i] = d; });
     setOtpDigits(next);
     otpInputRefs.current[Math.min(text.length, 5)]?.focus();
+    maybeAutoSubmitOtp(next);
   };
 
   const handleResendOtp = async () => {
@@ -431,6 +506,7 @@ export default function AuthModal({
     try {
       const { error } = await supabase.auth.resend({ type: 'signup', email: otpEmail });
       if (error) throw error;
+      otpVerifyingRef.current = false;
       setOtpDigits(['', '', '', '', '', '']);
       setResendIn(60);
       setSuccessMsg(`A new verification code has been sent to ${otpEmail}.`);
@@ -446,15 +522,17 @@ export default function AuthModal({
     }
   };
 
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    const token = otpDigits.join('');
+  const handleVerifyOtp = async (e, tokenOverride = '') => {
+    e?.preventDefault();
+    if (otpVerifyingRef.current) return;
+    const token = tokenOverride || otpDigits.join('');
     setErrorMsg('');
     setSuccessMsg('');
     if (token.length !== 6) {
       setErrorMsg('Please enter the complete 6-digit verification code.');
       return;
     }
+    otpVerifyingRef.current = true;
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.verifyOtp({
@@ -484,6 +562,7 @@ export default function AuthModal({
       setOtpDigits(['', '', '', '', '', '']);
       setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
     } finally {
+      otpVerifyingRef.current = false;
       setLoading(false);
     }
   };
@@ -507,7 +586,7 @@ export default function AuthModal({
         'Reset link sent. Check your inbox (and spam folder) to set a new password.'
       );
     } catch (err) {
-      setErrorMsg(err.message || 'Could not send reset link. Please check your email and try again.');
+      setErrorMsg(friendlyAuthError(err, 'Could not send reset link. Please check your email and try again.'));
     } finally {
       setLoading(false);
     }
@@ -536,12 +615,14 @@ export default function AuthModal({
       setMode('login');
       if (onAuthSuccess && data?.user) {
         const { data: sessionData } = await supabase.auth.getSession();
-        if (sessionData?.session) onAuthSuccess(sessionData.session);
+        if (sessionData?.session) onAuthSuccess(sessionData.session, { reason: 'password-reset' });
       }
     } catch (err) {
       setErrorMsg(
-        err.message ||
+        friendlyAuthError(
+          err,
           'Could not update password. The reset link may have expired — please request a new one.'
+        )
       );
     } finally {
       setLoading(false);
@@ -595,7 +676,15 @@ export default function AuthModal({
             : 'w-full h-0 overflow-hidden'
         }
       />
-      {gisState !== 'ready' && (
+      {gisState === 'loading' && (
+        <div
+          aria-hidden="true"
+          className="w-full h-11 rounded-xl bg-[#F8FAFC] dark:bg-[#1C2230] border border-[#E2E8F0] dark:border-[#2E3648] flex items-center justify-center gap-2.5 text-[14px] font-semibold text-[#94A3B8] dark:text-[#64748B] animate-pulse"
+        >
+          Continue with Google
+        </div>
+      )}
+      {gisState === 'fallback' && (
         <button
           type="button"
           onClick={handleGoogleOAuthFallback}
@@ -610,18 +699,6 @@ export default function AuthModal({
           </svg>
           <span>Continue with Google</span>
         </button>
-      )}
-      {gisState === 'ready' && (
-        <div className="mt-1.5 text-center">
-          <button
-            type="button"
-            onClick={handleGoogleOAuthFallback}
-            disabled={loading}
-            className="text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] underline underline-offset-2 cursor-pointer disabled:opacity-50"
-          >
-            Use alternate Google sign-in
-          </button>
-        </div>
       )}
       {inAndroidApp && (
         <p className="mt-1.5 text-center text-[12px] text-[#64748B] dark:text-[#94A3B8]">
@@ -817,6 +894,7 @@ export default function AuthModal({
                   autoComplete={i === 0 ? 'one-time-code' : 'off'}
                   aria-label={`Verification code digit ${i + 1}`}
                   maxLength={1}
+                  disabled={loading}
                   value={digit}
                   onChange={(e) => handleOtpChange(i, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(i, e)}
@@ -1147,7 +1225,7 @@ export default function AuthModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
-      className="fixed inset-0 z-[70] bg-[#0F172A]/55 dark:bg-black/75 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[var(--rp-z-modal)] bg-[#0F172A]/55 dark:bg-black/75 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto overscroll-contain"
     >
       {cardContent}
     </div>

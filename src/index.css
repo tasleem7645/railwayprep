@@ -142,6 +142,11 @@
   --rp-z-pwa: 44;
   --rp-z-cookie: 45;
   --rp-z-drawer: 50;
+  /* Funnel surfaces sit above every floating prompt; toasts stay on top but
+     move to the top of the screen on funnel pages (/login, /signup,
+     /pass-pro) so they never cover the primary CTA. */
+  --rp-z-modal: 70;
+  --rp-z-toast: 90;
   --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
   --rp-ai-pill-h: 56px;
   --rp-float-gap: 8px;

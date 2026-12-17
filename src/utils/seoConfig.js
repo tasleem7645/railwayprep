@@ -1137,6 +1137,17 @@ export const SEO_ROUTES = [
     excludeFromSitemap: true,
   },
   {
+    routeKey: 'pass-pro',
+    path: '/pass-pro',
+    title: 'Pass Pro Checkout | RailwayPrep PRO',
+    description: 'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied.',
+    keywords: 'RailwayPrep Pass Pro checkout',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+  },
+  {
     routeKey: 'signup',
     path: '/signup',
     title: 'Create Free Account | RailwayPrep PRO',
@@ -1371,9 +1382,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'pricing',
     path: '/pricing',
-    title: 'RailwayPrep Pass Pro Pricing — 1 Yr + 6M Free at ₹99 (Was ₹350)',
+    title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Limited New Year Offer: Pass Pro 1 Year + 6 Months FREE (18 Months) at ₹99 (regular ₹350) + ₹40 Signup & ₹40/Refer Bonus: unlock 3,110+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied. Unlock 3,110+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',

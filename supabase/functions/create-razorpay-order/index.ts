@@ -16,14 +16,10 @@ const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; 
     amountInr: 149,
     maxDiscountInr: 100,
     minPayableInr: 49,
-    description: 'Railway Maha Pack VIP (18 Months + CBAT + AI Tutor + Crash PDFs)',
+    description: 'RailwayPrep Maha Pack VIP (18 Months · Unlimited AI Tutor + Crash PDFs)',
   },
-  cbat_express_15d: {
-    amountInr: 19,
-    maxDiscountInr: 0,
-    minPayableInr: 19,
-    description: 'Exam Express & CBAT Micro-Pass (15 Days)',
-  },
+  // cbat_express_15d removed: CBAT practice is free inside Pass Pro and must
+  // never be sold as a separate plan again.
 };
 
 const COUPON_DISCOUNTS_INR: Record<string, number> = {
@@ -77,8 +73,9 @@ Deno.serve(async (req) => {
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 
     if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+      console.error('create-razorpay-order: server configuration incomplete');
       return new Response(
-        JSON.stringify({ error: 'Payment gateway server secrets are not configured yet.' }),
+        JSON.stringify({ error: 'Online payment is temporarily unavailable. Please try again in a few minutes or email support@railwayprep.com.' }),
         { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -101,6 +98,14 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json().catch(() => ({}));
+    if (typeof body.planKey === 'string' && body.planKey && !PLAN_CATALOG[body.planKey]) {
+      // Unknown/retired plan (e.g. old cbat_express_15d clients): refuse
+      // instead of silently charging for a different plan.
+      return new Response(
+        JSON.stringify({ error: 'This plan is no longer available. CBAT practice is free inside Pass Pro — please choose Pass Pro or Maha Pack VIP.' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
     const planKey = typeof body.planKey === 'string' && PLAN_CATALOG[body.planKey]
       ? body.planKey
       : 'pass_pro_annual';
@@ -182,8 +187,9 @@ Deno.serve(async (req) => {
 
     const orderData = await orderRes.json();
     if (!orderRes.ok || !orderData?.id) {
+      console.error('Razorpay order creation failed', orderData?.error || orderRes.status);
       return new Response(
-        JSON.stringify({ error: orderData?.error?.description || 'Failed to create Razorpay order' }),
+        JSON.stringify({ error: 'Online payment could not be started right now. Please try again in a few minutes or email support@railwayprep.com.' }),
         { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -230,9 +236,13 @@ Deno.serve(async (req) => {
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err) }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    console.error('create-razorpay-order failed', err);
+    return new Response(
+      JSON.stringify({ error: 'Online payment could not be started right now. Please try again in a few minutes or email support@railwayprep.com.' }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      }
+    );
   }
 });
