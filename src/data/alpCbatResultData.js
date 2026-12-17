@@ -26,13 +26,27 @@ export const ALP_CBAT_SCORECARD = {
   totalVacancies: '10,970',
 };
 
-const zone = (name, shortlisted, status, url, linkLabel) => ({
-  name,
-  shortlisted,
-  status, // 'out' | 'awaited'
-  url,
-  linkLabel,
-});
+const zone = (name, shortlisted, status, url, linkLabel) => {
+  // Hosted copy of the official result PDF (same file, unaltered) for
+  // fast download from RailwayPrep; `url` stays the official source.
+  const slug = name.replace(/^RRB /, '').toLowerCase().replace(/\s+/g, '-');
+  const pdf = status === 'out' ? `/pdfs/alp-cbat-cen-01-2025/rrb-${slug}-alp-cbat-result-cen-01-2025.pdf` : null;
+  return { name, shortlisted, status, url, linkLabel, pdf, pdfSize: PDF_SIZES[slug] || null };
+};
+
+// Hosted PDF sizes (official files, unaltered; total ~7.5 MB).
+const PDF_SIZES = {
+  ahmedabad: '816 KB',
+  prayagraj: '1.24 MB',
+  chennai: '820 KB',
+  gorakhpur: '643 KB',
+  guwahati: '326 KB',
+  patna: '883 KB',
+  secunderabad: '597 KB',
+  siliguri: '886 KB',
+  thiruvananthapuram: '860 KB',
+  bhubaneswar: '514 KB',
+};
 
 // 20 participating RRBs for CEN 01/2025 (RRB Bengaluru has no ALP posts
 // in this cycle). Order: result-out zones first, then awaited zones.
