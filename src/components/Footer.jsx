@@ -37,7 +37,7 @@ const COLUMNS = [
   {
     title: 'Support',
     links: [
-      { label: 'Help Center', tab: 'contact-us', href: '/contact-us' },
+      { label: 'Help & Support', tab: 'support', href: '/support' },
       { label: 'Contact Us', tab: 'contact-us', href: '/contact-us' },
       { label: 'Privacy Policy', tab: 'privacy-policy', href: '/privacy-policy' },
       { label: 'Terms of Use', tab: 'terms-and-conditions', href: '/terms-and-conditions' },

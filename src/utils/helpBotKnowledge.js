@@ -99,9 +99,9 @@ export const HELP_TOPICS = [
     label: 'Refund / support',
     keywords: ['refund', 'support', 'help', 'problem', 'issue', 'complaint', 'contact', 'galat', 'error', 'not working', 'kaam nahi'],
     answer:
-      'For payment or account problems, send a support ticket below with your UTR or registered email — we reply inside your account. If a question looks wrong, use the report option on that question so it can be fixed and earn you points.',
+      'For payment or account problems, open Help & Support and send a ticket with your Payment ID (it starts with pay_) or registered email — we reply on your ticket and by email. If a question looks wrong, use the report option on that question so it can be fixed and earn you points.',
     answerHi:
-      'Payment ya account ki samasya ke liye neeche support ticket bhejiye, apne UTR ya registered email ke saath. Jawab aapke account mein milega. Koi sawal galat lage to us sawal par report kijiye, wo theek bhi hoga aur points bhi milenge.',
+      'Payment ya account ki samasya ke liye Help & Support mein ticket bhejiye, apne Payment ID (pay_ se shuru hota hai) ya registered email ke saath. Jawab ticket aur email par milega. Koi sawal galat lage to us sawal par report kijiye, wo theek bhi hoga aur points bhi milenge.',
     actions: [{ label: 'Send a support ticket', type: 'support' }],
   },
   {

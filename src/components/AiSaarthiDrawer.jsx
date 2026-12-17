@@ -497,8 +497,8 @@ export default function AiSaarthiDrawer({
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-[15px] font-extrabold leading-tight truncate">
-            {panelTab === 'help' ? 'Help Assistant' : 'AI Saarthi'}
-            <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>
+            {panelTab === 'help' ? 'Help & Support' : 'AI Saarthi'}
+            <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">Instant answers 24×7</span>
           </div>
           <div className="text-[11px] text-sky-100/85 leading-tight truncate">
             {panelTab === 'help' ? 'Online · Instant answers, no limit' : 'Online · Ask anything'}
@@ -543,7 +543,7 @@ export default function AiSaarthiDrawer({
       <div className="px-3.5 pt-2.5 bg-white flex gap-1.5" role="tablist" aria-label="Help or AI Saarthi">
         <button type="button" role="tab" aria-selected={panelTab === 'help'} onClick={() => setPanelTab('help')}
           className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'help' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>
-          <LifeBuoy className="w-3.5 h-3.5" /> Help · No limit
+          <LifeBuoy className="w-3.5 h-3.5" /> Help & Support · No limit
         </button>
         <button type="button" role="tab" aria-selected={panelTab === 'ai'} onClick={() => setPanelTab('ai')}
           className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'ai' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>

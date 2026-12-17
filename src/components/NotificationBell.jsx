@@ -113,15 +113,8 @@ export default function NotificationBell({ user = null, profile = null }) {
           </div>
           <div className="border-t border-[#E4EAF1] pt-3 space-y-2">
             <p className="font-bold text-sm text-[#102A43]">Need help?</p>
-            <input className="w-full rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" placeholder="Subject" value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} />
-            <textarea className="w-full rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" rows={3} placeholder="Your question" value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} />
-            <button className="rounded-full bg-[#102A43] px-4 py-2 text-sm font-extrabold text-white cursor-pointer" disabled={!support.subject || !support.message}
-              onClick={async () => {
-                const supabase = await getSupabaseClient();
-                const { error } = await supabase.from('support_tickets').insert({ user_id: user.id, email: user.email, subject: support.subject, message: support.message });
-                setMsg(error ? error.message : 'Support request sent. Reply will appear here in admin response.');
-                if (!error) setSupport({ subject: '', message: '' });
-              }}>Send to Support</button>
+            <p className="text-[13px] text-[#5B6570]">Payment, Pass, test or account issue — get instant answers or send a ticket. Replies come by email and in My Tickets.</p>
+            <a href="/support" className="inline-block rounded-full bg-[#102A43] px-4 py-2 text-sm font-extrabold text-white">Open Help &amp; Support</a>
           </div>
           {msg && <p className="text-[13px] font-bold text-[#102A43]">{msg}</p>}
         </div>

@@ -544,7 +544,7 @@ export default function SidePanel({
 
         <div className="space-y-0.5">
           <NavItem icon={Settings} label={user ? 'Dashboard & Settings' : 'Account & Settings'} onClick={openAccount} />
-          <NavItem icon={HelpCircle} label="Help Center & Support" tab="contact-us" onClick={() => go({ tab: 'contact-us', search: '' })} />
+          <NavItem icon={HelpCircle} label="Help & Support" tab="support" onClick={() => go({ tab: 'support', search: '' })} />
           {!isAndroidApp() && (
             <NavItem
               icon={Smartphone}

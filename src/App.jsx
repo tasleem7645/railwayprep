@@ -191,6 +191,7 @@ const AuthModal = lazyWithRetry(() => import('./components/AuthModal'), lazy);
 const UserDashboardModal = lazyWithRetry(() => import('./components/UserDashboardModal'), lazy);
 const LegalModal = lazyWithRetry(() => import('./components/LegalModal'), lazy);
 const LegalCompliancePage = lazyWithRetry(() => import('./components/LegalCompliancePage'), lazy);
+const SupportHubView = lazyWithRetry(() => import('./components/SupportHubView'), lazy);
 const PricingPageView = lazyWithRetry(() => import('./components/PricingPageView'), lazy);
 const TestSeriesExplorer = lazyWithRetry(() => import('./components/TestSeriesExplorer'), lazy);
 const PYQExplorerView = lazyWithRetry(() => import('./components/PYQExplorerView'), lazy);
@@ -3141,6 +3142,16 @@ export default function App() {
                 }}
               />
             </>
+          )}
+
+          {activeTab === 'support' && (
+            <SupportHubView
+              user={session?.user || null}
+              profile={profile}
+              onNavigateRoute={setActiveTab}
+              onOpenAuth={(msg) => openAuthPrompt(msg)}
+              onOpenPassPro={() => openPassProModal(null)}
+            />
           )}
 
           {LEGAL_PAGE_KEYS.includes(activeTab) && (
