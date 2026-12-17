@@ -5,21 +5,21 @@ import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 
 // SSC MTS landing (/ssc-mts, /hi/ssc-mts). Official pattern: MTS Examination
 // 2025 (held Feb 2026) — Session-I qualifying no negative, Session-II merit
-// +3/-1, English section English only. 16 shifts are available here; the
-// remaining shifts of the cycle are not publicly available without sign-in,
-// so this page never says "all shifts".
+// +3/-1, English section English only. All 36 shifts of the cycle are
+// available here (36 papers, Feb 2026). Papers are previous-year questions
+// compiled for practice; not an official SSC publication.
 const COPY = {
   en: {
     crumb: 'SSC MTS',
     home: 'Home',
-    badge: '16 Shifts (2025, Held Feb 2026) · 200 Tests',
+    badge: '36 Shifts (2025, Held Feb 2026) · 409 Tests',
     heading: 'SSC MTS — Exam Pattern, Syllabus & Previous-Year Mock Tests',
     intro:
-      'Practise SSC MTS previous-year papers shift by shift: 16 shifts of the 2025 cycle (held February 2026) as full mocks, Session-I and Session-II tests, sectional tests and chapter-wise sets — 200 tests with solutions and leaderboard, on the real two-session CBT pattern. Maths, Reasoning and General Awareness are bilingual (Hindi + English); the English section stays in English only, exactly like the real exam.',
+      'Practise SSC MTS previous-year papers shift by shift: all 36 shifts of the 2025 cycle (held February 2026) as full mocks, Session-I and Session-II tests, sectional tests and chapter-wise sets — 409 tests with solutions and leaderboard, on the real two-session CBT pattern. Maths, Reasoning and General Awareness are bilingual (Hindi + English); the English section stays in English only, exactly like the real exam.',
     chips: ['90 Questions', '270 Marks', '90 Minutes (45+45)', 'Session-I: No Negative', 'Session-II: +3 / −1', 'English Section: English Only'],
     tiles: [
       { icon: Play, title: 'Free Full Mocks', desc: '4 Feb Shift 3, 5 Feb Shift 1 and 5 Feb Shift 2 — full 90-question papers with both sessions, free for everyone.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Start Free Mock' },
-      { icon: Layers, title: 'Session + Sectional + Chapter-wise', desc: '32 session tests, 64 sectional tests and 88 chapter-wise sets. Every chapter Part 1 is free.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Browse 200 Tests' },
+      { icon: Layers, title: 'Session + Sectional + Chapter-wise', desc: '72 session tests, 144 sectional tests and 157 chapter-wise sets. Every chapter Part 1 is free.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Browse 409 Tests' },
       { icon: FileCheck2, title: 'Answer Key Checker', desc: 'Check your SSC MTS Session-I qualifying status, Session-II merit score and expected cutoff after the exam.', href: '/tools/ssc-mts-answer-key-calculator', tab: 'tools/ssc-mts-answer-key-calculator', cta: 'Open Checker' },
       { icon: Gauge, title: 'Daily Quiz', desc: '10 bilingual questions every day to keep Maths, Reasoning and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
     ],
@@ -42,13 +42,13 @@ const COPY = {
     ],
     honestyTitle: 'How These Papers Are Prepared',
     honesty:
-      'SSC does not publish a public archive of MTS question papers. These 16 shifts are compiled from publicly available previous-year paper collections and every answer is verified question by question; solutions are written by RailwayPrep in Hindi and English. The remaining shifts of the 2025 cycle are not publicly available without sign-in, so this series covers 16 shifts — not every shift. Every shift has the full 90 questions of the exam pattern.',
+      'SSC does not publish a public archive of MTS question papers. These 36 shifts are previous-year questions compiled for practice from previous-year paper collections, and every answer is verified question by question; solutions are written by RailwayPrep in Hindi and English. This is a practice compilation by RailwayPrep, not an official SSC publication. Every shift has the full 90 questions of the exam pattern.',
     faqs: [
       { q: 'What is the SSC MTS exam pattern?', a: 'The CBT has 90 questions for 270 marks in two 45-minute sessions. Session-I: Numerical & Mathematical Ability 20 and Reasoning Ability & Problem Solving 20. Session-II: General Awareness 25 and English Language & Comprehension 25. Every question carries 3 marks.' },
       { q: 'How is merit decided in SSC MTS?', a: 'Session-I is qualifying only — you must clear the minimum qualifying percentage in it, but its marks do not count for merit. Merit is decided on Session-II marks (out of 150) only, and the final cutoff is state-wise.' },
       { q: 'Is there negative marking in SSC MTS?', a: 'Session-I has no negative marking. In Session-II, every wrong answer deducts 1 mark (+3 for correct, −1 for wrong). Unattempted questions carry no penalty in either session.' },
       { q: 'Is the English section in Hindi also?', a: 'No. The English Language & Comprehension section is in English only, exactly like the real exam — it stays locked in English even when you switch the test language to Hindi. Maths, Reasoning and General Awareness can be switched between Hindi and English anytime.' },
-      { q: 'How many SSC MTS shifts are available here?', a: '16 shifts of the 2025 cycle (held February 2026) — as 16 full mocks, 32 session tests, 64 sectional tests and 88 chapter-wise sets, 200 tests in total. The remaining shifts are not publicly available without sign-in, so this is not every shift of the cycle.' },
+      { q: 'How many SSC MTS shifts are available here?', a: 'All 36 shifts of the 2025 cycle (held February 2026) — as 36 full mocks, 72 session tests, 144 sectional tests and 157 chapter-wise sets, 409 tests in total.' },
       { q: 'Which SSC MTS tests are free?', a: '72 tests are free: the full papers, session tests and sectional tests of 4 February Shift 3, 5 February Shift 1 and 5 February Shift 2, plus Part 1 of every chapter-wise set. The remaining shifts and parts unlock with Pass Pro.' },
       { q: 'What are the SSC MTS qualifying marks?', a: 'The minimum qualifying percentage in both sessions is 30% for UR, 25% for OBC/EWS and 20% for all other categories. You must qualify in Session-I and Session-II separately; merit is then decided on Session-II marks.' },
     ],
@@ -59,14 +59,14 @@ const COPY = {
   hi: {
     crumb: 'SSC MTS',
     home: 'होम',
-    badge: '16 शिफ्ट (2025, फरवरी 2026 में आयोजित) · 200 टेस्ट',
+    badge: '36 शिफ्ट (2025, फरवरी 2026 में आयोजित) · 409 टेस्ट',
     heading: 'SSC MTS — परीक्षा पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट',
     intro:
-      'SSC MTS के पिछले वर्ष के पेपर शिफ्ट-दर-शिफ्ट हल करें: 2025 चक्र (फरवरी 2026 में आयोजित) की 16 शिफ्ट फुल मॉक, Session-I व Session-II टेस्ट, सेक्शनल टेस्ट और अध्यायवार सेट के रूप में — समाधान और लीडरबोर्ड के साथ 200 टेस्ट, असली दो-सत्र CBT पैटर्न पर। गणित, तर्कशक्ति और सामान्य जागरूकता द्विभाषी (हिंदी + English) हैं; English अनुभाग केवल English में रहता है, बिल्कुल असली परीक्षा की तरह।',
+      'SSC MTS के पिछले वर्ष के पेपर शिफ्ट-दर-शिफ्ट हल करें: 2025 चक्र (फरवरी 2026 में आयोजित) की सभी 36 शिफ्ट फुल मॉक, Session-I व Session-II टेस्ट, सेक्शनल टेस्ट और अध्यायवार सेट के रूप में — समाधान और लीडरबोर्ड के साथ 409 टेस्ट, असली दो-सत्र CBT पैटर्न पर। गणित, तर्कशक्ति और सामान्य जागरूकता द्विभाषी (हिंदी + English) हैं; English अनुभाग केवल English में रहता है, बिल्कुल असली परीक्षा की तरह।',
     chips: ['90 प्रश्न', '270 अंक', '90 मिनट (45+45)', 'Session-I: कोई नेगेटिव नहीं', 'Session-II: +3 / −1', 'English अनुभाग: केवल English'],
     tiles: [
       { icon: Play, title: 'मुफ़्त फुल मॉक', desc: '4 फरवरी शिफ्ट 3, 5 फरवरी शिफ्ट 1 और 5 फरवरी शिफ्ट 2 — दोनों सत्रों सहित पूरे 90 प्रश्नों के पेपर, सबके लिए मुफ़्त।', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'मुफ़्त मॉक शुरू करें' },
-      { icon: Layers, title: 'सत्र + सेक्शनल + अध्यायवार', desc: '32 सत्र टेस्ट, 64 सेक्शनल टेस्ट और 88 अध्यायवार सेट। हर अध्याय का Part 1 मुफ़्त है।', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: '200 टेस्ट देखें' },
+      { icon: Layers, title: 'सत्र + सेक्शनल + अध्यायवार', desc: '72 सत्र टेस्ट, 144 सेक्शनल टेस्ट और 157 अध्यायवार सेट। हर अध्याय का Part 1 मुफ़्त है।', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: '409 टेस्ट देखें' },
       { icon: FileCheck2, title: 'आंसर की चेकर', desc: 'परीक्षा के बाद अपना SSC MTS Session-I अर्हता स्थिति, Session-II मेरिट स्कोर और संभावित कटऑफ देखें।', href: '/tools/ssc-mts-answer-key-calculator', tab: 'tools/ssc-mts-answer-key-calculator', cta: 'चेकर खोलें' },
       { icon: Gauge, title: 'डेली क्विज़', desc: 'रोज़ 10 द्विभाषी प्रश्न — गणित, तर्कशक्ति और GK तेज़ रखें।', href: '/hi/daily-quiz', tab: 'hi/daily-quiz', cta: 'आज का क्विज़ खेलें' },
     ],
@@ -89,13 +89,13 @@ const COPY = {
     ],
     honestyTitle: 'ये पेपर कैसे तैयार किए गए हैं',
     honesty:
-      'SSC MTS के प्रश्न पत्रों का कोई सार्वजनिक संग्रह जारी नहीं करता। ये 16 शिफ्ट सार्वजनिक रूप से उपलब्ध पिछले वर्ष के पेपर संग्रहों से संकलित हैं और हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है; समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। 2025 चक्र की शेष शिफ्ट बिना साइन-इन सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए इस श्रृंखला में 16 शिफ्ट हैं — हर शिफ्ट नहीं। हर शिफ्ट में परीक्षा पैटर्न के पूरे 90 प्रश्न हैं।',
+      'SSC MTS के प्रश्न पत्रों का कोई सार्वजनिक संग्रह जारी नहीं करता। ये 36 शिफ्ट अभ्यास के लिए पिछले वर्ष के प्रश्नों के संग्रहों से संकलित हैं और हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है; समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। यह RailwayPrep का अभ्यास संकलन है, SSC का आधिकारिक प्रकाशन नहीं। हर शिफ्ट में परीक्षा पैटर्न के पूरे 90 प्रश्न हैं।',
     faqs: [
       { q: 'SSC MTS का परीक्षा पैटर्न क्या है?', a: 'CBT में दो 45-मिनट सत्रों में 270 अंकों के 90 प्रश्न होते हैं। Session-I: संख्यात्मक व गणितीय योग्यता 20 और तर्कशक्ति व समस्या समाधान 20। Session-II: सामान्य जागरूकता 25 और English Language & Comprehension 25। हर प्रश्न 3 अंकों का है।' },
       { q: 'SSC MTS में मेरिट कैसे तय होती है?', a: 'Session-I केवल अर्हक है — इसमें न्यूनतम अर्हक प्रतिशत पार करना ज़रूरी है, लेकिन इसके अंक मेरिट में नहीं जुड़ते। मेरिट केवल Session-II के अंकों (150 में से) पर तय होती है और अंतिम कटऑफ राज्यवार होती है।' },
       { q: 'SSC MTS में नेगेटिव मार्किंग है क्या?', a: 'Session-I में कोई नेगेटिव मार्किंग नहीं है। Session-II में हर गलत उत्तर पर 1 अंक कटता है (सही पर +3, गलत पर −1)। छोड़े गए प्रश्नों पर किसी भी सत्र में कोई दंड नहीं है।' },
       { q: 'English अनुभाग हिंदी में भी होता है क्या?', a: 'नहीं। English Language & Comprehension अनुभाग केवल English में होता है, बिल्कुल असली परीक्षा की तरह — टेस्ट भाषा हिंदी करने पर भी यह English में लॉक रहता है। गणित, तर्कशक्ति और सामान्य जागरूकता कभी भी हिंदी और English के बीच बदले जा सकते हैं।' },
-      { q: 'यहाँ SSC MTS की कितनी शिफ्ट उपलब्ध हैं?', a: '2025 चक्र (फरवरी 2026 में आयोजित) की 16 शिफ्ट — 16 फुल मॉक, 32 सत्र टेस्ट, 64 सेक्शनल टेस्ट और 88 अध्यायवार सेट के रूप में, कुल 200 टेस्ट। शेष शिफ्ट बिना साइन-इन सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए यह चक्र की हर शिफ्ट नहीं है।' },
+      { q: 'यहाँ SSC MTS की कितनी शिफ्ट उपलब्ध हैं?', a: '2025 चक्र (फरवरी 2026 में आयोजित) की सभी 36 शिफ्ट — 36 फुल मॉक, 72 सत्र टेस्ट, 144 सेक्शनल टेस्ट और 157 अध्यायवार सेट के रूप में, कुल 409 टेस्ट।' },
       { q: 'कौन-से SSC MTS टेस्ट मुफ़्त हैं?', a: '72 टेस्ट मुफ़्त हैं: 4 फरवरी शिफ्ट 3, 5 फरवरी शिफ्ट 1 और 5 फरवरी शिफ्ट 2 के फुल पेपर, सत्र टेस्ट व सेक्शनल टेस्ट, साथ ही हर अध्यायवार सेट का Part 1। शेष शिफ्ट और भाग Pass Pro से खुलते हैं।' },
       { q: 'SSC MTS में न्यूनतम अर्हक अंक कितने हैं?', a: 'दोनों सत्रों में न्यूनतम अर्हक प्रतिशत UR के लिए 30%, OBC/EWS के लिए 25% और अन्य सभी श्रेणियों के लिए 20% है। Session-I और Session-II में अलग-अलग अर्हता ज़रूरी है; फिर मेरिट Session-II के अंकों पर तय होती है।' },
     ],

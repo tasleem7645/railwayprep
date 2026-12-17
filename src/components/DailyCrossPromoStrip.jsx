@@ -4,7 +4,7 @@ import { TEST_COUNT_LABEL } from '../constants';
 
 /**
  * Shared Flagship Paper Light + Cool Midnight Dark Mode cross-promotion row
- * highlighting All-India Mixed Live Contest (🔥 HOT), 3,880+ CBT Mock Series,
+ * highlighting All-India Mixed Live Contest (🔥 HOT), 4,090+ CBT Mock Series,
  * and Digialm Answer Key Checker across portal views.
  */
 export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock = null, hi = false }) {

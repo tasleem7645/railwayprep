@@ -1077,7 +1077,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['RRB Group D Level-1 (CEN 09/2025)', '48 Official 100-Q Bilingual Shifts + Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
               ['RRB Technician Grade III (CEN 02/2024)', '23 Full 100-Q Shifts + 92 Subject Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
               ['SSC GD Constable 2026', '60 Shifts (80 Qs / 60 Mins) + 240 Sectionals + 267 Chapter-wise', '3 Shifts + Chapter Part 1 Free', '+2 Correct, -0.25 Negative'],
-              ['SSC MTS 2025 (Held Feb 2026)', '16 Shifts (90 Qs / 90 Mins) + 32 Session + 64 Sectionals + 88 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
+              ['SSC MTS 2025 (Held Feb 2026)', '36 Shifts (90 Qs / 90 Mins) + 72 Session + 144 Sectionals + 157 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
             ]
           )}
         </section>

@@ -1998,7 +1998,7 @@ export default function AnswerKeyCheckerPanel({
                   onClick={() => goRoute('mock-tests')}
                   className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#252936] hover:bg-[#313748] border border-white/10 text-slate-100 font-bold text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <span>3,880+ CBT Mocks →</span>
+                  <span>4,090+ CBT Mocks →</span>
                 </button>
               </div>
             </div>
@@ -3958,7 +3958,7 @@ export default function AnswerKeyCheckerPanel({
               1 Yr + 6M Free · ₹350 → ₹99 Only
             </span>
             <h3 className="text-base sm:text-xl font-extrabold text-white">
-              Boost Your CBT-2 Rank with 3,880+ Mock Tests &amp; 21,483+ Solved PYQs
+              Boost Your CBT-2 Rank with 4,090+ Mock Tests &amp; 21,483+ Solved PYQs
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
               Full-length TCS iON / Digialm interface mocks, shift-wise PYQ practice, and ₹40 Signup + ₹40/Refer bonus.
