@@ -35,6 +35,7 @@ import {
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
 import { mapTrackKeyToNestedState, normalizeSelection } from './utils/testSeriesHierarchy';
 import { isGuestDemoTest, isLoginFreeTest } from './utils/testAccess';
+import { computeTestScore } from './utils/testScoring';
 import { isLivePortalTest } from './utils/liveClockConfig';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
@@ -334,7 +335,7 @@ function RouteLoadingFallback({ route }) {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#111827] dark:text-[#E2E8F0] tabular-nums">
-                  3,680+ CBT Mocks
+                  3,880+ CBT Mocks
                 </span>
               </div>
               <div className="space-y-2.5">
@@ -1908,9 +1909,9 @@ export default function App() {
         else wrongCount++;
       }
     });
-    const pos = test.positiveMarks || 1;
-    const neg = test.negativeMarks || 0.33;
-    const rawScore = Number(Math.max(0, correctCount * pos - wrongCount * neg).toFixed(2));
+    const pos = test.positiveMarks ?? 1;
+    const scored = computeTestScore(test, answers);
+    const rawScore = scored.score;
     const attempted = correctCount + wrongCount;
     const accuracy = attempted > 0 ? Number(((correctCount / attempted) * 100).toFixed(2)) : 0;
 
@@ -1982,7 +1983,7 @@ export default function App() {
         saveAttemptSummary({
           testId: test.id,
           score: rawScore,
-          totalMarks: test.totalMarks || test.maxMarks || test.questions.length * pos,
+          totalMarks: scored.maxMarks || test.totalMarks || test.maxMarks || test.questions.length * pos,
           correctCount,
           wrongCount,
           accuracy,
@@ -2060,7 +2061,7 @@ export default function App() {
             test_id: test.id,
             test_title: test.title,
             score: rawScore,
-            total_marks: test.maxMarks || test.questions.length * pos,
+            total_marks: scored.maxMarks || test.maxMarks || test.questions.length * pos,
             correct_count: correctCount,
             wrong_count: wrongCount,
             unattempted_count: unattemptedCount,

@@ -11,6 +11,7 @@ import { trackEvent } from '../analytics';
 import { saveSavedSession, removeSavedSession } from '../utils/savedTestSessions';
 import { enableExamWakeLock, releaseExamWakeLock, triggerNativeHaptic } from '../utils/nativeAppBridge';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
+import { computeTestScore } from '../utils/testScoring';
 
 export default function CBTMockTestModal({
   test,
@@ -475,9 +476,7 @@ export default function CBTMockTestModal({
         else wrongCount += 1;
       });
       const attemptedCount = correctCount + wrongCount;
-      const score =
-        correctCount * (test.positiveMarks || 1) -
-        wrongCount * (test.negativeMarks || 0.33);
+      const score = computeTestScore({ ...test, questions }, answers).score;
       trackEvent('mock_complete', {
         exam: test.exam,
         test_id: test.id,
@@ -682,8 +681,9 @@ export default function CBTMockTestModal({
   if (!hasStarted) {
     const totalQuestions = questions?.length || 75;
     const maxMarks = test.maxMarks || 75.0;
-    const posMarks = test.positiveMarks || 1.0;
-    const negMarks = test.negativeMarks || 0.33;
+    const posMarks = test.positiveMarks ?? 1.0;
+    const negMarks = test.negativeMarks ?? 0.33;
+    const isMts = test.examYear === 'ssc-mts-2025';
 
     return (
       <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col justify-between overflow-y-auto overscroll-contain`}>
@@ -739,8 +739,12 @@ export default function CBTMockTestModal({
               <div className="flex items-start gap-2.5">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
-                  You will be awarded <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks} mark</strong> for each correct answer and{' '}
-                  <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> will be deducted for each wrong answer.
+                  {isMts ? (
+                    <>Session-I (Maths + Reasoning) is <strong>qualifying only — +3 for correct, no negative marking</strong>. Session-II (General Awareness + English) decides merit — <strong className="text-[#16A34A] dark:text-[#4ADE80]">+3</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-1</strong> for each wrong answer. The English section is in English only, like the real exam; other sections can be switched between Hindi and English.</>
+                  ) : (
+                    <>You will be awarded <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks} mark</strong> for each correct answer and{' '}
+                    <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> will be deducted for each wrong answer.</>
+                  )}
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
@@ -1032,7 +1036,7 @@ export default function CBTMockTestModal({
                       +{test.positiveMarks}
                     </span>
                     <span className="min-w-[46px] text-center px-2 py-0.5 rounded-full bg-[#FBE3E0] dark:bg-[#DC2626]/20 text-[#DC2626] dark:text-[#F87171] tabular-nums" title="Marks deducted for a wrong answer">
-                      -{test.negativeMarks}
+                      {currentQ.session === 1 ? 'No negative' : `-${test.negativeMarks ?? 0.33}`}
                     </span>
                     {currentQ._replacement && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#B34700] dark:text-[#FB923C] border border-[#F5C6A8] dark:border-[#EA580C]/40 font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
@@ -1050,7 +1054,7 @@ export default function CBTMockTestModal({
                       aria-label="Question language"
                       value={currentQLang}
                       disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? 'Part-D language is locked for this attempt' : undefined}
+                      title={currentQ.partDVariant ? (test.examYear === 'ssc-mts-2025' ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >
@@ -1438,7 +1442,7 @@ export default function CBTMockTestModal({
                 <div key={q.id} className="p-4 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs sm:text-sm">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">Q.{idx + 1} ({q.section})</span>
-                    <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / -{test.negativeMarks}</span>
+                    <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / {q.session === 1 ? 'No negative' : `-${test.negativeMarks ?? 0.33}`}</span>
                   </div>
                   <QuestionContentRenderer
                     text={q.question[q.partDVariant || globalLang] || q.question['en'] || q.question['hi']}
@@ -1490,7 +1494,7 @@ export default function CBTMockTestModal({
 
             <div className="text-xs text-[#1C2733] dark:text-[#CBD5E1] space-y-2.5 leading-relaxed">
               <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
-              <p>• <strong>Marking Scheme:</strong> +{test.positiveMarks} mark for each correct answer; -{test.negativeMarks} mark for each wrong answer.</p>
+              <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
               <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
               <p>• <strong>Save &amp; Exit:</strong> You can pause and exit anytime using the Pause icon; all your answers and remaining time are preserved.</p>
             </div>

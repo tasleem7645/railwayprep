@@ -277,7 +277,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 3,680+ tests.
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 3,880+ tests.
             </p>
           </div>
 
@@ -286,7 +286,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>View All (3,680+)</span>
+            <span>View All (3,880+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -423,7 +423,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all 3,680+ shifts &amp; sectionals.
+              Launch an authentic bilingual CBT paper in 1 click, or browse all 3,880+ shifts &amp; sectionals.
             </p>
           </div>
           <button
@@ -431,7 +431,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>All 3,680+ Tests</span>
+            <span>All 3,880+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -467,7 +467,7 @@ export default function HomeShowcaseSections({
             </div>
             <div>
               <div className="text-sm font-semibold text-[#102A43]">
-                Explore All 3,680+ Official Shifts, Sectionals &amp; 15 ITI Trades
+                Explore All 3,880+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
               <div className="text-xs text-[#5B6570] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
@@ -667,7 +667,7 @@ export default function HomeShowcaseSections({
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
               <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
-                Unlock 3,680+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
+                Unlock 3,880+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
                 Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
