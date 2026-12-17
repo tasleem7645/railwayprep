@@ -667,7 +667,7 @@ export default function SuperCoachingView({
               onClick={() => goRoute('mock-tests')}
               className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
             >
-              3,110+ CBT Mocks →
+              3,680+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -1580,7 +1580,7 @@ export default function SuperCoachingView({
         </div>
       )}
 
-      {/* Bottom Dual Promo Strip (Site Core Strengths: 3,110+ CBT Mocks & Answer Key Checker) */}
+      {/* Bottom Dual Promo Strip (Site Core Strengths: 3,680+ CBT Mocks & Answer Key Checker) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rp-keep-dark p-5 sm:p-6 rounded-2xl bg-[#181B22] border border-white/10 flex flex-col justify-between gap-4 text-white">
           <div>
@@ -1589,7 +1589,7 @@ export default function SuperCoachingView({
               Test Your Revised Chapters in a Real TCS CBT Mock
             </h3>
             <p className="text-xs text-white/75 mt-1">
-              3,110+ RRB ALP, NTPC, Group D &amp; JE shifts with bilingual UI &amp; instant AIR.
+              3,680+ RRB ALP, NTPC, Group D &amp; JE shifts with bilingual UI &amp; instant AIR.
             </p>
           </div>
           <button
@@ -1598,7 +1598,7 @@ export default function SuperCoachingView({
             className="w-full sm:w-auto min-h-[42px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <ClipboardList className="w-4 h-4" />
-            <span>Explore 3,110+ Mock Tests →</span>
+            <span>Explore 3,680+ Mock Tests →</span>
           </button>
         </div>
 

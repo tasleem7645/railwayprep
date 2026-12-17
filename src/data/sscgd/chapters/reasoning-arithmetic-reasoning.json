@@ -1,0 +1,1561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Pipes and Cistern",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "medium",
+  "question": {
+   "en": "Two pipes can fill a tank in 12 hours and 18 hours, respectively. A third pipe can empty the tank in 9 hours. If all three pipes are opened together, in how much time will the tank be filled?",
+   "hi": "दो नल एक टैंक को क्रमशः 12 घंटे और 18 घंटे में भर सकते हैं। एक तीसरा नल टैंक को 9 घंटे में खाली कर सकता है। यदि तीनों नल एक साथ खोले जाएँ, तो टैंक कितने समय में भरेगा?"
+  },
+  "options": {
+   "en": [
+    "18 hours",
+    "36 hours",
+    "24 hours",
+    "12 hours"
+   ],
+   "hi": [
+    "18 घंटे",
+    "36 घंटे",
+    "24 घंटे",
+    "12 घंटे"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Add filling rates and subtract emptying rate.",
+   "keyConcept": "Rates add and subtract",
+   "en": "Net rate = 1/12 + 1/18 − 1/9 = 1/36 tank per hour, so filling takes 36 hours.",
+   "hi": "शुद्ध दर = 1/12 + 1/18 − 1/9 = 1/36 टैंक प्रति घंटा, इसलिए भरने में 36 घंटे लगेंगे।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 8,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer divisible by 45, 60 and 75?",
+   "hi": "45, 60 और 75 से विभाज्य सबसे छोटा धनात्मक पूर्णांक कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "180",
+    "300",
+    "450",
+    "900"
+   ],
+   "hi": [
+    "180",
+    "300",
+    "450",
+    "900"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find LCM.",
+   "keyConcept": "LCM",
+   "en": "LCM of 45, 60, 75 = 900.",
+   "hi": "45, 60, 75 का LCM = 900।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Heads and Legs",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "There are cows and hens. The total number of heads is 50 and total number of legs is 140. How many cows are there?",
+   "hi": "गायें और मुर्गियाँ हैं। कुल सिर 50 और कुल पैर 140 हैं। गायें कितनी हैं?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "25",
+    "30",
+    "35"
+   ],
+   "hi": [
+    "20",
+    "25",
+    "30",
+    "35"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Set up equations.",
+   "keyConcept": "Heads and legs",
+   "en": "Let cows = x: 4x + 2(50-x) = 140, so x = 20.",
+   "hi": "गायें x मानें: 4x + 2(50-x) = 140, अतः x = 20।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer that is divisible by all 25, 30 and 40?",
+   "hi": "वह सबसे छोटा धनात्मक पूर्णांक कौन सा है जो 25, 30 और 40 सभी से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "150",
+    "200",
+    "300",
+    "600"
+   ],
+   "hi": [
+    "150",
+    "200",
+    "300",
+    "600"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the LCM by prime factorisation.",
+   "keyConcept": "LCM = highest powers of primes",
+   "en": "25=5², 30=2×3×5 and 40=2³×5. LCM = 2³×3×5² = 8×3×25 = 600.",
+   "hi": "25=5², 30=2×3×5 और 40=2³×5। LCM = 2³×3×5² = 8×3×25 = 600।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 1"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Earnings Calculation",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "A fruit seller sold 200 kg of grapes at ₹15 per kg and 100 kg of oranges at ₹10 per kg. Find his total earnings.",
+   "hi": "एक फल विक्रेता ने ₹15 प्रति किलोग्राम की दर से 200 किलोग्राम अंगूर और ₹10 प्रति किलोग्राम की दर से 100 किलोग्राम संतरे बेचे। उसकी कुल कमाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,000",
+    "₹4,000",
+    "₹3,500",
+    "₹4,500"
+   ],
+   "hi": [
+    "₹3,000",
+    "₹4,000",
+    "₹3,500",
+    "₹4,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Add earnings from both fruits.",
+   "keyConcept": "Total = quantity × rate, summed",
+   "en": "Grapes earn 200×15 = ₹3,000 and oranges earn 100×10 = ₹1,000. Total = ₹4,000.",
+   "hi": "अंगूरों से 200×15 = ₹3,000 और संतरों से 100×10 = ₹1,000 मिले। कुल = ₹4,000।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 1"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer that is divisible by all 12, 15 and 20?",
+   "hi": "सभी 12, 15 और 20 से विभाज्य सबसे छोटा धनात्मक पूर्णांक कौन सा है?"
+  },
+  "options": {
+   "en": [
+    "60",
+    "120",
+    "180",
+    "240"
+   ],
+   "hi": [
+    "60",
+    "120",
+    "180",
+    "240"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "LCM",
+   "keyConcept": "Number System",
+   "en": "The required number is LCM(12, 15, 20) = 60.",
+   "hi": "आवश्यक संख्या LCM(12, 15, 20) = 60 है।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 3"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Notes Denomination",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "A person has ₹7600 in the denominations of ₹10, ₹20, ₹50, ₹100, and ₹200 notes. The number of notes of each denomination is equal. Find the total number of notes.",
+   "hi": "एक व्यक्ति के पास ₹10, ₹20, ₹50, ₹100 और ₹200 के नोटों में ₹7600 है। प्रत्येक राशि के नोटों की संख्या बराबर है। कुल नोटों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "130",
+    "120",
+    "110",
+    "100"
+   ],
+   "hi": [
+    "130",
+    "120",
+    "110",
+    "100"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Notes Denomination",
+   "keyConcept": "Arithmetic",
+   "en": "With x notes of each kind, 380x = 7600, so x = 20 and total notes = 5 × 20 = 100.",
+   "hi": "प्रत्येक प्रकार के x नोट हों तो 380x = 7600, अर्थात x = 20 और कुल नोट = 5 × 20 = 100।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 3"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer that is divisible by all 18, 24 and 30?",
+   "hi": "वह सबसे छोटा धनात्मक पूर्णांक कौन सा है जो 18, 24 और 30 सभी से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "180",
+    "240",
+    "360",
+    "540"
+   ],
+   "hi": [
+    "180",
+    "240",
+    "360",
+    "540"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Take LCM via prime factorisation.",
+   "keyConcept": "LCM",
+   "en": "18=2×3², 24=2³×3, 30=2×3×5. LCM = 2³×3²×5 = 360.",
+   "hi": "18=2×3², 24=2³×3, 30=2×3×5। LCM = 2³×3²×5 = 360।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 2"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Simple Interest",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "Find the difference between the simple interest on ₹6,000 at 12% per annum for 3 years and 2 years.",
+   "hi": "₹6,000 पर 12% प्रति वर्ष की दर से 3 वर्ष और 2 वर्ष के साधारण ब्याज के बीच का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹600",
+    "₹700",
+    "₹720",
+    "₹750"
+   ],
+   "hi": [
+    "₹600",
+    "₹700",
+    "₹720",
+    "₹750"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Difference equals one year's interest.",
+   "keyConcept": "Simple interest",
+   "en": "The difference is one year's interest: 6000×12/100 = ₹720.",
+   "hi": "अंतर एक वर्ष के ब्याज के बराबर है: 6000×12/100 = ₹720।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 2"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 7,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Age Comparison",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "Manoj is younger than Sanjay but older than Rohit. Anil is older than Sanjay but younger than Vikas. Who is the youngest?",
+   "hi": "मनोज, संजय से छोटा है लेकिन रोहित से बड़ा है। अनिल, संजय से बड़ा है लेकिन विकास से छोटा है। सबसे छोटा कौन है?"
+  },
+  "options": {
+   "en": [
+    "Rohit",
+    "Manoj",
+    "Anil",
+    "Sanjay"
+   ],
+   "hi": [
+    "रोहित",
+    "मनोज",
+    "अनिल",
+    "संजय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Chain the age relations.",
+   "keyConcept": "Order ranking",
+   "en": "Vikas > Anil > Sanjay > Manoj > Rohit, so Rohit is the youngest.",
+   "hi": "विकास > अनिल > संजय > मनोज > रोहित, अतः सबसे छोटा रोहित है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 2"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer that is divisible by all 5, 8, 9 and 10?",
+   "hi": "वह सबसे छोटा धनात्मक पूर्णांक कौन सा है जो 5, 8, 9 और 10 सभी से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "180",
+    "240",
+    "360",
+    "720"
+   ],
+   "hi": [
+    "180",
+    "240",
+    "360",
+    "720"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find LCM.",
+   "keyConcept": "LCM",
+   "en": "LCM(5,8,9,10)=8×9×5=360.",
+   "hi": "LCM(5,8,9,10)=8×9×5=360।"
+  },
+  "sourceShift": "04 May 2026 Shift 1"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Average",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The average score of 40 students is 72. The average score of another 20 students is 78. Find the average score of all 60 students.",
+   "hi": "40 छात्रों का औसत स्कोर 72 है। अन्य 20 छात्रों का औसत स्कोर 78 है। सभी 60 छात्रों का औसत स्कोर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "73",
+    "74",
+    "75",
+    "76"
+   ],
+   "hi": [
+    "73",
+    "74",
+    "75",
+    "76"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Weighted average.",
+   "keyConcept": "Combined average",
+   "en": "(40×72+20×78)/60 = 4440/60 = 74.",
+   "hi": "(40×72+20×78)/60 = 4440/60 = 74।"
+  },
+  "sourceShift": "04 May 2026 Shift 1"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Consecutive Numbers",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "If the sum of three consecutive odd numbers is 111, what is the largest number?",
+   "hi": "यदि तीन क्रमिक विषम संख्याओं का योग 111 है, तो सबसे बड़ी संख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "37",
+    "35",
+    "33",
+    "39"
+   ],
+   "hi": [
+    "37",
+    "35",
+    "33",
+    "39"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Divide the sum by 3 to get the middle number",
+   "keyConcept": "Consecutive odd numbers differ by 2",
+   "en": "The middle number is 111 ÷ 3 = 37, so the numbers are 35, 37 and 39; the largest is 39.",
+   "hi": "बीच वाली संख्या 111 ÷ 3 = 37 है, इसलिए संख्याएँ 35, 37 और 39 हैं; सबसे बड़ी 39 है।"
+  },
+  "sourceShift": "04 May 2026 Shift 3"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Average",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the average of the numbers 15, 18, 19, 26 and 30?",
+   "hi": "क्रमशः 15, 18, 19, 26 और 30 का औसत क्या है?"
+  },
+  "options": {
+   "en": [
+    "20.5",
+    "21.6",
+    "22.0",
+    "23.0"
+   ],
+   "hi": [
+    "20.5",
+    "21.6",
+    "22.0",
+    "23.0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Add all numbers and divide by the count",
+   "keyConcept": "Average = sum ÷ count",
+   "en": "Sum = 15+18+19+26+30 = 108. Average = 108 ÷ 5 = 21.6.",
+   "hi": "योग = 15+18+19+26+30 = 108। औसत = 108 ÷ 5 = 21.6।"
+  },
+  "sourceShift": "04 May 2026 Shift 3"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Heads and Legs",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "In a farm, there are cows and hens. The total number of heads is 50 and the total number of legs is 140. How many hens are there?",
+   "hi": "एक खेत में कुछ गाय और मुर्गियाँ हैं। सिरों की कुल संख्या 50 है और पैरों की कुल संख्या 140 है। खेत में कितनी मुर्गियाँ हैं?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "25",
+    "30",
+    "15"
+   ],
+   "hi": [
+    "20",
+    "25",
+    "30",
+    "15"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Assume all hens first",
+   "keyConcept": "Extra legs ÷ 2 = cows",
+   "en": "If all 50 were hens legs would be 100; the extra 40 legs mean 20 cows, leaving 30 hens.",
+   "hi": "यदि सभी 50 मुर्गियाँ होतीं तो पैर 100 होते; अतिरिक्त 40 पैरों का अर्थ है 20 गाय, इसलिए मुर्गियाँ 30 हैं।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ratio and Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two students is 5 : 7. The difference between their ages is 8 years. 7 years ago from present, what was the ratio of the ages of these two students?",
+   "hi": "दो छात्रों की वर्तमान आयु का अनुपात 5 : 7 है। उनकी आयु के बीच का अंतर 8 वर्ष है। वर्तमान से 7 वर्ष पूर्व, इन दोनों छात्रों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "10 : 21",
+    "13 : 21",
+    "12 : 23",
+    "11 : 23"
+   ],
+   "hi": [
+    "10 : 21",
+    "13 : 21",
+    "12 : 23",
+    "11 : 23"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find x from difference.",
+   "keyConcept": "Age ratio",
+   "en": "Ages 5x and 7x with 2x=8 give x=4, so ages are 20 and 28. Seven years ago: 13 and 21, ratio 13:21.",
+   "hi": "आयु 5x और 7x, 2x=8 से x=4, आयु 20 और 28 वर्ष। 7 वर्ष पूर्व 13 और 21, अनुपात 13:21।"
+  },
+  "sourceShift": "05 May 2026 Shift 3"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "Father's age 15 years ago from present was 6 times of the age of his son 3 years ago from present. Son's age after 11 years from present is 16 years. What is the ratio of present ages of father and son?",
+   "hi": "वर्तमान से 15 वर्ष पहले पिता की आयु, वर्तमान से 3 वर्ष पहले उसके पुत्र की आयु की 6 गुनी थी। वर्तमान से 11 वर्ष बाद पुत्र की आयु 16 वर्ष है। पिता और पुत्र की वर्तमान आयु का अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "21 : 5",
+    "23 : 9",
+    "27 : 5",
+    "31 : 11"
+   ],
+   "hi": [
+    "21 : 5",
+    "23 : 9",
+    "27 : 5",
+    "31 : 11"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find son's present age first.",
+   "keyConcept": "Age equations",
+   "en": "Son is now 16-11=5. Father 15 years ago was 6×(5-3)=12, so father is now 27. Ratio 27:5.",
+   "hi": "पुत्र की वर्तमान आयु 16-11=5 है। 15 वर्ष पहले पिता 6×(5-3)=12 वर्ष के थे, अतः अब 27 वर्ष के हैं। अनुपात 27:5 है।"
+  },
+  "sourceShift": "06 May 2026 Shift 2"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "medium",
+  "question": {
+   "en": "8 years ago from present the ratio of L and M's age was 5 : 6. After 5 years from present their age will be in the ratio 6 : 7. What is the respective ratio of present ages of L and M?",
+   "hi": "वर्तमान से 8 वर्ष पूर्व L और M की आयु का अनुपात 5 : 6 था। वर्तमान से 5 वर्ष बाद उनकी आयु का अनुपात 6 : 7 होगा। L और M की वर्तमान आयु का संबंधित अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "72 : 53",
+    "73 : 86",
+    "24 : 33",
+    "63 : 59"
+   ],
+   "hi": [
+    "72 : 53",
+    "73 : 86",
+    "24 : 33",
+    "63 : 59"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "13 years between the two ratio points equals 1 unit.",
+   "keyConcept": "Age ratio",
+   "en": "One ratio unit equals 13 years, so 8 years ago ages were 65 and 78; present ages 73 and 86, ratio 73:86.",
+   "hi": "एक अनुपात इकाई 13 वर्ष है, अतः 8 वर्ष पहले आयु 65 और 78 थी; वर्तमान आयु 73 और 86, अनुपात 73:86 है।"
+  },
+  "sourceShift": "07 May 2026 Shift 1"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 7 : 12. The sum of their ages is 57. 6 years ago from now, what was the ratio of the ages of the two persons?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 7 : 12 है। उनकी आयु का योग 57 है। अब से 6 वर्ष पहले, दोनों व्यक्तियों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "3 : 2",
+    "1 : 2",
+    "5 : 7",
+    "3 : 5"
+   ],
+   "hi": [
+    "3 : 2",
+    "1 : 2",
+    "5 : 7",
+    "3 : 5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find present ages from sum 57.",
+   "keyConcept": "Age ratio",
+   "en": "Present ages are in ratio 7:12 with sum 57, i.e. 21 and 36. Six years ago they were 15 and 30, ratio 1:2.",
+   "hi": "वर्तमान आयु का अनुपात 7:12 और योग 57 है, अर्थात आयु 21 और 36 वर्ष। 6 वर्ष पहले आयु 15 और 30 थी, अनुपात 1:2।"
+  },
+  "sourceShift": "07 May 2026 Shift 3",
+  "sourceNote": "English punctuation merged 57 and 6 years; separated. Original defect note: English stem punctuation defect '57.6 years ago' on page; Hindi version makes clear sum is 57 and time is 6 years ago. Kept as printed."
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Age Ratio",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of M and S is 5 : 7. M is 6 years younger than S. What will be the ratio of M's age to S's age after 9 years?",
+   "hi": "M तथा S की वर्तमान आयु का अनुपात 5 : 7 है। M, S से 6 वर्ष छोटा है। 9 वर्ष पश्चात M की आयु तथा S की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "3 : 5",
+    "4 : 5",
+    "7 : 5",
+    "5 : 7"
+   ],
+   "hi": [
+    "3 : 5",
+    "4 : 5",
+    "7 : 5",
+    "5 : 7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use the standard method for Age Ratio.",
+   "keyConcept": "Ratio",
+   "en": "2 parts = 6 years, so ages are 15 and 21; after 9 years, 24 : 30 = 4 : 5.",
+   "hi": "2 भाग = 6 वर्ष, अतः आयु 15 और 21 वर्ष है; 9 वर्ष बाद 24 : 30 = 4 : 5 होगा।"
+  },
+  "sourceShift": "08 May 2026 Shift 2"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ratio and Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 2 : 5. The sum of their ages is 21. What will be the ratio of ages of the two persons after 7 years from present?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 2 : 5 है। उनकी आयु का योग 21 है। वर्तमान से 7 वर्ष बाद दोनों व्यक्तियों की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "13 : 22",
+    "11 : 23",
+    "12 : 23",
+    "17 : 21"
+   ],
+   "hi": [
+    "13 : 22",
+    "11 : 23",
+    "12 : 23",
+    "17 : 21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Split 21 in the ratio 2 : 5 first.",
+   "keyConcept": "Age ratio",
+   "en": "Present ages are 6 and 15 years. After 7 years they will be 13 and 22, so the ratio is 13 : 22.",
+   "hi": "वर्तमान आयु 6 और 15 वर्ष हैं। 7 वर्ष बाद वे 13 और 22 होंगी, अतः अनुपात 13 : 22 है।"
+  },
+  "sourceShift": "09 May 2026 Shift 1"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "hard",
+  "question": {
+   "en": "5 years ago from present the ratio of L and M's age was 1 : 3. After 3 years from present their age will be in the ratio 2 : 5. What is the respective ratio of present ages of L and M?",
+   "hi": "वर्तमान से 5 वर्ष पहले L और M की आयु का अनुपात 1 : 3 था। वर्तमान से 3 वर्ष बाद उनकी आयु का अनुपात 2 : 5 होगा। L और M की वर्तमान आयु का संबंधित अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "29 : 77",
+    "32 : 53",
+    "73 : 29",
+    "55 : 21"
+   ],
+   "hi": [
+    "29 : 77",
+    "32 : 53",
+    "73 : 29",
+    "55 : 21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Set up two ratio equations.",
+   "keyConcept": "Age ratios",
+   "en": "Let present ages be L and M. (L-5)/(M-5) = 1/3 gives M = 3L - 10. (L+3)/(M+3) = 2/5 then gives L = 29 and M = 77. Present ratio is 29 : 77.",
+   "hi": "वर्तमान आयु L और M मानें। (L-5)/(M-5) = 1/3 से M = 3L - 10। फिर (L+3)/(M+3) = 2/5 से L = 29 और M = 77 मिलता है। वर्तमान अनुपात 29 : 77 है।"
+  },
+  "sourceShift": "09 May 2026 Shift 3"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of M and S is 1 : 5. M is 8 years younger than S. What will be the ratio of M's age to S's age after 7 years?",
+   "hi": "M और S की वर्तमान आयु का अनुपात 1 : 5 है। M, S से 8 वर्ष छोटा है। 7 वर्ष बाद M की आयु का S की आयु से अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "4 : 13",
+    "5 : 17",
+    "3 : 16",
+    "9 : 17"
+   ],
+   "hi": [
+    "4 : 13",
+    "5 : 17",
+    "3 : 16",
+    "9 : 17"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Let ages be x and 5x and use the difference.",
+   "keyConcept": "Age ratio with difference",
+   "en": "5x-x=8 gives x=2, so ages are 2 and 10. After 7 years they are 9 and 17, ratio 9 : 17.",
+   "hi": "5x-x=8 से x=2, अतः आयु 2 और 10 वर्ष है। 7 वर्ष बाद 9 और 17 होंगी, अनुपात 9 : 17।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two students is 11 : 5. The difference between their ages is 18 years. What will be the ratio of ages of these two students after 5 years from present?",
+   "hi": "दो छात्रों की वर्तमान आयु का अनुपात 11 : 5 है। उनकी आयु के बीच का अंतर 18 वर्ष है। वर्तमान से 5 वर्ष बाद इन दोनों छात्रों की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "17 : 9",
+    "20 : 11",
+    "19 : 10",
+    "13 : 5"
+   ],
+   "hi": [
+    "17 : 9",
+    "20 : 11",
+    "19 : 10",
+    "13 : 5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Let ages be 11x and 5x; 6x=18.",
+   "keyConcept": "Age ratio with difference",
+   "en": "6x=18 gives x=3, ages 33 and 15. After 5 years: 38 and 20, ratio 19 : 10.",
+   "hi": "6x=18 से x=3, आयु 33 और 15 वर्ष। 5 वर्ष बाद 38 और 20, अनुपात 19 : 10।"
+  },
+  "sourceShift": "18 May 2026 Shift 2"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of S and T is 5 : 3. After 2 years, their ages will be in the ratio of 7 : 5. What will be the age of S after 3 years from present?",
+   "hi": "S और T की वर्तमान आयु का अनुपात 5 : 3 है। 2 वर्ष बाद, उनकी आयु का अनुपात 7 : 5 होगा। वर्तमान से 3 वर्ष बाद S की आयु क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "8 years",
+    "6 years",
+    "10 years",
+    "16 years"
+   ],
+   "hi": [
+    "8 वर्ष",
+    "6 वर्ष",
+    "10 वर्ष",
+    "16 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Let ages be 5x and 3x.",
+   "keyConcept": "Ratio equation",
+   "en": "(5x+2)/(3x+2)=7/5 gives x=1, so S is 5 now and 8 after 3 years.",
+   "hi": "(5x+2)/(3x+2)=7/5 से x=1 मिलता है, अतः S की वर्तमान आयु 5 और 3 वर्ष बाद 8 वर्ष होगी।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 5 : 12. The sum of their ages is 34. 3 years ago from now, what was the ratio of the ages of the two persons?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 5 : 12 है। उनकी आयु का योग 34 है। अब से 3 वर्ष पूर्व, दो व्यक्तियों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "2 : 5",
+    "5 : 3",
+    "1 : 3",
+    "7 : 9"
+   ],
+   "hi": [
+    "2 : 5",
+    "5 : 3",
+    "1 : 3",
+    "7 : 9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find present ages from ratio and sum.",
+   "keyConcept": "Ratio parts",
+   "en": "17 parts = 34, so one part = 2 and present ages are 10 and 24. Three years ago they were 7 and 21, a ratio of 1 : 3.",
+   "hi": "17 भाग = 34, अतः एक भाग = 2 और वर्तमान आयु 10 व 24 वर्ष है। 3 वर्ष पूर्व आयु 7 व 21 थी, अनुपात 1 : 3।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Time & Work",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "A tank fills in 6 hours. How much of the tank is filled in 2 hours?",
+   "hi": "एक टैंक 6 घंटे में भर जाता है। 2 घंटे में टैंक का कितना हिस्सा भरेगा?"
+  },
+  "options": {
+   "en": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "1/6"
+   ],
+   "hi": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "1/6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use the hourly rate.",
+   "keyConcept": "Rate = 1/6 per hour",
+   "en": "The tank fills at 1/6 per hour, so in 2 hours 2/6 = 1/3 is filled.",
+   "hi": "टैंक प्रति घंटा 1/6 भरता है, अतः 2 घंटे में 2/6 = 1/3 भरता है।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two students is 10 : 13. The difference between their ages is 9 years. 6 years ago from present, what was the ratio of the ages of these two students?",
+   "hi": "दो छात्रों की वर्तमान आयु का अनुपात 10 : 13 है। उनकी आयु के बीच का अंतर 9 वर्ष है। वर्तमान से 6 वर्ष पहले, इन दोनों छात्रों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "11 : 13",
+    "7 : 10",
+    "8 : 11",
+    "2 : 3"
+   ],
+   "hi": [
+    "11 : 13",
+    "7 : 10",
+    "8 : 11",
+    "2 : 3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find value of one ratio part.",
+   "keyConcept": "Age ratio",
+   "en": "3 ratio parts = 9 years, so ages are 30 and 39. Six years ago they were 24 and 33, ratio 8 : 11.",
+   "hi": "3 अनुपात भाग = 9 वर्ष, अतः आयु 30 और 39 वर्ष है। छह वर्ष पहले 24 और 33 थीं, अनुपात 8 : 11।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 9 : 10. The sum of their ages is 95. What will be the ratio of ages of the two persons after 8 years from present?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 9 : 10 है। उनकी आयु का योग 95 है। वर्तमान से 8 वर्ष बाद दोनों व्यक्तियों की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "53 : 61",
+    "53 : 57",
+    "57 : 53",
+    "53 : 58"
+   ],
+   "hi": [
+    "53 : 61",
+    "53 : 57",
+    "57 : 53",
+    "53 : 58"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find present ages from ratio and sum.",
+   "keyConcept": "Ratio parts",
+   "en": "19 parts = 95, so one part is 5 and present ages are 45 and 50. After 8 years they are 53 and 58, ratio 53 : 58.",
+   "hi": "19 भाग = 95, अतः एक भाग 5 और वर्तमान आयु 45 व 50 वर्ष हैं। 8 वर्ष बाद 53 व 58, अनुपात 53 : 58।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Percentage",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "A bag contains 20 apples. If 4 apples are rotten, what percentage are good?",
+   "hi": "एक थैले में 20 सेब हैं। यदि 4 सेब सड़े हुए हैं, तो कितने प्रतिशत सेब अच्छे हैं?"
+  },
+  "options": {
+   "en": [
+    "75%",
+    "80%",
+    "85%",
+    "90%"
+   ],
+   "hi": [
+    "75%",
+    "80%",
+    "85%",
+    "90%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Good apples = 20-4.",
+   "keyConcept": "Percentage",
+   "en": "Good apples = 16 out of 20, which is 16/20 x 100 = 80%.",
+   "hi": "अच्छे सेब = 20 में से 16, अर्थात 16/20 x 100 = 80%।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 3 : 8. The sum of their ages is 33. 5 years ago from now, what was the ratio of the ages of the two persons?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 3 : 8 है। उनकी आयु का योग 33 है। अब से 5 वर्ष पहले, दोनों व्यक्तियों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "4 : 19",
+    "2 : 17",
+    "3 : 17",
+    "4 : 13"
+   ],
+   "hi": [
+    "4 : 19",
+    "2 : 17",
+    "3 : 17",
+    "4 : 13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find present ages from ratio and sum.",
+   "keyConcept": "Ratio parts",
+   "en": "Present ages are 3x and 8x with 11x = 33, so x = 3 and ages are 9 and 24. Five years ago they were 4 and 19, ratio 4 : 19.",
+   "hi": "वर्तमान आयु 3x और 8x हैं, 11x = 33 से x = 3, आयु 9 और 24 हैं। 5 वर्ष पहले आयु 4 और 19 थीं, अनुपात 4 : 19।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of M and S is 2 : 5. M is 9 years younger than S. What will be the ratio of M's age to S's age after 12 years?",
+   "hi": "M और S की वर्तमान आयु का अनुपात 2 : 5 है। M, S से 9 वर्ष छोटा है। 12 वर्ष बाद M की आयु और S की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "2 : 3",
+    "5 : 3",
+    "1 : 3",
+    "7 : 9"
+   ],
+   "hi": [
+    "2 : 3",
+    "5 : 3",
+    "1 : 3",
+    "7 : 9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use the age difference.",
+   "keyConcept": "Ratio and ages",
+   "en": "Let ages be 2x and 5x; 3x = 9 gives x = 3, so ages are 6 and 15. After 12 years they are 18 and 27, ratio 2 : 3.",
+   "hi": "आयु 2x और 5x मानें; 3x = 9 से x = 3, अतः आयु 6 और 15 वर्ष। 12 वर्ष बाद 18 और 27, अनुपात 2 : 3।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two persons is 7: 8. The sum of their ages is 75. 10 years ago from now, what was the ratio of the ages of the two persons?",
+   "hi": "दो व्यक्तियों की वर्तमान आयु का अनुपात 7 : 8 है। उनकी आयु का योग 75 है। अब से 10 वर्ष पहले, दोनों व्यक्तियों की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "5 : 6",
+    "9 : 10",
+    "5 : 7",
+    "7 : 9"
+   ],
+   "hi": [
+    "5 : 6",
+    "9 : 10",
+    "5 : 7",
+    "7 : 9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find present ages from ratio and sum.",
+   "keyConcept": "Ratio parts",
+   "en": "Present ages are 35 and 40 (7+8=15 parts, 75/15=5). Ten years ago they were 25 and 30, ratio 5:6.",
+   "hi": "वर्तमान आयु 35 और 40 है (7+8=15 भाग, 75/15=5)। दस वर्ष पहले आयु 25 और 30 थी, अनुपात 5:6।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ratio",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "If the price of 10 notebooks is equal to the price of 4 pens, what is the ratio of the price of a notebook to a pen?",
+   "hi": "यदि 10 नोटबुक की कीमत 4 पेन की कीमत के बराबर है, तो एक नोटबुक और एक पेन की कीमत का अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "1:2",
+    "2:3",
+    "2:5",
+    "2:1"
+   ],
+   "hi": [
+    "1:2",
+    "2:3",
+    "2:5",
+    "2:1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "10N = 4P, so N:P = 4:10.",
+   "keyConcept": "Ratio",
+   "en": "10 notebooks = 4 pens, so one notebook : one pen = 4:10 = 2:5.",
+   "hi": "10 नोटबुक = 4 पेन, अतः एक नोटबुक : एक पेन = 4:10 = 2:5।"
+  },
+  "sourceShift": "25 May 2026 Shift 1"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Fractions",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "Ravi spends 1/3 of his salary on rent and 1/4 on groceries. If his salary is ₹24,000, how much is left?",
+   "hi": "रवि अपने वेतन का 1/3 हिस्सा किराए पर और 1/4 हिस्सा किराने के सामान पर खर्च करता है। यदि उसका वेतन ₹24,000 है, तो उसके पास कितना पैसा बचा है?"
+  },
+  "options": {
+   "en": [
+    "₹12,000",
+    "₹10,000",
+    "₹14,000",
+    "₹16,000"
+   ],
+   "hi": [
+    "₹12,000",
+    "₹10,000",
+    "₹14,000",
+    "₹16,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Rent 8000, groceries 6000.",
+   "keyConcept": "Fraction of salary",
+   "en": "Rent is 24000/3 = ₹8,000 and groceries 24000/4 = ₹6,000, leaving 24000 - 14000 = ₹10,000.",
+   "hi": "किराया 24000/3 = ₹8,000 और किराना 24000/4 = ₹6,000 है, अतः 24000 - 14000 = ₹10,000 बचते हैं।"
+  },
+  "sourceShift": "25 May 2026 Shift 3"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The present ages of A, B and C are 32 years, 35 years and 40 years respectively. What was the ratio of ages of A, B and C, 5 years ago from present?",
+   "hi": "A, B और C की वर्तमान आयु क्रमशः 32 वर्ष, 35 वर्ष और 40 वर्ष है। वर्तमान से 5 वर्ष पहले A, B और C की आयु का अनुपात क्या था?"
+  },
+  "options": {
+   "en": [
+    "27 : 30 : 35",
+    "30 : 27 : 35",
+    "27 : 35 : 30",
+    "31 : 30 : 25"
+   ],
+   "hi": [
+    "27 : 30 : 35",
+    "30 : 27 : 35",
+    "27 : 35 : 30",
+    "31 : 30 : 25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Subtract 5 from each age.",
+   "keyConcept": "Age ratio",
+   "en": "Five years ago their ages were 27, 30 and 35, so the ratio was 27 : 30 : 35.",
+   "hi": "पाँच वर्ष पहले उनकी आयु 27, 30 और 35 थी, अतः अनुपात 27 : 30 : 35 था।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "medium",
+  "question": {
+   "en": "The sum of the present ages of a father and his son is 84 years. 4 years ago their respective ages were in the ratio of 3 : 1. After 2 years from present what will be the ratio of ages of father and son?",
+   "hi": "एक पिता और उसके पुत्र की वर्तमान आयु का योग 84 वर्ष है। 4 वर्ष पहले उनकी आयु का संबंधित अनुपात 3 : 1 था। वर्तमान से 2 वर्ष बाद पिता और पुत्र की आयु का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "92 : 51",
+    "52 : 23",
+    "63 : 25",
+    "72 : 53"
+   ],
+   "hi": [
+    "92 : 51",
+    "52 : 23",
+    "63 : 25",
+    "72 : 53"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Set up an equation.",
+   "keyConcept": "Age ratio",
+   "en": "Four years ago ages 3x and x give present sum 4x+8=84, so x=19. Present ages 61 and 23; after 2 years 63 and 25, ratio 63 : 25.",
+   "hi": "चार वर्ष पहले आयु 3x व x से वर्तमान योग 4x+8=84, अतः x=19। वर्तमान आयु 61 व 23; 2 वर्ष बाद 63 व 25, अनुपात 63 : 25।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of present ages of two students is 15 : 8. The difference between their ages is 14 years. What is the age of the elder student?",
+   "hi": "दो छात्रों की वर्तमान आयु का अनुपात 15 : 8 है। उनकी आयु के बीच का अंतर 14 वर्ष है। बड़े छात्र की आयु क्या है?"
+  },
+  "options": {
+   "en": [
+    "30 years",
+    "20 years",
+    "45 years",
+    "40 years"
+   ],
+   "hi": [
+    "30 वर्ष",
+    "20 वर्ष",
+    "45 वर्ष",
+    "40 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use ratio parts for the difference.",
+   "keyConcept": "Ratio difference",
+   "en": "Let the ages be 15x and 8x. Then 7x = 14, so x = 2 and the elder is 15 x 2 = 30 years.",
+   "hi": "आयु 15x और 8x मानें। तब 7x = 14, अतः x = 2 और बड़ा छात्र 15 x 2 = 30 वर्ष का है।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ages",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "medium",
+  "question": {
+   "en": "P got married 12 years ago from present. The ratio of P's present age and her age at her marriage is 14 : 11 respectively. Her son's present age is (1/4) of her's age at the time of her marriage. After 3 years from present, what will be the age of P's son?",
+   "hi": "P की शादी वर्तमान से 12 वर्ष पहले हुई थी। P की वर्तमान आयु और उसकी शादी के समय की आयु का अनुपात क्रमशः 14 : 11 है। उसके पुत्र की वर्तमान आयु, उसकी शादी के समय की आयु की (1/4) है। वर्तमान से 3 वर्ष बाद, P के पुत्र की आयु क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "10 years",
+    "8 years",
+    "7 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "10 वर्ष",
+    "8 वर्ष",
+    "7 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find one ratio part first.",
+   "keyConcept": "Ratio parts and fraction",
+   "en": "The ratio difference 3 parts equals 12 years, so 1 part is 4 years and P was 44 at marriage. Her son is now 11, so after 3 years he will be 14.",
+   "hi": "अनुपात का अंतर 3 भाग = 12 वर्ष, अतः 1 भाग = 4 वर्ष और शादी के समय P की आयु 44 वर्ष थी। पुत्र अब 11 वर्ष का है, अतः 3 वर्ष बाद 14 वर्ष का होगा।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 8,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Linear Equations",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "Five pens and three pencils cost ₹145, while three pens and five pencils cost ₹135. Find the cost of one pen and one pencil.",
+   "hi": "पाँच पेन और तीन पेंसिल की कीमत ₹145 है, जबकि तीन पेन और पाँच पेंसिल की कीमत ₹135 है। एक पेन और एक पेंसिल की कीमत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹20 and ₹15",
+    "₹25 and ₹20",
+    "₹22 and ₹11",
+    "₹15 and ₹13"
+   ],
+   "hi": [
+    "₹20 और ₹15",
+    "₹25 और ₹20",
+    "₹22 और ₹11",
+    "₹15 और ₹13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Set up two equations and solve.",
+   "keyConcept": "Simultaneous equations",
+   "en": "Let a pen cost x and a pencil y. Then 5x + 3y = 145 and 3x + 5y = 135. Adding gives x + y = 35 and subtracting gives x - y = 5, so x = 20 and y = 15.",
+   "hi": "माना एक पेन की कीमत x और पेंसिल की y है। तब 5x + 3y = 145 और 3x + 5y = 135 है। जोड़ने पर x + y = 35 और घटाने पर x - y = 5 मिलता है, अतः x = 20 और y = 15 है।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 7,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Average",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the average of the numbers 12, 16, 20, 24 and 28?",
+   "hi": "संख्याओं 12, 16, 20, 24 और 28 का औसत क्या है?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "hi": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Divide the sum by the count.",
+   "keyConcept": "Average",
+   "en": "Sum = 12 + 16 + 20 + 24 + 28 = 100, and average = 100/5 = 20.",
+   "hi": "योग = 12 + 16 + 20 + 24 + 28 = 100, और औसत = 100/5 = 20।"
+  },
+  "sourceShift": "31 May 2026 Shift 3"
+ }
+]

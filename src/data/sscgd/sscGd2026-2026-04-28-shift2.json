@@ -1,0 +1,3499 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar",
+  "chapter": "Clock & Calendar",
+  "difficulty": "medium",
+  "question": {
+   "en": "31 December of a leap year is Monday. What is the total number of Mondays and Thursdays in March of the next year?",
+   "hi": "एक अधिवर्ष का 31 दिसंबर सोमवार है। अगले वर्ष के मार्च में सोमवारों और गुरुवारों की कुल संख्या कितनी है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "8",
+    "10",
+    "9"
+   ],
+   "hi": [
+    "7",
+    "8",
+    "10",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find 1 March weekday.",
+   "keyConcept": "Calendar",
+   "en": "1 Jan is Tuesday; January (31) and February (28) make 1 March a Friday. Mondays 4, Thursdays 4, total 8.",
+   "hi": "1 जनवरी मंगलवार है; जनवरी (31) और फरवरी (28) से 1 मार्च शुक्रवार पड़ता है। सोमवार 4, गुरुवार 4, कुल 8।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar",
+  "chapter": "Clock & Calendar",
+  "difficulty": "medium",
+  "question": {
+   "en": "What was the first day of the year 1611?",
+   "hi": "वर्ष 1611 का पहला दिन कौन-सा था?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "hi": [
+    "सोमवार",
+    "शुक्रवार",
+    "शनिवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Use odd days.",
+   "keyConcept": "Odd days",
+   "en": "1600 years have 0 odd days; 1601-1610 have 5 odd days, so 1 Jan 1611 was Saturday.",
+   "hi": "1600 वर्षों में 0 विषम दिन; 1601-1610 में 5 विषम दिन, अतः 1 जनवरी 1611 शनिवार था।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "difficulty": "medium",
+  "question": {
+   "en": "Five persons P, B, C, G and H are sitting around a circular table facing the centre. B is second to the left of H. G is a neighbour of B and H. C is not a neighbour of B. Who is second to the right of C?",
+   "hi": "पाँच व्यक्ति P, B, C, G और H एक वृत्ताकार मेज़ के चारों ओर केंद्र की ओर मुँह करके बैठे हैं। B, H के बाएँ दूसरे स्थान पर है। G, B और H का पड़ोसी है। C, B का पड़ोसी नहीं है। C के दाएँ दूसरे स्थान पर कौन है?"
+  },
+  "options": {
+   "en": [
+    "B",
+    "P",
+    "G",
+    "H"
+   ],
+   "hi": [
+    "B",
+    "P",
+    "G",
+    "H"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Arrange around circle.",
+   "keyConcept": "Circular seating",
+   "en": "Placing B second left of H with G between them and C away from B gives B second to the right of C.",
+   "hi": "B को H के बाएँ दूसरे, G को बीच में और C को B से दूर रखने पर C के दाएँ दूसरे स्थान पर B आता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "difficulty": "medium",
+  "question": {
+   "en": "Seven boys A, B, C, D, E, F and G are sitting in a row facing north. E is second to the left of A. D is fourth to the left of F. A is fifth from the right. B is third to the left of G. Who is sitting immediately to the left of C?",
+   "hi": "सात लड़के A, B, C, D, E, F और G उत्तर की ओर मुँह करके एक पंक्ति में बैठे हैं। E, A के बाएँ दूसरे स्थान पर है। D, F के बाएँ चौथे स्थान पर है। A दाएँ से पाँचवाँ है। B, G के बाएँ तीसरे स्थान पर है। C के ठीक बाएँ कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "B",
+    "F",
+    "G",
+    "A"
+   ],
+   "hi": [
+    "B",
+    "F",
+    "G",
+    "A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Fix positions from clues.",
+   "keyConcept": "Linear seating",
+   "en": "A is 3rd from left and E 1st; satisfying the other clues puts B immediately left of C.",
+   "hi": "A बाएँ से तीसरा और E पहला है; अन्य शर्तों से B, C के ठीक बाएँ आता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "easy",
+  "question": {
+   "en": "A is the brother of B. C is the wife of D. B is the son of C. How is D related to A?",
+   "hi": "A, B का भाई है। C, D की पत्नी है। B, C का पुत्र है। D का A से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother",
+    "Father",
+    "Brother",
+    "Son"
+   ],
+   "hi": [
+    "माता",
+    "पिता",
+    "भाई",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Build family tree.",
+   "keyConcept": "Blood relation",
+   "en": "B is C's son and A is B's brother, so A is also C's son; C's husband D is A's father.",
+   "hi": "B, C का पुत्र है और A, B का भाई है, अतः A भी C का पुत्र है; C के पति D, A के पिता हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Word Formation",
+  "chapter": "Order, Ranking & Dictionary",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following words cannot be formed from the letters of the word CONTAMINATION?",
+   "hi": "निम्नलिखित में से कौन-सा शब्द CONTAMINATION शब्द के अक्षरों से नहीं बनाया जा सकता?"
+  },
+  "options": {
+   "en": [
+    "ANIMATION",
+    "CINNAMON",
+    "NOTATIONS",
+    "ATOMIC"
+   ],
+   "hi": [
+    "ANIMATION",
+    "CINNAMON",
+    "NOTATIONS",
+    "ATOMIC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check letters available.",
+   "keyConcept": "Word formation",
+   "en": "CONTAMINATION has no letter S, so NOTATIONS cannot be formed.",
+   "hi": "CONTAMINATION में S अक्षर नहीं है, अतः NOTATIONS नहीं बन सकता।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabetical Order",
+  "chapter": "Order, Ranking & Dictionary",
+  "difficulty": "easy",
+  "question": {
+   "en": "If the letters of the word JOURNALISM are arranged in alphabetical order, which letter will be third from the right?",
+   "hi": "यदि JOURNALISM शब्द के अक्षरों को वर्णक्रम में लगाया जाए, तो दाएँ से तीसरा अक्षर कौन-सा होगा?"
+  },
+  "options": {
+   "en": [
+    "M",
+    "N",
+    "O",
+    "R"
+   ],
+   "hi": [
+    "M",
+    "N",
+    "O",
+    "R"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sort letters.",
+   "keyConcept": "Alphabetical order",
+   "en": "Sorted: A I J L M N O R S U. Third from right is R.",
+   "hi": "क्रम: A I J L M N O R S U। दाएँ से तीसरा R है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "LCM",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the smallest positive integer divisible by 45, 60 and 75?",
+   "hi": "45, 60 और 75 से विभाज्य सबसे छोटा धनात्मक पूर्णांक कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "180",
+    "300",
+    "450",
+    "900"
+   ],
+   "hi": [
+    "180",
+    "300",
+    "450",
+    "900"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find LCM.",
+   "keyConcept": "LCM",
+   "en": "LCM of 45, 60, 75 = 900.",
+   "hi": "45, 60, 75 का LCM = 900।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Heads and Legs",
+  "chapter": "Arithmetic Reasoning",
+  "difficulty": "easy",
+  "question": {
+   "en": "There are cows and hens. The total number of heads is 50 and total number of legs is 140. How many cows are there?",
+   "hi": "गायें और मुर्गियाँ हैं। कुल सिर 50 और कुल पैर 140 हैं। गायें कितनी हैं?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "25",
+    "30",
+    "35"
+   ],
+   "hi": [
+    "20",
+    "25",
+    "30",
+    "35"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Set up equations.",
+   "keyConcept": "Heads and legs",
+   "en": "Let cows = x: 4x + 2(50-x) = 140, so x = 20.",
+   "hi": "गायें x मानें: 4x + 2(50-x) = 140, अतः x = 20।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the number that will come next in the series: 275, 291, 315, 347, ?",
+   "hi": "श्रृंखला में अगली संख्या चुनिए: 275, 291, 315, 347, ?"
+  },
+  "options": {
+   "en": [
+    "385",
+    "387",
+    "389",
+    "391"
+   ],
+   "hi": [
+    "385",
+    "387",
+    "389",
+    "391"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Differences increase by 8.",
+   "keyConcept": "Number series",
+   "en": "Differences are +16, +24, +32, so next +40: 347+40 = 387.",
+   "hi": "अंतर +16, +24, +32 हैं, अगला +40: 347+40 = 387।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the term that will come next in the series: AZ10, BY15, CX22, DW31, ?",
+   "hi": "श्रृंखला में अगला पद चुनिए: AZ10, BY15, CX22, DW31, ?"
+  },
+  "options": {
+   "en": [
+    "EU40",
+    "EX44",
+    "ET43",
+    "EV42"
+   ],
+   "hi": [
+    "EU40",
+    "EX44",
+    "ET43",
+    "EV42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Letters +1/-1, numbers +5,+7,+9,+11.",
+   "keyConcept": "Alphanumeric series",
+   "en": "First letter +1 gives E, second -1 gives V, number 31+11 = 42: EV42.",
+   "hi": "पहला अक्षर +1 से E, दूसरा -1 से V, संख्या 31+11 = 42: EV42।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the missing number: 49, 55, 67, ___, 117, 159",
+   "hi": "लुप्त संख्या चुनिए: 49, 55, 67, ___, 117, 159"
+  },
+  "options": {
+   "en": [
+    "85",
+    "81",
+    "87",
+    "89"
+   ],
+   "hi": [
+    "85",
+    "81",
+    "87",
+    "89"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Differences +6,+12,+20,+30,+42.",
+   "keyConcept": "Number series",
+   "en": "Differences rise by 6, 8, 10, 12: 67+20 = 87, then +30 = 117.",
+   "hi": "अंतर 6, 8, 10, 12 से बढ़ते हैं: 67+20 = 87, फिर +30 = 117।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "difficulty": "medium",
+  "question": {
+   "en": "Seven persons A, B, C, D, E, F and G are sitting in a linear row facing north. Two persons sit between G and A. D is adjacent to C. One person sits between F and D. Two persons sit between A and F. Three persons sit between C and B. B is not immediately to the left of E. Who is second to the left of E?",
+   "hi": "सात व्यक्ति A, B, C, D, E, F और G उत्तर की ओर मुँह करके एक पंक्ति में बैठे हैं। G और A के बीच दो व्यक्ति हैं। D, C के बगल में है। F और D के बीच एक व्यक्ति है। A और F के बीच दो व्यक्ति हैं। C और B के बीच तीन व्यक्ति हैं। B, E के ठीक बाएँ नहीं है। E के बाएँ दूसरे स्थान पर कौन है?"
+  },
+  "options": {
+   "en": [
+    "C",
+    "G",
+    "D",
+    "F"
+   ],
+   "hi": "hard"
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Arrange from gap clues.",
+   "keyConcept": "Linear seating",
+   "en": "The arrangement satisfying all gap conditions puts D second to the left of E.",
+   "hi": "सभी शर्तों को पूरा करने वाली व्यवस्था में D, E के बाएँ दूसरे स्थान पर है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Analogy",
+  "chapter": "Alphanumeric Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the option related to the third term in the same way as the second term is related to the first: MJ81 : IF461 :: YK75 : UG455 :: LO68 : ? (Note: numbers are whole numbers, not separate digits.)",
+   "hi": "उस विकल्प को चुनिए जो तीसरे पद से उसी प्रकार संबंधित है जैसे दूसरा पद पहले से है: MJ81 : IF461 :: YK75 : UG455 :: LO68 : ? (नोट: संख्याएँ पूर्ण संख्याएँ हैं, अलग-अलग अंक नहीं।)"
+  },
+  "options": {
+   "en": [
+    "HK458",
+    "HK448",
+    "KH438",
+    "HL468"
+   ],
+   "hi": [
+    "HK458",
+    "HK448",
+    "KH438",
+    "HL468"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Letters -4,-4; number +380.",
+   "keyConcept": "Analogy",
+   "en": "L-4=H, O-4=K and 68+380 = 448: HK448.",
+   "hi": "L-4=H, O-4=K और 68+380 = 448: HK448।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Analogy",
+  "chapter": "Alphanumeric Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the option related to the third term in the same way as the second term is related to the first: AAP21 : DVW361 :: IOD18 : LJK256 :: TMC25 : ? (Note: numbers are whole numbers, not separate digits.)",
+   "hi": "उस विकल्प को चुनिए जो तीसरे पद से उसी प्रकार संबंधित है जैसे दूसरा पद पहले से है: AAP21 : DVW361 :: IOD18 : LJK256 :: TMC25 : ? (नोट: संख्याएँ पूर्ण संख्याएँ हैं, अलग-अलग अंक नहीं।)"
+  },
+  "options": {
+   "en": [
+    "WHJ529",
+    "WHJ625",
+    "HJW576",
+    "HWJ529"
+   ],
+   "hi": [
+    "WHJ529",
+    "WHJ625",
+    "HJW576",
+    "HWJ529"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Letters +3,-5,+7; number (n-2) squared.",
+   "keyConcept": "Analogy",
+   "en": "Letters shift +3, −5, +7 (AAP→DVW and IOD→LJK), so TMC becomes WHJ; the number becomes (25−2)² = 529. Answer: WHJ529.",
+   "hi": "अक्षर +3, −5, +7 बदलते हैं (AAP→DVW और IOD→LJK), अतः TMC से WHJ बनेगा; संख्या (25−2)² = 529 होगी। उत्तर: WHJ529।"
+  },
+  "sourceNote": "Middle pair corrected LLK→LJK so both given pairs follow the same rule. Original defect note: Source prints middle pair IOD18 : LLK256, which breaks the +3,-5,+7 pattern (expected LJK); probable source typo. Answer still uniquely fits."
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Analogy",
+  "chapter": "Number Analogy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the missing number: 2976 : 3008 :: ? : 7818 :: 3832 : 3864",
+   "hi": "लुप्त संख्या चुनिए: 2976 : 3008 :: ? : 7818 :: 3832 : 3864"
+  },
+  "options": {
+   "en": [
+    "7782",
+    "7788",
+    "7790",
+    "7786"
+   ],
+   "hi": [
+    "7782",
+    "7788",
+    "7790",
+    "7786"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Difference 32.",
+   "keyConcept": "Number analogy",
+   "en": "Each pair differs by 32, so ? = 7818-32 = 7786.",
+   "hi": "प्रत्येक जोड़े का अंतर 32 है, अतः ? = 7818-32 = 7786।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Analogy",
+  "chapter": "Number Analogy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the missing number: 883 : 566 :: ? : 513 :: 619 : 302",
+   "hi": "लुप्त संख्या चुनिए: 883 : 566 :: ? : 513 :: 619 : 302"
+  },
+  "options": {
+   "en": [
+    "830",
+    "840",
+    "842",
+    "837"
+   ],
+   "hi": [
+    "830",
+    "840",
+    "842",
+    "837"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Difference 317.",
+   "keyConcept": "Number analogy",
+   "en": "Each pair differs by 317, so ? = 513+317 = 830.",
+   "hi": "प्रत्येक जोड़े का अंतर 317 है, अतः ? = 513+317 = 830।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "medium",
+  "question": {
+   "en": "In a code language, LUFF is coded as MYDB and PION is coded as QMMJ. How will LAMB be coded?",
+   "hi": "एक कूट भाषा में LUFF को MYDB और PION को QMMJ लिखा जाता है। LAMB को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "MEKX",
+    "KCJW",
+    "KDIX",
+    "NELV"
+   ],
+   "hi": [
+    "MEKX",
+    "KCJW",
+    "KDIX",
+    "NELV"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Shifts +1,+4,-2,-4.",
+   "keyConcept": "Letter coding",
+   "en": "Applying +1,+4,-2,-4 to LAMB gives MEKX.",
+   "hi": "LAMB पर +1,+4,-2,-4 लगाने से MEKX मिलता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Code Language",
+  "chapter": "Coding-Decoding",
+  "difficulty": "medium",
+  "question": {
+   "en": "In a code language, 'need honest people' is coded as 'me go pa', 'hour of need' is coded as 'ne fe go' and 'must have hour' is coded as 'se ne ge'. What is the code for 'hour need'?",
+   "hi": "एक कूट भाषा में 'need honest people' को 'me go pa', 'hour of need' को 'ne fe go' और 'must have hour' को 'se ne ge' लिखा जाता है। 'hour need' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "ne go",
+    "ne fe",
+    "fe se",
+    "go pa"
+   ],
+   "hi": [
+    "ne go",
+    "ne fe",
+    "fe se",
+    "go pa"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find common words.",
+   "keyConcept": "Code language",
+   "en": "'need' is common to first two = go; 'hour' is common to last two = ne. So 'hour need' = ne go.",
+   "hi": "'need' पहले दो में सामान्य = go; 'hour' अंतिम दो में सामान्य = ne। अतः 'hour need' = ne go।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Wrong Term",
+  "chapter": "Number Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the wrong term in the series: CF534, JE448, QD362, XC276, EC180, LA104",
+   "hi": "श्रृंखला में गलत पद ज्ञात कीजिए: CF534, JE448, QD362, XC276, EC180, LA104"
+  },
+  "options": {
+   "en": [
+    "EC180",
+    "QD362",
+    "CF534",
+    "LA104"
+   ],
+   "hi": [
+    "EC180",
+    "QD362",
+    "CF534",
+    "LA104"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Letters +7,-1; numbers -86.",
+   "keyConcept": "Wrong term",
+   "en": "Letters move +7,-1 and numbers fall by 86; after XC276 should come EB190, so EC180 is wrong.",
+   "hi": "अक्षर +7,-1 चलते हैं और संख्याएँ 86 घटती हैं; XC276 के बाद EB190 आना चाहिए, अतः EC180 गलत है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "To whom does the UPSC submit its annual report?",
+   "hi": "UPSC अपनी वार्षिक रिपोर्ट किसे प्रस्तुत करता है?"
+  },
+  "options": {
+   "en": [
+    "Prime Minister",
+    "Cabinet Secretary",
+    "Parliament",
+    "President"
+   ],
+   "hi": [
+    "प्रधानमंत्री",
+    "कैबिनेट सचिव",
+    "संसद",
+    "राष्ट्रपति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall Article 323.",
+   "keyConcept": "UPSC report",
+   "en": "Under Article 323(1), the UPSC presents its annual report to the President.",
+   "hi": "अनुच्छेद 323(1) के तहत UPSC अपनी वार्षिक रिपोर्ट राष्ट्रपति को प्रस्तुत करता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Polity",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "A Bill passed by both Houses of Parliament becomes a law after:",
+   "hi": "संसद के दोनों सदनों द्वारा पारित विधेयक कानून बनता है:"
+  },
+  "options": {
+   "en": [
+    "Supreme Court approval",
+    "Lok Sabha approval",
+    "Prime Minister's approval",
+    "President's assent"
+   ],
+   "hi": [
+    "उच्चतम न्यायालय की स्वीकृति",
+    "लोकसभा की स्वीकृति",
+    "प्रधानमंत्री की स्वीकृति",
+    "राष्ट्रपति की सहमति (मंजूरी)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall Article 111.",
+   "keyConcept": "President assent",
+   "en": "Under Article 111, a Bill becomes law after the President's assent.",
+   "hi": "अनुच्छेद 111 के तहत विधेयक राष्ट्रपति की सहमति के बाद कानून बनता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Art and Culture",
+  "chapter": "Art, Culture & Literature",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Bihu dance is performed primarily during which festival?",
+   "hi": "बिहू नृत्य मुख्यतः किस त्योहार के दौरान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Diwali",
+    "Bihu",
+    "Durga Puja",
+    "Pongal"
+   ],
+   "hi": [
+    "दिवाली",
+    "बिहू",
+    "दुर्गा पूजा",
+    "पोंगल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Assam festival.",
+   "keyConcept": "Bihu",
+   "en": "Bihu dance is performed during the Bihu festival of Assam.",
+   "hi": "बिहू नृत्य असम के बिहू त्योहार के दौरान किया जाता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Art and Culture",
+  "chapter": "Art, Culture & Literature",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which is the most famous centre for Hola Mohalla?",
+   "hi": "होला मोहल्ला का सबसे प्रसिद्ध केंद्र कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Amritsar",
+    "Anandpur Sahib",
+    "Patna Sahib",
+    "Nankana Sahib"
+   ],
+   "hi": [
+    "अमृतसर",
+    "आनंदपुर साहिब",
+    "पटना साहिब",
+    "ननकाना साहिब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Sikh festival centre.",
+   "keyConcept": "Hola Mohalla",
+   "en": "Hola Mohalla is most famously celebrated at Anandpur Sahib.",
+   "hi": "होला मोहल्ला सबसे प्रसिद्ध रूप से आनंदपुर साहिब में मनाया जाता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Physics",
+  "chapter": "Science & Technology",
+  "difficulty": "easy",
+  "question": {
+   "en": "The weight of an object on the Moon is approximately what fraction of its weight on Earth?",
+   "hi": "चंद्रमा पर किसी वस्तु का भार पृथ्वी पर उसके भार का लगभग कितना भाग होता है?"
+  },
+  "options": {
+   "en": [
+    "1/2",
+    "1/3",
+    "1/6",
+    "1/12"
+   ],
+   "hi": [
+    "1/2",
+    "1/3",
+    "1/6",
+    "1/12"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Moon gravity is about one-sixth.",
+   "keyConcept": "Lunar gravity",
+   "en": "Moon's gravity is about 1/6 of Earth's, so weight is about 1/6.",
+   "hi": "चंद्रमा का गुरुत्व पृथ्वी का लगभग 1/6 है, अतः भार भी लगभग 1/6 होता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Books and Authors",
+  "chapter": "Art, Culture & Literature",
+  "difficulty": "easy",
+  "question": {
+   "en": "Who is the author of 'To Kill a Mockingbird'?",
+   "hi": "'To Kill a Mockingbird' की लेखिका कौन हैं?"
+  },
+  "options": {
+   "en": [
+    "Harper Lee",
+    "Margaret Atwood",
+    "Toni Morrison",
+    "Sylvia Plath"
+   ],
+   "hi": [
+    "हार्पर ली",
+    "मार्गरेट एटवुड",
+    "टोनी मॉरिसन",
+    "सिल्विया प्लाथ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall famous novel.",
+   "keyConcept": "Author",
+   "en": "'To Kill a Mockingbird' was written by Harper Lee.",
+   "hi": "'To Kill a Mockingbird' हार्पर ली द्वारा लिखी गई है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "Into how many parallel ranges are the Himalayas divided from north to south?",
+   "hi": "हिमालय उत्तर से दक्षिण तक कितनी समानांतर श्रेणियों में विभाजित है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "Five"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "पाँच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Himadri, Himachal, Shiwalik.",
+   "keyConcept": "Himalayan ranges",
+   "en": "The Himalayas have three parallel ranges: Himadri, Himachal and Shiwalik.",
+   "hi": "हिमालय की तीन समानांतर श्रेणियाँ हैं: हिमाद्रि, हिमाचल और शिवालिक।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Environment",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which Indian program aims to reduce air pollution levels in 131 cities?",
+   "hi": "किस भारतीय कार्यक्रम का उद्देश्य 131 शहरों में वायु प्रदूषण के स्तर को कम करना है?"
+  },
+  "options": {
+   "en": [
+    "Swachh Vatavaran Abhiyan",
+    "Bharat Air Mission",
+    "Green India Mission",
+    "National Clean Air Programme (NCAP)"
+   ],
+   "hi": [
+    "स्वच्छ वातावरण अभियान",
+    "भारत एयर मिशन",
+    "ग्रीन इंडिया मिशन",
+    "राष्ट्रीय स्वच्छ वायु कार्यक्रम (NCAP)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall NCAP cities.",
+   "keyConcept": "NCAP",
+   "en": "The National Clean Air Programme targets air pollution in 131 non-attainment cities.",
+   "hi": "राष्ट्रीय स्वच्छ वायु कार्यक्रम 131 गैर-प्राप्ति शहरों में वायु प्रदूषण को लक्षित करता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which survey data is mainly used to calculate the Happiness Index?",
+   "hi": "खुशहाली सूचकांक (Happiness Index) की गणना के लिए मुख्य रूप से किस सर्वेक्षण डेटा का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pew Global Attitudes Survey",
+    "Transparency International Survey",
+    "World Bank Enterprise Survey",
+    "Gallup World Poll"
+   ],
+   "hi": [
+    "प्यू ग्लोबल एटीट्यूड सर्वे (Pew Global Attitudes Survey)",
+    "ट्रांसपेरेंसी इंटरनेशनल सर्वे (Transparency International Survey)",
+    "विश्व बैंक एंटरप्राइज सर्वे (World Bank Enterprise Survey)",
+    "गैलप वर्ल्ड पोल (Gallup World Poll)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall World Happiness Report source.",
+   "keyConcept": "Gallup World Poll",
+   "en": "The World Happiness Report mainly uses Gallup World Poll data.",
+   "hi": "विश्व खुशहाली रिपोर्ट मुख्यतः गैलप वर्ल्ड पोल डेटा का उपयोग करती है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Astronomy",
+  "chapter": "Science & Technology",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which layer of the Sun is visible during a total solar eclipse?",
+   "hi": "पूर्ण सूर्य ग्रहण के दौरान सूर्य की कौन सी परत दिखाई देती है?"
+  },
+  "options": {
+   "en": [
+    "Chromosphere",
+    "Photosphere",
+    "Corona",
+    "Core"
+   ],
+   "hi": [
+    "वर्णमंडल (क्रोमोस्फीयर)",
+    "प्रकाशमंडल (फोटोस्फीयर)",
+    "किरीट (कोरोना)",
+    "कोर (क्रोड)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Outermost layer seen as halo.",
+   "keyConcept": "Corona",
+   "en": "During totality the Moon covers the photosphere and the corona is visible as a halo.",
+   "hi": "पूर्ण ग्रहण में चंद्रमा प्रकाशमंडल को ढक देता है और किरीट (कोरोना) प्रभामंडल जैसा दिखता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "International Relations",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which country, other than Central Asian nations, directly benefits from Chabahar Port through India's aid delivery?",
+   "hi": "मध्य एशियाई देशों के अलावा, कौन सा देश भारत की सहायता वितरण के माध्यम से चाबहार बंदरगाह से सीधे लाभान्वित होता है?"
+  },
+  "options": {
+   "en": [
+    "Afghanistan",
+    "Pakistan",
+    "Sri Lanka",
+    "Myanmar"
+   ],
+   "hi": [
+    "अफगानिस्तान",
+    "पाकिस्तान",
+    "श्रीलंका",
+    "म्यांमार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall India-Iran-Afghanistan corridor.",
+   "keyConcept": "Chabahar Port",
+   "en": "Chabahar gives India access to landlocked Afghanistan for aid delivery.",
+   "hi": "चाबहार भारत को स्थलरुद्ध अफगानिस्तान तक सहायता पहुँचाने का मार्ग देता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following correctly links a Five-Year Plan with the main challenge it faced?",
+   "hi": "निम्नलिखित में से कौन सा विकल्प पंचवर्षीय योजना को उसके सामने आने वाली मुख्य चुनौती से सही ढंग से जोड़ता है?"
+  },
+  "options": {
+   "en": [
+    "First Plan - inflationary pressures from industrialization",
+    "Third Plan – food crisis and Indo-China war",
+    "Fourth Plan - heavy industrial investment shortages",
+    "Fifth Plan – underutilization of foreign exchange reserves"
+   ],
+   "hi": [
+    "प्रथम योजना - औद्योगिकीकरण से मुद्रास्फीति का दबाव",
+    "तीसरी योजना - खाद्य संकट और भारत-चीन युद्ध",
+    "चौथी योजना - भारी औद्योगिक निवेश की कमी",
+    "पांचवीं योजना - विदेशी मुद्रा भंडार का कम उपयोग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Third Plan setbacks.",
+   "keyConcept": "Five-Year Plans",
+   "en": "The Third Plan (1961-66) was hit by the 1962 Indo-China war and food crisis.",
+   "hi": "तीसरी योजना (1961-66) 1962 के भारत-चीन युद्ध और खाद्य संकट से प्रभावित हुई।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Biology",
+  "chapter": "Science & Technology",
+  "difficulty": "easy",
+  "question": {
+   "en": "Plastids are similar to which organelle in external structure?",
+   "hi": "लवक (प्लास्टिड) बाहरी संरचना में किस कोशिकांग के समान होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Nucleus",
+    "Lysosomes",
+    "Mitochondria",
+    "Endoplasmic reticulum"
+   ],
+   "hi": [
+    "केंद्रक (न्यूक्लियस)",
+    "लयनकाय (लाइसोसोम)",
+    "सूत्रकणिका (माइटोकॉन्ड्रिया)",
+    "अंतर्द्रव्यी जालिका (एंडोप्लाज्मिक रेटिकुलम)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Double-membrane semi-autonomous organelles.",
+   "keyConcept": "Plastids and mitochondria",
+   "en": "Both plastids and mitochondria are double-membrane, semi-autonomous organelles with their own DNA.",
+   "hi": "लवक और सूत्रकणिका दोनों दोहरी झिल्ली वाले, अर्ध-स्वायत्त कोशिकांग हैं जिनका अपना DNA होता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Life Insurance Corporation of India was established in _____.",
+   "hi": "भारतीय जीवन बीमा निगम की स्थापना _____ में की गई थी।"
+  },
+  "options": {
+   "en": [
+    "1948",
+    "1950",
+    "1956",
+    "1960"
+   ],
+   "hi": [
+    "1948",
+    "1950",
+    "1956",
+    "1960"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall LIC Act year.",
+   "keyConcept": "LIC establishment",
+   "en": "LIC was established on 1 September 1956.",
+   "hi": "LIC की स्थापना 1 सितंबर 1956 को हुई थी।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Geography",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which soil is best suited for cotton cultivation?",
+   "hi": "कपास की खेती के लिए कौन सी मिट्टी सबसे उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Red soil",
+    "Black soil",
+    "Alluvial soil",
+    "Laterite soil"
+   ],
+   "hi": [
+    "लाल मिट्टी",
+    "काली मिट्टी",
+    "जलोढ़ मिट्टी",
+    "लेटराइट मिट्टी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Regur soil retains moisture.",
+   "keyConcept": "Black cotton soil",
+   "en": "Black (Regur) soil retains moisture and suits cotton best.",
+   "hi": "काली (रेगुर) मिट्टी नमी धारण करती है और कपास के लिए सर्वोत्तम है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What does the Urban Challenge Fund support?",
+   "hi": "अर्बन चैलेंज फंड (Urban Challenge Fund) किसका समर्थन करता है?"
+  },
+  "options": {
+   "en": [
+    "Rural road building",
+    "₹1 lakh crore for urban redevelopment, cities as growth hubs",
+    "Agricultural technology",
+    "Competitive sports in cities"
+   ],
+   "hi": [
+    "ग्रामीण सड़क निर्माण",
+    "शहरी पुनर्विकास के लिए ₹1 लाख करोड़, विकास केंद्रों के रूप में शहर",
+    "कृषि प्रौद्योगिकी",
+    "शहरों में प्रतिस्पर्धी खेल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Budget announcement.",
+   "keyConcept": "Urban Challenge Fund",
+   "en": "The fund provides ₹1 lakh crore for urban redevelopment and cities as growth hubs.",
+   "hi": "यह फंड शहरी पुनर्विकास और विकास केंद्रों के रूप में शहरों के लिए ₹1 लाख करोड़ देता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Medieval History",
+  "chapter": "History",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Mughal policy of Sulh-i-Kul emphasized:",
+   "hi": "मुगल नीति सुलह-ए-कुल (Sulh-i-Kul) ने किस पर बल दिया?"
+  },
+  "options": {
+   "en": [
+    "Religious tolerance and universal peace",
+    "Aggressive conquest of neighboring states",
+    "Abolition of all taxes",
+    "Promotion of only Islamic law"
+   ],
+   "hi": [
+    "धार्मिक सहिष्णुता और सार्वभौमिक शांति",
+    "पड़ोसी राज्यों पर आक्रामक विजय",
+    "सभी करों का उन्मूलन",
+    "केवल इस्लामी कानून का बढ़ावा देना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Akbar's policy of universal peace.",
+   "keyConcept": "Sulh-i-Kul",
+   "en": "Akbar's Sulh-i-Kul meant universal peace and religious tolerance.",
+   "hi": "अकबर की सुलह-ए-कुल का अर्थ सार्वभौमिक शांति और धार्मिक सहिष्णुता था।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which financial incentive is specifically extended to developers of Special Economic Zones (SEZs) in India to facilitate infrastructure creation?",
+   "hi": "बुनियादी ढांचे के निर्माण की सुविधा के लिए भारत में विशेष आर्थिक क्षेत्रों (SEZs) के डेवलपर्स को विशेष रूप से कौन सा वित्तीय प्रोत्साहन प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Subsidy on land acquisition",
+    "Tax refund on exports",
+    "Low-interest loans from banks",
+    "Capital grant from central government"
+   ],
+   "hi": [
+    "भूमि अधिग्रहण पर सब्सिडी",
+    "निर्यात पर कर वापसी (टैक्स रिफंड)",
+    "बैंकों से कम ब्याज पर ऋण",
+    "केंद्र सरकार से पूंजीगत अनुदान (कैपिटल ग्रांट)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Developer vs unit incentive.",
+   "keyConcept": "SEZ developers",
+   "en": "For infrastructure creation, SEZ developers receive capital grant support from the central government.",
+   "hi": "बुनियादी ढाँचा निर्माण के लिए SEZ डेवलपर्स को केंद्र सरकार से पूंजीगत अनुदान सहायता मिलती है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Census",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "The next census of India will be conducted by February 28 ______.",
+   "hi": "भारत की अगली जनगणना 28 फरवरी ______ तक आयोजित की जाएगी।"
+  },
+  "options": {
+   "en": [
+    "2029",
+    "2028",
+    "2027",
+    "2030"
+   ],
+   "hi": [
+    "2029",
+    "2028",
+    "2027",
+    "2030"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall postponed census schedule.",
+   "keyConcept": "Census 2027",
+   "en": "The next census is targeted for completion by 28 February 2027.",
+   "hi": "अगली जनगणना 28 फरवरी 2027 तक पूरी करने का लक्ष्य है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Ancient History",
+  "chapter": "History",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which Harappan site is located in Jammu and Kashmir?",
+   "hi": "जम्मू और कश्मीर में कौन सा हड़प्पा स्थल स्थित है?"
+  },
+  "options": {
+   "en": [
+    "Manda",
+    "Kalibangan",
+    "Banawali",
+    "Lothal"
+   ],
+   "hi": [
+    "मांडा",
+    "कालीबंगन",
+    "बनावली",
+    "लोथल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Northernmost Harappan site.",
+   "keyConcept": "Manda",
+   "en": "Manda in Jammu and Kashmir is the northernmost Harappan site.",
+   "hi": "जम्मू-कश्मीर का मांडा सबसे उत्तरी हड़प्पा स्थल है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Simplification",
+  "chapter": "Simplification & BODMAS",
+  "difficulty": "easy",
+  "question": {
+   "en": "78 + 69 - (36 + 24) + 85 - 49 + 32 = ?",
+   "hi": "78 + 69 - (36 + 24) + 85 - 49 + 32 = ?"
+  },
+  "options": {
+   "en": [
+    "155",
+    "157",
+    "159",
+    "161"
+   ],
+   "hi": [
+    "155",
+    "157",
+    "159",
+    "161"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply BODMAS.",
+   "keyConcept": "BODMAS",
+   "en": "78+69-60+85-49+32 = 155.",
+   "hi": "78+69-60+85-49+32 = 155।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Simplification",
+  "chapter": "Simplification & BODMAS",
+  "difficulty": "easy",
+  "question": {
+   "en": "59 + (18 of 2) - 36 ÷ 3 + 44 - 21 + 13 of 2 = ?",
+   "hi": "59 + (18 of 2) - 36 ÷ 3 + 44 - 21 + 13 of 2 = ?"
+  },
+  "options": {
+   "en": [
+    "138",
+    "140",
+    "132",
+    "144"
+   ],
+   "hi": [
+    "138",
+    "140",
+    "132",
+    "144"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Of before division.",
+   "keyConcept": "BODMAS",
+   "en": "59+36-12+44-21+26 = 132.",
+   "hi": "59+36-12+44-21+26 = 132।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Simplification",
+  "chapter": "Simplification & BODMAS",
+  "difficulty": "easy",
+  "question": {
+   "en": "(0.4 × 0.4 + 0.02) / (0.3 × 0.3 + 0.03) = ?",
+   "hi": "(0.4 × 0.4 + 0.02) / (0.3 × 0.3 + 0.03) = ?"
+  },
+  "options": {
+   "en": [
+    "1.5",
+    "1.4",
+    "1.3",
+    "1.6"
+   ],
+   "hi": [
+    "1.5",
+    "1.4",
+    "1.3",
+    "1.6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Compute numerator and denominator.",
+   "keyConcept": "Decimals",
+   "en": "Numerator 0.18, denominator 0.12; 0.18/0.12 = 1.5.",
+   "hi": "अंश 0.18, हर 0.12; 0.18/0.12 = 1.5।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Algebraic Identities",
+  "chapter": "Algebra & Identities",
+  "difficulty": "medium",
+  "question": {
+   "en": "[(20.8 + 1.2)^2 - (20.8 - 1.2)^2] / (20.8 × 1.2) = ?",
+   "hi": "[(20.8 + 1.2)^2 - (20.8 - 1.2)^2] / (20.8 × 1.2) = ?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "5",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "5",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "(a+b)^2-(a-b)^2 = 4ab.",
+   "keyConcept": "Algebraic identity",
+   "en": "Numerator = 4ab, so value = 4ab/ab = 4.",
+   "hi": "अंश = 4ab, अतः मान = 4ab/ab = 4।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Algebraic Identities",
+  "chapter": "Algebra & Identities",
+  "difficulty": "medium",
+  "question": {
+   "en": "(81.58)^2 - (29.42)^2 = ?",
+   "hi": "(81.58)^2 - (29.42)^2 = ?"
+  },
+  "options": {
+   "en": [
+    "5789.67",
+    "5789.76",
+    "5798.76",
+    "5989.76"
+   ],
+   "hi": [
+    "5789.67",
+    "5789.76",
+    "5798.76",
+    "5989.76"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "a^2-b^2 = (a+b)(a-b).",
+   "keyConcept": "Difference of squares",
+   "en": "(81.58+29.42)(81.58-29.42) = 111 × 52.16 = 5789.76.",
+   "hi": "(81.58+29.42)(81.58-29.42) = 111 × 52.16 = 5789.76।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Algebraic Identities",
+  "chapter": "Algebra & Identities",
+  "difficulty": "easy",
+  "question": {
+   "en": "(320 × 320 + 180 × 180 + 2 × 320 × 180) = ?",
+   "hi": "(320 × 320 + 180 × 180 + 2 × 320 × 180) = ?"
+  },
+  "options": {
+   "en": [
+    "250000",
+    "300000",
+    "200000",
+    "270000"
+   ],
+   "hi": [
+    "250000",
+    "300000",
+    "200000",
+    "270000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "a^2+b^2+2ab = (a+b)^2.",
+   "keyConcept": "Algebraic identity",
+   "en": "(320+180)^2 = 500^2 = 250000.",
+   "hi": "(320+180)^2 = 500^2 = 250000।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Mensuration",
+  "chapter": "Geometry & Mensuration",
+  "difficulty": "medium",
+  "question": {
+   "en": "The perimeter of a rhombus is 120 cm. One of the diagonal is 36 cm. What is the length (in cm) of the other diagonal?",
+   "hi": "एक समचतुर्भुज का परिमाप 120 से.मी. है। उसका एक विकर्ण 36 से.मी. है। दूसरे विकर्ण की लंबाई (से.मी. में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "54",
+    "48",
+    "65",
+    "36"
+   ],
+   "hi": [
+    "54",
+    "48",
+    "65",
+    "36"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Side 30, half-diagonals form right triangle.",
+   "keyConcept": "Rhombus diagonals",
+   "en": "Side = 30; half of other diagonal = √(30^2-18^2) = 24, so diagonal = 48 cm.",
+   "hi": "भुजा = 30; दूसरे विकर्ण का आधा = √(30^2-18^2) = 24, अतः विकर्ण = 48 से.मी.।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Mensuration",
+  "chapter": "Geometry & Mensuration",
+  "difficulty": "medium",
+  "question": {
+   "en": "The distance between the parallel sides of a trapezium is 30 cm. The length of the line joining the mid-points of the non-parallel sides is 12 cm. What is the area (in square cm) of the trapezium?",
+   "hi": "एक समलंब की समानांतर भुजाओं के बीच की दूरी 30 से.मी. है। असमानांतर भुजाओं के मध्य बिंदुओं को जोड़ने वाली रेखा की लंबाई 12 से.मी. है। समलंब का क्षेत्रफल (वर्ग से.मी. में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "360",
+    "320",
+    "288",
+    "290"
+   ],
+   "hi": [
+    "360",
+    "320",
+    "288",
+    "290"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Area = median × height.",
+   "keyConcept": "Trapezium area",
+   "en": "Area = 12 × 30 = 360 sq cm.",
+   "hi": "क्षेत्रफल = 12 × 30 = 360 वर्ग से.मी.।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "HCF and LCM",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the Highest Common Factor of 0.48, 0.64 and 0.80?",
+   "hi": "0.48, 0.64 तथा 0.80 का महत्तम समापवर्तक क्या है?"
+  },
+  "options": {
+   "en": [
+    "0.16",
+    "0.08",
+    "0.32",
+    "0.48"
+   ],
+   "hi": [
+    "0.16",
+    "0.08",
+    "0.32",
+    "0.48"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Scale by 100.",
+   "keyConcept": "HCF of decimals",
+   "en": "HCF of 48, 64, 80 is 16, so HCF = 0.16.",
+   "hi": "48, 64, 80 का HCF 16 है, अतः HCF = 0.16।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "HCF and LCM",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which is the least number exactly divisible by 8, 10, 15 and 20?",
+   "hi": "वह सबसे छोटी संख्या कौन सी है जो 8, 10, 15 तथा 20 से पूर्णतः विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "120",
+    "150",
+    "180",
+    "200"
+   ],
+   "hi": [
+    "120",
+    "150",
+    "180",
+    "200"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find LCM.",
+   "keyConcept": "LCM",
+   "en": "LCM of 8, 10, 15, 20 = 120.",
+   "hi": "8, 10, 15, 20 का LCM = 120।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "HCF and LCM",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "medium",
+  "question": {
+   "en": "A rectangular courtyard, 4.56 meters long and 7.68 meters wide is paved exactly with square tiles of same size. Find the size (in cm) of the largest tile that can be used for this purpose.",
+   "hi": "एक आयताकार आंगन, जिसकी लंबाई 4.56 मीटर तथा चौड़ाई 7.68 मीटर है, उसे समान आकार की चौकोर टाइलों से पूरी तरह से पक्का किया गया है। इस कार्य के लिए इस्तेमाल की जा सकने वाली सबसे बड़ी टाइल का आकार (से.मी. में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12",
+    "48",
+    "24",
+    "96"
+   ],
+   "hi": [
+    "12",
+    "48",
+    "24",
+    "96"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Largest tile = HCF of sides in cm.",
+   "keyConcept": "HCF application",
+   "en": "Sides are 456 cm and 768 cm; HCF = 24 cm.",
+   "hi": "भुजाएँ 456 से.मी. और 768 से.मी. हैं; HCF = 24 से.मी.।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Percentage",
+  "chapter": "Percentage & Discount",
+  "difficulty": "medium",
+  "question": {
+   "en": "A is 5 times more than B. A is what percent more than B?",
+   "hi": "A, B से 5 गुना अधिक है। A, B से कितने प्रतिशत अधिक है?"
+  },
+  "options": {
+   "en": [
+    "450 percent",
+    "500 percent",
+    "400 percent",
+    "550 percent"
+   ],
+   "hi": [
+    "450 प्रतिशत",
+    "500 प्रतिशत",
+    "400 प्रतिशत",
+    "550 प्रतिशत"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Excess is 5 times B.",
+   "keyConcept": "Percentage more",
+   "en": "A = B + 5B = 6B; excess 5B is 500% of B.",
+   "hi": "A = B + 5B = 6B; अधिकता 5B, B का 500% है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Profit and Loss",
+  "chapter": "Profit & Loss",
+  "difficulty": "medium",
+  "question": {
+   "en": "The cost price of 120 articles is same as the selling price of y articles. If there is a loss of 4 percent, then what is the value of y? (Cost price of all the articles is same. Selling price of all the articles is same)",
+   "hi": "120 वस्तुओ का क्रय मूल्य, y वस्तुओ के विक्रय मूल्य के बराबर है। यदि 4 प्रतिशत की हानि हुई है, तो y का मान क्या है? (सभी वस्तुओ का क्रय मूल्य समान है। सभी वस्तुओ का विक्रय मूल्य समान है।)"
+  },
+  "options": {
+   "en": [
+    "125",
+    "100",
+    "130",
+    "90"
+   ],
+   "hi": [
+    "125",
+    "100",
+    "130",
+    "90"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "SP is 96% of CP.",
+   "keyConcept": "Profit and loss",
+   "en": "y/120 = 100/96, so y = 125.",
+   "hi": "y/120 = 100/96, अतः y = 125।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Time and Work",
+  "chapter": "Time & Work",
+  "difficulty": "easy",
+  "question": {
+   "en": "R alone can complete a work in 40 days. S alone can complete the same work in 50 days. They work together for 10 days. What part of total work is completed?",
+   "hi": "R अकेले एक कार्य को 40 दिन में पूरा कर सकता है। S अकेले उसी कार्य को 50 दिन में पूरा कर सकता है। वे मिलकर 10 दिन कार्य करते हैं। कुल कार्य का कितना भाग पूरा हुआ है?"
+  },
+  "options": {
+   "en": [
+    "8/20",
+    "9/20",
+    "10/20",
+    "11/20"
+   ],
+   "hi": [
+    "8/20",
+    "9/20",
+    "10/20",
+    "11/20"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Combined daily work 1/40+1/50.",
+   "keyConcept": "Time and work",
+   "en": "In 10 days: 10 × (1/40+1/50) = 10 × 9/200 = 9/20.",
+   "hi": "10 दिनों में: 10 × (1/40+1/50) = 10 × 9/200 = 9/20।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Time and Work",
+  "chapter": "Time & Work",
+  "difficulty": "medium",
+  "question": {
+   "en": "M and R together can do a work in 8 days. R and P together can do the same work in 6 days. P and M together can do the same work in 12 days. In how many days can P alone do the same work?",
+   "hi": "M तथा R मिलकर एक कार्य को 8 दिनों में कर सकते है। R तथा P मिलकर उसी कार्य को 6 दिनों में कर सकते हैं। P तथा M मिलकर उसी कार्य को 12 दिनों में कर सकते हैं। P अकेले उस कार्य को कितने दिनों में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "18",
+    "24",
+    "20"
+   ],
+   "hi": [
+    "16",
+    "18",
+    "24",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Pair efficiencies with total work 24.",
+   "keyConcept": "Time and work",
+   "en": "Efficiencies: M+R=3, R+P=4, P+M=2; total 4.5, so P=1.5/day and time = 24/1.5 = 16 days.",
+   "hi": "दक्षताएँ: M+R=3, R+P=4, P+M=2; कुल 4.5, अतः P=1.5/दिन और समय = 24/1.5 = 16 दिन।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Speed, Time and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "easy",
+  "question": {
+   "en": "The length of a train is 210 metres. Speed of the train is 25 m/s. How much time (in seconds) will it take to cross a bridge of length 590 metres?",
+   "hi": "एक रेलगाड़ी की लम्बाई 210 मीटर है। रेलगाड़ी की गति 25 मी./से. है। एक 590 मीटर लम्बे पुल को पार करने में वह कितना समय (सेकण्ड में) लेगी?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "32",
+    "35",
+    "40"
+   ],
+   "hi": [
+    "30",
+    "32",
+    "35",
+    "40"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = train + bridge.",
+   "keyConcept": "Train crossing",
+   "en": "Time = (210+590)/25 = 800/25 = 32 seconds.",
+   "hi": "समय = (210+590)/25 = 800/25 = 32 सेकण्ड।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Speed, Time and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "medium",
+  "question": {
+   "en": "A train having length 250 metres takes 12 seconds to cross a 350 metres long bridge. How much time (in seconds) will this train take to cross a 900 metres long bridge?",
+   "hi": "250 मीटर लम्बी एक रेलगाड़ी, एक 350 मीटर लम्बे पुल को पार करने में 12 सेकण्ड लेती है। एक 900 मीटर लम्बे पुल को पार करने में यह रेलगाड़ी कितना समय (सेकण्ड में) लेगी?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "23",
+    "18",
+    "15"
+   ],
+   "hi": [
+    "12",
+    "23",
+    "18",
+    "15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed = 600/12 = 50 m/s.",
+   "keyConcept": "Train crossing",
+   "en": "Speed = (250+350)/12 = 50 m/s; time = (250+900)/50 = 23 seconds.",
+   "hi": "गति = (250+350)/12 = 50 मी./से.; समय = (250+900)/50 = 23 सेकण्ड।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Profit and Loss",
+  "chapter": "Profit & Loss",
+  "difficulty": "hard",
+  "question": {
+   "en": "An article is sold for 30 percent profit. The value of discount given is equal to the (2/5) of the selling price. What is the cost price of the article?",
+   "hi": "एक वस्तु को 30 प्रतिशत के लाभ पर बेची जाती है। दी गई छूट का मान विक्रय मूल्य के (2/5) के समान है। वस्तु का क्रय मूल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "(91/50) of marked price",
+    "(50/91) of marked price",
+    "(20/41) of marked price",
+    "(41/20) of marked price"
+   ],
+   "hi": [
+    "अंकित मूल्य का (91/50)",
+    "अंकित मूल्य का (50/91)",
+    "अंकित मूल्य का (20/41)",
+    "अंकित मूल्य का (41/20)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Take CP 100, SP 130, discount 52, MP 182.",
+   "keyConcept": "Profit, discount, marked price",
+   "en": "CP:MP = 100:182 = 50:91, so CP is (50/91) of marked price.",
+   "hi": "CP:MP = 100:182 = 50:91, अतः CP अंकित मूल्य का (50/91) है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Discount",
+  "chapter": "Percentage & Discount",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following will have selling price Rs. 3500?",
+   "hi": "निम्नलिखित में से किस में विक्रय मूल्य 3500 रुपये होगा?"
+  },
+  "options": {
+   "en": [
+    "Marked price = Rs. 4000 and Discount = 15 percent",
+    "Marked price = Rs. 4500 and Discount = 10 percent",
+    "Marked price = Rs. 5500 and Discount = 40 percent",
+    "Marked price = Rs. 5000 and Discount = 30 percent"
+   ],
+   "hi": [
+    "अंकित मूल्य = 4000 रुपये तथा छूट = 15 प्रतिशत",
+    "अंकित मूल्य = 4500 रुपये तथा छूट = 10 प्रतिशत",
+    "अंकित मूल्य = 5500 रुपये तथा छूट = 40 प्रतिशत",
+    "अंकित मूल्य = 5000 रुपये तथा छूट = 30 प्रतिशत"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "SP = MP × (100-discount%)/100.",
+   "keyConcept": "Discount",
+   "en": "5000 × 70/100 = Rs. 3500.",
+   "hi": "5000 × 70/100 = 3500 रुपये।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Profit and Loss",
+  "chapter": "Profit & Loss",
+  "difficulty": "medium",
+  "question": {
+   "en": "Marked price of an article is 20 percent more than its cost price. It is sold at a profit of 10 percent. Marked price of article is Rs. 1200. What is the selling price of the article?",
+   "hi": "एक वस्तु का अंकित मूल्य उसके क्रय मूल्य से 20 प्रतिशत अधिक है। इसे 10 प्रतिशत लाभ पर बेचा जाता है। वस्तु का अंकित मूल्य 1200 रुपये है। वस्तु का विक्रय मूल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Rs. 1200",
+    "Rs. 1100",
+    "Rs. 1500",
+    "Rs. 1800"
+   ],
+   "hi": [
+    "1200 रुपये",
+    "1100 रुपये",
+    "1500 रुपये",
+    "1800 रुपये"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CP = 1200/1.2 = 1000.",
+   "keyConcept": "Markup and profit",
+   "en": "CP = Rs. 1000; SP at 10% profit = Rs. 1100.",
+   "hi": "CP = 1000 रुपये; 10% लाभ पर SP = 1100 रुपये।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Idioms",
+  "chapter": "Idioms & Phrases",
+  "difficulty": "medium",
+  "question": {
+   "en": "From the alternatives given below, choose the correct meaning of the idiom 'to be chuffed to bits'.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "To be very sad or gloomy",
+    "To be very happy or pleased",
+    "To shatter the heart to bits",
+    "To feel very angry"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall idiom meaning.",
+   "keyConcept": "Idiom",
+   "en": "'Chuffed to bits' means very happy or pleased.",
+   "hi": "'Chuffed to bits' का अर्थ बहुत खुश या प्रसन्न होना है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Idioms",
+  "chapter": "Idioms & Phrases",
+  "difficulty": "hard",
+  "question": {
+   "en": "From the alternatives given below, choose the correct meaning of the idiom 'a flea in one's ear'.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "In good health",
+    "A private, often brief, communication with one, often to issue a suggestion or warning",
+    "To harm nothing or no one",
+    "A sharp, strident, or disconcerting reproof or rebuff"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall idiom meaning.",
+   "keyConcept": "Idiom",
+   "en": "'A flea in one's ear' is a sharp reproof or rebuff.",
+   "hi": "'A flea in one's ear' का अर्थ कड़ी फटकार या तिरस्कार है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Spelling",
+  "chapter": "Spelling",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following words is correctly spelt?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Pawcity",
+    "Pecuniary",
+    "Pernecious",
+    "pliabile"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Check spellings.",
+   "keyConcept": "Correct spelling",
+   "en": "Only 'Pecuniary' is correct; others should be Paucity, Pernicious and Pliable.",
+   "hi": "केवल 'Pecuniary' सही है; बाकी Paucity, Pernicious और Pliable होने चाहिए।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Synonyms",
+  "chapter": "Synonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the most appropriate synonym of the word \"lofty\".",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "LOW",
+    "High",
+    "Flat",
+    "Narrow"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall meaning.",
+   "keyConcept": "Synonym",
+   "en": "Lofty means high or elevated.",
+   "hi": "Lofty का अर्थ ऊँचा/बुलंद है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Antonyms",
+  "chapter": "Antonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the most appropriate antonym of the word \"suddenly\".",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Gradually",
+    "quickly",
+    "immediately",
+    "Rapidly"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall opposite meaning.",
+   "keyConcept": "Antonym",
+   "en": "Suddenly means all at once; gradually is its opposite.",
+   "hi": "Suddenly का अर्थ अचानक है; gradually (धीरे-धीरे) इसका विपरीत है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Antonyms",
+  "chapter": "Antonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the antonym of Exciting.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Thrilling",
+    "stimulating",
+    "Dull",
+    "Fascinating"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall opposite meaning.",
+   "keyConcept": "Antonym",
+   "en": "Exciting means thrilling; dull is its antonym.",
+   "hi": "Exciting का अर्थ रोमांचक है; dull (नीरस) इसका विलोम है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "One Word Substitution",
+  "chapter": "One Word Substitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the most suitable one-word substitution for the following. A short nap taken in the afternoon.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Faux Pas",
+    "Rendezvous",
+    "kitsch",
+    "siesta"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall one-word substitution.",
+   "keyConcept": "Siesta",
+   "en": "A short afternoon nap is a siesta.",
+   "hi": "दोपहर की छोटी नींद को siesta कहते हैं।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "One Word Substitution",
+  "chapter": "One Word Substitution",
+  "difficulty": "medium",
+  "question": {
+   "en": "Choose the most suitable one-word substitution for the following. One who thinks they are ill all the time.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Hypochondriac",
+    "Misanthrope",
+    "Narcissist",
+    "chiropodist"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall one-word substitution.",
+   "keyConcept": "Hypochondriac",
+   "en": "One who constantly imagines illness is a hypochondriac.",
+   "hi": "हर समय खुद को बीमार समझने वाला hypochondriac कहलाता है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Prepositions",
+  "chapter": "Prepositions",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence. A few people dislike earning money ____ unfair means.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "by",
+    "on",
+    "in",
+    "for"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "By + means.",
+   "keyConcept": "Preposition",
+   "en": "'By unfair means' is the correct phrase.",
+   "hi": "'By unfair means' सही प्रयोग है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Passive Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice? The conservation team has saved several endangered species this year.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Several endangered species are saved by the conservation team this year.",
+    "Several endangered species were saved by the conservation team this year.",
+    "Several endangered species had been saved by the conservation team this year.",
+    "Several endangered species have been saved by the conservation team this year."
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Present perfect passive, plural subject.",
+   "keyConcept": "Passive voice",
+   "en": "Present perfect passive with plural subject: have been saved.",
+   "hi": "बहुवचन कर्ता के साथ present perfect passive: have been saved।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Passive Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice? Will she have submitted her thesis before mine is?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Will her thesis be submitted by her before mine is?",
+    "Will her thesis have been submitted before mine is?",
+    "Will her thesis been submitted by her before mine is?",
+    "Will her thesis submitted by her before me is?"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Future perfect passive: will have been + V3.",
+   "keyConcept": "Passive voice",
+   "en": "Future perfect passive uses 'will have been submitted'.",
+   "hi": "Future perfect passive में 'will have been submitted' आता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Active Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into active voice? Let the guests not be kept waiting at the gate.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Don't keep the guests waiting at the gate.",
+    "The guests don't keep waiting at the gate.",
+    "You mustn't be kept waiting the guests at the gate.",
+    "The guests should not keep waiting at the gate."
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Negative imperative active starts with Don't.",
+   "keyConcept": "Active voice",
+   "en": "'Let + object + not be + V3' becomes 'Don't + V1 + object'.",
+   "hi": "'Let + object + not be + V3' का active रूप 'Don't + V1 + object' होता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Prepositions",
+  "chapter": "Prepositions",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence. Tina must apologize ______ Ravi for her misbehaviour.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "with",
+    "for",
+    "to",
+    "al"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apologize to a person for something.",
+   "keyConcept": "Preposition",
+   "en": "We apologize to a person for a fault.",
+   "hi": "किसी व्यक्ति से माफ़ी के लिए 'apologize to' आता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Sentence Improvement",
+  "chapter": "Sentence Improvement & Error Spotting",
+  "difficulty": "easy",
+  "question": {
+   "en": "A part of the following sentence is underlined. Choose the option that can replace the underlined part to improve the sentence. In case Options A, B and C are not found suitable, choose Option D: \"No Improvement Required.\" The prestigious award was given to the scientist for his groundbreking research in genetics.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "groundbraking research in genetics",
+    "groundshaking research in genetic",
+    "groundbreaking research in genetics",
+    "No improvement required"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Correct spelling groundbreaking.",
+   "keyConcept": "Sentence improvement",
+   "en": "The correct phrase is 'groundbreaking research in genetics'.",
+   "hi": "सही प्रयोग 'groundbreaking research in genetics' है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Para Jumbles",
+  "chapter": "Para Jumbles & Sentence Arrangement",
+  "difficulty": "hard",
+  "question": {
+   "en": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the first and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are jumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and coherence of the paragraph intact. Choose the correct alternative that best describes the sequence. S1. The walls were filled with pictures and calendars. A. \"That's Mr. Connin,\" Mrs. Connin said, standing back from the stove for a second to admire the face with him, \"but it don't favor him anymore.\" B. He had long hair and a gold circle around his head and he was sawing on a board while some children stood watching him. C. Bevel turned from Mr. Connin to a coloured picture over the bed of a man wearing a white sheet. D. There were two round photographs of an old man and woman with collapsed mouths and another picture of a man whose eyebrows dashed out of two bushes of hair and clashed in a heap on the bridge of his nose; the rest of his face stuck out like a bare cliff to fall from. S2. He was going to ask who that was when the three boys came in again and motioned for him to follow them.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "DBAC",
+    "DCAB",
+    "DCBA",
+    "DACB"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Pictures described, identified, then new picture described.",
+   "keyConcept": "Para jumble",
+   "en": "D describes the pictures, A identifies Mr. Connin, C turns to another picture, B describes it: DACB.",
+   "hi": "D तस्वीरों का वर्णन, A Mr. Connin की पहचान, C दूसरी तस्वीर की ओर, B उसका वर्णन: DACB।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Cloze Test",
+  "chapter": "Cloze Test",
+  "difficulty": "easy",
+  "question": {
+   "en": "Complete the cloze passage by filling in the blanks with the most appropriate words. It was a rainy evening when Rohan ____ A ____ a crowded city bus. He had just finished his tuition classes and was eager to reach home. As he searched for his ticket, he ____ B ____ realized his wallet was missing. His heart began to race. Had he dropped it, or had someone stolen it? “Don’t panic, think carefully,” he told himself. He remembered using the wallet ____ C ____ a small tea stall near the bus stop. Could it still be there? What if someone else had already picked it up? When the bus stopped at the next signal, Rohan quickly got down. “Please hurry, I must go back!” he whispered under his breath. He ran in the rain, splashing through puddles, his mind full of fear and hope. To his surprise, the tea vendor smiled and said, “Young man, you left this behind.” He held out the wet but safe wallet. What a ____ D ____ (relief) it was! Rohan almost shouted with joy. He thanked the vendor again and again. This small ____ E ____ (incident) taught Rohan a big lesson. He realized that not everyone in the world is dishonest, and kindness often appears when least expected. As he walked home in the rain, he thought, “I will never be careless with my belongings again!” Fill in the blank (A) with the correct verb form.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "board",
+    "boarded",
+    "boards",
+    "has boarded"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Past narrative.",
+   "keyConcept": "Verb form",
+   "en": "The story is in past tense, so 'boarded' fits.",
+   "hi": "कहानी भूतकाल में है, अतः 'boarded' सही है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Cloze Test",
+  "chapter": "Cloze Test",
+  "difficulty": "easy",
+  "question": {
+   "en": "Complete the cloze passage by filling in the blanks with the most appropriate words. It was a rainy evening when Rohan ____ A ____ a crowded city bus. He had just finished his tuition classes and was eager to reach home. As he searched for his ticket, he ____ B ____ realized his wallet was missing. His heart began to race. Had he dropped it, or had someone stolen it? “Don’t panic, think carefully,” he told himself. He remembered using the wallet ____ C ____ a small tea stall near the bus stop. Could it still be there? What if someone else had already picked it up? When the bus stopped at the next signal, Rohan quickly got down. “Please hurry, I must go back!” he whispered under his breath. He ran in the rain, splashing through puddles, his mind full of fear and hope. To his surprise, the tea vendor smiled and said, “Young man, you left this behind.” He held out the wet but safe wallet. What a ____ D ____ (relief) it was! Rohan almost shouted with joy. He thanked the vendor again and again. This small ____ E ____ (incident) taught Rohan a big lesson. He realized that not everyone in the world is dishonest, and kindness often appears when least expected. As he walked home in the rain, he thought, “I will never be careless with my belongings again!” Fill in blank (B) with the most suitable adverb.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "gradually",
+    "eventually",
+    "suddenly",
+    "rarely"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Instant realization.",
+   "keyConcept": "Adverb",
+   "en": "He realized it all at once: suddenly.",
+   "hi": "उसे एकदम एहसास हुआ: suddenly।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Cloze Test",
+  "chapter": "Cloze Test",
+  "difficulty": "easy",
+  "question": {
+   "en": "Complete the cloze passage by filling in the blanks with the most appropriate words. It was a rainy evening when Rohan ____ A ____ a crowded city bus. He had just finished his tuition classes and was eager to reach home. As he searched for his ticket, he ____ B ____ realized his wallet was missing. His heart began to race. Had he dropped it, or had someone stolen it? “Don’t panic, think carefully,” he told himself. He remembered using the wallet ____ C ____ a small tea stall near the bus stop. Could it still be there? What if someone else had already picked it up? When the bus stopped at the next signal, Rohan quickly got down. “Please hurry, I must go back!” he whispered under his breath. He ran in the rain, splashing through puddles, his mind full of fear and hope. To his surprise, the tea vendor smiled and said, “Young man, you left this behind.” He held out the wet but safe wallet. What a ____ D ____ (relief) it was! Rohan almost shouted with joy. He thanked the vendor again and again. This small ____ E ____ (incident) taught Rohan a big lesson. He realized that not everyone in the world is dishonest, and kindness often appears when least expected. As he walked home in the rain, he thought, “I will never be careless with my belongings again!” Fill in blank (C) with the correct preposition.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "on",
+    "into",
+    "at",
+    "by"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "At a specific place.",
+   "keyConcept": "Preposition",
+   "en": "'At a small tea stall' denotes the specific place.",
+   "hi": "'At a small tea stall' निश्चित स्थान बताता है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Cloze Test",
+  "chapter": "Cloze Test",
+  "difficulty": "easy",
+  "question": {
+   "en": "Complete the cloze passage by filling in the blanks with the most appropriate words. It was a rainy evening when Rohan ____ A ____ a crowded city bus. He had just finished his tuition classes and was eager to reach home. As he searched for his ticket, he ____ B ____ realized his wallet was missing. His heart began to race. Had he dropped it, or had someone stolen it? “Don’t panic, think carefully,” he told himself. He remembered using the wallet ____ C ____ a small tea stall near the bus stop. Could it still be there? What if someone else had already picked it up? When the bus stopped at the next signal, Rohan quickly got down. “Please hurry, I must go back!” he whispered under his breath. He ran in the rain, splashing through puddles, his mind full of fear and hope. To his surprise, the tea vendor smiled and said, “Young man, you left this behind.” He held out the wet but safe wallet. What a ____ D ____ (relief) it was! Rohan almost shouted with joy. He thanked the vendor again and again. This small ____ E ____ (incident) taught Rohan a big lesson. He realized that not everyone in the world is dishonest, and kindness often appears when least expected. As he walked home in the rain, he thought, “I will never be careless with my belongings again!” Choose the correct synonym of the word in (D): (relief).",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Anxiety",
+    "Burden",
+    "Pressure",
+    "Comfort"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Relief means ease.",
+   "keyConcept": "Synonym",
+   "en": "Relief is a feeling of comfort after worry.",
+   "hi": "Relief का अर्थ चिंता के बाद आराम/सुकून है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Cloze Test",
+  "chapter": "Cloze Test",
+  "difficulty": "easy",
+  "question": {
+   "en": "Complete the cloze passage by filling in the blanks with the most appropriate words. It was a rainy evening when Rohan ____ A ____ a crowded city bus. He had just finished his tuition classes and was eager to reach home. As he searched for his ticket, he ____ B ____ realized his wallet was missing. His heart began to race. Had he dropped it, or had someone stolen it? “Don’t panic, think carefully,” he told himself. He remembered using the wallet ____ C ____ a small tea stall near the bus stop. Could it still be there? What if someone else had already picked it up? When the bus stopped at the next signal, Rohan quickly got down. “Please hurry, I must go back!” he whispered under his breath. He ran in the rain, splashing through puddles, his mind full of fear and hope. To his surprise, the tea vendor smiled and said, “Young man, you left this behind.” He held out the wet but safe wallet. What a ____ D ____ (relief) it was! Rohan almost shouted with joy. He thanked the vendor again and again. This small ____ E ____ (incident) taught Rohan a big lesson. He realized that not everyone in the world is dishonest, and kindness often appears when least expected. As he walked home in the rain, he thought, “I will never be careless with my belongings again!” What is the meaning of the word in (E): (incident)?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "A major accident",
+    "A small event or occurrence",
+    "A repeated habit",
+    "A planned action"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Incident means an occurrence.",
+   "keyConcept": "Word meaning",
+   "en": "An incident is a small event or occurrence.",
+   "hi": "Incident का अर्थ छोटी घटना है।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 61,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "अशुद्ध वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से किसी एक अशुद्ध वर्तनी का चयन करें।"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "आवाज़",
+    "आहार",
+    "बादाम",
+    "निरसता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "मानक वर्तनी याद करें।",
+   "keyConcept": "अशुद्ध वर्तनी",
+   "en": "'निरसता' अशुद्ध है; शुद्ध रूप 'नीरसता' है।",
+   "hi": "'निरसता' अशुद्ध है; शुद्ध रूप 'नीरसता' है।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 62,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "शुद्ध वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से शुद्ध शब्द कौन-सा है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "रामचंदर",
+    "रामचंद्र",
+    "रमचन्द्र",
+    "रामचंद्रा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "मानक वर्तनी याद करें।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "शुद्ध वर्तनी 'रामचंद्र' है।",
+   "hi": "शुद्ध वर्तनी 'रामचंद्र' है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 63,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "शुद्ध वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से शुद्ध शब्द कौन-सा है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "संशोधित",
+    "संसोधित",
+    "शंशोधित",
+    "संशोदित"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "मानक वर्तनी याद करें।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "शुद्ध वर्तनी 'संशोधित' है।",
+   "hi": "शुद्ध वर्तनी 'संशोधित' है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 64,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "शुद्ध वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से कौन-सी एक वर्तनी शुद्ध है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "वेसभूषा",
+    "वेसभुषा",
+    "वेशभूषा",
+    "वेसभूसा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "मानक वर्तनी याद करें।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "शुद्ध वर्तनी 'वेशभूषा' है।",
+   "hi": "शुद्ध वर्तनी 'वेशभूषा' है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 65,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "पारिभाषिक शब्द",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित में से कौन-सा एक उपयुक्त हिंदी पारिभाषिक शब्द 'Custody' के लिए होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "निगरानी",
+    "नज़रबंदी",
+    "हिरासत",
+    "पर्यवेक्षण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "कानूनी पारिभाषिक शब्द याद करें।",
+   "keyConcept": "पारिभाषिक शब्द",
+   "en": "'Custody' का हिंदी पारिभाषिक शब्द 'हिरासत' है।",
+   "hi": "'Custody' का हिंदी पारिभाषिक शब्द 'हिरासत' है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 66,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "पारिभाषिक शब्द",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित में से कौन-सा एक उपयुक्त हिंदी पारिभाषिक शब्द 'Evidence' के लिए होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "प्रमाण",
+    "साक्ष्य",
+    "संकेत",
+    "दस्तावेज़"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "कानूनी पारिभाषिक शब्द याद करें।",
+   "keyConcept": "पारिभाषिक शब्द",
+   "en": "'Evidence' का हिंदी पारिभाषिक शब्द 'साक्ष्य' है।",
+   "hi": "'Evidence' का हिंदी पारिभाषिक शब्द 'साक्ष्य' है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 67,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "अपराधियों की डिजिटल जानकारी जिस प्रणाली में दर्ज होती है, वह क्या है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "फाइल सिस्टम",
+    "फिंगरप्रिंट रजिस्टर",
+    "अपराध डाटाबेस",
+    "निगरानी दस्तावेज़"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "डिजिटल प्रणाली का नाम याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "अपराधियों की डिजिटल जानकारी अपराध डाटाबेस में दर्ज होती है।",
+   "hi": "अपराधियों की डिजिटल जानकारी अपराध डाटाबेस में दर्ज होती है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 68,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "जब किसी गवाह से बार-बार सवाल पूछे जाते हैं, तो वह क्या प्रक्रिया है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "जांच",
+    "शिनाख्त",
+    "प्रतिपरीक्षा",
+    "पूछताछ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "गवाह से विपक्षी पूछताछ का नाम याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "गवाह से विपक्ष द्वारा सवाल पूछना प्रतिपरीक्षा (cross-examination) है।",
+   "hi": "गवाह से विपक्ष द्वारा सवाल पूछना प्रतिपरीक्षा (cross-examination) है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 69,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "\"संवेदनशील क्षेत्र\" किसे कहते हैं?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "पार्क",
+    "बाज़ार",
+    "ऐसा स्थान जहाँ अधिक सुरक्षा चाहिए",
+    "खेल का मैदान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "संवेदनशील क्षेत्र का अर्थ याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "संवेदनशील क्षेत्र ऐसा स्थान है जहाँ अधिक सुरक्षा चाहिए।",
+   "hi": "संवेदनशील क्षेत्र ऐसा स्थान है जहाँ अधिक सुरक्षा चाहिए।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 70,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "\"सूचना पट\" का क्या कार्य होता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "खिड़की खोलना",
+    "सूचना प्रदर्शित करना",
+    "भोजन देना",
+    "गाना बजाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "सूचना पट का कार्य याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "सूचना पट का कार्य सूचना प्रदर्शित करना है।",
+   "hi": "सूचना पट का कार्य सूचना प्रदर्शित करना है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 71,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "\"परिपत्र\" का क्या कार्य होता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "केवल एक व्यक्ति को निजी पत्र भेजना",
+    "सभी संबंधित कर्मचारियों तक सूचना/निर्देश पहुँचाना",
+    "वेतन का भुगतान करना",
+    "छुट्टी स्वीकृत करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "सूचना पट का कार्य याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "A परिपत्र (circular) is issued to convey information or instructions to all concerned staff.",
+   "hi": "परिपत्र सभी संबंधित कर्मचारियों तक सूचना या निर्देश पहुँचाने के लिए जारी किया जाता है।"
+  },
+  "sourceNote": "Question duplicated Q70 in the same shift; replaced with a new question from the same chapter (कार्यालयी शब्दावली), answer kept at position B. Original defect note: Duplicate of Q90 on source page (same question and options)."
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 72,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "\"डाटा एन्क्रिप्शन\" किसलिए किया जाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "डाटा मिटाने के लिए",
+    "डाटा साझा करने के लिए",
+    "डाटा को सुरक्षित करने के लिए",
+    "डाटा छापने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "एन्क्रिप्शन का उद्देश्य याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "डाटा एन्क्रिप्शन डाटा को सुरक्षित करने के लिए किया जाता है।",
+   "hi": "डाटा एन्क्रिप्शन डाटा को सुरक्षित करने के लिए किया जाता है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 73,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित गद्यांश को ध्यानपूर्वक पढ़ें और प्रश्नों के उत्तर दें: पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है। अपराध की सूचना मिलने पर पुलिस सबसे पहले घटना स्थल पर पहुँचती है और स्थिति को नियंत्रित करती है। इसके बाद साक्ष्य एकत्र किए जाते हैं, जैसे कि गवाहों के बयान और भौतिक प्रमाण। सही जाँच से अपराधी तक पहुँचना आसान हो जाता है। पुलिस का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "कर वसूलना",
+    "समाज में शांति और सुरक्षा बनाए रखना",
+    "व्यापार करना",
+    "शिक्षा देना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "गद्यांश की पहली पंक्ति देखें।",
+   "keyConcept": "गद्यांश बोध",
+   "en": "पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है।",
+   "hi": "पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 74,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित गद्यांश को ध्यानपूर्वक पढ़ें और प्रश्नों के उत्तर दें: पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है। अपराध की सूचना मिलने पर पुलिस सबसे पहले घटना स्थल पर पहुँचती है और स्थिति को नियंत्रित करती है। इसके बाद साक्ष्य एकत्र किए जाते हैं, जैसे कि गवाहों के बयान और भौतिक प्रमाण। सही जाँच से अपराधी तक पहुँचना आसान हो जाता है। अपराध की सूचना मिलने पर पुलिस सबसे पहले क्या करती है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "रिपोर्ट लिखती है",
+    "अदालत जाती है",
+    "घटना स्थल पर पहुँचती है",
+    "अपराध को सजा देती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "गद्यांश की दूसरी पंक्ति देखें।",
+   "keyConcept": "गद्यांश बोध",
+   "en": "पुलिस सबसे पहले घटना स्थल पर पहुँचती है।",
+   "hi": "पुलिस सबसे पहले घटना स्थल पर पहुँचती है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 75,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित गद्यांश को ध्यानपूर्वक पढ़ें और प्रश्नों के उत्तर दें: पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है। अपराध की सूचना मिलने पर पुलिस सबसे पहले घटना स्थल पर पहुँचती है और स्थिति को नियंत्रित करती है। इसके बाद साक्ष्य एकत्र किए जाते हैं, जैसे कि गवाहों के बयान और भौतिक प्रमाण। सही जाँच से अपराधी तक पहुँचना आसान हो जाता है। साक्ष्य में क्या शामिल होता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "केवल अफवाह",
+    "गवाहों के बयान और भौतिक प्रमाण",
+    "केवल फोटो",
+    "केवल रिपोर्ट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "गद्यांश में साक्ष्य के उदाहरण देखें।",
+   "keyConcept": "गद्यांश बोध",
+   "en": "साक्ष्य में गवाहों के बयान और भौतिक प्रमाण शामिल होते हैं।",
+   "hi": "साक्ष्य में गवाहों के बयान और भौतिक प्रमाण शामिल होते हैं।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 76,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित गद्यांश को ध्यानपूर्वक पढ़ें और प्रश्नों के उत्तर दें: पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है। अपराध की सूचना मिलने पर पुलिस सबसे पहले घटना स्थल पर पहुँचती है और स्थिति को नियंत्रित करती है। इसके बाद साक्ष्य एकत्र किए जाते हैं, जैसे कि गवाहों के बयान और भौतिक प्रमाण। सही जाँच से अपराधी तक पहुँचना आसान हो जाता है। सही जाँच का परिणाम क्या होता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "भ्रम बढ़ता है",
+    "अपराधी तक पहुँचना आसान होता है",
+    "मामला बंद हो जाता है",
+    "रिपोर्ट नष्ट हो जाती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "गद्यांश की अंतिम पंक्ति देखें।",
+   "keyConcept": "गद्यांश बोध",
+   "en": "सही जाँच से अपराधी तक पहुँचना आसान होता है।",
+   "hi": "सही जाँच से अपराधी तक पहुँचना आसान होता है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 77,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित गद्यांश को ध्यानपूर्वक पढ़ें और प्रश्नों के उत्तर दें: पुलिस का मुख्य कार्य समाज में शांति और सुरक्षा बनाए रखना है। अपराध की सूचना मिलने पर पुलिस सबसे पहले घटना स्थल पर पहुँचती है और स्थिति को नियंत्रित करती है। इसके बाद साक्ष्य एकत्र किए जाते हैं, जैसे कि गवाहों के बयान और भौतिक प्रमाण। सही जाँच से अपराधी तक पहुँचना आसान हो जाता है। यह गद्यांश किस विषय से संबंधित है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "शिक्षा",
+    "स्वास्थ्य",
+    "आंतरिक सुरक्षा",
+    "खेल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "पूरे गद्यांश का विषय समझें।",
+   "keyConcept": "गद्यांश बोध",
+   "en": "गद्यांश आंतरिक सुरक्षा से संबंधित है।",
+   "hi": "गद्यांश आंतरिक सुरक्षा से संबंधित है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 78,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "पारिभाषिक शब्द",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "नीचे दिए गए शब्द की सही पारिभाषिक शब्दावली क्या होगी: obstruction"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "अवरोध",
+    "स्पष्टता",
+    "आज्ञाकारिता",
+    "अभद्रता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "पारिभाषिक शब्द याद करें।",
+   "keyConcept": "पारिभाषिक शब्द",
+   "en": "'obstruction' का पारिभाषिक शब्द 'अवरोध' है।",
+   "hi": "'obstruction' का पारिभाषिक शब्द 'अवरोध' है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 79,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "कानूनी रूप से पूछताछ के लिए बुलाने वाला आदेश क्या कहलाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "आदेश",
+    "सूचना",
+    "समन",
+    "बुलावा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "कानूनी बुलावे का नाम याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "कानूनी रूप से बुलाने वाला आदेश समन कहलाता है।",
+   "hi": "कानूनी रूप से बुलाने वाला आदेश समन कहलाता है।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 80,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "कार्यालयी शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "पुलिस कर्मियों की ड्यूटी का समय निर्धारण किसमें होता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "सेवा सूची",
+    "कार्य सूची",
+    "ड्यूटी चार्ट",
+    "उपस्थिति सूची"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "ड्यूटी समय के दस्तावेज़ का नाम याद करें।",
+   "keyConcept": "कार्यालयी शब्दावली",
+   "en": "ड्यूटी का समय निर्धारण ड्यूटी चार्ट में होता है।",
+   "hi": "ड्यूटी का समय निर्धारण ड्यूटी चार्ट में होता है।"
+  }
+ }
+]

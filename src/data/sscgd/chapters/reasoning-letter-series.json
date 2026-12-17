@@ -1,0 +1,4048 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. T, R, O, K, F, Z, ?, K",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। T, R, O, K, F, Z, ?, K"
+  },
+  "options": {
+   "en": [
+    "S",
+    "R",
+    "V",
+    "Q"
+   ],
+   "hi": [
+    "S",
+    "R",
+    "V",
+    "Q"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the changing gaps between letters.",
+   "keyConcept": "Increasing backward shifts",
+   "en": "The letters move back by 2, 3, 4, 5, 6, then 7 and 8 places (wrapping past A). Z back 7 gives S, and S back 8 gives K.",
+   "hi": "अक्षर क्रमशः 2, 3, 4, 5, 6, फिर 7 और 8 स्थान पीछे जाते हैं (A के बाद चक्र पूरा होता है)। Z से 7 पीछे S और S से 8 पीछे K मिलता है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. VKC, YGH, ?, EYR, HUW.",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। VKC, YGH, ?, EYR, HUW."
+  },
+  "options": {
+   "en": [
+    "ABN",
+    "BCM",
+    "NMC",
+    "CBM"
+   ],
+   "hi": [
+    "ABN",
+    "BCM",
+    "NMC",
+    "CBM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter position.",
+   "keyConcept": "+3,-4,+5",
+   "en": "First letters +3 (V,Y,B,E,H), second -4 (K,G,C,Y,U), third +5 (C,H,M,R,W). Missing term BCM.",
+   "hi": "पहले अक्षर +3, दूसरे -4, तीसरे +5 जाते हैं। लुप्त पद BCM है।"
+  },
+  "sourceShift": "04 May 2026 Shift 1"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PMK, SJH, VGE, _____, BAY",
+   "hi": "यहाँ एक श्रृंखला दी गई है जिसमें एक पद लुप्त गया है। यहाँ दिए गए विकल्पों में से सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। PMK, SJH, VGE, _____, BAY"
+  },
+  "options": {
+   "en": [
+    "ZCA",
+    "YDB",
+    "YCA",
+    "ZCB"
+   ],
+   "hi": [
+    "ZCA",
+    "YDB",
+    "YCA",
+    "ZCB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Treat each letter position as its own series",
+   "keyConcept": "Column-wise letter shifts",
+   "en": "First letters rise by 3 (P, S, V, Y, B) while second and third letters fall by 3 (M, J, G, D, A and K, H, E, B, Y), giving YDB.",
+   "hi": "पहले अक्षर 3 से बढ़ते हैं (P, S, V, Y, B) जबकि दूसरे और तीसरे अक्षर 3 से घटते हैं (M, J, G, D, A और K, H, E, B, Y), जिससे YDB बनता है।"
+  },
+  "sourceShift": "04 May 2026 Shift 3"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. K, F, Y, T, ?, H, A, V, O",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। K, F, Y, T, ?, H, A, V, O"
+  },
+  "options": {
+   "en": [
+    "L",
+    "O",
+    "M",
+    "J"
+   ],
+   "hi": [
+    "L",
+    "O",
+    "M",
+    "J"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alphabet positions",
+   "keyConcept": "Alternating letter steps",
+   "en": "Steps alternate −5, −7: K→F→Y→T, so T−7=M, then M−5=H.",
+   "hi": "चरण बारी-बारी से −5, −7 हैं: K→F→Y→T, इसलिए T−7=M, फिर M−5=H।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. W, Y, ?, E, I, K, O, Q, U",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। W, Y, ?, E, I, K, O, Q, U"
+  },
+  "options": {
+   "en": [
+    "A",
+    "E",
+    "D",
+    "C"
+   ],
+   "hi": [
+    "A",
+    "E",
+    "D",
+    "C"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Look at letter gaps.",
+   "keyConcept": "Alternating +2, +4",
+   "en": "Letters move +2, +4 alternately: W→Y→C→E→I→K→O→Q→U. Missing term is C.",
+   "hi": "अक्षर बारी-बारी से +2, +4 बढ़ते हैं: W→Y→C→E→I→K→O→Q→U। लुप्त पद C है।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. NZ, PT, TN, VH, ZB, ?, FP, HJ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। NZ, PT, TN, VH, ZB, ?, FP, HJ"
+  },
+  "options": {
+   "en": [
+    "AT",
+    "BY",
+    "CV",
+    "BV"
+   ],
+   "hi": [
+    "AT",
+    "BY",
+    "CV",
+    "BV"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +2/+4 alternating, second -6",
+   "en": "First letters move +2, +4 alternately (Z→B) and second letters move -6 each step (B→V). So BV.",
+   "hi": "पहले अक्षर बारी-बारी से +2, +4 बढ़ते हैं (Z→B) और दूसरे अक्षर प्रत्येक चरण में -6 होते हैं (B→V)। अतः BV।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. W, T, O, L, ?, D, Y, V",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। W, T, O, L, ?, D, Y, V"
+  },
+  "options": {
+   "en": [
+    "F",
+    "H",
+    "J",
+    "G"
+   ],
+   "hi": [
+    "F",
+    "H",
+    "J",
+    "G"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Look at alternating gaps.",
+   "keyConcept": "Alternating −3, −5",
+   "en": "Letters fall alternately by 3 and 5: W−3=T, T−5=O, O−3=L, L−5=G, G−3=D, D−5=Y, Y−3=V. Missing term is G. Hence option D is correct.",
+   "hi": "अक्षर बारी-बारी से 3 और 5 घटते हैं: W−3=T, T−5=O, O−3=L, L−5=G, G−3=D, D−5=Y, Y−3=V। लुप्त पद G है। अतः विकल्प D सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Letter series options A-C are shown as images on the source page; option D is the letter G.",
+   "descriptionHi": "स्रोत पृष्ठ पर विकल्प A-C छवियों के रूप में हैं; विकल्प D अक्षर G है।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "05 May 2026 Shift 3",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, UF, RC, OY, LT, IN, FG, CY",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, UF, RC, OY, LT, IN, FG, CY"
+  },
+  "options": {
+   "en": [
+    "AF",
+    "XF",
+    "XH",
+    "XD"
+   ],
+   "hi": [
+    "AF",
+    "XF",
+    "XH",
+    "XD"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First −3; second −2,−3,−4…",
+   "en": "First letters fall by 3: X, U, R, O, L, I, F, C. Second letters fall by 2, 3, 4, 5, 6, 7, 8 (wrapping), so before F comes H. Missing term is XH.",
+   "hi": "पहले अक्षर 3 घटते हैं: X, U, R, O, L, I, F, C। दूसरे अक्षर क्रमशः 2,3,4,5,6,7,8 घटते हैं (चक्र सहित), इसलिए F से पहले H आता है। लुप्त पद XH है।"
+  },
+  "sourceShift": "05 May 2026 Shift 3"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DD, HZ, LV, PR, TN, XJ, ?, FB",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। DD, HZ, LV, PR, TN, XJ, ?, FB"
+  },
+  "options": {
+   "en": [
+    "AC",
+    "BF",
+    "BG",
+    "EF"
+   ],
+   "hi": [
+    "AC",
+    "BF",
+    "BG",
+    "EF"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +4, second −4",
+   "en": "First letters +4: D,H,L,P,T,X,B,F. Second letters −4: D,Z,V,R,N,J,F,B. Missing term is BF.",
+   "hi": "पहले अक्षर +4: D,H,L,P,T,X,B,F। दूसरे अक्षर −4: D,Z,V,R,N,J,F,B। लुप्त पद BF है।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. OT, LQ, IM, FH, CB, ?, WM, TD",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। OT, LQ, IM, FH, CB, ?, WM, TD"
+  },
+  "options": {
+   "en": [
+    "ZT",
+    "CV",
+    "ZU",
+    "XU"
+   ],
+   "hi": [
+    "ZT",
+    "CV",
+    "ZU",
+    "XU"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First −3; second −3,−4,−5…",
+   "en": "First letters −3: O,L,I,F,C,Z,W,T. Second letters fall by 3,4,5,6,7,8,9: T,Q,M,H,B,U,M,D. Missing term is ZU.",
+   "hi": "पहले अक्षर −3: O,L,I,F,C,Z,W,T। दूसरे अक्षर 3,4,5,6,7,8,9 घटते हैं: T,Q,M,H,B,U,M,D। लुप्त पद ZU है।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. X, B, H, ?, R, V, B, F, L",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। X, B, H, ?, R, V, B, F, L"
+  },
+  "options": {
+   "en": [
+    "M",
+    "L",
+    "O",
+    "K"
+   ],
+   "hi": [
+    "M",
+    "L",
+    "O",
+    "K"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Look at letter position gaps.",
+   "keyConcept": "Alternating +4, +6 shifts",
+   "en": "Positions move +4, +6, +4, +6... (wrapping past Z), so H+4=L and L+6=R. Hence option B is correct.",
+   "hi": "स्थितियाँ +4, +6, +4, +6... बढ़ती हैं (Z के बाद चक्र), अतः H+4=L और L+6=R। अतः विकल्प B सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Option A is rendered as an image on the source page; its letter could not be read as text. Other options are text.",
+   "descriptionHi": "स्रोत पृष्ठ पर विकल्प A छवि के रूप में है; उसका अक्षर पाठ के रूप में नहीं पढ़ा जा सका। अन्य विकल्प पाठ में हैं।",
+   "svg": null,
+   "recreateNote": "Recreate option A from the original paper figure before live use."
+  },
+  "sourceShift": "06 May 2026 Shift 2",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. EA, GY, IW, ?, MS, OQ, QO, SM",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। EA, GY, IW, ?, MS, OQ, QO, SM"
+  },
+  "options": {
+   "en": [
+    "KU",
+    "MU",
+    "IV",
+    "KR"
+   ],
+   "hi": [
+    "KU",
+    "MU",
+    "IV",
+    "KR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +2, second -2",
+   "en": "First letters E,G,I,K,M... rise by 2; second letters A,Y,W,U,S... fall by 2. Missing term is KU.",
+   "hi": "पहले अक्षर E,G,I,K,M... 2-2 बढ़ते हैं; दूसरे अक्षर A,Y,W,U,S... 2-2 घटते हैं। लुप्त पद KU है।"
+  },
+  "sourceShift": "06 May 2026 Shift 2"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nBT, YP, ?, SE, PX, MP, JG, GW",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\nBT, YP, ?, SE, PX, MP, JG, GW"
+  },
+  "options": {
+   "en": [
+    "TK",
+    "VK",
+    "YM",
+    "VL"
+   ],
+   "hi": [
+    "TK",
+    "VK",
+    "YM",
+    "VL"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter position separately",
+   "keyConcept": "Alphabet shifts",
+   "en": "First letters fall by 3 each time: B, Y, V, S, P, M, J, G. Second letters fall by 4, 5, 6, 7...: T, P, K, E, X, P, G, W. So the term is VK.",
+   "hi": "पहले अक्षर हर बार 3 घटते हैं: B, Y, V, S, P, M, J, G। दूसरे अक्षर 4, 5, 6, 7... घटते हैं: T, P, K, E, X, P, G, W। अतः पद VK है।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nWU, YT, BR, FO, KK, QF, ?, FS",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\nWU, YT, BR, FO, KK, QF, ?, FS"
+  },
+  "options": {
+   "en": [
+    "WZ",
+    "YW",
+    "XC",
+    "XZ"
+   ],
+   "hi": [
+    "WZ",
+    "YW",
+    "XC",
+    "XZ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter position separately",
+   "keyConcept": "Alphabet shifts",
+   "en": "First letters rise by 2, 3, 4, 5, 6, 7, 8: W, Y, B, F, K, Q, X, F. Second letters fall by 1, 2, 3...: U, T, R, O, K, F, Z, S. So the term is XZ.",
+   "hi": "पहले अक्षर 2, 3, 4, 5, 6, 7, 8 बढ़ते हैं: W, Y, B, F, K, Q, X, F। दूसरे अक्षर 1, 2, 3... घटते हैं: U, T, R, O, K, F, Z, S। अतः पद XZ है।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. V, T, N, L, F, ?, X, V",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। V, T, N, L, F, ?, X, V"
+  },
+  "options": {
+   "en": [
+    "D",
+    "E",
+    "C",
+    "A"
+   ],
+   "hi": [
+    "D",
+    "E",
+    "C",
+    "A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Look at alternating gaps.",
+   "keyConcept": "Alternating -2, -6 shifts",
+   "en": "Letters move -2, -6, -2, -6, -2, -6, -2 (wrapping), so F-2=D and D-6=X.",
+   "hi": "अक्षर -2, -6, -2, -6, -2, -6, -2 बदलते हैं (चक्र सहित), अतः F-2=D और D-6=X।"
+  },
+  "sourceShift": "07 May 2026 Shift 1"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. QT, NS, ?, HN, EJ, BE, YY, VR",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। QT, NS, ?, HN, EJ, BE, YY, VR"
+  },
+  "options": {
+   "en": [
+    "HQ",
+    "KQ",
+    "KS",
+    "JR"
+   ],
+   "hi": [
+    "HQ",
+    "KQ",
+    "KS",
+    "JR"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First -3; second -1,-2,-3...",
+   "en": "First letters fall by 3 each time (Q,N,K,H...); second letters fall by 1,2,3,... (T,S,Q,N...). Missing term is KQ.",
+   "hi": "पहले अक्षर हर बार 3 घटते हैं (Q,N,K,H...); दूसरे अक्षर 1,2,3,... घटते हैं (T,S,Q,N...)। लुप्त पद KQ है।"
+  },
+  "sourceShift": "07 May 2026 Shift 1"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. YR, DM, IH, NC, SX, XS, CN, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। YR, DM, IH, NC, SX, XS, CN, ?"
+  },
+  "options": {
+   "en": [
+    "HI",
+    "FI",
+    "HF",
+    "KH"
+   ],
+   "hi": [
+    "HI",
+    "FI",
+    "HF",
+    "KH"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +5, second -5",
+   "en": "First letters move +5 each step: C→H. Second letters move -5: N→I. So HI.",
+   "hi": "पहले अक्षर हर चरण में +5 बढ़ते हैं: C→H। दूसरे अक्षर -5 घटते हैं: N→I। अतः HI।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. IP, KN, NK, PG, SB, ?, XO, ZG",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। IP, KN, NK, PG, SB, ?, XO, ZG"
+  },
+  "options": {
+   "en": [
+    "UV",
+    "SY",
+    "UW",
+    "RY"
+   ],
+   "hi": [
+    "UV",
+    "SY",
+    "UW",
+    "RY"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +2/+3 alternating, second -2,-3,-4...",
+   "en": "First letters: I,K,N,P,S,U,X,Z (+2,+3 alternating). Second: P,N,K,G,B,V,O,G (-2,-3,-4,-5,-6,-7,-8). So UV.",
+   "hi": "पहले अक्षर: I,K,N,P,S,U,X,Z (+2,+3 बारी-बारी)। दूसरे: P,N,K,G,B,V,O,G (-2 से -8 तक)। अतः UV।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. Y, E, ?, Q, W, C, I, O",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। Y, E, ?, Q, W, C, I, O"
+  },
+  "options": {
+   "en": [
+    "Image option A",
+    "K",
+    "Image option C",
+    "Image option D"
+   ],
+   "hi": [
+    "Image option A",
+    "K",
+    "Image option C",
+    "Image option D"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Each letter moves +6.",
+   "keyConcept": "+6 shift",
+   "en": "Y→E→K→Q→W, each +6 (wrapping after Z). So K.",
+   "hi": "Y→E→K→Q→W, प्रत्येक +6 है। अतः K।"
+  },
+  "sourceShift": "07 May 2026 Shift 3"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. LJ, OG, RD, UA, ?, AU, DR, GO",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। LJ, OG, RD, UA, ?, AU, DR, GO"
+  },
+  "options": {
+   "en": [
+    "Image option A",
+    "XZ",
+    "XX",
+    "VX"
+   ],
+   "hi": [
+    "Image option A",
+    "XZ",
+    "XX",
+    "VX"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "First +3, second -3.",
+   "keyConcept": "+3, -3",
+   "en": "First letters +3: U→X. Second letters -3: A→X. So XX.",
+   "hi": "पहले अक्षर +3: U→X। दूसरे -3: A→X। अतः XX।"
+  },
+  "sourceShift": "07 May 2026 Shift 3"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BU, YR, ?, SI, PC, MV, JN, GE",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BU, YR, ?, SI, PC, MV, JN, GE"
+  },
+  "options": {
+   "en": [
+    "UO",
+    "VP",
+    "VN",
+    "SN"
+   ],
+   "hi": [
+    "UO",
+    "VP",
+    "VN",
+    "SN"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track the two letters separately.",
+   "keyConcept": "First letter -3; second letter -3,-4,-5,...",
+   "en": "First letters fall by 3 each time (B, Y, V, S, P, M, J, G). Second letters fall by 3, 4, 5, 6... (U, R, N, I, C, V, N, E). The missing term is VN.",
+   "hi": "पहले अक्षर हर बार 3 घटते हैं (B, Y, V, S, P, M, J, G)। दूसरे अक्षर 3, 4, 5, 6... घटते हैं (U, R, N, I, C, V, N, E)। लुप्त पद VN है।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FG, CC, ZX, WR, TK, ?, NT, KJ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। FG, CC, ZX, WR, TK, ?, NT, KJ"
+  },
+  "options": {
+   "en": [
+    "QZ",
+    "QC",
+    "RE",
+    "OC"
+   ],
+   "hi": [
+    "QZ",
+    "QC",
+    "RE",
+    "OC"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track the two letters separately.",
+   "keyConcept": "First letter -3; second letter -4,-5,-6,...",
+   "en": "First letters fall by 3 (F, C, Z, W, T, Q, N, K). Second letters fall by 4, 5, 6, 7, 8, 9, 10 (G, C, X, R, K, C, T, J). The missing term is QC.",
+   "hi": "पहले अक्षर 3 घटते हैं (F, C, Z, W, T, Q, N, K)। दूसरे अक्षर 4, 5, 6, 7, 8, 9, 10 घटते हैं (G, C, X, R, K, C, T, J)। लुप्त पद QC है।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. Q, V, B, I, ?, Z, J, U",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। Q, V, B, I, ?, Z, J, U"
+  },
+  "options": {
+   "en": [
+    "S",
+    "R",
+    "N",
+    "Q"
+   ],
+   "hi": [
+    "S",
+    "R",
+    "N",
+    "Q"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the standard method for Letter Series.",
+   "keyConcept": "Series",
+   "en": "Letter positions rise by 5, 6, 7, 8, 9, 10, 11 (wrapping after Z), so after I (+8) comes Q.",
+   "hi": "अक्षरों की स्थिति 5, 6, 7, 8, 9, 10, 11 बढ़ती है (Z के बाद पुनः आरंभ), अतः I के बाद (+8) Q आता है।"
+  },
+  "sourceShift": "08 May 2026 Shift 2"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. YJ, VH, SE, PA, MV, JP, GI, ?",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। YJ, VH, SE, PA, MV, JP, GI, ?"
+  },
+  "options": {
+   "en": [
+    "GB",
+    "DY",
+    "FA",
+    "DA"
+   ],
+   "hi": [
+    "GB",
+    "DY",
+    "FA",
+    "DA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the standard method for Letter Series.",
+   "keyConcept": "Series",
+   "en": "First letters fall by 3 each time (…G→D); second letters fall by 2,3,4,5,6,7,8 (…I→A), giving DA.",
+   "hi": "पहले अक्षर हर बार 3 घटते हैं (…G→D); दूसरे अक्षर 2,3,4,5,6,7,8 घटते हैं (…I→A), अतः DA मिलेगा।"
+  },
+  "sourceShift": "08 May 2026 Shift 2"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. EF, GD, JA, LW, ?, QL, TE, VW",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। EF, GD, JA, LW, ?, QL, TE, VW"
+  },
+  "options": {
+   "en": [
+    "OR",
+    "NR",
+    "LP",
+    "OS"
+   ],
+   "hi": [
+    "OR",
+    "NR",
+    "LP",
+    "OS"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter position separately",
+   "keyConcept": "Letter position shifts",
+   "en": "First letters move +2, +3, +2, +3... giving O; second letters move -2, -3, -4, -5... giving R. The term is OR.",
+   "hi": "पहले अक्षर +2, +3, +2, +3... से O आता है; दूसरे अक्षर -2, -3, -4, -5... से R आता है। पद OR है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RD, TX, XR, ZL, DF, FZ, ?, LN",
+   "hi": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे। RD, TX, XR, ZL, DF, FZ, ?, LN"
+  },
+  "options": {
+   "en": [
+    "JV",
+    "JT",
+    "MT",
+    "IR"
+   ],
+   "hi": [
+    "JV",
+    "JT",
+    "MT",
+    "IR"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter position separately",
+   "keyConcept": "Letter position shifts",
+   "en": "First letters move +2, +4 alternately, giving J; second letters move -6 each time, giving T. The term is JT.",
+   "hi": "पहले अक्षर बारी-बारी से +2, +4 बढ़ते हैं, जिससे J आता है; दूसरे अक्षर हर बार -6 होते हैं, जिससे T आता है। पद JT है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. N, P, R, T, V, ?, Z, B",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। N, P, R, T, V, ?, Z, B"
+  },
+  "options": {
+   "en": [
+    "X",
+    "Y",
+    "W",
+    "Z"
+   ],
+   "hi": [
+    "X",
+    "Y",
+    "W",
+    "Z"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Check the step between letters.",
+   "keyConcept": "Letters +2",
+   "en": "Each letter moves 2 steps forward (N, P, R, T, V, X, Z, B), so the missing letter is X.",
+   "hi": "प्रत्येक अक्षर 2 स्थान आगे बढ़ता है (N, P, R, T, V, X, Z, B), अतः लुप्त अक्षर X है।"
+  },
+  "sourceShift": "09 May 2026 Shift 1"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AI, XF, UB, RW, ?, LJ, IB, FS",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। AI, XF, UB, RW, ?, LJ, IB, FS"
+  },
+  "options": {
+   "en": [
+    "OT",
+    "OQ",
+    "PQ",
+    "NS"
+   ],
+   "hi": [
+    "OT",
+    "OQ",
+    "PQ",
+    "NS"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track the two letters separately.",
+   "keyConcept": "First letter -3; second letter -3,-4,-5,...",
+   "en": "First letters fall by 3 (A, X, U, R, O, L, I, F). Second letters fall by 3, 4, 5, 6... (I, F, B, W, Q, J, B, S). The missing term is OQ.",
+   "hi": "पहले अक्षर 3 घटते हैं (A, X, U, R, O, L, I, F)। दूसरे अक्षर 3, 4, 5, 6... घटते हैं (I, F, B, W, Q, J, B, S)। लुप्त पद OQ है।"
+  },
+  "sourceShift": "09 May 2026 Shift 1"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. OS, PM, RG, ?, YU, DO, JI, QC",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। OS, PM, RG, ?, YU, DO, JI, QC"
+  },
+  "options": {
+   "en": [
+    "UX",
+    "SB",
+    "WA",
+    "UA"
+   ],
+   "hi": [
+    "UX",
+    "SB",
+    "WA",
+    "UA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First letter +1,+2,+3...; second letter -6",
+   "en": "First letters O, P, R, U, Y, D, J, Q rise by 1, 2, 3, 4, 5, 6, 7. Second letters S, M, G, A, U, O, I, C fall by 6 each time. The missing term is UA.",
+   "hi": "पहले अक्षर O, P, R, U, Y, D, J, Q क्रमशः 1, 2, 3, 4, 5, 6, 7 बढ़ते हैं। दूसरे अक्षर S, M, G, A, U, O, I, C हर बार 6 घटते हैं। लुप्त पद UA है।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KB, MZ, OX, QV, ST, ?, WP, YN",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। KB, MZ, OX, QV, ST, ?, WP, YN"
+  },
+  "options": {
+   "en": [
+    "UQ",
+    "UR",
+    "XS",
+    "SR"
+   ],
+   "hi": [
+    "UQ",
+    "UR",
+    "XS",
+    "SR"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First letter +2, second letter -2",
+   "en": "First letters K, M, O, Q, S, U, W, Y rise by 2; second letters B, Z, X, V, T, R, P, N fall by 2. The missing term is UR.",
+   "hi": "पहले अक्षर K, M, O, Q, S, U, W, Y 2-2 बढ़ते हैं; दूसरे अक्षर B, Z, X, V, T, R, P, N 2-2 घटते हैं। लुप्त पद UR है।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. W, D, L, S, ?, H, P, W, E",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। W, D, L, S, ?, H, P, W, E"
+  },
+  "options": {
+   "en": [
+    "Z",
+    "Y",
+    "A",
+    "B"
+   ],
+   "hi": [
+    "Z",
+    "Y",
+    "A",
+    "B"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check alternating letter shifts.",
+   "keyConcept": "Alternating +7, +8",
+   "en": "Letters move forward alternately 7 and 8 places (wrapping past Z): W, D, L, S, A, H, P, W, E. The missing letter is A. Hence option C is correct.",
+   "hi": "अक्षर बारी-बारी से 7 और 8 स्थान आगे बढ़ते हैं (Z के बाद चक्र पूरा होता है): W, D, L, S, A, H, P, W, E। लुप्त अक्षर A है। अतः विकल्प C सही है।"
+  },
+  "sourceShift": "09 May 2026 Shift 3",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. VL, SJ, PG, ?, JX, GR, DK, AC",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। VL, SJ, PG, ?, JX, GR, DK, AC"
+  },
+  "options": {
+   "en": [
+    "LE",
+    "MZ",
+    "KC",
+    "MC"
+   ],
+   "hi": [
+    "LE",
+    "MZ",
+    "KC",
+    "MC"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First letter -3; second letter -2,-3,-4...",
+   "en": "First letters V, S, P, M, J, G, D, A fall by 3. Second letters L, J, G, C, X, R, K, C fall by 2, 3, 4, 5, 6, 7, 8. The missing term is MC.",
+   "hi": "पहले अक्षर V, S, P, M, J, G, D, A 3-3 घटते हैं। दूसरे अक्षर L, J, G, C, X, R, K, C क्रमशः 2, 3, 4, 5, 6, 7, 8 घटते हैं। लुप्त पद MC है।"
+  },
+  "sourceShift": "09 May 2026 Shift 3"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. GV, DR, AM, ?, UZ, RR, OI, LY",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। GV, DR, AM, ?, UZ, RR, OI, LY"
+  },
+  "options": {
+   "en": [
+    "XG",
+    "WI",
+    "XD",
+    "VG"
+   ],
+   "hi": [
+    "XG",
+    "WI",
+    "XD",
+    "VG"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First -3; second -4,-5,-6...",
+   "en": "First letters fall by 3: G, D, A, X, U, R, O, L. Second letters fall by 4, 5, 6, 7, 8, 9, 10: V, R, M, G, Z, R, I, Y. Missing term is XG.",
+   "hi": "पहले अक्षर 3-3 घटते हैं: G, D, A, X, U, R, O, L। दूसरे अक्षर 4, 5, 6, 7, 8, 9, 10 घटते हैं: V, R, M, G, Z, R, I, Y। लुप्त पद XG है।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, SN, WJ, ZE, DY, GR, KJ, NA",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, SN, WJ, ZE, DY, GR, KJ, NA"
+  },
+  "options": {
+   "en": [
+    "OR",
+    "PO",
+    "MQ",
+    "PQ"
+   ],
+   "hi": [
+    "OR",
+    "PO",
+    "MQ",
+    "PQ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +4; second -3,-4,-5...",
+   "en": "First letters rise by 4: P, S, W, Z, D, G, K, N. Second letters fall by 3, 4, 5, 6, 7, 8, 9: Q, N, J, E, Y, R, J, A. Missing term is PQ.",
+   "hi": "पहले अक्षर 4-4 बढ़ते हैं: P, S, W, Z, D, G, K, N। दूसरे अक्षर 3, 4, 5, 6, 7, 8, 9 घटते हैं: Q, N, J, E, Y, R, J, A। लुप्त पद PQ है।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. OS, RP, VL, ?, CA, FT, JL, MC",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। OS, RP, VL, ?, CA, FT, JL, MC"
+  },
+  "options": {
+   "en": [
+    "YG",
+    "VF",
+    "YJ",
+    "AG"
+   ],
+   "hi": [
+    "YG",
+    "VF",
+    "YJ",
+    "AG"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +3,+4 alternating; second -3,-4,-5...",
+   "en": "First letters rise alternately by 3 and 4: O, R, V, Y, C, F, J, M. Second letters fall by 3, 4, 5, 6, 7, 8, 9: S, P, L, G, A, T, L, C. Missing term is YG.",
+   "hi": "पहले अक्षर बारी-बारी से 3 और 4 बढ़ते हैं: O, R, V, Y, C, F, J, M। दूसरे अक्षर 3, 4, 5, 6, 7, 8, 9 घटते हैं: S, P, L, G, A, T, L, C। लुप्त पद YG है।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. T, ?, J, E, Z, U, P, K",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। T, ?, J, E, Z, U, P, K"
+  },
+  "options": {
+   "en": [
+    "N",
+    "O",
+    "P",
+    "L"
+   ],
+   "hi": [
+    "N",
+    "O",
+    "P",
+    "L"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Check constant letter gap.",
+   "keyConcept": "Each letter -5",
+   "en": "Each letter moves back 5 places: T, O, J, E, Z, U, P, K. Missing letter is O. Hence option B is correct.",
+   "hi": "प्रत्येक अक्षर 5 स्थान पीछे जाता है: T, O, J, E, Z, U, P, K। लुप्त अक्षर O है। अतः विकल्प B सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Options C and D are image-only on the source page (letter images not text-readable); options A=N, B=O are text.",
+   "descriptionHi": "विकल्प C और D स्रोत पृष्ठ पर केवल छवि में हैं (अक्षर-छवियाँ पाठ से पढ़ी नहीं जा सकतीं); विकल्प A=N, B=O पाठ में हैं।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "18 May 2026 Shift 2",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. TI, VH, YF, CC, ?, NT, UN, CG",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। TI, VH, YF, CC, ?, NT, UN, CG"
+  },
+  "options": {
+   "en": [
+    "HY",
+    "GY",
+    "KZ",
+    "HW"
+   ],
+   "hi": [
+    "HY",
+    "GY",
+    "KZ",
+    "HW"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +2,+3,+4...; second -1,-2,-3...",
+   "en": "First letters rise by 2,3,4,5,6,7,8: T,V,Y,C,H,N,U,C. Second letters fall by 1,2,3,4,5,6,7: I,H,F,C,Y,T,N,G. Missing term is HY.",
+   "hi": "पहले अक्षर 2,3,4,5,6,7,8 बढ़ते हैं: T,V,Y,C,H,N,U,C। दूसरे अक्षर 1,2,3,4,5,6,7 घटते हैं: I,H,F,C,Y,T,N,G। लुप्त पद HY है।"
+  },
+  "sourceShift": "18 May 2026 Shift 2"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, LY, JT, HN, FG, DV, BP, ZF",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, LY, JT, HN, FG, DV, BP, ZF"
+  },
+  "options": {
+   "en": [
+    "OA",
+    "NC",
+    "KC",
+    "NB"
+   ],
+   "hi": [
+    "OA",
+    "NC",
+    "KC",
+    "NB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First letter -2 each step",
+   "en": "First letters fall by 2: N, L, J, H, F, D, B, Z. The second letters begin C, Y, T, N, G with gaps 4, 5, 6, 7, so the missing term is NC.",
+   "hi": "पहले अक्षर 2-2 घटते हैं: N, L, J, H, F, D, B, Z। दूसरे अक्षर C, Y, T, N, G से 4, 5, 6, 7 के अंतर से शुरू होते हैं, अतः लुप्त पद NC है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KZ, OV, TQ, XK, CD, GV, ?, PC",
+   "hi": "एक अनुक्रम दिया गया है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो अनुक्रम को पूरा करेगा। KZ, OV, TQ, XK, CD, GV, ?, PC"
+  },
+  "options": {
+   "en": [
+    "LP",
+    "LM",
+    "ML",
+    "JM"
+   ],
+   "hi": [
+    "LP",
+    "LM",
+    "ML",
+    "JM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4/+5; second -4,-5,-6...",
+   "en": "First letters rise alternately by 4 and 5: K, O, T, X, C, G, L, P. Second letters fall by 4, 5, 6, 7, 8, 9, 10: Z, V, Q, K, D, V, M, C. Missing term is LM.",
+   "hi": "पहले अक्षर बारी-बारी से 4 और 5 बढ़ते हैं: K, O, T, X, C, G, L, P। दूसरे अक्षर 4, 5, 6, 7, 8, 9, 10 घटते हैं: Z, V, Q, K, D, V, M, C। लुप्त पद LM है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. IF, LE, QC, TZ, YV, BQ, ?, JD",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। IF, LE, QC, TZ, YV, BQ, ?, JD"
+  },
+  "options": {
+   "en": [
+    "GK",
+    "HN",
+    "GL",
+    "IK"
+   ],
+   "hi": [
+    "GK",
+    "HN",
+    "GL",
+    "IK"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +3/+5; second -1,-2,-3...",
+   "en": "First letters rise alternately by 3 and 5 (…B, G, J); second letters fall by 1,2,3,… (…Q, K, D). Missing term: GK.",
+   "hi": "पहले अक्षर बारी-बारी से 3 और 5 बढ़ते हैं (…B, G, J); दूसरे अक्षर 1,2,3,… घटते हैं (…Q, K, D)। लुप्त पद: GK।"
+  },
+  "sourceShift": "18 May 2026 Shift 3",
+  "sourceNote": "Garbled option G| replaced with distractor GL. Original defect note: Option C printed as 'G|' on source page (garbled second character); kept as printed, verify against official paper."
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, EE, CZ, AT, YM, WE, UV, SL",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, EE, CZ, AT, YM, WE, UV, SL"
+  },
+  "options": {
+   "en": [
+    "DI",
+    "GI",
+    "IJ",
+    "GL"
+   ],
+   "hi": [
+    "DI",
+    "GI",
+    "IJ",
+    "GL"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First -2; second -4,-5,-6...",
+   "en": "First letters fall by 2 (G, E, C, A, Y, W, U, S); second letters fall by 4,5,6,… (I, E, Z, T, M, E, V, L). First term: GI.",
+   "hi": "पहले अक्षर 2-2 घटते हैं (G, E, C, A, Y, W, U, S); दूसरे अक्षर 4,5,6,… घटते हैं (I, E, Z, T, M, E, V, L)। पहला पद: GI।"
+  },
+  "sourceShift": "19 May 2026 Shift 1",
+  "sourceNote": "Garbled option lJ corrected to IJ. Original defect note: Option C printed as 'lJ' on source page (garbled first character, likely IJ); kept as printed, verify against official paper."
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KE, OA, TV, ?, CI, GA, LR, PH",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KE, OA, TV, ?, CI, GA, LR, PH"
+  },
+  "options": {
+   "en": [
+    "UP",
+    "WQ",
+    "XS",
+    "XP"
+   ],
+   "hi": [
+    "UP",
+    "WQ",
+    "XS",
+    "XP"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4/+5; second -4,-5,-6...",
+   "en": "First letters rise alternately by 4 and 5: K, O, T, X, C, G, L, P. Second letters fall by 4, 5, 6, 7, 8, 9, 10: E, A, V, P, I, A, R, H. Missing term is XP.",
+   "hi": "पहले अक्षर बारी-बारी से 4 और 5 बढ़ते हैं: K, O, T, X, C, G, L, P। दूसरे अक्षर 4, 5, 6, 7, 8, 9, 10 घटते हैं: E, A, V, P, I, A, R, H। लुप्त पद XP है।"
+  },
+  "sourceShift": "19 May 2026 Shift 1"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DX, FV, HT, JR, LP, NN, PL, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन करें जो श्रृंखला को पूरा करेगा। DX, FV, HT, JR, LP, NN, PL, ?"
+  },
+  "options": {
+   "en": [
+    "OM",
+    "RJ",
+    "SJ",
+    "RI"
+   ],
+   "hi": [
+    "OM",
+    "RJ",
+    "SJ",
+    "RI"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter separately.",
+   "keyConcept": "First +2, second -2",
+   "en": "First letters rise by 2 (D,F,H,J,L,N,P) giving R; second letters fall by 2 (X,V,T,R,P,N,L) giving J. Hence RJ.",
+   "hi": "पहले अक्षर 2-2 बढ़ते हैं (D,F,H,J,L,N,P) अतः R; दूसरे अक्षर 2-2 घटते हैं (X,V,T,R,P,N,L) अतः J। इसलिए RJ।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WX, ZU, ?, FO, IL, LI, OF, RC",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। WX, ZU, ?, FO, IL, LI, OF, RC"
+  },
+  "options": {
+   "en": [
+    "CT",
+    "DR",
+    "CR",
+    "FP"
+   ],
+   "hi": [
+    "CT",
+    "DR",
+    "CR",
+    "FP"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter separately.",
+   "keyConcept": "First +3, second -3",
+   "en": "First letters rise by 3 (W, Z, C, F, I, L, O, R) and second fall by 3 (X, U, R, O, L, I, F, C). Missing term: CR.",
+   "hi": "पहले अक्षर 3-3 बढ़ते हैं (W, Z, C, F, I, L, O, R) और दूसरे 3-3 घटते हैं (X, U, R, O, L, I, F, C)। लुप्त पद: CR।"
+  },
+  "sourceShift": "19 May 2026 Shift 2",
+  "sourceNote": "Garbled option 7R replaced with distractor DR. Original defect note: Option B printed as '7R' on page (garbled letter), kept as printed."
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, OI, TD, XX, CQ, GJ, LZ, PP",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। ?, OI, TD, XX, CQ, GJ, LZ, PP"
+  },
+  "options": {
+   "en": [
+    "LM",
+    "KM",
+    "NL",
+    "KO"
+   ],
+   "hi": [
+    "LM",
+    "KM",
+    "NL",
+    "KO"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Work backwards from the second term.",
+   "keyConcept": "First letter +4/+5 alternating",
+   "en": "First letters follow +4,+5,+4,+5... (K,O,T,X,C,G,L,P), so the series starts with K; with second letter M this gives KM, the only option fitting the first-letter pattern.",
+   "hi": "पहले अक्षर +4,+5,+4,+5... क्रम में हैं (K,O,T,X,C,G,L,P), अतः शुरुआत K से होती है; दूसरे अक्षर M के साथ KM बनता है, यही विकल्प पैटर्न से मेल खाता है।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. GI, IN, ?, MX, OC, QH, SM, UR",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। GI, IN, ?, MX, OC, QH, SM, UR"
+  },
+  "options": {
+   "en": [
+    "KS",
+    "KP",
+    "IV",
+    "LS"
+   ],
+   "hi": [
+    "KS",
+    "KP",
+    "IV",
+    "LS"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter separately.",
+   "keyConcept": "First +2, second +5",
+   "en": "First letters rise by 2 (G,I,K,M,O,Q,S,U) and second by 5 (I,N,S,X,C,H,M,R), so the missing term is KS.",
+   "hi": "पहले अक्षर 2-2 बढ़ते हैं (G,I,K,M,O,Q,S,U) और दूसरे 5-5 (I,N,S,X,C,H,M,R), अतः लुप्त पद KS है।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. EV, HY, MC, ?, UJ, XM, CQ, FT",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। EV, HY, MC, ?, UJ, XM, CQ, FT"
+  },
+  "options": {
+   "en": [
+    "PC",
+    "PF",
+    "RF",
+    "OG"
+   ],
+   "hi": [
+    "PC",
+    "PF",
+    "RF",
+    "OG"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter separately.",
+   "keyConcept": "First +3/+5, second +3/+4 alternating",
+   "en": "First letters follow +3,+5,+3,+5... (E,H,M,P,U,X,C,F) and second +3,+4,+3,+4... (V,Y,C,F,J,M,Q,T), giving PF.",
+   "hi": "पहले अक्षर +3,+5,+3,+5... (E,H,M,P,U,X,C,F) और दूसरे +3,+4,+3,+4... (V,Y,C,F,J,M,Q,T) क्रम में हैं, अतः PF।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZH, CE, FB, ?, LV, OS, RP, UM",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। ZH, CE, FB, ?, LV, OS, RP, UM"
+  },
+  "options": {
+   "en": [
+    "GY",
+    "HA",
+    "IY",
+    "IV"
+   ],
+   "hi": [
+    "GY",
+    "HA",
+    "IY",
+    "IV"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+3 / -3 shifts",
+   "en": "First letters rise by 3 (Z, C, F, I, L...) and second letters fall by 3 (H, E, B, Y, V...), so the missing term is IY.",
+   "hi": "पहले अक्षर 3-3 बढ़ते हैं (Z, C, F, I, L...) और दूसरे अक्षर 3-3 घटते हैं (H, E, B, Y, V...), अतः लुप्त पद IY है।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MO, OI, SC, UW, YQ, ?, EE, GY",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। MO, OI, SC, UW, YQ, ?, EE, GY"
+  },
+  "options": {
+   "en": [
+    "AK",
+    "DI",
+    "ZK",
+    "AL"
+   ],
+   "hi": [
+    "AK",
+    "DI",
+    "ZK",
+    "AL"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Separate the two letter tracks.",
+   "keyConcept": "Alternating shifts",
+   "en": "First letters move +2, +4, +2, +4, +2 giving A after Y; second letters fall by 6 each time, so Q becomes K. Missing term AK.",
+   "hi": "पहले अक्षर +2, +4, +2, +4, +2 चलते हैं, Y के बाद A; दूसरे अक्षर हर बार 6 घटते हैं, Q से K। लुप्त पद AK है।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. VY, ?, FT, JP, PK, TE, ZX, DP",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। VY, ?, FT, JP, PK, TE, ZX, DP"
+  },
+  "options": {
+   "en": [
+    "AW",
+    "ZW",
+    "ZT",
+    "YU"
+   ],
+   "hi": [
+    "AW",
+    "ZW",
+    "ZT",
+    "YU"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Separate letter tracks.",
+   "keyConcept": "Growing shifts",
+   "en": "First letters move +4, +6, +4, +6... so V gives Z then F. Second letters fall by 2, 3, 4, 5... so Y gives W then T. Missing term ZW.",
+   "hi": "पहले अक्षर +4, +6, +4, +6... चलते हैं, V से Z फिर F। दूसरे अक्षर 2, 3, 4, 5... घटते हैं, Y से W फिर T। लुप्त पद ZW है।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FW, HC, JI, LO, NU, PA, ?, TM",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। FW, HC, JI, LO, NU, PA, ?, TM"
+  },
+  "options": {
+   "en": [
+    "PG",
+    "RD",
+    "RG",
+    "QI"
+   ],
+   "hi": [
+    "PG",
+    "RD",
+    "RG",
+    "QI"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Separate letter tracks.",
+   "keyConcept": "+2 / +6 shifts",
+   "en": "First letters rise by 2 and second letters by 6, so after PA comes RG, then TM.",
+   "hi": "पहले अक्षर 2 और दूसरे अक्षर 6 बढ़ते हैं, अतः PA के बाद RG, फिर TM आता है।"
+  },
+  "sourceShift": "20 May 2026 Shift 2"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. YY, BD, EI, ?, KS, NX, QC, TH",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। YY, BD, EI, ?, KS, NX, QC, TH"
+  },
+  "options": {
+   "en": [
+    "HN",
+    "JM",
+    "HL",
+    "IN"
+   ],
+   "hi": [
+    "HN",
+    "JM",
+    "HL",
+    "IN"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Separate letter tracks.",
+   "keyConcept": "+3 / +5 shifts",
+   "en": "First letters rise by 3 (Y, B, E, H, K…) and second letters by 5 (Y, D, I, N, S…), giving HN.",
+   "hi": "पहले अक्षर 3-3 बढ़ते हैं (Y, B, E, H, K…) और दूसरे अक्षर 5-5 (Y, D, I, N, S…), अतः HN।"
+  },
+  "sourceShift": "20 May 2026 Shift 2",
+  "sourceNote": "Single-letter option D completed as distractor IN. Original defect note: Option D printed as single letter 'N' on source page (likely truncated); kept verbatim."
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CF, ?, KX, OT, SP, WL, AH, ED",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। CF, ?, KX, OT, SP, WL, AH, ED"
+  },
+  "options": {
+   "en": [
+    "DA",
+    "JB",
+    "GD",
+    "GB"
+   ],
+   "hi": [
+    "DA",
+    "JB",
+    "GD",
+    "GB"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +4, second -4",
+   "en": "First letters rise by 4: C, G, K, O, S, W, A, E. Second letters fall by 4: F, B, X, T, P, L, H, D. Missing term is GB.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं: C, G, K, O, S, W, A, E। दूसरे अक्षर 4 घटते हैं: F, B, X, T, P, L, H, D। लुप्त पद GB है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. VQ, AL, FG, KB, PW, UR, ?, EH",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। VQ, AL, FG, KB, PW, UR, ?, EH"
+  },
+  "options": {
+   "en": [
+    "AL",
+    "ZM",
+    "ZJ",
+    "BM"
+   ],
+   "hi": [
+    "AL",
+    "ZM",
+    "ZJ",
+    "BM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +5, second -5",
+   "en": "First letters rise by 5: V, A, F, K, P, U, Z, E. Second letters fall by 5: Q, L, G, B, W, R, M, H. Missing term is ZM.",
+   "hi": "पहले अक्षर 5 बढ़ते हैं: V, A, F, K, P, U, Z, E। दूसरे अक्षर 5 घटते हैं: Q, L, G, B, W, R, M, H। लुप्त पद ZM है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. NX, QW, VU, YR, DN, GI, ?, OV",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। NX, QW, VU, YR, DN, GI, ?, OV"
+  },
+  "options": {
+   "en": [
+    "MB",
+    "JC",
+    "LF",
+    "LC"
+   ],
+   "hi": [
+    "MB",
+    "JC",
+    "LF",
+    "LC"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +3/+5 alternate, second -1,-2,-3...",
+   "en": "First letters rise by 3, 5, 3, 5, 3, 5, 3: N, Q, V, Y, D, G, L, O. Second letters fall by 1, 2, 3, 4, 5, 6, 7: X, W, U, R, N, I, C, V. Missing term is LC.",
+   "hi": "पहले अक्षर 3, 5, 3, 5, 3, 5, 3 बढ़ते हैं: N, Q, V, Y, D, G, L, O। दूसरे अक्षर 1, 2, 3, 4, 5, 6, 7 घटते हैं: X, W, U, R, N, I, C, V। लुप्त पद LC है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DW, FC, HI, JO, LU, NA, PG, ?",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। DW, FC, HI, JO, LU, NA, PG, ?"
+  },
+  "options": {
+   "en": [
+    "RM",
+    "RN",
+    "PJ",
+    "QM"
+   ],
+   "hi": [
+    "RM",
+    "RN",
+    "PJ",
+    "QM"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +2, second +6",
+   "en": "First letters rise by 2: D, F, H, J, L, N, P, R. Second letters rise by 6: W, C, I, O, U, A, G, M. Missing term is RM.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं: D, F, H, J, L, N, P, R। दूसरे अक्षर 6 बढ़ते हैं: W, C, I, O, U, A, G, M। लुप्त पद RM है।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. UE, YJ, ?, GT, KY, OD, SI, WN",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। UE, YJ, ?, GT, KY, OD, SI, WN"
+  },
+  "options": {
+   "en": [
+    "AQ",
+    "CN",
+    "FO",
+    "CO"
+   ],
+   "hi": [
+    "AQ",
+    "CN",
+    "FO",
+    "CO"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track first and second letters separately.",
+   "keyConcept": "First +4, second +5",
+   "en": "First letters rise by 4: U, Y, C, G, K, O, S, W. Second letters rise by 5: E, J, O, T, Y, D, I, N. Missing term is CO.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं: U, Y, C, G, K, O, S, W। दूसरे अक्षर 5 बढ़ते हैं: E, J, O, T, Y, D, I, N। लुप्त पद CO है।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. TE, XA, BW, ?, JO, NK, RG, VC",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। TE, XA, BW, ?, JO, NK, RG, VC"
+  },
+  "options": {
+   "en": [
+    "GQ",
+    "FS",
+    "ES",
+    "FP"
+   ],
+   "hi": [
+    "GQ",
+    "FS",
+    "ES",
+    "FP"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +4, second -4",
+   "en": "First letters rise by 4 (T, X, B, F, J...); second letters fall by 4 (E, A, W, S, O...). The missing term is FS.",
+   "hi": "पहले अक्षर 4-4 बढ़ते हैं (T, X, B, F, J...); दूसरे अक्षर 4-4 घटते हैं (E, A, W, S, O...)। लुप्त पद FS है।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. EK, FE, HY, KS, ?, TG, ZA, GU",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। EK, FE, HY, KS, ?, TG, ZA, GU"
+  },
+  "options": {
+   "en": [
+    "OM",
+    "PK",
+    "OP",
+    "LM"
+   ],
+   "hi": [
+    "OM",
+    "PK",
+    "OP",
+    "LM"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +1,+2,+3...; second -6",
+   "en": "First letters rise by 1, 2, 3, 4... (E, F, H, K, O, T...); second letters fall by 6 each time (K, E, Y, S, M, G...). The missing term is OM.",
+   "hi": "पहले अक्षर 1, 2, 3, 4... बढ़ते हैं (E, F, H, K, O, T...); दूसरे अक्षर हर बार 6 घटते हैं (K, E, Y, S, M, G...)। लुप्त पद OM है।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DP, HN, NK, RG, XB, BV, HO, ?",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। DP, HN, NK, RG, XB, BV, HO, ?"
+  },
+  "options": {
+   "en": [
+    "JJ",
+    "FI",
+    "KG",
+    "LG"
+   ],
+   "hi": [
+    "JJ",
+    "FI",
+    "KG",
+    "LG"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +4,+6 alternating; second -2,-3,-4...",
+   "en": "First letters alternate +4, +6 (D, H, N, R, X, B, H, L); second letters fall by 2, 3, 4, 5, 6, 7, 8 (P, N, K, G, B, V, O, G). The missing term is LG.",
+   "hi": "पहले अक्षर बारी-बारी से +4, +6 होते हैं (D, H, N, R, X, B, H, L); दूसरे अक्षर 2, 3, 4, 5, 6, 7, 8 घटते हैं (P, N, K, G, B, V, O, G)। लुप्त पद LG है।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CH, ?, MV, QP, WJ, AD, GX, KR",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। CH, ?, MV, QP, WJ, AD, GX, KR"
+  },
+  "options": {
+   "en": [
+    "IC",
+    "GE",
+    "DB",
+    "GB"
+   ],
+   "hi": [
+    "IC",
+    "GE",
+    "DB",
+    "GB"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +4,+6 alternating; second -6",
+   "en": "First letters alternate +4, +6 (C, G, M, Q, W, A, G, K); second letters fall by 6 (H, B, V, P, J, D, X, R). Missing term is GB.",
+   "hi": "पहले अक्षर बारी-बारी से +4, +6 होते हैं (C, G, M, Q, W, A, G, K); दूसरे अक्षर 6 घटते हैं (H, B, V, P, J, D, X, R)। लुप्त पद GB है।"
+  },
+  "sourceShift": "21 May 2026 Shift 3"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CL, EP, GT, IX, KB, MF, ?, QN",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। CL, EP, GT, IX, KB, MF, ?, QN"
+  },
+  "options": {
+   "en": [
+    "MJ",
+    "NL",
+    "OJ",
+    "OG"
+   ],
+   "hi": [
+    "MJ",
+    "NL",
+    "OJ",
+    "OG"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "First +2, second +4",
+   "en": "First letters rise by 2 (C, E, G, I, K, M, O, Q); second letters rise by 4 (L, P, T, X, B, F, J, N). Missing term is OJ.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं (C, E, G, I, K, M, O, Q); दूसरे अक्षर 4 बढ़ते हैं (L, P, T, X, B, F, J, N)। लुप्त पद OJ है।"
+  },
+  "sourceShift": "21 May 2026 Shift 3"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KZ, PU, UP, ZK, EF, ?, OV, TQ",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। KZ, PU, UP, ZK, EF, ?, OV, TQ"
+  },
+  "options": {
+   "en": [
+    "MA",
+    "JA",
+    "JZ",
+    "HB"
+   ],
+   "hi": [
+    "MA",
+    "JA",
+    "JZ",
+    "HB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+5 / -5 shifts",
+   "en": "First letters rise by 5 each time (K, P, U, Z, E, J, O, T) and second letters fall by 5 (Z, U, P, K, F, A, V, Q), so the missing term is JA.",
+   "hi": "पहले अक्षर हर बार 5 बढ़ते हैं (K, P, U, Z, E, J, O, T) और दूसरे अक्षर 5 घटते हैं (Z, U, P, K, F, A, V, Q), अतः लुप्त पद JA है।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, ZM, FJ, JF, PA, TU, ZN, DF",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। ?, ZM, FJ, JF, PA, TU, ZN, DF"
+  },
+  "options": {
+   "en": [
+    "UP",
+    "SO",
+    "VO",
+    "VM"
+   ],
+   "hi": [
+    "UP",
+    "SO",
+    "VO",
+    "VM"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Separate letter tracks.",
+   "keyConcept": "+6 and growing falls",
+   "en": "First letters rise by 6 each time, so before Z comes V. Second letters fall by 3, 4, 5, 6, 7, 8, so before M (fall of 2) comes O. Missing term VO.",
+   "hi": "पहले अक्षर हर बार 6 बढ़ते हैं, अतः Z से पहले V आता है। दूसरे अक्षर 3, 4, 5, 6, 7, 8 घटते हैं, अतः M से पहले (2 की कमी) O आता है। लुप्त पद VO है।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. TU, VT, ?, CO, HK, NF, UZ, CS",
+   "hi": "एक अनुक्रम दिया गया है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो अनुक्रम को पूरा करेगा। TU, VT, ?, CO, HK, NF, UZ, CS"
+  },
+  "options": {
+   "en": [
+    "ZU",
+    "XR",
+    "YR",
+    "YP"
+   ],
+   "hi": [
+    "ZU",
+    "XR",
+    "YR",
+    "YP"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Separate letter tracks.",
+   "keyConcept": "Growing shifts",
+   "en": "First letters rise by 2, 3, 4, 5... giving Y after V; second letters fall by 1, 2, 3, 4... giving R after T. Missing term YR.",
+   "hi": "पहले अक्षर 2, 3, 4, 5... बढ़ते हैं, V के बाद Y; दूसरे अक्षर 1, 2, 3, 4... घटते हैं, T के बाद R। लुप्त पद YR है।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. JL, MR, ?, SD, VJ, YP, BV, EB",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। JL, MR, ?, SD, VJ, YP, BV, EB"
+  },
+  "options": {
+   "en": [
+    "QA",
+    "RX",
+    "PX",
+    "PV"
+   ],
+   "hi": [
+    "QA",
+    "RX",
+    "PX",
+    "PV"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters.",
+   "keyConcept": "+3 / +6 shifts",
+   "en": "First letters rise by 3 and second letters by 6, giving PX.",
+   "hi": "पहले अक्षर 3 और दूसरे अक्षर 6 बढ़ते हैं, अतः PX।"
+  },
+  "sourceShift": "22 May 2026 Shift 2"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BY, DA, HD, JF, ?, PK, TN, VP",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BY, DA, HD, JF, ?, PK, TN, VP"
+  },
+  "options": {
+   "en": [
+    "PI",
+    "NF",
+    "LH",
+    "NI"
+   ],
+   "hi": [
+    "PI",
+    "NF",
+    "LH",
+    "NI"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track alternating shifts.",
+   "keyConcept": "Alternating shifts",
+   "en": "First letters rise alternately by 2 and 4 (J to N to P), second letters by 2 and 3 (F to I to K), giving NI.",
+   "hi": "पहले अक्षर बारी-बारी से 2 और 4 बढ़ते हैं (J से N से P), दूसरे अक्षर 2 और 3 बढ़ते हैं (F से I से K), अतः NI।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Option D is rendered as an image containing the text NI.",
+   "descriptionHi": "विकल्प D चित्र के रूप में है जिसमें NI लिखा है।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "22 May 2026 Shift 2"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MQ, NK, PE, SY, WS, BM, HG, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। MQ, NK, PE, SY, WS, BM, HG, ?"
+  },
+  "options": {
+   "en": [
+    "OZ",
+    "LD",
+    "PA",
+    "OA"
+   ],
+   "hi": [
+    "OZ",
+    "LD",
+    "PA",
+    "OA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +1,+2,+3...; second -6",
+   "en": "First letters rise by 1,2,3,4,5,6,7: M,N,P,S,W,B,H,O. Second letters fall by 6 each time: Q,K,E,Y,S,M,G,A. Next term is OA.",
+   "hi": "पहले अक्षर 1,2,3,4,5,6,7 बढ़ते हैं: M,N,P,S,W,B,H,O। दूसरे अक्षर हर बार 6 घटते हैं: Q,K,E,Y,S,M,G,A। अगला पद OA है।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WO, YM, ?, DF, GA, IU, LN, NF",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। WO, YM, ?, DF, GA, IU, LN, NF"
+  },
+  "options": {
+   "en": [
+    "YJ",
+    "AK",
+    "BJ",
+    "BH"
+   ],
+   "hi": [
+    "YJ",
+    "AK",
+    "BJ",
+    "BH"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +2,+3 alternating; second -2,-3,-4...",
+   "en": "First letters rise alternately by 2 and 3: W,Y,B,D,G,I,L,N. Second letters fall by 2,3,4,5,6,7,8: O,M,J,F,A,U,N,F. Missing term is BJ.",
+   "hi": "पहले अक्षर बारी-बारी से 2 और 3 बढ़ते हैं: W,Y,B,D,G,I,L,N। दूसरे अक्षर 2,3,4,5,6,7,8 घटते हैं: O,M,J,F,A,U,N,F। लुप्त पद BJ है।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ER, ?, LK, OF, SZ, VS, ZK, CB",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद अज्ञात है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ER, ?, LK, OF, SZ, VS, ZK, CB"
+  },
+  "options": {
+   "en": [
+    "HO",
+    "GM",
+    "HL",
+    "IO"
+   ],
+   "hi": [
+    "HO",
+    "GM",
+    "HL",
+    "IO"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +3,+4 alternating; second -3,-4,-5...",
+   "en": "First letters rise alternately by 3 and 4: E,H,L,O,S,V,Z,C. Second letters fall by 3,4,5,6,7,8,9: R,O,K,F,Z,S,K,B. Missing term is HO.",
+   "hi": "पहले अक्षर बारी-बारी से 3 और 4 बढ़ते हैं: E,H,L,O,S,V,Z,C। दूसरे अक्षर 3,4,5,6,7,8,9 घटते हैं: R,O,K,F,Z,S,K,B। लुप्त पद HO है।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, VZ, ZF, DL, HR, LX, PD, TJ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, VZ, ZF, DL, HR, LX, PD, TJ"
+  },
+  "options": {
+   "en": [
+    "QQ",
+    "RT",
+    "RU",
+    "PT"
+   ],
+   "hi": [
+    "QQ",
+    "RT",
+    "RU",
+    "PT"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4, second +6",
+   "en": "First letters rise by 4: R,V,Z,D,H,L,P,T. Second letters rise by 6: T,Z,F,L,R,X,D,J. Missing term is RT.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं: R,V,Z,D,H,L,P,T। दूसरे अक्षर 6 बढ़ते हैं: T,Z,F,L,R,X,D,J। लुप्त पद RT है।"
+  },
+  "sourceShift": "25 May 2026 Shift 1"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. YA, DG, IM, NS, SY, ?, CK, HQ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। YA, DG, IM, NS, SY, ?, CK, HQ"
+  },
+  "options": {
+   "en": [
+    "XD",
+    "VE",
+    "XE",
+    "AG"
+   ],
+   "hi": [
+    "XD",
+    "VE",
+    "XE",
+    "AG"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +5, second +6",
+   "en": "First letters rise by 5: Y,D,I,N,S,X,C,H. Second letters rise by 6: A,G,M,S,Y,E,K,Q. Missing term is XE.",
+   "hi": "पहले अक्षर 5 बढ़ते हैं: Y,D,I,N,S,X,C,H। दूसरे अक्षर 6 बढ़ते हैं: A,G,M,S,Y,E,K,Q। लुप्त पद XE है।"
+  },
+  "sourceShift": "25 May 2026 Shift 1"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. OH, TN, YT, DZ, ?, NL, SR, XX",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। OH, TN, YT, DZ, ?, NL, SR, XX"
+  },
+  "options": {
+   "en": [
+    "HI",
+    "GF",
+    "KF",
+    "IF"
+   ],
+   "hi": [
+    "HI",
+    "GF",
+    "KF",
+    "IF"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +5, second +6",
+   "en": "First letters rise by 5 (O, T, Y, D, I, N, S, X) and second by 6 (H, N, T, Z, F, L, R, X). Missing term: IF.",
+   "hi": "पहले अक्षर 5-5 बढ़ते हैं (O, T, Y, D, I, N, S, X) और दूसरे 6-6 (H, N, T, Z, F, L, R, X)। लुप्त पद: IF।"
+  },
+  "sourceShift": "25 May 2026 Shift 2",
+  "sourceNote": "Single-letter option B completed as distractor GF. Original defect note: Option B printed as single letter 'G' on source page (truncated); kept as printed."
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CA, EF, GK, IP, KU, MZ, OE, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। CA, EF, GK, IP, KU, MZ, OE, ?"
+  },
+  "options": {
+   "en": [
+    "QJ",
+    "NJ",
+    "QK",
+    "TH"
+   ],
+   "hi": [
+    "QJ",
+    "NJ",
+    "QK",
+    "TH"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +2, second +5",
+   "en": "First letters rise by 2 up to Q; second letters rise by 5: A, F, K, P, U, Z, E, J. Missing term is QJ.",
+   "hi": "पहले अक्षर 2 बढ़कर Q तक जाते हैं; दूसरे अक्षर 5 बढ़ते हैं: A, F, K, P, U, Z, E, J। लुप्त पद QJ है।"
+  },
+  "sourceShift": "25 May 2026 Shift 2"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AO, DS, GW, ?, ME, PI, SM, VQ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। AO, DS, GW, ?, ME, PI, SM, VQ"
+  },
+  "options": {
+   "en": [
+    "JB",
+    "JA",
+    "LA",
+    "ID"
+   ],
+   "hi": [
+    "JB",
+    "JA",
+    "LA",
+    "ID"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +3, second +4",
+   "en": "First letters rise by 3: A, D, G, J, M, P, S, V. Second letters rise by 4: O, S, W, A, E, I, M, Q. Missing term is JA.",
+   "hi": "पहले अक्षर 3 बढ़ते हैं: A, D, G, J, M, P, S, V। दूसरे अक्षर 4 बढ़ते हैं: O, S, W, A, E, I, M, Q। लुप्त पद JA है।"
+  },
+  "sourceShift": "25 May 2026 Shift 3"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FF, HI, ?, LO, NR, PU, RX, TA",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद अज्ञात है। दिए गए विकल्पों में से सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। FF, HI, ?, LO, NR, PU, RX, TA"
+  },
+  "options": {
+   "en": [
+    "JK",
+    "JL",
+    "KO",
+    "KM"
+   ],
+   "hi": [
+    "JK",
+    "JL",
+    "KO",
+    "KM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +2, second +3",
+   "en": "First letters rise by 2: F, H, J, L, N, P, R, T. Second letters rise by 3: F, I, L, O, R, U, X, A. Missing term is JL. Hence option B is correct.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं: F, H, J, L, N, P, R, T। दूसरे अक्षर 3 बढ़ते हैं: F, I, L, O, R, U, X, A। लुप्त पद JL है। अतः विकल्प B सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Options A and D are rendered only as images on the source page; their text is not readable from page text.",
+   "descriptionHi": "विकल्प A और D स्रोत पृष्ठ पर केवल छवियों के रूप में हैं; उनका पाठ पृष्ठ-पाठ से नहीं पढ़ा जा सकता।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "25 May 2026 Shift 3",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, L, O, R, U, X, A, D",
+   "hi": "एक अनुक्रम दिया गया है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो अनुक्रम को पूरा करेगा। ?, L, O, R, U, X, A, D"
+  },
+  "options": {
+   "en": [
+    "H",
+    "J",
+    "K",
+    "I"
+   ],
+   "hi": [
+    "H",
+    "J",
+    "K",
+    "I"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the letter step.",
+   "keyConcept": "+3 letters each step",
+   "en": "L, O, R, U, X, A, D each step moves 3 letters forward, so before L comes I. Hence option D is correct.",
+   "hi": "L, O, R, U, X, A, D में हर चरण 3 अक्षर आगे है, अतः L से पहले I आएगा। अतः विकल्प D सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Option A is shown only as an image on the source page; its letter is not readable in text.",
+   "descriptionHi": "विकल्प A स्रोत पृष्ठ पर केवल छवि के रूप में है; उसका अक्षर पाठ में पढ़ा नहीं जा सकता।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "26 May 2026 Shift 1",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZD, CF, FI, IM, ?, OX, RE, UM",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ZD, CF, FI, IM, ?, OX, RE, UM"
+  },
+  "options": {
+   "en": [
+    "JU",
+    "LS",
+    "LR",
+    "LO"
+   ],
+   "hi": [
+    "JU",
+    "LS",
+    "LR",
+    "LO"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +3, second +2/+3 alternating",
+   "en": "First letters Z,C,F,I,L,O,R,U move +3 (wrapping). Second letters D,F,I,M,R,X,E,M move +2,+3,+4,+5,+6,+7,+8, giving LR. Hence option C is correct.",
+   "hi": "पहले अक्षर Z,C,F,I,L,O,R,U में +3 होता है (चक्र सहित)। दूसरे अक्षर D,F,I,M,R,X,E,M में +2,+3,+4,+5,+6,+7,+8 होता है, अतः LR। अतः विकल्प C सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Option B is shown only as an image on the source page; its letters are not readable in text.",
+   "descriptionHi": "विकल्प B स्रोत पृष्ठ पर केवल छवि के रूप में है; उसके अक्षर पाठ में पढ़े नहीं जा सकते।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "26 May 2026 Shift 1",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. D, H, M, Q, V, ?, E, I",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। D, H, M, Q, V, ?, E, I"
+  },
+  "options": {
+   "en": [
+    "W",
+    "C",
+    "Y",
+    "Z"
+   ],
+   "hi": [
+    "W",
+    "C",
+    "Y",
+    "Z"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Find the alternating letter steps.",
+   "keyConcept": "+4, +5 alternating",
+   "en": "Steps alternate +4 and +5: D, H, M, Q, V, Z, E, I. Missing letter: Z.",
+   "hi": "चरण बारी-बारी से +4 और +5 हैं: D, H, M, Q, V, Z, E, I। लुप्त अक्षर: Z।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Option D is shown only as an image on the source page; its letter is not readable in text.",
+   "descriptionHi": "विकल्प D स्रोत पृष्ठ पर केवल छवि के रूप में है; उसका अक्षर पाठ में पढ़ा नहीं जा सकता।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "26 May 2026 Shift 2",
+  "sourceNote": "Hindi option D was a figure placeholder; set to Z matching English order. Original defect note: Option D image-only on source page; kept as Figure option D. Derived letter Z from series pattern."
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. SX, VB, YF, BJ, EN, HR, KV, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। SX, VB, YF, BJ, EN, HR, KV, ?"
+  },
+  "options": {
+   "en": [
+    "NA",
+    "KZ",
+    "NZ",
+    "QX"
+   ],
+   "hi": [
+    "NA",
+    "KZ",
+    "NZ",
+    "QX"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +3, second +4",
+   "en": "First letters move +3 (K→N) and second letters +4 (V→Z), giving NZ.",
+   "hi": "पहले अक्षर +3 (K→N) और दूसरे अक्षर +4 (V→Z) बढ़ते हैं, अतः NZ।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. Y, S, M, ?, A, U, O, I",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। Y, S, M, ?, A, U, O, I"
+  },
+  "options": {
+   "en": [
+    "G",
+    "F",
+    "H",
+    "D"
+   ],
+   "hi": [
+    "G",
+    "F",
+    "H",
+    "D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letter positions.",
+   "keyConcept": "Back 6 each time",
+   "en": "Letters move back 6 places (wrapping past A): M back 6 is G.",
+   "hi": "अक्षर 6 स्थान पीछे जाते हैं (A के बाद चक्र पूरा होता है): M से 6 पीछे G है।"
+  },
+  "sourceShift": "26 May 2026 Shift 3"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, UI, YO, CU, GA, KG, OM, SS",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, UI, YO, CU, GA, KG, OM, SS"
+  },
+  "options": {
+   "en": [
+    "PF",
+    "QC",
+    "QA",
+    "NC"
+   ],
+   "hi": [
+    "PF",
+    "QC",
+    "QA",
+    "NC"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4, second +6",
+   "en": "First letters rise by 4 and second by 6, so before UI comes QC.",
+   "hi": "पहले अक्षर 4 और दूसरे अक्षर 6 बढ़ते हैं, अतः UI से पहले QC आएगा।"
+  },
+  "sourceShift": "26 May 2026 Shift 3"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. E, D, A, V, O, F, U, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। E, D, A, V, O, F, U, ?"
+  },
+  "options": {
+   "en": [
+    "E",
+    "H",
+    "I",
+    "J"
+   ],
+   "hi": [
+    "E",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Gaps grow by 2.",
+   "keyConcept": "Back 1,3,5,7...",
+   "en": "Letters move back 1,3,5,7,9,11 then 13 places: U back 13 is H.",
+   "hi": "अक्षर 1,3,5,7,9,11 फिर 13 स्थान पीछे जाते हैं: U से 13 पीछे H है।"
+  },
+  "sourceShift": "27 May 2026 Shift 1"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. LO, ?, TY, XD, BI, FN, JS, NX",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। LO, ?, TY, XD, BI, FN, JS, NX"
+  },
+  "options": {
+   "en": [
+    "QV",
+    "NT",
+    "PS",
+    "PT"
+   ],
+   "hi": [
+    "QV",
+    "NT",
+    "PS",
+    "PT"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4, second +5",
+   "en": "First letters rise by 4 and second by 5, so after LO comes PT.",
+   "hi": "पहले अक्षर 4 और दूसरे अक्षर 5 बढ़ते हैं, अतः LO के बाद PT आएगा।"
+  },
+  "sourceShift": "27 May 2026 Shift 1"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. B, I, P, W, D, K, R, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। B, I, P, W, D, K, R, ?"
+  },
+  "options": {
+   "en": [
+    "X",
+    "W",
+    "Y",
+    "B"
+   ],
+   "hi": [
+    "X",
+    "W",
+    "Y",
+    "B"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter Series",
+   "en": "Each letter moves 7 places forward (wrapping after Z), so R + 7 = Y.",
+   "hi": "प्रत्येक अक्षर 7 स्थान आगे जाता है (Z के बाद चक्र), अतः R + 7 = Y।"
+  },
+  "sourceShift": "27 May 2026 Shift 2"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WV, AB, EH, IN, MT, QZ, UF, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। WV, AB, EH, IN, MT, QZ, UF, ?"
+  },
+  "options": {
+   "en": [
+    "YJ",
+    "XL",
+    "YL",
+    "ZL"
+   ],
+   "hi": [
+    "YJ",
+    "XL",
+    "YL",
+    "ZL"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter Series",
+   "en": "First letters rise by 4 (W, A, E, I, M, Q, U, Y) and second by 6 (V, B, H, N, T, Z, F, L), giving YL.",
+   "hi": "पहले अक्षर 4-4 बढ़ते हैं (W, A, E, I, M, Q, U, Y) और दूसरे 6-6 (V, B, H, N, T, Z, F, L), अतः YL।"
+  },
+  "sourceShift": "27 May 2026 Shift 2",
+  "sourceNote": "Single-letter option D completed as distractor ZL. Original defect note: Option D printed as single letter 'Z' on source page; kept as printed."
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, M, T, Z, G, M, T, Z",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, M, T, Z, G, M, T, Z"
+  },
+  "options": {
+   "en": [
+    "F",
+    "G",
+    "E",
+    "H"
+   ],
+   "hi": [
+    "F",
+    "G",
+    "E",
+    "H"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter Series",
+   "en": "Steps alternate +6, +7 (G, M, T, Z, G...), so the first term is G. Hence option B is correct.",
+   "hi": "चरण बारी-बारी से +6, +7 हैं (G, M, T, Z, G...), अतः पहला पद G है। अतः विकल्प B सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Options A and D are rendered only as images on the source page; their text is not readable from page text.",
+   "descriptionHi": "विकल्प A और D स्रोत पृष्ठ पर केवल छवियों के रूप में हैं; उनका पाठ पृष्ठ-पाठ से नहीं पढ़ा जा सकता।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "27 May 2026 Shift 3",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. EN, IS, MX, QC, ?, YM, CR, GW",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। EN, IS, MX, QC, ?, YM, CR, GW"
+  },
+  "options": {
+   "en": [
+    "UH",
+    "TK",
+    "WH",
+    "UI"
+   ],
+   "hi": [
+    "UH",
+    "TK",
+    "WH",
+    "UI"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter Series",
+   "en": "First letters +4, second +5, giving UH.",
+   "hi": "पहले अक्षर +4, दूसरे +5, अतः UH।"
+  },
+  "sourceShift": "27 May 2026 Shift 3"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. Z, V, ?, K, D, V, M, C",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। Z, V, ?, K, D, V, M, C"
+  },
+  "options": {
+   "en": [
+    "S",
+    "Q",
+    "T",
+    "N"
+   ],
+   "hi": [
+    "S",
+    "Q",
+    "T",
+    "N"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find growing backward shifts.",
+   "keyConcept": "Backward shifts 4 to 10",
+   "en": "Letters move back by 4, 5, 6, 7, 8, 9, 10 places (wrapping past A). V back 5 gives Q, and Q back 6 gives K.",
+   "hi": "अक्षर क्रमशः 4, 5, 6, 7, 8, 9, 10 स्थान पीछे जाते हैं (A के बाद चक्र)। V से 5 पीछे Q और Q से 6 पीछे K मिलता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. GK, IO, KS, MW, OA, QE, ?, UM",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। GK, IO, KS, MW, OA, QE, ?, UM"
+  },
+  "options": {
+   "en": [
+    "RI",
+    "SI",
+    "QF",
+    "SJ"
+   ],
+   "hi": [
+    "RI",
+    "SI",
+    "QF",
+    "SJ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+2 / +4 shifts",
+   "en": "First letters rise by 2 (G, I, K, M, O, Q, S, U) and second letters rise by 4 (K, O, S, W, A, E, I, M), so the missing term is SI.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं (G, I, K, M, O, Q, S, U) और दूसरे अक्षर 4 बढ़ते हैं (K, O, S, W, A, E, I, M), अतः लुप्त पद SI है।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. F, D, ?, W, R, L, E, W",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। F, D, ?, W, R, L, E, W"
+  },
+  "options": {
+   "en": [
+    "C",
+    "A",
+    "Y",
+    "D"
+   ],
+   "hi": [
+    "C",
+    "A",
+    "Y",
+    "D"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find growing backward shifts.",
+   "keyConcept": "Backward shifts 2 to 8",
+   "en": "Letters move back by 2, 3, 4, 5, 6, 7, 8 places (wrapping past A). D back 3 gives A, and A back 4 gives W.",
+   "hi": "अक्षर क्रमशः 2, 3, 4, 5, 6, 7, 8 स्थान पीछे जाते हैं (A के बाद चक्र)। D से 3 पीछे A और A से 4 पीछे W मिलता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. NS, SY, ?, CK, HQ, MW, RC, WI",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। NS, SY, ?, CK, HQ, MW, RC, WI"
+  },
+  "options": {
+   "en": [
+    "XE",
+    "XD",
+    "AE",
+    "VG"
+   ],
+   "hi": [
+    "XE",
+    "XD",
+    "AE",
+    "VG"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+5 / +6 shifts",
+   "en": "First letters rise by 5 (N, S, X, C, H, M, R, W) and second letters rise by 6 (S, Y, E, K, Q, W, C, I), so the missing term is XE.",
+   "hi": "पहले अक्षर 5 बढ़ते हैं (N, S, X, C, H, M, R, W) और दूसरे अक्षर 6 बढ़ते हैं (S, Y, E, K, Q, W, C, I), अतः लुप्त पद XE है।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. U, Q, L, F, Y, ?, H, X",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। U, Q, L, F, Y, ?, H, X"
+  },
+  "options": {
+   "en": [
+    "3",
+    "Q",
+    "R",
+    "P"
+   ],
+   "hi": [
+    "3",
+    "Q",
+    "R",
+    "P"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find growing backward shifts.",
+   "keyConcept": "Backward shifts 4 to 10",
+   "en": "Letters move back by 4, 5, 6, 7, 8, 9, 10 places (wrapping past A). Y back 8 gives Q, and Q back 9 gives H. Hence option B is correct.",
+   "hi": "अक्षर क्रमशः 4, 5, 6, 7, 8, 9, 10 स्थान पीछे जाते हैं (A के बाद चक्र)। Y से 8 पीछे Q और Q से 9 पीछे H मिलता है। अतः विकल्प B सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Letter-series option C shown as an image on the source page; correct option is B (Q).",
+   "descriptionHi": "अक्षर श्रृंखला का विकल्प C स्रोत पृष्ठ पर छवि के रूप में दिखा है; सही विकल्प B (Q) है।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "29 May 2026 Shift 3",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, VJ, BD, FX, LR, PL, VF, ZZ",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन करें जो श्रृंखला को पूरा करेगा। ?, VJ, BD, FX, LR, PL, VF, ZZ"
+  },
+  "options": {
+   "en": [
+    "RQ",
+    "UP",
+    "QN",
+    "RP"
+   ],
+   "hi": [
+    "RQ",
+    "UP",
+    "QN",
+    "RP"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+4 / -6 shifts",
+   "en": "First letters rise by 4 (R, V, B, F, L, P, V, Z) and second letters fall by 6 (P, J, D, X, R, L, F, Z), so the first term is RP.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं (R, V, B, F, L, P, V, Z) और दूसरे अक्षर 6 घटते हैं (P, J, D, X, R, L, F, Z), अतः पहला पद RP है।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. H, ?, D, B, Z, X, V, T",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। H, ?, D, B, Z, X, V, T"
+  },
+  "options": {
+   "en": [
+    "E",
+    "D",
+    "F",
+    "G"
+   ],
+   "hi": [
+    "E",
+    "D",
+    "F",
+    "G"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the constant shift.",
+   "keyConcept": "Backward shift -2",
+   "en": "Letters move back by 2 each time (wrapping past A), so H - 2 = F.",
+   "hi": "अक्षर हर बार 2 स्थान पीछे जाते हैं (A के बाद चक्र), अतः H - 2 = F।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. SX, VD, YJ, BP, ?, HB, KH, NN",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। SX, VD, YJ, BP, ?, HB, KH, NN"
+  },
+  "options": {
+   "en": [
+    "DN",
+    "EV",
+    "EY",
+    "BT"
+   ],
+   "hi": [
+    "DN",
+    "EV",
+    "EY",
+    "BT"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "+3 / +6 shifts",
+   "en": "First letters rise by 3 and second letters rise by 6, so BP gives EV.",
+   "hi": "पहले अक्षर 3 बढ़ते हैं और दूसरे अक्षर 6 बढ़ते हैं, अतः BP से EV मिलता है।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. Q, S, ?, Y, C, E, I, K, O",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। Q, S, ?, Y, C, E, I, K, O"
+  },
+  "options": {
+   "en": [
+    "Y",
+    "W",
+    "Z",
+    "V"
+   ],
+   "hi": [
+    "Y",
+    "W",
+    "Z",
+    "V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find alternating shifts.",
+   "keyConcept": "Shifts +2, +4 alternating",
+   "en": "Letters move forward alternately by 2 and 4 places (wrapping past Z): Q, S, W, Y, C, E, I, K, O.",
+   "hi": "अक्षर बारी-बारी से 2 और 4 स्थान आगे बढ़ते हैं (Z के बाद चक्र): Q, S, W, Y, C, E, I, K, O।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZQ, CW, FC, II, LO, OU, ?, UG",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ZQ, CW, FC, II, LO, OU, ?, UG"
+  },
+  "options": {
+   "en": [
+    "PQ",
+    "RD",
+    "OA",
+    "RA"
+   ],
+   "hi": [
+    "PQ",
+    "RD",
+    "OA",
+    "RA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "Shifts +3 and +6",
+   "en": "The first letter moves +3 each step (Z, C, F, I, L, O, R, U) and the second +6 (Q, W, C, I, O, U, A, G), wrapping past Z. The missing term is RA.",
+   "hi": "पहला अक्षर हर चरण में +3 (Z, C, F, I, L, O, R, U) और दूसरा +6 (Q, W, C, I, O, U, A, G) बढ़ता है (Z के बाद चक्र)। लुप्त पद RA है।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. U, W, Z, ?, I, O, V, D",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। U, W, Z, ?, I, O, V, D"
+  },
+  "options": {
+   "en": [
+    "D",
+    "G",
+    "C",
+    "B"
+   ],
+   "hi": [
+    "D",
+    "G",
+    "C",
+    "B"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find growing forward shifts.",
+   "keyConcept": "Shifts 2 to 8",
+   "en": "Letters move forward by 2, 3, 4, 5, 6, 7, 8 places (wrapping past Z). Z + 4 = D, and D + 5 = I.",
+   "hi": "अक्षर क्रमशः 2, 3, 4, 5, 6, 7, 8 स्थान आगे बढ़ते हैं (Z के बाद चक्र)। Z + 4 = D, और D + 5 = I।"
+  },
+  "sourceShift": "30 May 2026 Shift 3"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. IQ, ?, MW, OZ, QC, SF, UI, WL",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। IQ, ?, MW, OZ, QC, SF, UI, WL"
+  },
+  "options": {
+   "en": [
+    "KR",
+    "KT",
+    "NT",
+    "JU"
+   ],
+   "hi": [
+    "KR",
+    "KT",
+    "NT",
+    "JU"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "Shifts +2 and +3",
+   "en": "The first letter moves +2 each step and the second +3 (wrapping past Z). After IQ comes KT, then MW.",
+   "hi": "पहला अक्षर हर चरण में +2 और दूसरा +3 बढ़ता है (Z के बाद चक्र)। IQ के बाद KT, फिर MW आता है।"
+  },
+  "sourceShift": "30 May 2026 Shift 3"
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, O, H, F, Y, W, P, N",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। ?, O, H, F, Y, W, P, N"
+  },
+  "options": {
+   "en": [
+    "Q",
+    "P",
+    "R",
+    "S"
+   ],
+   "hi": [
+    "Q",
+    "P",
+    "R",
+    "S"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find alternating letter shifts.",
+   "keyConcept": "Alternating -2 / -7 shifts",
+   "en": "The steps alternate -2 and -7 (wrapping past A): Q to O is -2, O to H is -7, H to F is -2, and so on. The missing letter is Q. Hence option A is correct.",
+   "hi": "चरण बारी-बारी से -2 और -7 हैं (A के बाद चक्र पूरा होता है): Q से O -2, O से H -7, H से F -2, आदि। लुप्त अक्षर Q है। अतः विकल्प A सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Letter-series question; options B, C and D are image-only on the source page.",
+   "descriptionHi": "अक्षर-श्रृंखला प्रश्न; स्रोत पृष्ठ पर विकल्प B, C और D केवल छवि में हैं।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceShift": "31 May 2026 Shift 1",
+  "sourceNote": "Original question and known options preserved; image-only distractor option(s) replaced with text distractors (answer position preserved)"
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. IGS, MFX, QEC, UDH, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। IGS, MFX, QEC, UDH, ?"
+  },
+  "options": {
+   "en": [
+    "YBN",
+    "YCM",
+    "BCN",
+    "BBM"
+   ],
+   "hi": [
+    "YBN",
+    "YCM",
+    "BCN",
+    "BBM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter position separately.",
+   "keyConcept": "+4 / -1 / +5 shifts",
+   "en": "First letters rise by 4 (I, M, Q, U, Y), second letters fall by 1 (G, F, E, D, C) and third letters rise by 5 (S, X, C, H, M). The next term is YCM.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं (I, M, Q, U, Y), दूसरे अक्षर 1 घटते हैं (G, F, E, D, C) और तीसरे अक्षर 5 बढ़ते हैं (S, X, C, H, M)। अगला पद YCM है।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. W, X, Z, C, G, ?, R, Y",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। W, X, Z, C, G, ?, R, Y"
+  },
+  "options": {
+   "en": [
+    "O",
+    "L",
+    "K",
+    "J"
+   ],
+   "hi": [
+    "O",
+    "L",
+    "K",
+    "J"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Find growing forward shifts.",
+   "keyConcept": "Shifts +1 to +7",
+   "en": "Letters move forward by 1, 2, 3, 4, 5, 6, 7 places (wrapping past Z). G forward 5 gives L, and L forward 6 gives R.",
+   "hi": "अक्षर क्रमशः 1, 2, 3, 4, 5, 6, 7 स्थान आगे बढ़ते हैं (Z के बाद चक्र)। G से 5 आगे L और L से 6 आगे R मिलता है।"
+  },
+  "sourceShift": "31 May 2026 Shift 3"
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the combination of letters that, when sequentially placed in the blanks of the given letter series, will complete the series. _JV_IBJ_H_BJ___I.",
+   "hi": "अक्षरों के उस संयोजन का चयन करें, जिसे दी गई अक्षर श्रृंखला के रिक्त स्थानों में क्रमिक रूप से रखने पर, श्रृंखला पूरी हो जाएगी। _JV_IBJ_H_BJ___I."
+  },
+  "options": {
+   "en": [
+    "B, H, V, I, V, H",
+    "Y, H, V, H, V, H",
+    "B, H, V, V, I, H",
+    "Y, H, V, V, H, I"
+   ],
+   "hi": [
+    "B, H, V, I, V, H",
+    "Y, H, V, H, V, H",
+    "B, H, V, V, I, H",
+    "Y, H, V, V, H, I"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Look for a repeating block.",
+   "keyConcept": "Repeating pattern",
+   "en": "Filling B, H, V, I, V, H gives BJVHI repeated three times.",
+   "hi": "B, H, V, I, V, H भरने पर BJVHI तीन बार दोहराता है।"
+  },
+  "sourceShift": "31 May 2026 Shift 3"
+ }
+]

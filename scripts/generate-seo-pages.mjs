@@ -531,6 +531,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           ${(landing.practiceLinks || []).length ? `<h3 style="color:#102A43;">${L.practiceMore}</h3>
           <ul>${landing.practiceLinks.map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}</ul>` : ''}
         </section>` : ''}
+        ${landing.patternRows ? `<section style="margin-top:26px;">
+          <h2 style="color:#102A43;">${escapeHtml(landing.patternTitle || L.pattern)}</h2>
+          <p style="color:#3D4A57;">${escapeHtml(landing.patternNote || '')}</p>
+          ${lightTable(
+            landing.lang === 'hi' ? ['भाग', 'विषय', 'प्रश्न', 'अंक'] : ['Part', 'Subject', 'Questions', 'Marks'],
+            landing.patternRows
+          )}
+        </section>` : ''}
         ${exams
           .map(
             (exam) => `

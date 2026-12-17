@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   X, Clock, ChevronLeft, ChevronRight, ChevronDown, CheckCircle, AlertCircle, 
   RotateCcw, Bookmark, Send, Globe, HelpCircle, Shield, Award,
@@ -25,6 +25,16 @@ export default function CBTMockTestModal({
   const savedSession = savedSessionProp?.testId === test.id ? savedSessionProp : null;
   // Global language default (can be toggled for the whole test)
   const [globalLang, setGlobalLang] = useState(() => savedSession?.globalLang ?? defaultLang);
+  // SSC GD Part-D: English/Hindi are different question sets. The choice is
+  // made on the start screen and locked for the whole attempt (real exam
+  // behaviour); Parts A-C still follow the language toggle.
+  const hasPartDChoice = Boolean(test.questionSource?.partDVariantChoice);
+  const [partDVariant, setPartDVariant] = useState(() => savedSession?.partDVariant ?? test.partDVariant ?? 'en');
+  const questions = useMemo(() => {
+    const all = test.questions;
+    if (!hasPartDChoice) return all;
+    return all.filter((q) => !q.partDVariant || q.partDVariant === partDVariant);
+  }, [test.questions, hasPartDChoice, partDVariant]);
   
   // Per-question language overrides: { [qId]: 'hi' | 'en' }
   const [questionLangOverrides, setQuestionLangOverrides] = useState(() => savedSession?.questionLangOverrides ?? {});
@@ -40,7 +50,7 @@ export default function CBTMockTestModal({
     try { return !localStorage.getItem('railwayprep_confidence_hint_seen'); } catch { return false; }
   });
   const [reviewStatus, setReviewStatus] = useState(() => savedSession?.reviewStatus ?? {}); // { [qId]: boolean }
-  const [visitedStatus, setVisitedStatus] = useState(() => savedSession?.visitedStatus ?? { [test.questions[0]?.id || 1]: true });
+  const [visitedStatus, setVisitedStatus] = useState(() => savedSession?.visitedStatus ?? { [questions[0]?.id || 1]: true });
   const [hasStarted, setHasStarted] = useState(() => savedSession?.hasStarted ?? false);
   const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? (test.durationMinutes * 60));
   const [isPaused, setIsPaused] = useState(false);
@@ -99,7 +109,7 @@ export default function CBTMockTestModal({
     setCbtDark(next === 'dark');
   };
 
-  const currentQ = test.questions[currentIndex] || test.questions[0];
+  const currentQ = questions[currentIndex] || questions[0];
 
   // Helper to construct current session object
   const sessionKind = test.isMistakeReTest
@@ -118,10 +128,11 @@ export default function CBTMockTestModal({
     testTitle: test.title,
     exam: test.exam || null,
     kind: sessionKind,
-    totalQuestions: test.questions?.length || null,
+    totalQuestions: questions?.length || null,
     durationMinutes: test.durationMinutes || null,
     hasStarted: true,
     globalLang,
+    partDVariant: hasPartDChoice ? partDVariant : null,
     questionLangOverrides,
     currentIndex,
     activeSectionFilter,
@@ -143,7 +154,7 @@ export default function CBTMockTestModal({
     } catch (e) {
       console.warn('Failed to save test session:', e);
     }
-  }, [test.id, hasStarted, globalLang, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, questionTimes]);
+  }, [test.id, hasStarted, globalLang, partDVariant, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, questionTimes]);
 
   // Timer countdown — wall-clock based so tab-switch throttling,
   // rotation and resize never steal or gift time.
@@ -247,10 +258,10 @@ export default function CBTMockTestModal({
   };
 
   // Resolve active language for current question (per-question override takes precedence)
-  const currentQLang = questionLangOverrides[currentQ?.id] || globalLang;
+  const currentQLang = currentQ?.partDVariant || questionLangOverrides[currentQ?.id] || globalLang;
 
   const toggleQuestionLang = (newLang) => {
-    if (!currentQ?.id) return;
+    if (!currentQ?.id || currentQ.partDVariant) return;
     setQuestionLangOverrides(prev => ({
       ...prev,
       [currentQ.id]: newLang
@@ -356,10 +367,10 @@ export default function CBTMockTestModal({
   };
 
   const handleNext = () => {
-    if (currentIndex < test.questions.length - 1) {
+    if (currentIndex < questions.length - 1) {
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
-      setVisitedStatus(prev => ({ ...prev, [test.questions[nextIdx].id]: true }));
+      setVisitedStatus(prev => ({ ...prev, [questions[nextIdx].id]: true }));
     }
   };
 
@@ -422,7 +433,7 @@ export default function CBTMockTestModal({
 
   const handleJumpToQuestion = (targetIdx) => {
     setCurrentIndex(targetIdx);
-    setVisitedStatus(prev => ({ ...prev, [test.questions[targetIdx].id]: true }));
+    setVisitedStatus(prev => ({ ...prev, [questions[targetIdx].id]: true }));
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       setIsPaletteOpen(false);
     }
@@ -431,7 +442,7 @@ export default function CBTMockTestModal({
   const handleSectionTabClick = (sectionName) => {
     setActiveSectionFilter(sectionName);
     if (sectionName !== 'All Sections') {
-      const sectionIndices = test.questions
+      const sectionIndices = questions
         .map((q, idx) => ({ q, idx }))
         .filter(item => item.q.section === sectionName);
       
@@ -457,7 +468,7 @@ export default function CBTMockTestModal({
       mockCompleteFiredRef.current = true;
       let correctCount = 0;
       let wrongCount = 0;
-      (test.questions || []).forEach((q) => {
+      (questions || []).forEach((q) => {
         const userAns = answers[q.id];
         if (userAns === undefined) return;
         if (userAns === q.correctIndex) correctCount += 1;
@@ -471,7 +482,7 @@ export default function CBTMockTestModal({
         exam: test.exam,
         test_id: test.id,
         test_title: test.title,
-        questions_count: test.questions?.length,
+        questions_count: questions?.length,
         attempted_count: attemptedCount,
         correct_count: correctCount,
         score: Math.round(score * 100) / 100,
@@ -482,7 +493,7 @@ export default function CBTMockTestModal({
     removeSavedSession(test.id);
     setIsPaletteOpen(false);
     onSubmitTest({
-      test,
+      test: { ...test, questions, totalQuestions: questions.length, partDVariant: hasPartDChoice ? partDVariant : test.partDVariant },
       answers,
       confidence,
       reviewStatus,
@@ -496,7 +507,7 @@ export default function CBTMockTestModal({
   const markedOnlyCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] === undefined).length;
   const answeredAndMarkedCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] !== undefined).length;
   const visitedCount = Object.keys(visitedStatus).length;
-  const notVisitedCount = Math.max(0, test.questions.length - visitedCount);
+  const notVisitedCount = Math.max(0, questions.length - visitedCount);
   const notAnsweredCount = Math.max(0, visitedCount - answeredCount);
 
   const resolvedCandidateName = (candidateName || '').trim() || 'Railway Aspirant';
@@ -604,13 +615,13 @@ export default function CBTMockTestModal({
         <div className="px-3 py-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] border border-transparent dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] mb-2 flex items-center justify-between">
           <span className="truncate">SECTION : {activeSectionFilter}</span>
           <span className="text-[#5B6B7C] dark:text-[#94A3B8] font-medium tabular-nums shrink-0 ml-1">
-            ({activeSectionFilter === 'All Sections' ? test.questions.length : test.questions.filter(q => q.section === activeSectionFilter).length} Qs)
+            ({activeSectionFilter === 'All Sections' ? questions.length : questions.filter(q => q.section === activeSectionFilter).length} Qs)
           </span>
         </div>
 
         {/* 5-Column Question Grid */}
         <div className="grid grid-cols-5 gap-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain pr-1 no-scrollbar p-1.5 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B]">
-          {test.questions.map((q, idx) => {
+          {questions.map((q, idx) => {
             if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
               return null;
             }
@@ -669,7 +680,7 @@ export default function CBTMockTestModal({
   // PRE-TEST INSTRUCTIONS SCREEN
   // -------------------------------------------------------------
   if (!hasStarted) {
-    const totalQuestions = test.questions?.length || 75;
+    const totalQuestions = questions?.length || 75;
     const maxMarks = test.maxMarks || 75.0;
     const posMarks = test.positiveMarks || 1.0;
     const negMarks = test.negativeMarks || 0.33;
@@ -736,6 +747,12 @@ export default function CBTMockTestModal({
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>There is no negative marking for the questions that you have not attempted.</span>
               </div>
+              {hasPartDChoice && (
+                <div className="flex items-start gap-2.5">
+                  <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                  <span><strong>Part-D choice:</strong> English and Hindi are different question sets in SSC GD. Choose one below — it stays locked for this attempt, like the real exam. Parts A–C can still be switched between English and Hindi.</span>
+                </div>
+              )}
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#E1E9F1] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] sm:text-xs">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
@@ -768,13 +785,34 @@ export default function CBTMockTestModal({
               </div>
             </div>
 
+            {hasPartDChoice && (
+              <div className="w-full sm:w-auto flex-1 max-w-sm">
+                <label className="text-[10px] text-[#5B6B7C] dark:text-[#94A3B8] font-bold block mb-1 uppercase tracking-wider">
+                  Choose Part-D Language (locked):
+                </label>
+                <div className="grid grid-cols-2 gap-2" role="group" aria-label="Part-D language choice">
+                  {[{ v: 'en', label: 'English' }, { v: 'hi', label: 'हिन्दी (Hindi)' }].map((opt) => (
+                    <button
+                      key={opt.v}
+                      type="button"
+                      aria-pressed={partDVariant === opt.v}
+                      onClick={() => setPartDVariant(opt.v)}
+                      className={`min-h-[48px] px-3 rounded-full border-2 text-sm font-bold cursor-pointer transition-colors ${partDVariant === opt.v ? 'bg-[#EA580C] border-[#EA580C] text-white' : 'bg-white dark:bg-[#1B2230] border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#EA580C]'}`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <button
               onClick={() => {
                 trackEvent('mock_start', {
                   exam: test.exam,
                   test_id: test.id,
                   test_title: test.title,
-                  questions_count: test.questions?.length,
+                  questions_count: questions?.length,
                   duration_minutes: test.durationMinutes,
                 });
                 setHasStarted(true);
@@ -894,7 +932,7 @@ export default function CBTMockTestModal({
           >
             <Menu className="w-4 h-4" />
             <span className="text-[11px] sm:text-xs font-bold tabular-nums">
-              {answeredCount}/{test.questions.length}
+              {answeredCount}/{questions.length}
             </span>
           </button>
 
@@ -914,11 +952,11 @@ export default function CBTMockTestModal({
           <div className="flex items-center gap-1.5 shrink-0">
             {availableSections.map((sec) => {
               const totalSec = sec === 'All Sections' 
-                ? test.questions.length 
-                : (test.sectionDistribution?.[sec] || test.questions.filter(q => q.section === sec).length);
+                ? questions.length 
+                : (test.sectionDistribution?.[sec] || questions.filter(q => q.section === sec).length);
               const ansSec = sec === 'All Sections'
                 ? answeredCount
-                : test.questions.filter(q => q.section === sec && answers[q.id] !== undefined).length;
+                : questions.filter(q => q.section === sec && answers[q.id] !== undefined).length;
               const isSelected = activeSectionFilter === sec;
               const isCurrentActive = currentQ?.section === sec;
               return (
@@ -981,7 +1019,7 @@ export default function CBTMockTestModal({
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                   <h2 className="text-[15px] sm:text-base font-bold text-[#102A43] dark:text-[#F8FAFC] tabular-nums whitespace-nowrap">
-                    Question {currentIndex + 1} of {test.questions.length}
+                    Question {currentIndex + 1} of {questions.length}
                   </h2>
 
                   <div className="flex items-center justify-center gap-1 min-w-[60px] h-7 sm:h-8 px-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] font-mono text-xs font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums" title="Time spent on this question">
@@ -1011,6 +1049,8 @@ export default function CBTMockTestModal({
                     <select
                       aria-label="Question language"
                       value={currentQLang}
+                      disabled={Boolean(currentQ.partDVariant)}
+                      title={currentQ.partDVariant ? 'Part-D language is locked for this attempt' : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >
@@ -1060,7 +1100,7 @@ export default function CBTMockTestModal({
               {/* STRICT SINGLE-LANGUAGE QUESTION CONTENT */}
               <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 break-words [overflow-wrap:anywhere]">
                 <QuestionContentRenderer
-                  text={currentQ.question[currentQLang] || currentQ.question['en']}
+                  text={currentQ.question[currentQLang] || currentQ.question['en'] || currentQ.question['hi']}
                   image={getQuestionImage(currentQ, currentQLang)}
                   imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom · select your answer from the options below' : 'Question figure — tap to zoom · select your answer from the options below'}
                   className={`${stemFontClass} font-medium leading-relaxed text-[#102A43] dark:text-[#F8FAFC]`}
@@ -1198,7 +1238,7 @@ export default function CBTMockTestModal({
               PALETTE
             </span>
             <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-black tabular-nums leading-none">
-              {answeredCount}/{test.questions.length}
+              {answeredCount}/{questions.length}
             </span>
           </button>
         )}
@@ -1290,7 +1330,7 @@ export default function CBTMockTestModal({
             <div className="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs text-center">
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px]">Questions answered</div>
-                <div className="text-[#16A34A] dark:text-[#4ADE80] font-bold mt-0.5">{answeredCount} / {test.questions.length}</div>
+                <div className="text-[#16A34A] dark:text-[#4ADE80] font-bold mt-0.5">{answeredCount} / {questions.length}</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px]">Time remaining</div>
@@ -1341,7 +1381,7 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Unattempted</div>
-                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{test.questions.length - answeredCount} Qs</div>
+                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{questions.length - answeredCount} Qs</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Marked for Review</div>
@@ -1383,7 +1423,7 @@ export default function CBTMockTestModal({
                   <FileText className="w-4 h-4 text-[#EA580C]" />
                   <span>Question Paper View • {test.title}</span>
                 </h3>
-                <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">Total {test.questions.length} Questions</p>
+                <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">Total {questions.length} Questions</p>
               </div>
               <button
                 onClick={() => setShowQuestionPaper(false)}
@@ -1394,19 +1434,19 @@ export default function CBTMockTestModal({
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              {test.questions.map((q, idx) => (
+              {questions.map((q, idx) => (
                 <div key={q.id} className="p-4 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs sm:text-sm">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">Q.{idx + 1} ({q.section})</span>
                     <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / -{test.negativeMarks}</span>
                   </div>
                   <QuestionContentRenderer
-                    text={q.question[globalLang] || q.question['en']}
-                    image={getQuestionImage(q, globalLang)}
+                    text={q.question[q.partDVariant || globalLang] || q.question['en'] || q.question['hi']}
+                    image={getQuestionImage(q, q.partDVariant || globalLang)}
                     className="text-[#1C2733] dark:text-[#F8FAFC] mb-2"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#1C2733] dark:text-[#CBD5E1] pl-2">
-                    {getOptionsList(q, globalLang).map((opt, oIdx) => (
+                    {getOptionsList(q, q.partDVariant || globalLang).map((opt, oIdx) => (
                       <div key={oIdx} className="flex items-start gap-1">
                         <span className="font-bold text-[#EA580C] dark:text-[#FB923C] shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
                         <OptionContentRenderer value={opt} />

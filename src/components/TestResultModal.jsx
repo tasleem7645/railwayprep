@@ -315,7 +315,7 @@ export default function TestResultModal({
       ? `UR Target: ${bench.cutoffs.UR}`
       : evalRes.status === 'safe'
       ? bench.mode === 'qualifying'
-        ? 'Qualified (35%+)'
+        ? `Qualified (${Math.round((catTarget / bench.maxMarks) * 100)}%+)`
         : `Cutoff Cleared (+${evalRes.delta} above ${savedCat} ${catTarget})`
       : evalRes.status === 'borderline'
       ? `${savedCat} Borderline (${evalRes.delta})`
@@ -518,6 +518,7 @@ export default function TestResultModal({
 
   const safeReviewIdx = Math.min(reviewIndex, Math.max(0, filteredQuestions.length - 1));
   const activeReviewQ = filteredQuestions[safeReviewIdx] || null;
+  const reviewQLang = activeReviewQ?.partDVariant || reviewLang;
 
   // Challenge builder
   const [challengerName, setChallengerName] = useState(() => {
@@ -894,6 +895,11 @@ export default function TestResultModal({
                 <span className="text-[11px] text-[#94A3B8] truncate hidden sm:inline">
                   {test.shiftDate || test.exam || 'Official CBT Paper'}
                 </span>
+                {test.partDVariant && (
+                  <span className="px-2 py-0.5 rounded-md bg-[#242936] border border-[#323949] text-[#E2E8F0] text-[10px] font-extrabold uppercase tracking-wider">
+                    Part-D {test.partDVariant === 'hi' ? 'Hindi' : 'English'}
+                  </span>
+                )}
               </div>
               <h1 className="text-sm sm:text-base font-extrabold text-white truncate max-w-[14rem] sm:max-w-md lg:max-w-xl leading-tight mt-0.5">
                 {test.title}
@@ -2179,7 +2185,7 @@ export default function TestResultModal({
                                   questionNo: activeReviewQ.shiftQuestionNo || activeReviewQ.id,
                                   previewText:
                                     typeof activeReviewQ.question === 'object'
-                                      ? activeReviewQ.question?.[reviewLang] ||
+                                      ? activeReviewQ.question?.[reviewQLang] ||
                                         activeReviewQ.question?.en ||
                                         activeReviewQ.question?.hi ||
                                         ''
@@ -2197,8 +2203,8 @@ export default function TestResultModal({
                         {/* STRICT SINGLE-LANGUAGE QUESTION STATEMENT */}
                         <div>
                           <QuestionContentRenderer
-                            text={activeReviewQ.question[reviewLang] || activeReviewQ.question['en']}
-                            image={getQuestionImage(activeReviewQ, reviewLang)}
+                            text={activeReviewQ.question[reviewQLang] || activeReviewQ.question['en'] || activeReviewQ.question['hi']}
+                            image={getQuestionImage(activeReviewQ, reviewQLang)}
                             imageCaption={activeReviewQ._replacement ? 'Practice question figure — tap to zoom' : undefined}
                             className="text-[15px] sm:text-base text-[#102A43] dark:text-[#F8FAFC] font-medium leading-relaxed"
                           />
@@ -2206,7 +2212,7 @@ export default function TestResultModal({
 
                         {/* STRICT SINGLE-LANGUAGE OPTION DIFF CARDS */}
                         <div className="space-y-2.5">
-                          {getOptionsList(activeReviewQ, reviewLang).map((optText, optIdx) => {
+                          {getOptionsList(activeReviewQ, reviewQLang).map((optText, optIdx) => {
                             const isOfficialCorrect = optIdx === activeReviewQ.correctIndex;
                             const isUserSelected = userAns === optIdx;
                             const letter = String.fromCharCode(65 + optIdx);
@@ -2284,26 +2290,26 @@ export default function TestResultModal({
                           </div>
 
                           {activeReviewQ.solution && (
-                            <MultiMethodSolutionBox solution={activeReviewQ.solution} lang={reviewLang} />
+                            <MultiMethodSolutionBox solution={activeReviewQ.solution} lang={reviewQLang} />
                           )}
 
                           <AiTrickTutorBox
                             question={
                               typeof activeReviewQ.question === 'object'
-                                ? activeReviewQ.question?.[reviewLang] ||
+                                ? activeReviewQ.question?.[reviewQLang] ||
                                   activeReviewQ.question?.en ||
                                   activeReviewQ.question?.hi ||
                                   ''
                                 : String(activeReviewQ.question || '')
                             }
-                            options={getOptionsList(activeReviewQ, reviewLang)}
-                            correctOption={getOptionsList(activeReviewQ, reviewLang)[activeReviewQ.correctIndex] || ''}
+                            options={getOptionsList(activeReviewQ, reviewQLang)}
+                            correctOption={getOptionsList(activeReviewQ, reviewQLang)[activeReviewQ.correctIndex] || ''}
                             userWrongOption={
                               userAns !== undefined && userAns !== activeReviewQ.correctIndex
-                                ? getOptionsList(activeReviewQ, reviewLang)[userAns] || ''
+                                ? getOptionsList(activeReviewQ, reviewQLang)[userAns] || ''
                                 : ''
                             }
-                            questionImage={getQuestionImage(activeReviewQ, reviewLang)}
+                            questionImage={getQuestionImage(activeReviewQ, reviewQLang)}
                             timeSpentSeconds={
                               speedReport.hasRealTiming ? Number(questionTimes?.[activeReviewQ.id] || 0) : 0
                             }

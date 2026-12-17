@@ -1,0 +1,3532 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term wrong. Select the wrong term from the given alternatives. -84, -95, -107, -117, -128, -139, -150, -161",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से गलत पद का चयन करें। -84, -95, -107, -117, -128, -139, -150, -161"
+  },
+  "options": {
+   "en": [
+    "-128",
+    "-150",
+    "-117",
+    "-107"
+   ],
+   "hi": [
+    "-128",
+    "-150",
+    "-117",
+    "-107"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check constant difference.",
+   "keyConcept": "Each term -11",
+   "en": "Each term falls by 11: -84, -95, -106, -117, -128, -139, -150, -161. So -107 is wrong.",
+   "hi": "प्रत्येक पद 11 घटता है: -84, -95, -106, -117, -128, -139, -150, -161। अतः -107 गलत है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. 243, 250, ?, 267, 277, 288, 300, 313",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। 243, 250, ?, 267, 277, 288, 300, 313"
+  },
+  "options": {
+   "en": [
+    "262",
+    "258",
+    "254",
+    "256"
+   ],
+   "hi": [
+    "262",
+    "258",
+    "254",
+    "256"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Differences increase by 1.",
+   "keyConcept": "+7,+8,+9...",
+   "en": "Differences rise by 1: +7, +8, +9, +10, +11, +12, +13. Missing term is 250+8=258.",
+   "hi": "अंतर 1-1 बढ़ते हैं: +7, +8, +9, +10, +11, +12, +13। लुप्त पद 250+8=258 है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ?, EE, CZ, AT, YM, WE, UV, SL",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ?, EE, CZ, AT, YM, WE, UV, SL"
+  },
+  "options": {
+   "en": [
+    "DI",
+    "GI",
+    "IJ",
+    "GL"
+   ],
+   "hi": [
+    "DI",
+    "GI",
+    "IJ",
+    "GL"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First -2; second -4,-5,-6...",
+   "en": "First letters fall by 2 (G, E, C, A, Y, W, U, S); second letters fall by 4,5,6,… (I, E, Z, T, M, E, V, L). First term: GI.",
+   "hi": "पहले अक्षर 2-2 घटते हैं (G, E, C, A, Y, W, U, S); दूसरे अक्षर 4,5,6,… घटते हैं (I, E, Z, T, M, E, V, L)। पहला पद: GI।"
+  },
+  "sourceNote": "Garbled option lJ corrected to IJ. Original defect note: Option C printed as 'lJ' on source page (garbled first character, likely IJ); kept as printed, verify against official paper."
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Series",
+  "chapter": "Letter Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KE, OA, TV, ?, CI, GA, LR, PH",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KE, OA, TV, ?, CI, GA, LR, PH"
+  },
+  "options": {
+   "en": [
+    "UP",
+    "WQ",
+    "XS",
+    "XP"
+   ],
+   "hi": [
+    "UP",
+    "WQ",
+    "XS",
+    "XP"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track both letters separately.",
+   "keyConcept": "First +4/+5; second -4,-5,-6...",
+   "en": "First letters rise alternately by 4 and 5: K, O, T, X, C, G, L, P. Second letters fall by 4, 5, 6, 7, 8, 9, 10: E, A, V, P, I, A, R, H. Missing term is XP.",
+   "hi": "पहले अक्षर बारी-बारी से 4 और 5 बढ़ते हैं: K, O, T, X, C, G, L, P। दूसरे अक्षर 4, 5, 6, 7, 8, 9, 10 घटते हैं: E, A, V, P, I, A, R, H। लुप्त पद XP है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Cluster Sets",
+  "chapter": "Letter & Letter-Cluster Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the following question, set of letter clusters are given. The letter clusters of each set are related to the letter clusters of the same set by some Logic/Rule/Relation. From the given alternatives, select a group of letter clusters which follows the same Logic/Rule/Relation. (WL, YN, BR) (TH, VJ, YN)",
+   "hi": "निम्नलिखित प्रश्न में, अक्षर समूहों के सेट दिए गए हैं। प्रत्येक सेट के अक्षर समूह उसी सेट के अक्षर समूहों से किसी तर्क/नियम/संबंध द्वारा संबंधित हैं। दिए गए विकल्पों में से अक्षर समूहों के उस समूह का चयन करें जो समान तर्क/नियम/संबंध का पालन करता है। (WL, YN, BR) (TH, VJ, YN)"
+  },
+  "options": {
+   "en": [
+    "(NO, PQ, SU)",
+    "(SV, UW, WZ)",
+    "(GO, IU, KY)",
+    "(GR, FS, KX)"
+   ],
+   "hi": [
+    "(NO, PQ, SU)",
+    "(SV, UW, WZ)",
+    "(GO, IU, KY)",
+    "(GR, FS, KX)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter across the three clusters.",
+   "keyConcept": "First +2/+3, second +2/+4",
+   "en": "In each set the first letter rises by 2 then 3 and the second by 2 then 4 (WL→YN→BR, TH→VJ→YN). NO→PQ→SU follows exactly this.",
+   "hi": "प्रत्येक सेट में पहला अक्षर 2 फिर 3 और दूसरा अक्षर 2 फिर 4 बढ़ता है (WL→YN→BR, TH→VJ→YN)। NO→PQ→SU ठीक यही नियम मानता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter Cluster Sets",
+  "chapter": "Letter & Letter-Cluster Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the following question, set of letter clusters are given. The letter clusters of each set are related to the letter clusters of the same set by some Logic/Rule/Relation. From the given alternatives, select a group of letter clusters which follows the same Logic/Rule/Relation. (OG, ME, JB) (GM, EK, BH)",
+   "hi": "निम्नलिखित प्रश्न में, अक्षर समूहों के सेट दिए गए हैं। प्रत्येक सेट के अक्षर समूह किसी तर्क/नियम/संबंध द्वारा उसी सेट के अक्षर समूहों से संबंधित हैं। दिए गए विकल्पों में से, अक्षर समूहों के उस समूह का चयन करें जो उसी तर्क/नियम/संबंध का पालन करता है। (OG, ME, JB) (GM, EK, BH)"
+  },
+  "options": {
+   "en": [
+    "(ZU, WR, VO)",
+    "(OW, NT, KQ)",
+    "(CP, AN, XK)",
+    "(WE, RB, SY)"
+   ],
+   "hi": [
+    "(ZU, WR, VO)",
+    "(OW, NT, KQ)",
+    "(CP, AN, XK)",
+    "(WE, RB, SY)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter across the three clusters.",
+   "keyConcept": "Both letters -2 then -3",
+   "en": "In each set both letters fall by 2 then by 3 (OG→ME→JB, GM→EK→BH). CP→AN→XK follows exactly this.",
+   "hi": "प्रत्येक सेट में दोनों अक्षर पहले 2 फिर 3 घटते हैं (OG→ME→JB, GM→EK→BH)। CP→AN→XK ठीक यही नियम मानता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series",
+  "chapter": "Number Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. -771, -685, -599, -513, -427, -341, ?, -169",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। -771, -685, -599, -513, -427, -341, ?, -169"
+  },
+  "options": {
+   "en": [
+    "-256",
+    "-253",
+    "-257",
+    "-255"
+   ],
+   "hi": [
+    "-256",
+    "-253",
+    "-257",
+    "-255"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check constant difference.",
+   "keyConcept": "Each term +86",
+   "en": "Each term rises by 86, so the missing term is -341+86=-255.",
+   "hi": "प्रत्येक पद 86 बढ़ता है, अतः लुप्त पद -341+86=-255 है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking",
+  "chapter": "Order, Ranking & Dictionary",
+  "difficulty": "easy",
+  "question": {
+   "en": "Wickets taken by 5 bowlers A, B, C, D and E is compared. Wickets taken by no two bowlers are same. Wickets taken by C are less than E and B both but more than A. Wickets taken by D are least. If the wickets taken by B are 12, then what will be the possible number of wickets taken by A?",
+   "hi": "5 गेंदबाजों A, B, C, D और E द्वारा लिए गए विकेटों की तुलना की जाती है। किन्हीं भी दो गेंदबाजों द्वारा लिए गए विकेट समान नहीं हैं। C द्वारा लिए गए विकेट E और B दोनों से कम हैं लेकिन A से अधिक हैं। D द्वारा लिए गए विकेट सबसे कम हैं। यदि B द्वारा लिए गए विकेट 12 हैं, तो A द्वारा लिए गए विकेटों की संभावित संख्या क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "14",
+    "20",
+    "8"
+   ],
+   "hi": [
+    "16",
+    "14",
+    "20",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Build the order E,B > C > A > D.",
+   "keyConcept": "Ranking order",
+   "en": "E and B are above C, C is above A and D is least, so A < C < B = 12. Only 8 is possible.",
+   "hi": "E और B, C से ऊपर हैं, C, A से ऊपर है और D सबसे कम है, अतः A < C < B = 12। केवल 8 संभव है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking",
+  "chapter": "Order, Ranking & Dictionary",
+  "difficulty": "medium",
+  "question": {
+   "en": "Weight of 6 boys P, Q, R, S, T and V is compared. Weight of no two boys is same. Number of boys having weight more than P are same as number of boys having weight less than T. Weight of R is more than only V and T. Weight P is less than only S. Weight of how many boys is more than T?",
+   "hi": "6 लड़कों P, Q, R, S, T और V के भार की तुलना की जाती है। किन्हीं भी दो लड़कों का भार समान नहीं है। P से अधिक भार वाले लड़कों की संख्या, T से कम भार वाले लड़कों की संख्या के समान है। R का भार केवल V और T से अधिक है। P का भार केवल S से कम है। कितने लड़कों का भार T से अधिक है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Fix positions from the clues.",
+   "keyConcept": "Ranking order",
+   "en": "S is heaviest and P second; R is heavier than only V and T, and only one boy (V) is lighter than T. Order is S > P > Q > R > T > V, so 4 boys are heavier than T.",
+   "hi": "S सबसे भारी और P दूसरा है; R केवल V और T से भारी है और T से हल्का केवल एक लड़का (V) है। क्रम S > P > Q > R > T > V है, अतः T से भारी 4 लड़के हैं।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Analogy",
+  "chapter": "Alphanumeric Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the option that is related to the fourth letter-number cluster in the same way as the first letter-number cluster is related to the second letter-number cluster and fifth letter-number cluster is related to sixth letter-number cluster. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 - Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) KK780 : OO420 :: ? : TZ130 :: AG510 : EK150",
+   "hi": "उस विकल्प का चयन करें जो चौथे अक्षर-संख्या समूह से उसी प्रकार संबंधित है जैसे पहला अक्षर-संख्या समूह दूसरे अक्षर-संख्या समूह से संबंधित है और पांचवां अक्षर-संख्या समूह छठे अक्षर-संख्या समूह से संबंधित है। (नोट: संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में विभाजित किए बिना। जैसे 13 - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है) KK780 : OO420 :: ? : TZ130 :: AG510 : EK150"
+  },
+  "options": {
+   "en": [
+    "PX420",
+    "PV490",
+    "OX480",
+    "XD490"
+   ],
+   "hi": [
+    "PX420",
+    "PV490",
+    "OX480",
+    "XD490"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compare letter shifts and number change.",
+   "keyConcept": "Both letters +4, number -360",
+   "en": "KK780→OO420 and AG510→EK150: both letters rise by 4 and the number falls by 360. Working back from TZ130 gives PV490.",
+   "hi": "KK780→OO420 और AG510→EK150: दोनों अक्षर 4 बढ़ते हैं और संख्या 360 घटती है। TZ130 से पीछे जाने पर PV490 मिलता है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Analogy",
+  "chapter": "Alphanumeric Analogy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the option that is related to the third letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and sixth letter-number cluster is related to fifth letter-number cluster. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 - Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) TU100 : PO150 :: VW120 : ? :: JK140 : FE210",
+   "hi": "उस विकल्प का चयन करें जो तीसरे अक्षर-संख्या समूह से उसी प्रकार संबंधित है जैसे दूसरा अक्षर-संख्या समूह पहले अक्षर-संख्या समूह से संबंधित है और छठा अक्षर-संख्या समूह पांचवें अक्षर-संख्या समूह से संबंधित है। (नोट: संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में विभाजित किए बिना। जैसे 13 - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है) TU100 : PO150 :: VW120 : ? :: JK140 : FE210"
+  },
+  "options": {
+   "en": [
+    "QQ180",
+    "RQ180",
+    "QR160",
+    "RR160"
+   ],
+   "hi": [
+    "QQ180",
+    "RQ180",
+    "QR160",
+    "RR160"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compare letter shifts and number change.",
+   "keyConcept": "Letters -4/-6, number x1.5",
+   "en": "TU100→PO150 and JK140→FE210: first letter -4, second letter -6, number multiplied by 1.5. VW120 therefore gives RQ180.",
+   "hi": "TU100→PO150 और JK140→FE210: पहला अक्षर -4, दूसरा अक्षर -6, संख्या 1.5 गुना। अतः VW120 से RQ180 मिलता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Analogy",
+  "chapter": "Number Analogy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the option that is related to the sixth number in the same way as the first number is related to the second number and third number is related to fourth number. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 - Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) 9243 : 9198 :: 7921 : 7876 :: ? : 7869",
+   "hi": "उस विकल्प का चयन करें जो छठी संख्या से उसी प्रकार संबंधित है जैसे पहली संख्या दूसरी संख्या से संबंधित है और तीसरी संख्या चौथी संख्या से संबंधित है। (नोट: संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में विभाजित किए बिना। जैसे 13 - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है) 9243 : 9198 :: 7921 : 7876 :: ? : 7869"
+  },
+  "options": {
+   "en": [
+    "7914",
+    "7919",
+    "7918",
+    "7908"
+   ],
+   "hi": [
+    "7914",
+    "7919",
+    "7918",
+    "7908"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Find the constant difference.",
+   "keyConcept": "Second = first - 45",
+   "en": "9243-45=9198 and 7921-45=7876, so the missing number is 7869+45=7914.",
+   "hi": "9243-45=9198 और 7921-45=7876, अतः लुप्त संख्या 7869+45=7914 है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Analogy",
+  "chapter": "Number Analogy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the option that is related to the third number in the same way as the second number is related to the first number and sixth number is related to fifth number. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 - Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) 469 : 149 :: 551 : ? :: 892 : 572",
+   "hi": "उस विकल्प का चयन करें जो तीसरी संख्या से उसी प्रकार संबंधित है जैसे दूसरी संख्या पहली संख्या से संबंधित है और छठी संख्या पांचवीं संख्या से संबंधित है। (नोट: संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में विभाजित किए बिना। जैसे 13 - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है) 469 : 149 :: 551 : ? :: 892 : 572"
+  },
+  "options": {
+   "en": [
+    "237",
+    "242",
+    "231",
+    "233"
+   ],
+   "hi": [
+    "237",
+    "242",
+    "231",
+    "233"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Find the constant difference.",
+   "keyConcept": "Second = first - 320",
+   "en": "469-320=149 and 892-320=572, so the missing number is 551-320=231.",
+   "hi": "469-320=149 और 892-320=572, अतः लुप्त संख्या 551-320=231 है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PO76, NQ152, ?, JU608, HW1216",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PO76, NQ152, ?, JU608, HW1216"
+  },
+  "options": {
+   "en": [
+    "LS304",
+    "MR305",
+    "KS303",
+    "LT302"
+   ],
+   "hi": [
+    "LS304",
+    "MR305",
+    "KS303",
+    "LT302"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "First -2, second +2, number x2",
+   "en": "First letters fall by 2 (P,N,L,J,H), second letters rise by 2 (O,Q,S,U,W) and the number doubles each step. Missing term is LS304.",
+   "hi": "पहले अक्षर 2 घटते हैं (P,N,L,J,H), दूसरे अक्षर 2 बढ़ते हैं (O,Q,S,U,W) और संख्या प्रत्येक चरण में दोगुनी होती है। लुप्त पद LS304 है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. URK670, ?, YVO984, AXQ1141, CZS1298",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। URK670, ?, YVO984, AXQ1141, CZS1298"
+  },
+  "options": {
+   "en": [
+    "TWM827",
+    "MWT826",
+    "TMW828",
+    "WTM827"
+   ],
+   "hi": [
+    "TWM827",
+    "MWT826",
+    "TMW828",
+    "WTM827"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter and the number.",
+   "keyConcept": "Letters +2 each, number +157",
+   "en": "Each letter rises by 2 each step (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) and the number rises by 157. Missing term is WTM827.",
+   "hi": "प्रत्येक अक्षर प्रत्येक चरण में 2 बढ़ता है (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) और संख्या 157 बढ़ती है। लुप्त पद WTM827 है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Clock",
+  "chapter": "Clock & Calendar",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the angle (in degrees) between the hour and minute hands of a clock at 1:10 PM?",
+   "hi": "दोपहर 1:10 बजे घड़ी की घंटे और मिनट की सुइयों के बीच का कोण (डिग्री में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "25",
+    "40",
+    "45"
+   ],
+   "hi": [
+    "30",
+    "25",
+    "40",
+    "45"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use angle formula |30H-5.5M|.",
+   "keyConcept": "Clock angle formula",
+   "en": "Angle = |30x1 - 5.5x10| = |30-55| = 25 degrees.",
+   "hi": "कोण = |30x1 - 5.5x10| = |30-55| = 25 डिग्री।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Clock",
+  "chapter": "Clock & Calendar",
+  "difficulty": "medium",
+  "question": {
+   "en": "A watch is 6 minutes slow at 3 PM. It gains 12 seconds every hour. When will it show the correct time (in PM) again?",
+   "hi": "दोपहर 3 बजे एक घड़ी 6 मिनट धीमी है। यह हर घंटे 12 सेकंड तेज हो जाती है। यह फिर से सही समय (PM में) कब दिखाएगी?"
+  },
+  "options": {
+   "en": [
+    "7:00",
+    "8:00",
+    "9:00",
+    "10:00"
+   ],
+   "hi": [
+    "7:00",
+    "8:00",
+    "9:00",
+    "10:00"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time to gain 360 seconds at 12 sec/hour.",
+   "keyConcept": "Faulty watch",
+   "en": "It must gain 360 seconds at 12 seconds per hour, taking 30 hours. From 3 PM that is 9:00 PM the next day.",
+   "hi": "इसे 12 सेकंड प्रति घंटा की दर से 360 सेकंड तेज होना है, जिसमें 30 घंटे लगेंगे। दोपहर 3 बजे से यह अगले दिन रात 9:00 बजे होगा।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series",
+  "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the following figure series, select the figure which can be placed at the sign of question mark (?) from the given alternatives.",
+   "hi": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से वह आकृति चुनिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow the dot and the inner shape.",
+   "keyConcept": "Dot moves around, inner shape gains a side",
+   "en": "The black dot moves 2 step(s) clockwise around the circle in every figure, and the inner shape gains one side each time. Applying both changes once more gives the next figure. Hence option A is correct.",
+   "hi": "काला बिंदु प्रत्येक आकृति में वृत्त पर 2 चरण दक्षिणावर्त आगे बढ़ता है और आंतरिक आकार की हर बार एक भुजा बढ़ती है। दोनों बदलाव एक बार और लगाने से अगली आकृति मिलती है। अतः विकल्प A सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Figure-based stem image with four figure options A-D. Figure contents are image-only on the source page and not text-readable.",
+   "descriptionHi": "आकृति-आधारित प्रश्न की छवि, चार आकृति विकल्प A-D सहित। आकृतियों की सामग्री स्रोत पृष्ठ पर केवल छवि में है, पाठ से पढ़ी नहीं जा सकती।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceNote": "Replacement figure question created (original figure not publicly available); answer position preserved",
+  "image": "/images/ssc-gd-2026/sscgd-2026-19may-s1-q18.svg"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series",
+  "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the following figure series, select the figure which can be placed at the sign of question mark (?) from the given alternatives.",
+   "hi": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से वह आकृति चुनिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track the arrow direction.",
+   "keyConcept": "Arrow turns 90 degrees anticlockwise each step",
+   "en": "The arrow turns 90 degrees anticlockwise in every step. Turning it once more by the same amount gives the next figure. Hence option C is correct.",
+   "hi": "तीर प्रत्येक चरण में 90 डिग्री वामावर्त घूमता है। उसे एक बार और उतना ही घुमाने से अगली आकृति मिलती है। अतः विकल्प C सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Figure-based stem image with four figure options A-D. Figure contents are image-only on the source page and not text-readable.",
+   "descriptionHi": "आकृति-आधारित प्रश्न की छवि, चार आकृति विकल्प A-D सहित। आकृतियों की सामग्री स्रोत पृष्ठ पर केवल छवि में है, पाठ से पढ़ी नहीं जा सकती।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceNote": "Replacement figure question created (original figure not publicly available); answer position preserved",
+  "image": "/images/ssc-gd-2026/sscgd-2026-19may-s1-q19.svg"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Figure Series",
+  "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the following figure series, select the figure which can be placed at the sign of question mark (?) from the given alternatives.",
+   "hi": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से वह आकृति चुनिए जिसे प्रश्न चिह्न (?) के स्थान पर रखा जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Figure A",
+    "Figure B",
+    "Figure C",
+    "Figure D"
+   ],
+   "hi": [
+    "आकृति A",
+    "आकृति B",
+    "आकृति C",
+    "आकृति D"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Look inside the outer frame.",
+   "keyConcept": "Inner shape gains a side each step, shading alternates",
+   "en": "The outer frame stays the same. The inner shape gains one side in every step and its shading alternates. The next inner shape therefore has one more side than in the fourth figure, with the shading of the first figure. Hence option D is correct.",
+   "hi": "बाहरी फ्रेम वही रहता है। आंतरिक आकार की प्रत्येक चरण में एक भुजा बढ़ती है और उसकी छायांकन बदलती रहती है। अतः अगला आंतरिक आकार चौथी आकृति से एक भुजा अधिक होगा और छायांकन पहली आकृति जैसी होगी। अतः विकल्प D सही है।"
+  },
+  "visual": {
+   "type": "figure",
+   "descriptionEn": "Figure-based stem image with four figure options A-D. Figure contents are image-only on the source page and not text-readable.",
+   "descriptionHi": "आकृति-आधारित प्रश्न की छवि, चार आकृति विकल्प A-D सहित। आकृतियों की सामग्री स्रोत पृष्ठ पर केवल छवि में है, पाठ से पढ़ी नहीं जा सकती।",
+   "svg": null,
+   "recreateNote": "Recreate the figure from the source paper image before publishing; option figures must be redrawn in A-D order."
+  },
+  "sourceNote": "Replacement figure question created (original figure not publicly available); answer position preserved",
+  "image": "/images/ssc-gd-2026/sscgd-2026-19may-s1-q20.svg"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Rajya Sabha",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "Who presides over the Rajya Sabha in the absence of the vice-president?",
+   "hi": "उपराष्ट्रपति की अनुपस्थिति में राज्य सभा की अध्यक्षता कौन करता है?"
+  },
+  "options": {
+   "en": [
+    "Speaker of Lok Sabha",
+    "President",
+    "Deputy Chairman of Rajya Sabha",
+    "Prime Minister"
+   ],
+   "hi": [
+    "लोकसभा अध्यक्ष",
+    "राष्ट्रपति",
+    "राज्य सभा का उपसभापति",
+    "प्रधान मंत्री"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Chairman is VP; who acts in absence?",
+   "keyConcept": "Article 91",
+   "en": "In the Vice-President's absence, the Deputy Chairman of the Rajya Sabha presides over the House.",
+   "hi": "उपराष्ट्रपति की अनुपस्थिति में राज्य सभा का उपसभापति सदन की अध्यक्षता करता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Folk Dance",
+  "chapter": "Art, Culture & Literature",
+  "difficulty": "easy",
+  "question": {
+   "en": "What are Boliyan in the context of Giddha dance?",
+   "hi": "गिद्दा नृत्य के संदर्भ में बोलियाँ क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "Types of costumes worn by dancers",
+    "Traditional songs sung during the dance",
+    "Specific dance steps",
+    "Instruments played during the performance"
+   ],
+   "hi": [
+    "नर्तकियों द्वारा पहनी जाने वाली वेशभूषा के प्रकार",
+    "नृत्य के दौरान गाए जाने वाले पारंपरिक गीत",
+    "विशिष्ट नृत्य चरण",
+    "प्रदर्शन के दौरान बजाए जाने वाले वाद्य यंत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Boliyan are sung verses.",
+   "keyConcept": "Giddha",
+   "en": "Boliyan are the traditional folk songs or couplets sung during the Giddha dance.",
+   "hi": "बोलियाँ गिद्दा नृत्य के दौरान गाए जाने वाले पारंपरिक लोक गीत या दोहे हैं।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Lakes of India",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which Indian lake is of volcanic origin?",
+   "hi": "कौन सी भारतीय झील ज्वालामुखी मूल की है?"
+  },
+  "options": {
+   "en": [
+    "Sambhar Lake",
+    "Loktak Lake",
+    "Lonar Lake",
+    "Chilika Lake"
+   ],
+   "hi": [
+    "सांभर झील",
+    "लोकटक झील",
+    "लोणार झील",
+    "चिल्का झील"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Crater lake in Maharashtra.",
+   "keyConcept": "Lonar Lake",
+   "en": "Lonar Lake in Maharashtra is the crater lake described here as of volcanic origin.",
+   "hi": "महाराष्ट्र की लोणार झील वह क्रेटर झील है जिसे यहाँ ज्वालामुखी मूल की बताया गया है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Presidents of India",
+  "chapter": "Polity & Constitution",
+  "difficulty": "medium",
+  "question": {
+   "en": "Who was the only person to be elected president of India as an independent candidate?",
+   "hi": "स्वतंत्र उम्मीदवार के रूप में भारत के राष्ट्रपति चुने जाने वाले एकमात्र व्यक्ति कौन थे?"
+  },
+  "options": {
+   "en": [
+    "Zail Singh",
+    "Neelam Sanjiva Reddy",
+    "V. V. Giri",
+    "Fakhruddin Ali Ahmed"
+   ],
+   "hi": [
+    "ज्ञानी जैल सिंह",
+    "नीलम संजीव रेड्डी",
+    "वी. वी. गिरि",
+    "फखरुद्दीन अली अहमद"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "1969 presidential election.",
+   "keyConcept": "V. V. Giri",
+   "en": "V. V. Giri was elected President in 1969 as an independent candidate.",
+   "hi": "वी. वी. गिरि 1969 में स्वतंत्र उम्मीदवार के रूप में राष्ट्रपति चुने गए थे।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Mughal Architecture",
+  "chapter": "History",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which Mughal-era monument is often called the \"Baby Taj\" and marks a stylistic shift toward white marble architecture?",
+   "hi": "मुगलकालीन किस स्मारक को अक्सर \"बेबी ताज\" कहा जाता है और यह सफेद संगमरमर वास्तुकला की ओर एक शैलीगत बदलाव को दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Itimad-ud-Daulah's Tomb",
+    "Bibi ka Maqbara",
+    "Moti Masjid",
+    "Humayun's Tomb"
+   ],
+   "hi": [
+    "एतमाद-उद-दौला का मकबरा",
+    "बीबी का मकबरा",
+    "मोती मस्जिद",
+    "हुमायूँ का मकबरा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "White marble tomb in Agra.",
+   "keyConcept": "Baby Taj",
+   "en": "Itimad-ud-Daulah's Tomb in Agra is called the Baby Taj and marked the shift to white marble.",
+   "hi": "आगरा स्थित एतमाद-उद-दौला का मकबरा बेबी ताज कहलाता है और सफेद संगमरमर की ओर बदलाव को दर्शाता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Kabaddi",
+  "chapter": "Sports",
+  "difficulty": "medium",
+  "question": {
+   "en": "What is the standard court size for women in Kabaddi?",
+   "hi": "कबड्डी में महिलाओं के लिए मानक कोर्ट का आकार क्या है?"
+  },
+  "options": {
+   "en": [
+    "10m x 8m",
+    "12m x 8m",
+    "11m x 8m",
+    "13m x 11m"
+   ],
+   "hi": [
+    "10m x 8m",
+    "12m x 8m",
+    "11m x 8m",
+    "13m x 11m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall court dimensions.",
+   "keyConcept": "Kabaddi court",
+   "en": "The standard women's kabaddi court is 12m x 8m.",
+   "hi": "महिलाओं के लिए मानक कबड्डी कोर्ट 12मी x 8मी होता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "NITI Aayog",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following is a core function of NITI Aayog?",
+   "hi": "निम्नलिखित में से कौन-सा नीति आयोग का एक मुख्य कार्य है?"
+  },
+  "options": {
+   "en": [
+    "Allocation of plan funds to states",
+    "Policy think tank and cooperative federalism",
+    "Controlling monetary policy",
+    "Conducting elections"
+   ],
+   "hi": [
+    "राज्यों को योजना निधि का आवंटन",
+    "नीति थिंक टैंक और सहकारी संघवाद",
+    "मौद्रिक नीति को नियंत्रित करना",
+    "चुनाव कराना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Think tank role.",
+   "keyConcept": "NITI Aayog",
+   "en": "NITI Aayog acts as a policy think tank and promotes cooperative federalism.",
+   "hi": "नीति आयोग नीति थिंक टैंक के रूप में कार्य करता है और सहकारी संघवाद को बढ़ावा देता है।"
+  },
+  "sourceNote": "Policy thinks tank corrected to policy think tank. Original defect note: English option B printed 'Policy thinks tank' and garbled Hindi character in 'निम्नलिखित' on source page; Hindi restored, English kept as printed."
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Chola Agriculture",
+  "chapter": "History",
+  "difficulty": "easy",
+  "question": {
+   "en": "What main role did the Kaveri River's channels play in Chola period agriculture?",
+   "hi": "चोल काल की कृषि में कावेरी नदी की नहरों की क्या मुख्य भूमिका थी?"
+  },
+  "options": {
+   "en": [
+    "They provided fertile soil and moisture for crops.",
+    "They provided protection from invasions.",
+    "They transported goods for trade.",
+    "They were used for fishing and boat transportation."
+   ],
+   "hi": [
+    "उन्होंने फसलों के लिए उपजाऊ मिट्टी और नमी प्रदान की।",
+    "उन्होंने आक्रमणों से सुरक्षा प्रदान की।",
+    "उन्होंने व्यापार के लिए माल का परिवहन किया।",
+    "उनका उपयोग मछली पकड़ने और नाव परिवहन के लिए किया जाता था।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Delta channels and silt.",
+   "keyConcept": "Kaveri delta",
+   "en": "The Kaveri channels deposited fertile silt and provided moisture for crops in the Chola period.",
+   "hi": "कावेरी की नहरों ने चोल काल में फसलों के लिए उपजाऊ मिट्टी और नमी प्रदान की।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which IAS officer known for frequent transfers retired in April 2025?",
+   "hi": "बार-बार तबादलों के लिए जाने जाने वाले कौन से IAS अधिकारी अप्रैल 2025 में सेवानिवृत्त हुए?"
+  },
+  "options": {
+   "en": [
+    "Sujata Saunik",
+    "Ashok Khemka",
+    "Rajeev Topno",
+    "Durga Shakti Nagpal"
+   ],
+   "hi": [
+    "सुजाता सौनिक",
+    "अशोक खेमका",
+    "राजीव टोपनो",
+    "दुर्गा शक्ति नागपाल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Officer transferred many times.",
+   "keyConcept": "Ashok Khemka",
+   "en": "Ashok Khemka, known for frequent transfers, retired in April 2025.",
+   "hi": "बार-बार तबादलों के लिए जाने जाने वाले अशोक खेमका अप्रैल 2025 में सेवानिवृत्त हुए।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Chief Information Commissioner",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "medium",
+  "question": {
+   "en": "As of May 2025, who is the Chief Information Commissioner (CIC) of India?",
+   "hi": "मई 2025 तक, भारत के मुख्य सूचना आयुक्त (CIC) कौन हैं?"
+  },
+  "options": {
+   "en": [
+    "Yashvardhan Kumar Sinha",
+    "Heeralal Samariya",
+    "Sudhir Bhargava",
+    "Suresh Chandra"
+   ],
+   "hi": [
+    "यशवर्धन कुमार सिन्हा",
+    "हीरालाल सामरिया",
+    "सुधीर भार्गव",
+    "सुरेश चंद्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CIC since November 2023.",
+   "keyConcept": "Heeralal Samariya",
+   "en": "As of May 2025, Heeralal Samariya was the Chief Information Commissioner of India.",
+   "hi": "मई 2025 तक हीरालाल सामरिया भारत के मुख्य सूचना आयुक्त थे।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "BNSS",
+  "chapter": "Polity & Constitution",
+  "difficulty": "hard",
+  "question": {
+   "en": "Under Section 290 of Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, within how many days from date of framing of charge must an application for plea bargaining be filed?",
+   "hi": "भारतीय नागरिक सुरक्षा संहिता (BNSS), 2023 की धारा 290 के अंतर्गत, आरोप तय होने की तारीख से कितने दिनों के भीतर प्ली बार्गेनिंग के लिए आवेदन दायर किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "70",
+    "30",
+    "80",
+    "100"
+   ],
+   "hi": [
+    "70",
+    "30",
+    "80",
+    "100"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Section 290 time limit.",
+   "keyConcept": "Plea bargaining",
+   "en": "Under BNSS Section 290, a plea bargaining application must be filed within 30 days from framing of charge.",
+   "hi": "BNSS धारा 290 के अंतर्गत प्ली बार्गेनिंग आवेदन आरोप तय होने के 30 दिनों के भीतर दायर किया जाना चाहिए।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Constitution Parts",
+  "chapter": "Polity & Constitution",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which chapter of the Part V of the Indian constitution is related with the Executive?",
+   "hi": "भारतीय संविधान के भाग V का कौन सा अध्याय कार्यपालिका से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "hi": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Part V Chapter I is Union Executive.",
+   "keyConcept": "Part V, Chapter I",
+   "en": "Chapter I of Part V of the Constitution deals with the Union Executive.",
+   "hi": "संविधान के भाग V का अध्याय I संघ कार्यपालिका से संबंधित है।"
+  },
+  "sourceNote": "Garbled option || corrected to Roman numeral II. Original defect note: Option B printed as '||' (garbled Roman numeral II) and garbled Hindi character in 'कार्यपालिका' on source page; Hindi restored, option kept as printed. Hindi options omitted; options identical in both languages."
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Scavengers",
+  "chapter": "Geography & Environment",
+  "difficulty": "easy",
+  "question": {
+   "en": "____ are often referred to as nature's sanitation workers.",
+   "hi": "____ को अक्सर प्रकृति के स्वच्छता कार्यकर्ता के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "Vultures",
+    "Elephants",
+    "Lion",
+    "Tiger"
+   ],
+   "hi": [
+    "गिद्ध",
+    "हाथी",
+    "शेर",
+    "बाघ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Birds feeding on carcasses.",
+   "keyConcept": "Vultures",
+   "en": "Vultures feed on carcasses and are called nature's sanitation workers.",
+   "hi": "गिद्ध मृत जानवरों को खाते हैं और प्रकृति के स्वच्छता कार्यकर्ता कहलाते हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "ISRO",
+  "chapter": "Science & Technology",
+  "difficulty": "easy",
+  "question": {
+   "en": "In which of the following year the Indian National Committee for Space Research grew into ISRO?",
+   "hi": "भारतीय राष्ट्रीय अंतरिक्ष अनुसंधान समिति (INCOSPAR) का विस्तार ISRO में निम्नलिखित में से किस वर्ष हुआ?"
+  },
+  "options": {
+   "en": [
+    "1962",
+    "1969",
+    "1972",
+    "1974"
+   ],
+   "hi": [
+    "1962",
+    "1969",
+    "1972",
+    "1974"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "INCOSPAR superseded by ISRO.",
+   "keyConcept": "ISRO formation",
+   "en": "INCOSPAR was superseded by ISRO in 1969.",
+   "hi": "1969 में INCOSPAR का स्थान ISRO ने लिया।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Turmeric Variety",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "hard",
+  "question": {
+   "en": "What is the name of the new light-coloured 'turmeric' variety developed by the Indian Institute of Spices Research (IISR), Kozhikode, for the masala industry?",
+   "hi": "भारतीय मसाला अनुसंधान संस्थान (IISR), कोझिकोड द्वारा मसाला उद्योग के लिए विकसित हल्दी की नई हल्के रंग की किस्म का नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "IISR Jyoti",
+    "IISR Varna",
+    "IISR Surya",
+    "IISR Shakti"
+   ],
+   "hi": [
+    "IISR ज्योति",
+    "IISR वर्ण",
+    "IISR सूर्य",
+    "IISR शक्ति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall variety name.",
+   "keyConcept": "IISR Surya",
+   "en": "The new light-coloured turmeric variety from IISR Kozhikode is IISR Surya.",
+   "hi": "IISR कोझिकोड की नई हल्के रंग की हल्दी किस्म IISR सूर्य है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Cricket Records",
+  "chapter": "Sports",
+  "difficulty": "easy",
+  "question": {
+   "en": "Where did Sachin Tendulkar scored his 100th international century?",
+   "hi": "सचिन तेंदुलकर ने अपना 100वाँ अंतर्राष्ट्रीय शतक कहाँ बनाया था?"
+  },
+  "options": {
+   "en": [
+    "Dhaka",
+    "Mumbai",
+    "Chennai",
+    "Perth"
+   ],
+   "hi": [
+    "ढाका",
+    "मुंबई",
+    "चेन्नई",
+    "पर्थ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Asia Cup 2012 venue.",
+   "keyConcept": "100th international century",
+   "en": "Sachin Tendulkar scored his 100th international century in Dhaka in March 2012.",
+   "hi": "सचिन तेंदुलकर ने मार्च 2012 में ढाका में अपना 100वाँ अंतर्राष्ट्रीय शतक बनाया था।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "World Bank Conference",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "medium",
+  "question": {
+   "en": "The World Bank Land Conference-2025 was held in ____.",
+   "hi": "विश्व बैंक भूमि सम्मेलन-2025 ____ में आयोजित किया गया था।"
+  },
+  "options": {
+   "en": [
+    "New York",
+    "Brasilia",
+    "Washington D.C",
+    "Shanghai"
+   ],
+   "hi": [
+    "न्यूयॉर्क",
+    "ब्रासीलिया",
+    "वाशिंगटन डी.सी.",
+    "शंघाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "World Bank headquarters city.",
+   "keyConcept": "Land Conference 2025",
+   "en": "The World Bank Land Conference-2025 was held in Washington D.C.",
+   "hi": "विश्व बैंक भूमि सम्मेलन-2025 वाशिंगटन डी.सी. में आयोजित किया गया था।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Folk Music",
+  "chapter": "Art, Culture & Literature",
+  "difficulty": "medium",
+  "question": {
+   "en": "'Chakri' traditional music is associated with _____.",
+   "hi": "'चकरी' पारंपरिक संगीत _____ से जुड़ा है।"
+  },
+  "options": {
+   "en": [
+    "Karnataka",
+    "Telangana",
+    "Madhya Pradesh",
+    "Jammu and Kashmir"
+   ],
+   "hi": [
+    "कर्नाटक",
+    "तेलंगाना",
+    "मध्य प्रदेश",
+    "जम्मू और कश्मीर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Kashmiri folk music.",
+   "keyConcept": "Chakri",
+   "en": "Chakri is a traditional folk music form of Jammu and Kashmir.",
+   "hi": "चकरी जम्मू और कश्मीर का पारंपरिक लोक संगीत है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Network Readiness Index",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "medium",
+  "question": {
+   "en": "Network Readiness Index 2024 evaluated the network readiness of 133 economies based on how many key pillars?",
+   "hi": "नेटवर्क रेडिनेंस इंडेक्स 2024 ने कितने प्रमुख स्तंभों के आधार पर 133 अर्थव्यवस्थाओं की नेटवर्क रेडिनेंस का मूल्यांकन किया?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "6",
+    "8",
+    "10"
+   ],
+   "hi": [
+    "4",
+    "6",
+    "8",
+    "10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Pillars: technology, people, governance, impact.",
+   "keyConcept": "NRI 2024",
+   "en": "The Network Readiness Index 2024 is based on 4 key pillars.",
+   "hi": "नेटवर्क रेडिनेंस इंडेक्स 2024 चार प्रमुख स्तंभों पर आधारित है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Child Rights Report",
+  "chapter": "Current Affairs & Government Schemes",
+  "difficulty": "hard",
+  "question": {
+   "en": "The titled 'Status Report on Child Rights in India: An Overview of the Past Decade', was commissioned as a desk review study by ________.",
+   "hi": "'भारत में बाल अधिकारों पर स्थिति रिपोर्ट: पिछले दशक का एक सिंहावलोकन' शीर्षक से रिपोर्ट ________ द्वारा एक डेस्क रिव्यू अध्ययन के रूप में शुरू की गई थी।"
+  },
+  "options": {
+   "en": [
+    "Child Rights and You",
+    "Oxfam India",
+    "Pratham",
+    "SaveLIFE Foundation"
+   ],
+   "hi": [
+    "चाइल्ड राइट्स एंड यू",
+    "ऑक्सफैम इंडिया",
+    "प्रथम",
+    "सेवलाइफ फाउंडेशन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "CRY commissioned the study.",
+   "keyConcept": "Status Report on Child Rights",
+   "en": "The report was commissioned by Child Rights and You (CRY).",
+   "hi": "यह रिपोर्ट चाइल्ड राइट्स एंड यू (CRY) द्वारा शुरू की गई थी।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Simplification",
+  "chapter": "Simplification & BODMAS",
+  "difficulty": "easy",
+  "question": {
+   "en": "69 + 74 - (31 + 27) × 2 + 88 - 44 = ?",
+   "hi": "69 + 74 - (31 + 27) × 2 + 88 - 44 = ?"
+  },
+  "options": {
+   "en": [
+    "98",
+    "100",
+    "102",
+    "71"
+   ],
+   "hi": [
+    "98",
+    "100",
+    "102",
+    "71"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bracket first, then multiply.",
+   "keyConcept": "BODMAS",
+   "en": "(31+27)x2=116, so 69+74-116+88-44=71.",
+   "hi": "(31+27)x2=116, अतः 69+74-116+88-44=71।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Simplification",
+  "chapter": "Simplification & BODMAS",
+  "difficulty": "easy",
+  "question": {
+   "en": "83 - 29 + 33 × 1 + 47 ÷ 1 - 36 + (18 of 1) = ?",
+   "hi": "83 - 29 + 33 × 1 + 47 ÷ 1 - 36 + (18 का 1) = ?"
+  },
+  "options": {
+   "en": [
+    "116",
+    "118",
+    "120",
+    "122"
+   ],
+   "hi": [
+    "116",
+    "118",
+    "120",
+    "122"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Of, division and multiplication first.",
+   "keyConcept": "BODMAS",
+   "en": "83-29+33+47-36+18=116.",
+   "hi": "83-29+33+47-36+18=116।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Time and Work",
+  "chapter": "Time & Work",
+  "difficulty": "medium",
+  "question": {
+   "en": "12 men can complete a wall construction in 15 days. After 6 days, 4 men leave. Find how many more days the remaining men will take to finish the remaining work.",
+   "hi": "12 पुरुष एक दीवार का निर्माण 15 दिनों में पूरा कर सकते हैं। 6 दिनों के बाद, 4 पुरुष काम छोड़ देते हैं। ज्ञात कीजिए कि शेष पुरुषों को शेष कार्य पूरा करने में कितने और दिन लगेंगे।"
+  },
+  "options": {
+   "en": [
+    "10.5 days",
+    "13.5 days",
+    "18.5 days",
+    "15.5 days"
+   ],
+   "hi": [
+    "10.5 दिन",
+    "13.5 दिन",
+    "18.5 दिन",
+    "15.5 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Remaining man-days divided by 8 men.",
+   "keyConcept": "Man-days",
+   "en": "Remaining work = 12x9 = 108 man-days. With 8 men left, time = 108/8 = 13.5 days.",
+   "hi": "शेष कार्य = 12x9 = 108 मानव-दिन। शेष 8 पुरुषों के साथ समय = 108/8 = 13.5 दिन।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Square Area Ratio",
+  "chapter": "Ratio, Proportion, Average & Mixture",
+  "difficulty": "easy",
+  "question": {
+   "en": "The ratio of the areas of two squares is 9:16. Find the ratio of their sides.",
+   "hi": "दो वर्गों के क्षेत्रफलों का अनुपात 9:16 है। उनकी भुजाओं का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3:5",
+    "2:3",
+    "3:4",
+    "9:16"
+   ],
+   "hi": [
+    "3:5",
+    "2:3",
+    "3:4",
+    "9:16"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Side ratio is square root of area ratio.",
+   "keyConcept": "Area and side ratio",
+   "en": "Ratio of sides = √9 : √16 = 3:4.",
+   "hi": "भुजाओं का अनुपात = √9 : √16 = 3:4।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Mixture",
+  "chapter": "Ratio, Proportion, Average & Mixture",
+  "difficulty": "medium",
+  "question": {
+   "en": "In a mixture of alcohol and water, the ratio of alcohol to water is 5 : 2. If 15 litres of water is added, the ratio becomes 5 : 4. Find the original quantity of the mixture.",
+   "hi": "ऐल्कोहॉल और जल के एक मिश्रण में, ऐल्कोहॉल और जल का अनुपात 5 : 2 है। यदि 15 लीटर जल मिलाया जाता है, तो अनुपात 5 : 4 हो जाता है। मिश्रण की मूल मात्रा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22.5 litres",
+    "32.5 litres",
+    "42.5 litres",
+    "52.5 litres"
+   ],
+   "hi": [
+    "22.5 लीटर",
+    "32.5 लीटर",
+    "42.5 लीटर",
+    "52.5 लीटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Alcohol quantity stays constant.",
+   "keyConcept": "Mixture ratio",
+   "en": "Water rises from 2 to 4 units, i.e. 2 units = 15 litres, so 1 unit = 7.5 litres. Original mixture = 7 units = 52.5 litres.",
+   "hi": "जल 2 से 4 इकाई होता है, अर्थात 2 इकाई = 15 लीटर, अतः 1 इकाई = 7.5 लीटर। मूल मिश्रण = 7 इकाई = 52.5 लीटर।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Fractions",
+  "chapter": "Fractions, Decimals, Surds & Roots",
+  "difficulty": "medium",
+  "question": {
+   "en": "9 1/2 + 99 1/6 + 999 1/12 + 9999 1/20 = ?",
+   "hi": "9 1/2 + 99 1/6 + 999 1/12 + 9999 1/20 = ?"
+  },
+  "options": {
+   "en": [
+    "11106 4/5",
+    "11106 5/7",
+    "11106 3/5",
+    "11106 7/9"
+   ],
+   "hi": [
+    "11106 4/5",
+    "11106 5/7",
+    "11106 3/5",
+    "11106 7/9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Add whole parts and fractions separately.",
+   "keyConcept": "Mixed fractions",
+   "en": "Whole parts sum to 11106. Fractions: 1/2+1/6+1/12+1/20 = 48/60 = 4/5. Total is 11106 4/5.",
+   "hi": "पूर्ण भागों का योग 11106 है। भिन्न: 1/2+1/6+1/12+1/20 = 48/60 = 4/5। कुल 11106 4/5 है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Fractions",
+  "chapter": "Fractions, Decimals, Surds & Roots",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is smaller than (13/18)?",
+   "hi": "निम्नलिखित में से कौन (13/18) से छोटा है?"
+  },
+  "options": {
+   "en": [
+    "7/9",
+    "5/6",
+    "11/15",
+    "17/24"
+   ],
+   "hi": [
+    "7/9",
+    "5/6",
+    "11/15",
+    "17/24"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compare by cross-multiplication.",
+   "keyConcept": "Comparing fractions",
+   "en": "13/18 ≈ 0.722. Only 17/24 ≈ 0.708 is smaller; 7/9, 5/6 and 11/15 are all larger.",
+   "hi": "13/18 ≈ 0.722 है। केवल 17/24 ≈ 0.708 छोटा है; 7/9, 5/6 और 11/15 सभी बड़े हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Algebraic Identity",
+  "chapter": "Algebra & Identities",
+  "difficulty": "easy",
+  "question": {
+   "en": "(195 × 195 + 105 × 105 + 2 × 195 × 105) = ?",
+   "hi": "(195 × 195 + 105 × 105 + 2 × 195 × 105) = ?"
+  },
+  "options": {
+   "en": [
+    "10000",
+    "90000",
+    "85000",
+    "97000"
+   ],
+   "hi": [
+    "10000",
+    "90000",
+    "85000",
+    "97000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use (a+b)² = a²+b²+2ab.",
+   "keyConcept": "Square of sum",
+   "en": "The expression is (195+105)² = 300² = 90000.",
+   "hi": "व्यंजक (195+105)² = 300² = 90000 है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Square Perimeter",
+  "chapter": "Geometry & Mensuration",
+  "difficulty": "easy",
+  "question": {
+   "en": "The perimeter of a square is 24 cm. What is the side (in cm) of the square?",
+   "hi": "एक वर्ग का परिमाप 24 सेमी है। वर्ग की भुजा (सेमी में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "9",
+    "8"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "9",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Side = perimeter/4.",
+   "keyConcept": "Perimeter of square",
+   "en": "Side = 24/4 = 6 cm.",
+   "hi": "भुजा = 24/4 = 6 सेमी।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Square Diagonal",
+  "chapter": "Geometry & Mensuration",
+  "difficulty": "easy",
+  "question": {
+   "en": "The perimeter of a square is 40 cm. What is the diagonal (in cm) of the square?",
+   "hi": "एक वर्ग का परिमाप 40 सेमी है। वर्ग का विकर्ण (सेमी में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "10√2",
+    "4√2",
+    "5√2",
+    "20√2"
+   ],
+   "hi": [
+    "10√2",
+    "4√2",
+    "5√2",
+    "20√2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Side first, then diagonal = side√2.",
+   "keyConcept": "Diagonal of square",
+   "en": "Side = 40/4 = 10 cm, so diagonal = 10√2 cm.",
+   "hi": "भुजा = 40/4 = 10 सेमी, अतः विकर्ण = 10√2 सेमी।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Divisibility",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "easy",
+  "question": {
+   "en": "47P6 is divisible by 8. What is the value of P?",
+   "hi": "47P6, 8 से विभाज्य है। P का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Last three digits divisible by 8.",
+   "keyConcept": "Divisibility by 8",
+   "en": "Last three digits 7P6 must be divisible by 8; among the options P=3 gives 736, which is divisible by 8.",
+   "hi": "अंतिम तीन अंक 7P6, 8 से विभाज्य होने चाहिए; विकल्पों में P=3 से 736 मिलता है, जो 8 से विभाज्य है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Average",
+  "chapter": "Ratio, Proportion, Average & Mixture",
+  "difficulty": "easy",
+  "question": {
+   "en": "Average of 35 results is 'N'. 5 is subtracted from each result. What will be the new average of these 35 results?",
+   "hi": "35 परिणामों का औसत 'N' है। प्रत्येक परिणाम में से 5 घटाया जाता है। इन 35 परिणामों का नया औसत क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "N - 2.5",
+    "N-5",
+    "N - 4",
+    "N-2"
+   ],
+   "hi": [
+    "N - 2.5",
+    "N-5",
+    "N - 4",
+    "N-2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Same constant subtracted from each value.",
+   "keyConcept": "Average shift",
+   "en": "Subtracting 5 from every result reduces the average by 5, giving N-5.",
+   "hi": "प्रत्येक परिणाम में से 5 घटाने पर औसत भी 5 घट जाता है, अर्थात N-5।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Average",
+  "chapter": "Ratio, Proportion, Average & Mixture",
+  "difficulty": "medium",
+  "question": {
+   "en": "Average of 8 consecutive odd natural numbers is 40. The just previous and the just next odd natural number to these 8 odd natural numbers are also included. What will be the new average?",
+   "hi": "8 लगातार विषम प्राकृत संख्याओं का औसत 40 है। इन 8 विषम प्राकृत संख्याओं के ठीक पहले और ठीक बाद वाली विषम प्राकृत संख्या को भी शामिल किया जाता है। नया औसत क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "42",
+    "38",
+    "39",
+    "40"
+   ],
+   "hi": [
+    "42",
+    "38",
+    "39",
+    "40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Symmetric addition keeps centre unchanged.",
+   "keyConcept": "Average of AP",
+   "en": "The numbers are 33 to 47; adding 31 and 49 keeps the centre at 40, so the new average is 40.",
+   "hi": "संख्याएँ 33 से 47 तक हैं; 31 और 49 जोड़ने पर केंद्र 40 ही रहता है, अतः नया औसत 40 है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "HCF",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "easy",
+  "question": {
+   "en": "Two numbers are in the ratio of 2 : 5. If the Highest Common Factor of the numbers is 11, then the sum of the numbers will be _____.",
+   "hi": "दो संख्याएँ 2 : 5 के अनुपात में हैं। यदि संख्याओं का महत्तम समापवर्तक (HCF) 11 है, तो संख्याओं का योग _____ होगा।"
+  },
+  "options": {
+   "en": [
+    "66",
+    "77",
+    "88",
+    "99"
+   ],
+   "hi": [
+    "66",
+    "77",
+    "88",
+    "99"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Numbers are 2x11 and 5x11.",
+   "keyConcept": "Ratio and HCF",
+   "en": "Numbers are 22 and 55, whose sum is 77.",
+   "hi": "संख्याएँ 22 और 55 हैं, जिनका योग 77 है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "LCM",
+  "chapter": "Number System (HCF, LCM & Divisibility)",
+  "difficulty": "medium",
+  "question": {
+   "en": "Six bells commence ringing together and ring at intervals of 3, 6, 9, 12, 15 and 18 seconds respectively. In 24 minutes, how many times do they ring together? (including the first ringing together at commencement)",
+   "hi": "छह घंटियाँ एक साथ बजना शुरू होती हैं और क्रमशः 3, 6, 9, 12, 15 और 18 सेकंड के अंतराल पर बजती हैं। 24 मिनट में, वे कितनी बार एक साथ बजेंगी? (शुरुआत में एक साथ बजने को शामिल करते हुए)"
+  },
+  "options": {
+   "en": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "hi": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "LCM of intervals, plus the first ringing.",
+   "keyConcept": "LCM",
+   "en": "LCM(3,6,9,12,15,18)=180 seconds=3 minutes. In 24 minutes they ring together 24/3+1=9 times including the start.",
+   "hi": "LCM(3,6,9,12,15,18)=180 सेकंड=3 मिनट। 24 मिनट में वे शुरुआत सहित 24/3+1=9 बार एक साथ बजेंगी।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Loss Percentage",
+  "chapter": "Profit & Loss",
+  "difficulty": "easy",
+  "question": {
+   "en": "5 times of selling price of an article is equal to 4 times of cost price of the article. What is the loss percentage?",
+   "hi": "एक वस्तु के विक्रय मूल्य का 5 गुना वस्तु के क्रय मूल्य के 4 गुने के बराबर है। हानि प्रतिशत क्या है?"
+  },
+  "options": {
+   "en": [
+    "20 percent",
+    "22 percent",
+    "24 percent",
+    "25 percent"
+   ],
+   "hi": [
+    "20 प्रतिशत",
+    "22 प्रतिशत",
+    "24 प्रतिशत",
+    "25 प्रतिशत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "SP:CP = 4:5.",
+   "keyConcept": "Loss percent",
+   "en": "5xSP=4xCP gives SP:CP=4:5. Loss is 1 out of 5, i.e. 20 percent.",
+   "hi": "5xSP=4xCP से SP:CP=4:5 मिलता है। हानि 5 में से 1, अर्थात 20 प्रतिशत है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Percentage",
+  "chapter": "Percentage & Discount",
+  "difficulty": "easy",
+  "question": {
+   "en": "If 50 percent of P is added to 40 percent of Q, then the resultant comes as 80 percent of Q. P is what percentage of Q?",
+   "hi": "यदि P के 50 प्रतिशत को Q के 40 प्रतिशत में जोड़ा जाता है, तो परिणाम Q का 80 प्रतिशत आता है। P, Q का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "100 percent",
+    "75 percent",
+    "80 percent",
+    "60 percent"
+   ],
+   "hi": [
+    "100 प्रतिशत",
+    "75 प्रतिशत",
+    "80 प्रतिशत",
+    "60 प्रतिशत"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Equate the percentages.",
+   "keyConcept": "Percentage equation",
+   "en": "0.5P+0.4Q=0.8Q gives 0.5P=0.4Q, so P/Q=0.8, i.e. P is 80 percent of Q.",
+   "hi": "0.5P+0.4Q=0.8Q से 0.5P=0.4Q मिलता है, अतः P/Q=0.8, अर्थात P, Q का 80 प्रतिशत है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Profit and Loss",
+  "chapter": "Profit & Loss",
+  "difficulty": "medium",
+  "question": {
+   "en": "Cost price of 15 articles is Rs. 182. Selling price of 20 articles is Rs. 182. What is the ratio of the value of profit/loss of 1 article to the cost price of 1 article? (Cost price of all the articles is same. Selling price of all the articles is same.)",
+   "hi": "15 वस्तुओं का क्रय मूल्य 182 रुपये है। 20 वस्तुओं का विक्रय मूल्य 182 रुपये है। 1 वस्तु के लाभ/हानि के मूल्य और 1 वस्तु के क्रय मूल्य का अनुपात क्या है? (सभी वस्तुओं का क्रय मूल्य समान है। सभी वस्तुओं का विक्रय मूल्य समान है।)"
+  },
+  "options": {
+   "en": [
+    "1 : 4",
+    "4:1",
+    "3:2",
+    "2 : 3"
+   ],
+   "hi": [
+    "1 : 4",
+    "4:1",
+    "3:2",
+    "2 : 3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "CP:SP per article = 20:15.",
+   "keyConcept": "Loss ratio",
+   "en": "Per article CP:SP = 20:15 = 4:3, so loss is 1 unit and loss:CP = 1:4.",
+   "hi": "प्रति वस्तु CP:SP = 20:15 = 4:3 है, अतः हानि 1 इकाई और हानि:CP = 1:4 है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Time and Work",
+  "chapter": "Time & Work",
+  "difficulty": "medium",
+  "question": {
+   "en": "3 men can complete a work in 12 days. 4 women can complete the same work in 8 days. 6 boys can complete the same work in 18 days. 12 boys, 6 men and 8 women together can complete the same work in how many days?",
+   "hi": "3 पुरुष एक कार्य को 12 दिनों में पूरा कर सकते हैं। 4 महिलाएँ उसी कार्य को 8 दिनों में पूरा कर सकती हैं। 6 लड़के उसी कार्य को 18 दिनों में पूरा कर सकते हैं। 12 लड़के, 6 पुरुष और 8 महिलाएँ मिलकर उसी कार्य को कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "1.5",
+    "31/19",
+    "36/19",
+    "2"
+   ],
+   "hi": [
+    "1.5",
+    "31/19",
+    "36/19",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Add one-day work of each group.",
+   "keyConcept": "Combined efficiency",
+   "en": "One-day work: 6 men = 6/36=1/6, 8 women = 8/32=1/4, 12 boys = 12/108=1/9. Total = 19/36, so time = 36/19 days.",
+   "hi": "एक दिन का कार्य: 6 पुरुष = 6/36=1/6, 8 महिलाएँ = 8/32=1/4, 12 लड़के = 12/108=1/9। कुल = 19/36, अतः समय = 36/19 दिन।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "part": "C",
+  "partDVariant": null,
+  "section": "Elementary Mathematics",
+  "subject": "Elementary Mathematics",
+  "topic": "Speed and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "easy",
+  "question": {
+   "en": "A car covers two distances of 36 km and 42 km in total 6 hours. Car covered both the distances at the same speed. What is the speed (in km/hr) of the car?",
+   "hi": "एक कार कुल 6 घंटे में 36 किमी और 42 किमी की दो दूरियां तय करती है। कार ने दोनों दूरियां समान गति से तय कीं। कार की गति (किमी/घंटा में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "13",
+    "12",
+    "14"
+   ],
+   "hi": [
+    "10",
+    "13",
+    "12",
+    "14"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Total distance over total time.",
+   "keyConcept": "Speed",
+   "en": "Speed = (36+42)/6 = 78/6 = 13 km/hr.",
+   "hi": "गति = (36+42)/6 = 78/6 = 13 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Idioms",
+  "chapter": "Idioms & Phrases",
+  "difficulty": "medium",
+  "question": {
+   "en": "From the alternatives given below, choose the correct meaning of the idiom 'talk a blue streak'.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "To speak with great rapidity, volume, and/or intensity",
+    "To use profane language with great rapidity and intensity",
+    "Enjoying a series of concurrent fortunate outcomes or occurrences",
+    "To have a series of concurrent fortunate outcomes or occurrences"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall idiom meaning.",
+   "keyConcept": "Idiom",
+   "en": "'Talk a blue streak' means to speak very rapidly and continuously.",
+   "hi": "'Talk a blue streak' का अर्थ बहुत तेज़ी से और लगातार बोलना है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Synonyms",
+  "chapter": "Synonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the most appropriate synonym of the word \"dreadful\".",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Wonderful",
+    "Pleasant",
+    "Terrible",
+    "Happy"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Dreadful means very bad.",
+   "keyConcept": "Synonym",
+   "en": "'Dreadful' means extremely bad or unpleasant, so its synonym is 'terrible'.",
+   "hi": "'Dreadful' का अर्थ भयानक होता है, अतः इसका पर्यायवाची 'terrible' है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Spelling",
+  "chapter": "Spelling",
+  "difficulty": "medium",
+  "question": {
+   "en": "Choose the misspelt word from the given options.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "succession",
+    "Superfluous",
+    "Sycophantic",
+    "subteranean"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check each spelling.",
+   "keyConcept": "Misspelt word",
+   "en": "'Subteranean' is misspelt; the correct spelling is 'subterranean' with double r.",
+   "hi": "'Subteranean' गलत वर्तनी है; सही वर्तनी दोहरे r के साथ 'subterranean' है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Antonyms",
+  "chapter": "Antonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the most appropriate antonym of the word \"deposit\".",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Drop",
+    "store",
+    "Withdraw",
+    "Save"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Opposite of putting money in.",
+   "keyConcept": "Antonym",
+   "en": "'Deposit' means to put money in; its opposite is 'withdraw'.",
+   "hi": "'Deposit' का अर्थ जमा करना है; इसका विलोम 'withdraw' (निकालना) है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Antonyms",
+  "chapter": "Antonyms",
+  "difficulty": "easy",
+  "question": {
+   "en": "Choose the word that is the antonym of Disturbance.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Tranquility",
+    "Disorder",
+    "chaos",
+    "Interruption"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Disturbance means unrest.",
+   "keyConcept": "Antonym",
+   "en": "'Disturbance' means unrest, so its antonym is 'tranquility' (peace).",
+   "hi": "'Disturbance' का अर्थ अशांति है, अतः इसका विलोम 'tranquility' (शांति) है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "One Word Substitution",
+  "chapter": "One Word Substitution",
+  "difficulty": "medium",
+  "question": {
+   "en": "Choose the most suitable one-word substitution for the following. A sudden, intuitive perception or insight into reality.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Umbrage",
+    "ignominy",
+    "Antipathy",
+    "Epiphany"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sudden insight.",
+   "keyConcept": "One word",
+   "en": "A sudden intuitive insight into reality is an 'epiphany'.",
+   "hi": "वास्तविकता की अचानक अंतर्दृष्टि को 'epiphany' कहते हैं।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Prepositions",
+  "chapter": "Prepositions",
+  "difficulty": "easy",
+  "question": {
+   "en": "Select the correct alternative to fill in the blank with the correct preposition/prepositional phrase in the following sentence. ______ fire, you must call the fire brigade at once.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "By dint of",
+    "According to",
+    "In case of",
+    "On the occasion of"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Emergency instruction phrase.",
+   "keyConcept": "Prepositional phrase",
+   "en": "'In case of fire' is the standard phrase for an emergency instruction.",
+   "hi": "आपातकालीन निर्देश के लिए मानक वाक्यांश 'In case of fire' है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Passive Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice? The chef is preparing a gourmet meal for the gala tonight.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "A gourmet meal was being prepared by the chef for the gala tonight.",
+    "A gourmet meal is being prepared by the chef for the gala tonight.",
+    "A gourmet meal has been prepared by the chef for the gala tonight.",
+    "A gourmet meal is prepared by the chef for the gala tonight."
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Present continuous passive: is being + V3.",
+   "keyConcept": "Voice change",
+   "en": "Present continuous active becomes 'is being prepared' in passive.",
+   "hi": "Present continuous active का passive 'is being prepared' बनता है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Passive Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice? Are the publishers organising a book signing event for the new author?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Was a book signing event being organised by the publishers for the new author?",
+    "Is a book signing event being organised by the new author for the publishers?",
+    "Is a book signing event being organised by the publishers for the new author?",
+    "Is a book signing event been organised for the new author by the publishers?"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Keep tense and agent.",
+   "keyConcept": "Voice change",
+   "en": "The event becomes subject, tense stays present continuous, and publishers remain the agent.",
+   "hi": "Event subject बनता है, tense present continuous रहता है और publishers agent रहते हैं।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Active Voice",
+  "chapter": "Active & Passive Voice",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following options is the most suitable conversion of the following sentence into active voice? Let this mistake not be repeated.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Don't repeat this mistake.",
+    "No one will repeat this mistake.",
+    "You won't repeat this mistake.",
+    "This mistake let not be repeated"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Negative imperative active form.",
+   "keyConcept": "Voice change",
+   "en": "The active imperative form is 'Don't repeat this mistake.'",
+   "hi": "Active imperative रूप 'Don't repeat this mistake.' है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Prepositions",
+  "chapter": "Prepositions",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence. They are anxious _______ a very happy and enjoyable weekend.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "about",
+    "to",
+    "for",
+    "at"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Anxious for = eager for.",
+   "keyConcept": "Preposition",
+   "en": "'Anxious for' means eagerly desiring, which fits a happy weekend.",
+   "hi": "'Anxious for' का अर्थ उत्सुक होना है, जो सुखद सप्ताहांत के लिए उपयुक्त है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Sentence Improvement",
+  "chapter": "Sentence Improvement & Error Spotting",
+  "difficulty": "easy",
+  "question": {
+   "en": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. In case Options A, B and C are not found suitable, choose Option D: \"No Improvement Required.\" The witness was unable to provide a statement consistent to the facts presented earlier in the court.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "consistent with the facts presented earlier",
+    "consistent on the facts presented earlier",
+    "consistent of the facts present earlier",
+    "No improvement required"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Consistent takes 'with'.",
+   "keyConcept": "Collocation",
+   "en": "'Consistent with' is the correct collocation for agreement with facts.",
+   "hi": "तथ्यों से मेल के लिए सही प्रयोग 'consistent with' है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Para Jumble",
+  "chapter": "Para Jumbles & Sentence Arrangement",
+  "difficulty": "hard",
+  "question": {
+   "en": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the first and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are jumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and coherence of the paragraph intact. Choose the correct alternative that best describes the sequence. S1. Until tea-time that day she had been unable to discover in what direction, if any, his cleverness lay. A. He had subsided into mere Mr. Appin, and the Cornelius seemed a piece of transparent baptismal bluff. B. He was neither a wit nor a croquet champion, a hypnotic force nor a begetter of amateur theatricals. C. And now he was claiming to have launched on the world a discovery beside which the invention of gunpowder, of the printing-press, and of steam locomotion were inconsiderable trifles. D. Neither did his exterior suggest the sort of man in whom women are willing to pardon a generous measure of mental deficiency. S2. Science had made bewildering strides in many directions during recent decades, but this thing seemed to belong to the domain of miracle rather than to scientific achievement.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "BDAC",
+    "DBAC",
+    "ABDC",
+    "BADC"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ordinary description, then discovery claim.",
+   "keyConcept": "Sentence order",
+   "en": "B and D describe his lack of cleverness, A names him as ordinary Mr. Appin, then C introduces the discovery claim leading into S2. Order is BDAC.",
+   "hi": "B और D उसकी सामान्यता बताते हैं, A उसे साधारण Mr. Appin कहता है, फिर C खोज का दावा लाता है जो S2 से जुड़ता है। क्रम BDAC है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Para Jumble",
+  "chapter": "Para Jumbles & Sentence Arrangement",
+  "difficulty": "hard",
+  "question": {
+   "en": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the first and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are jumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and coherence of the paragraph intact. Choose the correct alternative that best describes the sequence. S1. Bateman Hunter slept badly. A. But in a few hours now he would be in Chicago, and doubts assailed him. B. For a fortnight on the boat that brought him from Tahiti to San Francisco he had been thinking of the story he had to tell, and for three days on the train he had repeated to himself the words in which he meant to tell it. C. He was uncertain that he had done all that was possible, it was on his honour to do much more than the possible, and the thought was disturbing that, in a matter which so nearly touched his own interest, he had allowed his interest to prevail over his quixotry. D. His conscience, always very sensitive, was not at ease. S2. Self-sacrifice appealed so keenly to his imagination that the inability to exercise it gave him a sense of disillusion.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "CABD",
+    "ADBC",
+    "BADC",
+    "BCAD"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Journey background, doubts, conscience.",
+   "keyConcept": "Sentence order",
+   "en": "B gives the journey background, A brings approaching Chicago and doubts, D names his uneasy conscience and C details the moral struggle before S2. Order is BADC.",
+   "hi": "B यात्रा की पृष्ठभूमि देता है, A शिकागो और संदेह लाता है, D उसकी बेचैन अंतरात्मा बताता है और C नैतिक द्वंद्व का विवरण देता है। क्रम BADC है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Sentence Improvement",
+  "chapter": "Sentence Improvement & Error Spotting",
+  "difficulty": "medium",
+  "question": {
+   "en": "A part of the following sentence is underlined. Choose the option that can replace the underlined part to improve the sentence. If you feel Options A, B, or C do not improve the sentence, then choose Option D: \"No improvement required.\" The students were fully tired after the long hike up the steep hill with hardly any energy left to set up camp.",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "exhausted after the long hike up the steep hill",
+    "too much exhausted after the steep uphill hike",
+    "very much tired after the long hike up the steep hill",
+    "No improvement required"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Exhausted fits hardly any energy left.",
+   "keyConcept": "Word choice",
+   "en": "'Exhausted' precisely conveys complete tiredness with hardly any energy left.",
+   "hi": "'Exhausted' लगभग कोई ऊर्जा न बचने के साथ पूर्ण थकान को सटीक रूप से व्यक्त करता है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Reading Comprehension",
+  "chapter": "Reading Comprehension",
+  "difficulty": "easy",
+  "question": {
+   "en": "Passage: In the larger context of sustainable development, disaster risk reduction is defined as the \"systematic creation and deployment of policies, strategies, and practices to limit vulnerabilities, hazards, and the unfolding of catastrophic consequences throughout a society.\" By implementing basic preventive measures, disaster risk reduction techniques can save thousands of lives. Lack of coordinated disaster reduction measures and the absence of a 'culture of prevention' are the key causes of increased catastrophe-related casualties. Assessing the probability and severity of hazards as well as the community's vulnerabilities to them are examples of disaster reduction measures. Building institutional capacity and community preparation is the next phase. Crucial to all these efforts, however, is the development of a 'safety culture' in societies. Inputs such as education, training, and capacity building have a crucial effect. It must be acknowledged that this kind of readiness is a constant process rather than a \"one-time effort.\" In order to reduce disasters, knowledge is crucial. Traditional wisdom accessible to the community must be used alongside knowledge gained through research and past experience. According to the passage, what is the definition of disaster risk reduction?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "A planned way to lower risks and dangers",
+    "A short-term action taken after disasters happen",
+    "A plan that only rebuilds things that were damaged",
+    "A way to get rid of all natural disasters forever"
+   ],
+   "hi": null
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Systematic policies to limit vulnerabilities.",
+   "keyConcept": "Passage detail",
+   "en": "The passage defines it as systematic policies and practices to limit vulnerabilities and hazards, i.e. a planned way to lower risks.",
+   "hi": "गद्यांश इसे कमजोरियों और खतरों को सीमित करने की व्यवस्थित नीतियों के रूप में परिभाषित करता है, अर्थात जोखिम घटाने का योजनाबद्ध तरीका।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Reading Comprehension",
+  "chapter": "Reading Comprehension",
+  "difficulty": "easy",
+  "question": {
+   "en": "Passage: In the larger context of sustainable development, disaster risk reduction is defined as the \"systematic creation and deployment of policies, strategies, and practices to limit vulnerabilities, hazards, and the unfolding of catastrophic consequences throughout a society.\" By implementing basic preventive measures, disaster risk reduction techniques can save thousands of lives. Lack of coordinated disaster reduction measures and the absence of a 'culture of prevention' are the key causes of increased catastrophe-related casualties. Assessing the probability and severity of hazards as well as the community's vulnerabilities to them are examples of disaster reduction measures. Building institutional capacity and community preparation is the next phase. Crucial to all these efforts, however, is the development of a 'safety culture' in societies. Inputs such as education, training, and capacity building have a crucial effect. It must be acknowledged that this kind of readiness is a constant process rather than a \"one-time effort.\" In order to reduce disasters, knowledge is crucial. Traditional wisdom accessible to the community must be used alongside knowledge gained through research and past experience. Which factor is identified as a major reason for high disaster-related casualties?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Excessive investment in preventive measures",
+    "Lack of coordinated efforts and a culture of prevention",
+    "Overdependence on traditional knowledge alone",
+    "Complete reliance on international aid programs"
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Key causes stated in passage.",
+   "keyConcept": "Passage detail",
+   "en": "The passage blames lack of coordinated measures and absence of a culture of prevention.",
+   "hi": "गद्यांश समन्वित उपायों की कमी और रोकथाम की संस्कृति के अभाव को कारण बताता है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Reading Comprehension",
+  "chapter": "Reading Comprehension",
+  "difficulty": "easy",
+  "question": {
+   "en": "Passage: In the larger context of sustainable development, disaster risk reduction is defined as the \"systematic creation and deployment of policies, strategies, and practices to limit vulnerabilities, hazards, and the unfolding of catastrophic consequences throughout a society.\" By implementing basic preventive measures, disaster risk reduction techniques can save thousands of lives. Lack of coordinated disaster reduction measures and the absence of a 'culture of prevention' are the key causes of increased catastrophe-related casualties. Assessing the probability and severity of hazards as well as the community's vulnerabilities to them are examples of disaster reduction measures. Building institutional capacity and community preparation is the next phase. Crucial to all these efforts, however, is the development of a 'safety culture' in societies. Inputs such as education, training, and capacity building have a crucial effect. It must be acknowledged that this kind of readiness is a constant process rather than a \"one-time effort.\" In order to reduce disasters, knowledge is crucial. Traditional wisdom accessible to the community must be used alongside knowledge gained through research and past experience. What is considered the next step after assessing hazards and vulnerabilities?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Reducing education and training programs for communities",
+    "Limiting disaster planning to government agencies only",
+    "Building institutional capacity and community preparedness",
+    "Avoiding the use of traditional knowledge in planning"
+   ],
+   "hi": null
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Next phase stated in passage.",
+   "keyConcept": "Passage detail",
+   "en": "After assessment, the next phase is building institutional capacity and community preparation.",
+   "hi": "मूल्यांकन के बाद अगला चरण संस्थागत क्षमता और सामुदायिक तैयारी बनाना है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Reading Comprehension",
+  "chapter": "Reading Comprehension",
+  "difficulty": "easy",
+  "question": {
+   "en": "Passage: In the larger context of sustainable development, disaster risk reduction is defined as the \"systematic creation and deployment of policies, strategies, and practices to limit vulnerabilities, hazards, and the unfolding of catastrophic consequences throughout a society.\" By implementing basic preventive measures, disaster risk reduction techniques can save thousands of lives. Lack of coordinated disaster reduction measures and the absence of a 'culture of prevention' are the key causes of increased catastrophe-related casualties. Assessing the probability and severity of hazards as well as the community's vulnerabilities to them are examples of disaster reduction measures. Building institutional capacity and community preparation is the next phase. Crucial to all these efforts, however, is the development of a 'safety culture' in societies. Inputs such as education, training, and capacity building have a crucial effect. It must be acknowledged that this kind of readiness is a constant process rather than a \"one-time effort.\" In order to reduce disasters, knowledge is crucial. Traditional wisdom accessible to the community must be used alongside knowledge gained through research and past experience. Why is developing a 'safety culture' considered essential?",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "It reduces the importance of community participation",
+    "It focuses only on technological solutions for disasters",
+    "It eliminates the need for any preventive measures",
+    "It ensures readiness through education and training"
+   ],
+   "hi": null
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Education, training, capacity building.",
+   "keyConcept": "Passage detail",
+   "en": "A safety culture works through education, training and capacity building to keep readiness constant.",
+   "hi": "सुरक्षा संस्कृति शिक्षा, प्रशिक्षण और क्षमता निर्माण के माध्यम से तैयारी को निरंतर बनाए रखती है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "part": "D",
+  "partDVariant": "en",
+  "section": "English Language",
+  "subject": "English Language",
+  "topic": "Reading Comprehension",
+  "chapter": "Reading Comprehension",
+  "difficulty": "easy",
+  "question": {
+   "en": "Passage: In the larger context of sustainable development, disaster risk reduction is defined as the \"systematic creation and deployment of policies, strategies, and practices to limit vulnerabilities, hazards, and the unfolding of catastrophic consequences throughout a society.\" By implementing basic preventive measures, disaster risk reduction techniques can save thousands of lives. Lack of coordinated disaster reduction measures and the absence of a 'culture of prevention' are the key causes of increased catastrophe-related casualties. Assessing the probability and severity of hazards as well as the community's vulnerabilities to them are examples of disaster reduction measures. Building institutional capacity and community preparation is the next phase. Crucial to all these efforts, however, is the development of a 'safety culture' in societies. Inputs such as education, training, and capacity building have a crucial effect. It must be acknowledged that this kind of readiness is a constant process rather than a \"one-time effort.\" In order to reduce disasters, knowledge is crucial. Traditional wisdom accessible to the community must be used alongside knowledge gained through research and past experience. The most appropriate use of knowledge, according to the passage, for disaster preparedness is :",
+   "hi": null
+  },
+  "options": {
+   "en": [
+    "Ignore past experiences and rely on modern theories only.",
+    "Integrate traditional community wisdom with research and experience",
+    "Rely completely on technology and global scientific data",
+    "The knowledge sharing should be among experts and government agencies."
+   ],
+   "hi": null
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Traditional wisdom alongside research.",
+   "keyConcept": "Passage detail",
+   "en": "The passage says traditional community wisdom must be used alongside research and past experience.",
+   "hi": "गद्यांश कहता है कि पारंपरिक सामुदायिक ज्ञान का उपयोग शोध और पिछले अनुभव के साथ करना चाहिए।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 61,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "नीचे दिए गए विकल्पों में से शुद्ध शब्द कौन-सा है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "निरण",
+    "निरनन",
+    "निरन्न",
+    "निरान्न"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "निः + अन्न = निरन्न।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "The correct spelling is 'निरन्न' (निः + अन्न), meaning without food.",
+   "hi": "शुद्ध शब्द 'निरन्न' (निः + अन्न) है, अर्थात बिना अन्न के।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 62,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से किसी एक सही वर्तनी का चयन कीजिए।"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "कन्नड़",
+    "कन्नड",
+    "कनदड",
+    "कान्नड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "भाषा का नाम कन्नड़ है।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "The correct spelling is 'कन्नड़'.",
+   "hi": "सही वर्तनी 'कन्नड़' है।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 63,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वर्तनी",
+  "chapter": "शुद्ध वर्तनी",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "निम्न में से किसी एक सही वर्तनी का चयन कीजिए।"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "अक़बर",
+    "अकबर",
+    "अ़कबर",
+    "अकब्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "मानक हिंदी वर्तनी अकबर।",
+   "keyConcept": "शुद्ध वर्तनी",
+   "en": "As per the standard Hindi spelling used in the exam, 'अकबर' is correct.",
+   "hi": "परीक्षा में प्रयुक्त मानक हिंदी वर्तनी के अनुसार 'अकबर' सही है।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 64,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "पारिभाषिक शब्द",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "medium",
+  "question": {
+   "en": null,
+   "hi": "निम्नलिखित में से कौन-सा एक उपयुक्त हिंदी पारिभाषिक शब्द 'Proclaimed offender' के लिए होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "फरार अभियुक्त",
+    "आदतन अपराधी",
+    "घोषित अपराधी",
+    "संदिग्ध आरोपी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Proclaimed = घोषित।",
+   "keyConcept": "विधिक शब्दावली",
+   "en": "'Proclaimed offender' is 'घोषित अपराधी' in Hindi legal terminology.",
+   "hi": "'Proclaimed offender' का हिंदी विधिक पारिभाषिक शब्द 'घोषित अपराधी' है।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 65,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "विलोम शब्द",
+  "chapter": "पर्यायवाची एवं विलोम शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "'अधिकारी' का विलोम शब्द क्या होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "अनधिकारी",
+    "अभिज्ञ",
+    "अगम",
+    "अजेय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "अधिकार रहित = अनधिकारी।",
+   "keyConcept": "विलोम",
+   "en": "The antonym of 'अधिकारी' is 'अनधिकारी'.",
+   "hi": "'अधिकारी' का विलोम 'अनधिकारी' है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 66,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "विलोम शब्द",
+  "chapter": "पर्यायवाची एवं विलोम शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "'आय' का विलोम शब्द क्या होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "व्यय",
+    "व्यस्त",
+    "आयात",
+    "अथ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "आय बनाम व्यय।",
+   "keyConcept": "विलोम",
+   "en": "The antonym of 'आय' (income) is 'व्यय' (expenditure).",
+   "hi": "'आय' का विलोम 'व्यय' है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 67,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "विलोम शब्द",
+  "chapter": "पर्यायवाची एवं विलोम शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "'आधार' का विलोम शब्द क्या होगा?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "अगम",
+    "अकाम",
+    "आगम",
+    "निराधार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "बिना आधार = निराधार।",
+   "keyConcept": "विलोम",
+   "en": "The antonym of 'आधार' is 'निराधार'.",
+   "hi": "'आधार' का विलोम 'निराधार' है।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 68,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वाक्यांश के लिए एक शब्द",
+  "chapter": "वाक्यांश के लिए एक शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "जब सुरक्षा कर्मी किसी घटना की त्वरित जानकारी देता है, तो उसे क्या कहते हैं?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "गोपनीयता",
+    "सूचना",
+    "आदेश",
+    "साक्षात्कार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "जानकारी देना = सूचना।",
+   "keyConcept": "एक शब्द",
+   "en": "Giving quick information about an incident is called 'सूचना'.",
+   "hi": "किसी घटना की त्वरित जानकारी देना 'सूचना' कहलाता है।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 69,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "सुरक्षा शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "सुरक्षा कर्मियों की उपस्थिति दर्ज करने का सबसे प्रचलित माध्यम क्या है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "बायोमेट्रिक मशीन",
+    "पहचान पत्र",
+    "मौखिक सूचना",
+    "रजिस्टर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "उपस्थिति के लिए बायोमेट्रिक मशीन।",
+   "keyConcept": "उपस्थिति माध्यम",
+   "en": "Attendance of security personnel is most commonly recorded through a biometric machine.",
+   "hi": "सुरक्षा कर्मियों की उपस्थिति सबसे प्रचलित रूप से बायोमेट्रिक मशीन से दर्ज होती है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 70,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वाक्यांश के लिए एक शब्द",
+  "chapter": "वाक्यांश के लिए एक शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "सुरक्षा कर्मी को काम से अस्थायी रूप से हटाने को क्या कहते हैं?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "प्रमोशन",
+    "सजा",
+    "निलंबन",
+    "बर्खास्तगी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "अस्थायी हटाना = निलंबन।",
+   "keyConcept": "एक शब्द",
+   "en": "Temporarily removing someone from work is called 'निलंबन' (suspension).",
+   "hi": "काम से अस्थायी रूप से हटाना 'निलंबन' कहलाता है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 71,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "सुरक्षा शब्दावली",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "\"सुरक्षा सत्यापन\" कब किया जाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "उत्सव से पहले",
+    "किसी व्यक्ति या वस्तु की वैधता की पुष्टि के लिए",
+    "परीक्षाओं के बाद",
+    "टीकाकरण से पहले"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "सत्यापन = वैधता की पुष्टि।",
+   "keyConcept": "सुरक्षा सत्यापन",
+   "en": "Security verification is done to confirm the validity of a person or object.",
+   "hi": "सुरक्षा सत्यापन किसी व्यक्ति या वस्तु की वैधता की पुष्टि के लिए किया जाता है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 72,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "पारिभाषिक शब्द",
+  "chapter": "पारिभाषिक एवं कार्यालयीन शब्दावली",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "नीचे दिए गए शब्द की सही पारिभाषिक शब्दावली क्या होगी: गतिविधि"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "movement",
+    "multipurpose",
+    "mutation",
+    "mourning"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "गतिविधि = movement/activity।",
+   "keyConcept": "पारिभाषिक शब्दावली",
+   "en": "'गतिविधि' means 'movement' (activity).",
+   "hi": "'गतिविधि' का अंग्रेजी पारिभाषिक शब्द 'movement' है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 73,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वाक्यांश के लिए एक शब्द",
+  "chapter": "वाक्यांश के लिए एक शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "पुलिस द्वारा किसी वस्तु को अपने कब्जे में लेना क्या कहलाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "संरक्षण",
+    "संग्रह",
+    "जप्ती",
+    "नियंत्रण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "कब्जे में लेना = जप्ती।",
+   "keyConcept": "एक शब्द",
+   "en": "Taking an item into police custody is called 'जप्ती' (seizure).",
+   "hi": "पुलिस द्वारा वस्तु को कब्जे में लेना 'जप्ती' कहलाता है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 74,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वाक्यांश के लिए एक शब्द",
+  "chapter": "वाक्यांश के लिए एक शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "पुलिस द्वारा किसी क्षेत्र को घेरकर सुरक्षा करना क्या कहलाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "घेराव",
+    "निगरानी",
+    "नियंत्रण",
+    "सुरक्षा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "घेरकर सुरक्षा = घेराव।",
+   "keyConcept": "एक शब्द",
+   "en": "Surrounding an area for security is called 'घेराव' among the options.",
+   "hi": "विकल्पों में क्षेत्र को घेरकर सुरक्षा करना 'घेराव' कहलाता है।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 75,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "वाक्यांश के लिए एक शब्द",
+  "chapter": "वाक्यांश के लिए एक शब्द",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "पुलिस द्वारा तैयार किया गया दैनिक कार्य विवरण क्या कहलाता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "दैनिक रिपोर्ट",
+    "कार्य फाइल",
+    "सेवा विवरण",
+    "ड्यूटी पत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "दैनिक विवरण = दैनिक रिपोर्ट।",
+   "keyConcept": "एक शब्द",
+   "en": "A daily work record prepared by police is called a 'दैनिक रिपोर्ट'.",
+   "hi": "पुलिस का दैनिक कार्य विवरण 'दैनिक रिपोर्ट' कहलाता है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 76,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "गद्यांश: तकनीकी प्रगति ने 'डीपफेक' जैसे नए खतरे पैदा किए हैं। डीपफेक में आर्टिफिशियल इंटेलिजेंस का उपयोग करके किसी व्यक्ति का नकली वीडियो या ऑडियो बनाया जाता है, जो बिल्कुल असली जैसा दिखता है। इसका उपयोग देश के बड़े नेताओं के फर्जी बयान जारी करने या दो समुदायों के बीच दंगे भड़काने के लिए किया जा सकता है। यह आंतरिक शांति के लिए एक बड़ा खतरा है। सरकार और सोशल मीडिया कंपनियां इसे पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं। नागरिकों को भी सलाह दी जाती है कि किसी भी वीडियो या सूचना को बिना जाँच के शेयर न करें। उपरोक्त गद्यांश के आधार पर प्रश्न का उत्तर दें: 'डीपफेक' क्या है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "एक नया कंप्यूटर गेम",
+    "AI का उपयोग करके बनाया गया नकली वीडियो या ऑडियो जो असली जैसा दिखे",
+    "एक असली समाचार चैनल",
+    "एक नई फिल्म"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "गद्यांश की परिभाषा।",
+   "keyConcept": "गद्यांश आधारित",
+   "en": "The passage defines deepfake as fake AI-made video or audio that looks real.",
+   "hi": "गद्यांश के अनुसार डीपफेक AI से बना नकली वीडियो या ऑडियो है जो असली जैसा दिखता है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 77,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "गद्यांश: तकनीकी प्रगति ने 'डीपफेक' जैसे नए खतरे पैदा किए हैं। डीपफेक में आर्टिफिशियल इंटेलिजेंस का उपयोग करके किसी व्यक्ति का नकली वीडियो या ऑडियो बनाया जाता है, जो बिल्कुल असली जैसा दिखता है। इसका उपयोग देश के बड़े नेताओं के फर्जी बयान जारी करने या दो समुदायों के बीच दंगे भड़काने के लिए किया जा सकता है। यह आंतरिक शांति के लिए एक बड़ा खतरा है। सरकार और सोशल मीडिया कंपनियां इसे पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं। नागरिकों को भी सलाह दी जाती है कि किसी भी वीडियो या सूचना को बिना जाँच के शेयर न करें। उपरोक्त गद्यांश के आधार पर प्रश्न का उत्तर दें: डीपफेक का दुरुपयोग कैसे किया जा सकता है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "केवल पेड़ लगाने के लिए",
+    "बिजली बचाने के लिए",
+    "दंगे भड़काने या फर्जी बयान जारी करने के लिए",
+    "जनसंख्या कम करने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "फर्जी बयान और दंगे।",
+   "keyConcept": "गद्यांश आधारित",
+   "en": "It can be misused for fake statements and to incite riots.",
+   "hi": "इसका दुरुपयोग फर्जी बयान जारी करने और दंगे भड़काने के लिए हो सकता है।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 78,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "गद्यांश: तकनीकी प्रगति ने 'डीपफेक' जैसे नए खतरे पैदा किए हैं। डीपफेक में आर्टिफिशियल इंटेलिजेंस का उपयोग करके किसी व्यक्ति का नकली वीडियो या ऑडियो बनाया जाता है, जो बिल्कुल असली जैसा दिखता है। इसका उपयोग देश के बड़े नेताओं के फर्जी बयान जारी करने या दो समुदायों के बीच दंगे भड़काने के लिए किया जा सकता है। यह आंतरिक शांति के लिए एक बड़ा खतरा है। सरकार और सोशल मीडिया कंपनियां इसे पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं। नागरिकों को भी सलाह दी जाती है कि किसी भी वीडियो या सूचना को बिना जाँच के शेयर न करें। उपरोक्त गद्यांश के आधार पर प्रश्न का उत्तर दें: डीपफेक तकनीक किस पर आधारित है?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "वाष्प शक्ति पर",
+    "आर्टिफिशियल इंटेलिजेंस (AI) पर",
+    "केवल हाथों से चित्रकारी पर",
+    "रेडियो तरंगों पर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "AI आधारित तकनीक।",
+   "keyConcept": "गद्यांश आधारित",
+   "en": "Deepfake technology is based on artificial intelligence (AI).",
+   "hi": "डीपफेक तकनीक आर्टिफिशियल इंटेलिजेंस (AI) पर आधारित है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 79,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "गद्यांश: तकनीकी प्रगति ने 'डीपफेक' जैसे नए खतरे पैदा किए हैं। डीपफेक में आर्टिफिशियल इंटेलिजेंस का उपयोग करके किसी व्यक्ति का नकली वीडियो या ऑडियो बनाया जाता है, जो बिल्कुल असली जैसा दिखता है। इसका उपयोग देश के बड़े नेताओं के फर्जी बयान जारी करने या दो समुदायों के बीच दंगे भड़काने के लिए किया जा सकता है। यह आंतरिक शांति के लिए एक बड़ा खतरा है। सरकार और सोशल मीडिया कंपनियां इसे पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं। नागरिकों को भी सलाह दी जाती है कि किसी भी वीडियो या सूचना को बिना जाँच के शेयर न करें। उपरोक्त गद्यांश के आधार पर प्रश्न का उत्तर दें: सरकार और कंपनियां डीपफेक से निपटने के लिए क्या कर रही हैं?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं",
+    "इंटरनेट बंद कर रही हैं",
+    "टीवी बंद कर रही हैं",
+    "सभी फोन जब्त कर रही हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "पहचान सॉफ्टवेयर।",
+   "keyConcept": "गद्यांश आधारित",
+   "en": "They are developing new software to detect deepfakes.",
+   "hi": "वे डीपफेक पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 80,
+  "part": "D",
+  "partDVariant": "hi",
+  "section": "Hindi Language",
+  "subject": "Hindi Language",
+  "topic": "गद्यांश",
+  "chapter": "अपठित गद्यांश",
+  "difficulty": "easy",
+  "question": {
+   "en": null,
+   "hi": "गद्यांश: तकनीकी प्रगति ने 'डीपफेक' जैसे नए खतरे पैदा किए हैं। डीपफेक में आर्टिफिशियल इंटेलिजेंस का उपयोग करके किसी व्यक्ति का नकली वीडियो या ऑडियो बनाया जाता है, जो बिल्कुल असली जैसा दिखता है। इसका उपयोग देश के बड़े नेताओं के फर्जी बयान जारी करने या दो समुदायों के बीच दंगे भड़काने के लिए किया जा सकता है। यह आंतरिक शांति के लिए एक बड़ा खतरा है। सरकार और सोशल मीडिया कंपनियां इसे पहचानने के लिए नए सॉफ्टवेयर विकसित कर रही हैं। नागरिकों को भी सलाह दी जाती है कि किसी भी वीडियो या सूचना को बिना जाँच के शेयर न करें। उपरोक्त गद्यांश के आधार पर प्रश्न का उत्तर दें: नागरिकों को भ्रामक वीडियो के प्रति क्या सावधानी बरतनी चाहिए?"
+  },
+  "options": {
+   "en": null,
+   "hi": [
+    "बिना जाँच (वेरिफिकेशन) के उसे शेयर नहीं करना चाहिए",
+    "उसे तुरंत सभी को भेजना चाहिए",
+    "केवल उसे देखना चाहिए",
+    "उसे डिलीट नहीं करना चाहिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "बिना जाँच शेयर न करें।",
+   "keyConcept": "गद्यांश आधारित",
+   "en": "Citizens should not share any video without verification.",
+   "hi": "नागरिकों को बिना जाँच के कोई वीडियो शेयर नहीं करना चाहिए।"
+  }
+ }
+]

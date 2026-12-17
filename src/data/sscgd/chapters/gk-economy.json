@@ -1,0 +1,4905 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Ease of Doing Business (EODB) indicator \"Enforcing Contracts\" measures:",
+   "hi": "ईज ऑफ डूइंग बिजनेस (EODB) संकेतक \"संविदा लागू करना\" (Enforcing Contracts) क्या मापता है:"
+  },
+  "options": {
+   "en": [
+    "Implementation of labor regulations",
+    "Ease of paying and managing taxes",
+    "Efficiency of the judicial system in resolving commercial disputes",
+    "Effectiveness of law enforcement agencies"
+   ],
+   "hi": [
+    "श्रम नियमों का कार्यान्वयन",
+    "कर भुगतान और प्रबंधन में आसानी",
+    "व्यावसायिक विवादों को सुलझाने में न्यायिक प्रणाली की दक्षता",
+    "कानून प्रवर्तन एजेंसियों की प्रभावशीलता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Match indicator to meaning.",
+   "keyConcept": "Enforcing Contracts",
+   "en": "It measures time and cost of resolving a commercial dispute through courts.",
+   "hi": "यह अदालतों से व्यावसायिक विवाद सुलझाने का समय और लागत मापता है।"
+  },
+  "sourceShift": "27 Apr 2026 Shift 2"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 31,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "What was the main drawback of small-scale industry reservation policies?",
+   "hi": "लघु उद्योग आरक्षण नीतियों का मुख्य दोष क्या था?"
+  },
+  "options": {
+   "en": [
+    "They encouraged monopoly power",
+    "They eliminated export opportunities",
+    "They excluded rural entrepreneurs",
+    "They restricted economies of scale and technological upgrading"
+   ],
+   "hi": [
+    "उन्होंने एकाधिकार शक्ति को बढ़ावा दिया",
+    "उन्होंने निर्यात के अवसरों को समाप्त कर दिया",
+    "उन्होंने ग्रामीण उद्यमियों को बाहर रखा",
+    "उन्होंने पैमाने की अर्थव्यवस्थाओं (इकोनॉमीज़ ऑफ स्केल) और तकनीकी उन्नयन को प्रतिबंधित किया"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Think of investment limits.",
+   "keyConcept": "Reservation drawback",
+   "en": "Investment ceilings discouraged firms from growing, limiting scale and technology upgrades.",
+   "hi": "निवेश सीमा ने फर्मों को बढ़ने से रोका, जिससे पैमाना और तकनीकी उन्नयन सीमित रहा।"
+  },
+  "sourceShift": "27 Apr 2026 Shift 2"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which was the model for the First Five-Year Plan (1951-1956)?",
+   "hi": "प्रथम पंचवर्षीय योजना (1951-1956) का मॉडल कौन सा था?"
+  },
+  "options": {
+   "en": [
+    "Solow model",
+    "Harrod-Domar model",
+    "Keynesian model",
+    "Mahalanobis model"
+   ],
+   "hi": [
+    "सोलो मॉडल (Solow model)",
+    "हैरॉड-डोमर मॉडल (Harrod-Domar model)",
+    "केनेसियन मॉडल (Keynesian model)",
+    "महालनोबिस मॉडल (Mahalanobis model)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall plan models.",
+   "keyConcept": "Harrod-Domar",
+   "en": "The First Plan was based on the Harrod-Domar model; Mahalanobis was for the Second Plan.",
+   "hi": "प्रथम योजना हैरॉड-डोमर मॉडल पर आधारित थी; महालनोबिस मॉडल द्वितीय योजना का था।"
+  },
+  "sourceShift": "27 Apr 2026 Shift 2"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which financial institution plays the lead role in supporting India's export and import activities?",
+   "hi": "कौन सा वित्तीय संस्थान भारत की निर्यात और आयात गतिविधियों का समर्थन करने में अग्रणी भूमिका निभाता है?"
+  },
+  "options": {
+   "en": [
+    "NABARD",
+    "EXIM Bank",
+    "World Bank",
+    "SIDBI"
+   ],
+   "hi": [
+    "नाबार्ड (NABARD)",
+    "एक्ज़िम बैंक (EXIM Bank)",
+    "विश्व बैंक (World Bank)",
+    "सिडबी (SIDBI)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Match institution to role.",
+   "keyConcept": "EXIM Bank",
+   "en": "EXIM Bank is India's premier export-import finance institution.",
+   "hi": "एक्ज़िम बैंक भारत का प्रमुख निर्यात-आयात वित्त संस्थान है।"
+  },
+  "sourceShift": "27 Apr 2026 Shift 2"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy / Index",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is an example of the Generosity factor in the Happiness Index?",
+   "hi": "निम्नलिखित में से कौन सा खुशी सूचकांक में उदारता कारक का उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "National tax rates",
+    "Foreign aid",
+    "Government subsidies",
+    "Willingness to donate to charity or help others"
+   ],
+   "hi": [
+    "राष्ट्रीय कर दरें",
+    "विदेशी सहायता",
+    "सरकारी सब्सिडी",
+    "दान देने या दूसरों की मदद करने की इच्छा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Match the factor to its indicator.",
+   "keyConcept": "Generosity = donating/helping",
+   "en": "In the World Happiness Report, generosity is measured by people's willingness to donate or help others.",
+   "hi": "विश्व खुशी रिपोर्ट में उदारता को लोगों की दान देने या दूसरों की मदद करने की इच्छा से मापा जाता है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Before 1991, which policy limited private sector participation in certain industries?",
+   "hi": "1991 से पहले किस नीति ने कुछ उद्योगों में निजी क्षेत्र की भागीदारी को सीमित कर दिया था?"
+  },
+  "options": {
+   "en": [
+    "Industrial Licensing Policy",
+    "Agricultural Subsidy Policy",
+    "Foreign Trade Policy",
+    "Public Distribution System"
+   ],
+   "hi": [
+    "औद्योगिक लाइसेंसिंग नीति",
+    "कृषि सब्सिडी नीति",
+    "विदेश व्यापार नीति",
+    "सार्वजनिक वितरण प्रणाली"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Pre-1991 control policy.",
+   "keyConcept": "Licence raj",
+   "en": "The licence raj under industrial licensing restricted private entry until the 1991 reforms.",
+   "hi": "औद्योगिक लाइसेंसिंग के तहत लाइसेंस राज ने 1991 के सुधारों तक निजी प्रवेश को सीमित रखा।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy / Institutions",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The National Sample Survey Organization (NSSO) was set up to:",
+   "hi": "राष्ट्रीय नमूना सर्वेक्षण संगठन (NSSO) की स्थापना किस उद्देश्य के लिए की गई थी?"
+  },
+  "options": {
+   "en": [
+    "Promote agriculture.",
+    "Monitor industry.",
+    "Boost exports.",
+    "Collect statistical data on socio-economic conditions."
+   ],
+   "hi": [
+    "कृषि को बढ़ावा देना",
+    "उद्योग पर नज़र रखना",
+    "निर्यात को बढ़ावा देना",
+    "सामाजिक-आर्थिक स्थितियों पर सांख्यिकीय आँकड़े एकत्र करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "NSSO's core function is surveys.",
+   "keyConcept": "Sample surveys",
+   "en": "The NSSO conducts sample surveys to collect socio-economic statistical data.",
+   "hi": "NSSO सामाजिक-आर्थिक सांख्यिकीय आँकड़े एकत्र करने के लिए नमूना सर्वेक्षण करता है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Agriculture",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is a major challenge of Indian agriculture today?",
+   "hi": "निम्नलिखित में से कौन सी चुनौती आज भारतीय कृषि में प्रमुख है?"
+  },
+  "options": {
+   "en": [
+    "Sparse rural population density limiting farm labor",
+    "Rising levels of agricultural mechanization",
+    "Progressive fragmentation and declining size of operational holdings",
+    "Shrinking domestic demand for staple food grains"
+   ],
+   "hi": [
+    "ग्रामीण क्षेत्रों में कम जनसंख्या घनत्व के कारण कृषि श्रम की कमी होना",
+    "कृषि मशीनीकरण का बढ़ता स्तर",
+    "कृषि जोतों का लगातार खंडित होना और परिचालन होल्डिंग्स के आकार में गिरावट",
+    "मुख्य खाद्यान्नों की घटती घरेलू मांग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the structural farm problem.",
+   "keyConcept": "Fragmentation of holdings",
+   "en": "Holdings keep fragmenting across generations, making average farm size steadily smaller.",
+   "hi": "जोतें पीढ़ी दर पीढ़ी खंडित होती जा रही हैं, जिससे औसत खेत का आकार लगातार छोटा हो रहा है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy / Trade",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which Indian port was designated as the site of the country's first Export Processing Zone (EPZ)?",
+   "hi": "भारत के पहले निर्यात प्रसंस्करण क्षेत्र का स्थान किस भारतीय बंदरगाह को बनाया गया था?"
+  },
+  "options": {
+   "en": [
+    "Surat",
+    "Kandla",
+    "Mumbai",
+    "Cochin"
+   ],
+   "hi": [
+    "सूरत",
+    "कांडला",
+    "मुंबई",
+    "कोचीन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "First EPZ location.",
+   "keyConcept": "Kandla EPZ 1965",
+   "en": "Asia's first EPZ was set up at Kandla in 1965.",
+   "hi": "एशिया का पहला EPZ 1965 में कांडला में स्थापित हुआ था।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which survey data is mainly used to calculate the Happiness Index?",
+   "hi": "खुशहाली सूचकांक (Happiness Index) की गणना के लिए मुख्य रूप से किस सर्वेक्षण डेटा का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pew Global Attitudes Survey",
+    "Transparency International Survey",
+    "World Bank Enterprise Survey",
+    "Gallup World Poll"
+   ],
+   "hi": [
+    "प्यू ग्लोबल एटीट्यूड सर्वे (Pew Global Attitudes Survey)",
+    "ट्रांसपेरेंसी इंटरनेशनल सर्वे (Transparency International Survey)",
+    "विश्व बैंक एंटरप्राइज सर्वे (World Bank Enterprise Survey)",
+    "गैलप वर्ल्ड पोल (Gallup World Poll)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall World Happiness Report source.",
+   "keyConcept": "Gallup World Poll",
+   "en": "The World Happiness Report mainly uses Gallup World Poll data.",
+   "hi": "विश्व खुशहाली रिपोर्ट मुख्यतः गैलप वर्ल्ड पोल डेटा का उपयोग करती है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following correctly links a Five-Year Plan with the main challenge it faced?",
+   "hi": "निम्नलिखित में से कौन सा विकल्प पंचवर्षीय योजना को उसके सामने आने वाली मुख्य चुनौती से सही ढंग से जोड़ता है?"
+  },
+  "options": {
+   "en": [
+    "First Plan - inflationary pressures from industrialization",
+    "Third Plan – food crisis and Indo-China war",
+    "Fourth Plan - heavy industrial investment shortages",
+    "Fifth Plan – underutilization of foreign exchange reserves"
+   ],
+   "hi": [
+    "प्रथम योजना - औद्योगिकीकरण से मुद्रास्फीति का दबाव",
+    "तीसरी योजना - खाद्य संकट और भारत-चीन युद्ध",
+    "चौथी योजना - भारी औद्योगिक निवेश की कमी",
+    "पांचवीं योजना - विदेशी मुद्रा भंडार का कम उपयोग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Third Plan setbacks.",
+   "keyConcept": "Five-Year Plans",
+   "en": "The Third Plan (1961-66) was hit by the 1962 Indo-China war and food crisis.",
+   "hi": "तीसरी योजना (1961-66) 1962 के भारत-चीन युद्ध और खाद्य संकट से प्रभावित हुई।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Life Insurance Corporation of India was established in _____.",
+   "hi": "भारतीय जीवन बीमा निगम की स्थापना _____ में की गई थी।"
+  },
+  "options": {
+   "en": [
+    "1948",
+    "1950",
+    "1956",
+    "1960"
+   ],
+   "hi": [
+    "1948",
+    "1950",
+    "1956",
+    "1960"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall LIC Act year.",
+   "keyConcept": "LIC establishment",
+   "en": "LIC was established on 1 September 1956.",
+   "hi": "LIC की स्थापना 1 सितंबर 1956 को हुई थी।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What does the Urban Challenge Fund support?",
+   "hi": "अर्बन चैलेंज फंड (Urban Challenge Fund) किसका समर्थन करता है?"
+  },
+  "options": {
+   "en": [
+    "Rural road building",
+    "₹1 lakh crore for urban redevelopment, cities as growth hubs",
+    "Agricultural technology",
+    "Competitive sports in cities"
+   ],
+   "hi": [
+    "ग्रामीण सड़क निर्माण",
+    "शहरी पुनर्विकास के लिए ₹1 लाख करोड़, विकास केंद्रों के रूप में शहर",
+    "कृषि प्रौद्योगिकी",
+    "शहरों में प्रतिस्पर्धी खेल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Budget announcement.",
+   "keyConcept": "Urban Challenge Fund",
+   "en": "The fund provides ₹1 lakh crore for urban redevelopment and cities as growth hubs.",
+   "hi": "यह फंड शहरी पुनर्विकास और विकास केंद्रों के रूप में शहरों के लिए ₹1 लाख करोड़ देता है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which financial incentive is specifically extended to developers of Special Economic Zones (SEZs) in India to facilitate infrastructure creation?",
+   "hi": "बुनियादी ढांचे के निर्माण की सुविधा के लिए भारत में विशेष आर्थिक क्षेत्रों (SEZs) के डेवलपर्स को विशेष रूप से कौन सा वित्तीय प्रोत्साहन प्रदान किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Subsidy on land acquisition",
+    "Tax refund on exports",
+    "Low-interest loans from banks",
+    "Capital grant from central government"
+   ],
+   "hi": [
+    "भूमि अधिग्रहण पर सब्सिडी",
+    "निर्यात पर कर वापसी (टैक्स रिफंड)",
+    "बैंकों से कम ब्याज पर ऋण",
+    "केंद्र सरकार से पूंजीगत अनुदान (कैपिटल ग्रांट)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Developer vs unit incentive.",
+   "keyConcept": "SEZ developers",
+   "en": "For infrastructure creation, SEZ developers receive capital grant support from the central government.",
+   "hi": "बुनियादी ढाँचा निर्माण के लिए SEZ डेवलपर्स को केंद्र सरकार से पूंजीगत अनुदान सहायता मिलती है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which policy gave a major thrust to small-scale industries?",
+   "hi": "किस नीति ने लघु उद्योगों को प्रमुखता से बढ़ावा दिया?"
+  },
+  "options": {
+   "en": [
+    "1948 Industrial Policy",
+    "1956 Industrial Policy",
+    "1977 Industrial Policy",
+    "1980 Industrial Policy"
+   ],
+   "hi": [
+    "1948 औद्योगिक नीति",
+    "1956 औद्योगिक नीति",
+    "1977 औद्योगिक नीति",
+    "1980 औद्योगिक नीति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Indian Economy",
+   "en": "The 1977 Industrial Policy gave a major thrust to small-scale and cottage industries.",
+   "hi": "1977 की औद्योगिक नीति ने लघु और कुटीर उद्योगों को प्रमुख बढ़ावा दिया।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 3"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The first oil refinery in India was set up at:",
+   "hi": "भारत में पहली तेल रिफाइनरी कहाँ स्थापित की गई थी?"
+  },
+  "options": {
+   "en": [
+    "Haldia",
+    "Koyali",
+    "Barauni",
+    "Digboi"
+   ],
+   "hi": [
+    "हल्दिया",
+    "कोयली",
+    "बरौनी",
+    "डिगबोई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Indian Economy",
+   "en": "India's first oil refinery was set up at Digboi, Assam.",
+   "hi": "भारत की पहली तेल रिफाइनरी असम के डिगबोई में स्थापित हुई थी।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 3"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "When nominal Gross Domestic Product (GDP) rises faster than real GDP, it indicates:",
+   "hi": "जब नाममात्र सकल घरेलू उत्पाद (GDP) वास्तविक जीडीपी (GDP) की तुलना में तेज़ी से बढ़ता है, तो यह __ दर्शाता है"
+  },
+  "options": {
+   "en": [
+    "Zero growth",
+    "Falling inflation",
+    "High inflation",
+    "Deflation"
+   ],
+   "hi": [
+    "शून्य वृद्धि",
+    "गिरती मुद्रास्फीति",
+    "उच्च मुद्रास्फीति",
+    "अपस्फीति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Indian Economy",
+   "en": "The gap between nominal and real GDP growth reflects price rise, i.e. high inflation.",
+   "hi": "नाममात्र और वास्तविक GDP वृद्धि का अंतर मूल्य वृद्धि, अर्थात उच्च मुद्रास्फीति, दर्शाता है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 3"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the main drawback of India's trade balance?",
+   "hi": "भारत के व्यापार संतुलन की मुख्य कमी क्या है?"
+  },
+  "options": {
+   "en": [
+    "Surplus exports of services",
+    "Overdependence on a few trading partners",
+    "Persistent trade deficit due to imports",
+    "High tariff structure"
+   ],
+   "hi": [
+    "सेवाओं का अधिशेष निर्यात",
+    "कुछ व्यापारिक साझेदारों पर अत्यधिक निर्भरता",
+    "आयात के कारण लगातार व्यापार घाटा",
+    "उच्च शुल्क संरचना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Economy",
+   "keyConcept": "Indian Economy",
+   "en": "India's main trade-balance drawback is a persistent deficit because imports exceed exports.",
+   "hi": "भारत की मुख्य कमी लगातार व्यापार घाटा है क्योंकि आयात निर्यात से अधिक है।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 3"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Human Development Index",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Human Development Index (HDI) is a composite index of",
+   "hi": "मानव विकास सूचकांक (HDI) किसका एक संयुक्त सूचकांक है?"
+  },
+  "options": {
+   "en": [
+    "Education, Income, Life expectancy",
+    "Gross Domestic Product, Gross National Income, Literacy",
+    "Employment, social security, gender equality",
+    "Income, Health, Environment"
+   ],
+   "hi": [
+    "शिक्षा, आय, जीवन प्रत्याशा",
+    "सकल घरेलू उत्पाद, सकल राष्ट्रीय आय, साक्षरता",
+    "रोजगार, सामाजिक सुरक्षा, लैंगिक समानता",
+    "आय, स्वास्थ्य, पर्यावरण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall HDI's three dimensions.",
+   "keyConcept": "Health, education, standard of living",
+   "en": "HDI combines life expectancy (health), education (schooling) and income (GNI per capita) into one composite index.",
+   "hi": "HDI जीवन प्रत्याशा (स्वास्थ्य), शिक्षा (स्कूली शिक्षा) और आय (प्रति व्यक्ति GNI) को एक संयुक्त सूचकांक में जोड़ता है।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 1"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "MSP",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Minimum Support Price (MSP) was introduced in:",
+   "hi": "न्यूनतम समर्थन मूल्य (MSP) की शुरुआत कब की गई थी?"
+  },
+  "options": {
+   "en": [
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s"
+   ],
+   "hi": [
+    "1950 के दशक में",
+    "1960 के दशक में",
+    "1970 के दशक में",
+    "1980 के दशक में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "First MSP for wheat, 1966-67.",
+   "keyConcept": "MSP introduced in 1960s",
+   "en": "MSP was introduced in the 1960s; the Agricultural Prices Commission was set up in 1965 and the first MSP (for wheat) was declared for 1966-67.",
+   "hi": "MSP की शुरुआत 1960 के दशक में हुई; कृषि मूल्य आयोग 1965 में बना और पहला MSP (गेहूँ के लिए) 1966-67 के लिए घोषित हुआ।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 2"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Make in India",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Make in India initiative was launched in:",
+   "hi": "मेक इन इंडिया (Make in India) पहल की शुरुआत किस वर्ष में की गई थी?"
+  },
+  "options": {
+   "en": [
+    "2010",
+    "2012",
+    "2014",
+    "2015"
+   ],
+   "hi": [
+    "2010",
+    "2012",
+    "2014",
+    "2015"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Launched 25 September 2014.",
+   "keyConcept": "Make in India: 2014",
+   "en": "The Make in India initiative was launched on 25 September 2014.",
+   "hi": "मेक इन इंडिया पहल 25 सितंबर 2014 को शुरू की गई थी।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 2"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Price Indices",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which index measures wholesale prices?",
+   "hi": "कौन सा सूचकांक थोक कीमतों को मापता है?"
+  },
+  "options": {
+   "en": [
+    "Gross Domestic Product Deflator",
+    "Consumer Price Index",
+    "Index of Industrial Production",
+    "Wholesale Price Index"
+   ],
+   "hi": [
+    "सकल घरेलू उत्पाद डिफ्लेटर (GDP Deflator)",
+    "उपभोक्ता मूल्य सूचकांक (CPI)",
+    "औद्योगिक उत्पादन सूचकांक (IIP)",
+    "थोक मूल्य सूचकांक (WPI)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Wholesale prices = WPI.",
+   "keyConcept": "WPI measures wholesale prices",
+   "en": "The Wholesale Price Index (WPI) measures price changes of goods traded in bulk at wholesale level.",
+   "hi": "थोक मूल्य सूचकांक (WPI) थोक स्तर पर बड़ी मात्रा में बिकने वाले सामान की कीमतों में बदलाव को मापता है।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 2"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Agriculture",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which structural constraint continues to be the most critical factor limiting agricultural productivity in India?",
+   "hi": "कौन सी संरचनात्मक बाधा भारत में कृषि उत्पादकता को सीमित करने वाला सबसे महत्वपूर्ण कारक बनी हुई है?"
+  },
+  "options": {
+   "en": [
+    "Inadequacy of fertile soils across major regions",
+    "High dependence on monsoonal variability",
+    "Chronic shortage of agricultural labor",
+    "Weakness of domestic market linkages"
+   ],
+   "hi": [
+    "प्रमुख क्षेत्रों में उपजाऊ मिट्टी की कमी",
+    "मानसूनी परिवर्तनशीलता पर उच्च निर्भरता",
+    "कृषि श्रम की पुरानी कमी",
+    "घरेलू बाजार संपर्कों की कमजोरी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Large rainfed area makes farming a monsoon gamble.",
+   "keyConcept": "Monsoon dependence",
+   "en": "High dependence on monsoonal variability is the most critical constraint, as about half of India's net sown area is rainfed without assured irrigation.",
+   "hi": "मानसूनी परिवर्तनशीलता पर उच्च निर्भरता सबसे महत्वपूर्ण बाधा है, क्योंकि भारत के शुद्ध बोए गए क्षेत्र का लगभग आधा भाग वर्षा-आधारित है, सुनिश्चित सिंचाई के बिना।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 2"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Ease of Doing Business",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Resolving Insolvency indicator evaluates:",
+   "hi": "दिवाला समाधान (Resolving Insolvency) संकेतक निम्नलिखित में से किसका मूल्यांकन करता है:"
+  },
+  "options": {
+   "en": [
+    "Government debt levels",
+    "Insurance cover for businesses",
+    "Time, cost, and recovery rate in bankruptcy cases",
+    "Loan interest rates"
+   ],
+   "hi": [
+    "सरकारी ऋण स्तर",
+    "व्यवसायों के लिए बीमा कवर",
+    "दिवाला मामलों में समय, लागत और वसूली दर (रिकवरी रेट)",
+    "ऋण ब्याज दरें"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall World Bank EoDB indicators.",
+   "keyConcept": "Insolvency framework",
+   "en": "The Resolving Insolvency indicator measures the time, cost and recovery rate for creditors in bankruptcy proceedings.",
+   "hi": "दिवाला समाधान संकेतक दिवाला कार्यवाही में लेनदारों के लिए समय, लागत और वसूली दर मापता है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "White Revolution",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Who is known as the \"Father of the White Revolution\" in India?",
+   "hi": "भारत में \"श्वेत क्रांति के जनक\" के रूप में किसे जाना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Verghese Kurien",
+    "Vikram Sarabhai",
+    "Norman Borlaug",
+    "M.S. Swaminathan"
+   ],
+   "hi": [
+    "वर्गीज कुरियन",
+    "विक्रम साराभाई",
+    "नॉर्मन बोरलॉग",
+    "एम.एस. स्वामीनाथन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall Operation Flood.",
+   "keyConcept": "Verghese Kurien",
+   "en": "Dr Verghese Kurien led Operation Flood and the Amul cooperative model, earning the title Father of the White Revolution.",
+   "hi": "डॉ. वर्गीज कुरियन ने ऑपरेशन फ्लड और अमूल सहकारी मॉडल का नेतृत्व किया, इसलिए उन्हें श्वेत क्रांति का जनक कहा जाता है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Industrial Policy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Industrial Policy Resolution of 1956 classified industries into how many categories?",
+   "hi": "1956 के औद्योगिक नीति प्रस्ताव ने उद्योगों को कितनी श्रेणियों में वर्गीकृत किया था?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "Five"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "पाँच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Schedules A, B, C.",
+   "keyConcept": "Three schedules",
+   "en": "The 1956 resolution divided industries into three schedules: A (state monopoly), B (progressively state-owned) and C (private sector).",
+   "hi": "1956 के प्रस्ताव ने उद्योगों को तीन अनुसूचियों में बाँटा: A (राज्य एकाधिकार), B (क्रमशः राज्य-स्वामित्व) और C (निजी क्षेत्र)।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Fiscal Policy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "If the government adopts contractionary fiscal policy, it:",
+   "hi": "यदि सरकार संकुचनकारी राजकोषीय नीति (contractionary fiscal policy) अपनाती है, तो वह:"
+  },
+  "options": {
+   "en": [
+    "Reduces public expenditure or increases taxes",
+    "Prints more money",
+    "Reduces taxes",
+    "Increases public expenditure"
+   ],
+   "hi": [
+    "सार्वजनिक व्यय को कम करती है या करों में वृद्धि करती है",
+    "अधिक मुद्रा छापती है",
+    "करों को कम करती है",
+    "सार्वजनिक व्यय को बढ़ाती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Contractionary means reducing demand.",
+   "keyConcept": "Fiscal policy",
+   "en": "Contractionary fiscal policy cuts government spending or raises taxes to reduce aggregate demand and control inflation.",
+   "hi": "संकुचनकारी राजकोषीय नीति कुल माँग घटाकर मुद्रास्फीति नियंत्रित करने के लिए सरकारी व्यय घटाती है या कर बढ़ाती है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "MSME Sector",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which segment of the Indian economy constitutes the second-largest source of employment after agriculture?",
+   "hi": "भारतीय अर्थव्यवस्था का कौन सा क्षेत्र कृषि के बाद रोजगार का दूसरा सबसे बड़ा स्रोत है?"
+  },
+  "options": {
+   "en": [
+    "Large-scale capital-intensive industrial enterprises",
+    "Micro, Small, and Medium Enterprises (MSMEs)",
+    "Information Technology and software services",
+    "Transport and logistics infrastructure"
+   ],
+   "hi": [
+    "बड़े पैमाने के पूंजी-गहन औद्योगिक उद्यम",
+    "सूक्ष्म, लघु और मध्यम उद्यम (MSMEs)",
+    "सूचना प्रौद्योगिकी और सॉफ्टवेयर सेवाएं",
+    "परिवहन और लॉजिस्टिक्स बुनियादी ढांचा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall employment shares.",
+   "keyConcept": "MSME employment",
+   "en": "MSMEs are labour-intensive and employ over 11 crore people, making them the largest employer after agriculture.",
+   "hi": "MSME श्रम-गहन हैं और 11 करोड़ से अधिक लोगों को रोजगार देते हैं, इसलिए कृषि के बाद सबसे बड़े नियोक्ता हैं।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Healthy life expectancy in the Happiness Index is based on:",
+   "hi": "प्रसन्नता सूचकांक (Happiness Index) में स्वस्थ जीवन प्रत्याशा किस पर आधारित है:"
+  },
+  "options": {
+   "en": [
+    "Number of hospitals",
+    "Expected years of healthy living",
+    "Total fertility rate",
+    "Average years of schooling"
+   ],
+   "hi": [
+    "अस्पतालों की संख्या",
+    "स्वस्थ जीवन के अपेक्षित वर्ष",
+    "कुल प्रजनन दर",
+    "स्कूली शिक्षा के औसत वर्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Define term.",
+   "keyConcept": "Healthy years expected",
+   "en": "Healthy life expectancy means the average years a person is expected to live in full health.",
+   "hi": "स्वस्थ जीवन प्रत्याशा का अर्थ है औसत वर्ष जितने व्यक्ति के पूर्ण स्वास्थ्य में जीने की अपेक्षा है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 3"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Manmohan Singh Committee (1991) is known for:",
+   "hi": "मनमोहन सिंह समिति (1991) को किसके लिए जाना जाता है:"
+  },
+  "options": {
+   "en": [
+    "Liberalization and structural adjustment",
+    "Banking reforms",
+    "Agricultural reforms",
+    "Fiscal reforms"
+   ],
+   "hi": [
+    "उदारीकरण और संरचनात्मक समायोजन",
+    "बैंकिंग सुधार",
+    "कृषि सुधार",
+    "राजकोषीय सुधार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall 1991 reforms.",
+   "keyConcept": "Liberalization",
+   "en": "The 1991 reforms under Finance Minister Manmohan Singh centred on liberalization and structural adjustment of the economy.",
+   "hi": "वित्त मंत्री मनमोहन सिंह के तहत 1991 के सुधार उदारीकरण और संरचनात्मक समायोजन पर केंद्रित थे।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 3"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The bank nationalization in 1969 was primarily aimed at:",
+   "hi": "1969 में बैंकों के राष्ट्रीयकरण का मुख्य उद्देश्य क्या था?"
+  },
+  "options": {
+   "en": [
+    "Promoting exports",
+    "Controlling inflation",
+    "Reducing foreign investment",
+    "Extending credit to agriculture, small industries, and priority sectors"
+   ],
+   "hi": [
+    "निर्यात को बढ़ावा देना",
+    "मुद्रास्फीति को नियंत्रित करना",
+    "विदेशी निवेश को कम करना",
+    "कृषि, लघु उद्योगों और प्राथमिकता वाले क्षेत्रों को ऋण प्रदान करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall purpose.",
+   "keyConcept": "Priority-sector credit",
+   "en": "The 1969 nationalization of 14 banks aimed to direct credit to agriculture, small industries and other priority sectors.",
+   "hi": "1969 में 14 बैंकों का राष्ट्रीयकरण कृषि, लघु उद्योगों और प्राथमिकता क्षेत्रों को ऋण देने के लिए था।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 3"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which economist gave the concept of comparative advantage?",
+   "hi": "किस अर्थशास्त्री ने तुलनात्मक लाभ (comparative advantage) की अवधारणा दी थी?"
+  },
+  "options": {
+   "en": [
+    "Keynes",
+    "Adam Smith",
+    "Hicks",
+    "Ricardo"
+   ],
+   "hi": [
+    "कीन्स (Keynes)",
+    "एडम स्मिथ (Adam Smith)",
+    "हिक्स (Hicks)",
+    "रिकार्डो (Ricardo)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall trade theory.",
+   "keyConcept": "Ricardo",
+   "en": "David Ricardo gave the theory of comparative advantage; Adam Smith gave absolute advantage.",
+   "hi": "तुलनात्मक लाभ का सिद्धांत डेविड रिकार्डो ने दिया; एडम स्मिथ ने निरपेक्ष लाभ दिया था।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 3"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following most accurately reflects the fundamental orientation of public sector industries in India?",
+   "hi": "निम्नलिखित में से कौन सा भारत में सार्वजनिक क्षेत्र के उद्योगों के मौलिक अभिविन्यास को सबसे सटीक रूप से दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "They are primarily export-driven enterprises",
+    "They function with the exclusive motive of profit maximization",
+    "They are predominantly under foreign ownership and control",
+    "They prioritize wider socio-economic developmental objectives"
+   ],
+   "hi": [
+    "वे मुख्य रूप से निर्यात-संचालित उद्यम हैं",
+    "वे विशेष रूप से लाभ अधिकतम करने के उद्देश्य से कार्य करते हैं",
+    "वे मुख्य रूप से विदेशी स्वामित्व और नियंत्रण के अधीन हैं",
+    "वे व्यापक सामाजिक-आर्थिक विकासात्मक उद्देश्यों को प्राथमिकता देते हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall PSU purpose.",
+   "keyConcept": "Socio-economic objectives",
+   "en": "Indian public sector industries were set up mainly for wider socio-economic development, not only profit.",
+   "hi": "भारतीय सार्वजनिक क्षेत्र के उद्योग मुख्यतः व्यापक सामाजिक-आर्थिक विकास के लिए स्थापित हुए, केवल लाभ के लिए नहीं।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 3"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The \"Getting Electricity\" indicator in the Ease of Doing Business Index (EODB) measures:",
+   "hi": "ईज ऑफ डूइंग बिजनेस इंडेक्स (EODB) में \"गेटिंग इलेक्ट्रिसिटी\" (Getting Electricity) संकेतक क्या मापता है:"
+  },
+  "options": {
+   "en": [
+    "Number of households with power",
+    "National power production",
+    "Cost, time, and procedures to obtain electricity",
+    "Energy efficiency"
+   ],
+   "hi": [
+    "बिजली वाले घरों की संख्या",
+    "राष्ट्रीय बिजली उत्पादन",
+    "बिजली प्राप्त करने की लागत, समय और प्रक्रियाएं",
+    "ऊर्जा दक्षता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall EODB indicators.",
+   "keyConcept": "Getting Electricity indicator",
+   "en": "It measures the procedures, time and cost needed for a business to obtain a permanent electricity connection.",
+   "hi": "यह किसी व्यवसाय को स्थायी बिजली कनेक्शन प्राप्त करने के लिए आवश्यक प्रक्रियाओं, समय और लागत को मापता है।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Who is regarded as the Father of Indian Planning?",
+   "hi": "भारतीय नियोजन का जनक किसे माना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Dadabhai Naoroji",
+    "Jawaharlal Nehru",
+    "Mahalanobis",
+    "M. Visvesvaraya"
+   ],
+   "hi": [
+    "दादाभाई नौरोजी",
+    "जवाहरलाल नेहरू",
+    "महालनोबिस",
+    "एम. विश्वेश्वरैया"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall 'Planned Economy for India' (1934).",
+   "keyConcept": "Father of Indian Planning",
+   "en": "M. Visvesvaraya, author of 'Planned Economy for India' (1934), is regarded as the Father of Indian Planning.",
+   "hi": "एम. विश्वेश्वरैया, 'Planned Economy for India' (1934) के लेखक, भारतीय नियोजन के जनक माने जाते हैं।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Industrial Licensing System was introduced in:",
+   "hi": "औद्योगिक लाइसेंसिंग प्रणाली की शुरुआत कब की गई थी?"
+  },
+  "options": {
+   "en": [
+    "1948",
+    "1951",
+    "1956",
+    "1969"
+   ],
+   "hi": [
+    "1948",
+    "1951",
+    "1956",
+    "1969"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall IDRA Act year.",
+   "keyConcept": "Industrial licensing 1951",
+   "en": "Industrial licensing was introduced through the Industries (Development and Regulation) Act, 1951.",
+   "hi": "औद्योगिक लाइसेंसिंग उद्योग (विकास एवं विनियमन) अधिनियम, 1951 के माध्यम से शुरू की गई थी।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Fiscal Responsibility and Budget Management (FRBM) Act primarily aims to:",
+   "hi": "राजकोषीय उत्तरदायित्व और बजट प्रबंधन (FRBM) अधिनियम का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Control money supply",
+    "Manage exports",
+    "Promote cooperative banking",
+    "Reduce fiscal deficit"
+   ],
+   "hi": [
+    "मुद्रा आपूर्ति को नियंत्रित करना",
+    "निर्यात का प्रबंधन करना",
+    "सहकारी बैंकिंग को बढ़ावा देना",
+    "राजकोषीय घाटे को कम करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "FRBM = fiscal discipline.",
+   "keyConcept": "FRBM Act aim",
+   "en": "The FRBM Act (2003) aims to institutionalise fiscal discipline and reduce the fiscal deficit.",
+   "hi": "FRBM अधिनियम (2003) का उद्देश्य राजकोषीय अनुशासन स्थापित करना और राजकोषीय घाटा कम करना है।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which scheme provides financial incentives to promote exports from SEZs?",
+   "hi": "कौन सी योजना SEZ (विशेष आर्थिक क्षेत्रों) से निर्यात को बढ़ावा देने के लिए वित्तीय प्रोत्साहन प्रदान करती है?"
+  },
+  "options": {
+   "en": [
+    "Merchandise Exports from India Scheme (MEIS)",
+    "National Export Insurance Scheme",
+    "Prime Minister's Export Fund",
+    "Foreign Trade Investment Program"
+   ],
+   "hi": [
+    "भारत से मर्चेंडाइज निर्यात योजना (MEIS)",
+    "राष्ट्रीय निर्यात बीमा योजना",
+    "प्रधानमंत्री निर्यात कोष",
+    "विदेश व्यापार निवेश कार्यक्रम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall FTP 2015-20 export scheme.",
+   "keyConcept": "MEIS",
+   "en": "MEIS, introduced in the Foreign Trade Policy 2015-20, gave duty credit scrips for merchandise exports including from SEZ units.",
+   "hi": "MEIS, विदेश व्यापार नीति 2015-20 में शुरू की गई, SEZ इकाइयों सहित वस्तु निर्यात पर ड्यूटी क्रेडिट स्क्रिप देती थी।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "As per Economic Survey 2024-25, social services expenditure registered an annual growth rate of ____ between FY 2021 and FY 2025.",
+   "hi": "आर्थिक सर्वेक्षण 2024-25 के अनुसार, वित्त वर्ष 2021 और वित्त वर्ष 2025 के बीच सामाजिक सेवाओं के व्यय में ____ की वार्षिक वृद्धि दर दर्ज की गई।"
+  },
+  "options": {
+   "en": [
+    "2%",
+    "15%",
+    "21%",
+    "33%"
+   ],
+   "hi": [
+    "2%",
+    "15%",
+    "21%",
+    "33%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall Economic Survey figure.",
+   "keyConcept": "Social services CAGR 15%",
+   "en": "As per Economic Survey 2024-25, social services expenditure grew at a CAGR of 15% between FY21 and FY25.",
+   "hi": "आर्थिक सर्वेक्षण 2024-25 के अनुसार, वित्त वर्ष 2021 से 2025 के बीच सामाजिक सेवाओं का व्यय 15% CAGR से बढ़ा।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which trend shows that the 1991 reforms led to \"growth with inequality\"?",
+   "hi": "कौन सी प्रवृत्ति दर्शाती है कि 1991 के सुधारों से \"असमानता के साथ विकास\" हुआ?"
+  },
+  "options": {
+   "en": [
+    "Rural poverty declined faster than urban poverty",
+    "Agricultural employment grew faster than industrial employment",
+    "The informal sector shrank significantly",
+    "Urban service sector expanded rapidly while agriculture stagnated"
+   ],
+   "hi": [
+    "ग्रामीण गरीबी में शहरी गरीबी की तुलना में तेजी से कमी आई",
+    "कृषि रोजगार औद्योगिक रोजगार की तुलना में तेजी से बढ़ा",
+    "अनौपचारिक क्षेत्र में उल्लेखनीय गिरावट आई",
+    "शहरी सेवा क्षेत्र का तेजी से विस्तार हुआ जबकि कृषि स्थिर रही"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Sectoral growth pattern",
+   "keyConcept": "Services up, agriculture stagnant",
+   "en": "After 1991, urban services grew fast while agriculture stagnated, so gains were unevenly shared.",
+   "hi": "1991 के बाद शहरी सेवाएँ तेजी से बढ़ीं जबकि कृषि स्थिर रही, इसलिए लाभ असमान रूप से बँटे।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Financial sector reforms post-1991 included:",
+   "hi": "1991 के बाद के कौन से वित्तीय क्षेत्र सुधारों में शामिल थे?"
+  },
+  "options": {
+   "en": [
+    "Entry of private banks",
+    "Strengthening capital markets",
+    "Deregulation of interest rates",
+    "All of these"
+   ],
+   "hi": [
+    "निजी बैंकों का प्रवेश",
+    "पूंजी बाजारों को मजबूत करना",
+    "ब्याज दरों का विनियमन",
+    "ये सभी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "List of reforms",
+   "keyConcept": "All listed reforms happened",
+   "en": "Post-1991 financial reforms included private bank entry, stronger capital markets and deregulated interest rates — all of these.",
+   "hi": "1991 के बाद के वित्तीय सुधारों में निजी बैंकों का प्रवेश, मजबूत पूंजी बाजार और ब्याज दरों का विनियमन शामिल थे — ये सभी।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which scheme specifically supports MSMEs for technology upgradation?",
+   "hi": "कौन सी योजना विशेष रूप से प्रौद्योगिकी उन्नयन के लिए एमएसएमई का समर्थन करती है?"
+  },
+  "options": {
+   "en": [
+    "Prime Minister's Employment Generation Programme",
+    "Credit Linked Capital Subsidy Scheme (CLCSS)",
+    "Make in India Scheme",
+    "Atal Innovation Mission"
+   ],
+   "hi": [
+    "प्रधानमंत्री रोजगार सृजन कार्यक्रम",
+    "ऋण लिंक्ड पूंजी सब्सिडी योजना (सीएलसीएसएस)",
+    "मेक इन इंडिया योजना",
+    "अटल नवाचार मिशन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Scheme purpose",
+   "keyConcept": "CLCSS = technology upgradation subsidy",
+   "en": "CLCSS gives capital subsidy to MSMEs for upgrading their technology and machinery.",
+   "hi": "CLCSS एमएसएमई को प्रौद्योगिकी और मशीनरी उन्नयन के लिए पूंजी सब्सिडी देती है।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Second Five-Year Plan (1956-61) focused primarily on",
+   "hi": "द्वितीय पंचवर्षीय योजना (1956-61) का मुख्य ध्यान मुख्य रूप से किस पर केंद्रित था?"
+  },
+  "options": {
+   "en": [
+    "Export promotion of handicrafts",
+    "Industrialization and heavy industries",
+    "Expansion of the service sector",
+    "Complete privatization of agriculture"
+   ],
+   "hi": [
+    "हस्तशिल्प का निर्यात प्रोत्साहन",
+    "औद्योगिकीकरण और भारी उद्योग",
+    "सेवा क्षेत्र का विस्तार",
+    "कृषि का पूर्ण निजीकरण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mahalanobis model.",
+   "keyConcept": "Second Five-Year Plan",
+   "en": "The Second Five-Year Plan (1956-61), based on the Mahalanobis model, focused on industrialization and heavy industries.",
+   "hi": "महालनोबिस मॉडल पर आधारित द्वितीय पंचवर्षीय योजना (1956-61) औद्योगिकीकरण और भारी उद्योगों पर केंद्रित थी।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 31,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The trade policy of the 1950s-1980s in India emphasized:",
+   "hi": "भारत में 1950-1980 के दशक की व्यापार नीति ने किस पर जोर दिया?"
+  },
+  "options": {
+   "en": [
+    "Complete liberalization",
+    "Import substitution and protectionism",
+    "Export promotion through free trade",
+    "Foreign portfolio investment"
+   ],
+   "hi": [
+    "पूर्ण उदारीकरण",
+    "आयात प्रतिस्थापन और संरक्षणवाद",
+    "मुक्त व्यापार के माध्यम से निर्यात प्रोत्साहन",
+    "विदेशी पोर्टफोलियो निवेश"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Inward-looking strategy.",
+   "keyConcept": "Import substitution",
+   "en": "India's trade policy of the 1950s-1980s emphasized import substitution and protectionism.",
+   "hi": "1950-1980 के दशक की भारत की व्यापार नीति आयात प्रतिस्थापन और संरक्षणवाद पर जोर देती थी।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Food Corporation of India (FCI) was established in:",
+   "hi": "भारतीय खाद्य निगम (FCI) की स्थापना किस वर्ष में की गई थी?"
+  },
+  "options": {
+   "en": [
+    "1951",
+    "1965",
+    "1968",
+    "1974"
+   ],
+   "hi": [
+    "1951",
+    "1965",
+    "1968",
+    "1974"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "FCI Act 1964.",
+   "keyConcept": "FCI established 1965",
+   "en": "The Food Corporation of India was established in 1965 under the Food Corporation Act, 1964.",
+   "hi": "भारतीय खाद्य निगम की स्थापना खाद्य निगम अधिनियम, 1964 के तहत 1965 में हुई थी।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the age group covered under Atal Pension Yojana (APY)?",
+   "hi": "अटल पेंशन योजना (APY) के तहत किस आयु वर्ग को कवर किया गया है?"
+  },
+  "options": {
+   "en": [
+    "18 to 40 years",
+    "18 to 60 years",
+    "21 to 40 years",
+    "21 to 60 years"
+   ],
+   "hi": [
+    "18 से 40 वर्ष",
+    "18 से 60 वर्ष",
+    "21 से 40 वर्ष",
+    "21 से 60 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "APY entry age.",
+   "keyConcept": "APY age group",
+   "en": "Atal Pension Yojana covers subscribers aged 18 to 40 years.",
+   "hi": "अटल पेंशन योजना 18 से 40 वर्ष के अभिदाताओं को कवर करती है।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which trade-related policy reform was introduced in 1991 to stimulate India's export growth?",
+   "hi": "भारत के निर्यात विकास को बढ़ावा देने के लिए 1991 में कौन सा व्यापार-संबंधी नीति सुधार शुरू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Import Substitution Strategy",
+    "Export-Import Policy Framework",
+    "Economic Liberalization Policy",
+    "Green Revolution Strategy"
+   ],
+   "hi": [
+    "आयात प्रतिस्थापन रणनीति",
+    "आयात-निर्यात नीति ढांचा",
+    "आर्थिक उदारीकरण नीति",
+    "हरित क्रांति रणनीति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "1991 reforms.",
+   "keyConcept": "Economic liberalization 1991",
+   "en": "The Economic Liberalization Policy of 1991 opened India's economy and boosted export growth.",
+   "hi": "1991 की आर्थिक उदारीकरण नीति ने भारत की अर्थव्यवस्था को खोला और निर्यात विकास को बढ़ावा दिया।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "In 2025, IMF in its World Economic Outlook, has projected India's GDP growth at around ____ for 2026.",
+   "hi": "2025 में, IMF ने अपने वर्ल्ड इकोनॉमिक आउटलुक में 2026 के लिए भारत की GDP वृद्धि लगभग ____ रहने का अनुमान लगाया है।"
+  },
+  "options": {
+   "en": [
+    "6.4%",
+    "7.1%",
+    "8.5%",
+    "7.9%"
+   ],
+   "hi": [
+    "6.4%",
+    "7.1%",
+    "8.5%",
+    "7.9%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall IMF projection.",
+   "keyConcept": "IMF GDP projection",
+   "en": "IMF's 2025 World Economic Outlook projected India's GDP growth at around 6.4% for 2026.",
+   "hi": "IMF के 2025 वर्ल्ड इकोनॉमिक आउटलुक ने 2026 के लिए भारत की GDP वृद्धि लगभग 6.4% रहने का अनुमान लगाया।"
+  },
+  "sourceShift": "05 May 2026 Shift 2"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is the primary goal of the Atmanirbhar Bharat Abhiyan initiative?",
+   "hi": "आत्मनिर्भर भारत अभियान पहल का प्राथमिक लक्ष्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To encourage imports",
+    "To promote self-reliance across all sectors",
+    "To subsidize oil prices",
+    "To reduce food wastage"
+   ],
+   "hi": [
+    "आयात को प्रोत्साहित करना",
+    "सभी क्षेत्रों में आत्मनिर्भरता को बढ़ावा देना",
+    "तेल की कीमतों पर सब्सिडी देना",
+    "खाद्य अपव्यय को कम करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Name gives the goal.",
+   "keyConcept": "Self-reliance",
+   "en": "Atmanirbhar Bharat aims at self-reliance across sectors by strengthening domestic production.",
+   "hi": "आत्मनिर्भर भारत का लक्ष्य घरेलू उत्पादन मज़बूत करके सभी क्षेत्रों में आत्मनिर्भरता है।"
+  },
+  "sourceShift": "05 May 2026 Shift 3"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Current Affairs",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "What is the allocated budget corpus for the Maritime Development Fund in 2025?",
+   "hi": "2025 में समुद्री विकास कोष (मैरीटाइम डेवलपमेंट फंड) के लिए आवंटित बजट कॉर्पस कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹5,000 crore",
+    "₹10,000 crore",
+    "₹25,000 crore",
+    "₹50,000 crore"
+   ],
+   "hi": [
+    "₹5,000 करोड़",
+    "₹10,000 करोड़",
+    "₹25,000 करोड़",
+    "₹50,000 करोड़"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall Budget 2025 announcements.",
+   "keyConcept": "Maritime Development Fund",
+   "en": "Union Budget 2025-26 announced a Maritime Development Fund with a corpus of ₹25,000 crore.",
+   "hi": "केंद्रीय बजट 2025-26 में ₹25,000 करोड़ कॉर्पस वाला समुद्री विकास कोष घोषित हुआ।"
+  },
+  "sourceShift": "05 May 2026 Shift 3"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is a target groups for PM-DAKSH Scheme which is seen in news in July 2025? I. Scheduled Caste II. Other Backward Caste",
+   "hi": "निम्नलिखित में से कौन-सा PM-DAKSH योजना के लिए लक्षित समूह है, जो जुलाई 2025 में चर्चा में रहा? I. अनुसूचित जाति II. अन्य पिछड़ा वर्ग"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II",
+    "I और II दोनों",
+    "न तो I और न ही II"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall scheme beneficiaries.",
+   "keyConcept": "PM-DAKSH target groups",
+   "en": "PM-DAKSH skill training targets SC, OBC, EBC, DNT and safai karamcharis, so both I and II.",
+   "hi": "PM-DAKSH कौशल प्रशिक्षण SC, OBC, EBC, DNT और सफाई कर्मचारियों के लिए है, अतः I और II दोनों।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 39,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Budget",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is NOT the way to finance a budgetary deficit? I. Borrowings II. Taxation",
+   "hi": "निम्नलिखित में से कौन सा बजटीय घाटे को वित्तपोषित करने का तरीका नहीं है? I. उधार II. कराधान"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II",
+    "I और II दोनों",
+    "न तो I और न ही II"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Deficit financing methods.",
+   "keyConcept": "Budgetary deficit",
+   "en": "A deficit is financed by borrowings; taxation is revenue counted before the deficit, not a way to finance it. Only II.",
+   "hi": "घाटा उधार से वित्तपोषित होता है; कराधान घाटे से पहले गिनी जाने वाली आय है, वित्तपोषण का तरीका नहीं। केवल II।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 23,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Finance Commission",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "Which Finance Commission was the first to recommend Goods and Services Tax compensation to states?",
+   "hi": "राज्यों को वस्तु एवं सेवा कर क्षतिपूर्ति की सिफारिश सबसे पहले किस वित्त आयोग ने की थी?"
+  },
+  "options": {
+   "en": [
+    "12th Finance Commission",
+    "13th Finance Commission",
+    "14th Finance Commission",
+    "15th Finance Commission"
+   ],
+   "hi": [
+    "12वां वित्त आयोग",
+    "13वां वित्त आयोग",
+    "14वां वित्त आयोग",
+    "15वां वित्त आयोग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall commission recommendations",
+   "keyConcept": "13th Finance Commission",
+   "en": "The 13th Finance Commission was the first to recommend GST compensation to the states.",
+   "hi": "13वां वित्त आयोग राज्यों को GST क्षतिपूर्ति की सिफारिश करने वाला पहला वित्त आयोग था।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Reports and Indices",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following reports is associated with Human Development?",
+   "hi": "निम्नलिखित में से कौन सी रिपोर्ट मानव विकास से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Global Risks Report",
+    "Human Development Report",
+    "World Economic Outlook",
+    "Global Competitiveness Report"
+   ],
+   "hi": [
+    "वैश्विक जोखिम रिपोर्ट",
+    "मानव विकास रिपोर्ट",
+    "विश्व आर्थिक परिदृश्य",
+    "वैश्विक प्रतिस्पर्धात्मकता रिपोर्ट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Match report to theme",
+   "keyConcept": "Human Development Report",
+   "en": "The Human Development Report, published by UNDP, is the report associated with human development.",
+   "hi": "UNDP द्वारा प्रकाशित मानव विकास रिपोर्ट ही मानव विकास से संबंधित रिपोर्ट है।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Reports and Indices",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Global Energy Transition Index is published by:",
+   "hi": "वैश्विक ऊर्जा संक्रमण सूचकांक किसके द्वारा प्रकाशित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "International Energy Agency",
+    "World Bank",
+    "World Economic Forum",
+    "Organization of the Petroleum Exporting Countries"
+   ],
+   "hi": [
+    "अंतर्राष्ट्रीय ऊर्जा एजेंसी",
+    "विश्व बैंक",
+    "विश्व आर्थिक मंच",
+    "पेट्रोलियम निर्यातक देशों का संगठन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall publishing body",
+   "keyConcept": "World Economic Forum",
+   "en": "The Global Energy Transition Index is published by the World Economic Forum.",
+   "hi": "वैश्विक ऊर्जा संक्रमण सूचकांक विश्व आर्थिक मंच द्वारा प्रकाशित किया जाता है।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The Life Insurance Corporation of India was nationalized to:",
+   "hi": "भारतीय जीवन बीमा निगम के राष्ट्रीयकरण का क्या उद्देश्य था?"
+  },
+  "options": {
+   "en": [
+    "Promote rural employment",
+    "Develop agriculture",
+    "Regulate foreign trade",
+    "Mobilize savings for planned development"
+   ],
+   "hi": [
+    "ग्रामीण रोज़गार को बढ़ावा देना",
+    "कृषि का विकास करना",
+    "विदेशी व्यापार को विनियमित करना",
+    "नियोजित विकास के लिए बचत जुटाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall purpose of nationalisation",
+   "keyConcept": "Mobilise savings",
+   "en": "LIC was nationalised in 1956 mainly to mobilise people's savings for planned development.",
+   "hi": "LIC का राष्ट्रीयकरण 1956 में मुख्यतः नियोजित विकास के लिए जनता की बचत जुटाने हेतु किया गया था।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 39,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Budget",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the context of Indian Budget, which of the following is included in the revenue expenditure?",
+   "hi": "भारतीय बजट के संदर्भ में, निम्नलिखित में से किसे राजस्व व्यय में शामिल किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Subsidies",
+    "Expenditure on acquisition of combat aircraft",
+    "Expenditure on acquisition of naval ship",
+    "Expenditure on expressway construction"
+   ],
+   "hi": [
+    "उपदान",
+    "लड़ाकू विमानों के अधिग्रहण पर व्यय",
+    "नौसैनिक जहाज के अधिग्रहण पर व्यय",
+    "एक्सप्रेसवे निर्माण पर व्यय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distinguish revenue vs capital",
+   "keyConcept": "Subsidies",
+   "en": "Subsidies are revenue expenditure; buying aircraft/ships or building expressways creates assets, so they are capital expenditure.",
+   "hi": "उपदान राजस्व व्यय है; विमान/जहाज खरीदना या एक्सप्रेसवे बनाना परिसंपत्ति बनाता है, अतः वे पूंजीगत व्यय हैं।"
+  },
+  "sourceShift": "06 May 2026 Shift 3"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The first steel plants in independent India (Bhilai, Rourkela, and Durgapur) aimed at:",
+   "hi": "स्वतंत्र भारत में पहले इस्पात संयंत्रों (भिलाई, राउरकेला और दुर्गापुर) का उद्देश्य क्या था?"
+  },
+  "options": {
+   "en": [
+    "Dairy production",
+    "Export promotion",
+    "Self-sufficiency in steel and heavy industry",
+    "Rural employment"
+   ],
+   "hi": [
+    "डेयरी उत्पादन",
+    "निर्यात संवर्धन",
+    "इस्पात और भारी उद्योग में आत्मनिर्भरता",
+    "ग्रामीण रोजगार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall Second Five-Year Plan focus.",
+   "keyConcept": "Heavy industry",
+   "en": "These plants, set up in the Second Plan period, aimed at self-sufficiency in steel and heavy industry.",
+   "hi": "द्वितीय योजना काल में बने ये संयंत्र इस्पात और भारी उद्योग में आत्मनिर्भरता के लिए थे।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In a fixed exchange rate system, when some government action increases the exchange rate, this is called _______, making domestic currency cheaper.",
+   "hi": "एक स्थिर विनिमय दर प्रणाली में, जब कोई सरकारी कार्रवाई विनिमय दर को बढ़ाती है, तो इसे _______ कहा जाता है, जिससे घरेलू मुद्रा सस्ती हो जाती है।"
+  },
+  "options": {
+   "en": [
+    "depreciation",
+    "appreciation",
+    "devaluation",
+    "revaluation"
+   ],
+   "hi": [
+    "मूल्यह्रास (Depreciation)",
+    "मूल्यवृद्धि (Appreciation)",
+    "अवमूल्यन (Devaluation)",
+    "अधिमूल्यन (Revaluation)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Government action in fixed system vs market movement.",
+   "keyConcept": "Devaluation",
+   "en": "Officially lowering currency value in a fixed-rate system is devaluation; depreciation is market-driven.",
+   "hi": "स्थिर दर प्रणाली में आधिकारिक रूप से मुद्रा मूल्य घटाना अवमूल्यन है; मूल्यह्रास बाजार से होता है।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "By 1990, India's external debt had become:",
+   "hi": "1990 तक, भारत का बाहरी ऋण बन गया था:"
+  },
+  "options": {
+   "en": [
+    "Zero",
+    "Negligible",
+    "Manageable",
+    "Very high, leading to crisis"
+   ],
+   "hi": [
+    "शून्य",
+    "नगण्य",
+    "प्रबंधनीय",
+    "बहुत अधिक, जिससे संकट पैदा हुआ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the background of the 1991 crisis.",
+   "keyConcept": "External debt and BoP crisis",
+   "en": "By 1990 external debt was very high and reserves were critically low, leading to the 1991 balance-of-payments crisis.",
+   "hi": "1990 तक बाहरी ऋण बहुत अधिक हो गया था और विदेशी मुद्रा भंडार अत्यंत कम रह गया था, जिससे 1991 का भुगतान-संतुलन संकट आया।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the context of money supply in India, which of the following is NOT the Quantitative tool of Reserve bank of India?",
+   "hi": "भारत में मुद्रा आपूर्ति के संदर्भ में, निम्नलिखित में से कौन-सा भारतीय रिजर्व बैंक का मात्रात्मक उपकरण नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Cash Reserve Ratio",
+    "Bank rate",
+    "Open Market Operations",
+    "Moral suasion"
+   ],
+   "hi": [
+    "नकद आरक्षित अनुपात",
+    "बैंक दर",
+    "खुले बाजार परिचालन",
+    "नैतिक अनुनय"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Separate quantitative from qualitative tools.",
+   "keyConcept": "Moral suasion is qualitative",
+   "en": "CRR, bank rate and open market operations are quantitative tools; moral suasion is a qualitative tool of the RBI.",
+   "hi": "CRR, बैंक दर और खुले बाजार परिचालन मात्रात्मक उपकरण हैं; नैतिक अनुनय RBI का गुणात्मक उपकरण है।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the Human Development Index (HDI), the Education Index is measured using:",
+   "hi": "मानव विकास सूचकांक (HDI) में, शिक्षा सूचकांक को __ का उपयोग करके मापा जाता है।"
+  },
+  "options": {
+   "en": [
+    "Mean years of schooling & Expected years of schooling",
+    "Enrollment ratio & dropout ratio",
+    "Literacy rate & school enrollment ratio",
+    "Adult literacy rate & teacher-student ratio"
+   ],
+   "hi": [
+    "स्कूली शिक्षा के औसत वर्ष और स्कूली शिक्षा के अपेक्षित वर्ष",
+    "नामांकन अनुपात और ड्रॉपआउट अनुपात",
+    "साक्षरता दर और स्कूल नामांकन अनुपात",
+    "वयस्क साक्षरता दर और शिक्षक-छात्र अनुपात"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall HDI components",
+   "keyConcept": "Education Index",
+   "en": "The HDI education index combines mean years of schooling and expected years of schooling.",
+   "hi": "HDI का शिक्षा सूचकांक स्कूली शिक्षा के औसत वर्षों और अपेक्षित वर्षों को जोड़ता है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What is another name for a market economy?",
+   "hi": "बाजार अर्थव्यवस्था का दूसरा नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Communism",
+    "Feudalism",
+    "Capitalism",
+    "Socialism"
+   ],
+   "hi": [
+    "साम्यवाद",
+    "सामंतवाद",
+    "पूँजीवाद",
+    "समाजवाद"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall economic systems",
+   "keyConcept": "Market economy",
+   "en": "A market economy, driven by private ownership and prices, is also called capitalism.",
+   "hi": "निजी स्वामित्व और कीमतों से चलने वाली बाजार अर्थव्यवस्था को पूँजीवाद भी कहते हैं।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 35,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Geography",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "As per Census 2011, Rajasthan the biggest state in terms of area, has only _____ of the total population of India.",
+   "hi": "2011 की जनगणना के अनुसार, क्षेत्रफल की दृष्टि से सबसे बड़ा राज्य राजस्थान, भारत की कुल जनसंख्या का केवल ________ है।"
+  },
+  "options": {
+   "en": [
+    "5.5%",
+    "2.5%",
+    "1.5%",
+    "7.5%"
+   ],
+   "hi": [
+    "5.5%",
+    "2.5%",
+    "1.5%",
+    "7.5%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall Census 2011 shares",
+   "keyConcept": "Rajasthan population share",
+   "en": "Rajasthan held about 5.5 percent (5.67 percent) of India's population in Census 2011, the closest option.",
+   "hi": "जनगणना 2011 में राजस्थान में भारत की लगभग 5.5 प्रतिशत (5.67 प्रतिशत) जनसंख्या थी, यही सबसे निकट विकल्प है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the context of money supply in India, ____ refers to buying and selling of bonds issued by the Government of India in the open market.",
+   "hi": "भारत में मुद्रा आपूर्ति के संदर्भ में, ________ का तात्पर्य खुले बाजार में भारत सरकार द्वारा जारी बंधपत्र की खरीद और बिक्री से है।"
+  },
+  "options": {
+   "en": [
+    "Moral suasion",
+    "Margin requirement",
+    "Open market operation",
+    "Evergreening of loans"
+   ],
+   "hi": [
+    "नैतिक दबाव",
+    "सीमा अनिवार्यता",
+    "खुले बाजार की क्रियाएँ",
+    "ऋणों का सदाबहारीकरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall RBI tools",
+   "keyConcept": "Open market operations",
+   "en": "Buying and selling government bonds in the open market is called open market operation.",
+   "hi": "खुले बाजार में सरकारी बंधपत्रों की खरीद-बिक्री को खुले बाजार की क्रियाएँ कहते हैं।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 23,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Census",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In the Indian Census, the working population is classified into which of the following three categories?",
+   "hi": "भारतीय जनगणना में, कामकाजी आबादी को निम्नलिखित में से किन तीन श्रेणियों में वर्गीकृत किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Main workers, marginal workers, and non-workers",
+    "Agricultural, industrial, and service workers",
+    "Organized, unorganized, unemployed",
+    "Rural, urban, and migrant workers"
+   ],
+   "hi": [
+    "मुख्य श्रमिक, सीमांत श्रमिक और गैर-श्रमिक",
+    "कृषि, औद्योगिक और सेवा श्रमिक",
+    "संगठित, असंगठित, बेरोजगार",
+    "ग्रामीण, शहरी और प्रवासी श्रमिक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall Census worker classification.",
+   "keyConcept": "Main / marginal / non-workers",
+   "en": "The Census classifies people by work duration: main workers (183 days or more in the reference year), marginal workers (less than 183 days) and non-workers.",
+   "hi": "जनगणना लोगों को कार्य-अवधि से वर्गीकृत करती है: मुख्य श्रमिक (संदर्भ वर्ष में 183 दिन या अधिक), सीमांत श्रमिक (183 दिन से कम) और गैर-श्रमिक।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Agriculture",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In India, High yielding variety of seeds of ____ were used in Green Revolution.",
+   "hi": "भारत में, हरित क्रांति में ____ के उच्च उपज वाले बीज किस्मों का उपयोग किया गया था।"
+  },
+  "options": {
+   "en": [
+    "rice and wheat",
+    "sugarcane and tea",
+    "jowar and bajra",
+    "mustard and ragi"
+   ],
+   "hi": [
+    "चावल और गेहूँ",
+    "गन्ना और चाय",
+    "ज्वार और बाजरा",
+    "सरसों और रागी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the Green Revolution crops.",
+   "keyConcept": "HYV seeds",
+   "en": "The Green Revolution in India mainly used high-yielding variety seeds of wheat and rice.",
+   "hi": "भारत में हरित क्रांति में मुख्यतः गेहूँ और चावल के उच्च उपज वाले बीजों का उपयोग हुआ।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "National Income",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In the context of Indian economy, which of the following is correct regarding Personal disposable Income (PDI)?",
+   "hi": "भारतीय अर्थव्यवस्था के संदर्भ में, व्यक्तिगत प्रयोज्य आय (PDI) के संबंध में निम्नलिखित में से कौन सा सही है?"
+  },
+  "options": {
+   "en": [
+    "PDI = Personal Income - Personal tax payments + Non-tax payments",
+    "PDI = Personal Income - Personal tax payments - Non-tax payments",
+    "PDI = National Income - Personal tax payments + Non-tax payments",
+    "PDI = National Income - Personal tax payments - Non-tax payments"
+   ],
+   "hi": [
+    "PDI = व्यक्तिगत आय - व्यक्तिगत कर भुगतान + गैर-कर भुगतान",
+    "PDI = व्यक्तिगत आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान",
+    "PDI = राष्ट्रीय आय - व्यक्तिगत कर भुगतान + गैर-कर भुगतान",
+    "PDI = राष्ट्रीय आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the PDI formula.",
+   "keyConcept": "Personal Disposable Income",
+   "en": "Personal Disposable Income is what households can spend or save: PDI = Personal Income - personal tax payments - non-tax payments (fees, fines).",
+   "hi": "व्यक्तिगत प्रयोज्य आय वह है जो परिवार खर्च या बचत कर सकते हैं: PDI = व्यक्तिगत आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान (शुल्क, जुर्माना)।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economic Reforms 1991",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Why are the 1991 reforms sometimes linked to \"jobless growth\"?",
+   "hi": "1991 के सुधारों को कभी-कभी \"रोजगारहीन विकास\" से क्यों जोड़ा जाता है?"
+  },
+  "options": {
+   "en": [
+    "Rising share of employment in agriculture",
+    "High GDP growth without proportionate employment expansion",
+    "Educated unemployment went down sharply",
+    "Rural areas absorbed more labor"
+   ],
+   "hi": [
+    "कृषि में रोजगार का बढ़ता हिस्सा",
+    "आनुपातिक रोजगार विस्तार के बिना उच्च सकल घरेलू उत्पाद (GDP) वृद्धि",
+    "शिक्षित बेरोजगारी तेजी से घटी",
+    "ग्रामीण क्षेत्रों ने अधिक श्रम को अवशोषित किया"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Define jobless growth.",
+   "keyConcept": "GDP growth without matching jobs",
+   "en": "Jobless growth means GDP rose fast after the 1991 reforms while employment did not expand in proportion, as growth was led by capital-intensive and service sectors.",
+   "hi": "रोजगारहीन विकास का अर्थ है कि 1991 के सुधारों के बाद GDP तेजी से बढ़ी पर रोजगार उसी अनुपात में नहीं बढ़ा, क्योंकि विकास पूंजी-प्रधान और सेवा क्षेत्रों से आया।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Industrial Policy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The New Industrial Policy of 1980 aimed to:",
+   "hi": "1980 की नई औद्योगिक नीति का उद्देश्य था:"
+  },
+  "options": {
+   "en": [
+    "Encourage small-scale modernization and technology absorption.",
+    "Close private industries",
+    "Maintain strict public sector control",
+    "Nationalize major industries"
+   ],
+   "hi": [
+    "लघु-स्तरीय आधुनिकीकरण और प्रौद्योगिकी अवशोषण को प्रोत्साहित करना।",
+    "निजी उद्योगों को बंद करना",
+    "कठोर सार्वजनिक क्षेत्र नियंत्रण बनाए रखना",
+    "प्रमुख उद्योगों का राष्ट्रीयकरण करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the 1980 policy's nucleus-plant focus.",
+   "keyConcept": "Small-scale modernisation, technology absorption",
+   "en": "The 1980 Industrial Policy Statement promoted small-scale industry through nucleus plants, modernisation and technology absorption, rather than nationalisation or closing private industry.",
+   "hi": "1980 की औद्योगिक नीति ने न्यूक्लियस संयंत्रों, आधुनिकीकरण और प्रौद्योगिकी अवशोषण द्वारा लघु उद्योग को बढ़ावा दिया, न कि राष्ट्रीयकरण या निजी उद्योग बंद करने को।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Mixed Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following is not a function of government in a mixed economy?",
+   "hi": "निम्नलिखित में से कौन-सा मिश्रित अर्थव्यवस्था में सरकार का कार्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Setting prices of all goods",
+    "Regulation of markets",
+    "Provision of public goods",
+    "Redistribution of income"
+   ],
+   "hi": [
+    "सभी वस्तुओं के मूल्य निर्धारित करना",
+    "बाजारों का विनियमन",
+    "सार्वजनिक वस्तुओं का प्रावधान",
+    "आय का पुनर्वितरण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "In a mixed economy most prices are set by the market.",
+   "keyConcept": "Market sets most prices",
+   "en": "In a mixed economy the government regulates markets, provides public goods and redistributes income, but prices of most goods are set by market forces, not fixed for all goods by the government.",
+   "hi": "मिश्रित अर्थव्यवस्था में सरकार बाजारों का विनियमन, सार्वजनिक वस्तुओं का प्रावधान और आय का पुनर्वितरण करती है, पर अधिकांश वस्तुओं के मूल्य बाजार तय करता है, सरकार सभी मूल्य निर्धारित नहीं करती।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Liberalization and Globalization",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "What was a positive effect of liberalization and globalization on Indian industry?",
+   "hi": "भारतीय उद्योग पर उदारीकरण और वैश्वीकरण का सकारात्मक प्रभाव क्या था?"
+  },
+  "options": {
+   "en": [
+    "Decline in efficiency due to competition",
+    "Access to advanced technology and larger markets",
+    "Increased isolation of Indian firms",
+    "Complete withdrawal of the state from infrastructure"
+   ],
+   "hi": [
+    "प्रतिस्पर्धा के कारण दक्षता में गिरावट",
+    "उन्नत प्रौद्योगिकी और बड़े बाजारों तक पहुंच",
+    "भारतीय फर्मों का बढ़ता अलगाव",
+    "बुनियादी ढांचे से राज्य की पूर्ण वापसी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pick the positive effect.",
+   "keyConcept": "1991 reforms",
+   "en": "After the 1991 reforms Indian industry gained access to advanced technology, foreign investment and larger global markets.",
+   "hi": "1991 के सुधारों के बाद भारतीय उद्योग को उन्नत प्रौद्योगिकी, विदेशी निवेश और बड़े वैश्विक बाजारों तक पहुंच मिली।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Commanding Heights",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which industry was considered the \"commanding heights\" of the economy during 1950-1980?",
+   "hi": "1950-1980 के दौरान किस उद्योग को अर्थव्यवस्था की \"कमांडिंग हाइट्स\" (प्रमुख ऊँचाई) माना जाता था?"
+  },
+  "options": {
+   "en": [
+    "Textile",
+    "Handicrafts",
+    "Agriculture",
+    "Heavy industry, steel, energy"
+   ],
+   "hi": [
+    "वस्त्र उद्योग",
+    "हस्तशिल्प",
+    "कृषि",
+    "भारी उद्योग, इस्पात, ऊर्जा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall sectors reserved for the state.",
+   "keyConcept": "Industrial Policy 1956",
+   "en": "Heavy industry, steel and energy were the strategic 'commanding heights' kept mainly under state control in that period.",
+   "hi": "भारी उद्योग, इस्पात और ऊर्जा उस अवधि में मुख्यतः राज्य नियंत्रण में रखे गए रणनीतिक 'कमांडिंग हाइट्स' क्षेत्र थे।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Unemployment",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which type of unemployment is due to technological progress?",
+   "hi": "तकनीकी प्रगति के कारण किस प्रकार की बेरोजगारी होती है?"
+  },
+  "options": {
+   "en": [
+    "Seasonal",
+    "Disguised",
+    "Frictional",
+    "Structural"
+   ],
+   "hi": [
+    "मौसमी",
+    "प्रच्छन्न",
+    "घर्षणात्मक",
+    "संरचनात्मक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Match cause to type.",
+   "keyConcept": "Structural unemployment",
+   "en": "When technology makes existing skills obsolete, the resulting skill-mismatch unemployment is structural unemployment.",
+   "hi": "जब तकनीक मौजूदा कौशल को अप्रचलित कर देती है, तो कौशल-असंगति से होने वाली बेरोजगारी संरचनात्मक बेरोजगारी कहलाती है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Main Worker",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Main Worker in India is a person who works for at least ____ days in a year.",
+   "hi": "भारत में मुख्य कार्यकर्ता वह व्यक्ति होता है जो एक वर्ष में कम से कम ____ दिनों तक काम करता है।"
+  },
+  "options": {
+   "en": [
+    "83",
+    "90",
+    "100",
+    "183"
+   ],
+   "hi": [
+    "83",
+    "90",
+    "100",
+    "183"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Main worker = major part of year.",
+   "keyConcept": "183 days",
+   "en": "In the Census, a main worker works for at least six months, i.e. 183 days, in a year.",
+   "hi": "जनगणना में मुख्य कार्यकर्ता वर्ष में कम से कम छह महीने, अर्थात 183 दिन, काम करता है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which plan was terminated one year before completion due to the Indo-China war?",
+   "hi": "भारत-चीन युद्ध के कारण कौन सी योजना अपने पूरा होने से एक वर्ष पहले समाप्त कर दी गई थी?"
+  },
+  "options": {
+   "en": [
+    "First Plan",
+    "Second Plan",
+    "Third Plan",
+    "Fourth Plan"
+   ],
+   "hi": [
+    "पहली योजना",
+    "दूसरी योजना",
+    "तीसरी योजना",
+    "चौथी योजना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall which plan the 1962 war disrupted.",
+   "keyConcept": "Third Five-Year Plan",
+   "en": "The Third Five-Year Plan (1961-66) was the one severely disrupted by the 1962 Indo-China war (and the 1965 war), after which plan holidays followed.",
+   "hi": "तीसरी पंचवर्षीय योजना (1961-66) ही 1962 के भारत-चीन युद्ध (और 1965 के युद्ध) से गंभीर रूप से प्रभावित हुई, जिसके बाद योजना अवकाश आए।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "National income measured at constant prices is called:",
+   "hi": "स्थिर कीमतों पर मापी गई राष्ट्रीय आय को क्या कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "Real income",
+    "Nominal income",
+    "Disposable income",
+    "Net factor income"
+   ],
+   "hi": [
+    "वास्तविक आय",
+    "सांकेतिक आय",
+    "प्रयोज्य आय",
+    "शुद्ध कारक आय"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distinguish constant-price from current-price measurement.",
+   "keyConcept": "Real vs nominal income",
+   "en": "Income valued at base-year (constant) prices is real income; at current prices it would be nominal income.",
+   "hi": "आधार-वर्ष (स्थिर) कीमतों पर मापी गई आय वास्तविक आय है; चालू कीमतों पर यह सांकेतिक आय होती है।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Geography",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "As per census 2011, what is the literacy rate of Kerala?",
+   "hi": "जनगणना 2011 के अनुसार, केरल की साक्षरता दर क्या है?"
+  },
+  "options": {
+   "en": [
+    "94.00%",
+    "88.70%",
+    "87.10%",
+    "99.00%"
+   ],
+   "hi": [
+    "94.00%",
+    "88.70%",
+    "87.10%",
+    "99.00%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall Census 2011 state literacy figures.",
+   "keyConcept": "Kerala literacy 2011",
+   "en": "Kerala had the highest literacy rate in Census 2011 at 94.00%.",
+   "hi": "जनगणना 2011 में केरल की साक्षरता दर 94.00% के साथ सबसे अधिक थी।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 22,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "VAT",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The introduction of Value Added Tax (VAT) by Indian states before GST primarily aimed to",
+   "hi": "GST से पहले भारतीय राज्यों द्वारा मूल्य वर्धित कर (VAT) लागू करने का प्राथमिक उद्देश्य क्या था?"
+  },
+  "options": {
+   "en": [
+    "Replace all direct taxes with a single levy",
+    "Minimize the cascading effect of indirect taxation",
+    "Increase fiscal deficits through higher tax spending",
+    "Protect domestic producers by raising tariffs"
+   ],
+   "hi": [
+    "सभी प्रत्यक्ष करों को एकल लेवी से बदलना",
+    "अप्रत्यक्ष कराधान के कैस्केडिंग प्रभाव (कर पर कर) को न्यूनतम करना",
+    "उच्च कर व्यय के माध्यम से राजकोषीय घाटे को बढ़ाना",
+    "टैरिफ बढ़ाकर घरेलू उत्पादकों की रक्षा करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall purpose of VAT.",
+   "keyConcept": "Cascading effect",
+   "en": "VAT taxed only the value added at each stage with input credit, reducing the tax-on-tax cascading effect of the old sales tax.",
+   "hi": "VAT में इनपुट क्रेडिट के साथ केवल प्रत्येक चरण में जुड़े मूल्य पर कर लगता था, जिससे पुराने बिक्री कर का कर-पर-कर कैस्केडिंग प्रभाव घटा।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Five-Year Plans",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Fifth Five-Year Plan (1974–79) emphasized:",
+   "hi": "पांचवीं पंचवर्षीय योजना (1974-79) में किस पर जोर दिया गया था?"
+  },
+  "options": {
+   "en": [
+    "Export-led growth",
+    "Poverty alleviation (\"Garibi Hatao\")",
+    "Banking reforms",
+    "Heavy industry"
+   ],
+   "hi": [
+    "निर्यात-नेतृत्व विकास",
+    "गरीबी उन्मूलन (\"गरीबी हटाओ\")",
+    "बैंकिंग सुधार",
+    "भारी उद्योग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall plan objectives.",
+   "keyConcept": "Garibi Hatao",
+   "en": "The Fifth Plan's main objectives were removal of poverty ('Garibi Hatao') and self-reliance.",
+   "hi": "पांचवीं योजना के मुख्य उद्देश्य गरीबी हटाना ('गरीबी हटाओ') और आत्मनिर्भरता थे।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Unemployment",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Disguised unemployment is generally found in:",
+   "hi": "प्रच्छन्न बेरोजगारी आमतौर पर किस क्षेत्र में पाई जाती है?"
+  },
+  "options": {
+   "en": [
+    "Agricultural sector",
+    "IT sector",
+    "Industrial sector",
+    "Service sector"
+   ],
+   "hi": [
+    "कृषि क्षेत्र",
+    "आईटी क्षेत्र",
+    "औद्योगिक क्षेत्र",
+    "सेवा क्षेत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall unemployment types.",
+   "keyConcept": "Disguised unemployment",
+   "en": "In agriculture more people work than needed, so removing some does not reduce output — disguised unemployment.",
+   "hi": "कृषि में आवश्यकता से अधिक लोग काम करते हैं, कुछ को हटाने से उत्पादन नहीं घटता — यही प्रच्छन्न बेरोजगारी है।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "As per the World Bank's Logistics Performance Index 2023, India moved up to ____ rank in the Global Ranking in International Shipments category.",
+   "hi": "विश्व बैंक के लॉजिस्टिक्स प्रदर्शन सूचकांक (LPI) 2023 के अनुसार, भारत अंतर्राष्ट्रीय शिपमेंट श्रेणी में वैश्विक रैंकिंग में ____ स्थान पर पहुंच गया है।"
+  },
+  "options": {
+   "en": [
+    "22nd",
+    "12th",
+    "44th",
+    "31st"
+   ],
+   "hi": [
+    "22वें",
+    "12वें",
+    "44वें",
+    "31वें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall LPI 2023 ranks.",
+   "keyConcept": "22nd in shipments",
+   "en": "In LPI 2023 India ranked 22nd in the International Shipments category (overall rank 38th).",
+   "hi": "LPI 2023 में भारत अंतर्राष्ट्रीय शिपमेंट श्रेणी में 22वें स्थान पर रहा (समग्र रैंक 38वीं)।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following is NOT a denomination of notes demonetised in 1978?",
+   "hi": "निम्नलिखित में से कौन सा नोट 1978 में विमुद्रीकृत (demonetised) किए गए नोटों का मूल्यवर्ग (denomination) नहीं है?"
+  },
+  "options": {
+   "en": [
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "hi": [
+    "500",
+    "1000",
+    "5000",
+    "10000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall 1978 high-denomination demonetisation.",
+   "keyConcept": "1978: 1000, 5000, 10000",
+   "en": "In 1978 the 1000, 5000 and 10000 rupee notes were demonetised; the 500 rupee note was not among them.",
+   "hi": "1978 में 1000, 5000 और 10000 रुपये के नोट विमुद्रीकृत हुए थे; 500 रुपये का नोट उनमें नहीं था।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following is considered as a legal tender?",
+   "hi": "निम्नलिखित में से किसे वैध मुद्रा (लीगल टेंडर) माना जाता है?"
+  },
+  "options": {
+   "en": [
+    "Debit card",
+    "Coins",
+    "Cheque",
+    "Credit card"
+   ],
+   "hi": [
+    "डेबिट कार्ड",
+    "सिक्के",
+    "चेक",
+    "क्रेडिट कार्ड"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Legal tender must be accepted for debts.",
+   "keyConcept": "Coins",
+   "en": "Coins issued under the Coinage Act are legal tender (limited); cards and cheques are only payment instruments that a creditor may refuse.",
+   "hi": "सिक्का अधिनियम के तहत जारी सिक्के वैध मुद्रा (सीमित) हैं; कार्ड और चेक केवल भुगतान साधन हैं जिन्हें लेनदार अस्वीकार कर सकता है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Banking",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In the mega consolidation in public sector banks in 2020, which of the following banks were merged into Indian Bank?",
+   "hi": "2020 में सार्वजनिक क्षेत्र के बैंकों के महा-विलय (mega consolidation) में, निम्नलिखित में से किस बैंक का विलय इंडियन बैंक (Indian Bank) में किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Oriental Bank of Commerce and United Bank of India",
+    "Syndicate Bank",
+    "Andhra Bank and Corporation Bank",
+    "Allahabad Bank"
+   ],
+   "hi": [
+    "ओरिएंटल बैंक ऑफ कॉमर्स और यूनाइटेड बैंक ऑफ इंडिया",
+    "सिंडिकेट बैंक",
+    "आंध्रा बैंक और कॉर्पोरेशन बैंक",
+    "इलाहाबाद बैंक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall 2020 anchor-bank mergers.",
+   "keyConcept": "Allahabad Bank into Indian Bank",
+   "en": "In the 2020 mega consolidation, Allahabad Bank was merged into Indian Bank, the anchor bank.",
+   "hi": "2020 के महा-विलय में इलाहाबाद बैंक का विलय एंकर बैंक इंडियन बैंक में किया गया था।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Insurance Reforms",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "In _____, the Government of India set up a committee under the chairmanship of RN Malhotra, former Governor of RBI, to propose recommendations for reforms in the insurance sector.",
+   "hi": "____ में, भारत सरकार ने बीमा क्षेत्र में सुधारों के लिए सिफारिशें प्रस्तावित करने हेतु आर.बी.आई. के पूर्व गवर्नर आर.एन. मल्होत्रा की अध्यक्षता में एक समिति गठित की थी।"
+  },
+  "options": {
+   "en": [
+    "1983",
+    "1963",
+    "1993",
+    "1999"
+   ],
+   "hi": [
+    "1983",
+    "1963",
+    "1993",
+    "1999"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall Malhotra Committee year.",
+   "keyConcept": "1993",
+   "en": "The Malhotra Committee on insurance sector reforms was set up in 1993 under former RBI Governor R. N. Malhotra.",
+   "hi": "बीमा क्षेत्र सुधारों पर मल्होत्रा समिति 1993 में पूर्व RBI गवर्नर आर. एन. मल्होत्रा की अध्यक्षता में गठित हुई थी।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Budget",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "When tax collection exceeds the required expenditure, the budget is said to be ____.",
+   "hi": "जब कर संग्रह आवश्यक व्यय से अधिक हो जाता है, तो बजट को ______ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "deficit budget",
+    "surplus budget",
+    "balanced budget",
+    "zero budget"
+   ],
+   "hi": [
+    "घाटे का बजट",
+    "अधिक्य बजट",
+    "संतुलित बजट",
+    "शून्य बजट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compare receipts and expenditure.",
+   "keyConcept": "Receipts > expenditure = surplus",
+   "en": "When government receipts, mainly tax collection, exceed expenditure, the budget is a surplus budget.",
+   "hi": "जब सरकारी प्राप्तियाँ, मुख्यतः कर संग्रह, व्यय से अधिक होती हैं, तो बजट अधिक्य बजट कहलाता है।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Services Exports",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "What was the share of India's services exports in 1993 in world services?",
+   "hi": "1993 में विश्व सेवा निर्यात में भारत के सेवा निर्यात का हिस्सा कितना था?"
+  },
+  "options": {
+   "en": [
+    "0.5%",
+    "5%",
+    "8%",
+    "12%"
+   ],
+   "hi": [
+    "0.5%",
+    "5%",
+    "8%",
+    "12%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall early-1990s share.",
+   "keyConcept": "0.5% in 1993",
+   "en": "In 1993 India's share in world services exports was only about 0.5%, before the IT services boom.",
+   "hi": "1993 में विश्व सेवा निर्यात में भारत का हिस्सा केवल लगभग 0.5% था, IT सेवा उछाल से पहले।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 39,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "\"RESIDEX\" Index in India is related to which of the following?",
+   "hi": "भारत में \"रेजिडेक्स\" सूचकांक निम्नलिखित में से किससे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Stock Market Performance",
+    "Industrial Production",
+    "Agricultural Commodity",
+    "Housing Price"
+   ],
+   "hi": [
+    "शेयर बाजार का प्रदर्शन",
+    "औद्योगिक उत्पादन",
+    "कृषि वस्तु",
+    "आवास मूल्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall NHB index.",
+   "keyConcept": "RESIDEX = housing price index",
+   "en": "RESIDEX is India's housing price index, launched by the National Housing Bank.",
+   "hi": "रेजिडेक्स भारत का आवास मूल्य सूचकांक है, जिसे राष्ट्रीय आवास बैंक ने शुरू किया था।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Budget",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "When was the gender budgeting introduced in India?",
+   "hi": "भारत में लिंगगत बजट कब शुरू किया गया था?"
+  },
+  "options": {
+   "en": [
+    "1991-1992",
+    "1997-1998",
+    "2005-2006",
+    "2020-2021"
+   ],
+   "hi": [
+    "1991-1992",
+    "1997-1998",
+    "2005-2006",
+    "2020-2021"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall budget reform year.",
+   "keyConcept": "Gender budgeting 2005-06",
+   "en": "Gender budgeting was introduced in India with the Union Budget 2005-06, with the first Gender Budget Statement.",
+   "hi": "भारत में लिंग बजट केंद्रीय बजट 2005-06 से शुरू हुआ, पहले जेंडर बजट विवरण के साथ।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Critical Minerals",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following statement is correct regarding Critical minerals? I. Critical minerals are the building blocks of a modern economy. II. Critical minerals are fast becoming the oil of the 21st century.",
+   "hi": "क्रिटिकल मिनरलों के संदर्भ में निम्नलिखित में से कौन सा कथन सही है? I. क्रिटिकल मिनरल आधुनिक अर्थव्यवस्था के निर्माण खंड हैं। II. क्रिटिकल मिनरल तेजी से 21वीं सदी का तेल बनते जा रहे हैं।"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II",
+    "I तथा II दोनों",
+    "ना तो I तथा ना ही II"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Assess both statements.",
+   "keyConcept": "Critical minerals",
+   "en": "Both statements are correct: critical minerals underpin modern technology and are increasingly called the oil of the 21st century.",
+   "hi": "दोनों कथन सही हैं: क्रिटिकल मिनरल आधुनिक तकनीक की नींव हैं और इन्हें तेजी से 21वीं सदी का तेल कहा जा रहा है।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 37,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "PM Gati Shakti",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is the driving engine of the PM Gati Shakti initiative? I. Mass Transport II. Logistics Infrastructure",
+   "hi": "निम्नलिखित में से कौन पीएम गति शक्ति पहल का प्रेरक वाहक है? I. जन परिवहन II. लॉजिस्टिक्स इन्फ्रास्ट्रक्चर"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II",
+    "I तथा II दोनों",
+    "न तो I तथा न ही II"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the seven engines.",
+   "keyConcept": "Gati Shakti engines",
+   "en": "Both mass transport and logistics infrastructure are among the seven engines of PM Gati Shakti.",
+   "hi": "जन परिवहन और लॉजिस्टिक्स इन्फ्रास्ट्रक्चर दोनों पीएम गति शक्ति के सात इंजनों में शामिल हैं।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 25,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Five Year Plans",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following was the target of Tenth five year plan of India? I. Improvement in Literacy. II. Reduction in infant and maternal mortality rates.",
+   "hi": "भारत की दसवीं पंचवर्षीय योजना का लक्ष्य निम्नलिखित में से क्या था? I. साक्षरता में सुधार। II. शिशु एवं मातृ मृत्यु दर में कमी।"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II",
+    "I तथा II दोनों",
+    "ना तो I तथा ना ही II"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check both stated targets.",
+   "keyConcept": "Tenth Plan (2002-2007)",
+   "en": "The Tenth Plan set monitorable targets including literacy improvement and reduction in infant and maternal mortality, so both I and II are correct.",
+   "hi": "दसवीं योजना में साक्षरता सुधार और शिशु व मातृ मृत्यु दर में कमी सहित निगरानी-योग्य लक्ष्य थे, अतः I और II दोनों सही हैं।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In the context of Budget, which of the following includes assets and liabilities of the government?",
+   "hi": "बजट के संदर्भ में, निम्नलिखित में से किसमें सरकार की संपत्तियां तथा देनदारियां शामिल हैं?"
+  },
+  "options": {
+   "en": [
+    "Revenue account",
+    "Capital account",
+    "Escrow account",
+    "Forex account"
+   ],
+   "hi": [
+    "राजस्व खाता",
+    "पूँजी खाता",
+    "निलंब खाता",
+    "विदेशी मुद्रा खाता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distinguish revenue vs capital.",
+   "keyConcept": "Capital account",
+   "en": "The capital account covers transactions creating assets or liabilities; the revenue account covers recurring income and expenditure.",
+   "hi": "पूँजी खाते में संपत्ति या देनदारी बनाने वाले लेन-देन आते हैं; राजस्व खाते में आवर्ती आय-व्यय आता है।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 36,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Banking",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In the context of Mega consolidation in public sector banks, the Andhra Bank was amalgamated into ____.",
+   "hi": "सार्वजनिक क्षेत्र के बैंकों में मेगा विलय के संदर्भ में, आंध्रा बैंक को ______ में समामेलित किया गया था।"
+  },
+  "options": {
+   "en": [
+    "Union Bank of India",
+    "Indian Bank",
+    "Punjab National Bank",
+    "Canara Bank"
+   ],
+   "hi": [
+    "यूनियन बैंक ऑफ इंडिया",
+    "इंडियन बैंक",
+    "पंजाब नेशनल बैंक",
+    "केनरा बैंक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall 2020 bank mergers.",
+   "keyConcept": "PSB consolidation",
+   "en": "Andhra Bank (with Corporation Bank) was amalgamated into Union Bank of India in 2020.",
+   "hi": "आंध्रा बैंक (कॉरपोरेशन बैंक सहित) 2020 में यूनियन बैंक ऑफ इंडिया में समामेलित हुआ।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices and Reports",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The National Multidimensional Poverty Index (MPI) in India, released by which of the following?",
+   "hi": "राष्ट्रीय बहुआयामी गरीबी सूचकांक (एम.पी.आई.) निम्नलिखित में से किसके द्वारा जारी किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "NITI Aayog",
+    "IDSA",
+    "NHRC",
+    "IIB"
+   ],
+   "hi": [
+    "नीति आयोग",
+    "आई.डी.एस.ए.",
+    "एन.एच.आर.सी.",
+    "आई.आई.बी."
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the releasing body.",
+   "keyConcept": "National MPI",
+   "en": "India's National Multidimensional Poverty Index is released by NITI Aayog.",
+   "hi": "भारत का राष्ट्रीय बहुआयामी गरीबी सूचकांक नीति आयोग द्वारा जारी किया जाता है।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indices and Reports",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which of the following indices is NOT published by World Economic Forum?",
+   "hi": "निम्नलिखित में से कौन सा सूचकांक वर्ल्ड इकोनॉमिक फोरम द्वारा प्रकाशित नहीं किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Global Gender Gap Index",
+    "Energy Transition Index",
+    "Global Competitiveness Index",
+    "Human Development Index"
+   ],
+   "hi": [
+    "ग्लोबल जेंडर गैप इंडेक्स",
+    "एनर्जी ट्रांजिशन इंडेक्स",
+    "ग्लोबल कंपटीटिवनेस इंडेक्स",
+    "ह्यूमन डेवलपमेंट इंडेक्स"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "HDI is UNDP's.",
+   "keyConcept": "WEF indices",
+   "en": "HDI is published by UNDP, not WEF; the other three are WEF indices.",
+   "hi": "HDI UNDP द्वारा प्रकाशित होता है, WEF द्वारा नहीं; अन्य तीन WEF के सूचकांक हैं।"
+  },
+  "sourceShift": "25 May 2026 Shift 1"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "International Organisations",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The MERCOSUR is a trading bloc associated with which of the following continent?",
+   "hi": "मरकोसुर निम्नलिखित में से किस महाद्वीप से संबंधित एक व्यापारिक समूह है?"
+  },
+  "options": {
+   "en": [
+    "Asia",
+    "Europe",
+    "Africa",
+    "South America"
+   ],
+   "hi": [
+    "एशिया",
+    "यूरोप",
+    "अफ्रीका",
+    "दक्षिण अमेरिका"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall MERCOSUR member countries.",
+   "keyConcept": "MERCOSUR, South America",
+   "en": "MERCOSUR is a South American trading bloc whose founding members include Argentina, Brazil, Paraguay and Uruguay.",
+   "hi": "मरकोसुर दक्षिण अमेरिका का व्यापारिक समूह है, जिसके संस्थापक सदस्यों में अर्जेंटीना, ब्राज़ील, पराग्वे और उरुग्वे हैं।"
+  },
+  "sourceShift": "25 May 2026 Shift 2"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economic Reforms",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Before 1991, which sector faced heavy regulation through licensing, quotas, and price controls?",
+   "hi": "1991 से पहले किस क्षेत्र को लाइसेंसिंग, कोटा और मूल्य नियंत्रण के माध्यम से भारी विनियमन का सामना करना पड़ा था?"
+  },
+  "options": {
+   "en": [
+    "Agriculture",
+    "Consumer and small-scale industries",
+    "Heavy industry",
+    "Banking only"
+   ],
+   "hi": [
+    "कृषि",
+    "उपभोक्ता और लघु उद्योग",
+    "भारी उद्योग",
+    "केवल बैंकिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the licence-permit raj.",
+   "keyConcept": "Heavy industry regulation",
+   "en": "Before 1991 heavy industry was tightly controlled through industrial licensing, production quotas and price controls.",
+   "hi": "1991 से पहले भारी उद्योग औद्योगिक लाइसेंसिंग, उत्पादन कोटा और मूल्य नियंत्रण से कड़ाई से नियंत्रित था।"
+  },
+  "sourceShift": "26 May 2026 Shift 1"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economic Reforms",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which trend shows that the 1991 reforms improved India's external sector stability?",
+   "hi": "कौन सी प्रवृत्ति दर्शाती है कि 1991 के सुधारों से भारत के बाह्य क्षेत्र की स्थिरता में सुधार हुआ?"
+  },
+  "options": {
+   "en": [
+    "Continuous fall in foreign exchange reserves after 1991",
+    "External debt doubled in the 1990s",
+    "Strong rise in foreign exchange reserves over time",
+    "Decline in foreign investment inflows"
+   ],
+   "hi": [
+    "1991 के बाद विदेशी मुद्रा भंडार में लगातार गिरावट",
+    "1990 के दशक में विदेशी ऋण दोगुना हो गया",
+    "समय के साथ विदेशी मुद्रा भंडार में मजबूत वृद्धि",
+    "विदेशी निवेश प्रवाह में गिरावट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Reserves after the 1991 crisis.",
+   "keyConcept": "Rising forex reserves",
+   "en": "After 1991 India's foreign exchange reserves rose strongly over time, showing external stability.",
+   "hi": "1991 के बाद भारत के विदेशी मुद्रा भंडार में समय के साथ मजबूत वृद्धि हुई, जो बाह्य स्थिरता दर्शाती है।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Banking Institutions",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "When was NABARD (National Bank for Agriculture and Rural Development) established?",
+   "hi": "NABARD (राष्ट्रीय कृषि और ग्रामीण विकास बैंक) की स्थापना कब हुई थी?"
+  },
+  "options": {
+   "en": [
+    "1969",
+    "1972",
+    "1982",
+    "1990"
+   ],
+   "hi": [
+    "1969",
+    "1972",
+    "1982",
+    "1990"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Established 12 July of this year.",
+   "keyConcept": "NABARD, 1982",
+   "en": "NABARD was established on 12 July 1982.",
+   "hi": "नाबार्ड की स्थापना 12 जुलाई 1982 को हुई।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 34,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Trade",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which country has been India's largest trading partner most recently?",
+   "hi": "हाल ही में कौन सा देश भारत का सबसे बड़ा व्यापारिक साझेदार रहा है?"
+  },
+  "options": {
+   "en": [
+    "United States of America",
+    "People's Republic of China",
+    "United Arab Emirates",
+    "Japan"
+   ],
+   "hi": [
+    "संयुक्त राज्य अमेरिका",
+    "जनवादी गणराज्य चीन",
+    "संयुक्त अरब अमीरात",
+    "जापान"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use the latest complete financial year.",
+   "keyConcept": "USA largest in FY2024-25",
+   "en": "In FY2024-25 India's total trade with the USA (about $131.8 billion) exceeded trade with China (about $127.7 billion), making the USA the largest trading partner most recently.",
+   "hi": "वित्त वर्ष 2024-25 में अमेरिका के साथ भारत का कुल व्यापार (लगभग $131.8 अरब) चीन के साथ व्यापार (लगभग $127.7 अरब) से अधिक था, अतः हाल ही में अमेरिका सबसे बड़ा व्यापारिक साझेदार है।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economic Reforms",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which external event in the early 1990s worsened India's balance of payments crisis?",
+   "hi": "1990 के दशक के आरंभ में किस बाह्य घटना ने भारत के भुगतान संतुलन संकट को और बदतर बना दिया?"
+  },
+  "options": {
+   "en": [
+    "Asian financial crisis",
+    "Gulf War and rising oil prices",
+    "Collapse of the Soviet Union",
+    "Fall in agricultural exports"
+   ],
+   "hi": [
+    "एशियाई वित्तीय संकट",
+    "खाड़ी युद्ध और बढ़ती तेल कीमतें",
+    "सोवियत संघ का पतन",
+    "कृषि निर्यात में गिरावट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall 1990-91 oil shock.",
+   "keyConcept": "Gulf War oil shock",
+   "en": "The Gulf War pushed oil prices up sharply, raising India's import bill and draining reserves.",
+   "hi": "खाड़ी युद्ध से तेल की कीमतें तेज़ी से बढ़ीं, जिससे भारत का आयात बिल बढ़ा और विदेशी मुद्रा भंडार घटा।"
+  },
+  "sourceShift": "26 May 2026 Shift 3"
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Green Revolution",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "In India, the Green Revolution primarily refers to ____.",
+   "hi": "भारत में, हरित क्रांति मुख्य रूप से ____ को संदर्भित करती है।"
+  },
+  "options": {
+   "en": [
+    "a large increase in the production of food grains",
+    "a large increase in the area of green cover of the country",
+    "a large increase in the production of horticulture",
+    "a large increase in the production of shrimp farming"
+   ],
+   "hi": [
+    "खाद्यान्न उत्पादन में भारी वृद्धि",
+    "देश के हरित आवरण क्षेत्र में भारी वृद्धि",
+    "बागवानी उत्पादन में भारी वृद्धि",
+    "झींगा पालन के उत्पादन में भारी वृद्धि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "HYV seeds for wheat and rice.",
+   "keyConcept": "Food grain production",
+   "en": "The Green Revolution was the large rise in food-grain production through HYV seeds and modern inputs.",
+   "hi": "हरित क्रांति HYV बीजों और आधुनिक साधनों से खाद्यान्न उत्पादन में भारी वृद्धि थी।"
+  },
+  "sourceShift": "26 May 2026 Shift 3"
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Five-Year Plans",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "During the Fourth Five-Year Plan (1969-74), one of the central industrial objectives was",
+   "hi": "चौथी पंचवर्षीय योजना (1969-74) के दौरान, केंद्रीय औद्योगिक उद्देश्यों में से एक था।"
+  },
+  "options": {
+   "en": [
+    "Import substitution in consumer goods only",
+    "Liberalization of foreign trade policies",
+    "Prioritizing IT and service industries",
+    "Self-reliance through strengthening heavy industries and reducing foreign aid"
+   ],
+   "hi": [
+    "केवल उपभोक्ता वस्तुओं में आयात प्रतिस्थापन",
+    "विदेश व्यापार नीतियों का उदारीकरण",
+    "आईटी और सेवा उद्योगों को प्राथमिकता देना",
+    "भारी उद्योगों को मजबूत करने और विदेशी सहायता को कम करने के माध्यम से आत्मनिर्भरता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Growth with stability and self-reliance.",
+   "keyConcept": "Fourth Five-Year Plan",
+   "en": "A central objective was self-reliance by strengthening heavy industries and reducing foreign aid.",
+   "hi": "एक केंद्रीय उद्देश्य भारी उद्योगों को मजबूत कर और विदेशी सहायता घटाकर आत्मनिर्भरता था।"
+  },
+  "sourceShift": "27 May 2026 Shift 1"
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Government Schemes",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Pradhan Mantri Shram Yogi Maan-Dhan (PM-SYM) scheme is designed for which group?",
+   "hi": "प्रधानमंत्री श्रम योगी मान-धन (PM-SYM) योजना किस समूह के लिए बनाई गई है?"
+  },
+  "options": {
+   "en": [
+    "Housewives",
+    "Corporate Sector Professionals",
+    "Unorganized Sector Workers",
+    "Government Employees"
+   ],
+   "hi": [
+    "गृहिणियों",
+    "कॉर्पोरेट क्षेत्र के पेशेवर",
+    "असंगठित क्षेत्र के श्रमिकों",
+    "सरकारी कर्मचारियों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pension for informal workers.",
+   "keyConcept": "PM-SYM",
+   "en": "PM-SYM is designed for unorganized sector workers.",
+   "hi": "PM-SYM असंगठित क्षेत्र के श्रमिकों के लिए बनाई गई है।"
+  },
+  "sourceShift": "27 May 2026 Shift 1"
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 33,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Institutions",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which institution is entrusted with the formulation and implementation of India's foreign trade policy?",
+   "hi": "भारत की विदेश व्यापार नीति के निर्माण और कार्यान्वयन का दायित्व किस संस्था को सौंपा गया है?"
+  },
+  "options": {
+   "en": [
+    "Reserve Bank of India (RBI)",
+    "NITI Aayog",
+    "Directorate General of Foreign Trade (DGFT)",
+    "Ministry of Home Affairs"
+   ],
+   "hi": [
+    "भारतीय रिजर्व बैंक (आरबीआई)",
+    "नीति आयोग",
+    "विदेश व्यापार महानिदेशालय (डीजीएफटी)",
+    "गृह मंत्रालय"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DGFT under Commerce Ministry.",
+   "keyConcept": "Foreign trade policy",
+   "en": "The DGFT formulates and implements India's foreign trade policy.",
+   "hi": "डीजीएफटी भारत की विदेश व्यापार नीति बनाता और लागू करता है।"
+  },
+  "sourceShift": "27 May 2026 Shift 1"
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 24,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Fiscal Reforms",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which key fiscal reform was expanded in India in the 1990s, after the 1991 reforms, to strengthen revenue collection?",
+   "hi": "राजस्व संग्रहण को मजबूत करने के लिए 1991 के सुधारों के बाद 1990 के दशक में भारत में किस प्रमुख राजकोषीय सुधार का विस्तार किया गया?"
+  },
+  "options": {
+   "en": [
+    "Increasing subsidies",
+    "Introduction of Goods and Services Tax (GST)",
+    "Simplifying indirect taxes through MODVAT",
+    "Removing income tax completely"
+   ],
+   "hi": [
+    "सब्सिडी में वृद्धि",
+    "वस्तु एवं सेवा कर (जीएसटी) का परिचय",
+    "मॉड वैट (MODVAT) के माध्यम से अप्रत्यक्ष करों को सरल बनाना",
+    "आयकर को पूरी तरह से हटाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Fiscal Reforms",
+   "en": "In the 1990s MODVAT input-tax credit was expanded to simplify indirect taxes and curb cascading; GST came much later, in 2017.",
+   "hi": "1990 के दशक में MODVAT इनपुट-कर क्रेडिट का विस्तार अप्रत्यक्ष करों को सरल बनाने के लिए किया गया; GST बहुत बाद में 2017 में आया।"
+  },
+  "sourceShift": "27 May 2026 Shift 2",
+  "sourceNote": "Timeframe narrowed to the 1990s so GST (2017) does not also fit. Original defect note: AMBIGUOUS: GST (2017) also literally fits 'after 1991' and MODVAT began in 1986 (expanded post-1991); site answer C kept, verify against official key before live."
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Where was India's first Export Processing Zone (EPZ) set up?",
+   "hi": "भारत का पहला निर्यात प्रसंस्करण क्षेत्र (ई.पी.जेड.) कहां स्थापित किया गया था?"
+  },
+  "options": {
+   "en": [
+    "Paradip",
+    "Kandla",
+    "Mundra",
+    "Haldia"
+   ],
+   "hi": [
+    "पारादीप",
+    "कांडला",
+    "मुंद्रा",
+    "हल्दिया"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Economy",
+   "en": "India's first EPZ was set up at Kandla, Gujarat, in 1965.",
+   "hi": "भारत का पहला EPZ 1965 में कांडला, गुजरात में स्थापित हुआ था।"
+  },
+  "sourceShift": "27 May 2026 Shift 2"
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economic Reforms",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "India's 1991 external sector reforms included a move towards trade liberalization. Which measure best exemplifies this policy shift?",
+   "hi": "भारत के 1991 के बाह्य क्षेत्र सुधारों में व्यापार उदारीकरण की दिशा में एक कदम शामिल था। कौन सा उपाय इस नीतिगत बदलाव का सबसे अच्छा उदाहरण है?"
+  },
+  "options": {
+   "en": [
+    "Imposing higher tariffs to protect domestic industries",
+    "Abolishing the import licensing system for most goods",
+    "Increasing quantitative restrictions on imports",
+    "Fixing export quotas to control foreign exchange reserves."
+   ],
+   "hi": [
+    "घरेलू उद्योगों की सुरक्षा के लिए उच्च टैरिफ लगाना",
+    "अधिकांश वस्तुओं के लिए आयात लाइसेंस प्रणाली को समाप्त करना",
+    "आयात पर मात्रात्मक प्रतिबंध बढ़ाना",
+    "फॉरेन एक्सचेंज रिज़र्व को कंट्रोल करने के लिए एक्सपोर्ट कोटा तय करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Economic Reforms",
+   "en": "Trade liberalization meant abolishing import licensing for most goods.",
+   "hi": "व्यापार उदारीकरण का अर्थ अधिकांश वस्तुओं के लिए आयात लाइसेंस प्रणाली समाप्त करना था।"
+  },
+  "sourceShift": "27 May 2026 Shift 3"
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The First Economic Survey of India was presented in:",
+   "hi": "भारत का पहला आर्थिक सर्वेक्षण ________ में प्रस्तुत किया गया था।"
+  },
+  "options": {
+   "en": [
+    "1947-48",
+    "1950-51",
+    "1951-52",
+    "1952-53"
+   ],
+   "hi": [
+    "1947-48",
+    "1950-51",
+    "1951-52",
+    "1952-53"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Economy",
+   "en": "India's first Economic Survey was presented in 1950-51.",
+   "hi": "भारत का पहला आर्थिक सर्वेक्षण 1950-51 में प्रस्तुत किया गया था।"
+  },
+  "sourceShift": "27 May 2026 Shift 3"
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 31,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "How does India Post act as a catalyst for the rural economy?",
+   "hi": "भारत डाक ग्रामीण अर्थव्यवस्था के लिए उत्प्रेरक के रूप में कैसे कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "Digital services & microcredit expansion",
+    "Water supply",
+    "Health insurance",
+    "Telecom services"
+   ],
+   "hi": [
+    "डिजिटल सेवाएँ और माइक्रोक्रेडिट विस्तार",
+    "जल आपूर्ति",
+    "स्वास्थ्य बीमा",
+    "दूरसंचार सेवाएँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Economy",
+   "en": "India Post drives the rural economy through digital services and microcredit expansion via its post-office/IPPB network.",
+   "hi": "भारत डाक अपने डाकघर/IPPB नेटवर्क से डिजिटल सेवाओं और माइक्रोक्रेडिट विस्तार द्वारा ग्रामीण अर्थव्यवस्था को गति देता है।"
+  },
+  "sourceShift": "27 May 2026 Shift 3"
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 21,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which sector was given top priority in India's Second Five-Year Plan?",
+   "hi": "भारत की दूसरी पंचवर्षीय योजना में किस क्षेत्र को सर्वोच्च प्राथमिकता दी गई?"
+  },
+  "options": {
+   "en": [
+    "Agriculture",
+    "Heavy industry",
+    "Services",
+    "Small-scale enterprises"
+   ],
+   "hi": [
+    "कृषि",
+    "भारी उद्योग",
+    "सेवाएं",
+    "लघु उद्योग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall plan priorities.",
+   "keyConcept": "Second Plan - heavy industry",
+   "en": "The Second Five-Year Plan (1956-61), based on the Mahalanobis model, gave top priority to heavy and basic industries.",
+   "hi": "दूसरी पंचवर्षीय योजना (1956-61) महालनोबिस मॉडल पर आधारित थी और इसमें भारी व मूल उद्योगों को सर्वोच्च प्राथमिकता दी गई।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 22,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The concept of five year plans of India was borrowed from _____.",
+   "hi": "भारत की पंचवर्षीय योजनाओं की अवधारणा ______ से उधार ली गई थी।"
+  },
+  "options": {
+   "en": [
+    "United Kingdom",
+    "United states of America",
+    "France",
+    "Former Soviet Union"
+   ],
+   "hi": [
+    "यूनाइटेड किंगडम",
+    "संयुक्त राज्य अमेरिका",
+    "फ्रांस",
+    "पूर्व सोवियत संघ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the source country.",
+   "keyConcept": "Five-Year Plans from USSR",
+   "en": "India adopted the idea of five-year planning from the former Soviet Union (USSR).",
+   "hi": "भारत ने पंचवर्षीय योजना की अवधारणा पूर्व सोवियत संघ (USSR) से ली थी।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Indian Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "Which index is used to measure headline inflation in India?",
+   "hi": "भारत में हेडलाइन मुद्रास्फीति को मापने के लिए किस सूचकांक का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Consumer Price Index Combined",
+    "Gross Domestic Product Deflator",
+    "Index of Industrial Production",
+    "Wholesale Price Index"
+   ],
+   "hi": [
+    "उपभोक्ता मूल्य सूचकांक संयुक्त (कंबाइंड)",
+    "सकल घरेलू उत्पाद अवस्फीतिकारक (जीडीपी डिफ्लेटर)",
+    "औद्योगिक उत्पादन सूचकांक",
+    "थोक मूल्य सूचकांक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall inflation index.",
+   "keyConcept": "CPI Combined",
+   "en": "Headline inflation in India is measured by the Consumer Price Index (Combined).",
+   "hi": "भारत में हेडलाइन मुद्रास्फीति उपभोक्ता मूल्य सूचकांक (संयुक्त) से मापी जाती है।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which statement best captures the industrial performance of India during the Third Five-Year Plan (1961-66)?",
+   "hi": "निम्नलिखित में से कौन सा कथन तीसरी पंचवर्षीय योजना (1961-66) के दौरान भारत के औद्योगिक प्रदर्शन को सबसे अच्छी तरह दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The plan failed due to wars and droughts, leading to import dependence",
+    "Industry grew as expected, while agriculture stagnated",
+    "Industrial output doubled despite fiscal imbalances",
+    "The Plan marked the beginning of privatization and liberalization"
+   ],
+   "hi": [
+    "युद्धों और सूखे के कारण योजना विफल रही, जिससे आयात पर निर्भरता बढ़ गई",
+    "उद्योग में उम्मीद के मुताबिक वृद्धि हुई, जबकि कृषि स्थिर रही",
+    "राजकोषीय असंतुलन के बावजूद औद्योगिक उत्पादन दोगुना हो गया",
+    "योजना ने निजीकरण और उदारीकरण की शुरुआत को चिह्नित किया"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall Third Plan setbacks.",
+   "keyConcept": "Third Five-Year Plan",
+   "en": "The 1962 and 1965 wars and the 1965-66 drought derailed the Third Plan and increased import dependence.",
+   "hi": "1962 और 1965 के युद्धों तथा 1965-66 के सूखे ने तीसरी योजना को विफल किया और आयात निर्भरता बढ़ाई।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The Fifth Five-Year Plan (1974-1979) focused on:",
+   "hi": "पांचवीं पंचवर्षीय योजना (1974-1979) मुख्य रूप से किस पर केंद्रित थी?"
+  },
+  "options": {
+   "en": [
+    "Trade liberalization",
+    "Export-oriented growth",
+    "Poverty alleviation and employment generation",
+    "Industrialization only"
+   ],
+   "hi": [
+    "व्यापार उदारीकरण",
+    "निर्यात-उन्मुख विकास",
+    "गरीबी उन्मूलन और रोजगार सृजन",
+    "केवल औद्योगिकीकरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall plan objective.",
+   "keyConcept": "Fifth Five-Year Plan",
+   "en": "The Fifth Plan centred on Garibi Hatao - poverty removal, employment generation and self-reliance.",
+   "hi": "पांचवीं योजना गरीबी हटाओ - गरीबी उन्मूलन, रोजगार सृजन और आत्मनिर्भरता पर केंद्रित थी।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Geography",
+  "chapter": "Economy",
+  "difficulty": "hard",
+  "question": {
+   "en": "As per report of Technical Group on Population Projections constituted by the National Commission on Population, the proportion of population of the elder ages (60 years and above) is projected to increase to _____ crores in 2036.",
+   "hi": "राष्ट्रीय जनसंख्या आयोग द्वारा गठित जनसंख्या अनुमानों पर तकनीकी समूह की रिपोर्ट के अनुसार, 2036 में बुजुर्ग आयु (60 वर्ष और उससे अधिक) की जनसंख्या का अनुपात बढ़कर _____ करोड़ होने का अनुमान है।"
+  },
+  "options": {
+   "en": [
+    "15",
+    "23",
+    "31",
+    "35"
+   ],
+   "hi": [
+    "15",
+    "23",
+    "31",
+    "35"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the projection.",
+   "keyConcept": "Elderly population 2036",
+   "en": "The projection puts the 60+ population at about 22.7 crore, i.e. roughly 23 crore, in 2036.",
+   "hi": "अनुमान के अनुसार 2036 में 60+ जनसंख्या लगभग 22.7 करोड़, अर्थात करीब 23 करोड़ होगी।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 26,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "During the planning era, import substitution industrialization (ISI) in India aimed to",
+   "hi": "नियोजन काल (planning era) के दौरान, भारत में आयात प्रतिस्थापन औद्योगिकीकरण (ISI) का उद्देश्य क्या था?"
+  },
+  "options": {
+   "en": [
+    "Encourage exports of manufactured goods for foreign exchange earnings",
+    "Attract foreign investment in consumer goods industries",
+    "Replace imports of manufactured products with domestic production through protectionist policies",
+    "Liberalize imports of machinery and capital goods without restrictions"
+   ],
+   "hi": [
+    "विदेशी मुद्रा अर्जन के लिए निर्मित वस्तुओं के निर्यात को बढ़ावा देना",
+    "उपभोक्ता वस्तु उद्योगों में विदेशी निवेश को आकर्षित करना",
+    "संरक्षणवादी नीतियों के माध्यम से निर्मित उत्पादों के आयात को घरेलू उत्पादन से बदलना",
+    "बिना किसी प्रतिबंध के मशीनरी और पूंजीगत वस्तुओं के आयात का उदारीकरण करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Meaning of import substitution.",
+   "keyConcept": "ISI policy",
+   "en": "ISI aimed to replace imports with domestic production protected by tariffs and quotas.",
+   "hi": "ISI का उद्देश्य शुल्कों और कोटों से संरक्षित घरेलू उत्पादन से आयात को बदलना था।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "FDI (Foreign Direct Investment) limits were liberalized in India in:",
+   "hi": "भारत में एफडीआई (प्रत्यक्ष विदेशी निवेश) सीमाओं को उदार बनाया गया था:"
+  },
+  "options": {
+   "en": [
+    "1991",
+    "1995",
+    "2000",
+    "2010"
+   ],
+   "hi": [
+    "1991 में",
+    "1995 में",
+    "2000 में",
+    "2010 में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall reform year.",
+   "keyConcept": "FDI liberalisation 1991",
+   "en": "FDI limits were liberalised with the New Economic Policy and Industrial Policy statement of 1991.",
+   "hi": "FDI सीमाएं 1991 की नई आर्थिक नीति और औद्योगिक नीति वक्तव्य के साथ उदार की गईं।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "What is the purpose of the Credit Guarantee Fund for MSMEs & Startups?",
+   "hi": "MSME और स्टार्टअप के लिए क्रेडिट गारंटी फंड का उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Collateral-free guarantee support",
+    "Grant for research",
+    "Pension corpus",
+    "Home loan protection"
+   ],
+   "hi": [
+    "संपार्श्विक-मुक्त (कोलेटरल-फ्री) गारंटी सहायता",
+    "अनुसंधान के लिए अनुदान",
+    "पेंशन कॉर्पस",
+    "गृह ऋण सुरक्षा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Purpose of guarantee fund.",
+   "keyConcept": "Credit guarantee",
+   "en": "The fund gives guarantee cover so MSMEs/startups can get loans without collateral.",
+   "hi": "यह फंड गारंटी कवर देता है ताकि MSME/स्टार्टअप बिना संपार्श्विक ऋण पा सकें।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The banking sector reforms (1991) recommended by the Narasimham Committee included:",
+   "hi": "नरसिम्हम समिति द्वारा अनुशंसित बैंकिंग क्षेत्र के सुधारों (1991) में शामिल थे:"
+  },
+  "options": {
+   "en": [
+    "Capital adequacy norms",
+    "Interest rate deregulation",
+    "Reduction of Non-Performing Assets (NPA)",
+    "All of these"
+   ],
+   "hi": [
+    "पूंजी पर्याप्तता मानदंड",
+    "ब्याज दर नियंत्रणमुक्त करना",
+    "गैर-निष्पादित आस्तियों (NPA) में कमी",
+    "ये सभी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check each listed reform.",
+   "keyConcept": "All three reforms",
+   "en": "The 1991 Narasimham Committee recommended all three: capital adequacy norms, freeing interest rates, and reducing NPAs.",
+   "hi": "1991 की नरसिम्हम समिति ने तीनों की सिफारिश की: पूंजी पर्याप्तता मानदंड, ब्याज दरें मुक्त करना और NPA घटाना।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 30,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "\"Stagflation\" is a situation of:",
+   "hi": "\"स्टैगफ्लेशन\" (Stagflation) किसकी स्थिति है:"
+  },
+  "options": {
+   "en": [
+    "Inflation + Trade surplus",
+    "Inflation + Growth in employment",
+    "Inflation + Rising Gross Domestic Product",
+    "Inflation + Unemployment"
+   ],
+   "hi": [
+    "मुद्रास्फीति + व्यापार अधिशेष",
+    "मुद्रास्फीति + रोजगार में वृद्धि",
+    "मुद्रास्फीति + बढ़ता सकल घरेलू उत्पाद",
+    "मुद्रास्फीति + बेरोजगारी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Break the word into stagnation + inflation.",
+   "keyConcept": "Inflation with unemployment",
+   "en": "Stagflation combines stagnant growth and high unemployment with high inflation.",
+   "hi": "स्टैगफ्लेशन में ठहरी वृद्धि और ऊँची बेरोजगारी के साथ ऊँची मुद्रास्फीति होती है।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 27,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which Five-Year Plan is referred to as the \"Gadgil Plan\"?",
+   "hi": "किस पंचवर्षीय योजना को \"गाडगिल योजना\" कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "First Plan",
+    "Second Plan",
+    "Third Plan",
+    "Fourth Plan"
+   ],
+   "hi": [
+    "प्रथम योजना",
+    "द्वितीय योजना",
+    "तृतीय योजना",
+    "चतुर्थ योजना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall plan nicknames.",
+   "keyConcept": "Third Plan, Gadgil Yojana",
+   "en": "In SSC convention the Third Five-Year Plan (1961-66) is called the Gadgil Yojana; the Gadgil formula for central assistance came later with the Fourth Plan.",
+   "hi": "SSC परंपरा में तृतीय पंचवर्षीय योजना (1961-66) को गाडगिल योजना कहा जाता है; केंद्रीय सहायता का गाडगिल सूत्र बाद में चतुर्थ योजना के साथ आया।"
+  },
+  "sourceShift": "30 May 2026 Shift 3"
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 28,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "By how much was the Indian rupee devalued in July 1991 to tackle the balance of payments crisis?",
+   "hi": "भुगतान संतुलन के संकट से निपटने के लिए जुलाई 1991 में भारतीय रुपये का कितना अवमूल्यन किया गया था?"
+  },
+  "options": {
+   "en": [
+    "5-7%",
+    "18-20%",
+    "30-35%",
+    "50%"
+   ],
+   "hi": [
+    "5-7%",
+    "18-20%",
+    "30-35%",
+    "50%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the 1991 devaluation size.",
+   "keyConcept": "1991 devaluation 18-20%",
+   "en": "In July 1991 the rupee was devalued in two steps totalling about 18-20% during the balance of payments crisis.",
+   "hi": "जुलाई 1991 में भुगतान संतुलन संकट के दौरान रुपये का दो चरणों में कुल लगभग 18-20% अवमूल्यन किया गया था।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 29,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "easy",
+  "question": {
+   "en": "The EXIM Bank of India was set up in:",
+   "hi": "भारतीय आयात-निर्यात बैंक (EXIM Bank of India) की स्थापना किस वर्ष में की गई थी?"
+  },
+  "options": {
+   "en": [
+    "1972",
+    "1982",
+    "1985",
+    "1990"
+   ],
+   "hi": [
+    "1972",
+    "1982",
+    "1985",
+    "1990"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the bank's founding year.",
+   "keyConcept": "EXIM Bank 1982",
+   "en": "EXIM Bank of India began operations in 1982 under the Export-Import Bank of India Act, 1981.",
+   "hi": "भारतीय आयात-निर्यात बैंक ने भारतीय आयात-निर्यात बैंक अधिनियम, 1981 के तहत 1982 में कार्य शुरू किया।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 32,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "Which of the following is a flow variable?",
+   "hi": "निम्नलिखित में से कौन सा एक प्रवाह चर (flow variable) है?"
+  },
+  "options": {
+   "en": [
+    "National income",
+    "Money supply",
+    "Capital stock",
+    "Foreign exchange reserves"
+   ],
+   "hi": [
+    "राष्ट्रीय आय",
+    "मुद्रा आपूर्ति",
+    "पूंजीगत स्टॉक",
+    "विदेशी मुद्रा भंडार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Flow is measured over a period, stock at a point.",
+   "keyConcept": "Flow vs stock",
+   "en": "National income is measured over a period of time, so it is a flow variable; the others are measured at a point in time and are stock variables.",
+   "hi": "राष्ट्रीय आय एक समय-अवधि में मापी जाती है, अतः यह प्रवाह चर है; अन्य एक समय-बिंदु पर मापे जाते हैं और स्टॉक चर हैं।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 38,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Demography",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "The average number of children a woman expected to give birth during her life was 3.8 in ______ in India.",
+   "hi": "भारत में, एक महिला द्वारा अपने जीवनकाल में जन्म दिए जाने वाले बच्चों की अपेक्षित औसत संख्या ______ में 3.8 थी।"
+  },
+  "options": {
+   "en": [
+    "1990",
+    "2011",
+    "2015",
+    "1960"
+   ],
+   "hi": [
+    "1990",
+    "2011",
+    "2015",
+    "1960"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall India's TFR trend.",
+   "keyConcept": "TFR 3.8 in 1990",
+   "en": "India's total fertility rate was about 3.8 children per woman in 1990; it was near 5.9 in 1960 and had fallen to about 2.4 by 2011.",
+   "hi": "भारत की कुल प्रजनन दर 1990 में लगभग 3.8 बच्चे प्रति महिला थी; 1960 में यह लगभग 5.9 थी और 2011 तक घटकर लगभग 2.4 हो गई थी।"
+  },
+  "sourceShift": "31 May 2026 Shift 1"
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 40,
+  "part": "B",
+  "partDVariant": null,
+  "section": "General Knowledge & General Awareness",
+  "subject": "General Knowledge & General Awareness",
+  "topic": "Economy",
+  "chapter": "Economy",
+  "difficulty": "medium",
+  "question": {
+   "en": "As per the Global Remittances Inflow Report, India got ____ of global remittances in 2024.",
+   "hi": "ग्लोबल रेमिटेंस इनफ्लो रिपोर्ट (वैश्विक प्रेषण प्रवाह रिपोर्ट) के अनुसार, भारत को 2024 में वैश्विक प्रेषण का ____ प्राप्त हुआ।"
+  },
+  "options": {
+   "en": [
+    "8.2%",
+    "14.3%",
+    "18.1%",
+    "25.3%"
+   ],
+   "hi": [
+    "8.2%",
+    "14.3%",
+    "18.1%",
+    "25.3%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall India's 2024 remittance share.",
+   "keyConcept": "14.3%",
+   "en": "India received about 14.3% of global remittances in 2024, the largest share worldwide.",
+   "hi": "भारत को 2024 में वैश्विक प्रेषण का लगभग 14.3% प्राप्त हुआ, जो विश्व में सबसे बड़ा हिस्सा था।"
+  },
+  "sourceShift": "31 May 2026 Shift 3"
+ }
+]

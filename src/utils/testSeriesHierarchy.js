@@ -20,6 +20,12 @@ export const SECTION_LABELS = {
   'general-abilities': { label: 'General Abilities', short: 'General Abilities' },
   technical: { label: 'Technical Abilities', short: 'Technical' },
   computers: { label: 'Basics of Computers', short: 'Computers' },
+  'gd-reasoning': { label: 'General Intelligence & Reasoning', short: 'Reasoning' },
+  'gd-gk': { label: 'General Knowledge & General Awareness', short: 'GK & GA' },
+  'gd-maths': { label: 'Elementary Mathematics', short: 'Maths' },
+  'gd-english': { label: 'English Language (Part-D)', short: 'English' },
+  'gd-hindi': { label: 'Hindi Language (Part-D)', short: 'Hindi' },
+  'gd-partd': { label: 'English / Hindi (Part-D)', short: 'Part-D' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -299,6 +305,31 @@ export const EXAM_CATALOG_DEFS = [
       { key: '2024', label: '2024 Exam Cycle (CEN RPF 01/2024 & 02/2024)', shortLabel: '2024 (CEN RPF)', subtitle: 'SI Held in Dec 2024 (15 Shifts) • Constable Held in Mar 2025 (36 Shifts) • Full + Sectional + Chapter-wise' },
     ],
   },
+  {
+    key: 'ssc-gd',
+    title: 'SSC GD Constable',
+    shortTitle: 'SSC GD',
+    badge: '567 Tests · 60 Shifts (2026)',
+    sublabel: 'Constable (GD) 2026 · Full, Sectional & Chapter-wise Sets',
+    stages: [
+      {
+        key: 'cbt',
+        label: 'Computer Based Test (CBT)',
+        shortLabel: 'CBT',
+        patternInfo: '80 Qs • 60 Mins • Reasoning 20 • GK 20 • Maths 20 • English/Hindi 20 • +2 / −0.25',
+        years: ['2026'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      {
+        key: '2026',
+        label: '2026 Exam Cycle',
+        shortLabel: '2026',
+        subtitle: 'Held Apr–May 2026 • 60 Shifts • Full + Sectional + Chapter-wise',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -315,6 +346,16 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  if (id.startsWith('ssc-gd-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english / hindi')) return 'gd-partd';
+    if (s.includes('english')) return 'gd-english';
+    if (s.includes('hindi')) return 'gd-hindi';
+    if (s.includes('reason') || s.includes('intelligence')) return 'gd-reasoning';
+    if (s.includes('general knowledge')) return 'gd-gk';
+    if (s.includes('math')) return 'gd-maths';
+    return 'general';
+  }
   // JE chapter titles can contain other subjects' keywords (e.g. GA
   // "Current Affairs..."); resolve JE strictly from its section.
   if (id.startsWith('rrb-tech1-')) {
@@ -374,6 +415,7 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+  if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
@@ -599,6 +641,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
+    return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
   return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
 }
