@@ -10,6 +10,29 @@ const INLINE_IMG_RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
  */
 export function MathText({ text = '', className = '' }) {
   const str = text == null ? '' : String(text);
+  // **bold** and `chip` markers appear in ingested question/solution text;
+  // render them instead of leaking literal markdown.
+  if (/\*\*[^*]+\*\*|`[^`]+`/.test(str)) {
+    const parts = str.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
+    const body = parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return (
+          <strong key={i} className="font-bold underline decoration-2 underline-offset-2">
+            <MathText text={part.slice(2, -2)} />
+          </strong>
+        );
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return (
+          <span key={i} className="px-1 py-0.5 mx-0.5 rounded bg-slate-500/15 font-semibold text-[0.95em]">
+            <MathText text={part.slice(1, -1)} />
+          </span>
+        );
+      }
+      return <MathText key={i} text={part} />;
+    });
+    return className ? <span className={className}>{body}</span> : <>{body}</>;
+  }
   const segments = parseMathSegments(str);
   if (segments.length === 1 && segments[0].type === 'text') {
     return className ? <span className={className}>{segments[0].val}</span> : <>{segments[0].val}</>;

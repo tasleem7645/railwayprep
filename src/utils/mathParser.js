@@ -11,7 +11,11 @@ const CURRENCY_OR_SERIES_WORD_RE =
  * (`$$...$$` or math-like `$...$`), leaving currency and symbol-series `$` untouched.
  */
 export function parseMathSegments(str) {
-  const txt = str == null ? '' : String(str);
+  // Normalize LaTeX \(...\) / \[...\] delimiters (some ingested papers use
+  // them) to $...$ / $$...$$ so they render instead of leaking as raw text.
+  const txt = (str == null ? '' : String(str))
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_m, inner) => `$$${inner.trim()}$$`)
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
   if (!txt.includes('$')) {
     return [{ type: 'text', val: txt }];
   }
