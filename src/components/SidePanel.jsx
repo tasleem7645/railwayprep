@@ -350,6 +350,13 @@ export default function SidePanel({
             onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })}
           />
           <NavItem
+            icon={ShieldCheck}
+            label="SSC GD Mock Tests"
+            tab="ssc-gd"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-gd', search: '' })}
+          />
+          <NavItem
             icon={Radio}
             label="Live Contest"
             tab="live-tests"
