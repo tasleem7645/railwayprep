@@ -18,6 +18,7 @@ import { parseCmsAffairsPayload } from '../utils/cmsBridge';
 import CurrentAffairsCapsuleCard from './CurrentAffairsCapsuleCard';
 import InstantMcqDigestPanel from './InstantMcqDigestPanel';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
+import { filterLiveCmsRows } from '../utils/cmsPublish';
 
 export default function DailyAffairsView({
   user = null,
@@ -49,7 +50,7 @@ export default function DailyAffairsView({
       )
       .then(({ data }) => {
         if (!alive) return;
-        setCmsEntries((data || []).map(parseCmsAffairsPayload).filter(Boolean));
+        setCmsEntries(filterLiveCmsRows(data).map(parseCmsAffairsPayload).filter(Boolean));
       })
       .catch(() => {});
     return () => { alive = false; };

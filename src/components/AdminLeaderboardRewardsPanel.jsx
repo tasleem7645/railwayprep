@@ -34,6 +34,7 @@ export default function AdminLeaderboardRewardsPanel({
   const [loadingStandings, setLoadingStandings] = useState(false);
   const [payoutBusyId, setPayoutBusyId] = useState(null);
   const [customDraft, setCustomDraft] = useState(null); // { userId, name, rank, amount, reason }
+  const [confirmPrizeKey, setConfirmPrizeKey] = useState('');
   const [certTarget, setCertTarget] = useState(null);
   const [dirQuery, setDirQuery] = useState('');
 
@@ -153,10 +154,19 @@ export default function AdminLeaderboardRewardsPanel({
 
   const creditWalletPrize = async ({ userId, fullName, rank, amountInr, reason }) => {
     const amt = Number(amountInr);
-    if (!Number.isFinite(amt) || amt === 0) {
-      setMsg?.('Enter a valid non-zero ₹ wallet amount.');
+    if (!Number.isFinite(amt) || amt <= 0) {
+      setMsg?.('Enter a valid positive ₹ wallet amount. Negative deductions are not allowed here.');
       return;
     }
+    // Two-tap confirm: wallet credit is real money value and the RPC has no
+    // period/rank dedupe, so a repeat click must never double-pay silently.
+    const key = `${userId}:${amt}:${period}:${rank || ''}`;
+    if (confirmPrizeKey !== key) {
+      setConfirmPrizeKey(key);
+      setMsg?.(`Tap the same prize button again to confirm crediting ₹${amt} wallet to ${fullName || 'Student'}.`);
+      return;
+    }
+    setConfirmPrizeKey('');
     setPayoutBusyId(userId);
     setMsg?.('');
     try {

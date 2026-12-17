@@ -72,17 +72,31 @@ function hydrateVisualState(kind, bodyObj) {
 function serializeVisualToBody(kind, title, visual) {
   if (kind === 'daily_quiz') {
     const questions = (visual.questions || [])
-      .map((q) => {
-        const optsEn = [q.optA_en, q.optB_en, q.optC_en, q.optD_en].map((s) => String(s || '').trim()).filter(Boolean);
-        const optsHi = [q.optA_hi, q.optB_hi, q.optC_hi, q.optD_hi].map((s) => String(s || '').trim()).filter(Boolean);
+      .map((q, qi) => {
         if (!q.question_en.trim() && !q.question_hi.trim()) return null;
+        // Never filter blank options: removing a blank middle option shifts
+        // every later option and silently changes which answer is correct,
+        // and breaks the English/Hindi same A-D order rule. Require all 4.
+        const optsEn = [q.optA_en, q.optB_en, q.optC_en, q.optD_en].map((s) => String(s || '').trim());
+        const optsHi = [q.optA_hi, q.optB_hi, q.optC_hi, q.optD_hi].map((s) => String(s || '').trim());
+        if (optsEn.some((o) => !o)) {
+          throw new Error(`Question ${qi + 1}: fill all 4 English options (A-D). Blank options are not allowed because they shift the correct answer.`);
+        }
+        const hiFilled = optsHi.filter(Boolean).length;
+        if (hiFilled > 0 && hiFilled < 4) {
+          throw new Error(`Question ${qi + 1}: fill all 4 Hindi options in the same A-D order as English, or leave all 4 blank.`);
+        }
+        const correctIndex = Number(q.correctIndex || 0);
+        if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex > 3) {
+          throw new Error(`Question ${qi + 1}: choose the correct option (A-D).`);
+        }
         return {
           topic: q.topic || 'Daily Quiz',
           question_en: q.question_en.trim() || q.question_hi.trim(),
           question_hi: q.question_hi.trim() || q.question_en.trim(),
           options_en: optsEn,
-          options_hi: optsHi.length >= 2 ? optsHi : optsEn,
-          correctIndex: Math.max(0, Math.min(Math.max(0, optsEn.length - 1), Number(q.correctIndex || 0))),
+          options_hi: hiFilled === 4 ? optsHi : optsEn,
+          correctIndex,
           explanation_en: q.explanation_en.trim(),
           explanation_hi: q.explanation_hi.trim() || q.explanation_en.trim(),
         };
@@ -211,7 +225,7 @@ export default function AdminCmsEditor({
     let body;
     if (mode === 'raw') {
       try { body = form.rawBody.trim() ? JSON.parse(form.rawBody) : {}; }
-      catch { body = { text: form.rawBody }; }
+      catch { throw new Error('Raw body is not valid JSON. Fix the JSON or switch to Visual Builder — nothing was saved.'); }
     } else {
       body = serializeVisualToBody(form.kind, form.title.trim(), form.visual);
       if (form.kind === 'daily_quiz' && (!body.questions || body.questions.length === 0)) {
@@ -228,7 +242,7 @@ export default function AdminCmsEditor({
       status: form.status,
       publish_date: form.publish_date || null,
       updated_at: new Date().toISOString(),
-      created_by: user.id,
+      ...(form.id ? {} : { created_by: user.id }),
     };
     const q = form.id
       ? supabase.from('cms_content').update(row).eq('id', form.id)

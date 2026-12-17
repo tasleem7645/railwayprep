@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, RefreshCw, Search, UserCheck } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
+import { classifyPayment, paymentReference } from '../utils/paymentState';
 
 const METRIC_META = {
   live_students_15m: { title: 'Live Students (Last 15 Mins)', empty: 'No signed-in students active in the last 15 minutes.' },
@@ -16,7 +17,7 @@ const METRIC_META = {
   pass_pro_users: { title: 'Active Pass Pro Members', empty: 'No active Pass Pro members yet.' },
   revenue_today: { title: 'Approved Sales Today (IST)', empty: 'No approved revenue today yet.' },
   revenue_total: { title: 'Approved Pass Pro Transactions', empty: 'No approved payments recorded yet.' },
-  pending_payments: { title: 'Pending UPI Verifications', empty: 'No pending payments.' },
+  pending_payments: { title: 'Payments Needing Action', empty: 'No payments need action. Incomplete checkouts are not shown here.' },
   points_balance: { title: 'Points Ledger Activity', empty: 'No points transactions yet.' },
   points_issued: { title: 'Points Issued History', empty: 'No points awarded yet.' },
   open_support: { title: 'Open Support Tickets', empty: 'No open support tickets.' },
@@ -132,7 +133,7 @@ export default function AdminDrilldownPanel({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search inside these records (name, email, test, page, UTR)..."
+            placeholder="Search inside these records (name, email, test, page, Payment ID)..."
             className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
           />
         </label>
@@ -281,10 +282,10 @@ export default function AdminDrilldownPanel({
                 <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">₹{r.amount} • {r.plan_key || 'Pass Pro'}</span>
-                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{r.status}</span>
+                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{classifyPayment(r).label}</span>
                   </div>
                   <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">
-                    {r.user_email} • {r.payment_method || 'UPI'} • UTR: <span className="font-mono">{r.utr_or_payment_id}</span>
+                    {r.user_email} • {r.payment_method === 'razorpay' ? 'Razorpay' : (r.payment_method || 'Manual')} • {paymentReference(r).label}: <span className="font-mono">{paymentReference(r).value}</span>
                   </p>
                   <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{formatIstDateTime(r.created_at)}</p>
                 </div>

@@ -282,7 +282,9 @@ export async function fetchPredictedQuestionsPool({ examKey = 'all', maxLimit = 
       .select(
         'id, exam_key, subject, chapter, topic, difficulty, question_hi, question_en, options_hi, options_en, correct_index, solution_hi, solution_en, verified, thumbs_up, thumbs_down'
       )
-      .order('verified', { ascending: false })
+      // Only admin-verified predicted questions reach students; unverified
+      // AI rows stay in the admin review queue.
+      .eq('verified', true)
       .order('thumbs_up', { ascending: false })
       .limit(maxLimit);
 

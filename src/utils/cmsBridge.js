@@ -5,6 +5,7 @@
  */
 
 import { normalizeLeaderboardRewardsConfig } from './leaderboardRewardsConfig.js';
+import { filterLiveCmsRows } from './cmsPublish.js';
 
 function safeParseJson(val) {
   if (val && typeof val === 'object') return val;
@@ -245,7 +246,7 @@ export async function fetchActiveHomepageCms(supabase) {
       });
     });
 
-    (cmsBannerRes.data || []).forEach((c) => {
+    filterLiveCmsRows(cmsBannerRes.data).forEach((c) => {
       const b = safeParseJson(c.body) || {};
       slides.push({
         id: `cms-banner-${c.id}`,
@@ -313,6 +314,12 @@ export function applyQuestionOverridesToList(testId = '', questions = [], overri
   const map = new Map();
   overrides.forEach((ov) => {
     if (ov?.question_uid) map.set(String(ov.question_uid).trim(), ov);
+    // Rows also carry test_id + question_no; index those directly so a
+    // saved override matches even if its UID was typed in another format.
+    if (ov?.test_id && ov?.question_no !== null && ov?.question_no !== undefined) {
+      map.set(`${ov.test_id}::${ov.question_no}`, ov);
+      map.set(`${ov.test_id}_${ov.question_no}`, ov);
+    }
   });
 
   return questions
@@ -321,7 +328,11 @@ export function applyQuestionOverridesToList(testId = '', questions = [], overri
       const qNo = q.shiftQuestionNo ?? q.id ?? (idx + 1);
       const candidates = [
         testId ? `${testId}::${qNo}` : '',
+        // Error reports store the UID as `testId_qId`; overrides saved from
+        // that prefill must match too (this was a silent no-op before).
+        testId ? `${testId}_${qNo}` : '',
         testId && q.originalId ? `${testId}::${q.originalId}` : '',
+        testId && q.originalId ? `${testId}_${q.originalId}` : '',
         String(q.uid || ''),
         String(q._adminId || ''),
         String(q._sourceRef || ''),
@@ -351,9 +362,12 @@ export function applyQuestionOverridesToList(testId = '', questions = [], overri
           en: nextOptsEn,
           hi: nextOptsHi,
         },
-        correctIndex: ov.correct_index !== null && ov.correct_index !== undefined
-          ? Number(ov.correct_index)
-          : q.correctIndex,
+        correctIndex: (() => {
+          if (ov.correct_index === null || ov.correct_index === undefined) return q.correctIndex;
+          const ci = Number(ov.correct_index);
+          // Never point outside the (possibly replaced) options list.
+          return Number.isInteger(ci) && ci >= 0 && ci < nextOptsEn.length ? ci : q.correctIndex;
+        })(),
         explanation: {
           en: ov.explanation_en ?? curE.en,
           hi: ov.explanation_hi ?? ov.explanation_en ?? curE.hi,

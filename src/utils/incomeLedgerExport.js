@@ -2,6 +2,7 @@
  * Income Proof & Users CRM Export Utilities (CSV for Google Sheets / Excel + A4 Printable ITR Statement PDF).
  */
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig.js';
+import { classifyPayment, paymentReference } from './paymentState.js';
 
 function escHtml(val = '') {
   return String(val ?? '')
@@ -13,9 +14,17 @@ function escHtml(val = '') {
 }
 
 function csvCell(val = '') {
-  const s = String(val ?? '').replace(/\r?\n/g, ' ');
+  let s = String(val ?? '').replace(/\r?\n/g, ' ');
+  // Neutralise spreadsheet formula injection from student-controlled
+  // name/email cells (=, +, -, @ at the start execute in Excel/Sheets).
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return `"${s.replace(/"/g, '""')}"`;
 }
+
+const SETTLED = ['approved', 'verified'];
+const planLabel = (p) => (p.plan_key === 'maha_pack_vip'
+  ? 'RailwayPrep Maha Pack VIP (547 Days · 18M Digital Access)'
+  : 'RailwayPrep Pass Pro (547 Days · 18M Digital Access)');
 
 export function formatIstDateTime(iso) {
   if (!iso) return '';
@@ -73,24 +82,26 @@ export function exportIncomeProofCsv(payments = [], profiles = []) {
     'Currency',
     'Payment Method',
     'Payee Account',
-    'UTR / Transaction Ref',
+    'Reference (Payment ID / Order ID / UTR)',
     'Verification Status',
   ];
 
-  const rows = (payments || []).map((p) => [
+  // Income proof = settled money only. Pending/incomplete/rejected rows
+  // are not income and must not appear in this file.
+  const rows = (payments || []).filter((p) => SETTLED.includes(p.status)).map((p) => [
     getReceiptCode(p),
     p.id || '',
     formatIstDateTime(p.created_at),
     formatIstDateTime(p.verified_at),
     nameById.get(String(p.user_id)) || String(p.user_email || '').split('@')[0],
     p.user_email || '',
-    'RailwayPrep Pass Pro (547 Days · 18M Digital Access)',
-    Number(p.amount || payCfg.passProPrice || 99),
+    planLabel(p),
+    Number(p.amount || 0),
     'INR',
-    p.payment_method || 'upi_utr',
+    p.payment_method || 'manual_upi',
     payeeLabel,
-    p.utr_or_payment_id || '',
-    String(p.status || 'pending').toUpperCase(),
+    `${paymentReference(p).label}: ${paymentReference(p).value}`,
+    classifyPayment(p).label.toUpperCase(),
   ]);
 
   const stamp = new Date().toISOString().slice(0, 10);
@@ -135,15 +146,15 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
 
   const { business, payments: payCfg } = MONETIZATION_CONFIG;
   const nameById = new Map((profiles || []).map((u) => [String(u.id), u.full_name || '']));
-  const approved = (payments || []).filter((p) => p.status === 'approved');
-  const pending = (payments || []).filter((p) => p.status === 'pending');
+  const approved = (payments || []).filter((p) => SETTLED.includes(p.status));
+  const pending = (payments || []).filter((p) => classifyPayment(p).actionable);
   const totalApprovedInr = approved.reduce((sum, p) => sum + Number(p.amount || 0), 0);
   const upiInr = approved
-    .filter((p) => p.payment_method === 'upi_utr')
+    .filter((p) => p.payment_method !== 'razorpay')
     .reduce((sum, p) => sum + Number(p.amount || 0), 0);
   const gatewayInr = totalApprovedInr - upiInr;
 
-  const tableRowsHtml = (approved.length ? approved : payments)
+  const tableRowsHtml = approved
     .map(
       (p, idx) => `
       <tr>
@@ -151,10 +162,10 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
         <td class="mono">${escHtml(getReceiptCode(p))}</td>
         <td>${escHtml(formatIstDateTime(p.verified_at || p.created_at))}</td>
         <td>${escHtml(nameById.get(String(p.user_id)) || '-')} (${escHtml(p.user_email || '')})</td>
-        <td class="mono">${escHtml(p.utr_or_payment_id || '')}</td>
+        <td class="mono">${escHtml(paymentReference(p).label + ': ' + paymentReference(p).value)}</td>
         <td>${escHtml(p.payment_method || 'upi_utr')}</td>
         <td style="text-align:right;font-weight:800">&#8377;${escHtml(Number(p.amount || 0).toFixed(2))}</td>
-        <td>${escHtml(String(p.status || 'pending').toUpperCase())}</td>
+        <td>${escHtml(classifyPayment(p).label.toUpperCase())}</td>
       </tr>`
     )
     .join('');

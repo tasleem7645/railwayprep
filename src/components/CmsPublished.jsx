@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { filterLiveCmsRows } from '../utils/cmsPublish';
 
 /**
  * Displays published Admin CMS rows (`cms_content`) on public views
@@ -20,7 +21,7 @@ export default function CmsPublished({ kinds = [] }) {
         if (!alive) return;
         // Structured quiz / current-affairs sets render directly as interactive cards;
         // here we render text/bulletin updates cleanly without duplication.
-        const filtered = (data || []).filter((r) => {
+        const filtered = filterLiveCmsRows(data).filter((r) => {
           if (r.kind === 'daily_quiz' && Array.isArray(r.body?.questions) && r.body.questions.length > 0) {
             return false;
           }

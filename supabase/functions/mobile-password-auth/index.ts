@@ -61,6 +61,40 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
+    // Per-phone throttling: credential stuffing must not rely only on
+    // Supabase Auth limits (all attempts share this function's egress IP).
+    // 5 failures -> 15-minute lock for that number. Hash the number so the
+    // attempts table does not store raw phone numbers.
+    const phoneHashBuf = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(`rp-mobile-auth:${phone.digits}`)
+    );
+    const phoneHash = Array.from(new Uint8Array(phoneHashBuf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    const { data: attemptRow } = await adminClient
+      .from('mobile_auth_attempts')
+      .select('fail_count, locked_until')
+      .eq('phone_hash', phoneHash)
+      .maybeSingle();
+    if (attemptRow?.locked_until && new Date(attemptRow.locked_until).getTime() > Date.now()) {
+      return new Response(
+        JSON.stringify({ error: 'Too many failed attempts. Please wait 15 minutes and try again, or use Forgot Password.' }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    const recordFailure = async () => {
+      try {
+        const next = Number(attemptRow?.fail_count || 0) + 1;
+        await adminClient.from('mobile_auth_attempts').upsert({
+          phone_hash: phoneHash,
+          fail_count: next >= 5 ? 0 : next,
+          locked_until: next >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
+          updated_at: new Date().toISOString(),
+        });
+      } catch {}
+    };
+
     const { data: profRow, error: profErr } = await adminClient
       .from('profiles')
       .select('id')
@@ -69,6 +103,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (profErr || !profRow?.id) {
+      await recordFailure();
       return new Response(
         JSON.stringify({ error: 'Invalid mobile number or password.' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -95,6 +130,7 @@ Deno.serve(async (req) => {
     });
 
     if (signInErr || !authData?.session) {
+      await recordFailure();
       const msg = String(signInErr?.message || '').toLowerCase();
       if (msg.includes('email not confirmed')) {
         return new Response(
@@ -110,6 +146,9 @@ Deno.serve(async (req) => {
       );
     }
 
+    try {
+      await adminClient.from('mobile_auth_attempts').delete().eq('phone_hash', phoneHash);
+    } catch {}
     return new Response(
       JSON.stringify({ session: authData.session, user: authData.user }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

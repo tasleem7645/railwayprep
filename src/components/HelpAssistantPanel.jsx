@@ -11,6 +11,7 @@ import {
 } from '../utils/helpVoice';
 import { supabase } from '../lib/supabaseClient';
 import { trackEvent } from '../utils/googleServices';
+import { filterLiveCmsRows } from '../utils/cmsPublish';
 
 const FALLBACK_TEXT =
   'I could not find an exact answer for that. For study doubts and detailed guidance, ask AI Saarthi. For payment or account problems, send a support ticket and we will reply in your account.';
@@ -102,15 +103,16 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
     let alive = true;
     supabase
       .from('cms_content')
-      .select('id,title,body')
+      .select('id,title,body,publish_date')
       .eq('status', 'published')
       .eq('kind', 'help_faq')
       .order('updated_at', { ascending: false })
       .limit(50)
       .then(({ data }) => {
         if (!alive || !data?.length) return;
+        const liveRows = filterLiveCmsRows(data);
         setCmsTopics(
-          data
+          liveRows
             .map((r) => ({
               id: `cms-${r.id}`,
               label: r.title,

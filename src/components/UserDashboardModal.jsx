@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
+import { classifyPayment, countActionablePending, paymentReference } from '../utils/paymentState';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
 import { FEATURED_HOME_TESTS, HOME_CATALOG_COUNTS, loadFullRailwayTests } from '../data/featuredHomeTests';
@@ -858,7 +859,7 @@ export default function UserDashboardModal({
                   id: 'admin',
                   label: 'Admin',
                   icon: ShieldCheck,
-                  badge: payments.filter((p) => p.status === 'pending').length + questionReports.filter((r) => r.status === 'open').length,
+                  badge: countActionablePending(payments) + questionReports.filter((r) => r.status === 'open').length,
                 }]
               : []),
           ].map((tab) => {
@@ -2419,7 +2420,7 @@ export default function UserDashboardModal({
                   value={adminSubTab}
                   onChange={setAdminSubTab}
                   options={[
-                    { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'UPI Approvals', desc: 'Payment requests to verify', badge: String(payments.filter((p) => p.status === 'pending').length) },
+                    { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Payments & Approvals', desc: 'Manual UTR / activation pending', badge: String(countActionablePending(payments)) },
                     { value: 'users', icon: Users, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Users CRM', desc: 'Registered aspirants', badge: String(allProfiles.length) },
                     { value: 'reports', icon: Flag, tint: 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]', title: 'Question Error Queue', desc: 'Reported question errors', badge: `${questionReports.filter((r) => r.status === 'open').length} open` },
                   ]}
@@ -2550,9 +2551,9 @@ export default function UserDashboardModal({
               ) : adminSubTab === 'payments' ? (
                 <>
                   <div>
-                    <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">UPI / Payment Requests</h3>
+                    <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Payments &amp; Approvals</h3>
                     <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
-                      Verify 12-digit UTR in your bank/UPI app and click Approve to unlock Pass Pro for that user.
+                      Razorpay payments activate automatically. Approve only manual UTR payments after verifying in your bank/UPI app, or a paid payment whose activation is pending. Incomplete checkouts need no action.
                     </p>
                   </div>
 
@@ -2564,7 +2565,10 @@ export default function UserDashboardModal({
                     </div>
                   ) : (
                     <div className="space-y-2.5">
-                      {payments.map((p) => (
+                      {payments.map((p) => {
+                        const payState = classifyPayment(p);
+                        const payRef = paymentReference(p);
+                        return (
                         <div key={p.id} className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
@@ -2576,11 +2580,11 @@ export default function UserDashboardModal({
                                   ? 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]'
                                   : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
                               }`}>
-                                {p.status}
+                                {payState.label}
                               </span>
                             </div>
                             <div className="text-xs text-[#3D4A57] dark:text-[#CBD5E1] font-mono">
-                              UTR/Ref: <b className="text-[#EA580C] dark:text-[#FF8A3D]">{p.utr_or_payment_id}</b> • ₹{p.amount}
+                              {payRef.label}: <b className="text-[#EA580C] dark:text-[#FF8A3D]">{payRef.value}</b> • ₹{p.amount}
                             </div>
                             {p.notes && (
                               <div className="text-[10px] text-[#1D6FB8] dark:text-[#60A5FA] font-bold">
@@ -2592,7 +2596,7 @@ export default function UserDashboardModal({
                             </div>
                           </div>
 
-                          {p.status === 'pending' && (
+                          {payState.actionable && (
                             <div className="flex items-center gap-2 shrink-0">
                               <button
                                 type="button"
@@ -2600,20 +2604,23 @@ export default function UserDashboardModal({
                                 onClick={() => handleVerifyPayment(p.id, true)}
                                 className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-black text-xs cursor-pointer disabled:opacity-50"
                               >
-                                Approve ✓
+                                {payState.kind === 'pending_activation' ? 'Activate Pass' : 'Approve ✓'}
                               </button>
-                              <button
-                                type="button"
-                                disabled={actionLoadingId === p.id}
-                                onClick={() => handleVerifyPayment(p.id, false)}
-                                className="px-3 py-2 rounded-xl bg-[#FFF1F2] dark:bg-rose-500/15 hover:bg-[#FFE4E6] text-[#BE123C] dark:text-[#FB7185] border border-rose-500/30 font-bold text-xs cursor-pointer disabled:opacity-50"
-                              >
-                                Reject
-                              </button>
+                              {payState.kind === 'pending_manual' && (
+                                <button
+                                  type="button"
+                                  disabled={actionLoadingId === p.id}
+                                  onClick={() => handleVerifyPayment(p.id, false)}
+                                  className="px-3 py-2 rounded-xl bg-[#FFF1F2] dark:bg-rose-500/15 hover:bg-[#FFE4E6] text-[#BE123C] dark:text-[#FB7185] border border-rose-500/30 font-bold text-xs cursor-pointer disabled:opacity-50"
+                                >
+                                  Reject
+                                </button>
+                              )}
                             </div>
                           )}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </>

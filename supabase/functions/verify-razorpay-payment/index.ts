@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
                 wallet_used_inr: Number(notes.wallet_used_inr || 0),
                 payment_method: 'razorpay',
                 razorpay_order_id,
-                utr_or_payment_id: `order_${razorpay_order_id}`,
+                utr_or_payment_id: razorpay_order_id,
                 notes: 'Recovered at verify (pending row was missing)',
                 status: 'pending',
               })
@@ -176,7 +176,10 @@ Deno.serve(async (req) => {
         { status: samePayment ? 200 : 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
-    if (existing.status !== 'pending') {
+    // A signature-valid payment activates even if the attempt was earlier
+    // marked expired/failed (checkout dismissed, then paid via retry):
+    // money taken must never strand the student.
+    if (!['pending', 'expired', 'failed'].includes(existing.status)) {
       return new Response(JSON.stringify({ error: 'Payment is not pending' }), {
         status: 409,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -210,7 +213,7 @@ Deno.serve(async (req) => {
         verified_at: nowIso,
       })
       .eq('id', existing.id)
-      .eq('status', 'pending')
+      .in('status', ['pending', 'expired', 'failed'])
       .select('id, wallet_used_inr')
       .maybeSingle();
 

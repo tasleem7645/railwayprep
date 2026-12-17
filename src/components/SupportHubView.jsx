@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { HELP_TOPICS } from '../utils/helpBotKnowledge';
+import { classifyPayment, paymentReference } from '../utils/paymentState';
 
 // Help & Support hub (/support). One obvious path for every student issue:
 // category tiles -> instant answers -> smart ticket form -> ticket number.
@@ -131,18 +132,24 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       const expiry = profile?.pass_pro_expires_at || profile?.paid_until;
       const passActive = Boolean(profile?.is_pass_pro && (!expiry || new Date(expiry) > new Date()));
       const { data } = await supabase.from('pass_pro_payments')
-        .select('id,status,amount,plan_key,utr_or_payment_id,created_at')
+        .select('id,status,amount,plan_key,utr_or_payment_id,razorpay_order_id,payment_method,created_at')
         .eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
       if (!alive) return;
+      const payState = data ? classifyPayment(data) : null;
       if (data) {
-        if (data.utr_or_payment_id) setPaymentId((v) => v || data.utr_or_payment_id);
+        // Only pre-fill a real Payment ID / UTR — never an Order ID from an
+        // abandoned checkout, which the student would mistake for payment proof.
+        const ref = paymentReference(data);
+        if (ref.label !== 'Order ID' && ref.value !== '—') setPaymentId((v) => v || ref.value);
         if (data.amount) setAmount((v) => v || String(data.amount));
         if (data.created_at) setPayDate((v) => v || String(data.created_at).slice(0, 10));
       }
       if (passActive) {
         setAutoCheck({ kind: 'active', text: `Your Pass Pro is active${expiry ? ` till ${fmtDate(expiry)}` : ''}. You can start practising now.` });
-      } else if (data && ['pending', 'approved', 'verified'].includes(String(data.status || '').toLowerCase())) {
+      } else if (payState && (payState.kind === 'pending_activation' || payState.kind === 'pending_manual' || payState.kind === 'approved')) {
         setAutoCheck({ kind: 'pending', text: 'We have received your payment and activation is in progress. Please do not pay again.' });
+      } else if (payState && (payState.kind === 'incomplete_checkout' || payState.kind === 'checkout_in_progress' || payState.kind === 'expired' || payState.kind === 'failed')) {
+        setAutoCheck({ kind: 'none', text: 'Your last checkout was not completed, so no payment was received on this account. You can pay again from the Pass Pro page — if money was deducted, send a ticket below with the Payment ID from your bank/UPI app.' });
       } else {
         setAutoCheck({ kind: 'none', text: 'We could not find a payment on this account. Please check that you paid using this same email, or send a ticket below.' });
       }

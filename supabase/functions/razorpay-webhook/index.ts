@@ -43,6 +43,26 @@ Deno.serve(async (req) => {
 
     const event = JSON.parse(rawBody);
     const eventName = event?.event;
+
+    // Failed attempt: close the pending row so it never sits in admin as a
+    // fake Pending Approval. Only order-only pending rows are touched; a
+    // later successful retry on the same order still activates below.
+    // (Requires payment.failed enabled on the Razorpay webhook — see report.)
+    if (eventName === 'payment.failed') {
+      const failedPayment = event?.payload?.payment?.entity;
+      const failedOrderId = failedPayment?.order_id;
+      if (failedOrderId) {
+        const svc = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+        await svc
+          .from('pass_pro_payments')
+          .update({ status: 'failed' })
+          .eq('razorpay_order_id', failedOrderId)
+          .eq('status', 'pending')
+          .like('utr_or_payment_id', 'order_%');
+      }
+      return new Response(JSON.stringify({ ok: true, failed_recorded: Boolean(failedOrderId) }), { status: 200 });
+    }
+
     if (eventName !== 'payment.captured' && eventName !== 'order.paid') {
       return new Response(JSON.stringify({ ok: true, ignored: eventName }), { status: 200 });
     }
@@ -63,7 +83,7 @@ Deno.serve(async (req) => {
     // plan_key, and no activation from notes.user_id alone.
     let { data: existing } = await adminClient
       .from('pass_pro_payments')
-      .select('id, user_id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+      .select('id, user_id, status, plan_key, wallet_used_inr, utr_or_payment_id, amount')
       .eq('razorpay_order_id', orderId)
       .maybeSingle();
 
@@ -84,7 +104,7 @@ Deno.serve(async (req) => {
             wallet_used_inr: Number(notes.wallet_used_inr || 0),
             payment_method: 'razorpay',
             razorpay_order_id: orderId,
-            utr_or_payment_id: `order_${orderId}`,
+            utr_or_payment_id: orderId,
             notes: 'Recovered at webhook (pending row was missing)',
             status: 'pending',
           })
@@ -100,8 +120,17 @@ Deno.serve(async (req) => {
     if (existing.status === 'approved') {
       return new Response(JSON.stringify({ ok: true, already_approved: true }), { status: 200 });
     }
-    if (existing.status !== 'pending') {
+    // Captured money activates even from expired/failed (attempt was closed
+    // as abandoned, then the payment actually went through).
+    if (!['pending', 'expired', 'failed'].includes(existing.status)) {
       return new Response(JSON.stringify({ ok: true, skipped: 'Payment not pending' }), { status: 200 });
+    }
+
+    // Amount guard: never activate a plan from a captured payment whose
+    // amount does not match the order row (tampered/mismatched order).
+    if (Number(payment?.amount || 0) !== Math.round(Number(existing.amount || 0) * 100)) {
+      console.error('webhook amount mismatch', { orderId, paymentAmount: payment?.amount, rowAmount: existing.amount });
+      return new Response(JSON.stringify({ ok: true, skipped: 'Amount mismatch' }), { status: 200 });
     }
 
     const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 547;
@@ -115,7 +144,7 @@ Deno.serve(async (req) => {
         verified_at: nowIso,
       })
       .eq('id', existing.id)
-      .eq('status', 'pending')
+      .in('status', ['pending', 'expired', 'failed'])
       .select('id, user_id, wallet_used_inr')
       .maybeSingle();
 

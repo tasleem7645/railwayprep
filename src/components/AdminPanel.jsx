@@ -16,6 +16,7 @@ import ShiftQuestionAdmin from './ShiftQuestionAdmin';
 import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
+import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -39,7 +40,7 @@ const ADMIN_DOMAINS = [
     label: '1. Revenue & Ops',
     accent: 'text-[#EA580C] dark:text-[#FB923C]',
     items: [
-      { key: 'payments', icon: Wallet, title: 'UPI Approvals', desc: 'Filter, check duplicate UTR, approve Pass Pro', keywords: 'upi payment utr approve refund manual' },
+      { key: 'payments', icon: Wallet, title: 'Payments & Approvals', desc: 'Razorpay payments, manual UTR verification, refunds', keywords: 'upi payment utr approve refund manual' },
       { key: 'live', icon: BarChart3, title: 'Live Students & Revenue', desc: '15-min live pulse & today earnings', keywords: 'live pulse active today revenue visits' },
       { key: 'ledger', icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, CSV, ITR PDF & Bot setup', keywords: 'ledger csv itr pdf sheets backup' },
       { key: 'coupons', icon: Gift, title: 'Coupons & Checkout Offers', desc: 'Free pass days, points & discount % codes', keywords: 'coupon promo discount code' },
@@ -148,6 +149,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [user, setUser] = useState(userProp);
   const [checked, setChecked] = useState(Boolean(userProp));
   const [view, setView] = useState(null);
+  const [refreshTick, setRefreshTick] = useState(0);
   const [activeMobileDomain, setActiveMobileDomain] = useState('revenue');
   const [globalQuery, setGlobalQuery] = useState('');
   const [stats, setStats] = useState(null);
@@ -260,7 +262,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         });
       }
     }
-    const firstErr = [s, p, pay, r, c, set].find((x) => x.error);
+    const firstErr = [s, pend, p, pay, r, c, set].find((x) => x.error);
     if (firstErr) setMsg(`Notice: ${firstErr.error.message}`);
   }, [admin]);
 
@@ -273,12 +275,12 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       const from = crmPage * CRM_PAGE_SIZE;
       const to = from + CRM_PAGE_SIZE - 1;
       let q = supabase.from('profiles').select('*', { count: 'exact' }).order('created_at', { ascending: false });
-      const clean = crmQuery.trim().replace(/[,%()]/g, '');
+      const clean = crmQuery.trim().replace(/[,%()_\\]/g, '');
       if (clean) {
         q = q.or(`full_name.ilike.%${clean}%,email.ilike.%${clean}%,referral_code.ilike.%${clean}%`);
       }
-      if (crmFilter === 'pro') q = q.eq('is_pass_pro', true);
-      else if (crmFilter === 'paid') q = q.eq('pass_pro_plan', 'paid');
+      if (crmFilter === 'pro') q = q.eq('is_pass_pro', true).or(`pass_pro_expires_at.is.null,pass_pro_expires_at.gt.${new Date().toISOString()}`);
+      else if (crmFilter === 'paid') q = q.in('pass_pro_plan', ['paid', 'maha_pack_vip']);
       else if (crmFilter === 'nonpaid_pro') q = q.eq('is_pass_pro', true).not('pass_pro_plan', 'in', '("paid","maha_pack_vip")');
       else if (crmFilter === 'free') q = q.eq('is_pass_pro', false);
 
@@ -321,17 +323,21 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     return map;
   }, [payments]);
 
-  const pendingPayCount = useMemo(
-    () => payments.filter((p) => p.status === 'pending').length,
+  // Only manual-UTR verification and paid-but-not-activated rows need admin
+  // action. Abandoned Razorpay checkouts (order created, never paid) must
+  // never inflate this count — see utils/paymentState.js.
+  const pendingPayCount = useMemo(() => countActionablePending(payments), [payments]);
+  const incompletePayCount = useMemo(
+    () => payments.filter((p) => paymentFilterBucket(p) === 'incomplete').length,
     [payments]
   );
 
   const filteredPayments = useMemo(() => {
     const q = payQuery.trim().toLowerCase();
     return payments.filter((p) => {
-      if (payFilter !== 'all' && p.status !== payFilter) return false;
+      if (payFilter !== 'all' && paymentFilterBucket(p) !== payFilter) return false;
       if (!q) return true;
-      return `${p.user_email || ''} ${p.utr_or_payment_id || ''} ${p.plan_key || ''}`.toLowerCase().includes(q);
+      return `${p.user_email || ''} ${p.utr_or_payment_id || ''} ${p.razorpay_order_id || ''} ${p.plan_key || ''}`.toLowerCase().includes(q);
     });
   }, [payments, payFilter, payQuery]);
 
@@ -358,7 +364,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             <ShieldCheck className="mx-auto w-10 h-10 text-[#EA580C]" />
             <h1 className="text-xl font-black text-[#111827] dark:text-[#F8FAFC]">Admin Panel</h1>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8]">This area is restricted to the RailwayPrep administrator. Please sign in with the admin account.</p>
-            {onNavigateTab ? <button className={btnCls} onClick={() => onNavigateTab('home')}>Go to Home</button> : null}
+            {onNavigateTab ? <button className={btnCls} onClick={() => window.open('/', '_blank', 'noopener')}>Go to Home</button> : null}
           </div>
         </div>
       </div>
@@ -394,6 +400,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     setCrmQuery(queryStr || '');
     setCrmFilter('all');
     setCrmPage(0);
+    // Never carry a bulk selection into a new search: the bulk panel must
+    // only act on users visible in the current list.
+    setSelectedUserIds([]);
     open('users');
   };
   const jumpToPaymentQuery = (queryStr = '') => {
@@ -421,11 +430,23 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     setSelectedUserIds(allSelected ? [] : visibleIds);
   };
 
-  const contributions = reports.filter((r) => String(r.issue_type || '').startsWith('Contribution:'));
-  const openReports = reports.filter((r) => !String(r.issue_type || '').startsWith('Contribution:'));
-  const pc = pending?.counts || {};
+  // Queues show open items only — resolved/dismissed rows must not stay
+  // actionable (badge counts open only, list must agree).
+  const contributions = reports.filter((r) => String(r.issue_type || '').startsWith('Contribution:') && r.status === 'open');
+  const openReports = reports.filter((r) => !String(r.issue_type || '').startsWith('Contribution:') && r.status === 'open');
+  const rawPc = pending?.counts || {};
+  // The pending-summary RPC historically counted every `pending` payment row,
+  // including abandoned Razorpay checkouts. Override the payment count with
+  // the actionable count computed from the loaded rows so the header,
+  // overview queue and sidebar badge agree (migration fixes the RPC too).
+  const pc = { ...rawPc, payment: pendingPayCount };
+  const pendingTotal = Math.max(0, Number(pending?.total || 0) - Math.max(0, Number(rawPc.payment || 0) - pendingPayCount));
+  const actionablePaymentIds = new Set(payments.filter((x) => classifyPayment(x).actionable).map((x) => String(x.id)));
+  const pendingItems = (pending?.items || []).filter(
+    (i) => i.kind !== 'payment' || actionablePaymentIds.has(String(i.ref))
+  );
   const kindView = { payment: 'payments', report: 'reports', contribution: 'contributions', shift_question: 'shiftquestions', support: 'support', telegram: 'telegram', banner_expiring: 'banners', coupon_expiring: 'coupons' };
-  const kindLabel = { payment: 'UPI Payments', report: 'Question Reports', contribution: 'Contributions', shift_question: 'Shift Questions', support: 'Support Tickets', telegram: 'Telegram Queue', banner_expiring: 'Banners Expiring', coupon_expiring: 'Coupons Expiring' };
+  const kindLabel = { payment: 'Payments', report: 'Question Reports', contribution: 'Contributions', shift_question: 'Shift Questions', support: 'Support Tickets', telegram: 'Telegram Queue', banner_expiring: 'Banners Expiring', coupon_expiring: 'Coupons Expiring' };
   const urgencyOf = (kind) => {
     const items = (pending?.items || []).filter((i) => i.kind === kind);
     if (items.some((i) => i.urgency === 'critical')) return 'critical';
@@ -441,7 +462,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   };
 
   const badgeForKey = (key) => {
-    if (key === 'payments') return { text: pc.payment ?? pendingPayCount, urgent: Number(pc.payment ?? pendingPayCount) > 0, crit: urgencyOf('payment') === 'critical' };
+    if (key === 'payments') return { text: pendingPayCount, urgent: pendingPayCount > 0, crit: pendingPayCount > 0 && urgencyOf('payment') === 'critical' };
     if (key === 'shiftquestions') return { text: pc.shift_question ?? 0, urgent: Number(pc.shift_question) > 0, crit: urgencyOf('shift_question') === 'critical' };
     if (key === 'reports') return { text: pc.report ?? stats?.open_reports ?? 0, urgent: Number(pc.report ?? stats?.open_reports) > 0, crit: urgencyOf('report') === 'critical' };
     if (key === 'contributions') return { text: pc.contribution ?? stats?.open_contributions ?? 0, urgent: Number(pc.contribution) > 0 };
@@ -454,10 +475,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     return null;
   };
 
-  const saveSetting = (key, value) => act(key, async () => {
+  const saveSetting = (key, value, okMsg) => act(key, async () => {
     const { error } = await supabase.from('site_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: user.id });
     if (error) throw error;
-  }, 'Settings saved and live on Homepage.');
+  }, okMsg || 'Settings saved. Students see the change on their next page load.');
 
   const fnError = async (error) => {
     try { const body = await error?.context?.json?.(); return body?.error || body?.message || error.message; }
@@ -489,9 +510,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const crmTotalPages = Math.max(1, Math.ceil(crmTotal / CRM_PAGE_SIZE));
   const subViewOpen = Boolean(student360State || membershipModalUser || drilldownState);
   const currentMobileGroup = ADMIN_DOMAINS.find((d) => d.id === activeMobileDomain) || ADMIN_DOMAINS[0];
-  const approvedRevenueInr = payments
-    .filter((x) => x.status === 'approved')
-    .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+  // Settled = approved/verified, matching the server RPCs. Prefer the
+  // whole-table RPC total over the loaded (latest 500) slice.
+  const settledPayments = payments.filter((x) => ['approved', 'verified'].includes(x.status));
+  const approvedRevenueInr = Number(stats?.sales_inr ?? settledPayments.reduce((sum, x) => sum + Number(x.amount || 0), 0));
 
   return (
     <main className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] pb-24 transition-colors">
@@ -505,9 +527,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white rp-keep-white">
                   RailwayPrep Control Centre v2.0
                 </p>
-                {Number(pending?.total) > 0 && (
+                {pendingTotal > 0 && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 border border-rose-400/40 px-2.5 py-0.5 text-[11px] font-bold text-[#FCA5A5]">
-                    {pending.total} Pending Action{Number(pending.total) > 1 ? 's' : ''}
+                    {pendingTotal} Pending Action{pendingTotal > 1 ? 's' : ''}
                   </span>
                 )}
               </div>
@@ -515,7 +537,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 Admin Panel &amp; CMS 2.0
               </h1>
               <p className="text-sm text-slate-300 mt-0.5">
-                Unified command over UPI approvals, CRM, Pass Pro, CMS 2.0, live static overrides, rewards &amp; AI tutor.
+                Unified command over payments, CRM, Pass Pro, CMS 2.0, live static overrides, rewards &amp; AI tutor.
               </p>
             </div>
 
@@ -523,7 +545,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <button
                 type="button"
                 className="min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 text-[13px] font-bold text-white rp-keep-white cursor-pointer transition-colors"
-                onClick={() => { load(); if (view === 'users') loadCrmPage(); }}
+                onClick={() => { load(); setRefreshTick((t) => t + 1); if (view === 'users') loadCrmPage(); }}
               >
                 <RefreshCw className="inline w-4 h-4 mr-1.5" />Refresh All
               </button>
@@ -562,7 +584,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     else jumpToCrmUser(globalQuery.trim());
                   }
                 }}
-                placeholder="Search student email/name, UTR, or jump to module (upi, crm, cms, override, funnel, leaderboard)..."
+                placeholder="Search student email/name, Payment ID, or jump to module (payments, crm, cms, override, funnel, leaderboard)..."
                 aria-label="Global admin quick search"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white rp-keep-white placeholder:text-slate-400 focus:outline-none focus:border-[#EA580C]"
               />
@@ -800,7 +822,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             {!view && !subViewOpen && (
               <>
                 {pending && (
-                  Number(pending.total) > 0 ? (
+                  pendingTotal > 0 ? (
                     <section
                       aria-label="Pending work needing attention"
                       className={`rounded-2xl border-2 p-4 sm:p-5 shadow-xs ${
@@ -811,7 +833,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className={`font-display text-lg font-black ${Number(pending.critical) > 0 ? 'text-[#BE123C] dark:text-[#F87171]' : 'text-[#C24E0A] dark:text-[#FDBA74]'}`}>
-                          Needs Attention — {pending.total} pending
+                          Needs Attention — {pendingTotal} pending
                         </h2>
                         <span className="text-[12px] font-extrabold text-[#475569] dark:text-[#94A3B8]">
                           {Number(pending.critical) > 0 ? `${pending.critical} critical • ` : ''}
@@ -833,7 +855,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         ))}
                       </div>
                       <div className="mt-3 space-y-2">
-                        {(pending.items || []).slice(0, 5).map((item) => (
+                        {pendingItems.slice(0, 5).map((item) => (
                           <button
                             key={`${item.kind}-${item.ref}`}
                             type="button"
@@ -883,7 +905,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <Stat
                     label="Pass Pro Sales"
                     value={stats ? `₹${Number(stats.sales_inr || 0).toLocaleString('en-IN')}` : null}
-                    sub={`${stats?.pending_payments ?? '—'} payments pending`}
+                    sub={`${pendingPayCount} payment${pendingPayCount === 1 ? '' : 's'} need action`}
                     accent="text-[#0284C7] dark:text-[#38BDF8]"
                     onClick={() => openDrilldown({ metric: 'revenue_total', backLabel: 'Admin Home' })}
                   />
@@ -1145,11 +1167,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           <button
                             className={adFree ? ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs' : btnCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'}
                             disabled={busy === p.id}
-                            onClick={() => act(p.id, async () => {
-                              const targetPlan = !p.pass_pro_plan || p.pass_pro_plan === 'free' ? 'admin_grant' : p.pass_pro_plan;
-                              const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 0, p_plan: targetPlan, p_ad_free: !adFree, p_note: 'toggle_ad_free' });
-                              if (error) throw error;
-                            }, adFree ? 'Ads enabled for this user.' : 'Ad-Free enabled for this user.')}
+                            onClick={() => {
+                              const isFreeUser = !p.is_pass_pro || !p.pass_pro_plan || p.pass_pro_plan === 'free';
+                              if (!adFree && isFreeUser) {
+                                // Server grants 365 days when enabling ad-free on a
+                                // free account — never do that silently from a
+                                // toggle labelled only "Enable Ad-Free".
+                                setMsg('This student is on Free plan. Enabling Ad-Free would also grant 365 days Pass Pro. Use Custom Plan to grant days explicitly, or +30d/+1Yr buttons.');
+                                return;
+                              }
+                              act(p.id, async () => {
+                                const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 0, p_plan: p.pass_pro_plan, p_ad_free: !adFree, p_note: 'toggle_ad_free' });
+                                if (error) throw error;
+                              }, adFree ? 'Ads enabled for this user.' : 'Ad-Free enabled for this user.');
+                            }}
                           >
                             {adFree ? 'Set Ads ON' : 'Enable Ad-Free'}
                           </button>
@@ -1179,12 +1210,12 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               </section>
             )}
 
-            {/* UPI Approvals & Manual Payment Entry (Option 2) */}
+            {/* Payments & Approvals: Razorpay auto-activates; only manual UTR and paid-but-not-activated rows need action */}
             {!subViewOpen && view === 'payments' && (
               <section className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <Stat label="Pending Approvals" value={pendingPayCount} sub="Verify UTR before activating" accent="text-[#EA580C]" />
-                  <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${payments.filter((x) => x.status === 'approved').length} paid transactions`} accent="text-[#16A34A] dark:text-[#4ADE80]" />
+                  <Stat label="Pending Approvals" value={pendingPayCount} sub="Manual UTR / paid, activation pending" accent="text-[#EA580C]" />
+                  <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" />
                   <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0284C7] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
                 </div>
 
@@ -1193,8 +1224,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     <div className="flex flex-wrap gap-1.5">
                       {[
                         ['all', `All (${payments.length})`],
-                        ['pending', `Pending (${pendingPayCount})`],
+                        ['pending', `Action Needed (${pendingPayCount})`],
                         ['approved', 'Approved'],
+                        ['incomplete', `Incomplete (${incompletePayCount})`],
                         ['rejected', 'Rejected'],
                       ].map(([k, lbl]) => (
                         <button
@@ -1221,7 +1253,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       type="text"
                       value={payQuery}
                       onChange={(e) => setPayQuery(e.target.value)}
-                      placeholder="Filter payments by email, UTR number, or plan..."
+                      placeholder="Filter payments by email, Payment ID, Order ID, UTR, or plan..."
                       aria-label="Filter payments"
                       className={inputCls + ' pl-10'}
                     />
@@ -1283,7 +1315,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
                 {filteredPayments.map((p) => {
                   const utrKey = String(p.utr_or_payment_id || '').trim().toUpperCase();
-                  const dupCount = utrKey ? (utrCounts[utrKey] || 0) : 0;
+                  const dupCount = utrKey && !utrKey.startsWith('ORDER_') ? (utrCounts[utrKey] || 0) : 0;
+                  const payState = classifyPayment(p);
+                  const payRef = paymentReference(p);
                   return (
                     <div key={p.id} className={cardCls}>
                       <div className="flex flex-wrap justify-between gap-3">
@@ -1297,14 +1331,26 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             )}
                           </div>
                           <p className="text-[13px] text-[#475569] dark:text-[#94A3B8] break-all mt-0.5">
-                            {p.user_email} • UTR: <span className="font-mono">{p.utr_or_payment_id}</span>
+                            {p.user_email} • {payRef.label}: <span className="font-mono">{payRef.value}</span>
+                            {p.payment_method ? ` • ${p.payment_method === 'razorpay' ? 'Razorpay' : p.payment_method}` : ''}
                           </p>
-                          <p className="text-[12px] font-bold uppercase text-[#EA580C] mt-0.5">{p.status} • {new Date(p.created_at).toLocaleString('en-IN')}</p>
+                          <p className={`text-[12px] font-bold uppercase mt-0.5 ${payState.actionable ? 'text-[#EA580C]' : payState.kind === 'approved' ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{payState.label} • {new Date(p.created_at).toLocaleString('en-IN')}</p>
+                          {(payState.kind === 'incomplete_checkout' || payState.kind === 'checkout_in_progress' || payState.kind === 'expired') && (
+                            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Checkout was not completed — no payment was received, so no action is needed. The student can pay again anytime.</p>
+                          )}
+                          {payState.kind === 'failed' && (
+                            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment failed at Razorpay — no action needed. Any deducted amount is auto-refunded by the bank.</p>
+                          )}
+                          {payState.kind === 'pending_activation' && (
+                            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment received but Pass is not active yet. Approve to activate now, or it will auto-activate via webhook.</p>
+                          )}
                         </div>
-                        {p.status === 'pending' && (
+                        {payState.actionable && (
                           <div className="flex gap-2">
-                            <button className={btnCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: true }); if (error) throw error; }, 'Payment approved and Pass Pro activated.')}><CheckCircle2 className="inline w-4 h-4 mr-1" />Approve</button>
-                            <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: false }); if (error) throw error; }, 'Payment rejected.')}><XCircle className="inline w-4 h-4 mr-1" />Reject</button>
+                            <button className={btnCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: true }); if (error) throw error; }, 'Payment approved and Pass Pro activated.')}><CheckCircle2 className="inline w-4 h-4 mr-1" />{payState.kind === 'pending_activation' ? 'Activate Pass' : 'Approve'}</button>
+                            {payState.kind === 'pending_manual' && (
+                              <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: false }); if (error) throw error; }, 'Payment rejected.')}><XCircle className="inline w-4 h-4 mr-1" />Reject</button>
+                            )}
                           </div>
                         )}
                         {p.status === 'approved' && (
@@ -1358,23 +1404,30 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             className={btnCls + ' !min-h-[38px] !py-1.5 !text-xs'}
                             onClick={() => {
                               setPrefillQbank({
+                                // Preview may be truncated and the note is the
+                                // student's complaint, not an explanation —
+                                // do not silently save either as content.
                                 question: r.question_preview || r.shift_title || '',
                                 source_ref: r.question_uid || r.id || '',
-                                explanation: r.issue_note || '',
+                                explanation: '',
                                 exam: r.exam || 'RRB',
                               });
                               open('qbank');
                             }}
                           >
-                            <Wrench className="inline w-3.5 h-3.5 mr-1" />Fix / Override in QBank →
+                            <Wrench className="inline w-3.5 h-3.5 mr-1" />Add Corrected Copy to QBank →
                           </button>
                           <button
                             className={ghostCls + ' !min-h-[38px] !py-1.5 !text-xs'}
                             onClick={() => {
                               setPrefillOverride({
-                                question_uid: r.question_uid || '',
+                                // Canonical UID the reader matches: testId::qNo
+                                // (reports store testId_qId, which never matched).
+                                question_uid: r.test_id && r.question_no ? `${r.test_id}::${r.question_no}` : (r.question_uid || ''),
+                                test_id: r.test_id || '',
+                                question_no: r.question_no ?? '',
                                 question_en: r.question_preview || r.shift_title || '',
-                                explanation_en: r.issue_note || '',
+                                explanation_en: '',
                               });
                               open('overrides');
                             }}
@@ -1430,10 +1483,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <h2 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Homepage Offer Headline</h2>
                   <input className={inputCls} placeholder="Banner headline" value={bannerTitle} onChange={(e) => setBannerTitle(e.target.value)} />
                   <button className={btnCls} onClick={() => saveSetting('home_banner', { title: bannerTitle, active: Boolean(bannerTitle.trim()) })}>Save Banner</button>
-                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8]">Live-wired to Homepage carousel &amp; announcement strip via database site_settings.</p>
+                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8]">Shown in the Homepage notice board rotation (Pass Pro offer headlines are already covered by the built-in offer board and will not repeat).</p>
                 </div>
                 <div className={cardCls + ' space-y-3'}>
-                  <h2 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Dynamic Pass Pro Pricing &amp; Flash Sale</h2>
+                  <h2 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Display Price Override &amp; Flash Sale Badge</h2>
+                  <p className="text-[12px] text-[#B45309] dark:text-[#FBBF24] font-bold">Display only: this changes the price shown on pricing/checkout screens. The actual Razorpay charge stays base ₹99 / pay ₹49 (Maha Pack ₹149) until server pricing is changed — keep display at 99 / 149 unless you are running a matching offer.</p>
                   <label className="flex items-center gap-2 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
                     <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(pricingForm.active)} onChange={(e) => setPricingForm((s) => ({ ...s, active: e.target.checked }))} />
                     Enable Live Price Override in Checkout Modal
@@ -1446,12 +1500,18 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <div className="flex flex-wrap gap-2">
                     <button
                       className={btnCls}
-                      onClick={() => saveSetting('pricing_config', {
-                        active: Boolean(pricingForm.active),
-                        passProPrice: Number(pricingForm.passProPrice) || 99,
-                        mahaPackPrice: Number(pricingForm.mahaPackPrice) || 149,
-                        flashBadge: pricingForm.flashBadge.trim() || '1 YR + 6M FREE',
-                      })}
+                      onClick={() => {
+                        const pass = Number(pricingForm.passProPrice);
+                        const maha = Number(pricingForm.mahaPackPrice);
+                        if (!Number.isFinite(pass) || pass < 19 || pass > 999) { setMsg('Error: Pass Pro display price must be between ₹19 and ₹999 (below ₹19 is ignored by the site).'); return; }
+                        if (!Number.isFinite(maha) || maha < 49 || maha > 1999) { setMsg('Error: Maha Pack display price must be between ₹49 and ₹1,999 (below ₹49 is ignored by the site).'); return; }
+                        saveSetting('pricing_config', {
+                          active: Boolean(pricingForm.active),
+                          passProPrice: pass,
+                          mahaPackPrice: maha,
+                          flashBadge: pricingForm.flashBadge.trim() || '1 YR + 6M FREE',
+                        }, 'Display pricing saved. Actual Razorpay charge is unchanged (base ₹99 / pay ₹49).');
+                      }}
                     >
                       Save Dynamic Pricing
                     </button>
@@ -1490,19 +1550,19 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <section className="space-y-4">
                 <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <Stat label="Settled Income" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} />
-                  <Stat label="Approved Transactions" value={payments.filter((x) => x.status === 'approved').length} accent="text-[#16A34A] dark:text-[#4ADE80]" />
-                  <Stat label="Registered Users" value={profiles.length} accent="text-[#0284C7] dark:text-[#38BDF8]" />
-                  <Stat label="Paid Users" value={profiles.filter((x) => x.pass_pro_plan === 'paid').length} accent="text-[#7C3AED] dark:text-violet-300" />
+                  <Stat label="Approved Transactions" value={settledPayments.length} sub={payments.length >= 500 ? 'latest 500 payments loaded' : undefined} accent="text-[#16A34A] dark:text-[#4ADE80]" />
+                  <Stat label="Registered Users" value={stats?.users ?? profiles.length} accent="text-[#0284C7] dark:text-[#38BDF8]" />
+                  <Stat label="Paid Users" value={profiles.filter((x) => x.pass_pro_plan === 'paid').length} sub={profiles.length >= 500 ? 'in latest 500 loaded' : undefined} accent="text-[#7C3AED] dark:text-violet-300" />
                 </section>
                 <div className={cardCls + ' space-y-3'}>
                   <h2 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Income Proof &amp; Users CRM Exports</h2>
-                  <p className="text-sm text-[#475569] dark:text-[#94A3B8]">Sync ledger to Google Sheet, or download income proof, users CRM CSV, and ITR / bank statement PDF.</p>
+                  <p className="text-sm text-[#475569] dark:text-[#94A3B8]">Sync ledger to Google Sheet, or download income proof, users CRM CSV, and ITR / bank statement PDF. CSV/PDF exports cover the latest 500 payments and 500 users loaded in admin; settled income above is the full server total.</p>
                   <div className="flex flex-wrap gap-2">
                     <button className={btnCls} disabled={syncingSheets} onClick={syncSheets}><RefreshCw className={`inline w-4 h-4 mr-1 ${syncingSheets ? 'animate-spin' : ''}`} />{syncingSheets ? 'Syncing Sheet…' : 'Sync to Google Sheet'}</button>
                     <button className={ghostCls} onClick={() => exportIncomeProofCsv(payments, profiles)}><Download className="inline w-4 h-4 mr-1" />Income Proof CSV</button>
                     <button className={ghostCls} onClick={() => exportUsersCrmCsv(profiles)}><Download className="inline w-4 h-4 mr-1" />Users CRM CSV</button>
                     <button className={ghostCls} disabled={connectingBot} onClick={activateTelegramBot}><Send className="inline w-4 h-4 mr-1" />{connectingBot ? 'Activating Bot…' : 'Activate Telegram Bot'}</button>
-                    <button className={ghostCls} onClick={() => printIncomeProofStatementPdf({ payments, profiles })}><Printer className="inline w-4 h-4 mr-1" />ITR / Bank Proof PDF</button>
+                    <button className={ghostCls} onClick={() => { if (!printIncomeProofStatementPdf({ payments, profiles })) setMsg('Error: Browser blocked the PDF popup. Allow popups for this site and try again.'); }}><Printer className="inline w-4 h-4 mr-1" />ITR / Bank Proof PDF</button>
                   </div>
                 </div>
               </section>
@@ -1533,6 +1593,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             )}
             {!subViewOpen && ['notify', 'telegram', 'qbank', 'live', 'builder', 'banners', 'coupons', 'student', 'support', 'leaderboard', 'report', 'ai'].includes(view) && (
               <AdminAddons
+                key={`${view}-${refreshTick}`}
                 view={view}
                 user={user}
                 profiles={profiles}

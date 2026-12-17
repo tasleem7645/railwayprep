@@ -753,12 +753,16 @@ Deno.serve(async (req) => {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return jsonRes({ ok: false, error: 'Missing Supabase server credentials' }, 500);
   }
-  if (!BOT_TOKEN || !ADMIN_CHAT_ID) {
+  if (!BOT_TOKEN) {
     return jsonRes(
-      { ok: false, error: 'Missing TELEGRAM_ADMIN_BOT_TOKEN (or TELEGRAM_BOT_TOKEN) / TELEGRAM_ADMIN_CHAT_ID secrets' },
+      { ok: false, setup_needed: 'TELEGRAM_BOT_TOKEN', error: 'Telegram bot is not set up yet. Create the bot in @BotFather and save TELEGRAM_BOT_TOKEN (and TELEGRAM_ADMIN_CHAT_ID for admin alerts) in Supabase Edge Function Secrets.' },
       500
     );
   }
+  // ADMIN_CHAT_ID is only needed for admin-alert modes. Channel publishing
+  // and webhook registration must work (or show setup guidance) without it —
+  // the old blanket gate made publish fail with a generic error and hid the
+  // register_webhook setup_needed response.
 
   try {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -789,6 +793,12 @@ Deno.serve(async (req) => {
     }
 
     const mode = String(payload.mode || '');
+    if (!ADMIN_CHAT_ID && mode !== 'publish_channel_post' && mode !== 'register_webhook' && mode !== 'sync_admin_webhook') {
+      return jsonRes(
+        { ok: false, setup_needed: 'TELEGRAM_ADMIN_CHAT_ID', error: 'Admin alerts need TELEGRAM_ADMIN_CHAT_ID in Supabase Edge Function Secrets. Channel publishing works without it.' },
+        500
+      );
+    }
 
     // 1B. Nightly Business Digest Push (verified via TELEGRAM_ADMIN_WEBHOOK_SECRET or BOT_TOKEN SHA256 digest)
     if (mode === 'send_digest') {
@@ -960,9 +970,12 @@ Deno.serve(async (req) => {
         return jsonRes({ ok: false, error: 'No TELEGRAM_BOT_TOKEN configured in server secrets' }, 500);
       }
 
+      // Admin text is plain text; escape it so <, > or & in a post cannot
+      // make Telegram reject the message as invalid HTML.
+      const escaped = message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const tgRes = await tgCall(CHANNEL_BOT, 'sendMessage', {
         chat_id: channel,
-        text: message,
+        text: escaped,
         parse_mode: 'HTML',
         disable_web_page_preview: false,
       });
@@ -1074,6 +1087,18 @@ Deno.serve(async (req) => {
         return jsonRes({ ok: true, ignored: 'stale_report' });
       }
 
+      // One alert per report: this mode is reachable without auth (guest
+      // reports), so repeat calls must not spam the admin chat.
+      const { data: already } = await adminClient
+        .from('admin_activity_log')
+        .select('id')
+        .eq('action', 'report_alert_sent')
+        .eq('detail->>report_id', String(rRow.id))
+        .limit(1);
+      if (already?.length) {
+        return jsonRes({ ok: true, ignored: 'already_alerted' });
+      }
+
       const card = buildReportCard(rRow);
       const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
         chat_id: ADMIN_CHAT_ID,
@@ -1082,6 +1107,13 @@ Deno.serve(async (req) => {
         disable_web_page_preview: true,
         reply_markup: card.reply_markup,
       });
+      if (tgRes?.ok) {
+        await adminClient.from('admin_activity_log').insert({
+          action: 'report_alert_sent',
+          detail: { report_id: String(rRow.id) },
+          actor: null,
+        });
+      }
       // Do not echo telegram_response: it contains reporter email/note/preview
       // and this mode is reachable without auth (guest reports).
       return jsonRes({ ok: Boolean(tgRes?.ok) });
