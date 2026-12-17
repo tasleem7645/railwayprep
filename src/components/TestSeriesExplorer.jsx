@@ -429,6 +429,27 @@ export default function TestSeriesExplorer({
           loadingTestId={loadingTestId}
         />
 
+        {/* NTPC exam-week strip: Graduate CBT-1 23–31 Dec 2026 */}
+        <section
+          aria-label="NTPC exam week"
+          className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-3"
+        >
+          <p className="flex-1 min-w-0 text-[13px] sm:text-[13.5px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
+            <span className="mr-2 inline-block px-2 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider align-middle">
+              Exam Week
+            </span>
+            NTPC Graduate CBT-1 is on 23, 24, 28–31 Dec 2026 — Shift-1 NTPC mock is free without login.
+          </p>
+          <button
+            type="button"
+            onClick={() => updateSel({ examKey: 'ntpc-grad', cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null }, { scroll: true })}
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[13px] font-extrabold cursor-pointer transition-colors"
+          >
+            <Play className="w-4 h-4" aria-hidden="true" />
+            Open NTPC Graduate Mocks
+          </button>
+        </section>
+
         {/* OPTION 5: ASYMMETRIC BENTO TOP ROW (68% Hierarchy Control Hub / 32% Readiness & Strengths) */}
         <section aria-label="Mock Tests Catalog Filter Hub" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           {/* LEFT 68% (8/12 cols): 4-Row Labeled Bento Control Box */}
@@ -454,7 +475,12 @@ export default function TestSeriesExplorer({
                   Exam
                 </span>
                 <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
-                  {EXAM_CATALOG_DEFS.map((ex) => {
+                  {[...EXAM_CATALOG_DEFS]
+                    .sort((a, b) => {
+                      const rank = (k) => (k === 'ntpc-grad' ? 0 : k === 'ntpc-ug' ? 1 : 2);
+                      return rank(a.key) - rank(b.key);
+                    })
+                    .map((ex) => {
                     const active = !isAllExams && effectiveExam?.key === ex.key;
                     const cnt = examCounts[ex.key] || 0;
                     return (

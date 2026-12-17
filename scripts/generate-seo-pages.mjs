@@ -501,6 +501,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             .join('')}
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
         </p>
+        ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
+          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 17 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)'}</h2>
+          <ul>
+            <li><strong>${landing.lang === 'hi' ? 'Graduate CBT-1 परीक्षा (CEN 06/2026)' : 'Graduate CBT-1 exam (CEN 06/2026)'}:</strong> ${landing.lang === 'hi' ? '23, 24, 28, 29, 30, 31 दिसंबर 2026 (संभावित कार्यक्रम)' : '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? '23–24 दिसंबर वालों के लिए लाइव; 28 दिसंबर वालों के लिए लगभग 18 दिसंबर, बाकी चरणवार' : 'Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'एडमिट कार्ड (ई-कॉल लेटर)' : 'Admit card (e-call letter)'}:</strong> ${landing.lang === 'hi' ? 'अभी लाइव नहीं; हर परीक्षा तिथि से लगभग 4 दिन पहले — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर' : 'Not live yet; about 4 days before your exam date — around 19 December for the 23 December exam'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'परीक्षा केंद्र पर' : 'At the exam centre'}:</strong> ${landing.lang === 'hi' ? 'मूल आधार साथ रखें (अनलॉक रखें) — प्रवेश से पहले आधार-आधारित बायोमेट्रिक होगा' : 'Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'सेक्शनल टाइम लिमिट' : 'Sectional time limit'}:</strong> ${landing.lang === 'hi' ? 'असली CBT-1 में कोई सेक्शनल टाइम लिमिट नहीं है' : 'There is no sectional time limit in the actual CBT-1'}</li>
+            <li><strong>UG CBT-1 (CEN 07/2026):</strong> ${landing.lang === 'hi' ? '2, 4, 5, 6, 7, 8, 9, 11 जनवरी 2027 (संभावित)' : '2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)'}</li>
+          </ul>
+          <p><a href="/tools/rrb-admit-card-links" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${landing.lang === 'hi' ? 'सिटी स्लिप व एडमिट कार्ड लिंक' : 'City Slip & Admit Card Links'}</a><a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${landing.lang === 'hi' ? 'मुफ़्त NTPC मॉक टेस्ट' : 'Free NTPC Mock Test'}</a></p>
+        </section>` : ''}
         ${landing.practiceNote ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
           <h2 style="color:#102A43;margin-top:0;">${L.practiceTitle}</h2>
           <p>${escapeHtml(landing.practiceNote)}</p>
@@ -956,7 +968,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       mainInner = `
         <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
           <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb" style="color:#1D6FB8;">RRB Zones</a> › ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})</p>
-          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff</h1>
+          <h1 style="color:#102A43;">${zone.code === 'MAS' ? 'RRB Chennai NTPC Admit Card &amp; City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock' : `${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff`}</h1>
           <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. Get instant zone notice alerts, verified official portal links, category-wise safe-score benchmarks for ALP, NTPC, Technician and Group D, plus free bilingual CBT mocks and PYQs without login.</p>
           <p>
             <a href="https://t.me/RRB_Alerts_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Get Free ${escapeHtml(zone.code)} Notice Alerts</a>
@@ -964,6 +976,19 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Official ${escapeHtml(zone.code)} Portal</a>
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
+          <section style="margin-top:18px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
+            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)</h2>
+            <ul>
+              <li><strong>Graduate CBT-1 exam (CEN 06/2026):</strong> 23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)</li>
+              <li><strong>City intimation slip:</strong> Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise</li>
+              <li><strong>Admit card (e-call letter):</strong> Not live yet; about 4 days before your exam date — around 19 December for the 23 December exam</li>
+              <li><strong>At the exam centre:</strong> Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry</li>
+              <li><strong>Sectional time limit:</strong> There is no sectional time limit in the actual CBT-1</li>
+              <li><strong>UG CBT-1 (CEN 07/2026):</strong> 2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)</li>
+            </ul>
+            <p><a href="/tools/rrb-admit-card-links" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">City Slip &amp; Admit Card Links</a><a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Free NTPC Mock Test</a></p>
+            <p>Cutoff figures on this page are <strong>expected safe-score benchmarks</strong> for preparation targets, while the Answer Key Checker shows a <strong>live estimate from actual response-sheet scores</strong> — that is why the two numbers can differ. Neither is the official cutoff; ${escapeHtml(zone.name)} publishes the official cutoff with the result.</p>
+          </section>
           <ul>
             <li><strong>Official Website:</strong> <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="color:#1D6FB8;">${escapeHtml(zone.officialUrl)}</a></li>
             <li><strong>Railway Zone:</strong> ${escapeHtml(zone.railwayZone)}</li>

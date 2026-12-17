@@ -102,6 +102,10 @@ const RRB_ZONE_REGION_META = {
 };
 
 function buildRrbZoneSeoTitle(linkItem) {
+  // NTPC exam window (Dec 2026): Chennai search intent is NTPC admit/result.
+  if (linkItem.code === 'MAS') {
+    return 'RRB Chennai NTPC Admit Card & City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock';
+  }
   const candidates = [
     `${linkItem.name} (${linkItem.code}) 2026: Official Portal, Notice & Cutoff`,
     `${linkItem.name} 2026: Official Portal, Notice & Cutoff`,
@@ -110,6 +114,9 @@ function buildRrbZoneSeoTitle(linkItem) {
 }
 
 function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
+  if (linkItem.code === 'MAS') {
+    return 'RRB Chennai (MAS) NTPC Graduate CBT-1 23–31 Dec 2026: city slip live, admit card expected around 19 Dec, official links, expected cutoff and free bilingual mock tests in English and Hindi.';
+  }
   const host = String(linkItem.url || '')
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');

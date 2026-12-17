@@ -4,8 +4,9 @@ import { OFFICIAL_21_RRB_ZONES_LINKS } from '../data/trafficToolsData';
 import { getRrbZoneSeoByCode } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
 import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
+import { NtpcFunnelTiles, NTPC_WINDOW_UPDATED } from './NtpcExamWindow';
 
-export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute }) {
+export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, onOpenAuth = null, onOpenPassPro = null, user = null, hasPassPro = false }) {
   const [notices, setNotices] = useState([]);
   const [updatedAt, setUpdatedAt] = useState('');
   const [filterCat, setFilterCat] = useState('All');
@@ -48,6 +49,16 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
 
   return (
     <div className="rp-tool-a space-y-8">
+      {/* Exam-window funnel tiles: free mock, daily quiz, signup, Pass Pro */}
+      <NtpcFunnelTiles
+        onNavigate={onNavigateRoute}
+        onOpenAuth={onOpenAuth}
+        onOpenPassPro={onOpenPassPro}
+        user={user}
+        hasPassPro={hasPassPro}
+        source="admit_card_links"
+      />
+
       {/* NTPC Graduate City Intimation Slip update (CEN 06/2026) */}
       <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -57,7 +68,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
               <span>RRB NTPC Graduate City Intimation Slip 2026 Out (CEN 06/2026)</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city and date link is live on the official RRB website — candidates check their city about 10 days before their own exam date, so 23 December candidates can check now and later dates open phase-wise.
+              CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative schedule). The exam city and date link is live on the official RRB website for 23–24 December candidates — later dates open phase-wise, about 10 days before each exam date. Updated on {NTPC_WINDOW_UPDATED}.
             </p>
           </div>
           <a
@@ -74,7 +85,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
         <div className="space-y-2.5 text-xs">
           {[
             ['23 December 2026', 'City slip link live — check now', 'E-call letter around 19 December'],
-            ['24 December 2026', 'City slip around 14 December', 'E-call letter around 20 December'],
+            ['24 December 2026', 'City slip link live — check now', 'E-call letter around 20 December'],
             ['28 December 2026', 'City slip around 18 December', 'E-call letter around 24 December'],
             ['29 December 2026', 'City slip around 19 December', 'E-call letter around 25 December'],
             ['30 December 2026', 'City slip around 20 December', 'E-call letter around 26 December'],
@@ -95,7 +106,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
             <li>Log in with your registration number and date of birth / password, as asked on the official portal.</li>
             <li>Check your exam city and date, and download the slip for travel planning.</li>
           </ol>
-          <p>SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card — the exact exam centre address comes with the e-call letter, which is issued about 4 days before your exam date (around 19 December for the 23 December exam). Dates after 23 December are approximate, based on the official 10-day / 4-day schedule.</p>
+          <p>SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card — the exact exam centre address comes with the e-call letter, which is issued about 4 days before your exam date (around 19 December for the 23 December exam). Dates after 24 December are approximate, based on the official 10-day / 4-day schedule. Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric verification is done before entry, and there is no sectional time limit in the actual CBT-1.</p>
         </div>
       </div>
 

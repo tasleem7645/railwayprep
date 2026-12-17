@@ -35,6 +35,7 @@ import {
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import { MiniBar, StatCard, StatGrid, competitionTone } from './VisualBits';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
+import { NtpcQuickAnswerBox } from './NtpcExamWindow';
 
 const ZONE_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
@@ -288,7 +289,9 @@ export default function RrbZonePageView({
             </div>
 
             <h1 className="font-display text-[25px] sm:text-[34px] font-black tracking-tight text-white leading-tight">
-              {activeZone.name} ({activeZone.code}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff
+              {activeZone.code === 'MAS'
+                ? 'RRB Chennai NTPC Admit Card & City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock'
+                : `${activeZone.name} (${activeZone.code}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result & Cutoff`}
             </h1>
 
             <p className="mt-2.5 text-[13.5px] sm:text-[14px] text-[#FDBA74] font-semibold">
@@ -358,6 +361,21 @@ export default function RrbZonePageView({
               </span>
             </div>
           </header>
+
+          {/* NTPC exam-window box (all zones; Chennai title above matches it) */}
+          <NtpcQuickAnswerBox
+            onNavigate={(route) => {
+              const [tab, search] = String(route || '').split('?');
+              onNavigateTab?.(tab, search ? `?${search}` : '');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+          <p className="mt-3 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            Cutoff figures on this page are <strong>expected safe-score benchmarks</strong> for preparation targets,
+            while the Answer Key Checker shows a <strong>live estimate from actual response-sheet scores</strong> —
+            that is why the two numbers can differ. Neither is the official cutoff; {activeZone.name} publishes the
+            official cutoff with the result.
+          </p>
 
           {/* Zone Alert Capture & Category Safe-Target Filter */}
           <section id="zone-alert-hub" className={`mt-6 ${SEO_CARD} border-l-4 border-l-[#EA580C] p-5`}>
