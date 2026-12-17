@@ -24,6 +24,7 @@ export const EXAM_LANDING_STATIC = {
       ['What is the RRB NTPC CBT-1 exam pattern?', 'CBT-1 has 100 questions in 90 minutes: General Awareness 40, Mathematics 30 and General Intelligence & Reasoning 30. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
       ['How is NTPC CBT-2 different from CBT-1?', 'CBT-2 has 120 questions in 90 minutes: General Awareness 50, Mathematics 35 and General Intelligence & Reasoning 35. As per the syllabus data on this page, the 2nd Stage CBT score decides the final merit.'],
       ['Are NTPC mock tests available in Hindi and English?', 'Yes. The NTPC mock tests and previous-year questions on RailwayPrep are bilingual, so you can practise in Hindi or English and switch language while solving.'],
+      ['When is the RRB NTPC Graduate CBT-1 exam and admit card (CEN 06/2026)?', 'Graduate CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative). The city intimation slip is live for 23–24 December candidates and opens phase-wise for later dates. The e-call letter is issued about 4 days before your exam date — around 19 December for the 23 December exam. Carry your original Aadhaar for biometric verification; there is no sectional time limit in the actual CBT-1.'],
       ['Where can I see the full NTPC syllabus and selection stages?', 'The subject-wise summary is on this page, and the complete syllabus page covers eligibility, medical standards and the full selection pipeline for NTPC Graduate and UG.'],
     ],
   },
@@ -214,15 +215,18 @@ EXAM_LANDING_STATIC['hi/rrb-ntpc'] = {
   cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC अपेक्षित कटऑफ बेंचमार्क' },
   otherExam: { href: '/hi/rrb-alp', label: 'RRB ALP (Assistant Loco Pilot)' },
   stagesHi: [
-    ['1st Stage CBT (स्क्रीनिंग)', '100 प्रश्न / 90 मिनट। Graduate और UG दोनों के लिए पहला चरण।'],
+    ['1st Stage CBT (स्क्रीनिंग)', '100 प्रश्न / 90 मिनट। Graduate और UG दोनों के लिए पहला चरण; पद स्तर के अनुसार 15 गुना अभ्यर्थी चुने जाते हैं।'],
     ['2nd Stage CBT (मेरिट निर्णायक)', '120 प्रश्न / 90 मिनट। इसी चरण का स्कोर अंतिम मेरिट तय करता है।'],
+    ['टाइपिंग टेस्ट समाप्त', 'CEN 06/2026 व 07/2026 में टाइपिंग स्किल टेस्ट पूरी तरह हटा दिया गया है।'],
     ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार बुलाए गए अभ्यर्थियों के दस्तावेज़ जाँचे जाते हैं।'],
     ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+    ['अंतिम पैनल व नियुक्ति', 'ज़ोन आवंटन के बाद संबंधित RRB नियुक्ति पत्र जारी करता है।'],
   ],
   faqs: [
     ['RRB NTPC CBT-1 का परीक्षा पैटर्न क्या है?', 'CBT-1 में 90 मिनट में 100 प्रश्न होते हैं: सामान्य जागरूकता 40, गणित 30 और सामान्य बुद्धिमत्ता व रीज़निंग 30। हर सही उत्तर पर +1 अंक मिलता है और हर गलत उत्तर पर 0.33 अंक कटता है।'],
     ['NTPC CBT-2, CBT-1 से कैसे अलग है?', 'CBT-2 में 90 मिनट में 120 प्रश्न होते हैं: सामान्य जागरूकता 50, गणित 35 और सामान्य बुद्धिमत्ता व रीज़निंग 35। इस पेज के सिलेबस डेटा के अनुसार 2nd Stage CBT का स्कोर ही अंतिम मेरिट तय करता है।'],
     ['क्या NTPC मॉक टेस्ट हिंदी और English दोनों में हैं?', 'हाँ। RailwayPrep पर NTPC मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।'],
+    ['RRB NTPC Graduate CBT-1 परीक्षा और एडमिट कार्ड कब है (CEN 06/2026)?', 'Graduate CBT-1 परीक्षा 23, 24, 28, 29, 30, 31 दिसंबर 2026 को निर्धारित है (संभावित कार्यक्रम)। सिटी इंटिमेशन स्लिप 23–24 दिसंबर वालों के लिए लाइव है और बाकी तिथियों के लिए चरणवार खुलेगी। ई-कॉल लेटर आपकी परीक्षा तिथि से लगभग 4 दिन पहले आता है — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर। बायोमेट्रिक सत्यापन के लिए मूल आधार साथ रखें; असली CBT-1 में कोई सेक्शनल टाइम लिमिट नहीं है।'],
     ['पूरा NTPC सिलेबस और चयन चरण कहाँ देखें?', 'विषयवार सारांश इसी पेज पर है, और पूरा सिलेबस पेज NTPC Graduate व UG की योग्यता, मेडिकल मानक और पूरी चयन प्रक्रिया बताता है।'],
   ],
 };

@@ -41,9 +41,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'answer-key',
     routeKey: 'tools/rrb-ntpc-answer-key-calculator',
     path: '/tools/rrb-ntpc-answer-key-calculator',
-    title: 'RRB NTPC CBT-1 & CBT-2 Answer Key Calculator 2026 | Rank & Cut-off Predictor',
+    title: 'RRB NTPC Answer Key Calculator 2026 (CEN 06/2026) | Rank & Cut-off Predictor',
     description:
-      'Check RRB NTPC Graduate (CEN 05/2024 & 06/2025) and NTPC UG CBT-1/CBT-2 marks instantly via official Digialm Answer Key URL. Get normalized estimate, live shift rank, 21 RRB zone cutoff & weak-section PYQ drill.',
+      'NTPC Graduate CBT-1 (CEN 06/2026, 23–31 Dec 2026) answer key is expected in the first half of January 2027 — save your response sheet. Check NTPC Graduate and UG CBT-1/CBT-2 marks via the official Digialm URL for normalized estimate, live shift rank and 21 RRB zone cutoff.',
     keywords:
       'RRB NTPC answer key calculator 2026, NTPC CBT 1 rank predictor, NTPC shift average percentile, rrb digialm url score checker',
     changefreq: 'daily',
@@ -614,9 +614,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'admit-links',
     routeKey: 'tools/rrb-admit-card-links',
     path: '/tools/rrb-admit-card-links',
-    title: 'RRB Admit Card 2026, City Intimation & 21 Official Links',
+    title: 'RRB NTPC Admit Card 2026 Out? City Slip Live — E-Call Letter Date & Direct Link',
     description:
-      'Download RRB NTPC, ALP & Group D admit card, e-call letter and city intimation slip with direct links to all 21 official RRB zone websites.',
+      'NTPC Graduate CBT-1 (23–31 Dec 2026): city intimation slip live for 23–24 Dec candidates, e-call letter expected around 19 Dec. Official RRB link, login steps, SC/ST travel authority and free NTPC mock test.',
     keywords: 'RRB NTPC city intimation slip 2026, CEN 06/2026 exam city, RRB admit card direct link, 21 RRB official website list',
     changefreq: 'daily',
     priority: '0.92',
@@ -927,9 +927,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Mock Tests (3,110+ Free): ALP, NTPC & Group D',
+    title: 'Railway CBT Mock Tests (3,110+ — Shift 1 Free): NTPC, ALP & Group D',
     description:
-      'Attempt 3,110+ bilingual TCS iON pattern mock tests, shift papers, subject sectionals & 15 ITI Trades for RRB ALP, NTPC, Group D & Technician. Shift-1 free.',
+      'Attempt 3,110+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D & Technician — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -973,7 +973,7 @@ export const SEO_ROUTES = [
     path: '/rrb-ntpc',
     title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'RRB NTPC Graduate & Undergraduate (12th level) CBT-1 pattern (100 questions: GA 40, Maths 30, Reasoning 30), CBT-2 pattern, syllabus summary, bilingual mock tests and previous-year questions.',
+      'NTPC Graduate CBT-1 (CEN 06/2026) on 23, 24, 28–31 Dec 2026: city slip live, admit card expected around 19 Dec. CBT-1/CBT-2 pattern, syllabus, free bilingual mock tests and previous-year questions.',
     keywords:
       'RRB NTPC CBT 1 pattern, RRB NTPC syllabus, NTPC Graduate mock test, NTPC UG mock test, RRB NTPC previous year questions',
     changefreq: 'weekly',
@@ -1249,7 +1249,7 @@ export const SEO_ROUTES = [
     lang: 'hi',
     title: 'RRB NTPC CBT-1 और CBT-2: परीक्षा पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
     description:
-      'RRB NTPC Graduate और Undergraduate (12वीं स्तर) CBT-1 पैटर्न (100 प्रश्न: सामान्य जागरूकता 40, गणित 30, रीज़निंग 30), CBT-2 पैटर्न, सिलेबस सारांश, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+      'NTPC Graduate CBT-1 (CEN 06/2026) परीक्षा 23, 24, 28–31 दिसंबर 2026: सिटी स्लिप लाइव, एडमिट कार्ड लगभग 19 दिसंबर को अपेक्षित। CBT-1/CBT-2 पैटर्न, सिलेबस, मुफ़्त हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
     keywords: 'RRB NTPC सिलेबस हिंदी, NTPC CBT 1 पैटर्न हिंदी, NTPC मॉक टेस्ट हिंदी, NTPC पिछले वर्ष प्रश्न',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },

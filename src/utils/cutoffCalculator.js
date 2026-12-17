@@ -72,7 +72,7 @@ const RATIO_SETS = {
   ntpcUgCbt1: {
     label: 'RRB NTPC UG (CEN 06/2024) CBT-1 Benchmark',
     mode: 'merit',
-    note: 'Safe CBT-2 shortlisting range (20x vacancies) calibrated across RRB zones.',
+    note: 'Safe CBT-2 shortlisting range calibrated across RRB zones (estimate, not the official cutoff).',
     ratios: { UR: 0.71, OBC: 0.67, EWS: 0.64, SC: 0.59, ST: 0.52 },
   },
   ntpcGradCbt1: {

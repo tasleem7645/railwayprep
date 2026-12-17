@@ -444,7 +444,7 @@ export default function AspirantToolsHub({
 
       {activeTool === 'admit-links' && (
         <Suspense fallback={ToolPanelSkeleton}>
-          <LiveAdmitCardHubPanel onSwitchTool={selectTool} onNavigateRoute={onNavigateRoute} />
+          <LiveAdmitCardHubPanel onSwitchTool={selectTool} onNavigateRoute={onNavigateRoute} onOpenAuth={onOpenAuth} onOpenPassPro={onOpenPassPro} user={user} hasPassPro={hasPassPro} />
         </Suspense>
       )}
 

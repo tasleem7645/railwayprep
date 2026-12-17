@@ -39,6 +39,7 @@ import {
   formatLeaderboardCycleTag,
 } from '../utils/leaderboardRewardsConfig';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
+import { NtpcHomeStrip } from './NtpcExamWindow';
 
 function getProgressBarTone(pct) {
   if (pct >= 75) {
@@ -188,11 +189,11 @@ export default function HomeExactA({
           pill: isPaidPro ? 'PASS PRO ACTIVE' : 'NEW YEAR · 1 YR + 6M FREE',
           title: isPaidPro
             ? 'Pass Pro Active — Full Unlimited Access'
-            : 'Pass Pro 18 Months — ₹99 Only (Regular ₹350)',
+            : 'Pass Pro 18 Months — ₹49 Payable (₹99 Base)',
           desc: isPaidPro
             ? `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`
             : `All ${TEST_COUNT_LABEL} Mocks, ${PYQ_COUNT_LABEL} PYQs + ₹40 Signup Bonus & ₹40/Refer (Upto 5 Friends)`,
-          cta: isPaidPro ? 'Explore All Mock Tests' : 'Claim ₹99 Offer',
+          cta: isPaidPro ? 'Explore All Mock Tests' : 'Get Pass Pro — ₹49 Payable',
           icon: Award,
           onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
         },
@@ -535,6 +536,15 @@ export default function HomeExactA({
           <span className="flex-1 min-w-0">{cmsHome.announcement}</span>
         </div>
       ) : null}
+
+      {/* NTPC exam-window strip: one compact row above the hero so it never
+          stacks with the Pass Pro banner / Notice Board on one screen. */}
+      <NtpcHomeStrip
+        onNavigate={(route) => {
+          const [tab, search] = String(route || '').split('?');
+          openAction(tab, { search: search ? `?${search}` : undefined, examId: tab === 'mock-tests' ? 'ntpc' : undefined });
+        }}
+      />
 
       {/* 1. First Fold: Left Platform Hero + Right Live Test & Instant Digialm Checker */}
       <section aria-label="RailwayPrep Hero and Quick Tools" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
