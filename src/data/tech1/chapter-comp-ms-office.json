@@ -1,682 +1,682 @@
 [
- {
-  "id": 1,
-  "shiftQuestionNo": 22,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "Match the word templates from group A with their types in group B. Group A Group B I. Planners and trackers A. Questionnaire II. Marketing assets B. Flyers III. Surveys C. Planning sheets",
-   "hi": "समूह A के वर्ड टेम्पलेट्स (word templates) का समूह B में उनके प्रकारों से मिलान कीजिए। समूह A समूह B I. प्लानर और ट्रैकर (Planners and trackers) A. प्रश्नावली (Questionnaire) II. मार्केटिंग एसेट्स (Marketing assets) B. फ़्लायर्स (Flyers) III. सर्वे (Surveys) C. प्लानिंग शीट (Planning sheets)"
+  {
+    "id": 1,
+    "shiftQuestionNo": 22,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "Match the word templates from group A with their types in group B. Group A Group B I. Planners and trackers A. Questionnaire II. Marketing assets B. Flyers III. Surveys C. Planning sheets",
+      "hi": "समूह A के वर्ड टेम्पलेट्स (word templates) का समूह B में उनके प्रकारों से मिलान कीजिए। समूह A समूह B I. प्लानर और ट्रैकर (Planners and trackers) A. प्रश्नावली (Questionnaire) II. मार्केटिंग एसेट्स (Marketing assets) B. फ़्लायर्स (Flyers) III. सर्वे (Surveys) C. प्लानिंग शीट (Planning sheets)"
+    },
+    "options": {
+      "en": [
+        "I-A, II-C, III-B",
+        "I-A, II-B, III-C",
+        "I-B, II-C, III-A",
+        "I-C, II-B, III-A"
+      ],
+      "hi": [
+        "I-A, II-C, III-B",
+        "I-A, II-B, III-C",
+        "I-B, II-C, III-A",
+        "I-C, II-B, III-A"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Planners/trackers are planning sheets, marketing assets are flyers, surveys are questionnaires.",
+      "hi": "Planners/trackers–planning sheets, marketing assets–flyers, surveys–questionnaire सही मिलान है।"
+    },
+    "sourceShiftNo": 1
   },
-  "options": {
-   "en": [
-    "I-A, II-C, III-B",
-    "I-A, II-B, III-C",
-    "I-B, II-C, III-A",
-    "I-C, II-B, III-A"
-   ],
-   "hi": [
-    "I-A, II-C, III-B",
-    "I-A, II-B, III-C",
-    "I-B, II-C, III-A",
-    "I-C, II-B, III-A"
-   ]
+  {
+    "id": 2,
+    "shiftQuestionNo": 51,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "Which of the following options is used to search for help topics in MS-Word 2021?",
+      "hi": "MS-Word 2021 में हेल्प टॉपिक्स (help topics) को सर्च करने के लिए निम्नलिखित में से किस ऑप्शन का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Access 'Help' from the 'View' tab.",
+        "Go to the 'File' tab and select 'Help'.",
+        "Click the 'Help' button in the Ribbon.",
+        "Use the 'Tell me what you want to do' search box."
+      ],
+      "hi": [
+        "'View' टैब से 'Help' को एक्सेस करें।",
+        "'File' टैब पर जाएँ और 'Help' सेलेक्ट करें।",
+        "रिबन में 'Help' बटन पर क्लिक करें।",
+        "'Tell me what you want to do' सर्च बॉक्स का उपयोग करें।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "'Tell me what you want to do' search box is used to search help topics in Word 2021.",
+      "hi": "Word 2021 में help खोजने के लिए 'Tell me' search box उपयोग होता है।"
+    },
+    "sourceShiftNo": 1
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Planners/trackers are planning sheets, marketing assets are flyers, surveys are questionnaires.",
-   "hi": "Planners/trackers–planning sheets, marketing assets–flyers, surveys–questionnaire सही मिलान है।"
+  {
+    "id": 3,
+    "shiftQuestionNo": 53,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "Which of the following options is NOT used to perform the next animation or advance to the next slide in MS PowerPoint?",
+      "hi": "एमएस पॉवरपॉइंट में अगला एनीमेशन परफॉर्म करने या अगली स्लाइड पर जाने के लिए कौन-सा विकल्प प्रयुक्त नहीं किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Enter",
+        "Shift+F5",
+        "N",
+        "Page Down"
+      ],
+      "hi": [
+        "Enter",
+        "Shift+F5",
+        "N",
+        "Page Down"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Shift+F5 starts slideshow from current slide; it does not advance animation/slide.",
+      "hi": "Shift+F5 वर्तमान स्लाइड से slideshow शुरू करता है, अगली स्लाइड नहीं लाता।"
+    },
+    "sourceShiftNo": 1
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 2,
-  "shiftQuestionNo": 51,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "Which of the following options is used to search for help topics in MS-Word 2021?",
-   "hi": "MS-Word 2021 में हेल्प टॉपिक्स (help topics) को सर्च करने के लिए निम्नलिखित में से किस ऑप्शन का उपयोग किया जाता है?"
+  {
+    "id": 4,
+    "shiftQuestionNo": 66,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "What is the function of the 'AutoFit' feature in MS PowerPoint?",
+      "hi": "एमएस पॉवरपॉइंट में 'AutoFit' फंक्शन का क्या कार्य है?"
+    },
+    "options": {
+      "en": [
+        "Automatically adjusts the size of the text to fit the text box",
+        "Automatically adds bullet points to text",
+        "Changes the text colour based on the slide background",
+        "Aligns text to the centre of the text box"
+      ],
+      "hi": [
+        "टेक्स्ट के आकार को टेक्स्ट बॉक्स में फिट करने के लिए स्वत: समायोजित करता है",
+        "टेक्स्ट में बुलेट पॉइंट को स्वत: जोड़ता है",
+        "स्लाइड बैकग्राउंड के आधार पर टेक्स्ट का रंग बदलता है",
+        "टेक्स्ट को टेक्स्ट बॉक्स के केंद्र में संरेखित करता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "AutoFit automatically adjusts text size to fit the text box.",
+      "hi": "AutoFit टेक्स्ट का आकार बॉक्स के अनुसार स्वतः समायोजित करता है।"
+    },
+    "sourceShiftNo": 1
   },
-  "options": {
-   "en": [
-    "Access 'Help' from the 'View' tab.",
-    "Go to the 'File' tab and select 'Help'.",
-    "Click the 'Help' button in the Ribbon.",
-    "Use the 'Tell me what you want to do' search box."
-   ],
-   "hi": [
-    "'View' टैब से 'Help' को एक्सेस करें।",
-    "'File' टैब पर जाएँ और 'Help' सेलेक्ट करें।",
-    "रिबन में 'Help' बटन पर क्लिक करें।",
-    "'Tell me what you want to do' सर्च बॉक्स का उपयोग करें।"
-   ]
+  {
+    "id": 5,
+    "shiftQuestionNo": 72,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "Which option in the Print dialog box allows you to specify the range of pages to print in Microsoft Word 2010?",
+      "hi": "माइक्रोसॉफ्ट वर्ड (Microsoft Word) 2010 में प्रिंट करने के लिए प्रिंट डायलॉग बॉक्स में कौन-सा विकल्प आपको पेज की रेंज को स्पेसिफ़ाई (specify) करने की सुविधा प्रदान करता है?"
+    },
+    "options": {
+      "en": [
+        "Printer",
+        "Pages",
+        "Orientation",
+        "Copies"
+      ],
+      "hi": [
+        "प्रिंटर (Printer)",
+        "पेज (Pages)",
+        "ओरिएंटेशन (Orientation)",
+        "कॉपी (Copies)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "'Pages' option in Print dialog specifies page range.",
+      "hi": "Print dialog में 'Pages' विकल्प पेज रेंज तय करता है।"
+    },
+    "sourceShiftNo": 1
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "'Tell me what you want to do' search box is used to search help topics in Word 2021.",
-   "hi": "Word 2021 में help खोजने के लिए 'Tell me' search box उपयोग होता है।"
+  {
+    "id": 6,
+    "shiftQuestionNo": 43,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "Which view is primarily used to run a slide show in MS-PowerPoint?",
+      "hi": "एमएस-पावरपॉइंट (MS-PowerPoint) में स्लाइड शो चलाने के लिए मुख्य रूप से किस व्यू (view) का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Notes Page View",
+        "Normal View",
+        "Slide Show View",
+        "Slide Sorter View"
+      ],
+      "hi": [
+        "नोट्स पेज व्यू (Notes Page View)",
+        "नॉर्मल व्यू (Normal View)",
+        "स्लाइड शो व्यू (Slide Show View)",
+        "स्लाइड सॉर्टर व्यू (Slide Sorter View)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Slide Show View is used to run the slide show.",
+      "hi": "Slide Show View से स्लाइड शो चलता है।"
+    },
+    "sourceShiftNo": 2
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 3,
-  "shiftQuestionNo": 53,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "Which of the following options is NOT used to perform the next animation or advance to the next slide in MS PowerPoint?",
-   "hi": "एमएस पॉवरपॉइंट में अगला एनीमेशन परफॉर्म करने या अगली स्लाइड पर जाने के लिए कौन-सा विकल्प प्रयुक्त नहीं किया जाता है?"
+  {
+    "id": 7,
+    "shiftQuestionNo": 54,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "You can save your MS-PowerPoint presentation in the newest format _____, or as an MS-PowerPoint 97-2003 Presentation _____.",
+      "hi": "एमएस-पॉवरपॉइंट प्रेजेंटेटेशन को नवीनतम फॉर्मेट _______ में या एमएस-पॉवरपॉइंट 97-2003 प्रेजेंटेटेशन ________ के रूप में सेव कर सकते हैं।"
+    },
+    "options": {
+      "en": [
+        "(.docx), (.doc)",
+        "(.pptx), (.ppt)",
+        "(.odp), (.ppt)",
+        "(.ppt), (.pptx)"
+      ],
+      "hi": [
+        "(.docx), (.doc)",
+        "(.pptx), (.ppt)",
+        "(.odp), (.ppt)",
+        "(.ppt), (.pptx)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Newest format is .pptx; 97-2003 format is .ppt.",
+      "hi": "नवीनतम फॉर्मेट .pptx और 97-2003 फॉर्मेट .ppt है।"
+    },
+    "sourceShiftNo": 2
   },
-  "options": {
-   "en": [
-    "Enter",
-    "Shift+F5",
-    "N",
-    "Page Down"
-   ],
-   "hi": [
-    "Enter",
-    "Shift+F5",
-    "N",
-    "Page Down"
-   ]
+  {
+    "id": 8,
+    "shiftQuestionNo": 58,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "How can you quickly change the case of selected text in MS Word?",
+      "hi": "आप एमएस वर्ड (MS Word) में चयनित टेक्स्ट के केस (case) को तुरंत कैसे बदल सकते हैं?"
+    },
+    "options": {
+      "en": [
+        "Use the keyboard shortcut ‘Shift + F3’",
+        "Right-click the selected text and choose ‘Font’",
+        "Change it manually by typing the text again",
+        "Go to the 'Insert' tab and click on 'Change Case'"
+      ],
+      "hi": [
+        "कीबोर्ड शॉर्टकट (keyboard shortcut) 'Shift+F3' का उपयोग करें",
+        "सलेक्ट किए टेक्स्ट पर राइट-क्लिक करें और 'फ़ॉन्ट (Font)' चुनें",
+        "टेक्स्ट को दोबारा टाइप करके इसे मैन्युअल रूप से बदलें",
+        "'इन्सर्ट (Insert)' टैब पर जाएं और 'चेंज केस (Change Case)' पर क्लिक करें"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Shift+F3 quickly changes case of selected text.",
+      "hi": "Shift+F3 से चयनित टेक्स्ट का case बदलता है।"
+    },
+    "sourceShiftNo": 2
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Shift+F5 starts slideshow from current slide; it does not advance animation/slide.",
-   "hi": "Shift+F5 वर्तमान स्लाइड से slideshow शुरू करता है, अगली स्लाइड नहीं लाता।"
+  {
+    "id": 9,
+    "shiftQuestionNo": 83,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "Which of the following keyboard shortcuts is NOT used in MS Word 2019 to manipulate the formatting of selected text?",
+      "hi": "निम्नलिखित में से किस की-बोर्ड शॉर्टकट (keyboard shortcuts) का उपयोग एमएस वर्ड 2019 (MS Word 2019) में सलेक्ट किए टेक्स्ट की फ़ॉर्मेटिंग में परिवर्तन (manipulate) करने के लिए नहीं किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Ctrl + U",
+        "Ctrl + S",
+        "Ctrl + I",
+        "Ctrl + B"
+      ],
+      "hi": [
+        "Ctrl + U",
+        "Ctrl + S",
+        "Ctrl + I",
+        "Ctrl + B"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Ctrl+S saves the document; it is not a formatting shortcut.",
+      "hi": "Ctrl+S दस्तावेज़ सेव करता है, फॉर्मेटिंग शॉर्टकट नहीं है।"
+    },
+    "sourceShiftNo": 2
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 4,
-  "shiftQuestionNo": 66,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "What is the function of the 'AutoFit' feature in MS PowerPoint?",
-   "hi": "एमएस पॉवरपॉइंट में 'AutoFit' फंक्शन का क्या कार्य है?"
+  {
+    "id": 10,
+    "shiftQuestionNo": 84,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "What happens when you click the 'Font Color' button in the Home tab of MS-Word?",
+      "hi": "जब आप एमएस-वर्ड (MS-Word) के होम टैब (Home tab) में 'फ़ॉन्ट कलर' बटन ('Font Color' button) पर क्लिक करते हैं तो क्या होता है?"
+    },
+    "options": {
+      "en": [
+        "It changes the font color of the selected text to the default color.",
+        "It changes the background color of the selected text.",
+        "It opens the Font dialog box.",
+        "It opens a drop-down list of colors to choose from."
+      ],
+      "hi": [
+        "यह सेलेक्ट किए गए टेक्स्ट के फ़ॉन्ट कलर को डिफ़ॉल्ट कलर में बदल देता है।",
+        "यह सेलेक्ट किए गए टेक्स्ट के बैकग्राउंड कलर को बदल देता है।",
+        "यह फ़ॉन्ट डायलॉग बॉक्स को खोलता है।",
+        "यह कलर चुनने के लिए कलर की एक ड्रॉप-डाउन लिस्ट खोलता है।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Font Color button opens a drop-down list of colours.",
+      "hi": "Font Color बटन रंगों की ड्रॉप-डाउन सूची खोलता है।"
+    },
+    "sourceShiftNo": 2
   },
-  "options": {
-   "en": [
-    "Automatically adjusts the size of the text to fit the text box",
-    "Automatically adds bullet points to text",
-    "Changes the text colour based on the slide background",
-    "Aligns text to the centre of the text box"
-   ],
-   "hi": [
-    "टेक्स्ट के आकार को टेक्स्ट बॉक्स में फिट करने के लिए स्वत: समायोजित करता है",
-    "टेक्स्ट में बुलेट पॉइंट को स्वत: जोड़ता है",
-    "स्लाइड बैकग्राउंड के आधार पर टेक्स्ट का रंग बदलता है",
-    "टेक्स्ट को टेक्स्ट बॉक्स के केंद्र में संरेखित करता है"
-   ]
+  {
+    "id": 11,
+    "shiftQuestionNo": 5,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "In MS Word, what does the term 'font weight' refer to?",
+      "hi": "एमएस वर्ड (MS Word) में, 'फॉन्ट वेट (font weight)' शब्द का तात्पर्य क्या है?"
+    },
+    "options": {
+      "en": [
+        "The style of the font",
+        "The colour of the font",
+        "The spacing between characters",
+        "The thickness of the font"
+      ],
+      "hi": [
+        "फ़ॉन्ट की स्टाइल",
+        "फ़ॉन्ट का रंग",
+        "कैरक्टर के बीच स्पेसिंग",
+        "फ़ॉन्ट की मोटाई"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Font weight refers to thickness/boldness of font.",
+      "hi": "Font weight फॉन्ट की मोटाई को दर्शाता है।"
+    },
+    "sourceShiftNo": 3
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "AutoFit automatically adjusts text size to fit the text box.",
-   "hi": "AutoFit टेक्स्ट का आकार बॉक्स के अनुसार स्वतः समायोजित करता है।"
+  {
+    "id": 12,
+    "shiftQuestionNo": 72,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "Which view allows you to organise the sequence of slides in your presentation in MS PowerPoint?",
+      "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) में कौन-सा व्यू, प्रेजेंटेटेशन में स्लाइडों के अनुक्रम को व्यवस्थित करने की सुविधा देता है?"
+    },
+    "options": {
+      "en": [
+        "Normal View",
+        "Slide Sorter View",
+        "Slide Show",
+        "Reading View"
+      ],
+      "hi": [
+        "नॉर्मल व्यू (Normal View)",
+        "स्लाइड सॉर्टर व्यू (Slide Sorter View)",
+        "स्लाइड शो (Slide Show)",
+        "रीडिंग व्यू (Reading View)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Slide Sorter View organises slide sequence.",
+      "hi": "Slide Sorter View में स्लाइड क्रम व्यवस्थित होता है।"
+    },
+    "sourceShiftNo": 3
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 5,
-  "shiftQuestionNo": 72,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "Which option in the Print dialog box allows you to specify the range of pages to print in Microsoft Word 2010?",
-   "hi": "माइक्रोसॉफ्ट वर्ड (Microsoft Word) 2010 में प्रिंट करने के लिए प्रिंट डायलॉग बॉक्स में कौन-सा विकल्प आपको पेज की रेंज को स्पेसिफ़ाई (specify) करने की सुविधा प्रदान करता है?"
+  {
+    "id": 13,
+    "shiftQuestionNo": 73,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "To select multiple slides, press and hold the _____ key, and then click each slide.",
+      "hi": "एकाधिक स्लाइडों को सेलेक्ट करने के लिए, _____ कुंजी को दबाकर रखें, और फिर प्रत्येक स्लाइड पर क्लिक करें।"
+    },
+    "options": {
+      "en": [
+        "Ctrl",
+        "Home",
+        "Shift",
+        "Alt"
+      ],
+      "hi": [
+        "Ctrl",
+        "Home",
+        "Shift",
+        "Alt"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Hold Ctrl and click each slide to select multiple slides.",
+      "hi": "Ctrl दबाकर कई स्लाइड चुनी जाती हैं।"
+    },
+    "sourceShiftNo": 3
   },
-  "options": {
-   "en": [
-    "Printer",
-    "Pages",
-    "Orientation",
-    "Copies"
-   ],
-   "hi": [
-    "प्रिंटर (Printer)",
-    "पेज (Pages)",
-    "ओरिएंटेशन (Orientation)",
-    "कॉपी (Copies)"
-   ]
+  {
+    "id": 14,
+    "shiftQuestionNo": 81,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "What is the range supported in MS-Word to change the size of the selected text?",
+      "hi": "एमएस-वर्ड में, सेलेक्ट किए गए टेक्स्ट का आकार (size) बदलने के लिए कौन-सी रेंज समर्थित है?"
+    },
+    "options": {
+      "en": [
+        "Between 1 and 1500, in multiples of 1 (such as 10 or 105)",
+        "Between 1 and 1638, in multiples of .5 (such as 10.5 or 105.5)",
+        "Between 0.5 and 1000, in multiples of .5 (such as 10.5 or 105.5)",
+        "Between 0.5 and 2000, in multiples of .5 (such as 10.5 or 105.5)"
+      ],
+      "hi": [
+        "1 और 1500 के बीच, 1 के गुणज में (जैसे कि 10 या 105)",
+        "1 से 1638 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)",
+        "0.5 और 1000 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)",
+        "0.5 और 2000 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Word font size range is 1 to 1638 in multiples of 0.5.",
+      "hi": "Word में font size 1 से 1638 तक 0.5 के गुणज में होता है।"
+    },
+    "sourceShiftNo": 3
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "'Pages' option in Print dialog specifies page range.",
-   "hi": "Print dialog में 'Pages' विकल्प पेज रेंज तय करता है।"
+  {
+    "id": 15,
+    "shiftQuestionNo": 87,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "Which of the following shortcuts is used to Split the document window?",
+      "hi": "डॉक्यूमेंट विंडो को अलग-अलग (Split) करने के लिए किस शॉर्टकट का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Ctrl + Y",
+        "Ctrl + Alt + C",
+        "Ctrl + Alt + S",
+        "Alt + Shift + C"
+      ],
+      "hi": [
+        "Ctrl + Y",
+        "Ctrl + Alt + C",
+        "Ctrl + Alt + S",
+        "Alt + Shift + C"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Ctrl+Alt+S splits the document window.",
+      "hi": "Ctrl+Alt+S से document window split होती है।"
+    },
+    "sourceShiftNo": 3
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 6,
-  "shiftQuestionNo": 43,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "Which view is primarily used to run a slide show in MS-PowerPoint?",
-   "hi": "एमएस-पावरपॉइंट (MS-PowerPoint) में स्लाइड शो चलाने के लिए मुख्य रूप से किस व्यू (view) का उपयोग किया जाता है?"
+  {
+    "id": 16,
+    "shiftQuestionNo": 14,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Which tab would you use to add a new slide to your MS PowerPoint presentation?",
+      "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) प्रेजेंटेटेशन में नई स्लाइड जोड़ने के लिए किस टैब का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Insert",
+        "Design",
+        "Transitions",
+        "Home"
+      ],
+      "hi": [
+        "Insert",
+        "Design",
+        "Transitions",
+        "Home"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "New Slide option is on Home tab (also Insert).",
+      "hi": "New Slide विकल्प Home टैब पर होता है।"
+    },
+    "sourceShiftNo": 4
   },
-  "options": {
-   "en": [
-    "Notes Page View",
-    "Normal View",
-    "Slide Show View",
-    "Slide Sorter View"
-   ],
-   "hi": [
-    "नोट्स पेज व्यू (Notes Page View)",
-    "नॉर्मल व्यू (Normal View)",
-    "स्लाइड शो व्यू (Slide Show View)",
-    "स्लाइड सॉर्टर व्यू (Slide Sorter View)"
-   ]
+  {
+    "id": 17,
+    "shiftQuestionNo": 58,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS PowerPoint | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Which feature in MS PowerPoint allows you to apply visual effects to slides or objects?",
+      "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) में कौन-सा फीचर, स्लाइडों या ऑब्जेक्ट््स (slides or objects) पर विजुअल इफेक्ट््स (visual effects) लागू करता है?"
+    },
+    "options": {
+      "en": [
+        "Layouts",
+        "Designs",
+        "Animations",
+        "Transitions"
+      ],
+      "hi": [
+        "लेआउट्स (Layouts)",
+        "डिजाइन्स (Designs)",
+        "एनिमेशन्स (Animations)",
+        "ट्रांंजिशन्स (Transitions)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "MS PowerPoint",
+      "keyConcept": "MS PowerPoint",
+      "en": "Animations apply visual effects to slides/objects.",
+      "hi": "Animations विजुअल इफेक्ट लागू करता है।"
+    },
+    "sourceShiftNo": 4
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Slide Show View is used to run the slide show.",
-   "hi": "Slide Show View से स्लाइड शो चलता है।"
+  {
+    "id": 18,
+    "shiftQuestionNo": 60,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Rishika accidently presses CTRL + H in MS Word, and a dialog box is displayed. Which dialog box is it?",
+      "hi": "ऋषिका गलती से एमएस वर्ड (MS Word) में CTRL + H प्रेस कर देती है, जिससे एक डायलॉग बॉक्स डिस्प्ले हो जाता है। डिस्प्ले डायलॉग बॉक्स कौन-सा है?"
+    },
+    "options": {
+      "en": [
+        "The Header and Footer dialog box",
+        "The Language dialog box",
+        "The Bullets and Numbering dialog box",
+        "The Find and Replace dialog box"
+      ],
+      "hi": [
+        "हेडर एंड फूटर डायलॉग बॉक्स (The Header and Footer dialog box)",
+        "लैंग्वेज डायलॉग बॉक्स (The Language dialog box)",
+        "बुलेट्स एंड नम्बरिंग डायलॉग बॉक्स (The Bullets and Numbering dialog box)",
+        "फाइंड एंड रिप्लेस डायलॉग बॉक्स (The Find and Replace dialog box)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Ctrl+H opens Find and Replace dialog box.",
+      "hi": "Ctrl+H से Find and Replace खुलता है।"
+    },
+    "sourceShiftNo": 4
   },
-  "sourceShiftNo": 2
- },
- {
-  "id": 7,
-  "shiftQuestionNo": 54,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "You can save your MS-PowerPoint presentation in the newest format _____, or as an MS-PowerPoint 97-2003 Presentation _____.",
-   "hi": "एमएस-पॉवरपॉइंट प्रेजेंटेटेशन को नवीनतम फॉर्मेट _______ में या एमएस-पॉवरपॉइंट 97-2003 प्रेजेंटेटेशन ________ के रूप में सेव कर सकते हैं।"
+  {
+    "id": 19,
+    "shiftQuestionNo": 66,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Select the correct order of steps to add a textbox without using a mouse. i) When you are finished typing and want to switch back to editing text in your document, press Esc. ii) Press the arrow keys to select the text box that you want, and then press Enter. iii) Press and release Alt, N, and then press X. iv) Type the text that you want.",
+      "hi": "माउस का उपयोग किए बिना टेक्स्टबॉक्स एड (add a textbox) करने के लिए स्टेप्स (steps) के सही क्रम का चयन कीजिए। i) जब आप टाइप करना समाप्त कर लें और अपने डॉक्यूमेंट में टेक्स्ट एडिट करने के लिए वापस जाना चाहें, तो Esc दबाएँ। ii) इच्छि त टेक्स्ट बॉक्स सेलेक्ट करने के लिए तीर (arrow) कुंजी दबाएँ, और फिर Enter दबाएँ। iii) Alt, N दबाएँ और छोड़ें, और फिर X दबाएँ। iv) वह टेक्स्ट टाइप करें जो आप चाहते हैं।"
+    },
+    "options": {
+      "en": [
+        "ii, iii, i, iv",
+        "iv, iii, ii, i",
+        "i, ii, iii, iv",
+        "iii, ii, iv, i"
+      ],
+      "hi": [
+        "ii, iii, i, iv",
+        "iv, iii, ii, i",
+        "i, ii, iii, iv",
+        "iii, ii, iv, i"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "Correct textbox order is iii, ii, iv, i.",
+      "hi": "सही क्रम iii, ii, iv, i है।"
+    },
+    "sourceShiftNo": 4
   },
-  "options": {
-   "en": [
-    "(.docx), (.doc)",
-    "(.pptx), (.ppt)",
-    "(.odp), (.ppt)",
-    "(.ppt), (.pptx)"
-   ],
-   "hi": [
-    "(.docx), (.doc)",
-    "(.pptx), (.ppt)",
-    "(.odp), (.ppt)",
-    "(.ppt), (.pptx)"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Newest format is .pptx; 97-2003 format is .ppt.",
-   "hi": "नवीनतम फॉर्मेट .pptx और 97-2003 फॉर्मेट .ppt है।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 8,
-  "shiftQuestionNo": 58,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "How can you quickly change the case of selected text in MS Word?",
-   "hi": "आप एमएस वर्ड (MS Word) में चयनित टेक्स्ट के केस (case) को तुरंत कैसे बदल सकते हैं?"
-  },
-  "options": {
-   "en": [
-    "Use the keyboard shortcut ‘Shift + F3’",
-    "Right-click the selected text and choose ‘Font’",
-    "Change it manually by typing the text again",
-    "Go to the ‘Home’ tab and click on ‘Change Case’"
-   ],
-   "hi": [
-    "कीबोर्ड शॉर्टकट (keyboard shortcut) 'Shift+F3' का उपयोग करें",
-    "सलेक्ट किए टेक्स्ट पर राइट-क्लिक करें और 'फ़ॉन्ट (Font)' चुनें",
-    "टेक्स्ट को दोबारा टाइप करके इसे मैन्युअल रूप से बदलें",
-    "'होम (Home)' टैब पर जाएं और 'चेंज केस (Change Case)' पर क्लिक करें"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Shift+F3 quickly changes case of selected text.",
-   "hi": "Shift+F3 से चयनित टेक्स्ट का case बदलता है।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 9,
-  "shiftQuestionNo": 83,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "Which of the following keyboard shortcuts is NOT used in MS Word 2019 to manipulate the formatting of selected text?",
-   "hi": "निम्नलिखित में से किस की-बोर्ड शॉर्टकट (keyboard shortcuts) का उपयोग एमएस वर्ड 2019 (MS Word 2019) में सलेक्ट किए टेक्स्ट की फ़ॉर्मेटिंग में परिवर्तन (manipulate) करने के लिए नहीं किया जाता है?"
-  },
-  "options": {
-   "en": [
-    "Ctrl + U",
-    "Ctrl + S",
-    "Ctrl + I",
-    "Ctrl + B"
-   ],
-   "hi": [
-    "Ctrl + U",
-    "Ctrl + S",
-    "Ctrl + I",
-    "Ctrl + B"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Ctrl+S saves the document; it is not a formatting shortcut.",
-   "hi": "Ctrl+S दस्तावेज़ सेव करता है, फॉर्मेटिंग शॉर्टकट नहीं है।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 10,
-  "shiftQuestionNo": 84,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "What happens when you click the 'Font Color' button in the Home tab of MS-Word?",
-   "hi": "जब आप एमएस-वर्ड (MS-Word) के होम टैब (Home tab) में 'फ़ॉन्ट कलर' बटन ('Font Color' button) पर क्लिक करते हैं तो क्या होता है?"
-  },
-  "options": {
-   "en": [
-    "It changes the font color of the selected text to the default color.",
-    "It changes the background color of the selected text.",
-    "It opens the Font dialog box.",
-    "It opens a drop-down list of colors to choose from."
-   ],
-   "hi": [
-    "यह सेलेक्ट किए गए टेक्स्ट के फ़ॉन्ट कलर को डिफ़ॉल्ट कलर में बदल देता है।",
-    "यह सेलेक्ट किए गए टेक्स्ट के बैकग्राउंड कलर को बदल देता है।",
-    "यह फ़ॉन्ट डायलॉग बॉक्स को खोलता है।",
-    "यह कलर चुनने के लिए कलर की एक ड्रॉप-डाउन लिस्ट खोलता है।"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Font Color button opens a drop-down list of colours.",
-   "hi": "Font Color बटन रंगों की ड्रॉप-डाउन सूची खोलता है।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 11,
-  "shiftQuestionNo": 5,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "In MS Word, what does the term 'font weight' refer to?",
-   "hi": "एमएस वर्ड (MS Word) में, 'फॉन्ट वेट (font weight)' शब्द का तात्पर्य क्या है?"
-  },
-  "options": {
-   "en": [
-    "The style of the font",
-    "The colour of the font",
-    "The spacing between characters",
-    "The thickness of the font"
-   ],
-   "hi": [
-    "फ़ॉन्ट की स्टाइल",
-    "फ़ॉन्ट का रंग",
-    "कैरक्टर के बीच स्पेसिंग",
-    "फ़ॉन्ट की मोटाई"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Font weight refers to thickness/boldness of font.",
-   "hi": "Font weight फॉन्ट की मोटाई को दर्शाता है।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 12,
-  "shiftQuestionNo": 72,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "Which view allows you to organise the sequence of slides in your presentation in MS PowerPoint?",
-   "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) में कौन-सा व्यू, प्रेजेंटेटेशन में स्लाइडों के अनुक्रम को व्यवस्थित करने की सुविधा देता है?"
-  },
-  "options": {
-   "en": [
-    "Normal View",
-    "Slide Sorter View",
-    "Slide Show",
-    "Reading View"
-   ],
-   "hi": [
-    "नॉर्मल व्यू (Normal View)",
-    "स्लाइड सॉर्टर व्यू (Slide Sorter View)",
-    "स्लाइड शो (Slide Show)",
-    "रीडिंग व्यू (Reading View)"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Slide Sorter View organises slide sequence.",
-   "hi": "Slide Sorter View में स्लाइड क्रम व्यवस्थित होता है।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 13,
-  "shiftQuestionNo": 73,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "To select multiple slides, press and hold the _____ key, and then click each slide.",
-   "hi": "एकाधिक स्लाइडों को सेलेक्ट करने के लिए, _____ कुंजी को दबाकर रखें, और फिर प्रत्येक स्लाइड पर क्लिक करें।"
-  },
-  "options": {
-   "en": [
-    "Ctrl",
-    "Home",
-    "Shift",
-    "Alt"
-   ],
-   "hi": [
-    "Ctrl",
-    "Home",
-    "Shift",
-    "Alt"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Hold Ctrl and click each slide to select multiple slides.",
-   "hi": "Ctrl दबाकर कई स्लाइड चुनी जाती हैं।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 14,
-  "shiftQuestionNo": 81,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "What is the range supported in MS-Word to change the size of the selected text?",
-   "hi": "एमएस-वर्ड में, सेलेक्ट किए गए टेक्स्ट का आकार (size) बदलने के लिए कौन-सी रेंज समर्थित है?"
-  },
-  "options": {
-   "en": [
-    "Between 1 and 1500, in multiples of 1 (such as 10 or 105)",
-    "Between 1 and 1638, in multiples of .5 (such as 10.5 or 105.5)",
-    "Between 0.5 and 1000, in multiples of .5 (such as 10.5 or 105.5)",
-    "Between 0.5 and 2000, in multiples of .5 (such as 10.5 or 105.5)"
-   ],
-   "hi": [
-    "1 और 1500 के बीच, 1 के गुणज में (जैसे कि 10 या 105)",
-    "1 से 1638 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)",
-    "0.5 और 1000 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)",
-    "0.5 और 2000 के बीच, .5 के गुणज में (जैसे कि 10.5 या 105.5)"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Word font size range is 1 to 1638 in multiples of 0.5.",
-   "hi": "Word में font size 1 से 1638 तक 0.5 के गुणज में होता है।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 15,
-  "shiftQuestionNo": 87,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "Which of the following shortcuts is used to Split the document window?",
-   "hi": "डॉक्यूमेंट विंडो को अलग-अलग (Split) करने के लिए किस शॉर्टकट का उपयोग किया जाता है?"
-  },
-  "options": {
-   "en": [
-    "Ctrl + Y",
-    "Ctrl + Alt + C",
-    "Ctrl + Alt + S",
-    "Alt + Shift + C"
-   ],
-   "hi": [
-    "Ctrl + Y",
-    "Ctrl + Alt + C",
-    "Ctrl + Alt + S",
-    "Alt + Shift + C"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Ctrl+Alt+S splits the document window.",
-   "hi": "Ctrl+Alt+S से document window split होती है।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 16,
-  "shiftQuestionNo": 14,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Which tab would you use to add a new slide to your MS PowerPoint presentation?",
-   "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) प्रेजेंटेटेशन में नई स्लाइड जोड़ने के लिए किस टैब का उपयोग किया जाता है?"
-  },
-  "options": {
-   "en": [
-    "Insert",
-    "Design",
-    "Transitions",
-    "Home"
-   ],
-   "hi": [
-    "Insert",
-    "Design",
-    "Transitions",
-    "Home"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "New Slide option is on Home tab (also Insert).",
-   "hi": "New Slide विकल्प Home टैब पर होता है।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 17,
-  "shiftQuestionNo": 58,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS PowerPoint | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Which feature in MS PowerPoint allows you to apply visual effects to slides or objects?",
-   "hi": "एमएस पॉवरपॉइंट (MS PowerPoint) में कौन-सा फीचर, स्लाइडों या ऑब्जेक्ट््स (slides or objects) पर विजुअल इफेक्ट््स (visual effects) लागू करता है?"
-  },
-  "options": {
-   "en": [
-    "Layouts",
-    "Designs",
-    "Animations",
-    "Transitions"
-   ],
-   "hi": [
-    "लेआउट्स (Layouts)",
-    "डिजाइन्स (Designs)",
-    "एनिमेशन्स (Animations)",
-    "ट्रांंजिशन्स (Transitions)"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "MS PowerPoint",
-   "keyConcept": "MS PowerPoint",
-   "en": "Animations apply visual effects to slides/objects.",
-   "hi": "Animations विजुअल इफेक्ट लागू करता है।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 18,
-  "shiftQuestionNo": 60,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Rishika accidently presses CTRL + H in MS Word, and a dialog box is displayed. Which dialog box is it?",
-   "hi": "ऋषिका गलती से एमएस वर्ड (MS Word) में CTRL + H प्रेस कर देती है, जिससे एक डायलॉग बॉक्स डिस्प्ले हो जाता है। डिस्प्ले डायलॉग बॉक्स कौन-सा है?"
-  },
-  "options": {
-   "en": [
-    "The Header and Footer dialog box",
-    "The Language dialog box",
-    "The Bullets and Numbering dialog box",
-    "The Find and Replace dialog box"
-   ],
-   "hi": [
-    "हेडर एंड फूटर डायलॉग बॉक्स (The Header and Footer dialog box)",
-    "लैंग्वेज डायलॉग बॉक्स (The Language dialog box)",
-    "बुलेट्स एंड नम्बरिंग डायलॉग बॉक्स (The Bullets and Numbering dialog box)",
-    "फाइंड एंड रिप्लेस डायलॉग बॉक्स (The Find and Replace dialog box)"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Ctrl+H opens Find and Replace dialog box.",
-   "hi": "Ctrl+H से Find and Replace खुलता है।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 19,
-  "shiftQuestionNo": 66,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Select the correct order of steps to add a textbox without using a mouse. i) When you are finished typing and want to switch back to editing text in your document, press Esc. ii) Press the arrow keys to select the text box that you want, and then press Enter. iii) Press and release Alt, N, and then press X. iv) Type the text that you want.",
-   "hi": "माउस का उपयोग किए बिना टेक्स्टबॉक्स एड (add a textbox) करने के लिए स्टेप्स (steps) के सही क्रम का चयन कीजिए। i) जब आप टाइप करना समाप्त कर लें और अपने डॉक्यूमेंट में टेक्स्ट एडिट करने के लिए वापस जाना चाहें, तो Esc दबाएँ। ii) इच्छि त टेक्स्ट बॉक्स सेलेक्ट करने के लिए तीर (arrow) कुंजी दबाएँ, और फिर Enter दबाएँ। iii) Alt, N दबाएँ और छोड़ें, और फिर X दबाएँ। iv) वह टेक्स्ट टाइप करें जो आप चाहते हैं।"
-  },
-  "options": {
-   "en": [
-    "ii, iii, i, iv",
-    "iv, iii, ii, i",
-    "i, ii, iii, iv",
-    "iii, ii, iv, i"
-   ],
-   "hi": [
-    "ii, iii, i, iv",
-    "iv, iii, ii, i",
-    "i, ii, iii, iv",
-    "iii, ii, iv, i"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "Correct textbox order is iii, ii, iv, i.",
-   "hi": "सही क्रम iii, ii, iv, i है।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 20,
-  "shiftQuestionNo": 90,
-  "section": "Basics of Computers",
-  "subject": "Basics of Computers",
-  "topic": "MS Word | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "In MS Word, which of the following is NOT an option provided in paragraph spacing of a document?",
-   "hi": "एमएस वर्ड में, डॉक्यूमेंट की पैराग्राफ स्पेसिंग (paragraph spacing) में कौन-सा विकल्प प्रदान नहीं किया जाता है?"
-  },
-  "options": {
-   "en": [
-    "Compact",
-    "Open",
-    "No paragraph space",
-    "Compatible Spacing"
-   ],
-   "hi": [
-    "कॉम्पैक्ट (Compact)",
-    "ओपन (Open)",
-    "नो पैराग्राफ स्पेस (No paragraph space)",
-    "कम्पैटिबल स्पेसिंग (Compatible Spacing)"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "MS Word",
-   "keyConcept": "MS Word",
-   "en": "'Open' is not a paragraph spacing option in Word.",
-   "hi": "'Open' paragraph spacing विकल्प नहीं है।"
-  },
-  "sourceShiftNo": 4
- }
+  {
+    "id": 20,
+    "shiftQuestionNo": 90,
+    "section": "Basics of Computers",
+    "subject": "Basics of Computers",
+    "topic": "MS Word | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "In MS Word, which of the following is NOT an option provided in paragraph spacing of a document?",
+      "hi": "एमएस वर्ड में, डॉक्यूमेंट की पैराग्राफ स्पेसिंग (paragraph spacing) में कौन-सा विकल्प प्रदान नहीं किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Compact",
+        "Open",
+        "No paragraph space",
+        "Compatible Spacing"
+      ],
+      "hi": [
+        "कॉम्पैक्ट (Compact)",
+        "ओपन (Open)",
+        "नो पैराग्राफ स्पेस (No paragraph space)",
+        "कम्पैटिबल स्पेसिंग (Compatible Spacing)"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "MS Word",
+      "keyConcept": "MS Word",
+      "en": "'Open' is not a paragraph spacing option in Word.",
+      "hi": "'Open' paragraph spacing विकल्प नहीं है।"
+    },
+    "sourceShiftNo": 4
+  }
 ]
