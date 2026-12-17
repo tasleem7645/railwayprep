@@ -1475,8 +1475,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (18 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_79ff0e1deaf8.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_c1c4d569dc2e.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{\\cos 35^\\circ}{\\sin 55^\\circ} + \\frac{\\sin 11^\\circ}{\\cos 79^\\circ} - 2\\cos 27^\\circ \\operatorname{cosec} 63^\\circ$.",
+      "hi": "$\\frac{\\cos 35^\\circ}{\\sin 55^\\circ} + \\frac{\\sin 11^\\circ}{\\cos 79^\\circ} - 2\\cos 27^\\circ \\operatorname{cosec} 63^\\circ$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1645,8 +1645,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (18 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_489f872b44bc.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_bb06a2c68e98.webp) का सरलीकृ त मान ज्ञात कीजिए।"
+      "en": "Simplify: $\\left[(22 \\times 6) \\times \\left\\{8 \\div 4 \\times \\left(15 - \\frac{11}{4}\\right)\\right\\}\\right]$",
+      "hi": "$\\left[(22 \\times 6) \\times \\left\\{8 \\div 4 \\times \\left(15 - \\frac{11}{4}\\right)\\right\\}\\right]$ का सरलीकृ त मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1713,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (18 Jun 2025 Shift 1)",
     "question": {
-      "en": "The diameter of a sphere is 2 cm more than the diameter of a smaller sphere. The surface area of the larger sphere is 528 cm 2 more than the surface area of the smaller sphere. What is the diameter (in cm) of the larger sphere?\n![fig](/crops/ntpcgrad2024/en_53fdb167167e.webp)",
-      "hi": "एक गोले का व्यास, एक छोटे गोले के व्यास से 2 cm अधिक है। बड़े गोले का पृष्ठीय क्षेत्रफल, छोटे गोले के पृष्ठीय क्षेत्रफल से 528 cm 2 अधिक है। बड़े गोले का व्यास (cm में) कितना है?\n( ![fig](/crops/ntpcgrad2024/hi_18f4cd04c5b1.webp) का उपयोग करें)"
+      "en": "The diameter of a sphere is 2 cm more than the diameter of a smaller sphere. The surface area of the larger sphere is 528 cm 2 more than the surface area of the smaller sphere. What is the diameter (in cm) of the larger sphere?\n(Use $\\pi = \\frac{22}{7}$)",
+      "hi": "एक गोले का व्यास, एक छोटे गोले के व्यास से 2 cm अधिक है। बड़े गोले का पृष्ठीय क्षेत्रफल, छोटे गोले के पृष्ठीय क्षेत्रफल से 528 cm 2 अधिक है। बड़े गोले का व्यास (cm में) कितना है?\n( $\\pi = \\frac{22}{7}$ का उपयोग करें)"
     },
     "options": {
       "en": [
@@ -1922,16 +1922,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_91d296072d8f.webp)",
-        "![fig](/crops/ntpcgrad2024/en_25ed88a8415e.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e0adf2a81a42.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2450c133cd6e.webp)"
+        "$x^2 - 15x + 48 = 0$",
+        "$x^2 - 18x - 48 = 0$",
+        "$x^2 - 18x - 45 = 0$",
+        "$x^2 - 15x + 45 = 0$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_91d296072d8f.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_25ed88a8415e.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e0adf2a81a42.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2450c133cd6e.webp)"
+        "$x^2 - 15x + 48 = 0$",
+        "$x^2 - 18x - 48 = 0$",
+        "$x^2 - 18x - 45 = 0$",
+        "$x^2 - 15x + 45 = 0$"
       ]
     },
     "correctIndex": 2,
@@ -2053,7 +2053,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (18 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_374e57f628ca.webp)",
+      "en": "The length of the diagonals of a rhombus are $(y + xy + 5)$ m and $(y - xy + 7)$ m, respectively. Find the area of the rhombus, if $x = 2$ and $y = 1$.",
       "hi": "एक समचतुर्भुज के विकर्णों की लंबाई क्रमशः (y + xy + 5) m और (y - xy + 7) m है। यदि x = 2 और y = 1 है, तो समचतुर्भुज का क्षेत्रफल ज्ञात कीजिए।"
     },
     "options": {
@@ -2087,21 +2087,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (18 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_526d1c096357.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_a3c178d64ddb.webp) और ![fig](/crops/ntpcgrad2024/hi_359b2f742e32.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_4bd0e3ffba72.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\triangle ABC \\sim \\triangle PQR$ and $\\frac{\\text{area}(\\triangle ABC)}{\\text{area}(\\triangle PQR)} = \\frac{25}{49}$, then what is the value of $AB : PQ$?",
+      "hi": "यदि $\\triangle ABC \\sim \\triangle PQR$ और $\\frac{\\text{area}(\\triangle ABC)}{\\text{area}(\\triangle PQR)} = \\frac{25}{49}$ है, तो $AB : PQ$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_eaee7ec8f0a1.webp)",
-        "![fig](/crops/ntpcgrad2024/en_42f21f53ef17.webp)",
-        "![fig](/crops/ntpcgrad2024/en_89feea159bc4.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f324d31f22b4.webp)"
+        "3 : 7",
+        "2 : 7",
+        "5 : 7",
+        "4 : 7"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_eaee7ec8f0a1.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_42f21f53ef17.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_89feea159bc4.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f324d31f22b4.webp)"
+        "3 : 7",
+        "2 : 7",
+        "5 : 7",
+        "4 : 7"
       ]
     },
     "correctIndex": 2,
@@ -2364,16 +2364,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_ea8949791c06.webp)",
-        "![fig](/crops/ntpcgrad2024/en_fa44c8c67c12.webp)",
-        "![fig](/crops/ntpcgrad2024/en_627f97cace97.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0aaed34757da.webp)"
+        "$\\frac{59}{9}$",
+        "$\\frac{56}{13}$",
+        "$\\frac{53}{17}$",
+        "$\\frac{61}{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_ea8949791c06.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_fa44c8c67c12.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_627f97cace97.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0aaed34757da.webp)"
+        "$\\frac{59}{9}$",
+        "$\\frac{56}{13}$",
+        "$\\frac{53}{17}$",
+        "$\\frac{61}{3}$"
       ]
     },
     "correctIndex": 0,

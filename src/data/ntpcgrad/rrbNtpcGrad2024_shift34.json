@@ -1441,8 +1441,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "Find the volume (in cm 3 ) of a sphere having a diameter of 4.2 cm, giving your answer correct to two places of decimal.\n![fig](/crops/ntpcgrad2024/en_c90ba3161664.webp)",
-      "hi": "4.2 cm व्यास वाले एक गोले का आयतन (cm 3 में) ज्ञात कीजिए। अपना उत्तर दशमलव के दो स्थानों तक पूर्णांकित कीजिए। π ![fig](/crops/ntpcgrad2024/hi_e8482f099ec3.webp) मानिए।"
+      "en": "Find the volume (in cm 3 ) of a sphere having a diameter of 4.2 cm, giving your answer correct to two places of decimal.\nTake $\\pi = \\frac{22}{7}$",
+      "hi": "4.2 cm व्यास वाले एक गोले का आयतन (cm 3 में) ज्ञात कीजिए। अपना उत्तर दशमलव के दो स्थानों तक पूर्णांकित कीजिए। π $= \\frac{22}{7}$ मानिए।"
     },
     "options": {
       "en": [
@@ -1509,21 +1509,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_5d596636d211.webp)",
+      "en": "Ramesh purchased $(4x - 3y)$ dolls from a shop at the rate of ₹$(x + y)$ per doll. Find the total money paid by Ramesh to the shopkeeper.",
       "hi": "रमेश ने एक दुकान से ₹(x + y) प्रति गुड़िया की दर से (4x - 3y) गुड़िया खरीदी। रमेश द्वारा दुकानदार को भुगतान की गई कु ल धनराशि ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_bee7186e3a2b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_c13bd8d74a69.webp)",
-        "![fig](/crops/ntpcgrad2024/en_7edd82eec8de.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3531824bf94f.webp)"
+        "₹$(x^2 - xy + y^2)$",
+        "₹$(4x^2 + xy - 3y^2)$",
+        "₹$(4x^2 - xy + y^2)$",
+        "₹$(x^2 - xy + 3y^2)$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_bee7186e3a2b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_c13bd8d74a69.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_7edd82eec8de.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3531824bf94f.webp)"
+        "₹$(x^2 - xy + y^2)$",
+        "₹$(4x^2 + xy - 3y^2)$",
+        "₹$(4x^2 - xy + y^2)$",
+        "₹$(x^2 - xy + 3y^2)$"
       ]
     },
     "correctIndex": 1,
@@ -1577,21 +1577,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_8065e2eed71f.webp)",
-      "hi": "यदि पहली संख्या का 18%, दूसरी संख्या के ![fig](/crops/ntpcgrad2024/hi_6e67316acc40.webp) के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
+      "en": "If 18% of a number is equal to $\\frac{4}{5}$ of another number, then what is the ratio of the first number to the second number?",
+      "hi": "यदि पहली संख्या का 18%, दूसरी संख्या के $\\frac{4}{5}$ के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_12819a3d2cf9.webp)",
-        "![fig](/crops/ntpcgrad2024/en_1e7451c11b9a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e46489ad2ae6.webp)",
-        "![fig](/crops/ntpcgrad2024/en_ec5f52196fd2.webp)"
+        "40 : 9",
+        "43 : 5",
+        "42 : 13",
+        "41 : 6"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_12819a3d2cf9.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_1e7451c11b9a.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e46489ad2ae6.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_ec5f52196fd2.webp)"
+        "40 : 9",
+        "43 : 5",
+        "42 : 13",
+        "41 : 6"
       ]
     },
     "correctIndex": 0,
@@ -1679,8 +1679,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_952a226bb3ad.webp)",
-      "hi": "यदि 425 के ले, तीन बंदरों के बीच ![fig](/crops/ntpcgrad2024/hi_ccbb9d8526ca.webp) के अनुपात में उल्लिखित क्रम में वितरित किए गए, तो तीसरे बंदर को कितने के ले मिले?"
+      "en": "If 425 bananas were distributed among three monkeys in the ratio $\\frac{8}{3} : \\frac{7}{5} : \\frac{8}{5}$ in the mentioned order, how many bananas did the third monkey get?",
+      "hi": "यदि 425 के ले, तीन बंदरों के बीच $\\frac{8}{3} : \\frac{7}{5} : \\frac{8}{5}$ के अनुपात में उल्लिखित क्रम में वितरित किए गए, तो तीसरे बंदर को कितने के ले मिले?"
     },
     "options": {
       "en": [
@@ -1713,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_569bd9ad283e.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_d72f05afe0d3.webp) में, ![fig](/crops/ntpcgrad2024/hi_9113bd51db37.webp) है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 10 cm और AD = 17 cm है, तो ![fig](/crops/ntpcgrad2024/hi_0f4839d13f5d.webp) के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात ज्ञात कीजिए।"
+      "en": "In $\\triangle ABC$, $DE \\parallel AC$, where D and E are the points on sides AB and BC, respectively. If $BD = 10$ cm and $AD = 17$ cm, then what is the ratio of the area of $\\triangle BDE$ to the trapezium ADEC?",
+      "hi": "$\\triangle ABC$ में, $DE \\parallel AC$ है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 10 cm और AD = 17 cm है, तो $\\triangle BDE$ के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1781,8 +1781,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_a7e34b493648.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_73652af61869.webp) का सरलीकृ त मान ज्ञात कीजिए।"
+      "en": "Simplify: $\\left[(24 \\times 6) \\times \\left\\{2 \\div 2 \\times \\left(18 - \\frac{12}{2}\\right)\\right\\}\\right]$",
+      "hi": "$\\left[(24 \\times 6) \\times \\left\\{2 \\div 2 \\times \\left(18 - \\frac{12}{2}\\right)\\right\\}\\right]$ का सरलीकृ त मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2058,16 +2058,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_63ab58be7349.webp)",
-        "![fig](/crops/ntpcgrad2024/en_c483c5324f3b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0ca700daa18d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_330b8309eb74.webp)"
+        "$\\frac{(7 + \\sqrt{37})}{1.5}$ & $\\frac{(7 - \\sqrt{37})}{1.5}$",
+        "$\\frac{(7 + \\sqrt{37})}{6}$ & $\\frac{(7 - \\sqrt{37})}{6}$",
+        "$\\frac{(-7 + \\sqrt{37})}{3}$ & $\\frac{(-7 - \\sqrt{37})}{3}$",
+        "$\\frac{(-7 + \\sqrt{37})}{3}$ & $\\frac{(7 + \\sqrt{37})}{1.5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_63ab58be7349.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_c483c5324f3b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0ca700daa18d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_330b8309eb74.webp)"
+        "$\\frac{(7 + \\sqrt{37})}{1.5}$ & $\\frac{(7 - \\sqrt{37})}{1.5}$",
+        "$\\frac{(7 + \\sqrt{37})}{6}$ & $\\frac{(7 - \\sqrt{37})}{6}$",
+        "$\\frac{(-7 + \\sqrt{37})}{3}$ & $\\frac{(-7 - \\sqrt{37})}{3}$",
+        "$\\frac{(-7 + \\sqrt{37})}{3}$ & $\\frac{(7 + \\sqrt{37})}{1.5}$"
       ]
     },
     "correctIndex": 1,
@@ -2223,21 +2223,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c1613adb4b80.webp)",
-      "hi": "तीन संख्‍याएं ![fig](/crops/ntpcgrad2024/hi_c9771d42b76f.webp) के अनुपात में हैं और उनका औसत 40 है। सबसे बड़ी संख्‍या ज्ञात कीजिए।"
+      "en": "Three numbers are in the ratio $4 : 5 : 6$ and their average is 40. The largest number is:",
+      "hi": "तीन संख्‍याएं 4 : 5 : 6 के अनुपात में हैं और उनका औसत 40 है। सबसे बड़ी संख्‍या ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_c4c006570c88.webp)",
-        "![fig](/crops/ntpcgrad2024/en_33ecc65a1847.webp)",
-        "![fig](/crops/ntpcgrad2024/en_d4b69c885a6a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8aba7f22f255.webp)"
+        "48",
+        "32",
+        "44",
+        "42"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_c4c006570c88.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_33ecc65a1847.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_d4b69c885a6a.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_8aba7f22f255.webp)"
+        "48",
+        "32",
+        "44",
+        "42"
       ]
     },
     "correctIndex": 0,
@@ -2257,8 +2257,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_17bde53a38b7.webp)",
-      "hi": "एक इलेक्ट्रिक पंप एक टैंक को 8 घंटे में भर सकता है। टैंक में रिसाव के कारण, टैंक को भरने में ![fig](/crops/ntpcgrad2024/hi_f2438b78122c.webp) घंटे लगते हैं। यदि इस अवधि के दौरान किसी अन्य बिंदु से पानी टैंक में न तो आता है और न ही बाहर जाता है, तो इस रिसाव से पूरा टैंक कितने समय में खाली हो जाएगा?"
+      "en": "An electric pump can fill a tank in 8 hours. Due to a leakage in the tank, it takes $9\\frac{1}{3}$ hours to fill the tank. How much time will this leak take to empty the full tank if water does not get in or out of the tank through any other point during this period?",
+      "hi": "एक इलेक्ट्रिक पंप एक टैंक को 8 घंटे में भर सकता है। टैंक में रिसाव के कारण, टैंक को भरने में $9\\frac{1}{3}$ घंटे लगते हैं। यदि इस अवधि के दौरान किसी अन्य बिंदु से पानी टैंक में न तो आता है और न ही बाहर जाता है, तो इस रिसाव से पूरा टैंक कितने समय में खाली हो जाएगा?"
     },
     "options": {
       "en": [
@@ -2291,20 +2291,20 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_9cb36300cae7.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_8dc2e250e288.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_1864b8530144.webp) का मान ज्ञात करें।"
+      "en": "If $\\sin B = \\frac{\\sqrt{3}}{2}$, then find the value of $(\\sqrt{3} \\operatorname{cosec} B + \\sec B - 4)$.",
+      "hi": "यदि $\\sin B = \\frac{\\sqrt{3}}{2}$ है, तो $(\\sqrt{3} \\operatorname{cosec} B + \\sec B - 4)$ का मान ज्ञात करें।"
     },
     "options": {
       "en": [
         "2",
         "3",
-        "![fig](/crops/ntpcgrad2024/en_e21c3a57078d.webp)",
+        "$\\sqrt{3}$",
         "0"
       ],
       "hi": [
         "2",
         "3",
-        "![fig](/crops/ntpcgrad2024/hi_e21c3a57078d.webp)",
+        "$\\sqrt{3}$",
         "0"
       ]
     },
@@ -2359,21 +2359,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (19 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_aea2c42a3848.webp)",
-      "hi": "निम्नलिखित को सरल कीजिए:"
+      "en": "Simplify the following: $\\left(\\frac{2}{9}\\right) \\times \\left(\\frac{27}{10}\\right) + \\left(\\frac{6}{5} - 5\\right)$",
+      "hi": "निम्नलिखित को सरल कीजिए: $\\left(\\frac{2}{9}\\right) \\times \\left(\\frac{27}{10}\\right) + \\left(\\frac{6}{5} - 5\\right)$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_09cc829b7261.webp)",
-        "![fig](/crops/ntpcgrad2024/en_49883d3315ae.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2cb80b424ebe.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8d2f93ae9761.webp)"
+        "$-\\frac{9}{8}$",
+        "$-\\frac{7}{9}$",
+        "$-\\frac{17}{4}$",
+        "$-\\frac{16}{5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_09cc829b7261.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_49883d3315ae.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2cb80b424ebe.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_8d2f93ae9761.webp)"
+        "$-\\frac{9}{8}$",
+        "$-\\frac{7}{9}$",
+        "$-\\frac{17}{4}$",
+        "$-\\frac{16}{5}$"
       ]
     },
     "correctIndex": 3,
@@ -2383,10 +2383,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option D (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प D (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_dd0c0ed3854d.webp",
-    "image": "/crops/ntpcgrad2024/en_dd0c0ed3854d.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_dd0c0ed3854d.webp"
+    }
   },
   {
     "id": 70,
