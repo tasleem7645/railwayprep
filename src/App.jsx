@@ -1899,7 +1899,7 @@ export default function App() {
     let unattemptedCount = 0;
     test.questions.forEach((q) => {
       const userAns = answers[q.id];
-      if (q._visualPending || userAns === undefined) {
+      if (userAns === undefined) {
         unattemptedCount++;
       } else {
         const isCorrect = userAns === q.correctIndex;

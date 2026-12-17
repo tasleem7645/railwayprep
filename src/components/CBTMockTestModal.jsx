@@ -35,7 +35,6 @@ export default function CBTMockTestModal({
     if (!hasPartDChoice) return all;
     return all.filter((q) => !q.partDVariant || q.partDVariant === partDVariant);
   }, [test.questions, hasPartDChoice, partDVariant]);
-  const visualPendingCount = questions.filter((q) => q._visualPending).length;
   
   // Per-question language overrides: { [qId]: 'hi' | 'en' }
   const [questionLangOverrides, setQuestionLangOverrides] = useState(() => savedSession?.questionLangOverrides ?? {});
@@ -322,7 +321,6 @@ export default function CBTMockTestModal({
   };
 
   const handleSelectOption = (optIndex) => {
-    if (currentQ?._visualPending) return;
     setAnswers(prev => ({
       ...prev,
       [currentQ.id]: optIndex
@@ -471,7 +469,6 @@ export default function CBTMockTestModal({
       let correctCount = 0;
       let wrongCount = 0;
       (questions || []).forEach((q) => {
-        if (q._visualPending) return;
         const userAns = answers[q.id];
         if (userAns === undefined) return;
         if (userAns === q.correctIndex) correctCount += 1;
@@ -756,12 +753,6 @@ export default function CBTMockTestModal({
                   <span><strong>Part-D choice:</strong> English and Hindi are different question sets in SSC GD. Choose one below — it stays locked for this attempt, like the real exam. Parts A–C can still be switched between English and Hindi.</span>
                 </div>
               )}
-              {visualPendingCount > 0 && (
-                <div className="flex items-start gap-2.5">
-                  <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
-                  <span><strong>{visualPendingCount} figure question{visualPendingCount > 1 ? 's' : ''}</strong> in this paper {visualPendingCount > 1 ? 'are' : 'is'} marked “Figure pending” — the original figure is being recreated, so {visualPendingCount > 1 ? 'they are' : 'it is'} <strong>not scored</strong>. Skip and move on.</span>
-                </div>
-              )}
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#E1E9F1] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] sm:text-xs">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
@@ -1043,11 +1034,6 @@ export default function CBTMockTestModal({
                     <span className="min-w-[46px] text-center px-2 py-0.5 rounded-full bg-[#FBE3E0] dark:bg-[#DC2626]/20 text-[#DC2626] dark:text-[#F87171] tabular-nums" title="Marks deducted for a wrong answer">
                       -{test.negativeMarks}
                     </span>
-                    {currentQ._visualPending && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#B34700] dark:text-[#FB923C] border border-[#F5C6A8] dark:border-[#EA580C]/40 font-sans font-bold whitespace-nowrap" title="Original figure is being recreated; this question is not scored">
-                        Figure Pending · Not Scored
-                      </span>
-                    )}
                     {currentQ._replacement && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#B34700] dark:text-[#FB923C] border border-[#F5C6A8] dark:border-[#EA580C]/40 font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
                         Practice Replacement
@@ -1119,11 +1105,6 @@ export default function CBTMockTestModal({
                   imageCaption={currentQ._replacement ? 'Practice question figure — tap to zoom · select your answer from the options below' : 'Question figure — tap to zoom · select your answer from the options below'}
                   className={`${stemFontClass} font-medium leading-relaxed text-[#102A43] dark:text-[#F8FAFC]`}
                 />
-                {currentQ._visualPending && (
-                  <p className="mt-3 text-xs sm:text-sm font-semibold text-[#B34700] dark:text-[#FB923C] bg-[#FFF3EC] dark:bg-[#EA580C]/15 border border-[#F5C6A8] dark:border-[#EA580C]/40 rounded-xl px-3 py-2">
-                    Figure pending — the original figure for this question is being recreated. This question is not scored; please skip it and move to the next question.
-                  </p>
-                )}
               </div>
 
               {/* STRICT SINGLE-LANGUAGE 4 OPTION CARDS */}
@@ -1135,7 +1116,6 @@ export default function CBTMockTestModal({
                     <button
                       type="button"
                       key={optIdx}
-                      disabled={Boolean(currentQ._visualPending)}
                       onClick={() => handleSelectOption(optIdx)}
                       aria-pressed={isSelected}
                       className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 ${

@@ -262,8 +262,8 @@ export default function TestResultModal({
       markedReviewCount++;
     }
 
-    const isCorrect = !q._visualPending && userAns !== undefined && userAns === q.correctIndex;
-    if (q._visualPending || userAns === undefined) {
+    const isCorrect = userAns !== undefined && userAns === q.correctIndex;
+    if (userAns === undefined) {
       unattemptedCount++;
       sectionStats[sec].unattempted++;
     } else if (isCorrect) {
@@ -2142,11 +2142,6 @@ export default function TestResultModal({
 
                           {/* Status Pill + Bookmark + Report */}
                           <div className="flex flex-wrap items-center gap-1.5">
-                            {activeReviewQ._visualPending && (
-                              <span className="px-2.5 py-1 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] border border-[#F5C6A8] dark:border-[#EA580C]/40 text-[#B34700] dark:text-[#FB923C] text-[11px] font-bold">
-                                Figure Pending · Not Scored
-                              </span>
-                            )}
                             {activeReviewQ._replacement && (
                               <span className="px-2.5 py-1 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] border border-[#F5C6A8] dark:border-[#EA580C]/40 text-[#B34700] dark:text-[#FB923C] text-[11px] font-bold">
                                 Practice Replacement

@@ -41,7 +41,7 @@ const COPY = {
     ],
     honestyTitle: 'How These Papers Are Prepared',
     honesty:
-      'SSC does not publish a public archive of GD question papers. These 60 shifts are compiled from publicly available previous-year paper collections and every answer is verified question by question; solutions are written by RailwayPrep in Hindi and English. 11 shifts of the 2026 cycle are not publicly available, so this series covers 60 shifts — not every shift. A few figure questions whose original diagram could not be recreated reliably are marked “Figure Pending” inside the test and are not scored.',
+      'SSC does not publish a public archive of GD question papers. These 60 shifts are compiled from publicly available previous-year paper collections and every answer is verified question by question; solutions are written by RailwayPrep in Hindi and English. 11 shifts of the 2026 cycle are not publicly available, so this series covers 60 shifts — not every shift. Every shift has the full 80 questions of the exam pattern.',
     faqs: [
       { q: 'What is the SSC GD Constable exam pattern?', a: 'The CBT has 80 questions for 160 marks in 60 minutes: Reasoning, GK & Awareness, Elementary Maths and English/Hindi — 20 questions (40 marks) each. Every correct answer gives +2 marks and every wrong answer deducts 0.25 marks.' },
       { q: 'Is Part-D English or Hindi in SSC GD?', a: 'You choose one. Part-D English and Part-D Hindi are different question sets, not translations of each other. On RailwayPrep you pick your Part-D language on the test start screen and it stays locked for that attempt, like the real exam; Parts A–C can still be switched between Hindi and English.' },
@@ -86,7 +86,7 @@ const COPY = {
     ],
     honestyTitle: 'ये पेपर कैसे तैयार किए गए हैं',
     honesty:
-      'SSC GD के प्रश्न पत्रों का कोई सार्वजनिक संग्रह जारी नहीं करता। ये 60 शिफ्ट सार्वजनिक रूप से उपलब्ध पिछले वर्ष के पेपर संग्रहों से संकलित हैं और हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है; समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। 2026 चक्र की 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए इस श्रृंखला में 60 शिफ्ट हैं — हर शिफ्ट नहीं। कुछ आकृति-आधारित प्रश्न, जिनकी मूल आकृति विश्वसनीय रूप से दोबारा नहीं बनाई जा सकी, टेस्ट में “Figure Pending” चिह्नित हैं और उनके अंक नहीं जुड़ते।',
+      'SSC GD के प्रश्न पत्रों का कोई सार्वजनिक संग्रह जारी नहीं करता। ये 60 शिफ्ट सार्वजनिक रूप से उपलब्ध पिछले वर्ष के पेपर संग्रहों से संकलित हैं और हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है; समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। 2026 चक्र की 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए इस श्रृंखला में 60 शिफ्ट हैं — हर शिफ्ट नहीं। हर शिफ्ट में परीक्षा पैटर्न के पूरे 80 प्रश्न हैं।',
     faqs: [
       { q: 'SSC GD कांस्टेबल का परीक्षा पैटर्न क्या है?', a: 'CBT में 60 मिनट में 160 अंकों के 80 प्रश्न होते हैं: Reasoning, GK व जागरूकता, प्रारंभिक गणित और English/हिंदी — प्रत्येक 20 प्रश्न (40 अंक)। हर सही उत्तर पर +2 अंक और हर गलत उत्तर पर 0.25 अंक कटते हैं।' },
       { q: 'SSC GD में Part-D English होता है या हिंदी?', a: 'आप एक चुनते हैं। Part-D English और Part-D हिंदी अलग-अलग प्रश्न सेट हैं, एक-दूसरे का अनुवाद नहीं। RailwayPrep पर आप टेस्ट शुरू करने वाली स्क्रीन पर Part-D भाषा चुनते हैं और वह उस प्रयास के लिए लॉक रहती है, असली परीक्षा की तरह; Part A–C हिंदी और English के बीच बदले जा सकते हैं।' },
