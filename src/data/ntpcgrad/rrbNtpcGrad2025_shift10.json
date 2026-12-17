@@ -1611,21 +1611,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_a0301c52dd45.webp)",
-      "hi": "चतुर्भुज ABCD में, ![fig](/crops/ntpcgrad/hi_0d8b2581bdde.webp) और ![fig](/crops/ntpcgrad/hi_651fbb67bc2f.webp) के समद्विभाजक, O पर मिलते हैं तथा ![fig](/crops/ntpcgrad/hi_ddd0c200da4e.webp) है।\n![fig](/crops/ntpcgrad/hi_4860cf6a473e.webp) का मान ज्ञात कीजिए।"
+      "en": "In quadrilateral ABCD, the bisectors of $\\angle A$ and $\\angle B$ meet at O and $\\angle AOB = 41^\\circ$. The value of $\\angle C + \\angle D$ is:",
+      "hi": "चतुर्भुज ABCD में, $\\angle A$ और $\\angle B$ के समद्विभाजक, O पर मिलते हैं तथा $\\angle AOB = 41^\\circ$ है।\n$\\angle C + \\angle D$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_ef5e3818b234.webp)",
-        "![fig](/crops/ntpcgrad/en_fba17fb4dc60.webp)",
-        "![fig](/crops/ntpcgrad/en_effb35cfbefa.webp)",
-        "![fig](/crops/ntpcgrad/en_a54dbed5b44d.webp)"
+        "82°",
+        "98°",
+        "49°",
+        "41°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_ef5e3818b234.webp)",
-        "![fig](/crops/ntpcgrad/hi_fba17fb4dc60.webp)",
-        "![fig](/crops/ntpcgrad/hi_effb35cfbefa.webp)",
-        "![fig](/crops/ntpcgrad/hi_a54dbed5b44d.webp)"
+        "82°",
+        "98°",
+        "49°",
+        "41°"
       ]
     },
     "correctIndex": 0,
@@ -1679,21 +1679,21 @@
     "subject": "Mathematics",
     "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "Find the value of m, satisfying equation:",
-      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।"
+      "en": "Find the value of m, satisfying equation:\n\n$\\left(\\frac{17}{4}\\right)^9 \\times \\left(\\frac{4}{17}\\right)^8 \\times \\left(\\frac{17}{4}\\right)^{15} = \\left(\\frac{4}{17}\\right)^{5m+15}$",
+      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।\n\n$\\left(\\frac{17}{4}\\right)^9 \\times \\left(\\frac{4}{17}\\right)^8 \\times \\left(\\frac{17}{4}\\right)^{15} = \\left(\\frac{4}{17}\\right)^{5m+15}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_ae5942e2a37d.webp)",
-        "![fig](/crops/ntpcgrad/en_2a431dd5f223.webp)",
-        "![fig](/crops/ntpcgrad/en_2adc95b9cb7c.webp)",
-        "![fig](/crops/ntpcgrad/en_b7784d664257.webp)"
+        "$-\\frac{39}{5}$",
+        "$-\\frac{31}{5}$",
+        "$-\\frac{40}{5}$",
+        "$-\\frac{32}{5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_ae5942e2a37d.webp)",
-        "![fig](/crops/ntpcgrad/hi_2a431dd5f223.webp)",
-        "![fig](/crops/ntpcgrad/hi_2adc95b9cb7c.webp)",
-        "![fig](/crops/ntpcgrad/hi_b7784d664257.webp)"
+        "$-\\frac{39}{5}$",
+        "$-\\frac{31}{5}$",
+        "$-\\frac{40}{5}$",
+        "$-\\frac{32}{5}$"
       ]
     },
     "correctIndex": 1,
@@ -1703,10 +1703,7 @@
       "keyConcept": "Algebra & Equations",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad/en_67081a99e11b.webp",
-    "image": "/crops/ntpcgrad/en_67081a99e11b.webp",
-    "image_hi": "/crops/ntpcgrad/hi_67081a99e11b.webp"
+    }
   },
   {
     "id": 50,
@@ -1750,8 +1747,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "The volume of a cylindrical tank is 1584 cubic meters. If the height of the tank is 14 m, then find the diameter of the tank. ![fig](/crops/ntpcgrad/en_ac24789db345.webp)",
-      "hi": "एक बेलनाकार टंकी का आयतन 1584 घन मीटर है। यदि टंकी की ऊँ चाई 14 m है, तो टंकी का व्यास ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_18f4cd04c5b1.webp) का उपयोग कीजिए।)"
+      "en": "The volume of a cylindrical tank is 1584 cubic meters. If the height of the tank is 14 m, then find the diameter of the tank. (Use $\\pi = \\frac{22}{7}$)",
+      "hi": "एक बेलनाकार टंकी का आयतन 1584 घन मीटर है। यदि टंकी की ऊँ चाई 14 m है, तो टंकी का व्यास ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ का उपयोग कीजिए।)"
     },
     "options": {
       "en": [
@@ -1920,8 +1917,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_11e32882cf39.webp)",
-      "hi": "निम्नलिखित में से कौन-सा मान, व्यंजक ![fig](/crops/ntpcgrad/hi_a0a600003a38.webp) के तुल्‍य है?"
+      "en": "Which of the following is equivalent to the expression $\\frac{1.2}{0.3} + \\frac{2.4}{0.6}$?",
+      "hi": "निम्नलिखित में से कौन-सा मान, व्यंजक $\\frac{1.2}{0.3} + \\frac{2.4}{0.6}$ के तुल्‍य है?"
     },
     "options": {
       "en": [
@@ -1954,8 +1951,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_830c43d5cdcc.webp)",
-      "hi": "निम्नलिखित रैखिक समीकरणों के निकाय को हल कीजिए।"
+      "en": "Solve the following system of linear equations:\n\n$-p + 2q - 3r = -9$\n\n$p - 3q + r = 6$\n\n$2p - 5q + 5r = 17$",
+      "hi": "निम्नलिखित रैखिक समीकरणों के निकाय को हल कीजिए।\n\n$-p + 2q - 3r = -9$\n\n$p - 3q + r = 6$\n\n$2p - 5q + 5r = 17$"
     },
     "options": {
       "en": [
@@ -1978,9 +1975,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (p = 1, q = −1, r = 2) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (p = 1, q = −1, r = 2) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_22edc8b45f2b.webp",
-    "image": "/crops/ntpcgrad/hi_22edc8b45f2b.webp"
+    }
   },
   {
     "id": 58,
@@ -2131,16 +2126,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_dc500da57ee8.webp)",
-        "![fig](/crops/ntpcgrad/en_85c7f4a37d3a.webp)",
-        "![fig](/crops/ntpcgrad/en_5c2146e159d4.webp)",
-        "![fig](/crops/ntpcgrad/en_eb91120d1055.webp)"
+        "$40\\sqrt{3}$",
+        "$10\\sqrt{3}$",
+        "$30\\sqrt{3}$",
+        "$20\\sqrt{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_dc500da57ee8.webp)",
-        "![fig](/crops/ntpcgrad/hi_85c7f4a37d3a.webp)",
-        "![fig](/crops/ntpcgrad/hi_5c2146e159d4.webp)",
-        "![fig](/crops/ntpcgrad/hi_eb91120d1055.webp)"
+        "$40\\sqrt{3}$",
+        "$10\\sqrt{3}$",
+        "$30\\sqrt{3}$",
+        "$20\\sqrt{3}$"
       ]
     },
     "correctIndex": 1,
@@ -2330,8 +2325,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_4b70c740beb2.webp)",
-      "hi": "यदि निम्नलिखित बंटन का माध्य 50 है, तो (7x + 6y) का मान ज्ञात कीजिए।"
+      "en": "What is the value of $(7x + 6y)$, if mean of the following distribution is 50?\n\n| Class | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 | Total |\n|---|---|---|---|---|---|---|\n| Frequency | 6 | 19 | x | 5 | y | 59 |",
+      "hi": "यदि निम्नलिखित बंटन का माध्य 50 है, तो (7x + 6y) का मान ज्ञात कीजिए।\n\n| वर्ग | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 | कुल |\n|---|---|---|---|---|---|---|\n| बारंबारता | 6 | 19 | x | 5 | y | 59 |"
     },
     "options": {
       "en": [
@@ -2354,9 +2349,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (190) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (190) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_9349d6a6affd.webp",
-    "image": "/crops/ntpcgrad/hi_9349d6a6affd.webp"
+    }
   },
   {
     "id": 69,
@@ -2400,8 +2393,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (19 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_029fa64edf52.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_53895208cff8.webp) और\n![fig](/crops/ntpcgrad/hi_3bb75b0de01a.webp) है, तो ![fig](/crops/ntpcgrad/hi_61fc0ae38a31.webp) का मान ज्ञात कीजिए।"
+      "en": "If $x + y + z = 10$, $x^2 + y^2 + z^2 = 38$, $5xyz = 150$ and $(xy + yz + zx) = 31$, then what is the value of $2(x^3 + y^3 + z^3)$?",
+      "hi": "यदि $x + y + z = 10$, $x^2 + y^2 + z^2 = 38$, $5xyz = 150$ और\n$(xy + yz + zx) = 31$ है, तो $2(x^3 + y^3 + z^3)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
