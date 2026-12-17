@@ -2696,3 +2696,21 @@ html.rp-android-app {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Pass Pro Focus Banner price attention (separate from Notice Board) */
+@media (prefers-reduced-motion: no-preference) {
+  .rp-passpro-price {
+    animation: rp-passpro-price-pop 3.2s ease-in-out infinite;
+  }
+}
+@keyframes rp-passpro-price-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-expiring-badge { animation: rp-expiring-pulse 1.8s ease-in-out infinite; }
+}
+@keyframes rp-expiring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+}

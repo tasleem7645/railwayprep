@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Megaphone } from 'lucide-react';
+import { ArrowRight, Crown, Megaphone, Users } from 'lucide-react';
 import {
   IST_OFFSET_MS,
   LIVE_EXAM_ROTATION,
@@ -11,32 +11,26 @@ import {
 import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import { trackEvent } from '../analytics';
 
-const EXCLUDED_ROUTES = new Set([
-  'admin',
-  'not-found',
-  'login',
-  'signup',
-  'about-us',
-  'contact-us',
-  'privacy-policy',
-  'terms-and-conditions',
-  'refund-policy',
-  'shipping-policy',
-  'disclaimer',
-]);
+// Global on every page (traffic can land anywhere). Exceptions only where
+// a sales/notice banner would distract or harm conversion: admin panel and
+// login/signup screens. Active test + payment/checkout are suppressed via
+// the `suppressed` prop from App (activeTest / Pass Pro modal / auth modal).
+const EXCLUDED_ROUTES = new Set(['admin', 'login', 'signup']);
 
 /**
- * Premium Notice Board (Option 1) — one permanent broad navy board below the
- * navbar replacing the two thin dismissible strips (New Year offer + Live
- * Contest). No close button: notices auto-rotate every ~5s, pause on
- * touch/hover, support swipe + dot tap, and respect reduced motion.
+ * Two separate permanent banners below the navbar (no close buttons):
+ *  1. Pass Pro Focus Banner — always visible, never rotates, visually
+ *     dominant selling banner (existing ₹350 → ₹99 / 18-month offer copy;
+ *     paid PRO users see the Refer & Earn variant).
+ *  2. Premium Notice Board — compact navy board below it rotating only
+ *     Live Contest + Admin CMS result/important notices every ~5s, pause on
+ *     touch/hover, swipe + dot tap, reduced-motion respected.
  *
  * Notice sources (all real, nothing invented):
  *  1. Live Contest — computed from liveClockConfig (today's exam, IST window).
- *  2. New Year offer — existing Pass Pro copy (₹350 → ₹99, 18 months).
- *  3. Admin CMS — banner_schedule / cms_content(kind=banner) / site_settings
- *     home_banner via fetchActiveHomepageCms, so future offer/result/notice
- *     entries added in Admin appear here automatically with their schedule.
+ *  2. Admin CMS — banner_schedule / cms_content(kind=banner) / site_settings
+ *     home_banner via fetchActiveHomepageCms. CMS slides that duplicate the
+ *     Pass Pro/New Year offer are filtered out so selling stays in banner 1.
  */
 export default function PremiumNoticeBoard({
   activeTab = 'home',
@@ -127,25 +121,12 @@ export default function PremiumNoticeBoard({
       });
     }
 
-    // 2) New Year offer (existing copy; paid PRO users see the refer variant)
-    list.push({
-      id: 'new-year-offer',
-      category: 'New Year Offer',
-      live: false,
-      timeLabel: '₹350 → ₹99',
-      headline: isPaidPro
-        ? 'Refer Friends & Earn ₹40 Wallet Each'
-        : 'Pass Pro 1 Year + 6 Months FREE — ₹99 Only',
-      subline: isPaidPro
-        ? '₹40 per friend, up to 5 friends. Share your referral link today.'
-        : '18 Months Unlimited · ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends)',
-      cta: isPaidPro ? 'Refer & Earn' : 'Claim ₹99',
-      action: isPaidPro ? 'refer' : 'offer',
-    });
-
-    // 3) Admin CMS notices (banner scheduler / CMS banner / home banner)
+    // 2) Admin CMS notices (banner scheduler / CMS banner / home banner).
+    // Skip CMS slides duplicating the Pass Pro offer — selling lives in the
+    // separate Pass Pro Focus Banner above, never in this rotation.
     cmsSlides.forEach((s) => {
       if (!s?.title) return;
+      if (/pass pro|new year|₹\s?99/i.test(`${s.pill || ''} ${s.title}`)) return;
       list.push({
         id: s.id || `cms-${s.title}`,
         category: s.pill || 'Announcement',
@@ -161,7 +142,7 @@ export default function PremiumNoticeBoard({
 
     return list;
     // nowMs drives the live countdown; rebuild each second is cheap here.
-  }, [baseRoute, cmsSlides, isHindi, isPaidPro, nowMs]);
+  }, [baseRoute, cmsSlides, isHindi, nowMs]);
 
   const safeIndex = notices.length ? activeIndex % notices.length : 0;
 
@@ -176,19 +157,26 @@ export default function PremiumNoticeBoard({
   if (suppressed || EXCLUDED_ROUTES.has(baseRoute) || baseRoute.startsWith('embed/')) {
     return null;
   }
-  if (!notices.length) return null;
 
-  const notice = notices[safeIndex];
+  const notice = notices.length ? notices[safeIndex] : null;
+
+  const handlePassProCta = () => {
+    trackEvent('pass_pro_focus_banner_click', {
+      route: baseRoute,
+      action: isPaidPro ? 'refer' : 'offer',
+    });
+    if (isPaidPro) onOpenRefer?.();
+    else onOpenOffer?.();
+  };
 
   const handleCta = () => {
+    if (!notice) return;
     trackEvent('premium_notice_board_click', {
       route: baseRoute,
       notice: notice.id,
       action: notice.action,
     });
     if (notice.action === 'live') onOpenLiveTests?.();
-    else if (notice.action === 'refer') onOpenRefer?.();
-    else if (notice.action === 'offer') onOpenOffer?.();
     else if (notice.target?.startsWith('http://') || notice.target?.startsWith('https://')) {
       window.open(notice.target, '_blank', 'noopener,noreferrer');
     } else {
@@ -200,85 +188,157 @@ export default function PremiumNoticeBoard({
 
   return (
     <div className="print:hidden px-3 sm:px-6 lg:px-8 pt-3">
-      <section
-        role="region"
-        aria-label="RailwayPrep Notice Board"
-        aria-live="off"
-        className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl border-l-[5px] border-l-[#F97316] bg-gradient-to-r from-[#071A33] via-[#102F57] to-[#173F6D] text-white shadow-[0_10px_28px_rgba(15,23,42,0.22)] max-w-7xl mx-auto"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={(e) => {
-          setPaused(true);
-          touchStartX.current = e.touches?.[0]?.clientX ?? null;
-        }}
-        onTouchEnd={(e) => {
-          const startX = touchStartX.current;
-          const endX = e.changedTouches?.[0]?.clientX ?? null;
-          touchStartX.current = null;
-          if (startX != null && endX != null && Math.abs(endX - startX) > 42) {
-            goTo(safeIndex + (endX < startX ? 1 : -1));
-          }
-          window.setTimeout(() => setPaused(false), 2500);
-        }}
-      >
-        <Megaphone
-          className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-36 h-36 text-white/[0.07] rotate-[-8deg] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div key={notice.id} className="rp-notice-slide relative z-[1] px-4 py-3.5 sm:px-5 sm:py-4">
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white">
-              {notice.live ? (
-                <span className="rp-notice-live-dot" aria-hidden="true" />
+      <div className="max-w-7xl mx-auto flex flex-col gap-2.5">
+        {/* 1) Pass Pro Focus Banner — separate, always visible, no rotation,
+            no close button. Selling focus stays constant. */}
+        <section
+          role="region"
+          aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro New Year Offer'}
+          className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#7C2D12] via-[#C2410C] to-[#102F57] text-white shadow-[0_14px_34px_rgba(194,65,12,0.35)] ring-1 ring-white/20"
+        >
+          <Crown
+            className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-40 h-40 text-white/[0.08] rotate-[-8deg] pointer-events-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-3 sm:flex-nowrap sm:gap-5 px-4 py-4 sm:px-6 sm:py-5">
+            <div className="rp-passpro-price flex-none text-center rounded-2xl bg-white text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
+              {isPaidPro ? (
+                <>
+                  <div className="text-[9px] font-black uppercase tracking-[0.1em]">Earn</div>
+                  <div className="text-[26px] sm:text-[32px] font-black leading-none">₹40</div>
+                  <div className="text-[9.5px] font-extrabold">per friend</div>
+                </>
               ) : (
-                <Megaphone className="w-3 h-3 text-[#FDBA74]" aria-hidden="true" />
+                <>
+                  <div className="text-[10px] font-bold line-through opacity-60">₹350</div>
+                  <div className="text-[28px] sm:text-[34px] font-black leading-none">₹99</div>
+                  <div className="text-[9.5px] font-extrabold">18 Months</div>
+                </>
               )}
-              {notice.category}
-            </span>
-            <span className="text-[11.5px] sm:text-xs font-extrabold text-[#FDE68A] whitespace-nowrap tabular-nums">
-              {notice.timeLabel}
-            </span>
-          </div>
-
-          <h2 className="mt-2 text-[17px] sm:text-xl font-black leading-snug tracking-tight">
-            {notice.headline}
-          </h2>
-          {notice.subline ? (
-            <p className="mt-1 text-[12.5px] sm:text-[13px] leading-relaxed text-white/85">
-              {notice.subline}
-            </p>
-          ) : null}
-
-          <div className="mt-3 flex items-center justify-between gap-3">
+            </div>
+            <div className="min-w-0 flex-1">
+              <span className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2 py-1 text-[9px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.09em] text-white">
+                  {isPaidPro ? (
+                    <Users className="w-3 h-3" aria-hidden="true" />
+                  ) : (
+                    <Crown className="w-3 h-3 text-[#FDE68A]" aria-hidden="true" />
+                  )}
+                  {isPaidPro ? 'Refer & Earn' : 'New Year Offer · Pass Pro'}
+                </span>
+                {!isPaidPro && (
+                  <span className="rp-expiring-badge inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-2 py-1 text-[9px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.09em] text-white">
+                    <span className="rp-notice-live-dot" aria-hidden="true" />
+                    Expiring Soon
+                  </span>
+                )}
+              </span>
+              <h2 className="mt-1.5 text-[18px] sm:text-[22px] font-black leading-tight tracking-tight">
+                {isPaidPro
+                  ? 'Refer Friends & Earn ₹40 Wallet Each'
+                  : 'Pass Pro 1 Year + 6 Months FREE'}
+              </h2>
+              <p className="mt-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-white/90">
+                {isPaidPro
+                  ? '₹40 per friend, up to 5 friends. Share your referral link today.'
+                  : '3,110+ mocks · 21,483+ PYQs · Ad-free · ₹40 Signup Bonus'}
+              </p>
+            </div>
             <button
               type="button"
-              onClick={handleCta}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] px-4 py-2 text-[13px] font-black text-white rp-keep-white cursor-pointer transition-colors"
+              onClick={handlePassProCta}
+              className="w-full sm:w-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
             >
-              {notice.cta}
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              {isPaidPro ? 'Refer & Earn' : 'Claim ₹99'}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
-
-            {notices.length > 1 && (
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Notices">
-                {notices.map((n, idx) => (
-                  <button
-                    key={n.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === safeIndex}
-                    aria-label={`Notice ${idx + 1}: ${n.category}`}
-                    onClick={() => goTo(idx)}
-                    className={`h-2 rounded-full cursor-pointer transition-all ${
-                      idx === safeIndex ? 'w-5 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* 2) Premium Notice Board — separate compact navy board below the
+            Pass Pro banner. Rotates Live Contest + CMS notices only. */}
+        {notice && (
+          <section
+            role="region"
+            aria-label="RailwayPrep Notice Board"
+            aria-live="off"
+            className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl border-l-[5px] border-l-[#F97316] bg-gradient-to-r from-[#071A33] via-[#102F57] to-[#173F6D] text-white shadow-[0_10px_28px_rgba(15,23,42,0.22)]"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onTouchStart={(e) => {
+              setPaused(true);
+              touchStartX.current = e.touches?.[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartX.current;
+              const endX = e.changedTouches?.[0]?.clientX ?? null;
+              touchStartX.current = null;
+              if (startX != null && endX != null && Math.abs(endX - startX) > 42) {
+                goTo(safeIndex + (endX < startX ? 1 : -1));
+              }
+              window.setTimeout(() => setPaused(false), 2500);
+            }}
+          >
+            <Megaphone
+              className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-28 h-28 text-white/[0.07] rotate-[-8deg] pointer-events-none"
+              aria-hidden="true"
+            />
+            <div key={notice.id} className="rp-notice-slide relative z-[1] px-4 py-3 sm:px-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white">
+                  {notice.live ? (
+                    <span className="rp-notice-live-dot" aria-hidden="true" />
+                  ) : (
+                    <Megaphone className="w-3 h-3 text-[#FDBA74]" aria-hidden="true" />
+                  )}
+                  {notice.category}
+                </span>
+                <span className="text-[11.5px] sm:text-xs font-extrabold text-[#FDE68A] whitespace-nowrap tabular-nums">
+                  {notice.timeLabel}
+                </span>
+              </div>
+
+              <h2 className="mt-1.5 text-[15.5px] sm:text-lg font-black leading-snug tracking-tight">
+                {notice.headline}
+              </h2>
+              {notice.subline ? (
+                <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-relaxed text-white/85">
+                  {notice.subline}
+                </p>
+              ) : null}
+
+              <div className="mt-2.5 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={handleCta}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] px-4 py-1.5 text-[12.5px] font-black text-white rp-keep-white cursor-pointer transition-colors"
+                >
+                  {notice.cta}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+
+                {notices.length > 1 && (
+                  <div className="flex items-center gap-1.5" role="tablist" aria-label="Notices">
+                    {notices.map((n, idx) => (
+                      <button
+                        key={n.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === safeIndex}
+                        aria-label={`Notice ${idx + 1}: ${n.category}`}
+                        onClick={() => goTo(idx)}
+                        className={`h-2 rounded-full cursor-pointer transition-all ${
+                          idx === safeIndex ? 'w-5 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
