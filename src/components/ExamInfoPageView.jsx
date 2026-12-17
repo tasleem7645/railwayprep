@@ -204,7 +204,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
         )}
       </section>
 
-      <AlpCbatRollCheck />
+      <AlpCbatRollCheck onOpenAuth={onOpenAuth} user={user} />
 
       <section id="alp-cbat-zone-result" className="mt-8 scroll-mt-24">
         <SectionHeading
@@ -304,7 +304,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
         )}
       </section>
 
-      <section className={`mt-8 ${SEO_CARD} p-5 sm:p-6`}>
+      <section id="alp-cbat-dv-checklist" className={`mt-8 ${SEO_CARD} p-5 sm:p-6 scroll-mt-24`}>
         <SectionHeading icon={Stethoscope} eyebrow="Next stage" title="Document Verification & Medical checklist" />
         <div className="mt-4">
           <StepList steps={ALP_CBAT_DV_CHECKLIST.map((item) => ({ desc: item }))} />
