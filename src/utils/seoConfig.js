@@ -1617,6 +1617,24 @@ export const SEO_ROUTES = [
   ...EXAM_INFO_SEO_ROUTES,
   ...PYQ_PAPER_SEO_ROUTES,
   ...FREE_PAGE_SEO_ROUTES,
+  {
+    // Help & Support hub: generated as a static app shell (like leaderboard)
+    // so Cloudflare serves /support directly instead of clean-URL
+    // redirecting a _redirects rewrite to the home page. Kept out of the
+    // sitemap and marked noindex — support is an app screen, not search
+    // content.
+    routeKey: 'support',
+    path: '/support',
+    title: 'Help & Support | RailwayPrep PRO',
+    description:
+      'Get help with payment, Pass Pro, tests, account and notes on RailwayPrep. Raise a support ticket and track its status.',
+    keywords: 'RailwayPrep support, help, payment issue, Pass Pro help',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
   ...NTPC_POST_SEO_ROUTES,
 ];
 
@@ -1631,7 +1649,6 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // Cloudflare clean-URL redirect /leaderboard to the home page.)
 export const APP_ONLY_ROUTES = {
   admin: { routeKey: 'admin', path: '/admin', title: 'Admin Panel | RailwayPrep PRO', description: 'RailwayPrep admin panel and CMS.', keywords: '', noindex: true },
-  support: { routeKey: 'support', path: '/support', title: 'Help & Support | RailwayPrep PRO', description: 'Get help with payment, Pass Pro, tests, account and notes on RailwayPrep.', keywords: '', noindex: true },
 };
 
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
