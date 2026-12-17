@@ -340,7 +340,7 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ssc-mts',
     title: 'SSC MTS & Havaldar',
     shortTitle: 'SSC MTS',
-    badge: '200 Tests · 16 Shifts (2025)',
+    badge: '409 Tests · 36 Shifts (2025)',
     sublabel: 'MTS 2025 (Held Feb 2026) · Full, Session, Sectional & Chapter-wise Sets',
     stages: [
       {
@@ -357,7 +357,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2025',
         label: '2025 Exam Cycle (Held Feb 2026)',
         shortLabel: '2025',
-        subtitle: 'Held Feb 2026 • 16 Shifts • Full + Session + Sectional + Chapter-wise',
+        subtitle: 'Held Feb 2026 • 36 Shifts • Full + Session + Sectional + Chapter-wise',
       },
     ],
   },

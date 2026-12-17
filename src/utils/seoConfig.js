@@ -917,7 +917,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 3,880+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 4,090+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway',
     changefreq: 'daily',
@@ -927,9 +927,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Mock Tests (3,880+ — Shift 1 Free): NTPC, ALP & Group D',
+    title: 'Railway CBT Mock Tests (4,090+ — Shift 1 Free): NTPC, ALP & Group D',
     description:
-      'Attempt 3,880+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D & Technician — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
+      'Attempt 4,090+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D & Technician — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -1041,9 +1041,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'ssc-mts',
     path: '/ssc-mts',
-    title: 'SSC MTS Mock Tests 2025: 16 Shifts, Pattern & Syllabus | RailwayPrep PRO',
+    title: 'SSC MTS Mock Tests 2025: 36 Shifts, Pattern & Syllabus | RailwayPrep PRO',
     description:
-      'SSC MTS previous-year papers: 16 shifts of the 2025 cycle (held Feb 2026) as 200 full, session, sectional and chapter-wise tests (72 free). Pattern 90 questions, 270 marks, Session-I qualifying no negative, Session-II merit +3 / −1, English section English only.',
+      'SSC MTS previous-year papers: all 36 shifts of the 2025 cycle (held Feb 2026) as 409 full, session, sectional and chapter-wise tests (72 free). Pattern 90 questions, 270 marks, Session-I qualifying no negative, Session-II merit +3 / −1, English section English only.',
     keywords:
       'SSC MTS mock test, SSC MTS previous year paper, SSC MTS test series, SSC MTS shift wise paper 2025, SSC MTS exam pattern, SSC MTS Havaldar',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
@@ -1298,9 +1298,9 @@ export const SEO_ROUTES = [
     routeKey: 'hi/ssc-mts',
     path: '/hi/ssc-mts',
     lang: 'hi',
-    title: 'SSC MTS मॉक टेस्ट 2025: 16 शिफ्ट, पैटर्न और सिलेबस हिंदी में | RailwayPrep PRO',
+    title: 'SSC MTS मॉक टेस्ट 2025: 36 शिफ्ट, पैटर्न और सिलेबस हिंदी में | RailwayPrep PRO',
     description:
-      'SSC MTS पिछले वर्ष के पेपर: 2025 चक्र (फरवरी 2026 में आयोजित) की 16 शिफ्ट, 200 फुल, सत्र, सेक्शनल और अध्यायवार टेस्ट (72 मुफ़्त)। पैटर्न 90 प्रश्न, 270 अंक, Session-I अर्हक कोई नेगेटिव नहीं, Session-II मेरिट +3 / −1, English अनुभाग केवल English।',
+      'SSC MTS पिछले वर्ष के पेपर: 2025 चक्र (फरवरी 2026 में आयोजित) की सभी 36 शिफ्ट, 409 फुल, सत्र, सेक्शनल और अध्यायवार टेस्ट (72 मुफ़्त)। पैटर्न 90 प्रश्न, 270 अंक, Session-I अर्हक कोई नेगेटिव नहीं, Session-II मेरिट +3 / −1, English अनुभाग केवल English।',
     keywords: 'SSC MTS मॉक टेस्ट हिंदी, SSC MTS पिछले वर्ष पेपर, SSC MTS टेस्ट सीरीज़, SSC MTS परीक्षा पैटर्न हिंदी',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
@@ -1424,7 +1424,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied. Unlock 3,880+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied. Unlock 4,090+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
