@@ -1412,16 +1412,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_3f730a5fc106.webp)",
-        "![fig](/crops/ntpcgrad2024/en_991d5dea1492.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0a90e2bb68ad.webp)",
-        "![fig](/crops/ntpcgrad2024/en_005abdbb194c.webp)"
+        "(25, 95)",
+        "(23, 93)",
+        "(30, 100)",
+        "(35, 105)"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_3f730a5fc106.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_991d5dea1492.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0a90e2bb68ad.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_005abdbb194c.webp)"
+        "(25, 95)",
+        "(23, 93)",
+        "(30, 100)",
+        "(35, 105)"
       ]
     },
     "correctIndex": 0,
@@ -1446,16 +1446,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_8a971d0ab5fc.webp)",
-        "![fig](/crops/ntpcgrad2024/en_71f9f57e9e92.webp)",
-        "![fig](/crops/ntpcgrad2024/en_6aff2f18de4a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_09e43411498e.webp)"
+        "$\\frac{1149}{185}$ hours",
+        "$\\frac{1153}{185}$ hours",
+        "$\\frac{1159}{185}$ hours",
+        "$\\frac{1152}{185}$ hours"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_68288026e745.webp) घंटे",
-        "![fig](/crops/ntpcgrad2024/hi_45fa0b1c74e7.webp) घंटे",
-        "![fig](/crops/ntpcgrad2024/hi_f81bee17afd4.webp) घंटे",
-        "![fig](/crops/ntpcgrad2024/hi_92d2786dbeb0.webp) घंटे"
+        "$\\frac{1149}{185}$ घंटे",
+        "$\\frac{1153}{185}$ घंटे",
+        "$\\frac{1159}{185}$ घंटे",
+        "$\\frac{1152}{185}$ घंटे"
       ]
     },
     "correctIndex": 3,
@@ -1509,8 +1509,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_976ce6cf59bb.webp)",
-      "hi": "37 km की दूरी तय करते समय, एक व्यक्ति ने देखा कि 1 घंटा 5 मिनट तक साइकिल चलाने के बाद, उसके द्वारा तय की गई दूरी, शेष दूरी की ![fig](/crops/ntpcgrad2024/hi_6d5acc9f4ee0.webp) थी। उसकी चाल (km/hr में, दशमलव के एक स्थान तक पूर्णांकित) कितनी थी?"
+      "en": "While covering a distance of 37 km, a man noticed that after cycling for 1 hour 5 minutes, the distance covered by him was $\\frac{4}{3}$ of the remaining distance. What was his speed (in km/hr, rounded off to one decimal place)?",
+      "hi": "37 km की दूरी तय करते समय, एक व्यक्ति ने देखा कि 1 घंटा 5 मिनट तक साइकिल चलाने के बाद, उसके द्वारा तय की गई दूरी, शेष दूरी की $\\frac{4}{3}$ थी। उसकी चाल (km/hr में, दशमलव के एक स्थान तक पूर्णांकित) कितनी थी?"
     },
     "options": {
       "en": [
@@ -1645,8 +1645,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_8345798841f5.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_b95f62212c61.webp) को हल कीजिए।"
+      "en": "Solve : $70+\\frac{72}{6}+29-30$",
+      "hi": "$70+\\frac{72}{6}+29-30$ को हल कीजिए।"
     },
     "options": {
       "en": [
@@ -1679,8 +1679,8 @@
     "subject": "Mathematics",
     "topic": "Average, Statistics & DI • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "The arithmetic mean of 25 real numbers is 110. If 10 numbers are increased by\n![fig](/crops/ntpcgrad2024/en_41a9001a37ac.webp) each, another 10 numbers are increased by 15 each and the remaining 5 numbers are unaltered, then the new value of the arithmetic mean is:",
-      "hi": "25 वास्तविक संख्याओं का समांतर माध्य 110 है। यदि 10 संख्याओं में से प्रत्येक में ![fig](/crops/ntpcgrad2024/hi_41a9001a37ac.webp) की वृद्धि की जाए, अन्य 10 संख्याओं में से प्रत्येक में 15 की वृद्धि की जाए तथा शेष 5 संख्याओं में कोई परिवर्तन न किया जाए, तो समांतर माध्य का नया मान ज्ञात कीजिए।"
+      "en": "The arithmetic mean of 25 real numbers is 110. If 10 numbers are increased by\n$12\\frac{1}{2}$ each, another 10 numbers are increased by 15 each and the remaining 5 numbers are unaltered, then the new value of the arithmetic mean is:",
+      "hi": "25 वास्तविक संख्याओं का समांतर माध्य 110 है। यदि 10 संख्याओं में से प्रत्येक में $12\\frac{1}{2}$ की वृद्धि की जाए, अन्य 10 संख्याओं में से प्रत्येक में 15 की वृद्धि की जाए तथा शेष 5 संख्याओं में कोई परिवर्तन न किया जाए, तो समांतर माध्य का नया मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1815,8 +1815,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_9dae1c966325.webp)",
-      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 140 है, तो x का मान कितना होगा?"
+      "en": "If the mode of the following data is 140, then what is the value of x?\n| Class | 125-130 | 130-135 | 135-140 | 140-145 | 145-150 |\n|---|---|---|---|---|---|\n| Frequency | 30 | 30 | 33 | x | 31 |",
+      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 140 है, तो x का मान कितना होगा?\n| वर्ग | 125-130 | 130-135 | 135-140 | 140-145 | 145-150 |\n|---|---|---|---|---|---|\n| बारंबारता | 30 | 30 | 33 | x | 31 |"
     },
     "options": {
       "en": [
@@ -1839,9 +1839,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option C (33) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प C (33) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad2024/hi_1b628d08c2a7.webp",
-    "image": "/crops/ntpcgrad2024/hi_1b628d08c2a7.webp"
+    }
   },
   {
     "id": 54,
@@ -1851,21 +1849,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_ac212c379ab5.webp)",
-      "hi": "m का वह मान ज्ञात कीजिए जो ![fig](/crops/ntpcgrad2024/hi_c9fa870eb1b8.webp) को संतुष्ट करता हो।"
+      "en": "Find the value of m which satisfies $\\left(\\frac{29}{4}\\right)^3\\times\\left(\\frac{4}{29}\\right)^2\\times\\left(\\frac{29}{4}\\right)^{11}=\\left(\\frac{4}{29}\\right)^{9m+7}$.",
+      "hi": "m का वह मान ज्ञात कीजिए जो $\\left(\\frac{29}{4}\\right)^3\\times\\left(\\frac{4}{29}\\right)^2\\times\\left(\\frac{29}{4}\\right)^{11}=\\left(\\frac{4}{29}\\right)^{9m+7}$ को संतुष्ट करता हो।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_2dc85b160e83.webp)",
-        "![fig](/crops/ntpcgrad2024/en_a1c9d82d4d5b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_4c4f6f7ef7fb.webp)",
-        "![fig](/crops/ntpcgrad2024/en_37c5bcc40444.webp)"
+        "$-\\frac{10}{9}$",
+        "$-\\frac{18}{9}$",
+        "$-\\frac{19}{9}$",
+        "$-\\frac{23}{9}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_2dc85b160e83.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_a1c9d82d4d5b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_4c4f6f7ef7fb.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_37c5bcc40444.webp)"
+        "$-\\frac{10}{9}$",
+        "$-\\frac{18}{9}$",
+        "$-\\frac{19}{9}$",
+        "$-\\frac{23}{9}$"
       ]
     },
     "correctIndex": 2,
@@ -2361,21 +2359,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (05 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_70bd5d55a788.webp)",
+      "en": "The angle of elevation of the top of a tower from a point on the ground, which is 48 m away from the foot of the tower is $30^{\\circ}$. Find the height of the tower.",
       "hi": "एक मीनार के शीर्ष का भूमि पर स्थित एक बिंदु से उन्नयन कोण 30° है, वह बिंदु, मीनार के पाद से 48 m दूर है।\nमीनार की ऊँ चाई ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_f0c29c88dcd6.webp)",
-        "![fig](/crops/ntpcgrad2024/en_dda496e741cb.webp)",
-        "![fig](/crops/ntpcgrad2024/en_365b6094f676.webp)",
-        "![fig](/crops/ntpcgrad2024/en_fac5b36eea99.webp)"
+        "$16\\sqrt{3}$ m",
+        "$18\\sqrt{3}$ m",
+        "$15\\sqrt{3}$ m",
+        "$12\\sqrt{3}$ m"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_f0c29c88dcd6.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_dda496e741cb.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_365b6094f676.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_fac5b36eea99.webp)"
+        "$16\\sqrt{3}$ m",
+        "$18\\sqrt{3}$ m",
+        "$15\\sqrt{3}$ m",
+        "$12\\sqrt{3}$ m"
       ]
     },
     "correctIndex": 0,

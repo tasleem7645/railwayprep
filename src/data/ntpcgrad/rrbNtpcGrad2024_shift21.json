@@ -1548,16 +1548,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_e61bbdb72f70.webp)",
-        "![fig](/crops/ntpcgrad2024/en_27f94dbed45d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_b38aba7292ea.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8003689c4490.webp)"
+        "$\\frac{50}{3}\\%$ gain",
+        "25% gain",
+        "25% loss",
+        "$\\frac{50}{3}\\%$ loss"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_0d17ca816103.webp) हानि",
-        "![fig](/crops/ntpcgrad2024/hi_bc426e71d20f.webp) लाभ",
-        "![fig](/crops/ntpcgrad2024/hi_bc426e71d20f.webp) हानि",
-        "![fig](/crops/ntpcgrad2024/hi_e20ac76d8747.webp) लाभ"
+        "$\\frac{50}{3}\\%$ हानि",
+        "25% लाभ",
+        "25% हानि",
+        "$\\frac{50}{3}\\%$ लाभ"
       ]
     },
     "correctIndex": 1,
@@ -1577,8 +1577,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (13 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_df19faeaa34e.webp)",
-      "hi": "निम्‍नलिखित बंटन का माध्‍य ज्ञात कीजिए।\nअंक 12 22 58 79 89\nविद्यार्थियों की संख्‍या 98 74 17 28 44"
+      "en": "What is the mean of the following distribution?\n| Marks | 12 | 22 | 58 | 79 | 89 |\n|---|---|---|---|---|---|\n| No. of Students | 98 | 74 | 17 | 28 | 44 |",
+      "hi": "निम्‍नलिखित बंटन का माध्‍य ज्ञात कीजिए।\n| अंक | 12 | 22 | 58 | 79 | 89 |\n|---|---|---|---|---|---|\n| छात्रों की संख्या | 98 | 74 | 17 | 28 | 44 |"
     },
     "options": {
       "en": [
@@ -2087,21 +2087,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (13 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_ad3f3a7e03ab.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_370e3a165861.webp) को सरल कीजिए।"
+      "en": "Simplify the following: $\\frac{96}{39}(91+26)-103$",
+      "hi": "$\\frac{96}{39}(91+26)-103$ को सरल कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_2e0dfacd1a1a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_126770e25291.webp)",
-        "![fig](/crops/ntpcgrad2024/en_41a0c9424ad7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_220797048e83.webp)"
+        "9",
+        "10",
+        "185",
+        "88"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_2e0dfacd1a1a.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_126770e25291.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_41a0c9424ad7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_220797048e83.webp)"
+        "9",
+        "10",
+        "185",
+        "88"
       ]
     },
     "correctIndex": 2,
@@ -2160,16 +2160,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_6763f3ad9be8.webp)",
-        "![fig](/crops/ntpcgrad2024/en_eb4462435ded.webp)",
-        "![fig](/crops/ntpcgrad2024/en_c1cbaa089172.webp)",
-        "![fig](/crops/ntpcgrad2024/en_67485f468659.webp)"
+        "60 m",
+        "40 m",
+        "$60\\sqrt{3}$ m",
+        "$40\\sqrt{2}$ m"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_6763f3ad9be8.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_eb4462435ded.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_c1cbaa089172.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_67485f468659.webp)"
+        "60 m",
+        "40 m",
+        "$60\\sqrt{3}$ m",
+        "$40\\sqrt{2}$ m"
       ]
     },
     "correctIndex": 1,
@@ -2393,8 +2393,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (13 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_b199facf59d8.webp)\n![fig](/crops/ntpcgrad2024/en_198f28628174.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_198f28628174.webp) को सरल कीजिए।"
+      "en": "Simplify :\n$\\frac{\\sqrt{0.028224}}{\\sqrt{0.000784}}$",
+      "hi": "$\\frac{\\sqrt{0.028224}}{\\sqrt{0.000784}}$ को सरल कीजिए।"
     },
     "options": {
       "en": [
