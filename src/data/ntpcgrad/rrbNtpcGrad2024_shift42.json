@@ -1407,8 +1407,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "A hemispherical bowl has a 3.5 cm radius. It is to be painted inside as well as outside. Find the cost of painting it at the rate of ₹17 per 10 cm 2 .\n![fig](/crops/ntpcgrad2024/en_6970aaf26855.webp)",
-      "hi": "एक अर्धगोलीय कटोरे की त्रिज्या 3.5 cm है। इसे अंदर और बाहर दोनों तरफ से रंगना है। इसे ₹17 प्रति 10 cm 2 की दर से रंगने की लागत ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad2024/hi_77d674a9e466.webp) का उपयोग कीजिए)"
+      "en": "A hemispherical bowl has a 3.5 cm radius. It is to be painted inside as well as outside. Find the cost of painting it at the rate of ₹17 per 10 cm 2 .\n(Use $\\pi = \\frac{22}{7}$)",
+      "hi": "एक अर्धगोलीय कटोरे की त्रिज्या 3.5 cm है। इसे अंदर और बाहर दोनों तरफ से रंगना है। इसे ₹17 प्रति 10 cm 2 की दर से रंगने की लागत ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -1480,16 +1480,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_6a1e03376169.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0f4439cfa96a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_21e8230fe268.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8166860000db.webp)"
+        "$\\frac{100}{7}$% loss",
+        "$\\frac{100}{7}$% gain",
+        "20% gain",
+        "20% loss"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_f0d5335e6a8d.webp) हानि",
-        "![fig](/crops/ntpcgrad2024/hi_f0d5335e6a8d.webp) लाभ",
-        "![fig](/crops/ntpcgrad2024/hi_b6dfcd9f0f76.webp) लाभ",
-        "![fig](/crops/ntpcgrad2024/hi_b6dfcd9f0f76.webp) हानि"
+        "$\\frac{100}{7}$% हानि हानि",
+        "$\\frac{100}{7}$% हानि लाभ",
+        "20% लाभ लाभ",
+        "20% लाभ हानि"
       ]
     },
     "correctIndex": 3,
@@ -1543,8 +1543,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_593672ff2f0e.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_d82926067bf0.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_4b35f7aed967.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\frac{x+1}{x} = 9$ then $\\frac{x^2+1}{x^2}$ is:",
+      "hi": "यदि $\\frac{x+1}{x} = 9$ है, तो $\\frac{x^2+1}{x^2}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1577,8 +1577,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_7c0fb3b878c4.webp)",
-      "hi": "हरि शहर A से शहर B तक यात्रा करता है। यदि हरि अपनी कार को अपनी सामान्य चाल की ![fig](/crops/ntpcgrad2024/hi_c68ec4a306e4.webp) चाल से चलाता है, तो वह शहर B, 39 मिनट देरी से पहुंचता है। यदि हरि अपनी सामान्य चाल से कार चलाए, तो उसे शहर A से शहर B तक जाने में लगने वाला समय (मिनट में) ज्ञात कीजिए।"
+      "en": "Hari travels from City A to City B. If Hari drives his car at $\\frac{1}{4}$ of his normal speed, then he reaches City B 39 minutes late. Find the time (in minutes) that Hari would take to travel from City A to City B if he drove at his normal speed.",
+      "hi": "हरि शहर A से शहर B तक यात्रा करता है। यदि हरि अपनी कार को अपनी सामान्य चाल की $\\frac{1}{4}$ चाल से चलाता है, तो वह शहर B, 39 मिनट देरी से पहुंचता है। यदि हरि अपनी सामान्य चाल से कार चलाए, तो उसे शहर A से शहर B तक जाने में लगने वाला समय (मिनट में) ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1679,21 +1679,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_10ffe45f2a1c.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_bf9ae9cb3cde.webp) और ![fig](/crops/ntpcgrad2024/hi_bc155cdd054d.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_fe2a6c6b23c8.webp) जहां ![fig](/crops/ntpcgrad2024/hi_0f41feb17f5f.webp) है, का मान ज्ञात कीजिए।"
+      "en": "If $a^2 + b^2 = 179$ and $a \\times b = 14$, then find $\\frac{(a-b)}{(a+b)}$, where $a > b$.",
+      "hi": "यदि $a^2 + b^2 = 179$ और $a \\times b = 14$ है, तो $\\frac{(a-b)}{(a+b)}$, जहां $a > b$ है, का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_1f2c13e2dba8.webp)",
-        "![fig](/crops/ntpcgrad2024/en_6e7a392a1504.webp)",
-        "![fig](/crops/ntpcgrad2024/en_c6d6f792cf59.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e2e6ef834686.webp)"
+        "$\\sqrt{\\frac{151}{207}}$",
+        "$\\frac{240}{281}$",
+        "$\\sqrt{\\frac{171}{217}}$",
+        "$\\frac{411}{445}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_1f2c13e2dba8.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_6e7a392a1504.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_c6d6f792cf59.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e2e6ef834686.webp)"
+        "$\\sqrt{\\frac{151}{207}}$",
+        "$\\frac{240}{281}$",
+        "$\\sqrt{\\frac{171}{217}}$",
+        "$\\frac{411}{445}$"
       ]
     },
     "correctIndex": 0,
@@ -1718,16 +1718,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_4c62367352cf.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2e06988d263d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f14081c86f52.webp)",
-        "![fig](/crops/ntpcgrad2024/en_29d12d1beb9d.webp)"
+        "$\\frac{1}{5}, 2$",
+        "$2, \\frac{2}{5}$",
+        "5, 2",
+        "$1, \\frac{2}{5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_4c62367352cf.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2e06988d263d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f14081c86f52.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_29d12d1beb9d.webp)"
+        "$\\frac{1}{5}, 2$",
+        "$2, \\frac{2}{5}$",
+        "5, 2",
+        "$1, \\frac{2}{5}$"
       ]
     },
     "correctIndex": 0,
@@ -1747,21 +1747,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_17b438f5fb44.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_904c909b149d.webp) है तो ![fig](/crops/ntpcgrad2024/hi_f4b4ef42b738.webp) का मान ज्ञात करें।"
+      "en": "If $\\sqrt{2} \\operatorname{cosec} A = 2 \\sec A$, find the value of $\\tan A \\sec A$.",
+      "hi": "यदि $\\sqrt{2} \\operatorname{cosec} A = 2 \\sec A$ है तो $\\tan A \\sec A$ का मान ज्ञात करें।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_c00a8866dbfc.webp)",
-        "![fig](/crops/ntpcgrad2024/en_13a507fbd22f.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3e5fe1f556a3.webp)",
-        "![fig](/crops/ntpcgrad2024/en_b94e112bdcf8.webp)"
+        "$\\sqrt{3}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{1}{2}$",
+        "4"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_c00a8866dbfc.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_13a507fbd22f.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3e5fe1f556a3.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_b94e112bdcf8.webp)"
+        "$\\sqrt{3}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{1}{2}$",
+        "4"
       ]
     },
     "correctIndex": 1,
@@ -2223,21 +2223,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_643110ff425d.webp)",
-      "hi": "यदि किसी संख्या का 22% किसी अन्य संख्या के ![fig](/crops/ntpcgrad2024/hi_8a398fe5ba4b.webp) वें भाग के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
+      "en": "If 22% of a number is equal to $\\frac{4}{9}$th of another number, what is the ratio of the first number to the second number?",
+      "hi": "यदि किसी संख्या का 22% किसी अन्य संख्या के $\\frac{4}{9}$ वें भाग के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_c78b78cc3cde.webp)",
-        "![fig](/crops/ntpcgrad2024/en_42c9250da2a8.webp)",
-        "![fig](/crops/ntpcgrad2024/en_bcf8a8295467.webp)",
-        "![fig](/crops/ntpcgrad2024/en_1217ed092880.webp)"
+        "199 : 101",
+        "198 : 97",
+        "200 : 99",
+        "201 : 98"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_c78b78cc3cde.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_42c9250da2a8.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_bcf8a8295467.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_1217ed092880.webp)"
+        "199 : 101",
+        "198 : 97",
+        "200 : 99",
+        "201 : 98"
       ]
     },
     "correctIndex": 2,
@@ -2325,8 +2325,8 @@
     "subject": "Mathematics",
     "topic": "Percentage & Applications • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_97b897ffb6d2.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_0fb8b5dcf851.webp) , ![fig](/crops/ntpcgrad2024/hi_f53754656730.webp) का कितना प्रतिशत है?"
+      "en": "$\\frac{1}{20}$ is what percentage of $\\frac{1}{30}$?",
+      "hi": "$\\frac{1}{20}$ , $\\frac{1}{30}$ का कितना प्रतिशत है?"
     },
     "options": {
       "en": [
@@ -2427,8 +2427,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below, and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is an odd number and the last element is also an odd number, then the codes for these two (the first and the last elements) are to be interchanged.\n(ii) If the first and last elements are perfect squares, then the code of the 1st and last element are to be interchanged.\n(iii) If the first and last element is a symbol, then the first and last element is to be coded as >. What is the code for the following?\n98#@4",
-      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव विषम संख्या है और अंतिम अवयव भी विषम संख्या है, तो इन दोनों (पहले और अंतिम अवयव) के कू ट को आपस में बदला जाना है।\n(ii) यदि पहला और अंतिम अवयव पूर्ण वर्ग हैं, तो पहले और अंतिम अवयव के कू ट को आपस में बदला जाना है।\n(iii) यदि पहला और अंतिम अवयव एक प्रतीक है, तो पहले और अंतिम अवयव को > के रूप में कू टबद्ध किया जाना है।\nनिम्नलिखित के लिए कू ट क्या है?\n98#@4"
+      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below, and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is an odd number and the last element is also an odd number, then the codes for these two (the first and the last elements) are to be interchanged.\n(ii) If the first and last elements are perfect squares, then the code of the 1st and last element are to be interchanged.\n(iii) If the first and last element is a symbol, then the first and last element is to be coded as >. What is the code for the following?\n98#@4\n\n| Number/symbol | 7 | @ | 6 | 2 | # | % | & | 8 | 9 | = | \\$ | 3 | 4 | + |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Code | E | J | A | H | F | R | B | Y | L | H | Q | T | K | Z |",
+      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव विषम संख्या है और अंतिम अवयव भी विषम संख्या है, तो इन दोनों (पहले और अंतिम अवयव) के कू ट को आपस में बदला जाना है।\n(ii) यदि पहला और अंतिम अवयव पूर्ण वर्ग हैं, तो पहले और अंतिम अवयव के कू ट को आपस में बदला जाना है।\n(iii) यदि पहला और अंतिम अवयव एक प्रतीक है, तो पहले और अंतिम अवयव को > के रूप में कू टबद्ध किया जाना है।\nनिम्नलिखित के लिए कू ट क्या है?\n98#@4\n\n| संख्या/प्रतीक | 7 | @ | 6 | 2 | # | % | & | 8 | 9 | = | \\$ | 3 | 4 | + |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| कोड | E | J | A | H | F | R | B | Y | L | H | Q | T | K | Z |"
     },
     "options": {
       "en": [
@@ -2451,10 +2451,7 @@
       "keyConcept": "Coding-Decoding & Letter Series",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option D (KYFJL) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प D (KYFJL) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_666562563311.webp",
-    "image": "/crops/ntpcgrad2024/en_666562563311.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_666562563311.webp"
+    }
   },
   {
     "id": 72,
@@ -2532,8 +2529,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 05/2024 (23 Jun 2025 Shift 1)",
     "question": {
-      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below, and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is an odd number and the last element is also an odd number then the codes for these two (the first and the last elements) are to be interchanged.\n(ii) If the first and last elements are perfect squares then the code of the 1st and last element is to be that of the preceding number or symbol.\n(iii) If the first and last element is a symbol then the first and last element is to be coded as >. What is the code for the following?\n9%+27",
-      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव विषम संख्या है और अंतिम अवयव भी विषम संख्या है तो इन दोनों (पहले और अंतिम अवयव) के कू ट आपस में बदल दिए जाने चाहिए।\n(ii) यदि पहला और अंतिम अवयव पूर्ण वर्ग हैं तो पहले और अंतिम अवयव का कू ट उसके पहले वाले अंक या प्रतीक का कू ट होना चाहिए।\n(iii) यदि पहला और अंतिम अवयव प्रतीक है तो पहले और अंतिम अवयव को > के रूप में कू टबद्ध किया जाना चाहिए। निम्नलिखित के लिए कू ट क्या है?\n9%+27"
+      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below, and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is an odd number and the last element is also an odd number then the codes for these two (the first and the last elements) are to be interchanged.\n(ii) If the first and last elements are perfect squares then the code of the 1st and last element is to be that of the preceding number or symbol.\n(iii) If the first and last element is a symbol then the first and last element is to be coded as >. What is the code for the following?\n9%+27\n\n| Number/symbol | 7 | @ | 6 | 2 | # | % | & | 8 | 9 | = | \\$ | 3 | 4 | + |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Code | E | J | A | H | F | R | B | Y | L | H | Q | T | K | Z |",
+      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव विषम संख्या है और अंतिम अवयव भी विषम संख्या है तो इन दोनों (पहले और अंतिम अवयव) के कू ट आपस में बदल दिए जाने चाहिए।\n(ii) यदि पहला और अंतिम अवयव पूर्ण वर्ग हैं तो पहले और अंतिम अवयव का कू ट उसके पहले वाले अंक या प्रतीक का कू ट होना चाहिए।\n(iii) यदि पहला और अंतिम अवयव प्रतीक है तो पहले और अंतिम अवयव को > के रूप में कू टबद्ध किया जाना चाहिए। निम्नलिखित के लिए कू ट क्या है?\n9%+27\n\n| संख्या/प्रतीक | 7 | @ | 6 | 2 | # | % | & | 8 | 9 | = | \\$ | 3 | 4 | + |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| कोड | E | J | A | H | F | R | B | Y | L | H | Q | T | K | Z |"
     },
     "options": {
       "en": [
@@ -2556,10 +2553,7 @@
       "keyConcept": "Coding-Decoding & Letter Series",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option D (ERZHL) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प D (ERZHL) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_4a5b50239394.webp",
-    "image": "/crops/ntpcgrad2024/en_4a5b50239394.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_4a5b50239394.webp"
+    }
   },
   {
     "id": 75,

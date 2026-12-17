@@ -1509,21 +1509,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_15ab163830d9.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_c5be89ce8171.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{\\sin^2 68^{\\circ}+\\sin^2 22^{\\circ}}{2(\\cos^2 17^{\\circ}+\\cos^2 73^{\\circ})}$.",
+      "hi": "$\\frac{\\sin^2 68^{\\circ}+\\sin^2 22^{\\circ}}{2(\\cos^2 17^{\\circ}+\\cos^2 73^{\\circ})}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_44cd61a64b0f.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3e5fe1f556a3.webp)",
-        "![fig](/crops/ntpcgrad2024/en_392363744cf0.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3fec38e42a4d.webp)"
+        "1",
+        "$\\frac{1}{2}$",
+        "0",
+        "-1"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_44cd61a64b0f.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3e5fe1f556a3.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_392363744cf0.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3fec38e42a4d.webp)"
+        "1",
+        "$\\frac{1}{2}$",
+        "0",
+        "-1"
       ]
     },
     "correctIndex": 1,
@@ -1548,16 +1548,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_e5c9f6100624.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f2c0ccb50069.webp)",
-        "![fig](/crops/ntpcgrad2024/en_4e1639aa7326.webp)",
-        "![fig](/crops/ntpcgrad2024/en_991d95cdc008.webp)"
+        "$-1$ and $\\frac{3}{7}$",
+        "$-1$ and $-\\frac{3}{7}$",
+        "1 and $-\\frac{3}{7}$",
+        "1 and $\\frac{3}{7}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_3fec38e42a4d.webp) और ![fig](/crops/ntpcgrad2024/hi_275e79b60bbe.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3fec38e42a4d.webp) और ![fig](/crops/ntpcgrad2024/hi_729a5d743aca.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_44cd61a64b0f.webp) और ![fig](/crops/ntpcgrad2024/hi_729a5d743aca.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_44cd61a64b0f.webp) और ![fig](/crops/ntpcgrad2024/hi_275e79b60bbe.webp)"
+        "-1 और $\\frac{3}{7}$",
+        "-1 और $-\\frac{3}{7}$",
+        "1 और $-\\frac{3}{7}$",
+        "1 और $\\frac{3}{7}$"
       ]
     },
     "correctIndex": 3,
@@ -1951,21 +1951,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_f09859fe8e40.webp)",
-      "hi": "एक समांतर चतुर्भुज के आधार की लंबाई ![fig](/crops/ntpcgrad2024/hi_4d2a430563db.webp) और इसकी ऊं चाई\n![fig](/crops/ntpcgrad2024/hi_80c4da9881e9.webp) है। जब x = 3 और y = −2 हो, तो समांतर चतुर्भुज का क्षेत्रफल ज्ञात कीजिए।"
+      "en": "The length of the base of a parallelogram is $(4x^2-7xy+y^2)$ m and its height is $(x+y)$ m. Find the area of parallelogram, when $x=3$ and $y=-2$.",
+      "hi": "एक समांतर चतुर्भुज के आधार की लंबाई $(4x^2-7xy+y^2)$ m और इसकी ऊं चाई\n$(x+y)$ m है। जब x = 3 और y = −2 हो, तो समांतर चतुर्भुज का क्षेत्रफल ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_f9d78a7edf28.webp)",
-        "![fig](/crops/ntpcgrad2024/en_dd7fae27e656.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5e5d2a3089a3.webp)",
-        "![fig](/crops/ntpcgrad2024/en_b5fb55e12b29.webp)"
+        "$82\\ \\text{m}^2$",
+        "$57\\ \\text{m}^2$",
+        "$69\\ \\text{m}^2$",
+        "$48\\ \\text{m}^2$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_f9d78a7edf28.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_dd7fae27e656.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5e5d2a3089a3.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_b5fb55e12b29.webp)"
+        "$82\\ \\text{m}^2$",
+        "$57\\ \\text{m}^2$",
+        "$69\\ \\text{m}^2$",
+        "$48\\ \\text{m}^2$"
       ]
     },
     "correctIndex": 0,
@@ -2019,21 +2019,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_9f1cf412d202.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_ca0c65ee4d27.webp) और ![fig](/crops/ntpcgrad2024/hi_d9f6596928e4.webp) का माध्यानुपाती ज्ञात कीजिए।"
+      "en": "The mean proportional between $(18+10\\sqrt{7})$ and $(18-4\\sqrt{7})$ is:",
+      "hi": "$(18+10\\sqrt{7})$ और $(18-4\\sqrt{7})$ का माध्यानुपाती ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_091e261c9c05.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5ee01763c3fe.webp)",
-        "![fig](/crops/ntpcgrad2024/en_6a14a816039b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_b71ad44aa847.webp)"
+        "$\\sqrt{4+56\\sqrt{7}}$",
+        "$\\sqrt{10+56\\sqrt{7}}$",
+        "$\\sqrt{44+108\\sqrt{7}}$",
+        "$\\sqrt{44+56\\sqrt{7}}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_091e261c9c05.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5ee01763c3fe.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_6a14a816039b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_b71ad44aa847.webp)"
+        "$\\sqrt{4+56\\sqrt{7}}$",
+        "$\\sqrt{10+56\\sqrt{7}}$",
+        "$\\sqrt{44+108\\sqrt{7}}$",
+        "$\\sqrt{44+56\\sqrt{7}}$"
       ]
     },
     "correctIndex": 2,
@@ -2359,8 +2359,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_45485ee1e541.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_a2e213b39dd6.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\sqrt{125+\\sqrt{344+\\sqrt{289}}}$.",
+      "hi": "$\\sqrt{125+\\sqrt{344+\\sqrt{289}}}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [

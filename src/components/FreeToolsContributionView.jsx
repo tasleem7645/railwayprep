@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient';
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
   'tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator',
-  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test',
+  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test',
   'contribute','open-question-bank',
 ];
 export const isFreeToolsRoute = (k='') => FREE_TOOL_KEYS.includes(String(k).replace(/^hi\//,''));
@@ -17,6 +17,7 @@ const TOOLS = [
   ['tools/railway-salary-calculator','Railway Salary Calculator','रेलवे वेतन कैलकुलेटर','Estimate your in-hand salary based on the post and pay level.','पद और वेतन स्तर के आधार पर अपने अनुमानित इन-हैंड वेतन की गणना करें।'],
   ['tools/railway-marks-normalisation-calculator','Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर','Calculate your raw score from correct and incorrect answers, with an honest normalisation estimate.','सही और गलत उत्तरों से अपना रॉ स्कोर निकालें, नॉर्मलाइज़ेशन के ईमानदार अनुमान के साथ।'],
   ['tools/rrb-zone-finder','RRB Zone Finder','अपना RRB ज़ोन खोजें','Select your state to find your nearest RRB zone and view its page.','अपना राज्य चुनें और निकटतम RRB ज़ोन तथा उसका पृष्ठ देखें।'],
+  ['tools/ssc-cgl-dest-typing-test','SSC CGL DEST Typing Practice','SSC CGL DEST टाइपिंग अभ्यास','Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes with error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. No login required.','मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, UR 20%, OBC/EWS 25% और अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test','Typing Test + CBAT','टाइपिंग टेस्ट + CBAT','Check your 60-second typing speed and accuracy. No login required.','60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute','Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें','Correct an error, or submit a new question or notes, and earn points after review.','कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें।'],
   ['open-question-bank','Open Question Bank','खुला प्रश्न बैंक','Teachers, blogs and channels may use our open PYQ pages with credit and a link.','शिक्षक, ब्लॉग और चैनल हमारे खुले PYQ पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -141,6 +142,67 @@ function Typing({lang,nav}) {
     <button onClick={()=>{setText('');setStart(null);setDone(false);}} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi?'पुनः प्रयास करें':'Try again'}</button>
     <p className="text-xs text-[#5B6570]">{hi?'ALP CBAT की तैयारी के लिए हमारा मुफ़्त सिमुलेटर भी उपलब्ध है: ':'Our free simulator for ALP CBAT preparation is also available: '}<button className="underline text-[#B34A08]" onClick={()=>nav('tools/alp-cbat-psycho-test')}>{hi?'CBAT साइको टेस्ट खोलें':'Open the CBAT Psycho Test'}</button></p>
   </div><Cta nav={nav} lang={lang} path="/tools/railway-typing-test" shareText={`My typing speed is ${wpm} WPM with ${acc}% accuracy. Take the test without logging in:`} /></div>;
+}
+
+const DEST_PASSAGE = 'The Staff Selection Commission conducts the Combined Graduate Level Examination every year to recruit candidates for various posts in ministries, departments and organisations of the Government of India. Tier-II is the main merit stage of this examination. Paper-I contains questions from mathematical abilities, reasoning and general intelligence, English language and comprehension, general awareness and computer knowledge. Every section has its own time limit, so a candidate must manage time carefully and attempt each section with a clear plan. The computer knowledge section and the data entry speed test are qualifying in nature, but a candidate who fails to qualify in any section cannot be considered for final selection. Regular practice with previous year papers helps a candidate understand the level of questions, the pattern of the paper and the areas where improvement is needed. Accuracy is as important as speed because every wrong answer carries a penalty. A disciplined daily routine, honest revision of weak topics and careful analysis of every mock test can steadily raise the score. Candidates should also read the official notification completely, check the eligibility conditions for every post, and keep their documents ready well before the document verification stage. Consistent effort over several months, rather than hurried study in the final week, is the surest path to a place in the final merit list. Typing practice should be done on a standard keyboard with correct finger placement, because speed built on wrong habits is difficult to correct later. Short daily sessions are better than one long session in a week. The candidate should first aim for complete accuracy at a comfortable speed and then gradually increase the pace while keeping errors within the permitted limit. In the examination hall, remain calm, read the passage quickly before starting, and do not stop to correct every small mistake, since the clock does not wait for anyone.';
+const DEST_CAPS = [['UR', 20], ['OBC / EWS', 25], ['SC / ST / PwBD / Others', 30]];
+function DestTyping({lang, nav}) {
+  const hi = lang === 'hi';
+  const [text, setText] = useState('');
+  const [start, setStart] = useState(null);
+  const [now, setNow] = useState(null);
+  const [done, setDone] = useState(false);
+  const [cat, setCat] = useState('UR');
+  useEffect(() => {
+    if (!start || done) return undefined;
+    const t = setInterval(() => {
+      const n = Date.now(); setNow(n);
+      if (n - start >= 15 * 60 * 1000) setDone(true);
+    }, 500);
+    return () => clearInterval(t);
+  }, [start, done]);
+  const elapsed = start ? Math.min(900, Math.floor(((done ? start + 900000 : (now || start)) - start) / 1000)) : 0;
+  const remain = 900 - elapsed;
+  const mm = String(Math.floor(remain / 60)).padStart(2, '0');
+  const ss = String(remain % 60).padStart(2, '0');
+  const depressions = text.length;
+  const errors = [...text].filter((ch, i) => ch !== DEST_PASSAGE[i]).length;
+  const errorPct = depressions ? (100 * errors / depressions) : 0;
+  const cap = (DEST_CAPS.find(([c]) => c === cat) || DEST_CAPS[0])[1];
+  const completed = depressions >= DEST_PASSAGE.length;
+  const qualified = done && completed && errorPct <= cap;
+  const finish = () => { if (start) { setNow(Date.now()); setDone(true); } };
+  return <div className="space-y-5"><div className={card}>
+    <p className="text-sm text-[#3D4A57] leading-relaxed">{hi
+      ? 'SSC CGL Tier-II Section-IV DEST (Data Entry Speed Test) सभी पदों के लिए अनिवार्य और केवल अर्हक है: 15 मिनट में लगभग 2,000 की-डिप्रेशन का गद्यांश टाइप करना होता है। अधिकतम त्रुटि सीमा — UR 20%, OBC/EWS 25%, अन्य सभी श्रेणियाँ 30%। DEST-निर्धारित और कंप्यूटर-दक्षता पदों के लिए SSC अलग से उच्च मानक तय करता है। SSC DEST के लिए कोई आधिकारिक शब्द-प्रति-मिनट आंकड़ा नहीं देता, इसलिए यहाँ गति की जगह की-डिप्रेशन और त्रुटि प्रतिशत दिखाया गया है।'
+      : 'SSC CGL Tier-II Section-IV DEST (Data Entry Speed Test) is mandatory for all posts and qualifying only: type a passage of about 2,000 key depressions in 15 minutes. Maximum errors allowed — UR 20%, OBC/EWS 25%, all other categories 30%. DEST-prescribed and computer-proficiency posts have a higher standard fixed separately by SSC. SSC does not state an official words-per-minute figure for DEST, so this tool reports key depressions and error percentage, exactly like the exam.'}</p>
+    <div className="flex flex-wrap items-center gap-3">
+      <label className="text-sm text-[#3D4A57]">{hi ? 'अपनी श्रेणी चुनें' : 'Select your category'}
+        <select className={inp} value={cat} onChange={(e) => setCat(e.target.value)}>
+          {DEST_CAPS.map(([c, v]) => <option key={c} value={c}>{c} — {hi ? 'अधिकतम त्रुटि' : 'max error'} {v}%</option>)}
+        </select>
+      </label>
+      <p className="text-[#102A43] font-black text-lg tabular-nums">{hi ? 'शेष समय' : 'Time left'}: {mm}:{ss}</p>
+    </div>
+    <p className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] leading-relaxed select-none" aria-label="DEST passage">{DEST_PASSAGE}</p>
+    <textarea disabled={done} rows={8} className={inp} placeholder={hi ? 'यहाँ टाइप करना शुरू करें — 15 मिनट का टाइमर स्वतः प्रारंभ हो जाएगा' : 'Start typing here — the 15-minute timer will begin automatically'} value={text}
+      onChange={(e) => { if (!start) { setStart(Date.now()); setNow(Date.now()); } const v = e.target.value.slice(0, DEST_PASSAGE.length); setText(v); if (v.length >= DEST_PASSAGE.length) { setNow(Date.now()); setDone(true); } }} />
+    <p className="text-[#102A43] font-bold tabular-nums">
+      {hi ? 'की-डिप्रेशन' : 'Key depressions'}: {depressions} / {DEST_PASSAGE.length} • {hi ? 'त्रुटियाँ' : 'Errors'}: {errors} • {hi ? 'त्रुटि प्रतिशत' : 'Error %'}: {errorPct.toFixed(1)}% ({hi ? 'सीमा' : 'cap'} {cap}%)
+    </p>
+    {done && (
+      <p className={`rounded-xl p-4 font-bold ${qualified ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEE2E2] text-[#B91C1C]'}`}>
+        {qualified
+          ? (hi ? `अर्हक (अभ्यास): गद्यांश पूरा हुआ और त्रुटि ${errorPct.toFixed(1)}% आपकी ${cap}% सीमा के अंदर है।` : `Qualified (practice): passage completed with ${errorPct.toFixed(1)}% errors, inside your ${cap}% cap.`)
+          : (hi ? `अभी अर्हक नहीं (अभ्यास): ${completed ? `त्रुटि ${errorPct.toFixed(1)}% आपकी ${cap}% सीमा से अधिक है।` : `गद्यांश अधूरा रहा (${depressions}/${DEST_PASSAGE.length} की-डिप्रेशन)।`} रोज़ अभ्यास करें और फिर प्रयास करें।` : `Not qualified yet (practice): ${completed ? `error ${errorPct.toFixed(1)}% is above your ${cap}% cap.` : `passage incomplete (${depressions}/${DEST_PASSAGE.length} key depressions).`} Practise daily and try again.`)}
+      </p>
+    )}
+    <div className="flex flex-wrap gap-2">
+      {!done && start && <button onClick={finish} className="px-3 py-2 rounded-lg bg-[#C24E0A] text-white text-sm font-bold">{hi ? 'जमा करें और परिणाम देखें' : 'Submit and see result'}</button>}
+      <button onClick={() => { setText(''); setStart(null); setNow(null); setDone(false); }} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'पुनः प्रयास करें' : 'Try again'}</button>
+      <button onClick={() => nav('ssc-cgl-tier-2')} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</button>
+    </div>
+  </div><Cta nav={nav} lang={lang} path="/tools/ssc-cgl-dest-typing-test" shareText={`My SSC CGL DEST practice: ${depressions} key depressions, ${errorPct.toFixed(1)}% errors. Practise free without logging in:`} /></div>;
 }
 // Contribution type values are submitted to the backend (issue_type), so they
 // are kept unchanged; only the visible labels are professional copy.
@@ -358,7 +420,7 @@ function Hub({lang,nav}) {
 const TITLES={
  'tools/free-railway-tools':['Free Railway Tools','मुफ़्त रेलवे टूल्स'],'tools/railway-eligibility-checker':['Railway Eligibility Checker','रेलवे पात्रता जाँच'],
  'tools/railway-salary-calculator':['Railway Salary Calculator','रेलवे वेतन कैलकुलेटर'],'tools/railway-marks-normalisation-calculator':['Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर'],
- 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],
+ 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],
  'contribute':['Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें'],'open-question-bank':['Open Question Bank','खुला प्रश्न बैंक']};
 export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpenAuth}) {
   const lang=String(routeKey).startsWith('hi/')?'hi':'en';
@@ -378,6 +440,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/railway-marks-normalisation-calculator' && <Marks lang={lang} nav={nav} />}
     {key==='tools/rrb-zone-finder' && <Zone lang={lang} nav={nav} />}
     {key==='tools/railway-typing-test' && <Typing lang={lang} nav={nav} />}
+    {key==='tools/ssc-cgl-dest-typing-test' && <DestTyping lang={lang} nav={nav} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;

@@ -6,21 +6,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "অনু নাদের নীতি ব্যবহারকারী একটি ফ্রি কোয়ে ন্সি মিটারে , পরিমাপক যন্ত্রে র স্বাভাবিক ফ্রি কোয়ে ন্সি যখন ইনপু ট সিগন্যাল ফ্রি কোয়ে ন্সির সাথে মিলে যায় তখন কী ঘটে ?",
-      "hi": "অনু নাদের নীতি ব্যবহারকারী একটি ফ্রি কোয়ে ন্সি মিটারে , পরিমাপক যন্ত্রে র স্বাভাবিক ফ্রি কোয়ে ন্সি যখন ইনপু ট সিগন্যাল ফ্রি কোয়ে ন্সির সাথে মিলে যায় তখন কী ঘটে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a frequency meter using the principle of resonance, what happens when the natural frequency of the measuring instrument matches the input signal frequency?",
+      "hi": "अनुनाद के सिद्धांत का उपयोग करने वाले आवृत्ति मीटर (frequency meter) में, जब मापक यंत्र की स्वाभाविक आवृत्ति इनपुट सिग्नल आवृत्ति से मेल खाती है तो क्या होता है?"
     },
     "options": {
       "en": [
-        "তড়ি ৎ প্র বাহের অভিমু খ বিপরীত হয়ে যায়",
-        "যন্ ত্র টি তে তড়ি ৎ প্র বাহ শূ ন্য হয়ে যায়",
-        "স্পন্দ নের সর্বোচ্চ বিস্ তার পরিলক্ষিত হয়",
-        "যন্ ত্র টি র সামগ্রি ক ভোল্টে জ শূ ন্য হয়ে যায়"
+        "The direction of current flow reverses",
+        "The current in the instrument becomes zero",
+        "Maximum amplitude of vibration is observed",
+        "The total voltage of the instrument becomes zero"
       ],
       "hi": [
-        "তড়ি ৎ প্র বাহের অভিমু খ বিপরীত হয়ে যায়",
-        "যন্ ত্র টি তে তড়ি ৎ প্র বাহ শূ ন্য হয়ে যায়",
-        "স্পন্দ নের সর্বোচ্চ বিস্ তার পরিলক্ষিত হয়",
-        "যন্ ত্র টি র সামগ্রি ক ভোল্টে জ শূ ন্য হয়ে যায়"
+        "विद्युत धारा की दिशा उलट जाती है",
+        "यंत्र में विद्युत धारा शून्य हो जाती है",
+        "कंपन का अधिकतम आयाम देखा जाता है",
+        "यंत्र का कुल वोल्टेज शून्य हो जाता है"
       ]
     },
     "correctIndex": 2,
@@ -28,8 +28,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (স্পন্দ নের সর্বোচ্চ বিস্ তার পরিলক্ষিত হয়). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (স্পন্দ নের সর্বোচ্চ বিস্ তার পরিলক্ষিত হয়)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Maximum amplitude of vibration is observed). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (कंपन का अधिकतम आयाम देखा जाता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -39,21 +39,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ডিজিটাল কন্ট্রোল সিস্টে মে স্মার্ট ডিভাইস কেন ব্যবহার করা হয় ?",
-      "hi": "ডিজিটাল কন্ট্রোল সিস্টে মে স্মার্ট ডিভাইস কেন ব্যবহার করা হয় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Why are smart devices used in a digital control system?",
+      "hi": "डिजिटल कंट्रोल सिस्टम में स्मार्ट डिवाइस क्यों उपयोग किए जाते हैं?"
     },
     "options": {
       "en": [
-        "সামগ্রি ক খরচ বৃ দ্ধি করতে",
-        "অটোমেশনের মাত্রা কমাতে",
-        "কন্ট্রোলারের প্র য়োজনীয় তা দূ র করতে",
-        "দক্ষতা বৃ দ্ধি করতে ও কার্য ক্র মকে সর্বোত্তম করতে"
+        "To increase the overall cost",
+        "To reduce the level of automation",
+        "To eliminate the need for a controller",
+        "To increase efficiency and optimise the process"
       ],
       "hi": [
-        "সামগ্রি ক খরচ বৃ দ্ধি করতে",
-        "অটোমেশনের মাত্রা কমাতে",
-        "কন্ট্রোলারের প্র য়োজনীয় তা দূ র করতে",
-        "দক্ষতা বৃ দ্ধি করতে ও কার্য ক্র মকে সর্বোত্তম করতে"
+        "कुल लागत बढ़ाने के लिए",
+        "ऑटोमेशन का स्तर कम करने के लिए",
+        "कंट्रोलर की आवश्यकता समाप्त करने के लिए",
+        "दक्षता बढ़ाने और प्रक्रिया को सर्वोत्तम बनाने के लिए"
       ]
     },
     "correctIndex": 3,
@@ -61,8 +61,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (দক্ষতা বৃ দ্ধি করতে ও কার্য ক্র মকে সর্বোত্তম করতে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (দক্ষতা বৃ দ্ধি করতে ও কার্য ক্র মকে সর্বোত্তম করতে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (To increase efficiency and optimise the process). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (दक्षता बढ़ाने और प्रक्रिया को सर्वोत्तम बनाने के लिए)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -72,21 +72,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "শিল্পাঞ্চলে অবস্থি ত একটি কারখানা , নিকটবর্তী কোনো জলাধারে অপরিশোধিত বর্জ্য পদার্থ নিষ্পত্তি করলে স্থানীয় জলজ বাস্ তু তন্ত্রে র ওপর সবচেয়ে সম্ ভাব্য প্র ভাব কী হতে পারে ?",
-      "hi": "শিল্পাঞ্চলে অবস্থি ত একটি কারখানা , নিকটবর্তী কোনো জলাধারে অপরিশোধিত বর্জ্য পদার্থ নিষ্পত্তি করলে স্থানীয় জলজ বাস্ তু তন্ত্রে র ওপর সবচেয়ে সম্ ভাব্য প্র ভাব কী হতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If a factory located in an industrial area discharges untreated waste into a nearby water body, what is the most likely effect on the local aquatic ecosystem?",
+      "hi": "यदि औद्योगिक क्षेत्र में स्थित कोई कारखाना निकटवर्ती जलाशय में बिना उपचारित अपशिष्ट छोड़ता है, तो स्थानीय जलीय पारिस्थितिकी तंत्र पर सबसे संभावित प्रभाव क्या होगा?"
     },
     "options": {
       "en": [
-        "এটি কারখানার পার্শ্ব বর্তী অঞ্চলে বাতাসের আর্দ্র তা বাড়ি য়ে দিতে পারে",
-        "এটি জলে দ্র বীভূ ত অক্সিজেনের মাত্রা কমিয়ে দিতে পারে , যার ফলে মাছ এবং অন্যান্য জলজ প্রাণীরা ক্ষতিগ্র ত স্ হয়",
-        "এটি শৈবালের অত্যধিক বৃ দ্ধি ঘটাতে পারে , যার ফলে জলদূ ষণ ঘটে",
-        "এটি জলের উপরিভাগে পৌঁ ছানো সূ র্যালোকের পরিমাণ বাড়ি য়ে দিতে পারে"
+        "It may increase the humidity of air in the area around the factory",
+        "It may reduce the dissolved oxygen level in water, harming fish and other aquatic animals",
+        "It may cause excessive growth of algae, leading to water pollution",
+        "It may increase the amount of sunlight reaching the water surface"
       ],
       "hi": [
-        "এটি কারখানার পার্শ্ব বর্তী অঞ্চলে বাতাসের আর্দ্র তা বাড়ি য়ে দিতে পারে",
-        "এটি জলে দ্র বীভূ ত অক্সিজেনের মাত্রা কমিয়ে দিতে পারে , যার ফলে মাছ এবং অন্যান্য জলজ প্রাণীরা ক্ষতিগ্র ত স্ হয়",
-        "এটি শৈবালের অত্যধিক বৃ দ্ধি ঘটাতে পারে , যার ফলে জলদূ ষণ ঘটে",
-        "এটি জলের উপরিভাগে পৌঁ ছানো সূ র্যালোকের পরিমাণ বাড়ি য়ে দিতে পারে"
+        "यह कारखाने के आस-पास के क्षेत्र में हवा की आर्द्रता बढ़ा सकता है",
+        "यह पानी में घुली हुई ऑक्सीजन का स्तर कम कर सकता है, जिससे मछलियों और अन्य जलीय जीवों को नुकसान होगा",
+        "यह शैवाल की अत्यधिक वृद्धि कर सकता है, जिससे जल प्रदूषण होगा",
+        "यह पानी की सतह तक पहुँचने वाले सूर्य के प्रकाश की मात्रा बढ़ा सकता है"
       ]
     },
     "correctIndex": 1,
@@ -94,8 +94,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (এটি জলে দ্র বীভূ ত অক্সিজেনের মাত্রা কমিয়ে দিতে পারে , যার ফলে মাছ এবং অন্যান্য জলজ প্রাণীরা ক্ষতিগ্র ত স্ হয়). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (এটি জলে দ্র বীভূ ত অক্সিজেনের মাত্রা কমিয়ে দিতে পারে , যার ফলে মাছ এবং অন্যান্য জলজ প্রাণীরা ক্ষতিগ্র ত স্ হয়)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (It may reduce the dissolved oxygen level in water, harming fish and other aquatic animals). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (यह पानी में घुली हुई ऑक्सीजन का स्तर कम कर सकता है, जिससे मछलियों और अन्य जलीय जीवों को नुकसान होगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -105,21 +105,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি প্র ক্রি য়ার জন্য এমন একটি যন্ ত্র প্র য়োজন যা উচ্চ কম্পাঙ্কের নয়ে জ দ্বারা প্র ভাবিত না হয়ে ক্ষু দ্র বিস্ তারের সংকেত সঠি কভাবে পরিমাপ করতে পারে। যন্ ত্র টি র কোন বিস্ তার প্র তিক্রি য়া বৈশিষ্ট্য (amplitude response property) থাকা উচিত ? · 28 Jul 2026 · 2:30 PM - 5:00 PM ·",
-      "hi": "একটি প্র ক্রি য়ার জন্য এমন একটি যন্ ত্র প্র য়োজন যা উচ্চ কম্পাঙ্কের নয়ে জ দ্বারা প্র ভাবিত না হয়ে ক্ষু দ্র বিস্ তারের সংকেত সঠি কভাবে পরিমাপ করতে পারে। যন্ ত্র টি র কোন বিস্ তার প্র তিক্রি য়া বৈশিষ্ট্য (amplitude response property) থাকা উচিত ? · 28 Jul 2026 · 2:30 PM - 5:00 PM ·\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A process requires an instrument that can accurately measure a small-amplitude signal without being affected by high-frequency noise. What amplitude response property should the instrument have?",
+      "hi": "एक प्रक्रिया के लिए ऐसे यंत्र की आवश्यकता है जो उच्च-आवृत्ति शोर (noise) से प्रभावित हुए बिना छोटे आयाम के सिग्नल को सही ढंग से माप सके। यंत्र में कौन-सा आयाम अनुक्रिया गुण (amplitude response property) होना चाहिए?"
     },
     "options": {
       "en": [
-        "যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে বিবর্ধিত করবে",
-        "যন্ ত্র টি নিম্ ন - কম্পাঙ্কের উপাদানগুলিকে বিবর্ধিত করবে",
-        "যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে ক্ষীণ (attenuate) করবে",
-        "যন্ ত্র টি সকল কম্পাঙ্কে অভিন্ ন প্র তিক্রি য়া (flat response) বজায় রাখবে"
+        "The instrument will amplify the high-frequency components",
+        "The instrument will amplify the low-frequency components",
+        "The instrument will attenuate the high-frequency components",
+        "The instrument will maintain a flat response at all frequencies"
       ],
       "hi": [
-        "যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে বিবর্ধিত করবে",
-        "যন্ ত্র টি নিম্ ন - কম্পাঙ্কের উপাদানগুলিকে বিবর্ধিত করবে",
-        "যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে ক্ষীণ (attenuate) করবে",
-        "যন্ ত্র টি সকল কম্পাঙ্কে অভিন্ ন প্র তিক্রি য়া (flat response) বজায় রাখবে"
+        "यंत्र उच्च-आवृत्ति घटकों को प्रवर्धित (amplify) करेगा",
+        "यंत्र निम्न-आवृत्ति घटकों को प्रवर्धित (amplify) करेगा",
+        "यंत्र उच्च-आवृत्ति घटकों को क्षीण (attenuate) करेगा",
+        "यंत्र सभी आवृत्तियों पर समान अनुक्रिया (flat response) बनाए रखेगा"
       ]
     },
     "correctIndex": 2,
@@ -127,8 +127,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে ক্ষীণ (attenuate) করবে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (যন্ ত্র টি উচ্চ - কম্পাঙ্কের উপাদানগুলিকে ক্ষীণ (attenuate) করবে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (The instrument will attenuate the high-frequency components). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (यंत्र उच्च-आवृत्ति घटकों को क्षीण (attenuate) करेगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -138,21 +138,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি AC জেনারেটরের শতকরা ভোল্টে জ রেগুলেশন (percentage voltage regulation) গণনা করার সঠি ক গাণিতিক সূ ত্র কোনটি ?",
-      "hi": "একটি AC জেনারেটরের শতকরা ভোল্টে জ রেগুলেশন (percentage voltage regulation) গণনা করার সঠি ক গাণিতিক সূ ত্র কোনটি ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which is the correct mathematical formula for calculating the percentage voltage regulation of an AC generator?",
+      "hi": "AC जनरेटर के प्रतिशत वोल्टेज नियमन (percentage voltage regulation) की गणना का सही गणितीय सूत्र कौन-सा है?"
     },
     "options": {
       "en": [
-        "(( ফু ল - লোড ভোল্টে জ - নো - লোড ভোল্টে জ ) / নো - লোড ভোল্টে জ ) x 100",
-        "(( ফু ল - লোড ভোল্টে জ - নো - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100",
-        "(( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / নো - লোড ভোল্টে জ ) x 100",
-        "(( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100"
+        "((Full-load voltage - No-load voltage) / No-load voltage) x 100",
+        "((Full-load voltage - No-load voltage) / Full-load voltage) x 100",
+        "((No-load voltage - Full-load voltage) / No-load voltage) x 100",
+        "((No-load voltage - Full-load voltage) / Full-load voltage) x 100"
       ],
       "hi": [
-        "(( ফু ল - লোড ভোল্টে জ - নো - লোড ভোল্টে জ ) / নো - লোড ভোল্টে জ ) x 100",
-        "(( ফু ল - লোড ভোল্টে জ - নো - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100",
-        "(( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / নো - লোড ভোল্টে জ ) x 100",
-        "(( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100"
+        "((पूर्ण-भार वोल्टेज - निर्भार वोल्टेज) / निर्भार वोल्टेज) x 100",
+        "((पूर्ण-भार वोल्टेज - निर्भार वोल्टेज) / पूर्ण-भार वोल्टेज) x 100",
+        "((निर्भार वोल्टेज - पूर्ण-भार वोल्टेज) / निर्भार वोल्टेज) x 100",
+        "((निर्भार वोल्टेज - पूर्ण-भार वोल्टेज) / पूर्ण-भार वोल्टेज) x 100"
       ]
     },
     "correctIndex": 3,
@@ -160,8 +160,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D ((( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D ((( নো - লোড ভোল্টে জ - ফু ল - লোড ভোল্টে জ ) / ফু ল - লোড ভোল্টে জ ) x 100)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (((No-load voltage - Full-load voltage) / Full-load voltage) x 100). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (((निर्भार वोल्टेज - पूर्ण-भार वोल्टेज) / पूर्ण-भार वोल्टेज) x 100)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -171,21 +171,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "লেভেল পরিমাপের ক্ষেত্রে ' প্রে শার হেড ' (pressure head) যন্ ত্র গুলোর মূ ল নীতি কী ?",
-      "hi": "লেভেল পরিমাপের ক্ষেত্রে ' প্রে শার হেড ' (pressure head) যন্ ত্র গুলোর মূ ল নীতি কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the basic principle of 'pressure head' instruments for level measurement?",
+      "hi": "स्तर मापन (level measurement) के लिए 'प्रेशर हेड' (pressure head) यंत्रों का मूल सिद्धांत क्या है?"
     },
     "options": {
       "en": [
-        "এগুলো তরলের রঙ পরিমাপ করে",
-        "এগুলো ট্যাঙ্কের আয় তন পরিমাপ করে",
-        "এগুলো তরল - ত স্ ম্ভে র উচ্চতার কারণে সৃ ষ্ট চাপ পরিমাপ করে",
-        "এগুলো তরলের তাপমাত্রা পরিমাপ করে"
+        "They measure the colour of the liquid",
+        "They measure the volume of the tank",
+        "They measure the pressure created due to the height of the liquid column",
+        "They measure the temperature of the liquid"
       ],
       "hi": [
-        "এগুলো তরলের রঙ পরিমাপ করে",
-        "এগুলো ট্যাঙ্কের আয় তন পরিমাপ করে",
-        "এগুলো তরল - ত স্ ম্ভে র উচ্চতার কারণে সৃ ষ্ট চাপ পরিমাপ করে",
-        "এগুলো তরলের তাপমাত্রা পরিমাপ করে"
+        "ये द्रव का रंग मापते हैं",
+        "ये टैंक का आयतन मापते हैं",
+        "ये द्रव-स्तंभ की ऊँचाई के कारण उत्पन्न दबाव को मापते हैं",
+        "ये द्रव का तापमान मापते हैं"
       ]
     },
     "correctIndex": 2,
@@ -193,8 +193,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (এগুলো তরল - ত স্ ম্ভে র উচ্চতার কারণে সৃ ষ্ট চাপ পরিমাপ করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (এগুলো তরল - ত স্ ম্ভে র উচ্চতার কারণে সৃ ষ্ট চাপ পরিমাপ করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (They measure the pressure created due to the height of the liquid column). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (ये द्रव-स्तंभ की ऊँचाई के कारण उत्पन्न दबाव को मापते हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -204,21 +204,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি 2- ইনপু ট লজিক গেট কেবল তখনই লজিক HIGH আউটপু ট প্র দান করে যখন উভয় ইনপু ট সমান লজিক লেভেলে থাকে। কোন গেটটি এই কাজটি করে ?",
-      "hi": "একটি 2- ইনপু ট লজিক গেট কেবল তখনই লজিক HIGH আউটপু ট প্র দান করে যখন উভয় ইনপু ট সমান লজিক লেভেলে থাকে। কোন গেটটি এই কাজটি করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A 2-input logic gate gives a logic HIGH output only when both inputs are at the same logic level. Which gate does this?",
+      "hi": "एक 2-इनपुट लॉजिक गेट केवल तभी लॉजिक HIGH आउटपुट देता है जब दोनों इनपुट समान लॉजिक स्तर पर हों। कौन-सा गेट यह कार्य करता है?"
     },
     "options": {
       "en": [
-        "NOR গেট",
-        "XNOR গেট",
-        "NAND গেট",
-        "XOR গেট"
+        "NOR gate",
+        "XNOR gate",
+        "NAND gate",
+        "XOR gate"
       ],
       "hi": [
-        "NOR গেট",
-        "XNOR গেট",
-        "NAND গেট",
-        "XOR গেট"
+        "NOR गेट",
+        "XNOR गेट",
+        "NAND गेट",
+        "XOR गेट"
       ]
     },
     "correctIndex": 1,
@@ -226,8 +226,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (XNOR গেট). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (XNOR গেট)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (XNOR gate). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (XNOR गेट)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -237,21 +237,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "নতু ন যন্ ত্র পাতি চালু করার আগে সাপ্লাইয়ে র তিনটি ফেজের মধ্যে একটি ফেজ সিকোয়ে ন্স ইন্ডি কেটর সংযু ক্ত করা কীভাবে সহায় তা করে ?",
-      "hi": "নতু ন যন্ ত্র পাতি চালু করার আগে সাপ্লাইয়ে র তিনটি ফেজের মধ্যে একটি ফেজ সিকোয়ে ন্স ইন্ডি কেটর সংযু ক্ত করা কীভাবে সহায় তা করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "How does connecting a phase sequence indicator across the three phases of the supply before starting new equipment help?",
+      "hi": "नए उपकरण चालू करने से पहले सप्लाई के तीनों फेजों के बीच फेज सीक्वेंस इंडिकेटर जोड़ना कैसे सहायक होता है?"
     },
     "options": {
       "en": [
-        "এটি নিশ্চিত করে যে যন্ টি কাঙ্ক্ষিত অভিমু খে কাজ করবে ত্র",
-        "এটি সাপ্লাই লাইনে আর্থ ফল্ ট শনাক্ত করে",
-        "এটি ফেজগুলোর মধ্যে লোডের ভারসাম্য বজায় রাখে",
-        "এটি সাপ্লাই ভোল্টে জকে যন্ ত্র পাতির রেটিংয়ে র সাথে সামঞ্জস্যপূ র্ণ করে তোলে"
+        "It ensures that the equipment will operate in the desired direction",
+        "It detects earth fault in the supply line",
+        "It maintains load balance among the phases",
+        "It makes the supply voltage compatible with the equipment rating"
       ],
       "hi": [
-        "এটি নিশ্চিত করে যে যন্ টি কাঙ্ক্ষিত অভিমু খে কাজ করবে ত্র",
-        "এটি সাপ্লাই লাইনে আর্থ ফল্ ট শনাক্ত করে",
-        "এটি ফেজগুলোর মধ্যে লোডের ভারসাম্য বজায় রাখে",
-        "এটি সাপ্লাই ভোল্টে জকে যন্ ত্র পাতির রেটিংয়ে র সাথে সামঞ্জস্যপূ র্ণ করে তোলে"
+        "यह सुनिश्चित करता है कि उपकरण वांछित दिशा में कार्य करेगा",
+        "यह सप्लाई लाइन में अर्थ फॉल्ट का पता लगाता है",
+        "यह फेजों के बीच लोड का संतुलन बनाए रखता है",
+        "यह सप्लाई वोल्टेज को उपकरण की रेटिंग के अनुकूल बनाता है"
       ]
     },
     "correctIndex": 0,
@@ -259,8 +259,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (এটি নিশ্চিত করে যে যন্ টি কাঙ্ক্ষিত অভিমু খে কাজ করবে ত্র). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (এটি নিশ্চিত করে যে যন্ টি কাঙ্ক্ষিত অভিমু খে কাজ করবে ত্র)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (It ensures that the equipment will operate in the desired direction). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (यह सुनिश्चित करता है कि उपकरण वांछित दिशा में कार्य करेगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -270,21 +270,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি DCS আর্কিটেকচারে , অপারেটরকে একটি কেন্ দ্রীয় অবস্থান থেকে সেটপয়ে ন্ট (setpoints) অ্যাডজাস্ ট এবং অ্যালার্ম পর্য বেক্ষণ করতে হয় । কোন সাব - সিস্টে মটি এই সু বিধাগুলো প্র দান করে ?",
-      "hi": "একটি DCS আর্কিটেকচারে , অপারেটরকে একটি কেন্ দ্রীয় অবস্থান থেকে সেটপয়ে ন্ট (setpoints) অ্যাডজাস্ ট এবং অ্যালার্ম পর্য বেক্ষণ করতে হয় । কোন সাব - সিস্টে মটি এই সু বিধাগুলো প্র দান করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a DCS architecture, the operator has to adjust setpoints and monitor alarms from a central location. Which sub-system provides these facilities?",
+      "hi": "DCS आर्किटेक्चर में, ऑपरेटर को केंद्रीय स्थान से सेटपॉइंट (setpoints) समायोजित करने और अलार्म की निगरानी करनी होती है। कौन-सा उप-तंत्र (sub-system) ये सुविधाएँ प्रदान करता है?"
     },
     "options": {
       "en": [
-        "রিমোট টার্মিনাল ইউনিট",
-        "হিউম্যান - মেশিন ইন্টারফেস",
-        "কন্ট্রোলার",
-        "হিস্টোরিয়ান"
+        "Remote Terminal Unit",
+        "Human-Machine Interface",
+        "Controller",
+        "Historian"
       ],
       "hi": [
-        "রিমোট টার্মিনাল ইউনিট",
-        "হিউম্যান - মেশিন ইন্টারফেস",
-        "কন্ট্রোলার",
-        "হিস্টোরিয়ান"
+        "रिमोट टर्मिनल यूनिट",
+        "ह्यूमन-मशीन इंटरफेस",
+        "कंट्रोलर",
+        "हिस्टोरियन"
       ]
     },
     "correctIndex": 1,
@@ -292,8 +292,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (হিউম্যান - মেশিন ইন্টারফেস). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (হিউম্যান - মেশিন ইন্টারফেস)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Human-Machine Interface). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (ह्यूमन-मशीन इंटरफेस)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -303,21 +303,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি বিশুদ্ ধ সাইনু সয় ডাল AC কারেন্টে র (pure sinusoidal AC current) একটি পূ র্ণ চক্রে র (one complete cycle) গড় মান কত ?",
-      "hi": "একটি বিশুদ্ ধ সাইনু সয় ডাল AC কারেন্টে র (pure sinusoidal AC current) একটি পূ র্ণ চক্রে র (one complete cycle) গড় মান কত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the average value of a pure sinusoidal AC current over one complete cycle?",
+      "hi": "एक शुद्ध ज्यावक्रीय AC धारा (pure sinusoidal AC current) का एक पूर्ण चक्र (one complete cycle) में औसत मान कितना होता है?"
     },
     "options": {
       "en": [
-        "শীর্ষ মান (Peak value)",
-        "RMS মান (RMS value)",
-        "বিস্ তার এবং কম্পাঙ্কের গুণফল (Product of amplitude and frequency)",
-        "শূ ন্য (Zero)"
+        "Peak value",
+        "RMS value",
+        "Product of amplitude and frequency",
+        "Zero"
       ],
       "hi": [
-        "শীর্ষ মান (Peak value)",
-        "RMS মান (RMS value)",
-        "বিস্ তার এবং কম্পাঙ্কের গুণফল (Product of amplitude and frequency)",
-        "শূ ন্য (Zero)"
+        "शिखर मान (Peak value)",
+        "RMS मान (RMS value)",
+        "आयाम और आवृत्ति का गुणनफल (Product of amplitude and frequency)",
+        "शून्य (Zero)"
       ]
     },
     "correctIndex": 3,
@@ -325,8 +325,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (শূ ন্য (Zero)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (শূ ন্য (Zero))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Zero). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (शून्य (Zero))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -336,21 +336,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি র‍্যাম্প অ্যানালগ - টু - ডিজিটাল কনভার্টারে (ADC), কোন সার্কিটটি সরাসরি সেই মু হূ র্ত টি নির্ধারণ করে যখন রূপান্ ত র প্র ক্রি য়াটি থেমে যায় ?",
-      "hi": "একটি র‍্যাম্প অ্যানালগ - টু - ডিজিটাল কনভার্টারে (ADC), কোন সার্কিটটি সরাসরি সেই মু হূ র্ত টি নির্ধারণ করে যখন রূপান্ ত র প্র ক্রি য়াটি থেমে যায় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a ramp analog-to-digital converter (ADC), which circuit directly determines the moment when the conversion process stops?",
+      "hi": "रैंप एनालॉग-टू-डिजिटल कन्वर्टर (ADC) में, कौन-सा सर्किट सीधे वह क्षण निर्धारित करता है जब रूपांतरण प्रक्रिया रुकती है?"
     },
     "options": {
       "en": [
-        "ভোল্টে জ রেগুলেটর (Voltage regulator)",
-        "কম্পারেটর (Comparator)",
-        "ক্ ল ক জেনারেটর (Clock generator)",
-        "কাউন্টার (Counter)"
+        "Voltage regulator",
+        "Comparator",
+        "Clock generator",
+        "Counter"
       ],
       "hi": [
-        "ভোল্টে জ রেগুলেটর (Voltage regulator)",
-        "কম্পারেটর (Comparator)",
-        "ক্ ল ক জেনারেটর (Clock generator)",
-        "কাউন্টার (Counter)"
+        "वोल्टेज रेगुलेटर (Voltage regulator)",
+        "कंपेरेटर (Comparator)",
+        "क्लॉक जनरेटर (Clock generator)",
+        "काउंटर (Counter)"
       ]
     },
     "correctIndex": 1,
@@ -358,8 +358,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (কম্পারেটর (Comparator)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (কম্পারেটর (Comparator))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Comparator). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (कंपेरेटर (Comparator))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -369,21 +369,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ইলেক্ট্রোপ্লে টিং বা তড়ি ৎলেপন প্র ক্রি য়ায় বিদ্যুৎ সরবরাহের জন্য একটি DC জেনারেটর ব্যবহার করা হয় । এই কাজের জন্য নিচের কোন বৈশিষ্ট্যটি প্র য়োজন ?",
-      "hi": "ইলেক্ট্রোপ্লে টিং বা তড়ি ৎলেপন প্র ক্রি য়ায় বিদ্যুৎ সরবরাহের জন্য একটি DC জেনারেটর ব্যবহার করা হয় । এই কাজের জন্য নিচের কোন বৈশিষ্ট্যটি প্র য়োজন ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A DC generator is used to supply power for the electroplating process. Which of the following characteristics is required for this work?",
+      "hi": "इलेक्ट्रोप्लेटिंग प्रक्रिया के लिए विद्युत आपूर्ति हेतु DC जनरेटर का उपयोग किया जाता है। इस कार्य के लिए निम्नलिखित में से कौन-सी विशेषता आवश्यक है?"
     },
     "options": {
       "en": [
-        "স্থি র কারেন্ট আউটপু ট (Constant current output)",
-        "বিরতিমূ লক সরবরাহ (Intermittent supply)",
-        "কম দক্ষতা (Low efficiency)",
-        "উচ্চ পরিমাণে ভোল্টে জ ওঠানামা (High voltage fluctuation)"
+        "Constant current output",
+        "Intermittent supply",
+        "Low efficiency",
+        "High voltage fluctuation"
       ],
       "hi": [
-        "স্থি র কারেন্ট আউটপু ট (Constant current output)",
-        "বিরতিমূ লক সরবরাহ (Intermittent supply)",
-        "কম দক্ষতা (Low efficiency)",
-        "উচ্চ পরিমাণে ভোল্টে জ ওঠানামা (High voltage fluctuation)"
+        "स्थिर धारा आउटपुट (Constant current output)",
+        "रुक-रुक कर आपूर्ति (Intermittent supply)",
+        "कम दक्षता (Low efficiency)",
+        "उच्च वोल्टेज उतार-चढ़ाव (High voltage fluctuation)"
       ]
     },
     "correctIndex": 0,
@@ -391,8 +391,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (স্থি র কারেন্ট আউটপু ট (Constant current output)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (স্থি র কারেন্ট আউটপু ট (Constant current output))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Constant current output). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (स्थिर धारा आउटपुट (Constant current output))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -402,21 +402,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ডেটা বাস (data bus) এর প্র স্থে র (width) ওপর ভিত্তি করে Intel 8085 মাইক্রোপ্র সেসরটি কোন শ্রে ণীর অন্ ত র্ভু ক্ত ?",
-      "hi": "ডেটা বাস (data bus) এর প্র স্থে র (width) ওপর ভিত্তি করে Intel 8085 মাইক্রোপ্র সেসরটি কোন শ্রে ণীর অন্ ত র্ভু ক্ত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Based on the width of the data bus, to which category does the Intel 8085 microprocessor belong?",
+      "hi": "डेटा बस (data bus) की चौड़ाई (width) के आधार पर Intel 8085 माइक्रोप्रोसेसर किस श्रेणी में आता है?"
     },
     "options": {
       "en": [
-        "16 বিট মাইক্রোপ্র সেসর",
-        "32 বিট মাইক্রোপ্র সেসর",
-        "8 বিট মাইক্রোপ্র সেসর",
-        "4 বিট মাইক্রোপ্র সেসর"
+        "16-bit microprocessor",
+        "32-bit microprocessor",
+        "8-bit microprocessor",
+        "4-bit microprocessor"
       ],
       "hi": [
-        "16 বিট মাইক্রোপ্র সেসর",
-        "32 বিট মাইক্রোপ্র সেসর",
-        "8 বিট মাইক্রোপ্র সেসর",
-        "4 বিট মাইক্রোপ্র সেসর"
+        "16 बिट माइक्रोप्रोसेसर",
+        "32 बिट माइक्रोप्रोसेसर",
+        "8 बिट माइक्रोप्रोसेसर",
+        "4 बिट माइक्रोप्रोसेसर"
       ]
     },
     "correctIndex": 2,
@@ -424,8 +424,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (8 বিট মাইক্রোপ্র সেসর). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (8 বিট মাইক্রোপ্র সেসর)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (8-bit microprocessor). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (8 बिट माइक्रोप्रोसेसर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -435,21 +435,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একাধিক সমরূপ ছি দ্র যু ক্ত (identical holes) একটি উপাদান তৈরি করার সময় , প্র তিটি চিহ্নি ত স্থানে ড্রি লটি যাতে সঠি কভাবে শুরু হয় তা নিশ্চিত করার জন্য ড্রি লিং করার ঠি ক আগে কোন হস্ ত চালিত সরঞ্জামটি (hand tool) ব্যবহার করা উচিত ?",
-      "hi": "একাধিক সমরূপ ছি দ্র যু ক্ত (identical holes) একটি উপাদান তৈরি করার সময় , প্র তিটি চিহ্নি ত স্থানে ড্রি লটি যাতে সঠি কভাবে শুরু হয় তা নিশ্চিত করার জন্য ড্রি লিং করার ঠি ক আগে কোন হস্ ত চালিত সরঞ্জামটি (hand tool) ব্যবহার করা উচিত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "While making a component with multiple identical holes, which hand tool should be used just before drilling to ensure that the drill starts correctly at each marked location?",
+      "hi": "एकाधिक समान छिद्रों (identical holes) वाला घटक बनाते समय, यह सुनिश्चित करने के लिए कि ड्रिल प्रत्येक चिह्नित स्थान पर सही ढंग से शुरू हो, ड्रिलिंग से ठीक पहले कौन-सा हस्तचालित औज़ार (hand tool) उपयोग करना चाहिए?"
     },
     "options": {
       "en": [
-        "পূর্বে চিহ্নিত ছিদ্রের কেন্দ্রগুলোকে আরও গভীর করতে একটি ডট পাঞ্চ (dot punch) ব্যবহার করা",
-        "ছিদ্রের কেন্দ্রগুলোতে সূক্ষ্ম লেআউট মার্ক (fine layout marks) তৈরি করতে একটি প্রিক পাঞ্চ (prick punch) ব্যবহার করা",
-        "ড্রিলিং করার আগে কেন্দ্রের দাগগুলোকে আরও মজবুত করতে একটি স্ক্রাইবার (scriber) ব্যবহার করা",
-        "প্রতিটি অবস্থানে স্টার্টার ইনডেন্টেশন (starter indentations) তৈরি করতে একটি সেন্টার পাঞ্চ (center punch) ব্যবহার করা"
+        "Use a dot punch to deepen the previously marked hole centres",
+        "Use a prick punch to make fine layout marks at the hole centres",
+        "Use a scriber to strengthen the centre marks before drilling",
+        "Use a center punch to make starter indentations at each location"
       ],
       "hi": [
-        "পূর্বে চিহ্নিত ছিদ্রের কেন্দ্রগুলোকে আরও গভীর করতে একটি ডট পাঞ্চ (dot punch) ব্যবহার করা",
-        "ছিদ্রের কেন্দ্রগুলোতে সূক্ষ্ম লেআউট মার্ক (fine layout marks) তৈরি করতে একটি প্রিক পাঞ্চ (prick punch) ব্যবহার করা",
-        "ড্রিলিং করার আগে কেন্দ্রের দাগগুলোকে আরও মজবুত করতে একটি স্ক্রাইবার (scriber) ব্যবহার করা",
-        "প্রতিটি অবস্থানে স্টার্টার ইনডেন্টেশন (starter indentations) তৈরি করতে একটি সেন্টার পাঞ্চ (center punch) ব্যবহার করা"
+        "पहले से चिह्नित छिद्र केंद्रों को और गहरा करने के लिए डॉट पंच (dot punch) का उपयोग करना",
+        "छिद्र केंद्रों पर सूक्ष्म लेआउट चिह्न (fine layout marks) बनाने के लिए प्रिक पंच (prick punch) का उपयोग करना",
+        "ड्रिलिंग से पहले केंद्र चिह्नों को और मजबूत करने के लिए स्क्राइबर (scriber) का उपयोग करना",
+        "प्रत्येक स्थान पर स्टार्टर इंडेंटेशन (starter indentations) बनाने के लिए सेंटर पंच (center punch) का उपयोग करना"
       ]
     },
     "correctIndex": 3,
@@ -457,8 +457,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (প্রতিটি অবস্থানে স্টার্টার ইনডেন্টেশন (starter indentations) তৈরি করতে একটি সেন্টার পাঞ্চ (center punch) ব্যবহার করা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (প্রতিটি অবস্থানে স্টার্টার ইনডেন্টেশন (starter indentations) তৈরি করতে একটি সেন্টার পাঞ্চ (center punch) ব্যবহার করা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Use a center punch to make starter indentations at each location). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (प्रत्येक स्थान पर स्टार्टर इंडेंटेशन (starter indentations) बनाने के लिए सेंटर पंच (center punch) का उपयोग करना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -468,21 +468,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন নীতির সাহায্যে একটি থার্মোকাপল অ্যামিটার সঠি কভাবে পরিবর্তী প্র বাহ (AC) পরিমাপ করতে পারে ?",
-      "hi": "কোন নীতির সাহায্যে একটি থার্মোকাপল অ্যামিটার সঠি কভাবে পরিবর্তী প্র বাহ (AC) পরিমাপ করতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "By which principle can a thermocouple ammeter accurately measure alternating current (AC)?",
+      "hi": "किस सिद्धांत से थर्मोकपल एमीटर प्रत्यावर्ती धारा (AC) को सही ढंग से माप सकता है?"
     },
     "options": {
       "en": [
-        "এটি AC কে তাপে রূপান্ ত রিত করে এবং সমানু পাতিক ভোল্টে জ উৎপন্ করে",
-        "এটি প্র বাহ শনাক্ত করণের জন্য আবেশের ওপর নির্ভ র করে",
-        "এটি একটি চৌম্ব ক ক্ষেত্র তৈরি করে যা কয়ে লের মাধ্যমে পরিমাপ করা হয়",
-        "এটি প্র বাহ শনাক্ত করতে রাসায় নিক বিক্রি য়া ব্যবহার করে"
+        "It converts AC into heat and produces a proportional voltage",
+        "It depends on induction for current detection",
+        "It creates a magnetic field which is measured through a coil",
+        "It uses a chemical reaction to detect current"
       ],
       "hi": [
-        "এটি AC কে তাপে রূপান্ ত রিত করে এবং সমানু পাতিক ভোল্টে জ উৎপন্ করে",
-        "এটি প্র বাহ শনাক্ত করণের জন্য আবেশের ওপর নির্ভ র করে",
-        "এটি একটি চৌম্ব ক ক্ষেত্র তৈরি করে যা কয়ে লের মাধ্যমে পরিমাপ করা হয়",
-        "এটি প্র বাহ শনাক্ত করতে রাসায় নিক বিক্রি য়া ব্যবহার করে"
+        "यह AC को ऊष्मा में बदलता है और समानुपाती वोल्टेज उत्पन्न करता है",
+        "यह धारा का पता लगाने के लिए प्रेरण (induction) पर निर्भर करता है",
+        "यह चुंबकीय क्षेत्र बनाता है जिसे कॉइल द्वारा मापा जाता है",
+        "यह धारा का पता लगाने के लिए रासायनिक अभिक्रिया का उपयोग करता है"
       ]
     },
     "correctIndex": 0,
@@ -490,8 +490,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (এটি AC কে তাপে রূপান্ ত রিত করে এবং সমানু পাতিক ভোল্টে জ উৎপন্ করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (এটি AC কে তাপে রূপান্ ত রিত করে এবং সমানু পাতিক ভোল্টে জ উৎপন্ করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (It converts AC into heat and produces a proportional voltage). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (यह AC को ऊष्मा में बदलता है और समानुपाती वोल्टेज उत्पन्न करता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -501,21 +501,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "সিগন্যাল বিবর্ধ নের (signal amplification) জন্য একটি NPN BJT- কে তার ' সক্রি য় অঞ্চল ' (active region)- এ কাজ করাতে হলে নিচের কোন বায়াস শর্ত টি পূ রণ করতে হবে ?",
-      "hi": "সিগন্যাল বিবর্ধ নের (signal amplification) জন্য একটি NPN BJT- কে তার ' সক্রি য় অঞ্চল ' (active region)- এ কাজ করাতে হলে নিচের কোন বায়াস শর্ত টি পূ রণ করতে হবে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "To operate an NPN BJT in its 'active region' for signal amplification, which of the following bias conditions must be fulfilled?",
+      "hi": "सिग्नल प्रवर्धन (signal amplification) के लिए NPN BJT को उसके 'सक्रिय क्षेत्र' (active region) में चलाने हेतु निम्नलिखित में से कौन-सी बायस शर्त पूरी होनी चाहिए?"
     },
     "options": {
       "en": [
-        "বেস - এমিটার এবং কালেক্ট র - বেস উভয় ই বিপরীত - বায়াসে থাকবে",
-        "বেস - এমিটার এবং কালেক্ট র - বেস উভয় ই সম্মু খ - বায়াসে থাকবে",
-        "বেস - এমিটার সম্মু খ - বায়াসে এবং কালেক্ট র - বেস বিপরীত - বায়াসে থাকবে",
-        "বেস - এমিটার বিপরীত - বায়াসে এবং কালেক্ট র - বেস সম্মু খ - বায়াসে থাকবে"
+        "Both base-emitter and collector-base will be in reverse bias",
+        "Both base-emitter and collector-base will be in forward bias",
+        "Base-emitter will be in forward bias and collector-base in reverse bias",
+        "Base-emitter will be in reverse bias and collector-base in forward bias"
       ],
       "hi": [
-        "বেস - এমিটার এবং কালেক্ট র - বেস উভয় ই বিপরীত - বায়াসে থাকবে",
-        "বেস - এমিটার এবং কালেক্ট র - বেস উভয় ই সম্মু খ - বায়াসে থাকবে",
-        "বেস - এমিটার সম্মু খ - বায়াসে এবং কালেক্ট র - বেস বিপরীত - বায়াসে থাকবে",
-        "বেস - এমিটার বিপরীত - বায়াসে এবং কালেক্ট র - বেস সম্মু খ - বায়াসে থাকবে"
+        "बेस-एमिटर और कलेक्टर-बेस दोनों रिवर्स-बायस में होंगे",
+        "बेस-एमिटर और कलेक्टर-बेस दोनों फॉरवर्ड-बायस में होंगे",
+        "बेस-एमिटर फॉरवर्ड-बायस में और कलेक्टर-बेस रिवर्स-बायस में होगा",
+        "बेस-एमिटर रिवर्स-बायस में और कलेक्टर-बेस फॉरवर्ड-बायस में होगा"
       ]
     },
     "correctIndex": 2,
@@ -523,8 +523,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (বেস - এমিটার সম্মু খ - বায়াসে এবং কালেক্ট র - বেস বিপরীত - বায়াসে থাকবে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (বেস - এমিটার সম্মু খ - বায়াসে এবং কালেক্ট র - বেস বিপরীত - বায়াসে থাকবে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Base-emitter will be in forward bias and collector-base in reverse bias). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (बेस-एमिटर फॉरवर्ड-बायस में और कलेक्टर-बेस रिवर्स-बायस में होगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -534,21 +534,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন WAN সু ইচিং পদ্ ধ তিতে ডেটাকে ছোট ছোট প্যাকেটে ভাগ করা হয় এবং প্র তিটি প্যাকেট গন্ ত ব্যে পৌঁ ছানোর জন্য ভিন্ ভিন্ পথ বেছে নিতে পারে ?",
-      "hi": "কোন WAN সু ইচিং পদ্ ধ তিতে ডেটাকে ছোট ছোট প্যাকেটে ভাগ করা হয় এবং প্র তিটি প্যাকেট গন্ ত ব্যে পৌঁ ছানোর জন্য ভিন্ ভিন্ পথ বেছে নিতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In which WAN switching method is data divided into small packets and each packet can choose a different path to reach the destination?",
+      "hi": "किस WAN स्विचिंग विधि में डेटा को छोटे-छोटे पैकेटों में बाँटा जाता है और प्रत्येक पैकेट गंतव्य तक पहुँचने के लिए अलग-अलग मार्ग चुन सकता है?"
     },
     "options": {
       "en": [
-        "সার্কিট সু ইচিং",
-        "প্যাকেট সু ইচিং",
-        "লাইন সু ইচিং",
-        "ফ্রি কোয়ে ন্সি সু ইচিং"
+        "Circuit switching",
+        "Packet switching",
+        "Line switching",
+        "Frequency switching"
       ],
       "hi": [
-        "সার্কিট সু ইচিং",
-        "প্যাকেট সু ইচিং",
-        "লাইন সু ইচিং",
-        "ফ্রি কোয়ে ন্সি সু ইচিং"
+        "सर्किट स्विचिंग",
+        "पैकेट स्विचिंग",
+        "लाइन स्विचिंग",
+        "फ्रीक्वेंसी स्विचिंग"
       ]
     },
     "correctIndex": 1,
@@ -556,8 +556,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (প্যাকেট সু ইচিং). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (প্যাকেট সু ইচিং)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Packet switching). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (पैकेट स्विचिंग)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -567,21 +567,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "গবেষণাগারে একটি নমু নার কোন বৈশিষ্ট্যটি পরিমাপ করার জন্য কন্ডাক্টি ভিটি মিটার সবচেয়ে উপযু ক্ত ?",
-      "hi": "গবেষণাগারে একটি নমু নার কোন বৈশিষ্ট্যটি পরিমাপ করার জন্য কন্ডাক্টি ভিটি মিটার সবচেয়ে উপযু ক্ত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "For measuring which property of a sample in the laboratory is a conductivity meter most suitable?",
+      "hi": "प्रयोगशाला में किसी नमूने के किस गुण को मापने के लिए कंडक्टिविटी मीटर सबसे उपयुक्त है?"
     },
     "options": {
       "en": [
-        "দ্র বণের pH মান",
-        "প্র লম্বি ত কণার ঘনত্ব",
-        "দ্র বণ দ্বারা শোষিত আলোর পরিমাণ",
-        "আয় নের মাধ্যমে তড়ি ৎ প্র বাহ বহন করার ক্ষমতা"
+        "pH value of the solution",
+        "Concentration of suspended particles",
+        "Amount of light absorbed by the solution",
+        "Ability to carry electric current through ions"
       ],
       "hi": [
-        "দ্র বণের pH মান",
-        "প্র লম্বি ত কণার ঘনত্ব",
-        "দ্র বণ দ্বারা শোষিত আলোর পরিমাণ",
-        "আয় নের মাধ্যমে তড়ি ৎ প্র বাহ বহন করার ক্ষমতা"
+        "विलयन का pH मान",
+        "निलंबित कणों की सांद्रता",
+        "विलयन द्वारा अवशोषित प्रकाश की मात्रा",
+        "आयनों के माध्यम से विद्युत धारा ले जाने की क्षमता"
       ]
     },
     "correctIndex": 3,
@@ -589,8 +589,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (আয় নের মাধ্যমে তড়ি ৎ প্র বাহ বহন করার ক্ষমতা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (আয় নের মাধ্যমে তড়ি ৎ প্র বাহ বহন করার ক্ষমতা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Ability to carry electric current through ions). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (आयनों के माध्यम से विद्युत धारा ले जाने की क्षमता)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -600,21 +600,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন যন্ ত্র টি একটি আবদ্ ধ পাইপলাইন সিস্টে মের (closed pipeline system) মধ্য দিয়ে প্র বাহিত কঠি ন পদার্থে র (solid flow) প্র বাহকে অবিরত বৈদ্যুতিক সিগন্যালের মাধ্যমে পরিমাপ করতে পারে ?",
-      "hi": "কোন যন্ ত্র টি একটি আবদ্ ধ পাইপলাইন সিস্টে মের (closed pipeline system) মধ্য দিয়ে প্র বাহিত কঠি ন পদার্থে র (solid flow) প্র বাহকে অবিরত বৈদ্যুতিক সিগন্যালের মাধ্যমে পরিমাপ করতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which instrument can measure the flow of solid material (solid flow) through a closed pipeline system by means of a continuous electrical signal?",
+      "hi": "कौन-सा यंत्र बंद पाइपलाइन प्रणाली (closed pipeline system) से बहने वाले ठोस पदार्थ के प्रवाह (solid flow) को निरंतर विद्युत सिग्नल द्वारा माप सकता है?"
     },
     "options": {
       "en": [
-        "পোটেনশিওমিটার",
-        "রিলে",
-        "লিমিট সু ইচ",
-        "ইলেক্ট্রোস্ট্যাটি ক ফ্লো - মিটার"
+        "Potentiometer",
+        "Relay",
+        "Limit switch",
+        "Electrostatic flow-meter"
       ],
       "hi": [
-        "পোটেনশিওমিটার",
-        "রিলে",
-        "লিমিট সু ইচ",
-        "ইলেক্ট্রোস্ট্যাটি ক ফ্লো - মিটার"
+        "पोटेंशियोमीटर",
+        "रिले",
+        "लिमिट स्विच",
+        "इलेक्ट्रोस्टैटिक फ्लो-मीटर"
       ]
     },
     "correctIndex": 3,
@@ -622,8 +622,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (ইলেক্ট্রোস্ট্যাটি ক ফ্লো - মিটার). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (ইলেক্ট্রোস্ট্যাটি ক ফ্লো - মিটার)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Electrostatic flow-meter). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (इलेक्ट्रोस्टैटिक फ्लो-मीटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -633,21 +633,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি সিঙ্গেল - ফেজ ট্রান্সফরমারে (single phase transformer), ট্যাপ চেঞ্জার মেকানিজমটি কোন অংশের সঙ্গে সংযু ক্ত থাকে ?",
-      "hi": "একটি সিঙ্গেল - ফেজ ট্রান্সফরমারে (single phase transformer), ট্যাপ চেঞ্জার মেকানিজমটি কোন অংশের সঙ্গে সংযু ক্ত থাকে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a single-phase transformer, with which part is the tap changer mechanism connected?",
+      "hi": "एकल-फेज ट्रांसफॉर्मर (single phase transformer) में, टैप चेंजर तंत्र किस भाग से जुड़ा होता है?"
     },
     "options": {
       "en": [
-        "ল্যামিনেটেড সিলিকন স্টি ল কোর সেকশন অ্যারেঞ্জমেন্ট (Laminated silicon steel core section arrangement)",
-        "সিলিকা জেল ব্রিদার প্রোটেকশন ইউনিট অ্যাসেম্ব লি (Silica gel breather protection unit assembly)",
-        "ট্রান্সফর্মার অয়ে ল কনজারভেটর স্টোরেজ সেকশন (Transformer oil conservator storage section)",
-        "হাই ভোল্টে জ প্রাইমারি ওয়াইন্ডিং ট্যাপিং সেকশান (High voltage primary winding tapping section)"
+        "Laminated silicon steel core section arrangement",
+        "Silica gel breather protection unit assembly",
+        "Transformer oil conservator storage section",
+        "High voltage primary winding tapping section"
       ],
       "hi": [
-        "ল্যামিনেটেড সিলিকন স্টি ল কোর সেকশন অ্যারেঞ্জমেন্ট (Laminated silicon steel core section arrangement)",
-        "সিলিকা জেল ব্রিদার প্রোটেকশন ইউনিট অ্যাসেম্ব লি (Silica gel breather protection unit assembly)",
-        "ট্রান্সফর্মার অয়ে ল কনজারভেটর স্টোরেজ সেকশন (Transformer oil conservator storage section)",
-        "হাই ভোল্টে জ প্রাইমারি ওয়াইন্ডিং ট্যাপিং সেকশান (High voltage primary winding tapping section)"
+        "लैमिनेटेड सिलिकॉन स्टील कोर सेक्शन व्यवस्था (Laminated silicon steel core section arrangement)",
+        "सिलिका जेल ब्रीदर प्रोटेक्शन यूनिट असेंबली (Silica gel breather protection unit assembly)",
+        "ट्रांसफॉर्मर ऑयल कंज़र्वेटर स्टोरेज सेक्शन (Transformer oil conservator storage section)",
+        "हाई वोल्टेज प्राइमरी वाइंडिंग टैपिंग सेक्शन (High voltage primary winding tapping section)"
       ]
     },
     "correctIndex": 3,
@@ -655,8 +655,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (হাই ভোল্টে জ প্রাইমারি ওয়াইন্ডিং ট্যাপিং সেকশান (High voltage primary winding tapping section)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (হাই ভোল্টে জ প্রাইমারি ওয়াইন্ডিং ট্যাপিং সেকশান (High voltage primary winding tapping section))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (High voltage primary winding tapping section). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (हाई वोल्टेज प्राइमरी वाइंडिंग टैपिंग सेक्शन (High voltage primary winding tapping section))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -666,21 +666,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কারখানার একটি সংরক্ষিত এলাকার প্র বেশপথে সাদা অনু ভূ মিক রেখা - সহ একটি লাল রঙের আয় তাকার সাইনবোর্ড বসানো হয়ে ছে। নিরাপত্তা সংক্রান্ ত নির্দে শক চিহ্নে র নিয় ম অনু যায়ী , এই চিহ্ ন টি র সবচেয়ে উপযু ক্ত ব্যাখ্যা কী ?",
-      "hi": "কারখানার একটি সংরক্ষিত এলাকার প্র বেশপথে সাদা অনু ভূ মিক রেখা - সহ একটি লাল রঙের আয় তাকার সাইনবোর্ড বসানো হয়ে ছে। নিরাপত্তা সংক্রান্ ত নির্দে শক চিহ্নে র নিয় ম অনু যায়ী , এই চিহ্ ন টি র সবচেয়ে উপযু ক্ত ব্যাখ্যা কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A red rectangular signboard with a white horizontal line has been placed at the entrance of a restricted area of a factory. As per the rules of safety signs, what is the most appropriate interpretation of this sign?",
+      "hi": "कारखाने के एक संरक्षित क्षेत्र के प्रवेश द्वार पर सफेद क्षैतिज रेखा वाला लाल आयताकार साइनबोर्ड लगाया गया है। सुरक्षा संकेत चिह्नों के नियमों के अनुसार, इस चिह्न की सबसे उपयुक्त व्याख्या क्या है?"
     },
     "options": {
       "en": [
-        "অননু মোদিত ব্যক্তি দের প্র বেশ কঠোরভাবে নিষিদ্ ধ",
-        "যন্ ত্র পাতি চালু থাকার সময় প্র বেশ সীমিত",
-        "শুধু মাত্র সু পারভাইজারের লিখিত অনু মতি সাপেক্ষে প্র বেশের অনু মতি রয়ে ছে",
-        "রক্ষণাবেক্ষণ চলাকালীন শুধু মাত্র সাফাই কর্মী দের প্র বেশের অনু মতি রয়ে ছে"
+        "Entry of unauthorised persons is strictly prohibited",
+        "Entry is restricted while equipment is running",
+        "Entry is allowed only subject to written permission of the supervisor",
+        "Only cleaning staff are allowed entry during maintenance"
       ],
       "hi": [
-        "অননু মোদিত ব্যক্তি দের প্র বেশ কঠোরভাবে নিষিদ্ ধ",
-        "যন্ ত্র পাতি চালু থাকার সময় প্র বেশ সীমিত",
-        "শুধু মাত্র সু পারভাইজারের লিখিত অনু মতি সাপেক্ষে প্র বেশের অনু মতি রয়ে ছে",
-        "রক্ষণাবেক্ষণ চলাকালীন শুধু মাত্র সাফাই কর্মী দের প্র বেশের অনু মতি রয়ে ছে"
+        "अनधिकृत व्यक्तियों का प्रवेश सख्त वर्जित है",
+        "उपकरण चालू रहने के समय प्रवेश सीमित है",
+        "प्रवेश केवल सुपरवाइज़र की लिखित अनुमति के अधीन है",
+        "रखरखाव के दौरान केवल सफाई कर्मचारियों को प्रवेश की अनुमति है"
       ]
     },
     "correctIndex": 0,
@@ -688,8 +688,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (অননু মোদিত ব্যক্তি দের প্র বেশ কঠোরভাবে নিষিদ্ ধ). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (অননু মোদিত ব্যক্তি দের প্র বেশ কঠোরভাবে নিষিদ্ ধ)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Entry of unauthorised persons is strictly prohibited). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (अनधिकृत व्यक्तियों का प्रवेश सख्त वर्जित है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -699,8 +699,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি DC মোটরের আর্মে চার রোধ 1 Ω এবং এটি 120 V সাপ্লাই থেকে 5 A আর্মে চার প্র বাহ গ্র হণ করে। এর পশ্চাৎবর্তী তড়ি চ্চালক বল (back emf) নির্ণ য় করুন।",
-      "hi": "একটি DC মোটরের আর্মে চার রোধ 1 Ω এবং এটি 120 V সাপ্লাই থেকে 5 A আর্মে চার প্র বাহ গ্র হণ করে। এর পশ্চাৎবর্তী তড়ি চ্চালক বল (back emf) নির্ণ য় করুন।\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "The armature resistance of a DC motor is 1 Ω and it draws 5 A armature current from a 120 V supply. Determine its back emf.",
+      "hi": "एक DC मोटर का आर्मेचर प्रतिरोध 1 Ω है और यह 120 V सप्लाई से 5 A आर्मेचर धारा लेती है। इसका पश्च विद्युत वाहक बल (back emf) ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -732,21 +732,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ওয়ার্ক শপে একজন ট্রে ইনিকে শুধু মাত্র স্ট্যান্ডার্ড 2- ইনপু ট NAND গেট ব্যবহার করে একটি 2- ইনপু ট OR গেট এর সমতু ল্য সার্কিট তৈরি করতে হবে। এর জন্য সর্ব নিম্ ন কতগুলি NAND গেটের প্র য়োজন ?",
-      "hi": "ওয়ার্ক শপে একজন ট্রে ইনিকে শুধু মাত্র স্ট্যান্ডার্ড 2- ইনপু ট NAND গেট ব্যবহার করে একটি 2- ইনপু ট OR গেট এর সমতু ল্য সার্কিট তৈরি করতে হবে। এর জন্য সর্ব নিম্ ন কতগুলি NAND গেটের প্র য়োজন ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a workshop, a trainee has to make a circuit equivalent to a 2-input OR gate using only standard 2-input NAND gates. What is the minimum number of NAND gates required for this?",
+      "hi": "वर्कशॉप में एक प्रशिक्षु को केवल मानक 2-इनपुट NAND गेटों का उपयोग करके 2-इनपुट OR गेट के समतुल्य सर्किट बनाना है। इसके लिए न्यूनतम कितने NAND गेट आवश्यक हैं?"
     },
     "options": {
       "en": [
-        "তিনটি গেট",
-        "চারটি গেট",
-        "একটি গেট",
-        "দু টি গেট"
+        "Three gates",
+        "Four gates",
+        "One gate",
+        "Two gates"
       ],
       "hi": [
-        "তিনটি গেট",
-        "চারটি গেট",
-        "একটি গেট",
-        "দু টি গেট"
+        "तीन गेट",
+        "चार गेट",
+        "एक गेट",
+        "दो गेट"
       ]
     },
     "correctIndex": 0,
@@ -754,8 +754,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (তিনটি গেট). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (তিনটি গেট)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Three gates). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (तीन गेट)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -765,21 +765,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "নিম্নোক্ত কোনটি ফেজ - কন্ট্রোলড (phase-controlled) পাওয়ার ইলেকট্র নিক কন্ট্রোলারে , ফায়ারিং ( কন্ট্রোল ) অ্যাঙ্গেলের ভূ মিকাকে সবচেয়ে ভালোভাবে বর্ণ না করে ?",
-      "hi": "নিম্নোক্ত কোনটি ফেজ - কন্ট্রোলড (phase-controlled) পাওয়ার ইলেকট্র নিক কন্ট্রোলারে , ফায়ারিং ( কন্ট্রোল ) অ্যাঙ্গেলের ভূ মিকাকে সবচেয়ে ভালোভাবে বর্ণ না করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which of the following best describes the role of the firing (control) angle in a phase-controlled power electronic controller?",
+      "hi": "निम्नलिखित में से कौन-सा फेज-नियंत्रित (phase-controlled) पावर इलेक्ट्रॉनिक कंट्रोलर में फायरिंग (कंट्रोल) कोण की भूमिका का सबसे अच्छा वर्णन करता है?"
     },
     "options": {
       "en": [
-        "এটি কন্ট্রোলারের সঙ্গে সংযু ক্ত লোডের ধরন চয় ন করে",
-        "এটি প্র তিটি চক্রে র মধ্যে কন্ট্রোলার কখন কন্ডাকশন বা পরিবহন শুরু করবে তার সময় নির্ধারণ করে",
-        "এটি কন্ট্রোলারে AC ইনপু টের ফ্রি কোয়ে ন্সি নির্ধারণ করে",
-        "এটি কন্ট্রোলারের ফিডব্যাক রেসপন্স সামঞ্জস্য করে"
+        "It selects the type of load connected to the controller",
+        "It determines the time when the controller will start conduction within each cycle",
+        "It determines the frequency of the AC input to the controller",
+        "It adjusts the feedback response of the controller"
       ],
       "hi": [
-        "এটি কন্ট্রোলারের সঙ্গে সংযু ক্ত লোডের ধরন চয় ন করে",
-        "এটি প্র তিটি চক্রে র মধ্যে কন্ট্রোলার কখন কন্ডাকশন বা পরিবহন শুরু করবে তার সময় নির্ধারণ করে",
-        "এটি কন্ট্রোলারে AC ইনপু টের ফ্রি কোয়ে ন্সি নির্ধারণ করে",
-        "এটি কন্ট্রোলারের ফিডব্যাক রেসপন্স সামঞ্জস্য করে"
+        "यह कंट्रोलर से जुड़े लोड का प्रकार चुनता है",
+        "यह निर्धारित करता है कि प्रत्येक चक्र के भीतर कंट्रोलर कब चालन (conduction) शुरू करेगा",
+        "यह कंट्रोलर के AC इनपुट की आवृत्ति निर्धारित करता है",
+        "यह कंट्रोलर की फीडबैक अनुक्रिया को समायोजित करता है"
       ]
     },
     "correctIndex": 1,
@@ -787,8 +787,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (এটি প্র তিটি চক্রে র মধ্যে কন্ট্রোলার কখন কন্ডাকশন বা পরিবহন শুরু করবে তার সময় নির্ধারণ করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (এটি প্র তিটি চক্রে র মধ্যে কন্ট্রোলার কখন কন্ডাকশন বা পরিবহন শুরু করবে তার সময় নির্ধারণ করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (It determines the time when the controller will start conduction within each cycle). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (यह निर्धारित करता है कि प्रत्येक चक्र के भीतर कंट्रोलर कब चालन (conduction) शुरू करेगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -798,21 +798,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "সোল্ডারিং (Soldering) এর সময় যদি ফ্ লাক্স (Flux) ব্যবহার করা না হয় , তবে কী ঘটতে পারে ?",
-      "hi": "সোল্ডারিং (Soldering) এর সময় যদি ফ্ লাক্স (Flux) ব্যবহার করা না হয় , তবে কী ঘটতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If flux is not used during soldering, what may happen?",
+      "hi": "यदि सोल्डरिंग (Soldering) के दौरान फ्लक्स (Flux) का उपयोग न किया जाए, तो क्या हो सकता है?"
     },
     "options": {
       "en": [
-        "ভোল্টে জ স্ব য়ংক্রি য় ভাবে বৃ দ্ধি পায়",
-        "সোল্ডার ঘরের তাপমাত্রায় গলে যায়",
-        "তারটি চৌম্ব কীয় হয়ে ওঠে",
-        "সোল্ডার জয়ে ন্ট টি দু র্ব ল বা নির্ভ রযোগ্যতাহীন হয়ে পড় তে পারে"
+        "Voltage increases automatically",
+        "Solder melts at room temperature",
+        "The wire becomes magnetic",
+        "The solder joint may become weak or unreliable"
       ],
       "hi": [
-        "ভোল্টে জ স্ব য়ংক্রি য় ভাবে বৃ দ্ধি পায়",
-        "সোল্ডার ঘরের তাপমাত্রায় গলে যায়",
-        "তারটি চৌম্ব কীয় হয়ে ওঠে",
-        "সোল্ডার জয়ে ন্ট টি দু র্ব ল বা নির্ভ রযোগ্যতাহীন হয়ে পড় তে পারে"
+        "वोल्टेज अपने आप बढ़ जाता है",
+        "सोल्डर कमरे के तापमान पर पिघल जाता है",
+        "तार चुंबकीय हो जाता है",
+        "सोल्डर जोड़ कमज़ोर या अविश्वसनीय हो सकता है"
       ]
     },
     "correctIndex": 3,
@@ -820,8 +820,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (সোল্ডার জয়ে ন্ট টি দু র্ব ল বা নির্ভ রযোগ্যতাহীন হয়ে পড় তে পারে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (সোল্ডার জয়ে ন্ট টি দু র্ব ল বা নির্ভ রযোগ্যতাহীন হয়ে পড় তে পারে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (The solder joint may become weak or unreliable). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (सोल्डर जोड़ कमज़ोर या अविश्वसनीय हो सकता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -831,21 +831,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি কম্প্রে সড এয়ার ট্রি টমেন্ট সিস্টে মে মূ লত একটি প্রি - ফিল্টার , একটি এয়ার ড্রায়ার এবং একটি লু ব্রিকেটর থাকে। পরবর্তী পর্যায়ে র নিউম্যাটি ক যন্ ত্র পাতিতে পরিষ্কার , শুষ্ ক এবং লু ব্রিকেটেড বাতাস সরবরাহ করার জন্য এই উপাদানগুলোকে কোন ক্র মে ইনস্ ট ল করতে হবে ?",
-      "hi": "একটি কম্প্রে সড এয়ার ট্রি টমেন্ট সিস্টে মে মূ লত একটি প্রি - ফিল্টার , একটি এয়ার ড্রায়ার এবং একটি লু ব্রিকেটর থাকে। পরবর্তী পর্যায়ে র নিউম্যাটি ক যন্ ত্র পাতিতে পরিষ্কার , শুষ্ ক এবং লু ব্রিকেটেড বাতাস সরবরাহ করার জন্য এই উপাদানগুলোকে কোন ক্র মে ইনস্ ট ল করতে হবে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A compressed air treatment system mainly consists of a pre-filter, an air dryer and a lubricator. In what order should these components be installed to supply clean, dry and lubricated air to the downstream pneumatic equipment?",
+      "hi": "एक संपीड़ित वायु उपचार प्रणाली में मुख्यतः एक प्री-फिल्टर, एक एयर ड्रायर और एक लुब्रिकेटर होता है। आगे के न्यूमेटिक उपकरणों को साफ, शुष्क और लुब्रिकेटेड हवा देने के लिए इन घटकों को किस क्रम में लगाना चाहिए?"
     },
     "options": {
       "en": [
-        "লু ব্রিকেটর , প্রি - ফিল্টার , এয়ার ড্রায়ার",
-        "প্রি - ফিল্টার , লু ব্রিকেটর , এয়ার ড্রায়ার",
-        "এয়ার ড্রায়ার , প্রি - ফিল্টার , লু ব্রিকেটর",
-        "প্রি - ফিল্টার , এয়ার ড্রায়ার , লু ব্রিকেটর"
+        "Lubricator, pre-filter, air dryer",
+        "Pre-filter, lubricator, air dryer",
+        "Air dryer, pre-filter, lubricator",
+        "Pre-filter, air dryer, lubricator"
       ],
       "hi": [
-        "লু ব্রিকেটর , প্রি - ফিল্টার , এয়ার ড্রায়ার",
-        "প্রি - ফিল্টার , লু ব্রিকেটর , এয়ার ড্রায়ার",
-        "এয়ার ড্রায়ার , প্রি - ফিল্টার , লু ব্রিকেটর",
-        "প্রি - ফিল্টার , এয়ার ড্রায়ার , লু ব্রিকেটর"
+        "लुब्रिकेटर, प्री-फिल्टर, एयर ड्रायर",
+        "प्री-फिल्टर, लुब्रिकेटर, एयर ड्रायर",
+        "एयर ड्रायर, प्री-फिल्टर, लुब्रिकेटर",
+        "प्री-फिल्टर, एयर ड्रायर, लुब्रिकेटर"
       ]
     },
     "correctIndex": 3,
@@ -853,8 +853,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (প্রি - ফিল্টার , এয়ার ড্রায়ার , লু ব্রিকেটর). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (প্রি - ফিল্টার , এয়ার ড্রায়ার , লু ব্রিকেটর)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Pre-filter, air dryer, lubricator). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (प्री-फिल्टर, एयर ड्रायर, लुब्रिकेटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -864,8 +864,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি কমন - ক্যাথোড সেভেন - সেগমেন্ট ডিসপ্লে তে , যদি 'd' সেগমেন্ট টি স্থায়ীভাবে OFF থাকে , তবে নিচের কোন অঙ্কটি সঠি কভাবে প্র দর্শি ত হবে না ?",
-      "hi": "একটি কমন - ক্যাথোড সেভেন - সেগমেন্ট ডিসপ্লে তে , যদি 'd' সেগমেন্ট টি স্থায়ীভাবে OFF থাকে , তবে নিচের কোন অঙ্কটি সঠি কভাবে প্র দর্শি ত হবে না ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a common-cathode seven-segment display, if the 'd' segment is permanently OFF, which of the following digits will not be displayed correctly?",
+      "hi": "कॉमन-कैथोड सेवन-सेगमेंट डिस्प्ले में, यदि 'd' सेगमेंट स्थायी रूप से OFF रहे, तो निम्नलिखित में से कौन-सा अंक सही ढंग से प्रदर्शित नहीं होगा?"
     },
     "options": {
       "en": [
@@ -897,21 +897,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "স্ট্রে ইন গেজ প্রে শার ট্রান্সডিউসারে (strain gauge pressure transducer) হুইটস্টোন ব্রিজের (Wheatstone bridge) কাজ কী ?",
-      "hi": "স্ট্রে ইন গেজ প্রে শার ট্রান্সডিউসারে (strain gauge pressure transducer) হুইটস্টোন ব্রিজের (Wheatstone bridge) কাজ কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the function of the Wheatstone bridge in a strain gauge pressure transducer?",
+      "hi": "स्ट्रेन गेज प्रेशर ट्रांसड्यूसर (strain gauge pressure transducer) में व्हीटस्टोन ब्रिज (Wheatstone bridge) का कार्य क्या है?"
     },
     "options": {
       "en": [
-        "চাপকে সরাসরি ভোল্টে জে রূপান্ ত র করা",
-        "বিদ্যুৎ প্র বাহের সাপ্লাই নিয় ত্র ন্ ণ করা",
-        "বৈদ্যুতিক সংকেতকে বিবর্ধিত করা",
-        "রোধের সামান্য পরিবর্ত ন শনাক্ত করা"
+        "To convert pressure directly into voltage",
+        "To control the supply of electric current",
+        "To amplify the electrical signal",
+        "To detect small changes in resistance"
       ],
       "hi": [
-        "চাপকে সরাসরি ভোল্টে জে রূপান্ ত র করা",
-        "বিদ্যুৎ প্র বাহের সাপ্লাই নিয় ত্র ন্ ণ করা",
-        "বৈদ্যুতিক সংকেতকে বিবর্ধিত করা",
-        "রোধের সামান্য পরিবর্ত ন শনাক্ত করা"
+        "दबाव को सीधे वोल्टेज में बदलना",
+        "विद्युत धारा की आपूर्ति को नियंत्रित करना",
+        "विद्युत सिग्नल को प्रवर्धित करना",
+        "प्रतिरोध में छोटे परिवर्तन का पता लगाना"
       ]
     },
     "correctIndex": 3,
@@ -919,8 +919,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (রোধের সামান্য পরিবর্ত ন শনাক্ত করা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (রোধের সামান্য পরিবর্ত ন শনাক্ত করা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (To detect small changes in resistance). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (प्रतिरोध में छोटे परिवर्तन का पता लगाना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -930,21 +930,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "প্র সেস লু পে স্ব য়ংক্রি য় ভালভ পরিচালনার ক্ষেত্রে সেন্সর থেকে প্রাপ্ ত ফিডব্যাক কেন গুরুত্ব পূ র্ণ ?",
-      "hi": "প্র সেস লু পে স্ব য়ংক্রি য় ভালভ পরিচালনার ক্ষেত্রে সেন্সর থেকে প্রাপ্ ত ফিডব্যাক কেন গুরুত্ব পূ র্ণ ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Why is feedback from the sensor important in automatic valve operation in a process loop?",
+      "hi": "प्रोसेस लूप में स्वचालित वाल्व संचालन में सेंसर से फीडबैक क्यों महत्वपूर्ण है?"
     },
     "options": {
       "en": [
-        "এটি কেবল সিস্টে ম চালু করার সময় প্র য়োজন হয়",
-        "এটি সিস্টে ম ম্যানু য়ালি পরীক্ষা করার প্র য়োজনীয় তা সম্পূ র্ণ ভাবে দূ র করে",
-        "এটি রিয়ে ল - টাইম প্র সেস পরিবর্ত নের ওপর ভিত্তি করে ভালভকে নিয় ত্র ন্ ণ করতে সহায় তা করে",
-        "এটি নিশ্চিত করে যে সিস্টে মে কখনোই কোনো ত্রুটি দেখা দেবে না"
+        "It is required only at the time of starting the system",
+        "It completely eliminates the need to test the system manually",
+        "It helps control the valve based on real-time process changes",
+        "It ensures that no fault will ever occur in the system"
       ],
       "hi": [
-        "এটি কেবল সিস্টে ম চালু করার সময় প্র য়োজন হয়",
-        "এটি সিস্টে ম ম্যানু য়ালি পরীক্ষা করার প্র য়োজনীয় তা সম্পূ র্ণ ভাবে দূ র করে",
-        "এটি রিয়ে ল - টাইম প্র সেস পরিবর্ত নের ওপর ভিত্তি করে ভালভকে নিয় ত্র ন্ ণ করতে সহায় তা করে",
-        "এটি নিশ্চিত করে যে সিস্টে মে কখনোই কোনো ত্রুটি দেখা দেবে না"
+        "यह केवल सिस्टम चालू करने के समय आवश्यक है",
+        "यह सिस्टम को मैन्युअल रूप से जाँचने की आवश्यकता पूरी तरह समाप्त कर देता है",
+        "यह रियल-टाइम प्रोसेस परिवर्तनों के आधार पर वाल्व को नियंत्रित करने में मदद करता है",
+        "यह सुनिश्चित करता है कि सिस्टम में कभी कोई खराबी नहीं आएगी"
       ]
     },
     "correctIndex": 2,
@@ -952,8 +952,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (এটি রিয়ে ল - টাইম প্র সেস পরিবর্ত নের ওপর ভিত্তি করে ভালভকে নিয় ত্র ন্ ণ করতে সহায় তা করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (এটি রিয়ে ল - টাইম প্র সেস পরিবর্ত নের ওপর ভিত্তি করে ভালভকে নিয় ত্র ন্ ণ করতে সহায় তা করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (It helps control the valve based on real-time process changes). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (यह रियल-टाइम प्रोसेस परिवर्तनों के आधार पर वाल्व को नियंत्रित करने में मदद करता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -963,21 +963,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "উচ্চ - চাপ প্র য়োগের (High-pressure applications) জন্য ইনস্ট্রু মেন্টে শন টি উব নির্বাচন করার সময় , লিকেজ প্র তিরোধ এবং নিরাপত্তা নিশ্চিত করার জন্য কোন বৈশিষ্ট্যটি সবচেয়ে গুরুত্ব পূ র্ণ ?",
-      "hi": "উচ্চ - চাপ প্র য়োগের (High-pressure applications) জন্য ইনস্ট্রু মেন্টে শন টি উব নির্বাচন করার সময় , লিকেজ প্র তিরোধ এবং নিরাপত্তা নিশ্চিত করার জন্য কোন বৈশিষ্ট্যটি সবচেয়ে গুরুত্ব পূ র্ণ ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "While selecting instrumentation tubing for high-pressure applications, which feature is most important to prevent leakage and ensure safety?",
+      "hi": "उच्च-दबाव अनुप्रयोगों (High-pressure applications) के लिए इंस्ट्रूमेंटेशन ट्यूब चुनते समय, रिसाव रोकने और सुरक्षा सुनिश्चित करने के लिए कौन-सा गुण सबसे महत्वपूर्ण है?"
     },
     "options": {
       "en": [
-        "দ্রুত ইনস্ ট লেশনের জন্য হালকা নকশা (Lightweight design)",
-        "সহজে ম্যানু য়াল বেন্ডিং (Manual bending) এর উপযোগী নমনীয় তা",
-        "চাপের মধ্যে বিকৃ তির বিরুদ্ধে উচ্চ প্র তিরোধ ক্ষমতা",
-        "সহজে পরিষ্কার করার জন্য মসৃ ণ বাহ্যিক ফিনিশ"
+        "Lightweight design for quick installation",
+        "Flexibility suitable for easy manual bending",
+        "High resistance against deformation under pressure",
+        "Smooth external finish for easy cleaning"
       ],
       "hi": [
-        "দ্রুত ইনস্ ট লেশনের জন্য হালকা নকশা (Lightweight design)",
-        "সহজে ম্যানু য়াল বেন্ডিং (Manual bending) এর উপযোগী নমনীয় তা",
-        "চাপের মধ্যে বিকৃ তির বিরুদ্ধে উচ্চ প্র তিরোধ ক্ষমতা",
-        "সহজে পরিষ্কার করার জন্য মসৃ ণ বাহ্যিক ফিনিশ"
+        "त्वरित इंस्टॉलेशन के लिए हल्का डिज़ाइन (Lightweight design)",
+        "आसान मैन्युअल बेंडिंग (Manual bending) के उपयुक्त लचीलापन",
+        "दबाव में विरूपण के विरुद्ध उच्च प्रतिरोध क्षमता",
+        "आसान सफाई के लिए चिकनी बाहरी फिनिश"
       ]
     },
     "correctIndex": 2,
@@ -985,8 +985,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (চাপের মধ্যে বিকৃ তির বিরুদ্ধে উচ্চ প্র তিরোধ ক্ষমতা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (চাপের মধ্যে বিকৃ তির বিরুদ্ধে উচ্চ প্র তিরোধ ক্ষমতা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (High resistance against deformation under pressure). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (दबाव में विरूपण के विरुद्ध उच्च प्रतिरोध क्षमता)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -996,21 +996,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি কম্পিউটার সিস্টে মে , কোন নির্দি ষ্ট ধরণের সফটওয়্যারটি মাদারবোর্ডে র নন - ভোলাটাইল মেমোরিতে এম্বে ড (Embedded) করা থাকে এবং সিস্টে মটি চালু র পর পরই , অপারেটিং সিস্টে মে নিয় ত্র ন্ ণ হস্ তান্ ত র করার পূ র্বে , হার্ড ওয়্যার উপাদানগুলি ইনিশিয়ালাইজ করতে এবং বু ট প্র সেস শুরু করার জন্য দায়ী থাকে ?",
-      "hi": "একটি কম্পিউটার সিস্টে মে , কোন নির্দি ষ্ট ধরণের সফটওয়্যারটি মাদারবোর্ডে র নন - ভোলাটাইল মেমোরিতে এম্বে ড (Embedded) করা থাকে এবং সিস্টে মটি চালু র পর পরই , অপারেটিং সিস্টে মে নিয় ত্র ন্ ণ হস্ তান্ ত র করার পূ র্বে , হার্ড ওয়্যার উপাদানগুলি ইনিশিয়ালাইজ করতে এবং বু ট প্র সেস শুরু করার জন্য দায়ী থাকে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a computer system, which specific type of software is embedded in the non-volatile memory of the motherboard and, immediately after the system is switched on, before handing over control to the operating system, is responsible for initialising hardware components and starting the boot process?",
+      "hi": "कंप्यूटर सिस्टम में, कौन-सा विशिष्ट प्रकार का सॉफ़्टवेयर मदरबोर्ड की नॉन-वोलेटाइल मेमोरी में एम्बेड (Embedded) रहता है और सिस्टम चालू होने के तुरंत बाद, ऑपरेटिंग सिस्टम को नियंत्रण सौंपने से पहले, हार्डवेयर घटकों को इनिशियलाइज़ करने और बूट प्रक्रिया शुरू करने के लिए ज़िम्मेदार होता है?"
     },
     "options": {
       "en": [
-        "অ্যাপ্লি কেশন সফটওয়্যার (Application Software)",
-        "ইউটি লিটি সফটওয়্যার (Utility Software)",
-        "ডিভাইস ড্রাইভার (Device Driver)",
-        "ফার্ম ওয়্যার (Firmware)"
+        "Application Software",
+        "Utility Software",
+        "Device Driver",
+        "Firmware"
       ],
       "hi": [
-        "অ্যাপ্লি কেশন সফটওয়্যার (Application Software)",
-        "ইউটি লিটি সফটওয়্যার (Utility Software)",
-        "ডিভাইস ড্রাইভার (Device Driver)",
-        "ফার্ম ওয়্যার (Firmware)"
+        "एप्लिकेशन सॉफ़्टवेयर (Application Software)",
+        "यूटिलिटी सॉफ़्टवेयर (Utility Software)",
+        "डिवाइस ड्राइवर (Device Driver)",
+        "फर्मवेयर (Firmware)"
       ]
     },
     "correctIndex": 3,
@@ -1018,8 +1018,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (ফার্ম ওয়্যার (Firmware)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (ফার্ম ওয়্যার (Firmware))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Firmware). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (फर्मवेयर (Firmware))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1029,21 +1029,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি সেচ খালে জলপ্র বাহের পরিমাণ খু ব কম এবং তা পরিবর্ত নশীল। প্র বাহের এমন স্ব ল্ প তার ক্ষেত্রে পরিমাপের সর্বোচ্চ সংবেদনশীলতা (sensitivity) এবং সঠি কতা (accuracy) পেতে কোন ধরনের উইয়ার (weir) ব্যবহার করা সবচেয়ে উপযু ক্ত ?",
-      "hi": "একটি সেচ খালে জলপ্র বাহের পরিমাণ খু ব কম এবং তা পরিবর্ত নশীল। প্র বাহের এমন স্ব ল্ প তার ক্ষেত্রে পরিমাপের সর্বোচ্চ সংবেদনশীলতা (sensitivity) এবং সঠি কতা (accuracy) পেতে কোন ধরনের উইয়ার (weir) ব্যবহার করা সবচেয়ে উপযু ক্ত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "The water flow in an irrigation canal is very low and variable. For such low flow, which type of weir is most suitable to get maximum sensitivity and accuracy of measurement?",
+      "hi": "एक सिंचाई नहर में जल प्रवाह बहुत कम और परिवर्तनशील है। इतने कम प्रवाह के लिए मापन की अधिकतम संवेदनशीलता (sensitivity) और शुद्धता (accuracy) पाने हेतु किस प्रकार का वीयर (weir) सबसे उपयुक्त है?"
     },
     "options": {
       "en": [
-        "সাপ্রে সড আয় তক্ষেত্রাকার উইয়ার (Suppressed rectangular weir)",
-        "ত্রিভু জাকার (V- নচ ) উইয়ার [Triangular (V-notch) weir]",
-        "ব্রড - ক্রে সটেড উইয়ার (Broad-crested weir)",
-        "সিপোলেটি উইয়ার (Cipolletti weir)"
+        "Suppressed rectangular weir",
+        "Triangular (V-notch) weir",
+        "Broad-crested weir",
+        "Cipolletti weir"
       ],
       "hi": [
-        "সাপ্রে সড আয় তক্ষেত্রাকার উইয়ার (Suppressed rectangular weir)",
-        "ত্রিভু জাকার (V- নচ ) উইয়ার [Triangular (V-notch) weir]",
-        "ব্রড - ক্রে সটেড উইয়ার (Broad-crested weir)",
-        "সিপোলেটি উইয়ার (Cipolletti weir)"
+        "सप्रेस्ड आयताकार वीयर (Suppressed rectangular weir)",
+        "त्रिभुजाकार (V-नॉच) वीयर [Triangular (V-notch) weir]",
+        "ब्रॉड-क्रेस्टेड वीयर (Broad-crested weir)",
+        "सिपोलेटी वीयर (Cipolletti weir)"
       ]
     },
     "correctIndex": 1,
@@ -1051,8 +1051,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (ত্রিভু জাকার (V- নচ ) উইয়ার [Triangular (V-notch) weir]). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (ত্রিভু জাকার (V- নচ ) উইয়ার [Triangular (V-notch) weir])। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Triangular (V-notch) weir). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (त्रिभुजाकार (V-नॉच) वीयर [Triangular (V-notch) weir])। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1062,21 +1062,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "অ - ধাতব ভেসেল ( পাত্র ) ব্যবহারের সময় মাইক্রোওয়ে ভ লেভেল ডিটেক্ট রগুলোর ইনস্ ট লেশন সংক্রান্ ত কোন সু বিধাটি অনন্য ?",
-      "hi": "অ - ধাতব ভেসেল ( পাত্র ) ব্যবহারের সময় মাইক্রোওয়ে ভ লেভেল ডিটেক্ট রগুলোর ইনস্ ট লেশন সংক্রান্ ত কোন সু বিধাটি অনন্য ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the unique installation advantage of microwave level detectors when using non-metallic vessels?",
+      "hi": "गैर-धात्विक पात्र (vessel) उपयोग करते समय माइक्रोवेव लेवल डिटेक्टरों का इंस्टॉलेशन संबंधी अनोखा लाभ क्या है?"
     },
     "options": {
       "en": [
-        "এগুলোর জন্য পাত্রের দেয়ালে বড় আকারের ছিদ্রে র (openings) প্র য়োজন হয়",
-        "এগুলোকে পদার্থে র মধ্যে আংশিকভাবে ডু বিয়ে রাখতে (partially immersed) হয়",
-        "এগুলোকে পাত্রের ভেতরে থাকা পদার্থে র সংস্পর্শ ছাড়াই পাত্রের বাইরে স্ থা পন (mounted outside) করা যায়",
-        "সঠি ক পরিমাপের জন্য এগুলোকে অবশ্যই পাত্রের ভেতরে স্থাপন (mounted inside) করতে হয়"
+        "They require large openings in the vessel wall",
+        "They have to be partially immersed in the material",
+        "They can be mounted outside the vessel without contact with the material inside",
+        "For correct measurement they must be mounted inside the vessel"
       ],
       "hi": [
-        "এগুলোর জন্য পাত্রের দেয়ালে বড় আকারের ছিদ্রে র (openings) প্র য়োজন হয়",
-        "এগুলোকে পদার্থে র মধ্যে আংশিকভাবে ডু বিয়ে রাখতে (partially immersed) হয়",
-        "এগুলোকে পাত্রের ভেতরে থাকা পদার্থে র সংস্পর্শ ছাড়াই পাত্রের বাইরে স্ থা পন (mounted outside) করা যায়",
-        "সঠি ক পরিমাপের জন্য এগুলোকে অবশ্যই পাত্রের ভেতরে স্থাপন (mounted inside) করতে হয়"
+        "इनके लिए पात्र की दीवार में बड़े छिद्रों (openings) की आवश्यकता होती है",
+        "इन्हें पदार्थ में आंशिक रूप से डुबोकर (partially immersed) रखना पड़ता है",
+        "इन्हें पात्र के अंदर के पदार्थ के संपर्क के बिना पात्र के बाहर लगाया (mounted outside) जा सकता है",
+        "सही मापन के लिए इन्हें पात्र के अंदर ही लगाना (mounted inside) आवश्यक है"
       ]
     },
     "correctIndex": 2,
@@ -1084,8 +1084,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (এগুলোকে পাত্রের ভেতরে থাকা পদার্থে র সংস্পর্শ ছাড়াই পাত্রের বাইরে স্ থা পন (mounted outside) করা যায়). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (এগুলোকে পাত্রের ভেতরে থাকা পদার্থে র সংস্পর্শ ছাড়াই পাত্রের বাইরে স্ থা পন (mounted outside) করা যায়)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (They can be mounted outside the vessel without contact with the material inside). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (इन्हें पात्र के अंदर के पदार्थ के संपर्क के बिना पात्र के बाहर लगाया (mounted outside) जा सकता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1096,7 +1096,7 @@
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "In a differential pressure gauge, how does the diaphragm respond if the pressure on one side increases while the other remains constant?",
-      "hi": "In a differential pressure gauge, how does the diaphragm respond if the pressure on one side increases while the other remains constant?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "hi": "डिफरेंशियल प्रेशर गेज में, यदि एक तरफ का दबाव बढ़े जबकि दूसरी तरफ स्थिर रहे, तो डायाफ्राम कैसे प्रतिक्रिया करता है?"
     },
     "options": {
       "en": [
@@ -1106,10 +1106,10 @@
         "It moves away from the side with lower pressure"
       ],
       "hi": [
-        "It moves toward the side with lower pressure",
-        "It remains stationary",
-        "It moves in both directions simultaneously",
-        "It moves away from the side with lower pressure"
+        "यह कम दबाव वाली तरफ की ओर बढ़ता है",
+        "यह स्थिर रहता है",
+        "यह एक साथ दोनों दिशाओं में बढ़ता है",
+        "यह कम दबाव वाली तरफ से दूर बढ़ता है"
       ]
     },
     "correctIndex": 0,
@@ -1118,7 +1118,7 @@
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
       "en": "Correct Answer: Option A (It moves toward the side with lower pressure). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (It moves toward the side with lower pressure)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "hi": "सही उत्तर: विकल्प A (यह कम दबाव वाली तरफ की ओर बढ़ता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1128,21 +1128,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ক্যালিব্রেশনের সময় , এক ডেটা পয়ে ন্টে র সেট ধারাবাহিকভাবে রেফারেন্স মানের চেয়ে সমপরিমাণ বেশি মান (higher than the reference value by the same amount) নির্দে শ করে চলেছে। নিচের কোন ধরণের ত্রুটি (error) এই পরিস্থি তিকে বর্ণ না করে ?",
-      "hi": "ক্যালিব্রেশনের সময় , এক ডেটা পয়ে ন্টে র সেট ধারাবাহিকভাবে রেফারেন্স মানের চেয়ে সমপরিমাণ বেশি মান (higher than the reference value by the same amount) নির্দে শ করে চলেছে। নিচের কোন ধরণের ত্রুটি (error) এই পরিস্থি তিকে বর্ণ না করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "During calibration, a set of data points is consistently indicating a value higher than the reference value by the same amount. Which of the following types of error describes this situation?",
+      "hi": "कैलिब्रेशन के दौरान, डेटा पॉइंटों का एक सेट लगातार संदर्भ मान से समान मात्रा में अधिक मान (higher than the reference value by the same amount) दर्शा रहा है। निम्नलिखित में से कौन-सी त्रुटि (error) इस स्थिति का वर्णन करती है?"
     },
     "options": {
       "en": [
-        "পরিমাপ করা ডেটায় অফসেট (offset) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় ড্রি ফট (drift) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় স্কে ল (scale) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় নয়ে জ (noise) ত্রুটি রয়ে ছে"
+        "The measured data has offset error",
+        "The measured data has drift error",
+        "The measured data has scale error",
+        "The measured data has noise error"
       ],
       "hi": [
-        "পরিমাপ করা ডেটায় অফসেট (offset) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় ড্রি ফট (drift) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় স্কে ল (scale) ত্রুটি রয়ে ছে",
-        "পরিমাপ করা ডেটায় নয়ে জ (noise) ত্রুটি রয়ে ছে"
+        "मापे गए डेटा में ऑफसेट (offset) त्रुटि है",
+        "मापे गए डेटा में ड्रिफ्ट (drift) त्रुटि है",
+        "मापे गए डेटा में स्केल (scale) त्रुटि है",
+        "मापे गए डेटा में नॉइज़ (noise) त्रुटि है"
       ]
     },
     "correctIndex": 0,
@@ -1150,8 +1150,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (পরিমাপ করা ডেটায় অফসেট (offset) ত্রুটি রয়ে ছে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (পরিমাপ করা ডেটায় অফসেট (offset) ত্রুটি রয়ে ছে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (The measured data has offset error). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (मापे गए डेटा में ऑफसेट (offset) त्रुटि है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1161,21 +1161,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "তরলের ত স্ র পরিমাপের ক্ষেত্রে ডিসপ্লে সমেন্ট গেজ (displacement gauge) এবং ফ্লোট - টাইপ সেন্সরের (float-type sensor) মধ্যে প্র ধান কার্য গত পার্থ ক্য কী ?",
-      "hi": "তরলের ত স্ র পরিমাপের ক্ষেত্রে ডিসপ্লে সমেন্ট গেজ (displacement gauge) এবং ফ্লোট - টাইপ সেন্সরের (float-type sensor) মধ্যে প্র ধান কার্য গত পার্থ ক্য কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the main functional difference between a displacement gauge and a float-type sensor for liquid level measurement?",
+      "hi": "द्रव स्तर मापन में डिस्प्लेसमेंट गेज (displacement gauge) और फ्लोट-टाइप सेंसर (float-type sensor) के बीच मुख्य कार्यात्मक अंतर क्या है?"
     },
     "options": {
       "en": [
-        "ফ্লোট সেন্সর তরলের সংস্পর্শ ছাড়াই কাজ করে",
-        "ডিসপ্লে সমেন্ট গেজ শুধু মাত্র গ্যাসের ক্ষেত্রেই উপযু ক্ত",
-        "ফ্লোট সেন্সর মাইক্রোওয়ে ভ সংকেত তৈরি করে",
-        "ডিসপ্লে সমেন্ট গেজ প্ ল বতার পরিবর্ত নের মাধ্যমে কাজ করে"
+        "The float sensor works without contact with the liquid",
+        "The displacement gauge is suitable only for gases",
+        "The float sensor generates microwave signals",
+        "The displacement gauge works through change in buoyancy"
       ],
       "hi": [
-        "ফ্লোট সেন্সর তরলের সংস্পর্শ ছাড়াই কাজ করে",
-        "ডিসপ্লে সমেন্ট গেজ শুধু মাত্র গ্যাসের ক্ষেত্রেই উপযু ক্ত",
-        "ফ্লোট সেন্সর মাইক্রোওয়ে ভ সংকেত তৈরি করে",
-        "ডিসপ্লে সমেন্ট গেজ প্ ল বতার পরিবর্ত নের মাধ্যমে কাজ করে"
+        "फ्लोट सेंसर द्रव के संपर्क के बिना कार्य करता है",
+        "डिस्प्लेसमेंट गेज केवल गैसों के लिए उपयुक्त है",
+        "फ्लोट सेंसर माइक्रोवेव सिग्नल उत्पन्न करता है",
+        "डिस्प्लेसमेंट गेज प्लवनशीलता (buoyancy) में परिवर्तन द्वारा कार्य करता है"
       ]
     },
     "correctIndex": 3,
@@ -1183,8 +1183,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (ডিসপ্লে সমেন্ট গেজ প্ ল বতার পরিবর্ত নের মাধ্যমে কাজ করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (ডিসপ্লে সমেন্ট গেজ প্ ল বতার পরিবর্ত নের মাধ্যমে কাজ করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (The displacement gauge works through change in buoyancy). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (डिस्प्लेसमेंट गेज प्लवनशीलता (buoyancy) में परिवर्तन द्वारा कार्य करता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1194,8 +1194,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি বস্ তু র ঘর্ষ ণ বল 40 N এবং অভিলম্ব প্র তিক্রি য়া 200 N হলে , তলগুলির মধ্যবর্তী ঘর্ষ ণ গুণাঙ্ক নির্ণ য় করুন।",
-      "hi": "একটি বস্ তু র ঘর্ষ ণ বল 40 N এবং অভিলম্ব প্র তিক্রি য়া 200 N হলে , তলগুলির মধ্যবর্তী ঘর্ষ ণ গুণাঙ্ক নির্ণ য় করুন।\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If the friction force of an object is 40 N and the normal reaction is 200 N, determine the coefficient of friction between the surfaces.",
+      "hi": "यदि किसी वस्तु का घर्षण बल 40 N और अभिलंब प्रतिक्रिया 200 N है, तो सतहों के बीच घर्षण गुणांक ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1227,21 +1227,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি ব্রেডবোর্ডে একজন প্র শিক্ষণার্থী আউটপু টে LED (LEDs at the output) ব্যবহার করে একটি দু ই - ইনপু ট বিশি ষ্ট AND গেট (two-input AND gate) পরীক্ষা করছে। কোন শর্তে আউটপু ট LED- টি HIGH হয়ে জ্ব লবে ?",
-      "hi": "একটি ব্রেডবোর্ডে একজন প্র শিক্ষণার্থী আউটপু টে LED (LEDs at the output) ব্যবহার করে একটি দু ই - ইনপু ট বিশি ষ্ট AND গেট (two-input AND gate) পরীক্ষা করছে। কোন শর্তে আউটপু ট LED- টি HIGH হয়ে জ্ব লবে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A trainee is testing a two-input AND gate on a breadboard using LEDs at the output. Under which condition will the output LED glow HIGH?",
+      "hi": "एक प्रशिक्षु ब्रेडबोर्ड पर आउटपुट में LED (LEDs at the output) का उपयोग करके दो-इनपुट AND गेट (two-input AND gate) का परीक्षण कर रहा है। किस शर्त पर आउटपुट LED HIGH होकर जलेगी?"
     },
     "options": {
       "en": [
-        "যখন উভয় ইনপু ট LOW হবে",
-        "যখন উভয় ইনপু ট HIGH হবে",
-        "যখন যেকোনো একটি ইনপু ট HIGH হবে",
-        "যখন শুধু মাত্র একটি ইনপু ট LOW হবে"
+        "When both inputs are LOW",
+        "When both inputs are HIGH",
+        "When any one input is HIGH",
+        "When only one input is LOW"
       ],
       "hi": [
-        "যখন উভয় ইনপু ট LOW হবে",
-        "যখন উভয় ইনপু ট HIGH হবে",
-        "যখন যেকোনো একটি ইনপু ট HIGH হবে",
-        "যখন শুধু মাত্র একটি ইনপু ট LOW হবে"
+        "जब दोनों इनपुट LOW होंगे",
+        "जब दोनों इनपुट HIGH होंगे",
+        "जब कोई एक इनपुट HIGH होगा",
+        "जब केवल एक इनपुट LOW होगा"
       ]
     },
     "correctIndex": 1,
@@ -1249,8 +1249,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (যখন উভয় ইনপু ট HIGH হবে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (যখন উভয় ইনপু ট HIGH হবে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (When both inputs are HIGH). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (जब दोनों इनपुट HIGH होंगे)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1260,21 +1260,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন যন্ ত্র টি সু বেদী বৈদ্যুতিন বর্ত নীতে বা সেন্সিটি ভ ইলেকট্র নিক সার্কিটে (sensitive electronic circuits) অত্যন্ ত ক্ষীণ বিদ্যুৎ প্র বাহ শনাক্ত ও পরিমাপ করে ?",
-      "hi": "কোন যন্ ত্র টি সু বেদী বৈদ্যুতিন বর্ত নীতে বা সেন্সিটি ভ ইলেকট্র নিক সার্কিটে (sensitive electronic circuits) অত্যন্ ত ক্ষীণ বিদ্যুৎ প্র বাহ শনাক্ত ও পরিমাপ করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which instrument detects and measures extremely small electric current in sensitive electronic circuits?",
+      "hi": "कौन-सा यंत्र संवेदनशील इलेक्ट्रॉनिक सर्किटों (sensitive electronic circuits) में अत्यंत क्षीण विद्युत धारा का पता लगाता और मापता है?"
     },
     "options": {
       "en": [
-        "মেগার",
-        "স্ ট্র বোস্কোপ",
-        "ওয়াটমিটার",
-        "গ্যালভানোমিটার"
+        "Megger",
+        "Stroboscope",
+        "Wattmeter",
+        "Galvanometer"
       ],
       "hi": [
-        "মেগার",
-        "স্ ট্র বোস্কোপ",
-        "ওয়াটমিটার",
-        "গ্যালভানোমিটার"
+        "मेगर",
+        "स्ट्रोबोस्कोप",
+        "वाटमीटर",
+        "गैल्वेनोमीटर"
       ]
     },
     "correctIndex": 3,
@@ -1282,8 +1282,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (গ্যালভানোমিটার). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (গ্যালভানোমিটার)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Galvanometer). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (गैल्वेनोमीटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1293,21 +1293,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি বেসিক বৈদ্যুতিক সার্কিটের ইঞ্জিনিয়ারিং ড্র য়িং - এ , রেজিস্ ট র , স্যুইচ এবং ল্যাম্পের মতো উপাদানগুলির জন্য প্র মিত প্র তীক ব্যবহারের প্র ধান উদ্দেশ্য কী ?",
-      "hi": "একটি বেসিক বৈদ্যুতিক সার্কিটের ইঞ্জিনিয়ারিং ড্র য়িং - এ , রেজিস্ ট র , স্যুইচ এবং ল্যাম্পের মতো উপাদানগুলির জন্য প্র মিত প্র তীক ব্যবহারের প্র ধান উদ্দেশ্য কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In the engineering drawing of a basic electrical circuit, what is the main purpose of using standard symbols for components like resistor, switch and lamp?",
+      "hi": "एक बुनियादी विद्युत सर्किट के इंजीनियरिंग ड्रॉइंग में, रेज़िस्टर, स्विच और लैंप जैसे घटकों के लिए मानक प्रतीकों के उपयोग का मुख्य उद्देश्य क्या है?"
     },
     "options": {
       "en": [
-        "সার্কিট ডায়াগ্রামের সামগ্রি ক আকার এবং বাহ্যিক সৌন্দ র্য বৃ দ্ধি করা",
-        "বিভিন্ প্র যু ক্তি বিদদের মধ্যে স্প ষ্ট বোঝাপড়া নিশ্চিত করা",
-        "ডায়াগ্রামটি কে দৃ শ্যত আরও পেশাদার করে তোলা",
-        "সার্কিটে বৈদ্যুতিক উপাদানের সংখ্যা কমানো"
+        "To increase the overall size and external beauty of the circuit diagram",
+        "To ensure clear understanding among different technicians",
+        "To make the diagram visually more professional",
+        "To reduce the number of electrical components in the circuit"
       ],
       "hi": [
-        "সার্কিট ডায়াগ্রামের সামগ্রি ক আকার এবং বাহ্যিক সৌন্দ র্য বৃ দ্ধি করা",
-        "বিভিন্ প্র যু ক্তি বিদদের মধ্যে স্প ষ্ট বোঝাপড়া নিশ্চিত করা",
-        "ডায়াগ্রামটি কে দৃ শ্যত আরও পেশাদার করে তোলা",
-        "সার্কিটে বৈদ্যুতিক উপাদানের সংখ্যা কমানো"
+        "सर्किट डायग्राम का कुल आकार और बाहरी सुंदरता बढ़ाना",
+        "विभिन्न तकनीशियनों के बीच स्पष्ट समझ सुनिश्चित करना",
+        "डायग्राम को दृश्य रूप से अधिक पेशेवर बनाना",
+        "सर्किट में विद्युत घटकों की संख्या कम करना"
       ]
     },
     "correctIndex": 1,
@@ -1315,8 +1315,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (বিভিন্ প্র যু ক্তি বিদদের মধ্যে স্প ষ্ট বোঝাপড়া নিশ্চিত করা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (বিভিন্ প্র যু ক্তি বিদদের মধ্যে স্প ষ্ট বোঝাপড়া নিশ্চিত করা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (To ensure clear understanding among different technicians). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (विभिन्न तकनीशियनों के बीच स्पष्ट समझ सुनिश्चित करना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1326,21 +1326,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোনো বস্ তু র ওপর ক্রি য়াশীল অভিকর্ষ জ ত্ব রণ শূ ন্য হলে , তার ওজন কত হবে ?",
-      "hi": "কোনো বস্ তু র ওপর ক্রি য়াশীল অভিকর্ষ জ ত্ব রণ শূ ন্য হলে , তার ওজন কত হবে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If the acceleration due to gravity acting on an object is zero, what will be its weight?",
+      "hi": "यदि किसी वस्तु पर क्रियाशील गुरुत्वीय त्वरण शून्य हो, तो उसका भार कितना होगा?"
     },
     "options": {
       "en": [
-        "অসীম",
-        "দ্বি গুণ",
-        "শূ ন্য",
-        "ভরের সমান"
+        "Infinite",
+        "Double",
+        "Zero",
+        "Equal to mass"
       ],
       "hi": [
-        "অসীম",
-        "দ্বি গুণ",
-        "শূ ন্য",
-        "ভরের সমান"
+        "अनंत",
+        "दोगुना",
+        "शून्य",
+        "द्रव्यमान के बराबर"
       ]
     },
     "correctIndex": 2,
@@ -1348,8 +1348,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (শূ ন্য). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (শূ ন্য)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Zero). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (शून्य)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1359,21 +1359,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি SCADA- নিয় ন্ত্রি ত জল শোধন প্ল্যান্টে , নেটওয়ার্ক ব্যর্থ তার সময় প্র ক্রি য়ার স্থায়ি ত্ব নিশ্চিত করতে বিকেন্ দ্রী ভূ ত নিয় ত্র ন্ ণ স্টে শনগুলির (decentralized control stations) প্রাথমিক ভূ মিকা কী ?",
-      "hi": "একটি SCADA- নিয় ন্ত্রি ত জল শোধন প্ল্যান্টে , নেটওয়ার্ক ব্যর্থ তার সময় প্র ক্রি য়ার স্থায়ি ত্ব নিশ্চিত করতে বিকেন্ দ্রী ভূ ত নিয় ত্র ন্ ণ স্টে শনগুলির (decentralized control stations) প্রাথমিক ভূ মিকা কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a SCADA-controlled water treatment plant, what is the primary role of decentralized control stations to ensure process stability during network failure?",
+      "hi": "SCADA-नियंत्रित जल शोधन संयंत्र में, नेटवर्क विफलता के दौरान प्रक्रिया की स्थिरता सुनिश्चित करने के लिए विकेंद्रीकृत नियंत्रण स्टेशनों (decentralized control stations) की प्राथमिक भूमिका क्या है?"
     },
     "options": {
       "en": [
-        "প্র ক্রি য়া নিয় ত্র ন্ ণের দায়ি ত্ব গ্র হণের জন্য বিকেন্ দ্রী ভূ ত স্টে শনগুলো রিমোট ব্যাকআপের অপেক্ষায় থাকে",
-        "কেন্ দ্রীয় কমান্ ড (central commands) পু নরায় চালু না হওয়া পর্য ত ন্ সমস্ ত নিয় ত্র ন্ ণ স্টে শন কার্য ক্র ম বন্ধ করে দেয় যোগাযোগ ব্যবস্থা পু নরায় চালু না হওয়া পর্য ত ন্ প্র তিটি",
-        "বিকেন্ দ্রী ভূ ত নিয় ন্ ণ স্টে শন স্বাধীনভাবে তাদের স্থানীয় ত্র প্র ক্রি য়াগুলো পরিচালনা করতে থাকে",
-        "নেটওয়ার্ক মেরামতের সময় স্থানীয় প্র ক্রি য়াগুলি (local processes) স্ থ গিত রাখা হয়"
+        "Decentralized stations wait for remote backup to take over process control",
+        "All control stations stop functioning until central commands resume",
+        "Decentralized control stations continue to operate their local processes independently",
+        "Local processes are kept suspended during network repair"
       ],
       "hi": [
-        "প্র ক্রি য়া নিয় ত্র ন্ ণের দায়ি ত্ব গ্র হণের জন্য বিকেন্ দ্রী ভূ ত স্টে শনগুলো রিমোট ব্যাকআপের অপেক্ষায় থাকে",
-        "কেন্ দ্রীয় কমান্ ড (central commands) পু নরায় চালু না হওয়া পর্য ত ন্ সমস্ ত নিয় ত্র ন্ ণ স্টে শন কার্য ক্র ম বন্ধ করে দেয় যোগাযোগ ব্যবস্থা পু নরায় চালু না হওয়া পর্য ত ন্ প্র তিটি",
-        "বিকেন্ দ্রী ভূ ত নিয় ন্ ণ স্টে শন স্বাধীনভাবে তাদের স্থানীয় ত্র প্র ক্রি য়াগুলো পরিচালনা করতে থাকে",
-        "নেটওয়ার্ক মেরামতের সময় স্থানীয় প্র ক্রি য়াগুলি (local processes) স্ থ গিত রাখা হয়"
+        "विकेंद्रीकृत स्टेशन प्रक्रिया नियंत्रण संभालने के लिए रिमोट बैकअप की प्रतीक्षा करते हैं",
+        "केंद्रीय आदेश (central commands) फिर शुरू न होने तक सभी नियंत्रण स्टेशन कार्य बंद कर देते हैं",
+        "विकेंद्रीकृत नियंत्रण स्टेशन स्वतंत्र रूप से अपनी स्थानीय प्रक्रियाएँ चलाते रहते हैं",
+        "नेटवर्क मरम्मत के समय स्थानीय प्रक्रियाएँ (local processes) स्थगित रखी जाती हैं"
       ]
     },
     "correctIndex": 2,
@@ -1381,8 +1381,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (বিকেন্ দ্রী ভূ ত নিয় ন্ ণ স্টে শন স্বাধীনভাবে তাদের স্থানীয় ত্র প্র ক্রি য়াগুলো পরিচালনা করতে থাকে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (বিকেন্ দ্রী ভূ ত নিয় ন্ ণ স্টে শন স্বাধীনভাবে তাদের স্থানীয় ত্র প্র ক্রি য়াগুলো পরিচালনা করতে থাকে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Decentralized control stations continue to operate their local processes independently). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (विकेंद्रीकृत नियंत्रण स्टेशन स्वतंत्र रूप से अपनी स्थानीय प्रक्रियाएँ चलाते रहते हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1392,21 +1392,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "অন / অফ (on/off) পরিষেবার জন্য এমন একটি কন্ট্রোল ভালভ চয় ন করতে হবে , যা খোলার পরে ন্যূনতম ভালভ ট্র্যাভেলের (minimal valve travel) সাথে উচ্চ প্র বাহ হার (high flow rate) সরবরাহ করা যায় । কোন ভালভ বৈশিষ্ট্যটি সবচেয়ে উপযু ক্ত ?",
-      "hi": "অন / অফ (on/off) পরিষেবার জন্য এমন একটি কন্ট্রোল ভালভ চয় ন করতে হবে , যা খোলার পরে ন্যূনতম ভালভ ট্র্যাভেলের (minimal valve travel) সাথে উচ্চ প্র বাহ হার (high flow rate) সরবরাহ করা যায় । কোন ভালভ বৈশিষ্ট্যটি সবচেয়ে উপযু ক্ত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A control valve has to be selected for on/off service, which can provide high flow rate with minimal valve travel after opening. Which valve characteristic is most suitable?",
+      "hi": "ऑन/ऑफ (on/off) सेवा के लिए ऐसा कंट्रोल वाल्व चुनना है, जो खुलने के बाद न्यूनतम वाल्व ट्रैवल (minimal valve travel) के साथ उच्च प्रवाह दर (high flow rate) दे सके। कौन-सी वाल्व विशेषता सबसे उपयुक्त है?"
     },
     "options": {
       "en": [
-        "দ্রুত খু লতে পারা যায় (Quick opening)",
-        "রৈখিক (Linear)",
-        "সমান শতাংশ (Equal percentage)",
-        "ধীর প্র তিক্রি য়া (Slow response)"
+        "Quick opening",
+        "Linear",
+        "Equal percentage",
+        "Slow response"
       ],
       "hi": [
-        "দ্রুত খু লতে পারা যায় (Quick opening)",
-        "রৈখিক (Linear)",
-        "সমান শতাংশ (Equal percentage)",
-        "ধীর প্র তিক্রি য়া (Slow response)"
+        "त्वरित खुलने वाला (Quick opening)",
+        "रैखिक (Linear)",
+        "समान प्रतिशत (Equal percentage)",
+        "धीमी प्रतिक्रिया (Slow response)"
       ]
     },
     "correctIndex": 0,
@@ -1414,8 +1414,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (দ্রুত খু লতে পারা যায় (Quick opening)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (দ্রুত খু লতে পারা যায় (Quick opening))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Quick opening). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (त्वरित खुलने वाला (Quick opening))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1425,21 +1425,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একজন টেকনিশিয়ানকে চু ল্লি র (furnace) দরজা না খু লেই এর ভেতরের তাপমাত্রা পরিমাপ করতে হবে। তড়ি ৎচৌম্ব কীয় বিকিরণের কোন নীতিটি এই কাজের জন্য পাইরোমেট্রি কে (pyrometry) উপযু ক্ত করে তোলে ?",
-      "hi": "একজন টেকনিশিয়ানকে চু ল্লি র (furnace) দরজা না খু লেই এর ভেতরের তাপমাত্রা পরিমাপ করতে হবে। তড়ি ৎচৌম্ব কীয় বিকিরণের কোন নীতিটি এই কাজের জন্য পাইরোমেট্রি কে (pyrometry) উপযু ক্ত করে তোলে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A technician has to measure the temperature inside a furnace without opening its door. Which principle of electromagnetic radiation makes pyrometry suitable for this work?",
+      "hi": "एक तकनीशियन को भट्टी (furnace) का दरवाज़ा खोले बिना उसके अंदर का तापमान मापना है। विद्युतचुंबकीय विकिरण का कौन-सा सिद्धांत पायरोमेट्री (pyrometry) को इस कार्य के लिए उपयुक्त बनाता है?"
     },
     "options": {
       "en": [
-        "বস্ তু সমূ হ চারপাশের সমস্ ত আলোক শক্তি শোষণ করে",
-        "বস্ তু সমূ হ তাদের তাপমাত্রার সমানু পাতিক হারে বিকিরণ নির্গ ত করে",
-        "বস্ তু সমূ হ বাতাসের মাধ্যমে তাপ পরিবহন করে",
-        "বস্ তু সমূ হ কেবল দৃ শ্যমান আলো প্র তিফলিত করে"
+        "Objects absorb all light energy around them",
+        "Objects emit radiation at a rate proportional to their temperature",
+        "Objects conduct heat through air",
+        "Objects reflect only visible light"
       ],
       "hi": [
-        "বস্ তু সমূ হ চারপাশের সমস্ ত আলোক শক্তি শোষণ করে",
-        "বস্ তু সমূ হ তাদের তাপমাত্রার সমানু পাতিক হারে বিকিরণ নির্গ ত করে",
-        "বস্ তু সমূ হ বাতাসের মাধ্যমে তাপ পরিবহন করে",
-        "বস্ তু সমূ হ কেবল দৃ শ্যমান আলো প্র তিফলিত করে"
+        "वस्तुएँ अपने आस-पास की सारी प्रकाश ऊर्जा अवशोषित करती हैं",
+        "वस्तुएँ अपने तापमान के समानुपाती दर से विकिरण उत्सर्जित करती हैं",
+        "वस्तुएँ हवा के माध्यम से ऊष्मा का चालन करती हैं",
+        "वस्तुएँ केवल दृश्य प्रकाश परावर्तित करती हैं"
       ]
     },
     "correctIndex": 1,
@@ -1447,8 +1447,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (বস্ তু সমূ হ তাদের তাপমাত্রার সমানু পাতিক হারে বিকিরণ নির্গ ত করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (বস্ তু সমূ হ তাদের তাপমাত্রার সমানু পাতিক হারে বিকিরণ নির্গ ত করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Objects emit radiation at a rate proportional to their temperature). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (वस्तुएँ अपने तापमान के समानुपाती दर से विकिरण उत्सर्जित करती हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1458,21 +1458,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি বুু লিয়ান (Boolean) ভেরিয়ে বল নিচের কোন মানগুলো ধারণ করতে পারে ?",
-      "hi": "একটি বুু লিয়ান (Boolean) ভেরিয়ে বল নিচের কোন মানগুলো ধারণ করতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which of the following values can a Boolean variable hold?",
+      "hi": "बूलियन (Boolean) वेरिएबल निम्नलिखित में से कौन-से मान धारण कर सकता है?"
     },
     "options": {
       "en": [
-        "1 বা 0",
-        "0 বা 2",
-        "0.5 বা 1",
-        "1 বা -1"
+        "1 or 0",
+        "0 or 2",
+        "0.5 or 1",
+        "1 or -1"
       ],
       "hi": [
-        "1 বা 0",
-        "0 বা 2",
-        "0.5 বা 1",
-        "1 বা -1"
+        "1 या 0",
+        "0 या 2",
+        "0.5 या 1",
+        "1 या -1"
       ]
     },
     "correctIndex": 0,
@@ -1480,8 +1480,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (1 বা 0). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (1 বা 0)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (1 or 0). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (1 या 0)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1491,21 +1491,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ইঞ্জিনিয়ারিং ড্র য়িং - এর ক্ষেত্রে , উৎপাদনের জন্য টেকনিক্যাল স্কে চ তৈরি করার সময় কোনো যন্ ত্রাংশের লু কানো প্রান্ ত গুলি দেখানোর জন্য কোন রীতি ব্যবহার করা হয় ?",
-      "hi": "ইঞ্জিনিয়ারিং ড্র য়িং - এর ক্ষেত্রে , উৎপাদনের জন্য টেকনিক্যাল স্কে চ তৈরি করার সময় কোনো যন্ ত্রাংশের লু কানো প্রান্ ত গুলি দেখানোর জন্য কোন রীতি ব্যবহার করা হয় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In engineering drawing, which convention is used to show the hidden edges of a part while making a technical sketch for manufacturing?",
+      "hi": "इंजीनियरिंग ड्रॉइंग में, निर्माण के लिए तकनीकी स्केच बनाते समय किसी पुर्जे के छिपे किनारों को दिखाने के लिए कौन-सी रीति उपयोग की जाती है?"
     },
     "options": {
       "en": [
-        "সরু ড্যাশযু ক্ত রেখা (Thin dashed line)",
-        "ফ্রি হ্যান্ড রেখা (Freehand line)",
-        "মোটা অবিচ্ছিন্ রেখা (Thick continuous line)",
-        "সরু চেইন রেখা (Thin chain line)"
+        "Thin dashed line",
+        "Freehand line",
+        "Thick continuous line",
+        "Thin chain line"
       ],
       "hi": [
-        "সরু ড্যাশযু ক্ত রেখা (Thin dashed line)",
-        "ফ্রি হ্যান্ড রেখা (Freehand line)",
-        "মোটা অবিচ্ছিন্ রেখা (Thick continuous line)",
-        "সরু চেইন রেখা (Thin chain line)"
+        "पतली डैशयुक्त रेखा (Thin dashed line)",
+        "फ्रीहैंड रेखा (Freehand line)",
+        "मोटी अविच्छिन्न रेखा (Thick continuous line)",
+        "पतली चेन रेखा (Thin chain line)"
       ]
     },
     "correctIndex": 0,
@@ -1513,8 +1513,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (সরু ড্যাশযু ক্ত রেখা (Thin dashed line)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (সরু ড্যাশযু ক্ত রেখা (Thin dashed line))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Thin dashed line). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (पतली डैशयुक्त रेखा (Thin dashed line))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1524,21 +1524,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একজন রক্ষণাবেক্ষণ ইঞ্জিনিয়ার এমন একটি স্থানের জন্য তাপমাত্রা পরিমাপক যন্ ত্র চয় ন করছেন যেখানে সরলতা , মজবু ত গঠন এবং নির্ভ রযোগ্যতা অপরিহার্য । অন্য যন্ত্রে র পরিবর্তে ওই ইঞ্জিনিয়ার কেন ' ফিল্ড সিস্টে ম ' (filled system) যন্ ত্র গুলো বেছে নিতে পারেন ?",
-      "hi": "একজন রক্ষণাবেক্ষণ ইঞ্জিনিয়ার এমন একটি স্থানের জন্য তাপমাত্রা পরিমাপক যন্ ত্র চয় ন করছেন যেখানে সরলতা , মজবু ত গঠন এবং নির্ভ রযোগ্যতা অপরিহার্য । অন্য যন্ত্রে র পরিবর্তে ওই ইঞ্জিনিয়ার কেন ' ফিল্ড সিস্টে ম ' (filled system) যন্ ত্র গুলো বেছে নিতে পারেন ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A maintenance engineer is selecting a temperature measuring instrument for a place where simplicity, robust construction and reliability are essential. Why might the engineer choose 'filled system' instruments over other instruments?",
+      "hi": "एक रखरखाव इंजीनियर ऐसे स्थान के लिए तापमान मापक यंत्र चुन रहा है जहाँ सरलता, मज़बूत बनावट और विश्वसनीयता आवश्यक है। इंजीनियर अन्य यंत्रों के बजाय 'फिल्ड सिस्टम' (filled system) यंत्र क्यों चुन सकता है?"
     },
     "options": {
       "en": [
-        "এগুলো সব দিক থেকেই দ্বি - ধাতব উপাদানের চেয়ে উৎকৃ ষ্ট ।",
-        "এগুলোর গঠন মজবু ত ও সরল এবং রক্ষণাবেক্ষণ করা সহজ।",
-        "এগুলো উচ্চ তাপমাত্রা পরিমাপের জন্য উপযু ক্ত নয় ।",
-        "এগুলোর রক্ষণাবেক্ষণ প্র ক্রি য়া জটি ল।"
+        "They are superior to bimetallic elements in every respect.",
+        "Their construction is robust and simple and maintenance is easy.",
+        "They are not suitable for measuring high temperature.",
+        "Their maintenance process is complex."
       ],
       "hi": [
-        "এগুলো সব দিক থেকেই দ্বি - ধাতব উপাদানের চেয়ে উৎকৃ ষ্ট ।",
-        "এগুলোর গঠন মজবু ত ও সরল এবং রক্ষণাবেক্ষণ করা সহজ।",
-        "এগুলো উচ্চ তাপমাত্রা পরিমাপের জন্য উপযু ক্ত নয় ।",
-        "এগুলোর রক্ষণাবেক্ষণ প্র ক্রি য়া জটি ল।"
+        "ये हर दृष्टि से द्वि-धात्विक तत्वों से श्रेष्ठ हैं।",
+        "इनकी बनावट मज़बूत और सरल है तथा रखरखाव आसान है।",
+        "ये उच्च तापमान मापने के लिए उपयुक्त नहीं हैं।",
+        "इनकी रखरखाव प्रक्रिया जटिल है।"
       ]
     },
     "correctIndex": 1,
@@ -1546,8 +1546,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (এগুলোর গঠন মজবু ত ও সরল এবং রক্ষণাবেক্ষণ করা সহজ।). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (এগুলোর গঠন মজবু ত ও সরল এবং রক্ষণাবেক্ষণ করা সহজ।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Their construction is robust and simple and maintenance is easy.). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (इनकी बनावट मज़बूत और सरल है तथा रखरखाव आसान है।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1557,21 +1557,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি স্ট্যান্ডার্ড ডিজিটাল মাল্টি মিটার ব্যবহার করে নিচের কোন পরিমাপের কাজটি করা যায় না ?",
-      "hi": "একটি স্ট্যান্ডার্ড ডিজিটাল মাল্টি মিটার ব্যবহার করে নিচের কোন পরিমাপের কাজটি করা যায় না ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which of the following measurement tasks cannot be done using a standard digital multimeter?",
+      "hi": "मानक डिजिटल मल्टीमीटर का उपयोग करके निम्नलिखित में से कौन-सा मापन कार्य नहीं किया जा सकता?"
     },
     "options": {
       "en": [
-        "রোধ",
-        "বৈদ্যুতিক শক্তি",
-        "তড়ি ৎ প্র বাহ",
-        "সার্কিট কন্টি নিউটি টেস্ ট"
+        "Resistance",
+        "Electric power",
+        "Electric current",
+        "Circuit continuity test"
       ],
       "hi": [
-        "রোধ",
-        "বৈদ্যুতিক শক্তি",
-        "তড়ি ৎ প্র বাহ",
-        "সার্কিট কন্টি নিউটি টেস্ ট"
+        "प्रतिरोध",
+        "विद्युत शक्ति",
+        "विद्युत धारा",
+        "सर्किट कंटिन्यूटी टेस्ट"
       ]
     },
     "correctIndex": 1,
@@ -1579,8 +1579,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (বৈদ্যুতিক শক্তি). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (বৈদ্যুতিক শক্তি)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Electric power). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (विद्युत शक्ति)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1590,21 +1590,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "নিউম্যাটি ক রেকর্ডারের একটি প্র ধান উপাদান কোনটি ?",
-      "hi": "নিউম্যাটি ক রেকর্ডারের একটি প্র ধান উপাদান কোনটি ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which is a main component of a pneumatic recorder?",
+      "hi": "न्यूमेटिक रिकॉर्डर का एक मुख्य घटक कौन-सा है?"
     },
     "options": {
       "en": [
-        "রেজিস্ ট র",
-        "থার্মোকাপল",
-        "বোর্ড ন টি উব",
-        "পু লি"
+        "Resistor",
+        "Thermocouple",
+        "Bourdon tube",
+        "Pulley"
       ],
       "hi": [
-        "রেজিস্ ট র",
-        "থার্মোকাপল",
-        "বোর্ড ন টি উব",
-        "পু লি"
+        "रेज़िस्टर",
+        "थर्मोकपल",
+        "बोर्डन ट्यूब",
+        "पुली"
       ]
     },
     "correctIndex": 2,
@@ -1612,8 +1612,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (বোর্ড ন টি উব). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (বোর্ড ন টি উব)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Bourdon tube). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (बोर्डन ट्यूब)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1623,21 +1623,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ইঞ্জিনিয়ারিং ড্র য়িংয়ে ব্যবহৃ ত ইলেকট্র নিক চিহ্নে র ক্ষেত্রে , একটি স্কি মেটি ক ডায়াগ্রামে ' ভেরিয়ে বল রেজিস্ ট র '- কে নির্দে শ করতে সাধারণত কোন চিহ্ ন টি ব্যবহার করা হয় — যার অনন্য গ্রাফিক্যাল বৈশিষ্ট্য এটি কে ' ফিক্সড রেজিস্ ট র ' এর থেকে আলাদা করে ?",
-      "hi": "ইঞ্জিনিয়ারিং ড্র য়িংয়ে ব্যবহৃ ত ইলেকট্র নিক চিহ্নে র ক্ষেত্রে , একটি স্কি মেটি ক ডায়াগ্রামে ' ভেরিয়ে বল রেজিস্ ট র '- কে নির্দে শ করতে সাধারণত কোন চিহ্ ন টি ব্যবহার করা হয় — যার অনন্য গ্রাফিক্যাল বৈশিষ্ট্য এটি কে ' ফিক্সড রেজিস্ ট র ' এর থেকে আলাদা করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "For electronic symbols used in engineering drawing, which symbol is generally used in a schematic diagram to indicate a 'variable resistor' — whose unique graphical feature distinguishes it from a 'fixed resistor'?",
+      "hi": "इंजीनियरिंग ड्रॉइंग में उपयोग किए जाने वाले इलेक्ट्रॉनिक चिह्नों में, स्कीमैटिक डायग्राम में 'वेरिएबल रेज़िस्टर' को दर्शाने के लिए सामान्यतः कौन-सा चिह्न उपयोग किया जाता है — जिसकी अनोखी ग्राफ़िकल विशेषता उसे 'फिक्स्ड रेज़िस्टर' से अलग करती है?"
     },
     "options": {
       "en": [
-        "একটি আয় তক্ষেত্রকে আড়াআড়ি ভাবে অতিক্র ম করা একটি তীরচিহ্ ন",
-        "ভিতরে ক্র স চিহ্ ন সহ একটি বৃ ত্ত",
-        "সমান্ ত রাল রেখাসহ একটি আয় তক্ষেত্র",
-        "দু টি বিন্দু সহ একটি জিগ - জ্যাগ রেখা"
+        "An arrow crossing a rectangle diagonally",
+        "A circle with a cross inside",
+        "A rectangle with parallel lines",
+        "A zig-zag line with two dots"
       ],
       "hi": [
-        "একটি আয় তক্ষেত্রকে আড়াআড়ি ভাবে অতিক্র ম করা একটি তীরচিহ্ ন",
-        "ভিতরে ক্র স চিহ্ ন সহ একটি বৃ ত্ত",
-        "সমান্ ত রাল রেখাসহ একটি আয় তক্ষেত্র",
-        "দু টি বিন্দু সহ একটি জিগ - জ্যাগ রেখা"
+        "एक आयत को तिरछे पार करता हुआ तीर",
+        "अंदर क्रॉस चिह्न वाला वृत्त",
+        "समांतर रेखाओं वाला आयत",
+        "दो बिंदुओं वाली ज़िग-ज़ैग रेखा"
       ]
     },
     "correctIndex": 0,
@@ -1645,8 +1645,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (একটি আয় তক্ষেত্রকে আড়াআড়ি ভাবে অতিক্র ম করা একটি তীরচিহ্ ন). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (একটি আয় তক্ষেত্রকে আড়াআড়ি ভাবে অতিক্র ম করা একটি তীরচিহ্ ন)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (An arrow crossing a rectangle diagonally). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (एक आयत को तिरछे पार करता हुआ तीर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1656,8 +1656,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি অপ - অ্যাম্প ডিফারেনশিয়াল অ্যামপ্লি ফায়ারের ডিফারেনশিয়াল গেইন (A ) হলো 100 এবং কমন - মোড গেইন (A ) 0.01 হলে , ডেসিবেল d c (dB) এককে এর কমন - মোড রিজেকশন রেশিও (CMRR) কত ?",
-      "hi": "একটি অপ - অ্যাম্প ডিফারেনশিয়াল অ্যামপ্লি ফায়ারের ডিফারেনশিয়াল গেইন (A ) হলো 100 এবং কমন - মোড গেইন (A ) 0.01 হলে , ডেসিবেল d c (dB) এককে এর কমন - মোড রিজেকশন রেশিও (CMRR) কত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If the differential gain (Ad) of an op-amp differential amplifier is 100 and the common-mode gain (Ac) is 0.01, what is its common-mode rejection ratio (CMRR) in decibel (dB)?",
+      "hi": "यदि एक ऑप-एम्प डिफरेंशियल एम्पलीफायर का डिफरेंशियल गेन (Ad) 100 और कॉमन-मोड गेन (Ac) 0.01 है, तो डेसिबल (dB) में इसका कॉमन-मोड रिजेक्शन रेशियो (CMRR) कितना है?"
     },
     "options": {
       "en": [
@@ -1689,21 +1689,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি আয় তাকার ট্যাঙ্কের পরিমাপ হলো 2 মিটার দৈর্ঘ্য , 1 মিটার প্র স্ থ এবং 0.5 মিটার উচ্চতা। এর আয় তন প্র কাশ করার জন্য কোন লব্ ধ এককটি ব্যবহার করা উচিত ?",
-      "hi": "একটি আয় তাকার ট্যাঙ্কের পরিমাপ হলো 2 মিটার দৈর্ঘ্য , 1 মিটার প্র স্ থ এবং 0.5 মিটার উচ্চতা। এর আয় তন প্র কাশ করার জন্য কোন লব্ ধ এককটি ব্যবহার করা উচিত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "The measurements of a rectangular tank are 2 metre length, 1 metre width and 0.5 metre height. Which derived unit should be used to express its volume?",
+      "hi": "एक आयताकार टैंक का माप 2 मीटर लंबाई, 1 मीटर चौड़ाई और 0.5 मीटर ऊँचाई है। इसका आयतन व्यक्त करने के लिए कौन-सी व्युत्पन्न इकाई उपयोग करनी चाहिए?"
     },
     "options": {
       "en": [
-        "ঘন মিলিমিটার",
-        "ঘন মিটার",
-        "ঘন গজ",
-        "ঘন ফু ট"
+        "Cubic millimetre",
+        "Cubic metre",
+        "Cubic yard",
+        "Cubic foot"
       ],
       "hi": [
-        "ঘন মিলিমিটার",
-        "ঘন মিটার",
-        "ঘন গজ",
-        "ঘন ফু ট"
+        "घन मिलीमीटर",
+        "घन मीटर",
+        "घन गज़",
+        "घन फुट"
       ]
     },
     "correctIndex": 1,
@@ -1711,8 +1711,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (ঘন মিটার). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (ঘন মিটার)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Cubic metre). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (घन मीटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1722,21 +1722,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "নিউম্যাটি ক সার্কিটের কোন উপাদানটি সংকু চিত (compressed) বাতাসের প্র বাহ শুরু ও বন্ধ করার জন্য দায়ী ?",
-      "hi": "নিউম্যাটি ক সার্কিটের কোন উপাদানটি সংকু চিত (compressed) বাতাসের প্র বাহ শুরু ও বন্ধ করার জন্য দায়ী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which component of a pneumatic circuit is responsible for starting and stopping the flow of compressed air?",
+      "hi": "न्यूमेटिक सर्किट का कौन-सा घटक संपीड़ित (compressed) हवा के प्रवाह को शुरू और बंद करने के लिए ज़िम्मेदार है?"
     },
     "options": {
       "en": [
-        "কম্প্রে সার",
-        "ডাইরেকশনাল কন্ট্রোল ভালভ",
-        "ফিল্টার",
-        "অ্যাকচু য়ে টর"
+        "Compressor",
+        "Directional control valve",
+        "Filter",
+        "Actuator"
       ],
       "hi": [
-        "কম্প্রে সার",
-        "ডাইরেকশনাল কন্ট্রোল ভালভ",
-        "ফিল্টার",
-        "অ্যাকচু য়ে টর"
+        "कंप्रेसर",
+        "डायरेक्शनल कंट्रोल वाल्व",
+        "फिल्टर",
+        "एक्चुएटर"
       ]
     },
     "correctIndex": 1,
@@ -1744,8 +1744,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (ডাইরেকশনাল কন্ট্রোল ভালভ). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (ডাইরেকশনাল কন্ট্রোল ভালভ)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Directional control valve). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (डायरेक्शनल कंट्रोल वाल्व)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1755,21 +1755,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একজন টেকনিশিয়ান একটি ফিল্ড এফেক্ট ট্রানজিস্ ট র (FET) এর সাথে একটি বাইপোলার জাংশন ট্রানজিস্ ট র (BJT) এর তু লনা করে দেখতে পান যে , FET এর ইনপু ট টার্মিনালে ইনপু ট রেজিস্ট্যান্স অনেক বেশি। FET এর কোন বৈশিষ্ট্যের কারণে এই আচরণটি ঘটে ?",
-      "hi": "একজন টেকনিশিয়ান একটি ফিল্ড এফেক্ট ট্রানজিস্ ট র (FET) এর সাথে একটি বাইপোলার জাংশন ট্রানজিস্ ট র (BJT) এর তু লনা করে দেখতে পান যে , FET এর ইনপু ট টার্মিনালে ইনপু ট রেজিস্ট্যান্স অনেক বেশি। FET এর কোন বৈশিষ্ট্যের কারণে এই আচরণটি ঘটে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A technician, comparing a field effect transistor (FET) with a bipolar junction transistor (BJT), finds that the input resistance at the input terminal of the FET is much higher. Due to which feature of the FET does this behaviour occur?",
+      "hi": "एक तकनीशियन फील्ड इफेक्ट ट्रांजिस्टर (FET) की बाइपोलर जंक्शन ट्रांजिस्टर (BJT) से तुलना करके पाता है कि FET के इनपुट टर्मिनल पर इनपुट प्रतिरोध बहुत अधिक है। FET के किस गुण के कारण यह व्यवहार होता है?"
     },
     "options": {
       "en": [
-        "উচ্চ সোর্স কারেন্ট (source current)",
-        "খু ব কম গেট কারেন্ট (gate current)",
-        "খু ব কম ড্রে ন কারেন্ট (drain current)",
-        "কম ড্রে ন ভোল্টে জ (drain voltage)"
+        "High source current",
+        "Very low gate current",
+        "Very low drain current",
+        "Low drain voltage"
       ],
       "hi": [
-        "উচ্চ সোর্স কারেন্ট (source current)",
-        "খু ব কম গেট কারেন্ট (gate current)",
-        "খু ব কম ড্রে ন কারেন্ট (drain current)",
-        "কম ড্রে ন ভোল্টে জ (drain voltage)"
+        "उच्च सोर्स धारा (source current)",
+        "बहुत कम गेट धारा (gate current)",
+        "बहुत कम ड्रेन धारा (drain current)",
+        "कम ड्रेन वोल्टेज (drain voltage)"
       ]
     },
     "correctIndex": 1,
@@ -1777,8 +1777,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (খু ব কম গেট কারেন্ট (gate current)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (খু ব কম গেট কারেন্ট (gate current))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Very low gate current). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (बहुत कम गेट धारा (gate current))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1788,21 +1788,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন বৈশিষ্ট্যটি একটি স্প্লি ট - বডি বল ভালভকে ( split-body ball valve) একটি ওয়ান - পিস বল ভালভ (one-piece ball valve) থেকে আলাদা করে ?",
-      "hi": "কোন বৈশিষ্ট্যটি একটি স্প্লি ট - বডি বল ভালভকে ( split-body ball valve) একটি ওয়ান - পিস বল ভালভ (one-piece ball valve) থেকে আলাদা করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which feature distinguishes a split-body ball valve from a one-piece ball valve?",
+      "hi": "कौन-सा गुण स्प्लिट-बॉडी बॉल वाल्व (split-body ball valve) को वन-पीस बॉल वाल्व (one-piece ball valve) से अलग करता है?"
     },
     "options": {
       "en": [
-        "এটি শুধু মাত্র নিউম্যাটি ক অ্যাকচু য়ে টরের সাহায্যে কাজ করে।",
-        "এটি প্র বাহ নিয় ত্র ন্ ণের জন্য একটি নমনীয় ডায়াফ্রাম ব্যবহার করে।",
-        "এর বডি দু ই বা ততোধিক পৃ থক অংশ নিয়ে গঠি ত যা বোল্ ট দিয়ে একসাথে যু ক্ত থাকে , ফলে এর রক্ষণাবেক্ষণ সহজ হয় ।",
-        "এটি একটি স্লাইডিং গেট ব্যবহার করে প্র বাহ নিয় ত্র ন্ ণ করে।"
+        "It works only with the help of a pneumatic actuator.",
+        "It uses a flexible diaphragm for flow control.",
+        "Its body consists of two or more separate parts joined together with bolts, making its maintenance easy.",
+        "It controls flow using a sliding gate."
       ],
       "hi": [
-        "এটি শুধু মাত্র নিউম্যাটি ক অ্যাকচু য়ে টরের সাহায্যে কাজ করে।",
-        "এটি প্র বাহ নিয় ত্র ন্ ণের জন্য একটি নমনীয় ডায়াফ্রাম ব্যবহার করে।",
-        "এর বডি দু ই বা ততোধিক পৃ থক অংশ নিয়ে গঠি ত যা বোল্ ট দিয়ে একসাথে যু ক্ত থাকে , ফলে এর রক্ষণাবেক্ষণ সহজ হয় ।",
-        "এটি একটি স্লাইডিং গেট ব্যবহার করে প্র বাহ নিয় ত্র ন্ ণ করে।"
+        "यह केवल न्यूमेटिक एक्चुएटर की मदद से कार्य करता है।",
+        "यह प्रवाह नियंत्रण के लिए लचीले डायाफ्राम का उपयोग करता है।",
+        "इसकी बॉडी दो या अधिक अलग भागों से बनी होती है जो बोल्ट से जुड़े होते हैं, जिससे इसका रखरखाव आसान होता है।",
+        "यह स्लाइडिंग गेट का उपयोग करके प्रवाह नियंत्रित करता है।"
       ]
     },
     "correctIndex": 2,
@@ -1810,8 +1810,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (এর বডি দু ই বা ততোধিক পৃ থক অংশ নিয়ে গঠি ত যা বোল্ ট দিয়ে একসাথে যু ক্ত থাকে , ফলে এর রক্ষণাবেক্ষণ সহজ হয় ।). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (এর বডি দু ই বা ততোধিক পৃ থক অংশ নিয়ে গঠি ত যা বোল্ ট দিয়ে একসাথে যু ক্ত থাকে , ফলে এর রক্ষণাবেক্ষণ সহজ হয় ।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Its body consists of two or more separate parts joined together with bolts, making its maintenance easy.). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (इसकी बॉडी दो या अधिक अलग भागों से बनी होती है जो बोल्ट से जुड़े होते हैं, जिससे इसका रखरखाव आसान होता है।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1821,21 +1821,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একজন রক্ষণাবেক্ষণ প্র কৌশলীকে একটি খাদ্য প্র ক্রি য়াকরণ কারখানায় হাইড্রোলিক সিস্টে মের শক্তি - দক্ষতা (energy efficiency) বৃ দ্ধি র দায়ি ত্ব দেওয়া হয়ে ছে। এই লক্ষ্য অর্জ নের জন্য হাইড্রোলিক ফ্ লু ইডের কোন বৈশিষ্ট্যটি কে সবচেয়ে গুরুত্ব পূ র্ণ হিসেবে বিবেচনা করা উচিত ?",
-      "hi": "একজন রক্ষণাবেক্ষণ প্র কৌশলীকে একটি খাদ্য প্র ক্রি য়াকরণ কারখানায় হাইড্রোলিক সিস্টে মের শক্তি - দক্ষতা (energy efficiency) বৃ দ্ধি র দায়ি ত্ব দেওয়া হয়ে ছে। এই লক্ষ্য অর্জ নের জন্য হাইড্রোলিক ফ্ লু ইডের কোন বৈশিষ্ট্যটি কে সবচেয়ে গুরুত্ব পূ র্ণ হিসেবে বিবেচনা করা উচিত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A maintenance engineer has been given the responsibility of increasing the energy efficiency of the hydraulic system in a food processing plant. To achieve this goal, which property of hydraulic fluid should be considered most important?",
+      "hi": "एक रखरखाव इंजीनियर को खाद्य प्रसंस्करण संयंत्र में हाइड्रोलिक सिस्टम की ऊर्जा-दक्षता (energy efficiency) बढ़ाने की ज़िम्मेदारी दी गई है। इस लक्ष्य को प्राप्त करने के लिए हाइड्रोलिक फ्लुइड के किस गुण को सबसे महत्वपूर्ण मानना चाहिए?"
     },
     "options": {
       "en": [
-        "কম অভ্যন্ ত রীণ ঘর্ষ ণ এবং উচ্চ সান্দ্র তা সূ চক (viscosity index)",
-        "অত্যন্ ত উচ্চ ঘনত্ব এবং কম সংনমনযোগ্যতা (compressibility)",
-        "উচ্চ জলীয় উপাদান এবং দ্রুত পৃ থকীকরণ (separation) ক্ষমতা",
-        "দ্রুত সাইক্লিংয়ে র জন্য প্র চু র বাতাস মিশে যাওয়ার (air entrainment) সু যোগ রাখা"
+        "Low internal friction and high viscosity index",
+        "Extremely high density and low compressibility",
+        "High water content and fast separation ability",
+        "Allowing plenty of air entrainment for fast cycling"
       ],
       "hi": [
-        "কম অভ্যন্ ত রীণ ঘর্ষ ণ এবং উচ্চ সান্দ্র তা সূ চক (viscosity index)",
-        "অত্যন্ ত উচ্চ ঘনত্ব এবং কম সংনমনযোগ্যতা (compressibility)",
-        "উচ্চ জলীয় উপাদান এবং দ্রুত পৃ থকীকরণ (separation) ক্ষমতা",
-        "দ্রুত সাইক্লিংয়ে র জন্য প্র চু র বাতাস মিশে যাওয়ার (air entrainment) সু যোগ রাখা"
+        "कम आंतरिक घर्षण और उच्च श्यानता सूचकांक (viscosity index)",
+        "अत्यंत उच्च घनत्व और कम संपीड्यता (compressibility)",
+        "उच्च जलीय मात्रा और तेज़ पृथक्करण (separation) क्षमता",
+        "तेज़ साइक्लिंग के लिए भरपूर हवा मिलने (air entrainment) का अवसर"
       ]
     },
     "correctIndex": 0,
@@ -1843,8 +1843,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (কম অভ্যন্ ত রীণ ঘর্ষ ণ এবং উচ্চ সান্দ্র তা সূ চক (viscosity index)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (কম অভ্যন্ ত রীণ ঘর্ষ ণ এবং উচ্চ সান্দ্র তা সূ চক (viscosity index))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Low internal friction and high viscosity index). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (कम आंतरिक घर्षण और उच्च श्यानता सूचकांक (viscosity index))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1854,21 +1854,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "রিভার্স - বায়াসড PN জংশন ডায়োডের মধ্য দিয়ে কেন অত্যন্ ত সামান্য পরিমাণ তড়ি ৎ প্র বাহিত হয় ?",
-      "hi": "রিভার্স - বায়াসড PN জংশন ডায়োডের মধ্য দিয়ে কেন অত্যন্ ত সামান্য পরিমাণ তড়ি ৎ প্র বাহিত হয় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Why does an extremely small amount of current flow through a reverse-biased PN junction diode?",
+      "hi": "रिवर्स-बायस्ड PN जंक्शन डायोड से अत्यंत अल्प मात्रा में धारा क्यों बहती है?"
     },
     "options": {
       "en": [
-        "মেজরিটি ক্যারিয়ারগুলো (majority carriers) জংশন থেকে দূ রে সরে যায়",
-        "ডিপ্লে শন অঞ্চলটি (depletion region) সম্পূ র্ণ ভাবে অদৃ শ্য হয়ে যায়",
-        "ডায়োডটি অতিরিক্ত হোল (hole) তৈরি করে",
-        "ক্রি স্টালের ভেতরে ইলেকট্র ন চলাচল বন্ধ হয়ে যায়"
+        "Majority carriers move away from the junction",
+        "The depletion region disappears completely",
+        "The diode creates extra holes",
+        "Electron movement inside the crystal stops"
       ],
       "hi": [
-        "মেজরিটি ক্যারিয়ারগুলো (majority carriers) জংশন থেকে দূ রে সরে যায়",
-        "ডিপ্লে শন অঞ্চলটি (depletion region) সম্পূ র্ণ ভাবে অদৃ শ্য হয়ে যায়",
-        "ডায়োডটি অতিরিক্ত হোল (hole) তৈরি করে",
-        "ক্রি স্টালের ভেতরে ইলেকট্র ন চলাচল বন্ধ হয়ে যায়"
+        "मेजॉरिटी कैरियर (majority carriers) जंक्शन से दूर हट जाते हैं",
+        "डिप्लीशन क्षेत्र (depletion region) पूरी तरह गायब हो जाता है",
+        "डायोड अतिरिक्त होल (hole) बनाता है",
+        "क्रिस्टल के अंदर इलेक्ट्रॉन गति बंद हो जाती है"
       ]
     },
     "correctIndex": 0,
@@ -1876,8 +1876,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (মেজরিটি ক্যারিয়ারগুলো (majority carriers) জংশন থেকে দূ রে সরে যায়). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (মেজরিটি ক্যারিয়ারগুলো (majority carriers) জংশন থেকে দূ রে সরে যায়)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Majority carriers move away from the junction). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (मेजॉरिटी कैरियर (majority carriers) जंक्शन से दूर हट जाते हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1887,21 +1887,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "বারংবার পরিমাপের (repeated measurements) ক্ষেত্রে যদৃ চ্ছ ত্রুটি র (random error) প্র ভাব সম্পর্কে কোন বক্ত ব্যটি ঠি ক ?",
-      "hi": "বারংবার পরিমাপের (repeated measurements) ক্ষেত্রে যদৃ চ্ছ ত্রুটি র (random error) প্র ভাব সম্পর্কে কোন বক্ত ব্যটি ঠি ক ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which statement is correct about the effect of random error in repeated measurements?",
+      "hi": "बार-बार मापन (repeated measurements) में यादृच्छिक त्रुटि (random error) के प्रभाव के बारे में कौन-सा कथन सही है?"
     },
     "options": {
       "en": [
-        "এটি ফলাফলকে সর্ব দা প্র কৃ ত মানের নিচে নিয়ে যায়",
-        "এর জন্য ফলাফলগুলোর মান , প্র কৃ ত মানের চারপাশে কম - বেশি সংখ্যাগত মান হিসেবে ছড়ি য়ে ছিটি য়ে থাকে",
-        "এটি প্র তিটি পরিমাপকে একরূপ করে তোলে",
-        "এটি ফলাফলকে সর্ব দা প্র কৃ ত মানের উপরে নিয়ে যায়"
+        "It always brings the result below the true value",
+        "Due to it, the values of results are scattered as higher and lower numerical values around the true value",
+        "It makes every measurement identical",
+        "It always brings the result above the true value"
       ],
       "hi": [
-        "এটি ফলাফলকে সর্ব দা প্র কৃ ত মানের নিচে নিয়ে যায়",
-        "এর জন্য ফলাফলগুলোর মান , প্র কৃ ত মানের চারপাশে কম - বেশি সংখ্যাগত মান হিসেবে ছড়ি য়ে ছিটি য়ে থাকে",
-        "এটি প্র তিটি পরিমাপকে একরূপ করে তোলে",
-        "এটি ফলাফলকে সর্ব দা প্র কৃ ত মানের উপরে নিয়ে যায়"
+        "यह परिणाम को हमेशा वास्तविक मान से नीचे ले जाती है",
+        "इसके कारण परिणामों के मान वास्तविक मान के आस-पास कम-अधिक संख्यात्मक मानों के रूप में बिखरे रहते हैं",
+        "यह प्रत्येक मापन को एक समान बना देती है",
+        "यह परिणाम को हमेशा वास्तविक मान से ऊपर ले जाती है"
       ]
     },
     "correctIndex": 1,
@@ -1909,8 +1909,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (এর জন্য ফলাফলগুলোর মান , প্র কৃ ত মানের চারপাশে কম - বেশি সংখ্যাগত মান হিসেবে ছড়ি য়ে ছিটি য়ে থাকে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (এর জন্য ফলাফলগুলোর মান , প্র কৃ ত মানের চারপাশে কম - বেশি সংখ্যাগত মান হিসেবে ছড়ি য়ে ছিটি য়ে থাকে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Due to it, the values of results are scattered as higher and lower numerical values around the true value). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (इसके कारण परिणामों के मान वास्तविक मान के आस-पास कम-अधिक संख्यात्मक मानों के रूप में बिखरे रहते हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1920,21 +1920,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ইলেকট্র নিক ইনস্ট্রু মেন্টে শনের ক্ষেত্রে CRO এর পূ র্ণ রূপটি কী ?",
-      "hi": "ইলেকট্র নিক ইনস্ট্রু মেন্টে শনের ক্ষেত্রে CRO এর পূ র্ণ রূপটি কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is the full form of CRO in electronic instrumentation?",
+      "hi": "इलेक्ट्रॉनिक इंस्ट्रूमेंटेशन में CRO का पूर्ण रूप क्या है?"
     },
     "options": {
       "en": [
-        "ক্যাথোড রে অসিলোস্কোপ (Cathode Ray Oscilloscope)",
-        "ক্যাপাসিটর রেগুলেটর অসিলেটর (Capacitor Regulator Oscillator)",
-        "সার্কিট রিলে আউটপু ট (Circuit Relay Output)",
-        "কারেন্ট রেঞ্জ অপারেটর (Current Range Operator)"
+        "Cathode Ray Oscilloscope",
+        "Capacitor Regulator Oscillator",
+        "Circuit Relay Output",
+        "Current Range Operator"
       ],
       "hi": [
-        "ক্যাথোড রে অসিলোস্কোপ (Cathode Ray Oscilloscope)",
-        "ক্যাপাসিটর রেগুলেটর অসিলেটর (Capacitor Regulator Oscillator)",
-        "সার্কিট রিলে আউটপু ট (Circuit Relay Output)",
-        "কারেন্ট রেঞ্জ অপারেটর (Current Range Operator)"
+        "कैथोड रे ऑसिलोस्कोप (Cathode Ray Oscilloscope)",
+        "कैपेसिटर रेगुलेटर ऑसिलेटर (Capacitor Regulator Oscillator)",
+        "सर्किट रिले आउटपुट (Circuit Relay Output)",
+        "करंट रेंज ऑपरेटर (Current Range Operator)"
       ]
     },
     "correctIndex": 0,
@@ -1942,8 +1942,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (ক্যাথোড রে অসিলোস্কোপ (Cathode Ray Oscilloscope)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (ক্যাথোড রে অসিলোস্কোপ (Cathode Ray Oscilloscope))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Cathode Ray Oscilloscope). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (कैथोड रे ऑसिलोस्कोप (Cathode Ray Oscilloscope))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -1953,8 +1953,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি সু ষম উপাদানের ঘনত্ব 7800 kg/m 3 এবং আয় তন 0.02 m 3 হলে , এর ভর কত ?",
-      "hi": "একটি সু ষম উপাদানের ঘনত্ব 7800 kg/m 3 এবং আয় তন 0.02 m 3 হলে , এর ভর কত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If the density of a uniform material is 7800 kg/m3 and volume is 0.02 m3, what is its mass?",
+      "hi": "यदि एक समान पदार्थ का घनत्व 7800 kg/m3 और आयतन 0.02 m3 है, तो इसका द्रव्यमान कितना है?"
     },
     "options": {
       "en": [
@@ -1986,21 +1986,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "প্রোগ্রামেবল কন্ট্রোলারের একটি প্র ধান বৈশিষ্ট্য কী ?",
-      "hi": "প্রোগ্রামেবল কন্ট্রোলারের একটি প্র ধান বৈশিষ্ট্য কী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What is a main feature of a programmable controller?",
+      "hi": "प्रोग्रामेबल कंट्रोलर की एक मुख्य विशेषता क्या है?"
     },
     "options": {
       "en": [
-        "শুধু মাত্র ম্যানু য়াল নিয় ত্র ন্ ণ",
-        "ফিক্সড লজিক",
-        "অ্যানালগ - ডায়াল চালনা",
-        "রিপ্রোগ্রামেবল লজিক"
+        "Only manual control",
+        "Fixed logic",
+        "Analog-dial operation",
+        "Reprogrammable logic"
       ],
       "hi": [
-        "শুধু মাত্র ম্যানু য়াল নিয় ত্র ন্ ণ",
-        "ফিক্সড লজিক",
-        "অ্যানালগ - ডায়াল চালনা",
-        "রিপ্রোগ্রামেবল লজিক"
+        "केवल मैन्युअल नियंत्रण",
+        "फिक्स्ड लॉजिक",
+        "एनालॉग-डायल संचालन",
+        "रीप्रोग्रामेबल लॉजिक"
       ]
     },
     "correctIndex": 3,
@@ -2008,8 +2008,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (রিপ্রোগ্রামেবল লজিক). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (রিপ্রোগ্রামেবল লজিক)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Reprogrammable logic). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (रीप्रोग्रामेबल लॉजिक)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2019,21 +2019,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি কন্ট্রোল সিস্টে মে ফাইনাল কন্ট্রোল এলিমেন্ট (final control element) এর প্রাথমিক কাজ কোনটি ?",
-      "hi": "একটি কন্ট্রোল সিস্টে মে ফাইনাল কন্ট্রোল এলিমেন্ট (final control element) এর প্রাথমিক কাজ কোনটি ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which is the primary function of the final control element in a control system?",
+      "hi": "कंट्रोल सिस्टम में फाइनल कंट्रोल एलिमेंट (final control element) का प्राथमिक कार्य कौन-सा है?"
     },
     "options": {
       "en": [
-        "এটি কন্ট্রোলারের আউটপু টের ওপর ভিত্তি করে সরাসরি প্র ক্রি য়ার অবস্ থা পরিবর্ত ন করে",
-        "এটি ফিডব্যাকের জন্য প্র ক্রি য়ার আউটপু ট পর্য বেক্ষণ করে",
-        "এটি ইনপু ট ভেরিয়ে বল শনাক্ত করে এবং কন্ট্রোলারকে তা জানায়",
-        "এটি ম্যানু য়াল অ্যাডজাস্ ট মেন্টে র মাধ্যমে পরোক্ষভাবে কন্ট্রোলারকে প্র ভাবিত করে"
+        "It directly changes the process condition based on the controller output",
+        "It monitors the process output for feedback",
+        "It detects the input variable and informs the controller",
+        "It indirectly influences the controller through manual adjustment"
       ],
       "hi": [
-        "এটি কন্ট্রোলারের আউটপু টের ওপর ভিত্তি করে সরাসরি প্র ক্রি য়ার অবস্ থা পরিবর্ত ন করে",
-        "এটি ফিডব্যাকের জন্য প্র ক্রি য়ার আউটপু ট পর্য বেক্ষণ করে",
-        "এটি ইনপু ট ভেরিয়ে বল শনাক্ত করে এবং কন্ট্রোলারকে তা জানায়",
-        "এটি ম্যানু য়াল অ্যাডজাস্ ট মেন্টে র মাধ্যমে পরোক্ষভাবে কন্ট্রোলারকে প্র ভাবিত করে"
+        "यह कंट्रोलर आउटपुट के आधार पर सीधे प्रक्रिया की स्थिति बदलता है",
+        "यह फीडबैक के लिए प्रक्रिया आउटपुट की निगरानी करता है",
+        "यह इनपुट वेरिएबल का पता लगाकर कंट्रोलर को सूचित करता है",
+        "यह मैन्युअल समायोजन द्वारा अप्रत्यक्ष रूप से कंट्रोलर को प्रभावित करता है"
       ]
     },
     "correctIndex": 0,
@@ -2041,8 +2041,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (এটি কন্ট্রোলারের আউটপু টের ওপর ভিত্তি করে সরাসরি প্র ক্রি য়ার অবস্ থা পরিবর্ত ন করে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (এটি কন্ট্রোলারের আউটপু টের ওপর ভিত্তি করে সরাসরি প্র ক্রি য়ার অবস্ থা পরিবর্ত ন করে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (It directly changes the process condition based on the controller output). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (यह कंट्रोलर आउटपुट के आधार पर सीधे प्रक्रिया की स्थिति बदलता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2052,21 +2052,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কম্পিউটার সিস্টে মে নিচের কোনটি ইনপু ট ডিভাইস হিসেবে বিবেচিত হয় ?",
-      "hi": "কম্পিউটার সিস্টে মে নিচের কোনটি ইনপু ট ডিভাইস হিসেবে বিবেচিত হয় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which of the following is considered an input device in a computer system?",
+      "hi": "कंप्यूटर सिस्टम में निम्नलिखित में से कौन-सा इनपुट डिवाइस माना जाता है?"
     },
     "options": {
       "en": [
-        "মনিটর",
-        "স্পিকার",
-        "প্ ল টার",
-        "কীই বোর্ড"
+        "Monitor",
+        "Speaker",
+        "Plotter",
+        "Keyboard"
       ],
       "hi": [
-        "মনিটর",
-        "স্পিকার",
-        "প্ ল টার",
-        "কীই বোর্ড"
+        "मॉनिटर",
+        "स्पीकर",
+        "प्लॉटर",
+        "कीबोर्ड"
       ]
     },
     "correctIndex": 3,
@@ -2074,8 +2074,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (কীই বোর্ড). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (কীই বোর্ড)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Keyboard). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (कीबोर्ड)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2085,21 +2085,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি স্ট্যান্ডার্ড থ্রি - স্টে জ RC ফেজ শিফট অসিলেটরে অসিলেশন কম্পাঙ্কে প্র তিটি RC সেকশন দ্বারা প্র দত্ত ফেজ শিফট কত ?",
-      "hi": "একটি স্ট্যান্ডার্ড থ্রি - স্টে জ RC ফেজ শিফট অসিলেটরে অসিলেশন কম্পাঙ্কে প্র তিটি RC সেকশন দ্বারা প্র দত্ত ফেজ শিফট কত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a standard three-stage RC phase shift oscillator, what is the phase shift given by each RC section at the oscillation frequency?",
+      "hi": "मानक थ्री-स्टेज RC फेज शिफ्ट ऑसिलेटर में दोलन आवृत्ति पर प्रत्येक RC सेक्शन द्वारा दिया गया फेज शिफ्ट कितना होता है?"
     },
     "options": {
       "en": [
-        "90 ডিগ্রি",
-        "60 ডিগ্রি",
-        "30 ডিগ্রি",
-        "45 ডিগ্রি"
+        "90 degrees",
+        "60 degrees",
+        "30 degrees",
+        "45 degrees"
       ],
       "hi": [
-        "90 ডিগ্রি",
-        "60 ডিগ্রি",
-        "30 ডিগ্রি",
-        "45 ডিগ্রি"
+        "90 डिग्री",
+        "60 डिग्री",
+        "30 डिग्री",
+        "45 डिग्री"
       ]
     },
     "correctIndex": 1,
@@ -2107,8 +2107,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (60 ডিগ্রি). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (60 ডিগ্রি)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (60 degrees). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (60 डिग्री)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2118,21 +2118,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "পরিমাপ ব্যবস্থার কোন অংশটি পরবর্তী প্র ক্রি য়াকরণের জন্য একটি ভৌত ​ রাশিকে অন্য একটি ভৌত ​ রাশিতে পরিবর্ত ন করে ?",
-      "hi": "পরিমাপ ব্যবস্থার কোন অংশটি পরবর্তী প্র ক্রি য়াকরণের জন্য একটি ভৌত ​ রাশিকে অন্য একটি ভৌত ​ রাশিতে পরিবর্ত ন করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which part of a measurement system changes one physical quantity into another physical quantity for further processing?",
+      "hi": "मापन प्रणाली का कौन-सा भाग आगे की प्रक्रिया के लिए एक भौतिक राशि को दूसरी भौतिक राशि में बदलता है?"
     },
     "options": {
       "en": [
-        "ইন্ডি কেটিং এলিমেন্ট (Indicating element)",
-        "রেকর্ডিং এলিমেন্ট (Recording element)",
-        "অক্সিলিয়ারি এলিমেন্ট (Auxiliary element)",
-        "ভ্যারিয়ে বল কনভারসন এলিমেন্ট (Variable conversion element)"
+        "Indicating element",
+        "Recording element",
+        "Auxiliary element",
+        "Variable conversion element"
       ],
       "hi": [
-        "ইন্ডি কেটিং এলিমেন্ট (Indicating element)",
-        "রেকর্ডিং এলিমেন্ট (Recording element)",
-        "অক্সিলিয়ারি এলিমেন্ট (Auxiliary element)",
-        "ভ্যারিয়ে বল কনভারসন এলিমেন্ট (Variable conversion element)"
+        "इंडिकेटिंग एलिमेंट (Indicating element)",
+        "रिकॉर्डिंग एलिमेंट (Recording element)",
+        "ऑक्ज़िलियरी एलिमेंट (Auxiliary element)",
+        "वेरिएबल कन्वर्ज़न एलिमेंट (Variable conversion element)"
       ]
     },
     "correctIndex": 3,
@@ -2140,8 +2140,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (ভ্যারিয়ে বল কনভারসন এলিমেন্ট (Variable conversion element)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (ভ্যারিয়ে বল কনভারসন এলিমেন্ট (Variable conversion element))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option D (Variable conversion element). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प D (वेरिएबल कन्वर्ज़न एलिमेंट (Variable conversion element))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2151,21 +2151,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "উন্ মু ক্ত - চ্যানেল প্র বাহ পরিমাপে (open-channel flow measurement), ক্রে স্টে র উপরের লিক্যুইড হেডকে নির্গ মনের (discharge) সাথে সম্পর্কিত করে কোন পরামিতিটি (parameter) নির্ধারণ করতে একটি নচ্ ‌ (notch) প্র ধানত ব্যবহৃ ত হয় ?",
-      "hi": "উন্ মু ক্ত - চ্যানেল প্র বাহ পরিমাপে (open-channel flow measurement), ক্রে স্টে র উপরের লিক্যুইড হেডকে নির্গ মনের (discharge) সাথে সম্পর্কিত করে কোন পরামিতিটি (parameter) নির্ধারণ করতে একটি নচ্ ‌ (notch) প্র ধানত ব্যবহৃ ত হয় ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In open-channel flow measurement, a notch is mainly used to determine which parameter by relating the liquid head above the crest to the discharge?",
+      "hi": "खुले-चैनल प्रवाह मापन (open-channel flow measurement) में, क्रेस्ट के ऊपर के लिक्विड हेड को डिस्चार्ज से संबंधित करके कौन-सा प्राचल (parameter) निर्धारित करने के लिए नॉच (notch) मुख्यतः उपयोग किया जाता है?"
     },
     "options": {
       "en": [
-        "প্র বাহীর সান্দ্র তা",
-        "প্র বাহের হার ( নির্গ মন )",
-        "জলের গুণমান",
-        "প্র বাহীর ঘনত্ব"
+        "Viscosity of the fluid",
+        "Flow rate (discharge)",
+        "Quality of water",
+        "Density of the fluid"
       ],
       "hi": [
-        "প্র বাহীর সান্দ্র তা",
-        "প্র বাহের হার ( নির্গ মন )",
-        "জলের গুণমান",
-        "প্র বাহীর ঘনত্ব"
+        "तरल की श्यानता",
+        "प्रवाह दर (डिस्चार्ज)",
+        "पानी की गुणवत्ता",
+        "तरल का घनत्व"
       ]
     },
     "correctIndex": 1,
@@ -2173,8 +2173,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (প্র বাহের হার ( নির্গ মন )). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (প্র বাহের হার ( নির্গ মন ))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Flow rate (discharge)). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (प्रवाह दर (डिस्चार्ज))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2184,21 +2184,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "বদ্ ধ পাত্রে থাকা তরল বা গ্যাসীয় পদার্থে র মধ্য দিয়ে চাপ সঞ্চালনের বিষয়ে পাস্কালের সূ ত্র কী বলে ?",
-      "hi": "বদ্ ধ পাত্রে থাকা তরল বা গ্যাসীয় পদার্থে র মধ্য দিয়ে চাপ সঞ্চালনের বিষয়ে পাস্কালের সূ ত্র কী বলে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "What does Pascal's law say about transmission of pressure through a liquid or gaseous substance contained in a closed vessel?",
+      "hi": "बंद पात्र में रखे द्रव या गैसीय पदार्थ से दबाव संचरण के बारे में पास्कल का नियम क्या कहता है?"
     },
     "options": {
       "en": [
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ সব দিকে সমানভাবে সঞ্চালিত হয়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কেবল ওপরের দিকে সঞ্চালিত হয়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কিছু নির্দি ষ্ট দিকে হ্রাস পায়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কেবল বলের অভিমু খেই সঞ্চালিত হয়"
+        "Pressure applied at a point is transmitted equally in all directions",
+        "Pressure applied at a point is transmitted only in the upward direction",
+        "Pressure applied at a point decreases in some specific directions",
+        "Pressure applied at a point is transmitted only in the direction of the force"
       ],
       "hi": [
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ সব দিকে সমানভাবে সঞ্চালিত হয়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কেবল ওপরের দিকে সঞ্চালিত হয়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কিছু নির্দি ষ্ট দিকে হ্রাস পায়",
-        "কোনো বিন্দু তে প্র যু ক্ত চাপ কেবল বলের অভিমু খেই সঞ্চালিত হয়"
+        "किसी बिंदु पर लगाया गया दबाव सभी दिशाओं में समान रूप से संचरित होता है",
+        "किसी बिंदु पर लगाया गया दबाव केवल ऊपर की दिशा में संचरित होता है",
+        "किसी बिंदु पर लगाया गया दबाव कुछ विशिष्ट दिशाओं में घट जाता है",
+        "किसी बिंदु पर लगाया गया दबाव केवल बल की दिशा में संचरित होता है"
       ]
     },
     "correctIndex": 0,
@@ -2206,8 +2206,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (কোনো বিন্দু তে প্র যু ক্ত চাপ সব দিকে সমানভাবে সঞ্চালিত হয়). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (কোনো বিন্দু তে প্র যু ক্ত চাপ সব দিকে সমানভাবে সঞ্চালিত হয়)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Pressure applied at a point is transmitted equally in all directions). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (किसी बिंदु पर लगाया गया दबाव सभी दिशाओं में समान रूप से संचरित होता है)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2217,21 +2217,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "যদি একটি যন্ ত্র কোনো দৈর্ঘ্যকে 1.2 কিলোমিটার হিসেবে পরিমাপ করে , তবে মেট্রি ক পদ্ ধ তি অনু যায়ী মিটার এককে এই মানটি কত হবে ?",
-      "hi": "যদি একটি যন্ ত্র কোনো দৈর্ঘ্যকে 1.2 কিলোমিটার হিসেবে পরিমাপ করে , তবে মেট্রি ক পদ্ ধ তি অনু যায়ী মিটার এককে এই মানটি কত হবে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "If an instrument measures a length as 1.2 kilometre, what will this value be in metre unit as per the metric system?",
+      "hi": "यदि कोई यंत्र किसी लंबाई को 1.2 किलोमीटर मापता है, तो मीट्रिक प्रणाली के अनुसार मीटर इकाई में यह मान कितना होगा?"
     },
     "options": {
       "en": [
-        "1200 মিটার",
-        "120 মিটার",
-        "0.12 মিটার",
-        "12000 মিটার"
+        "1200 metres",
+        "120 metres",
+        "0.12 metre",
+        "12000 metres"
       ],
       "hi": [
-        "1200 মিটার",
-        "120 মিটার",
-        "0.12 মিটার",
-        "12000 মিটার"
+        "1200 मीटर",
+        "120 मीटर",
+        "0.12 मीटर",
+        "12000 मीटर"
       ]
     },
     "correctIndex": 0,
@@ -2239,8 +2239,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (1200 মিটার). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (1200 মিটার)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (1200 metres). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (1200 मीटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2250,21 +2250,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি খাদ্য প্র ক্রি য়াকরণ কারখানায় ব্যবহৃ ত বাইমেটালিক তাপমাত্রা পরিমাপক যন্ ত্র টি সবসময় প্র কৃ ত তাপমাত্রার চেয়ে কম তাপমাত্রা নির্দে শ করে। কোন পরিবর্ত নের মাধ্যমে এটি র যথার্থ তা (accuracy) উন্ ত করা যেতে পারে ?",
-      "hi": "একটি খাদ্য প্র ক্রি য়াকরণ কারখানায় ব্যবহৃ ত বাইমেটালিক তাপমাত্রা পরিমাপক যন্ ত্র টি সবসময় প্র কৃ ত তাপমাত্রার চেয়ে কম তাপমাত্রা নির্দে শ করে। কোন পরিবর্ত নের মাধ্যমে এটি র যথার্থ তা (accuracy) উন্ ত করা যেতে পারে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "The bimetallic temperature measuring instrument used in a food processing plant always indicates a temperature lower than the actual temperature. By which change can its accuracy be improved?",
+      "hi": "खाद्य प्रसंस्करण संयंत्र में उपयोग किया जाने वाला बाइमेटालिक तापमान मापक यंत्र हमेशा वास्तविक तापमान से कम तापमान दर्शाता है। किस परिवर्तन से इसकी शुद्धता (accuracy) सुधारी जा सकती है?"
     },
     "options": {
       "en": [
-        "আরও ভালো দৃ শ্যমানতার জন্য ডায়ালের আকার বৃ দ্ধি করা",
-        "তাপীয় সম্ প্র সারণ গুণাঙ্কের মধ্যে বৃ হত্তর পার্থ ক্যযু ক্ত ধাতু নির্বাচন করা",
-        "পাতের উপর একটি মোটা সু রক্ষামূ লক আবরণ প্র য়োগ করা",
-        "বাইমেটালিক স্ট্রি পটি র দৈর্ঘ্য সংক্ষিপ্ ত করা"
+        "Increasing the dial size for better visibility",
+        "Selecting metals with a greater difference in thermal expansion coefficient",
+        "Applying a thick protective coating on the strip",
+        "Shortening the length of the bimetallic strip"
       ],
       "hi": [
-        "আরও ভালো দৃ শ্যমানতার জন্য ডায়ালের আকার বৃ দ্ধি করা",
-        "তাপীয় সম্ প্র সারণ গুণাঙ্কের মধ্যে বৃ হত্তর পার্থ ক্যযু ক্ত ধাতু নির্বাচন করা",
-        "পাতের উপর একটি মোটা সু রক্ষামূ লক আবরণ প্র য়োগ করা",
-        "বাইমেটালিক স্ট্রি পটি র দৈর্ঘ্য সংক্ষিপ্ ত করা"
+        "बेहतर दृश्यता के लिए डायल का आकार बढ़ाना",
+        "तापीय प्रसार गुणांक में अधिक अंतर वाली धातुओं का चयन करना",
+        "पट्टी पर मोटी सुरक्षात्मक परत लगाना",
+        "बाइमेटालिक स्ट्रिप की लंबाई छोटी करना"
       ]
     },
     "correctIndex": 1,
@@ -2272,8 +2272,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (তাপীয় সম্ প্র সারণ গুণাঙ্কের মধ্যে বৃ হত্তর পার্থ ক্যযু ক্ত ধাতু নির্বাচন করা). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (তাপীয় সম্ প্র সারণ গুণাঙ্কের মধ্যে বৃ হত্তর পার্থ ক্যযু ক্ত ধাতু নির্বাচন করা)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (Selecting metals with a greater difference in thermal expansion coefficient). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (तापीय प्रसार गुणांक में अधिक अंतर वाली धातुओं का चयन करना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2283,21 +2283,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "LAN পরিবেশে , লোকাল নেটওয়ার্কে র মধ্যে ডিভাইসগুলোর পারস্পরিক যোগাযোগের সু বিধার্থে MAC অ্যাড্রে স নির্ধারণ ও ব্যবহারের জন্য OSI এর কোন ত স্ রটি দায়ী ?",
-      "hi": "LAN পরিবেশে , লোকাল নেটওয়ার্কে র মধ্যে ডিভাইসগুলোর পারস্পরিক যোগাযোগের সু বিধার্থে MAC অ্যাড্রে স নির্ধারণ ও ব্যবহারের জন্য OSI এর কোন ত স্ রটি দায়ী ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a LAN environment, which layer of OSI is responsible for assigning and using MAC addresses to facilitate mutual communication of devices within the local network?",
+      "hi": "LAN वातावरण में, स्थानीय नेटवर्क के भीतर डिवाइसों के पारस्परिक संचार को सुगम बनाने के लिए MAC एड्रेस निर्धारित करने और उपयोग करने हेतु OSI की कौन-सी परत ज़िम्मेदार है?"
     },
     "options": {
       "en": [
-        "ডেটা লিঙ্ক লেয়ার (Data Link Layer)",
-        "নেটওয়ার্ক লেয়ার (Network Layer)",
-        "ফিজিক্যাল লেয়ার (Physical Layer)",
-        "ট্রান্সপোর্ট লেয়ার (Transport Layer)"
+        "Data Link Layer",
+        "Network Layer",
+        "Physical Layer",
+        "Transport Layer"
       ],
       "hi": [
-        "ডেটা লিঙ্ক লেয়ার (Data Link Layer)",
-        "নেটওয়ার্ক লেয়ার (Network Layer)",
-        "ফিজিক্যাল লেয়ার (Physical Layer)",
-        "ট্রান্সপোর্ট লেয়ার (Transport Layer)"
+        "डेटा लिंक लेयर (Data Link Layer)",
+        "नेटवर्क लेयर (Network Layer)",
+        "फिज़िकल लेयर (Physical Layer)",
+        "ट्रांसपोर्ट लेयर (Transport Layer)"
       ]
     },
     "correctIndex": 0,
@@ -2305,8 +2305,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (ডেটা লিঙ্ক লেয়ার (Data Link Layer)). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (ডেটা লিঙ্ক লেয়ার (Data Link Layer))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Data Link Layer). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प A (डेटा लिंक लेयर (Data Link Layer))। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2316,8 +2316,8 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একজন টেকনিশিয়ান একটি স্ট্যান্ডার্ড 50 Hz AC মেইনস ইনপু ট দ্বারা চালিত পাওয়ার সাপ্লাই ইউনিটের ব্রিজ রেকটি ফায়ার স্টে জের আউটপু টের সাথে একটি অসিলোস্কোপ সংযু ক্ত করেন। স্ক্রি নে দৃ শ্যমান পালসেটিং DC রিপল সিগন্যালটি র সঠি ক কম্পাঙ্ক কত ?",
-      "hi": "একজন টেকনিশিয়ান একটি স্ট্যান্ডার্ড 50 Hz AC মেইনস ইনপু ট দ্বারা চালিত পাওয়ার সাপ্লাই ইউনিটের ব্রিজ রেকটি ফায়ার স্টে জের আউটপু টের সাথে একটি অসিলোস্কোপ সংযু ক্ত করেন। স্ক্রি নে দৃ শ্যমান পালসেটিং DC রিপল সিগন্যালটি র সঠি ক কম্পাঙ্ক কত ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A technician connects an oscilloscope to the output of the bridge rectifier stage of a power supply unit powered by a standard 50 Hz AC mains input. What is the correct frequency of the pulsating DC ripple signal visible on the screen?",
+      "hi": "एक तकनीशियन मानक 50 Hz AC मेन्स इनपुट द्वारा संचालित पावर सप्लाई यूनिट के ब्रिज रेक्टिफायर स्टेज के आउटपुट से ऑसिलोस्कोप जोड़ता है। स्क्रीन पर दिखने वाले स्पंदित DC रिपल सिग्नल की सही आवृत्ति कितनी है?"
     },
     "options": {
       "en": [
@@ -2349,21 +2349,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "ব্যবহৃ ত এনার্জি মিটারগুলো পর্যায় ক্র মে পরীক্ষা ও ক্যালিব্রেট করা গুরুত্ব পূ র্ণ কেন ?",
-      "hi": "ব্যবহৃ ত এনার্জি মিটারগুলো পর্যায় ক্র মে পরীক্ষা ও ক্যালিব্রেট করা গুরুত্ব পূ র্ণ কেন ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Why is it important to periodically test and calibrate energy meters in use?",
+      "hi": "उपयोग में आने वाले एनर्जी मीटरों का समय-समय पर परीक्षण और कैलिब्रेशन क्यों महत्वपूर्ण है?"
     },
     "options": {
       "en": [
-        "মিটারের আয়ু ষ্কাল বৃ দ্ধি করতে",
-        "তড়ি ৎ শক্তি ব্যবহারের সঠি ক পরিমাপ নিশ্চিত করতে",
-        "বাহ্যিক নয়ে জের প্র ভাব কমাতে",
-        "ব্যবহৃ ত কয়ে লের ধরন পরিবর্ত ন করতে"
+        "To increase the life of the meter",
+        "To ensure correct measurement of electrical energy consumption",
+        "To reduce the effect of external noise",
+        "To change the type of coil used"
       ],
       "hi": [
-        "মিটারের আয়ু ষ্কাল বৃ দ্ধি করতে",
-        "তড়ি ৎ শক্তি ব্যবহারের সঠি ক পরিমাপ নিশ্চিত করতে",
-        "বাহ্যিক নয়ে জের প্র ভাব কমাতে",
-        "ব্যবহৃ ত কয়ে লের ধরন পরিবর্ত ন করতে"
+        "मीटर का जीवनकाल बढ़ाने के लिए",
+        "विद्युत ऊर्जा खपत का सही मापन सुनिश्चित करने के लिए",
+        "बाहरी शोर का प्रभाव कम करने के लिए",
+        "उपयोग की गई कॉइल का प्रकार बदलने के लिए"
       ]
     },
     "correctIndex": 1,
@@ -2371,8 +2371,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option B is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option B (তড়ি ৎ শক্তি ব্যবহারের সঠি ক পরিমাপ নিশ্চিত করতে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प B (তড়ি ৎ শক্তি ব্যবহারের সঠি ক পরিমাপ নিশ্চিত করতে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option B (To ensure correct measurement of electrical energy consumption). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प B (विद्युत ऊर्जा खपत का सही मापन सुनिश्चित करने के लिए)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2382,21 +2382,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "স্থি র অবস্থায় চালিত একটি রোটামিটারে প্র বাহের হার বৃ দ্ধি পেলে , ফ্লোটটি (float) কোন অবস্থা অর্জিত না হওয়া পর্য ত ন্ উপরের দিকে উঠতে থাকে ?",
-      "hi": "স্থি র অবস্থায় চালিত একটি রোটামিটারে প্র বাহের হার বৃ দ্ধি পেলে , ফ্লোটটি (float) কোন অবস্থা অর্জিত না হওয়া পর্য ত ন্ উপরের দিকে উঠতে থাকে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "In a rotameter operated in steady state, as the flow rate increases, the float keeps rising upward until which condition is achieved?",
+      "hi": "स्थिर अवस्था में चलाए गए रोटामीटर में प्रवाह दर बढ़ने पर, फ्लोट (float) ऊपर उठता रहता है जब तक कौन-सी स्थिति प्राप्त न हो जाए?"
     },
     "options": {
       "en": [
-        "প্র বাহের বেগ শূ ন্য না হওয়া পর্য ত ন্",
-        "টি উবটি সর্বোচ্চ প্র স্ থ চ্ছেদের ক্ষেত্রফল লাভ না করা পর্য ত ন্",
-        "ঊর্ধ্ব মু খী প্র বাহজনিত বল , ফ্লোটের ওজনের সমান না হওয়া পর্য ত ন্",
-        "ইনলেটে চাপ শূ ন্য না হওয়া পর্য ত ন্"
+        "Until the flow velocity becomes zero",
+        "Until the tube attains the maximum cross-sectional area",
+        "Until the upward flow force becomes equal to the weight of the float",
+        "Until the pressure at the inlet becomes zero"
       ],
       "hi": [
-        "প্র বাহের বেগ শূ ন্য না হওয়া পর্য ত ন্",
-        "টি উবটি সর্বোচ্চ প্র স্ থ চ্ছেদের ক্ষেত্রফল লাভ না করা পর্য ত ন্",
-        "ঊর্ধ্ব মু খী প্র বাহজনিত বল , ফ্লোটের ওজনের সমান না হওয়া পর্য ত ন্",
-        "ইনলেটে চাপ শূ ন্য না হওয়া পর্য ত ন্"
+        "जब तक प्रवाह वेग शून्य न हो जाए",
+        "जब तक ट्यूब अधिकतम अनुप्रस्थ-काट क्षेत्रफल प्राप्त न कर ले",
+        "जब तक ऊपर की ओर प्रवाह बल फ्लोट के भार के बराबर न हो जाए",
+        "जब तक इनलेट पर दबाव शून्य न हो जाए"
       ]
     },
     "correctIndex": 2,
@@ -2404,8 +2404,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option C is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option C (ঊর্ধ্ব মু খী প্র বাহজনিত বল , ফ্লোটের ওজনের সমান না হওয়া পর্য ত ন্). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प C (ঊর্ধ্ব মু খী প্র বাহজনিত বল , ফ্লোটের ওজনের সমান না হওয়া পর্য ত ন্)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Until the upward flow force becomes equal to the weight of the float). Verified by Railway Recruitment Board official CBT-2 answer key.",
+      "hi": "सही उत्तर: विकल्प C (जब तक ऊपर की ओर प्रवाह बल फ्लोट के भार के बराबर न हो जाए)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -2415,21 +2415,21 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "কোন সূ ত্রটি একটি পাইপের মধ্য দিয়ে প্র বাহের হার [flow rate] (Q), প্র স্ থ চ্ছেদের প্র কাশ করে ?",
-      "hi": "কোন সূ ত্রটি একটি পাইপের মধ্য দিয়ে প্র বাহের হার [flow rate] (Q), প্র স্ থ চ্ছেদের প্র কাশ করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "Which formula correctly expresses the relationship between the flow rate (Q) through a pipe, the cross-sectional area (A) and the fluid velocity (V)?",
+      "hi": "कौन-सा सूत्र पाइप से प्रवाह दर [flow rate] (Q), अनुप्रस्थ-काट क्षेत्रफल (A) और तरल वेग (V) के बीच संबंध को सही ढंग से व्यक्त करता है?"
     },
     "options": {
       "en": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "Q = A × V",
+        "Q = A / V",
+        "Q = V / A",
+        "Q = A × V²"
       ],
       "hi": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "Q = A × V",
+        "Q = A / V",
+        "Q = V / A",
+        "Q = A × V²"
       ]
     },
     "correctIndex": 0,
@@ -2437,8 +2437,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "In a star (Y) connection, Line Voltage = √3 * Phase Voltage, while Line Current = Phase Current. Correct: Option A (V_L = √3 V_ph).",
-      "hi": "स्टार संयोजन में: Line Voltage = √3 × Phase Voltage। सही उत्तर: विकल्प A (V_L = √3 V_ph)।"
+      "en": "Correct Answer: Option A (Q = A × V). Flow rate equals cross-sectional area multiplied by fluid velocity.",
+      "hi": "सही उत्तर: विकल्प A (Q = A × V)। प्रवाह दर = अनुप्रस्थ-काट क्षेत्रफल × तरल वेग।"
     }
   },
   {
@@ -2448,30 +2448,30 @@
     "subject": "Instrument Mechanic",
     "topic": "Instrument Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
-      "en": "একটি তাপমাত্রা সেন্সর , অ্যানালগ ভোল্টে জ সিগন্যাল তৈরি করে। কোন যন্ ত্র টি এই সিগন্যালকে মাইক্রোকন্ট্রোলারের জন্য ডিজিটাল ডেটায় রূপান্ ত র করে ?",
-      "hi": "একটি তাপমাত্রা সেন্সর , অ্যানালগ ভোল্টে জ সিগন্যাল তৈরি করে। কোন যন্ ত্র টি এই সিগন্যালকে মাইক্রোকন্ট্রোলারের জন্য ডিজিটাল ডেটায় রূপান্ ত র করে ?\n\n*(यह प्रश्न पत्र रेलवे भर्ती बोर्ड (RRB) द्वारा आधिकारिक रूप से केवल अंग्रेजी माध्यम में आयोजित किया गया था।)*"
+      "en": "A temperature sensor generates an analog voltage signal. Which device converts this signal into digital data for a microcontroller?",
+      "hi": "एक तापमान सेंसर एनालॉग वोल्टेज सिग्नल उत्पन्न करता है। कौन-सा यंत्र इस सिग्नल को माइक्रोकंट्रोलर के लिए डिजिटल डेटा में बदलता है?"
     },
     "options": {
       "en": [
-        "রেকটি ফায়ার",
-        "ট্রান্সফরমার",
-        "অ্যানালগ - টু - ডিজিটাল কনভার্টার",
-        "অসিলেটর ক্ষেত্রফল (A) এবং প্র বাহীর বেগ (V)- এর মধ্যকার সম্পর্ক কে সঠি কভাবে"
+        "Rectifier",
+        "Transformer",
+        "Analog-to-digital converter",
+        "Oscillator"
       ],
       "hi": [
-        "রেকটি ফায়ার",
-        "ট্রান্সফরমার",
-        "অ্যানালগ - টু - ডিজিটাল কনভার্টার",
-        "অসিলেটর ক্ষেত্রফল (A) এবং প্র বাহীর বেগ (V)- এর মধ্যকার সম্পর্ক কে সঠি কভাবে"
+        "रेक्टिफायर",
+        "ट्रांसफॉर्मर",
+        "एनालॉग-टू-डिजिटल कन्वर्टर",
+        "ऑसिलेटर"
       ]
     },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
+    "correctIndex": 2,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (অসিলেটর ক্ষেত্রফল (A) এবং প্র বাহীর বেগ (V)- এর মধ্যকার সম্পর্ক কে সঠি কভাবে). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (অসিলেটর ক্ষেত্রফল (A) এবং প্র বাহীর বেগ (V)- এর মধ্যকার সম্পর্ক কে সঠি কভাবে)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Analog-to-digital converter). An ADC converts an analog voltage signal into digital data.",
+      "hi": "सही उत्तर: विकल्प C (एनालॉग-टू-डिजिटल कन्वर्टर)। ADC एनालॉग वोल्टेज सिग्नल को डिजिटल डेटा में बदलता है।"
     }
   }
 ]

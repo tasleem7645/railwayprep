@@ -1407,8 +1407,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_3de4ad84c9fc.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_79fe621a33a5.webp) है, तो ![fig](/crops/ntpcgrad/hi_30b02df337b7.webp) का मान ज्ञात कीजिए।"
+      "en": "If $x + \\frac{1}{x} = -3$, find the value of $x^3 + \\frac{1}{x^3}$.",
+      "hi": "यदि $x + \\frac{1}{x} = -3$ है, तो $x^3 + \\frac{1}{x^3}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1582,16 +1582,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_c3b6fa6df162.webp)",
-        "![fig](/crops/ntpcgrad/en_c86d0dc5e7b7.webp)",
-        "![fig](/crops/ntpcgrad/en_c4c006570c88.webp)",
-        "![fig](/crops/ntpcgrad/en_0bc016b35869.webp)"
+        "30",
+        "36",
+        "48",
+        "24"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_c3b6fa6df162.webp)",
-        "![fig](/crops/ntpcgrad/hi_c86d0dc5e7b7.webp)",
-        "![fig](/crops/ntpcgrad/hi_c4c006570c88.webp)",
-        "![fig](/crops/ntpcgrad/hi_0bc016b35869.webp)"
+        "30",
+        "36",
+        "48",
+        "24"
       ]
     },
     "correctIndex": 1,
@@ -1611,21 +1611,21 @@
     "subject": "Mathematics",
     "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "Find the value of m, satisfying equation:",
-      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।"
+      "en": "Find the value of m, satisfying equation:\n\n$\\left(\\frac{16}{5}\\right)^{13} \\times \\left(\\frac{5}{16}\\right)^{16} \\times \\left(\\frac{16}{5}\\right)^5 = \\left(\\frac{5}{16}\\right)^{6m+16}$",
+      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।\n\n$\\left(\\frac{16}{5}\\right)^{13} \\times \\left(\\frac{5}{16}\\right)^{16} \\times \\left(\\frac{16}{5}\\right)^5 = \\left(\\frac{5}{16}\\right)^{6m+16}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_abd63c801193.webp)",
-        "![fig](/crops/ntpcgrad/en_5a9ccda09fbd.webp)",
-        "![fig](/crops/ntpcgrad/en_a41a38e835ea.webp)",
-        "![fig](/crops/ntpcgrad/en_7ee584adfe39.webp)"
+        "6",
+        "-1",
+        "9",
+        "-3"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_abd63c801193.webp)",
-        "![fig](/crops/ntpcgrad/hi_5a9ccda09fbd.webp)",
-        "![fig](/crops/ntpcgrad/hi_a41a38e835ea.webp)",
-        "![fig](/crops/ntpcgrad/hi_7ee584adfe39.webp)"
+        "6",
+        "-1",
+        "9",
+        "-3"
       ]
     },
     "correctIndex": 3,
@@ -1635,10 +1635,7 @@
       "keyConcept": "Algebra & Equations",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad/en_10e8cbf8abee.webp",
-    "image": "/crops/ntpcgrad/en_10e8cbf8abee.webp",
-    "image_hi": "/crops/ntpcgrad/hi_10e8cbf8abee.webp"
+    }
   },
   {
     "id": 48,
@@ -1716,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_2198007fd17f.webp)",
-      "hi": "अपने घर से सामान्य चाल की ![fig](/crops/ntpcgrad/hi_275e79b60bbe.webp) चाल से चलते हुए, लक्ष्य अपने कार्यालय पहुँचने में 20 मिनट विलंबित हो जाता है।\nउसके द्वारा अपने घर और कार्यालय के बीच की दूरी तय करने में लगने वाला सामान्य समय कितना है?"
+      "en": "Walking at $\\frac{3}{7}$ of his normal speed from his home, Lakshya is 20 minutes late in reaching his office. The usual time taken by him to cover the distance between his home and his office is:",
+      "hi": "अपने घर से सामान्य चाल की $\\frac{3}{7}$ चाल से चलते हुए, लक्ष्य अपने कार्यालय पहुँचने में 20 मिनट विलंबित हो जाता है।\nउसके द्वारा अपने घर और कार्यालय के बीच की दूरी तय करने में लगने वाला सामान्य समय कितना है?"
     },
     "options": {
       "en": [
@@ -1755,16 +1752,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_a94becd457af.webp)",
-        "![fig](/crops/ntpcgrad/en_334075d50f3c.webp)",
-        "![fig](/crops/ntpcgrad/en_eb96b81e1c73.webp)",
-        "![fig](/crops/ntpcgrad/en_5282ce123166.webp)"
+        "$\\frac{83}{4}$",
+        "$\\frac{65}{4}$",
+        "$\\frac{81}{4}$",
+        "$\\frac{55}{4}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_a94becd457af.webp)",
-        "![fig](/crops/ntpcgrad/hi_334075d50f3c.webp)",
-        "![fig](/crops/ntpcgrad/hi_eb96b81e1c73.webp)",
-        "![fig](/crops/ntpcgrad/hi_5282ce123166.webp)"
+        "$\\frac{83}{4}$",
+        "$\\frac{65}{4}$",
+        "$\\frac{81}{4}$",
+        "$\\frac{55}{4}$"
       ]
     },
     "correctIndex": 2,
@@ -1959,16 +1956,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_5a97cbaf4386.webp)",
-        "![fig](/crops/ntpcgrad/en_49654460d48a.webp)",
-        "![fig](/crops/ntpcgrad/en_3f2a0bfaebc0.webp)",
-        "![fig](/crops/ntpcgrad/en_4f46e0eef184.webp)"
+        "$24\\frac{18}{47}$",
+        "$24\\frac{16}{47}$",
+        "$24\\frac{17}{47}$",
+        "$25\\frac{20}{47}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_5a97cbaf4386.webp)",
-        "![fig](/crops/ntpcgrad/hi_49654460d48a.webp)",
-        "![fig](/crops/ntpcgrad/hi_3f2a0bfaebc0.webp)",
-        "![fig](/crops/ntpcgrad/hi_4f46e0eef184.webp)"
+        "$24\\frac{18}{47}$",
+        "$24\\frac{16}{47}$",
+        "$24\\frac{17}{47}$",
+        "$25\\frac{20}{47}$"
       ]
     },
     "correctIndex": 2,
@@ -1988,8 +1985,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_d11a9bae9765.webp)",
-      "hi": "दिए गए तीन अज्ञातों के लिए कितने हल संभव हैं जो इन सभी समीकरणों को संतुष्ट करते हैं?"
+      "en": "How many solutions for given three unknowns are possible to satisfy all these equations?\n\n$-3\\alpha + 2\\beta + -5\\gamma = -14$\n\n$2\\alpha - 3\\beta + 4\\gamma = 10$\n\n$\\alpha + \\beta + \\gamma = 4$",
+      "hi": "दिए गए तीन अज्ञातों के लिए कितने हल संभव हैं जो इन सभी समीकरणों को संतुष्ट करते हैं?\n\n$-3\\alpha + 2\\beta + -5\\gamma = -14$\n\n$2\\alpha - 3\\beta + 4\\gamma = 10$\n\n$\\alpha + \\beta + \\gamma = 4$"
     },
     "options": {
       "en": [
@@ -2012,9 +2009,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Infinite solutions) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (अनंत हल) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_a880586e8269.webp",
-    "image": "/crops/ntpcgrad/hi_a880586e8269.webp"
+    }
   },
   {
     "id": 59,
@@ -2024,8 +2019,8 @@
     "subject": "Mathematics",
     "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_827cd9121ba1.webp)",
-      "hi": "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के ![fig](/crops/ntpcgrad/hi_e2c480c5a119.webp) पर बेचने पर आकाश को 24% की हानि होती है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 84% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।"
+      "en": "By selling an article at $\\frac{2}{5}$ of its actual selling price, Akash incurs a loss of 24%. If he sells it at 84% of its actual selling price, then the profit percentage is:",
+      "hi": "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के $\\frac{2}{5}$ पर बेचने पर आकाश को 24% की हानि होती है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 84% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2126,8 +2121,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_5545a062a173.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_c705ed2421ea.webp) है, तो y का मान ज्ञात कीजिए।"
+      "en": "If $34\\% \\text{ of } 50 - \\frac{4}{6} \\times \\sqrt[3]{512} \\times \\sqrt{36} = y$, then the value of y is:",
+      "hi": "यदि $34\\% \\text{ of } 50 - \\frac{4}{6} \\times \\sqrt[3]{512} \\times \\sqrt{36} = y$ है, तो y का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2160,21 +2155,21 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (18 Mar 2026 Shift 1)",
     "question": {
-      "en": "The total surface area of a solid hemisphere is 272 cm 2 . Its radius (in cm) is:\n![fig](/crops/ntpcgrad/en_04abd9e64089.webp)",
-      "hi": "एक ठोस अर्धगोले का संपूर्ण पृष्ठीय क्षेत्रफल 272 cm 2 है। इसकी त्रिज्या (cm में) ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_18f4cd04c5b1.webp) लीजिए)"
+      "en": "The total surface area of a solid hemisphere is 272 cm 2 . Its radius (in cm) is:\n(Take $\\pi = \\frac{22}{7}$)",
+      "hi": "एक ठोस अर्धगोले का संपूर्ण पृष्ठीय क्षेत्रफल 272 cm 2 है। इसकी त्रिज्या (cm में) ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ लीजिए)"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_3dff4d7c2880.webp)",
-        "![fig](/crops/ntpcgrad/en_b6a96af5ee87.webp)",
-        "![fig](/crops/ntpcgrad/en_2d095e0d2683.webp)",
-        "![fig](/crops/ntpcgrad/en_46e3d74de182.webp)"
+        "$\\sqrt{\\frac{952}{33}}$",
+        "$\\sqrt{\\frac{962}{33}}$",
+        "$\\sqrt{\\frac{946}{33}}$",
+        "$\\sqrt{\\frac{968}{33}}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_3dff4d7c2880.webp)",
-        "![fig](/crops/ntpcgrad/hi_b6a96af5ee87.webp)",
-        "![fig](/crops/ntpcgrad/hi_2d095e0d2683.webp)",
-        "![fig](/crops/ntpcgrad/hi_46e3d74de182.webp)"
+        "$\\sqrt{\\frac{952}{33}}$",
+        "$\\sqrt{\\frac{962}{33}}$",
+        "$\\sqrt{\\frac{946}{33}}$",
+        "$\\sqrt{\\frac{968}{33}}$"
       ]
     },
     "correctIndex": 0,

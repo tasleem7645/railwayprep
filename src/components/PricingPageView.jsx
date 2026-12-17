@@ -18,7 +18,7 @@ const FEATURE_MATRIX = [
   { name: 'Railway: Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly', maha: 'Unlocked Instantly', freeCheck: true },
   { name: 'SSC Free Starter Tests (GD 67 + MTS 72)', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
   { name: 'Railway: 3,110+ mocks, 15 ITI trades, CBAT', free: 'Shift 1–3 Only', pro: 'All 3,110+ Unlocked', maha: 'All 3,110+ Unlocked' },
-  { name: 'SSC: 976 mocks (GD 567 + MTS 409)', free: '67 GD + 72 MTS Free', pro: 'All 976 Unlocked', maha: 'All 976 Unlocked' },
+  { name: 'SSC: 1,136 mocks (GD 567 + MTS 409 + CGL Tier-II 160)', free: '67 GD + 72 MTS + 86 CGL Free', pro: 'All 1,136 Unlocked', maha: 'All 1,136 Unlocked' },
   { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills', maha: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs', maha: 'All Interactive Labs' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads', maha: 'Unlimited + Crash PDFs' },
@@ -147,7 +147,7 @@ export default function PricingPageView({
                 1 Year + 6 Months FREE — Pay ₹49 <span className="text-slate-400 text-[18px] sm:text-[22px]">(base ₹{annualPrice})</span>
               </h1>
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-300 max-w-2xl">
-                Limited-Time New Year Offer: unlock Railway: 3,110+ mocks, 15 ITI trades, CBAT and SSC: 976 mocks (GD 567 + MTS 409), plus {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
+                Limited-Time New Year Offer: unlock Railway: 3,110+ mocks, 15 ITI trades, CBAT and SSC: 1,136 mocks (GD 567 + MTS 409 + CGL Tier-II 160), plus {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
                 <strong className="text-white tabular-nums">18 Months ({annualValidity} Days)</strong> — plus{' '}
                 <strong className="text-[#4ADE80]">₹40 Study Wallet + ₹10 auto gift = pay ₹49</strong> (plus ₹40 per refer, up to 5 friends).
               </p>
@@ -405,7 +405,7 @@ export default function PricingPageView({
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#111827] dark:text-[#E2E8F0]">
                   {[
                     'Railway: 3,110+ mocks, 15 ITI trades, CBAT',
-                    'SSC: 976 mocks (GD 567 + MTS 409)',
+                    'SSC: 1,136 mocks (GD 567 + MTS 409 + CGL Tier-II 160)',
                     `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Mini CBTs`,
                     'All 26 NCERT Class 9–10 Animated Pro Science Labs',
                     'Unlimited A4 Bilingual Solved PDF Exports',

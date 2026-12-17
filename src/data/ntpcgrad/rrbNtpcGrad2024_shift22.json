@@ -1407,8 +1407,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_9aa9ef4b0a65.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_fab62faf803f.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\sqrt{385+\\sqrt{213+\\sqrt{144}}}$.",
+      "hi": "$\\sqrt{385+\\sqrt{213+\\sqrt{144}}}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1441,21 +1441,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_e8246b50e187.webp)",
-      "hi": "रोहन की पॉके ट में ![fig](/crops/ntpcgrad2024/hi_beddd3743f13.webp) है। उसने इसमें से ![fig](/crops/ntpcgrad2024/hi_bbefafaaac8d.webp) खर्च कर दिए। रोहन के पास कितनी धनराशि शेष बची?"
+      "en": "Rohan has ₹$(3x^2+5xy+7y^2)$ in his pocket. He spent ₹$(2x^2+5xy+4y^2)$ out of it. How much money is left with Rohan?",
+      "hi": "रोहन की पॉके ट में ₹$(3x^2+5xy+7y^2)$ है। उसने इसमें से ₹$(2x^2+5xy+4y^2)$ खर्च कर दिए। रोहन के पास कितनी धनराशि शेष बची?"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_1a652b7c8ce5.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8504ca10f8e4.webp)",
-        "![fig](/crops/ntpcgrad2024/en_a0108d48f3eb.webp)",
-        "![fig](/crops/ntpcgrad2024/en_abe7d31f53b8.webp)"
+        "₹$(x^2-3y^2)$",
+        "₹$(x^2+3y^2)$",
+        "₹$(x^2-3y)^2$",
+        "₹$(x^2+3y)^2$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_1a652b7c8ce5.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_8504ca10f8e4.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_a0108d48f3eb.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_abe7d31f53b8.webp)"
+        "₹$(x^2-3y^2)$",
+        "₹$(x^2+3y^2)$",
+        "₹$(x^2-3y)^2$",
+        "₹$(x^2+3y)^2$"
       ]
     },
     "correctIndex": 1,
@@ -1645,21 +1645,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_468299af4353.webp)",
+      "en": "Which of the following statements is FALSE if PQRS is a rectangle?",
       "hi": "यदि PQRS एक आयत है तो निम्नलिखित में से कौन-सा कथन असत्य है?"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_9baef15a22d2.webp)",
-        "![fig](/crops/ntpcgrad2024/en_d2261893daff.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2df46b8cc9a9.webp)",
-        "![fig](/crops/ntpcgrad2024/en_1bbcca7605e4.webp)"
+        "Diagonal PR = Diagonal SQ",
+        "The diagonals of rectangle PQRS do not bisect each other",
+        "PQ = RS and PS = QR",
+        "$\\angle P=\\angle Q=\\angle R=\\angle S=90^{\\circ}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_9ef8174c416a.webp) और ![fig](/crops/ntpcgrad2024/hi_d1a5c1e38cd4.webp)",
+        "PQ = RS और PS = QR",
         "आयत PQRS के विकर्ण एक दूसरे को समद्विभाजित नहीं करते हैं",
-        "विकर्ण ![fig](/crops/ntpcgrad2024/hi_0a52eadf7354.webp) विकर्ण ![fig](/crops/ntpcgrad2024/hi_eda84a30f872.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_1bbcca7605e4.webp)"
+        "विकर्ण PR = विकर्ण SQ",
+        "$\\angle P=\\angle Q=\\angle R=\\angle S=90^{\\circ}$"
       ]
     },
     "correctIndex": 1,
@@ -2189,8 +2189,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c61967a40947.webp)",
-      "hi": "निम्‍नलिखित बंटन की माध्यिका ज्ञात कीजिए।\nवर्ग 150-200 200-250 250-300 300-350 350-400 बारंबारता 20 19 32 27 12"
+      "en": "What is the median of the following distribution?\n| Class | 150-200 | 200-250 | 250-300 | 300-350 | 350-400 |\n|---|---|---|---|---|---|\n| Frequency | 20 | 19 | 32 | 27 | 12 |",
+      "hi": "निम्‍नलिखित बंटन की माध्यिका ज्ञात कीजिए।\n| वर्ग | 150-200 | 200-250 | 250-300 | 300-350 | 350-400 |\n|---|---|---|---|---|---|\n| बारंबारता | 20 | 19 | 32 | 27 | 12 |"
     },
     "options": {
       "en": [
@@ -2223,21 +2223,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_dfca1fa8545b.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_96cf23133f36.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_88752c012d5a.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\cot\\theta=\\frac{7}{8}$, then evaluate $\\frac{8(1+\\sin\\theta)(1-\\sin\\theta)}{7(1+\\cos\\theta)(1-\\cos\\theta)}$.",
+      "hi": "यदि $\\cot\\theta=\\frac{7}{8}$ है, तो $\\frac{8(1+\\sin\\theta)(1-\\sin\\theta)}{7(1+\\cos\\theta)(1-\\cos\\theta)}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_b15fc48194f7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2807ad3662db.webp)",
-        "![fig](/crops/ntpcgrad2024/en_c0d02e497e79.webp)",
-        "![fig](/crops/ntpcgrad2024/en_9e6c62010117.webp)"
+        "$\\frac{7}{8}$",
+        "$\\frac{8}{7}$",
+        "$\\frac{49}{64}$",
+        "$\\frac{64}{49}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_b15fc48194f7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2807ad3662db.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_c0d02e497e79.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_9e6c62010117.webp)"
+        "$\\frac{7}{8}$",
+        "$\\frac{8}{7}$",
+        "$\\frac{49}{64}$",
+        "$\\frac{64}{49}$"
       ]
     },
     "correctIndex": 0,
@@ -2291,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (14 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_517903fff3f9.webp)",
-      "hi": "एक घनाभ की लंबाई और चौड़ाई क्रमशः 50 cm और 75 cm है। यदि विकर्ण की लंबाई ![fig](/crops/ntpcgrad2024/hi_fa91cfe8c2a8.webp) cm है, तो घनाभ का आयतन (cm 3 में) कितना है?"
+      "en": "The length and breadth of a cuboid are 50 cm and 75 cm, respectively. If the length of the diagonal is $17\\sqrt{29}$ cm, then what is the volume (in cm$^3$) of the cuboid?",
+      "hi": "एक घनाभ की लंबाई और चौड़ाई क्रमशः 50 cm और 75 cm है। यदि विकर्ण की लंबाई $17\\sqrt{29}$ cm है, तो घनाभ का आयतन (cm 3 में) कितना है?"
     },
     "options": {
       "en": [

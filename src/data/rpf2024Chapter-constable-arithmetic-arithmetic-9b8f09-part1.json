@@ -1,1430 +1,1430 @@
 [
- {
-  "id": 16,
-  "shiftQuestionNo": 16,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The monthly income of a person is ₹7,540. If their income is increased by 20%, then what will be their new monthly income?",
-   "hi": "किसी व्यक्ति की मासिक आय ₹7,540 है। यदि उसकी आय में 20% की वृद्धि होती है, तो उसकी नई मासिक आय कितनी होगी?"
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The monthly income of a person is ₹7,540. If their income is increased by 20%, then what will be their new monthly income?",
+      "hi": "किसी व्यक्ति की मासिक आय ₹7,540 है। यदि उसकी आय में 20% की वृद्धि होती है, तो उसकी नई मासिक आय कितनी होगी?"
+    },
+    "options": {
+      "en": [
+        "₹9,248",
+        "₹9,448",
+        "₹9,048",
+        "₹9,648"
+      ],
+      "hi": [
+        "₹9,248",
+        "₹9,448",
+        "₹9,048",
+        "₹9,648"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '₹9,048' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹9,048' सही है।"
+    }
   },
-  "options": {
-   "en": [
-    "₹9,248",
-    "₹9,448",
-    "₹9,048",
-    "₹9,648"
-   ],
-   "hi": [
-    "₹9,248",
-    "₹9,448",
-    "₹9,048",
-    "₹9,648"
-   ]
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "How much water should be added to 60 litres of milk costing ₹20 per 1 1/2 litres to obtain a mixture costing ₹10 2/3 per litre?",
+      "hi": "₹20 में 1 1/2 लीटर कीमत वाले 60 लीटर दूध में कितना पानी मिलाया जाना चाहिए कि ₹10 2/3 प्रति लीटर कीमत का मिश्रण प्राप्त हो?"
+    },
+    "options": {
+      "en": [
+        "7 litres",
+        "8 litres",
+        "9 litres",
+        "15 litres"
+      ],
+      "hi": [
+        "7 लीटर",
+        "8 लीटर",
+        "9 लीटर",
+        "15 लीटर"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '15 litres' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '15 लीटर' सही है।"
+    }
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '₹9,048' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹9,048' सही है।"
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "11 × (5 × (2^2)) ÷ 8 + 19 − 84",
+      "hi": "11 × (5 × (2^2)) ÷ 8 + 19 − 84"
+    },
+    "options": {
+      "en": [
+        "−291/8",
+        "−308/8",
+        "−305/8",
+        "−300/8"
+      ],
+      "hi": [
+        "−291/8",
+        "−308/8",
+        "−305/8",
+        "−300/8"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '−300/8' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '−300/8' सही है।"
+    }
+  },
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "A city has a population of 10,000 people and population grows at a rate of 10% per annum. What will be the population in 3 years?",
+      "hi": "एक शहर की जनसंख्या 10,000 है और जनसंख्या प्रति वर्ष 10% की दर से बढ़ रही है। 3 वर्षों में जनसंख्या कितनी हो जाएगी?"
+    },
+    "options": {
+      "en": [
+        "1,331",
+        "13,310",
+        "13,000",
+        "3,310"
+      ],
+      "hi": [
+        "1,331",
+        "13,310",
+        "13,000",
+        "3,310"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '13,310' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '13,310' सही है।"
+    }
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "6 × 1/7 ÷ 3/7 + (45/24 − 2/3 + 7/6 × 2/7)",
+      "hi": "6 × 1/7 ÷ 3/7 + (45/24 − 2/3 + 7/6 × 2/7)"
+    },
+    "options": {
+      "en": [
+        "85/24",
+        "25/84",
+        "85/84",
+        "25/24"
+      ],
+      "hi": [
+        "85/24",
+        "25/84",
+        "85/84",
+        "25/24"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '85/24' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '85/24' सही है।"
+    }
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The price of a car was ₹7,50,000 last year. The price increased by 15% this year. What is the price of the car this year?",
+      "hi": "पिछले वर्ष एक कार का मूल्य ₹7,50,000 था। यदि इस वर्ष कार के मूल्य में 15% की वृद्धि हुई, तो इस वर्ष कार का मूल्य कितना है?"
+    },
+    "options": {
+      "en": [
+        "₹8,50,500",
+        "₹8,62,500",
+        "₹7,75,500",
+        "₹9,02,500"
+      ],
+      "hi": [
+        "₹8,50,500",
+        "₹8,62,500",
+        "₹7,75,500",
+        "₹9,02,500"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '₹8,62,500' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹8,62,500' सही है।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Two years ago, the population of a city was 1,10,000. The population increased by 10% in the first year and decreased by 10% in the second year. Find the present population.",
+      "hi": "दो वर्ष पूर्व, किसी शहर की जनसंख्या 1,10,000 थी। पहले वर्ष मे जनसंख्या में 10% की वृद्धि हुई तथा दूसरे वर्ष में 10% की कमी हुई। वर्तमान जनसंख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1,08,500",
+        "1,08,800",
+        "1,08,600",
+        "1,08,900"
+      ],
+      "hi": [
+        "1,08,500",
+        "1,08,800",
+        "1,08,600",
+        "1,08,900"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '1,08,900' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,08,900' सही है।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 35% of k is 20 less than 3000% of 10, then k is:",
+      "hi": "यदि k का 35%,10 के 3000% से 20 कम है, तो k का मान क्या है?"
+    },
+    "options": {
+      "en": [
+        "760",
+        "840",
+        "800",
+        "780"
+      ],
+      "hi": [
+        "760",
+        "840",
+        "800",
+        "780"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '800' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '800' सही है।"
+    }
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "In an election between two candidates 90 % of the registered voters cast their vote and 15 % of the votes polled were found invalid. Winning candidate got 51% of the valid votes and won the election by a margin of 2142 votes. How many voters were registered?",
+      "hi": "दो उम्मीदवारों के बीच हुए चुनाव में 90% पंजीकृत मतदाताओं ने अपना वोट डाला और डाले गए वोटों में से 15% अवैध पाए गए। विजयी उम्मीदवार को वैध वोटों में से 51% वोट मिले और उसने 2142 वोटों के अंतर से चुनाव जीता। पंजीकृत मतदाताओं की संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "140000",
+        "140001",
+        "139999",
+        "140002"
+      ],
+      "hi": [
+        "140000",
+        "140001",
+        "139999",
+        "140002"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '140000' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '140000' सही है।"
+    }
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "5 3/7 − x = 3 5/14",
+      "hi": "5 3/7 − x = 3 5/14"
+    },
+    "options": {
+      "en": [
+        "3 2/14",
+        "2 1/14",
+        "4 1/7",
+        "5 3/7"
+      ],
+      "hi": [
+        "3 2/14",
+        "2 1/14",
+        "4 1/7",
+        "5 3/7"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '2 1/14' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '2 1/14' सही है।"
+    }
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The population of a town was 1,20,000 at the end of 2017. It increases at a rate of 7% per annum. What will the population be at the end of 2019?",
+      "hi": "2017 के अंत में किसी शहर की जनसंख्या 1,20,000 थी। यह प्रतिवर्ष 7% की दर से बढ़ रही है। 2019 के अंत में जनसंख्या कितनी होगी?"
+    },
+    "options": {
+      "en": [
+        "1,37,570",
+        "1,37,285",
+        "1,37,388",
+        "1,37,680"
+      ],
+      "hi": [
+        "1,37,570",
+        "1,37,285",
+        "1,37,388",
+        "1,37,680"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '1,37,388' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,37,388' सही है।"
+    }
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 40% of k is 10 less than 2400% of 15, then k is:",
+      "hi": "यदि k का 40%, 15 के 2400% से 10 कम है, तो k का मान क्या है?"
+    },
+    "options": {
+      "en": [
+        "915",
+        "855",
+        "835",
+        "875"
+      ],
+      "hi": [
+        "915",
+        "855",
+        "835",
+        "875"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '875' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '875' सही है।"
+    }
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "By selling an article for ₹115, a man loses 45%. At what price (in ₹) should he sell it to gain 32%?",
+      "hi": "एक वस्तु को ₹115 में बेचने पर एक व्यक्ति को 45% की हानि होती है। 32% लाभ प्राप्त करने के लिए उसे इस वस्तु को किस मूल्य पर (₹ में) बेचना चाहिए?"
+    },
+    "options": {
+      "en": [
+        "296",
+        "286",
+        "266",
+        "276"
+      ],
+      "hi": [
+        "296",
+        "286",
+        "266",
+        "276"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '276' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '276' सही है।"
+    }
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The price of an article was increased by x%. Later the new price was decreased by x%. If the latest price was ₹1, then what was the original price of the article?",
+      "hi": "एक वस्तु की कीमत में x% की वृद्धि की गई। बाद में नई कीमत में x% की कमी की गई। यदि नवीनतम कीमत ₹1 थी, तो वस्तु की मूल कीमत कितनी थी?"
+    },
+    "options": {
+      "en": [
+        "(1 − x)/100",
+        "√(1 − x)/10",
+        "₹100",
+        "10000/((100 − x)(100 + x))"
+      ],
+      "hi": [
+        "(1 − x)/100",
+        "√(1 − x)/10",
+        "₹100",
+        "10000/((100 − x)(100 + x))"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '10000/((100 − x)(100 + x))' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '10000/((100 − x)(100 + x))' सही है।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "A solid rubber sphere weighs 40 kg when its diameter is 8 cm. Using the same material, a hollow sphere is made with an outer diameter of 16 cm and inner diameter of 12 cm. What is its weight?",
+      "hi": "8 cm व्यास वाले, रबर के एक ठोस गोले का भार 40 kg है। समान सामग्री का उपयोग करके, 16 cm के बाहरी व्यास और 12 cm के आंतरिक व्यास वाला एक खोखला गोला बनाया जाता है। इसका भार कितना होगा?"
+    },
+    "options": {
+      "en": [
+        "185 kg",
+        "120 kg",
+        "240 kg",
+        "80 kg"
+      ],
+      "hi": [
+        "185 kg",
+        "120 kg",
+        "240 kg",
+        "80 kg"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '185 kg' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '185 kg' सही है।"
+    }
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Three taps P, Q and R can together fill an empty cistern in 12 minutes. Tap P alone can fill the cistern in 36 minutes, and tap Q alone can fill it in 42 minutes. How long will tap R alone take to fill the cistern?",
+      "hi": "तीन नल P, Q और R मिलकर एक खाली टंकी को 12 मिनट में भर सकते हैं। नल P अकेले टंकी को 36 मिनट में भर सकता है, और नल Q अकेले टंकी को 42 मिनट में भर सकता है। नल R अकेले टंकी को भरने में कितना समय लेगा?"
+    },
+    "options": {
+      "en": [
+        "29 1/3 minutes",
+        "30 minutes",
+        "31 1/2 minutes",
+        "28 minutes"
+      ],
+      "hi": [
+        "29 1/3 मिनट",
+        "30 मिनट",
+        "31 1/2 मिनट",
+        "28 मिनट"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '31 1/2 minutes' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '31 1/2 मिनट' सही है।"
+    }
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The difference (in ₹) between C.I. and S.I. on a certain sum at 12 % per annum compounded annually for 2 years is ₹360. Find the sum (in ₹).",
+      "hi": "किसी निश्चित धनराशि (₹ में) पर, 12% वार्षिक ब्याज दर से 2 वर्ष के लिए वार्षिक रूप से संयोजित चक्रवृद्धि ब्याज और साधारण ब्याज के बीच का अंतर ₹360 है। वह धनराशि (₹ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "25,000",
+        "23,560",
+        "25,060",
+        "23,650"
+      ],
+      "hi": [
+        "25,000",
+        "23,560",
+        "25,060",
+        "23,650"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '25,000' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '25,000' सही है।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Six bells start ringing simultaneously and ring at an interval of 2, 4, 6, 8, 10 and 12 seconds, respectively. How many times do they ring together in 50 minutes?",
+      "hi": "छह घंटियाँ एक साथ बजना शुरू होती हैं और क्रमशः 2, 4, 6, 8, 10 और 12 सेकंड के अंतराल पर बजती हैं। 50 मिनट में वे एक साथ कितनी बार बजती हैं?"
+    },
+    "options": {
+      "en": [
+        "30",
+        "15",
+        "26",
+        "21"
+      ],
+      "hi": [
+        "30",
+        "15",
+        "26",
+        "21"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '26' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '26' सही है।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 40% of k is 10 less than 2400% of 10, then k is:",
+      "hi": "यदि k का 40%, 10 के 2400% से 10 कम है, तो k का मान क्या है?"
+    },
+    "options": {
+      "en": [
+        "615",
+        "535",
+        "555",
+        "575"
+      ],
+      "hi": [
+        "615",
+        "535",
+        "555",
+        "575"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '575' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '575' सही है।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "14 × (14 × (3^2)) ÷ 17 + 25 − 89",
+      "hi": "14 × (14 × (3^2)) ÷ 17 + 25 − 89"
+    },
+    "options": {
+      "en": [
+        "671/17",
+        "672/17",
+        "676/17",
+        "681/17"
+      ],
+      "hi": [
+        "671/17",
+        "672/17",
+        "676/17",
+        "681/17"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '676/17' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '676/17' सही है।"
+    }
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 40% of k is 10 less than 1200% of 10, then k is:",
+      "hi": "यदि k का 40%, 10 के 1200% से 10 कम है, तो k का मान क्या है?"
+    },
+    "options": {
+      "en": [
+        "235",
+        "275",
+        "315",
+        "255"
+      ],
+      "hi": [
+        "235",
+        "275",
+        "315",
+        "255"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '275' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '275' सही है।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The price of milk was increased by 15% last year and this year, there is again an increment of 12% in the price. Two years ago, the price was ₹60, now the price of the milk is ₹________.",
+      "hi": "पिछले वर्ष दूध के मूल्य में 15% की वृद्धि हुई थी और इस वर्ष फिर से मूल्य में 12% की वृद्धि हुई है। दो वर्ष पूर्व मूल्य ₹60 था, अब दूध का मूल्य ₹________ है।"
+    },
+    "options": {
+      "en": [
+        "78.72",
+        "77.28",
+        "77.82",
+        "78.27"
+      ],
+      "hi": [
+        "78.72",
+        "77.28",
+        "77.82",
+        "78.27"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '77.28' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '77.28' सही है।"
+    }
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "What is the greatest common divisor of 90, 1020 and 2340?",
+      "hi": "90, 1020 और 2340 का महत्तम सार्व भाजक ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "10",
+        "45",
+        "5",
+        "30"
+      ],
+      "hi": [
+        "10",
+        "45",
+        "5",
+        "30"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '30' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '30' सही है।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Deepak was given an increment of 12% on his salary. His new salary is ₹76,720. What was his salary before the increment?",
+      "hi": "दीपक के वेतन में 12% की वृद्धि हुई। उसका नया वेतन ₹76,720 है। वेतन वृद्धि से पूर्व उसका वेतन कितना था?"
+    },
+    "options": {
+      "en": [
+        "₹69,000",
+        "₹68,500",
+        "₹69,300",
+        "₹68,850"
+      ],
+      "hi": [
+        "₹69,000",
+        "₹68,500",
+        "₹69,300",
+        "₹68,850"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '₹68,500' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹68,500' सही है।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "A town had 1,60,000 inhabitants in 2021. Its population declines at a rate of 5% per annum. What will be its population in 2024?",
+      "hi": "2021 में एक शहर में 1,60,000 निवासी थे। शहर की जनसंख्या 5% वार्षिक की दर से घट जाती है। 2024 में इसकी जनसंख्या कितनी होगी?"
+    },
+    "options": {
+      "en": [
+        "1,00,000",
+        "1,16,640",
+        "1,37,180",
+        "99,000"
+      ],
+      "hi": [
+        "1,00,000",
+        "1,16,640",
+        "1,37,180",
+        "99,000"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '1,37,180' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,37,180' सही है।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "At a traffic signal, a red light flashes two times per minute and a green light flashes six times in five minutes at regular intervals. If both the lights start flashing at the same time, how many times do they flash together in each hour?",
+      "hi": "एक ट्रैैफिक सिग्नल पर, नियमित अंतराल पर एक लाल बत्ती प्रति मिनट दो बार चमकती है और एक हरी बत्ती पाँच मिनट में छह बार चमकती है। यदि दोनों बत्तियाँ एक ही समय पर चमकना शुरू करती हैं, तो वे प्रत्येक घंटे में वे एक साथ कितनी बार चमकती हैं?"
+    },
+    "options": {
+      "en": [
+        "28",
+        "24",
+        "2",
+        "20"
+      ],
+      "hi": [
+        "28",
+        "24",
+        "2",
+        "20"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '24' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '24' सही है।"
+    }
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 188/0.0188 = 18.8/x, then find x.",
+      "hi": "यदि 188/0.0188 = 18.8/x है, तो x का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1.88/100000",
+        "18.8/100000",
+        "1.88/1000",
+        "0.188/1000"
+      ],
+      "hi": [
+        "1.88/100000",
+        "18.8/100000",
+        "1.88/1000",
+        "0.188/1000"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '1.88/1000' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '1.88/1000' सही है।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Aarti and Rita can do a job in 8 hours and 12 hours, respectively. In how many hours can both do the job together?",
+      "hi": "आरती और रीता किसी कार्य को क्रमशः 8 घंटे और 12 घंटे में कर सकती हैं। दोनों मिलकर उस कार्य को कितने घंटे में कर सकती हैं?"
+    },
+    "options": {
+      "en": [
+        "4.4 hours",
+        "4.6 hours",
+        "4.2 hours",
+        "4.8 hours"
+      ],
+      "hi": [
+        "4.4 घंटे",
+        "4.6 घंटे",
+        "4.2 घंटे",
+        "4.8 घंटे"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '4.8 hours' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '4.8 घंटे' सही है।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Find the total surface area (rounded to two decimal places) of a right circular cone of height 8 m and base radius 4 m. (Use π = 22/7 and √5 = 2.34)",
+      "hi": "8 m ऊंचाई और 4 m आधार त्रिज्या वाले एक लंब वृत्तीय शंकु का संपूण पृष्ठीय क्षेत्रफल (दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए। और का उपयोग कीजिए (Use π = 22/7 and √5 = 2.34)"
+    },
+    "options": {
+      "en": [
+        "173.25 m^2",
+        "182.36 m^2",
+        "167.95 m^2",
+        "178.48 m^2"
+      ],
+      "hi": [
+        "173.25 m^2",
+        "182.36 m^2",
+        "167.95 m^2",
+        "178.48 m^2"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '167.95 m^2' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '167.95 m^2' सही है।"
+    }
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "There are 380 members in a club; 25% more persons joined the club. What is the new strength of the club?",
+      "hi": "किसी क्लब में 380 सदस्य हैं; क्लब में 25% व्यक्ति और शामिल हो जाते हैं। क्लब में सदस्यों की नई संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "475",
+        "450",
+        "405",
+        "425"
+      ],
+      "hi": [
+        "475",
+        "450",
+        "405",
+        "425"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '475' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '475' सही है।"
+    }
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Gursimar was given an increment of 15% on her salary. If her new salary is ₹84,180, what was her salary before the increment?",
+      "hi": "गुरसिमर के वेतन में 15% की वृद्धि हुई। यदि उसका नया वेतन ₹84,180 है, तो वेतन वृद्धि से पूर्व उसका वेतन कितना था?"
+    },
+    "options": {
+      "en": [
+        "₹72,750",
+        "₹72,300",
+        "₹73,050",
+        "₹73,200"
+      ],
+      "hi": [
+        "₹72,750",
+        "₹72,300",
+        "₹73,050",
+        "₹73,200"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '₹73,200' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹73,200' सही है।"
+    }
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "There is 2600 ml oil in a bottle. If the quantity of oil is increased by 22%, the bottle is completely filled. Find the capacity of the bottle.",
+      "hi": "एक बोतल में 2600 ml तेल है। यदि तेल की मात्रा 22% बढ़ाा दी जाए, तो बोतल पूरी तरह भर जाती है। बोतल की धारिता ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "3096 ml",
+        "3136 ml",
+        "3172 ml",
+        "3000 ml"
+      ],
+      "hi": [
+        "3096 ml",
+        "3136 ml",
+        "3172 ml",
+        "3000 ml"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '3172 ml' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '3172 ml' सही है।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Samrudh has a solid metal ball with a diameter of 9 cm. He melts it and uses the material to make a solid cylinder. If the diameter of the cylinder is same as the ball, then what would be the height of the cylinder?",
+      "hi": "समृद्ध के पास धातु की एक ठोस गेंद है, जिसका व्यास 9 cm है। वह इसे पिघलाता है और इस सामग्री का उपयोग करके एक ठोस बेलन बनाता है। यदि बेलन का व्यास, गेंद के व्यास के समान है, तो बेलन की ऊँचाई ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "8 cm",
+        "12 cm",
+        "6 cm",
+        "18 cm"
+      ],
+      "hi": [
+        "8 cm",
+        "12 cm",
+        "6 cm",
+        "18 cm"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '6 cm' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '6 cm' सही है।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "How many times 0.25 is 2.5?",
+      "hi": "0.25 का कितना गुना 2.5 है?"
+    },
+    "options": {
+      "en": [
+        "12 times",
+        "10 times",
+        "1 time",
+        "5 times"
+      ],
+      "hi": [
+        "12 गुना",
+        "10 गुना",
+        "1 गुना",
+        "5 गुना"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '10 times' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '10 गुना' सही है।"
+    }
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The highest common factor of 363, 495, and 561 is N. The digit sum of N is:",
+      "hi": "363, 495, तथा 561 का महत्तम समापर्वतक N है। N के अंकों का योगफल ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "hi": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '6' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '6' सही है।"
+    }
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "65% of 240 + ?% of 150 = 201",
+      "hi": "240 का 65% + 150 का ?% = 201"
+    },
+    "options": {
+      "en": [
+        "40",
+        "35",
+        "25",
+        "30"
+      ],
+      "hi": [
+        "40",
+        "35",
+        "25",
+        "30"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '30' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '30' सही है।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "A bedsheet has a length of 148 inches and breadth of 104 inches. How much lace will be required to complete the border of the bedsheet?",
+      "hi": "एक चादर की लंबाई 148 इंच और चौड़ााई 104 इंच है। चादर के चारों ओर लेस लगाने के लिए कितने फीते की आवश्यकता होगी?"
+    },
+    "options": {
+      "en": [
+        "548 inches",
+        "504 inches",
+        "495 inches",
+        "480 inches"
+      ],
+      "hi": [
+        "548 इंच",
+        "504 इंच",
+        "495 इंच",
+        "480 इंच"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '504 inches' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '504 इंच' सही है।"
+    }
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The tax on petrol is increased by 5%, but its consumption is decreased by 5%. The increase or decrease in the expenditure of money is:",
+      "hi": "पेट्रोल के कर पर 5% की वृद्धि की जाती है, लेकिन उसकी खपत 5% कम हो जाती है। धनराशि के व्यय में वृद्धि या कमी ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "No change",
+        "0.25% increase",
+        "5% increase",
+        "0.25% decrease"
+      ],
+      "hi": [
+        "कोई परिवर्तन नहीं",
+        "0.25% वृद",
+        "5% वृद",
+        "0.25% कमी"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '0.25% decrease' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '0.25% कमी' सही है।"
+    }
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "Arrange the given quotients in ascending order. 1) 876.48÷83 2) 171.74÷62 3) 369.24÷17",
+      "hi": "निम्नलिखित के भागफलों को आरोही क्रम में व्यवस्थित करें। 1) 876.48÷83 2) 171.74÷62 3) 369.24÷17"
+    },
+    "options": {
+      "en": [
+        "1,2,3",
+        "2,1,3",
+        "3,1,2",
+        "3,2,1"
+      ],
+      "hi": [
+        "1,2,3",
+        "2,1,3",
+        "3,1,2",
+        "3,2,1"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '2,1,3' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '2,1,3' सही है।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "The population of insects in a colony 2 years ago was 12,000. If the growth rate of the population is 5%, what is the present population of insects in the colony?",
+      "hi": "2 वष पूर्व एक कॉलोनी में कीटों की संख्या 12,000 थी। यदि कीटों की संख्या की वृद्धि दर 5% है, तो कॉलोनी में कीटों की वतमान संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "13,215",
+        "13,210",
+        "13,225",
+        "13,230"
+      ],
+      "hi": [
+        "13,215",
+        "13,210",
+        "13,225",
+        "13,230"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '13,230' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '13,230' सही है।"
+    }
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "If 35% of k is 20 less than 1200% of 25, then k is:",
+      "hi": "यदि k का 35%, 25 के 1200% से 20 कम है, तो k का मान क्‍या है?"
+    },
+    "options": {
+      "en": [
+        "840",
+        "800",
+        "760",
+        "780"
+      ],
+      "hi": [
+        "840",
+        "800",
+        "760",
+        "780"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '800' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '800' सही है।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Arithmetic",
+    "subject": "Arithmetic",
+    "topic": "Arithmetic",
+    "chapter": "Arithmetic",
+    "question": {
+      "en": "For a chemistry experiment, Veena has 60 ml of 25% solution of ferrous sulphate. How many millilitres of 60% solution should she add to make a 30% solution of ferrous sulphate?",
+      "hi": "एक रसायन विज्ञान प्रयोग के लिए, वीना के पास फेरस सल्फेट के 25% विलयन वाली 60 ml मात्र है। फेरस सल्फेट का 30% विलयन बनाने के लिए उसमें 60% विलयन की कितने मिलीलीटर मात्रा मिलाई जानी चाहिए?"
+    },
+    "options": {
+      "en": [
+        "25 ml",
+        "15 ml",
+        "20 ml",
+        "10 ml"
+      ],
+      "hi": [
+        "25 ml",
+        "15 ml",
+        "20 ml",
+        "10 ml"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Standard general knowledge fact.",
+      "keyConcept": "Arithmetic",
+      "en": "Standard general knowledge fact. Hence, '10 ml' is correct.",
+      "hi": "मुख्य अवधारणा: Arithmetic। अतः '10 ml' सही है।"
+    }
   }
- },
- {
-  "id": 31,
-  "shiftQuestionNo": 31,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "How much water should be added to 60 litres of milk costing ₹20 per 1 1/2 litres to obtain a mixture costing ₹10 2/3 per litre?",
-   "hi": "₹20 में 1 1/2 लीटर कीमत वाले 60 लीटर दूध में कितना पानी मिलाया जाना चाहिए कि ₹10 2/3 प्रति लीटर कीमत का मिश्रण प्राप्त हो?"
-  },
-  "options": {
-   "en": [
-    "7 litres",
-    "8 litres",
-    "9 litres",
-    "15 litres"
-   ],
-   "hi": [
-    "7 लीटर",
-    "8 लीटर",
-    "9 लीटर",
-    "15 लीटर"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '15 litres' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '15 लीटर' सही है।"
-  }
- },
- {
-  "id": 34,
-  "shiftQuestionNo": 34,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "11 × (5 × (2^2)) ÷ 8 + 19 − 84",
-   "hi": "11 × (5 × (2^2)) ÷ 8 + 19 − 84"
-  },
-  "options": {
-   "en": [
-    "−291/8",
-    "−308/8",
-    "−305/8",
-    "−300/8"
-   ],
-   "hi": [
-    "−291/8",
-    "−308/8",
-    "−305/8",
-    "−300/8"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '−300/8' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '−300/8' सही है।"
-  }
- },
- {
-  "id": 1,
-  "shiftQuestionNo": 1,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "A city has a population of 10,000 people and population grows at a rate of 10% per annum. What will be the population in 3 years?",
-   "hi": "एक शहर की जनसंख्या 10,000 है और जनसंख्या प्रति वर्ष 10% की दर से बढ़ रही है। 3 वर्षों में जनसंख्या कितनी हो जाएगी?"
-  },
-  "options": {
-   "en": [
-    "1,331",
-    "13,310",
-    "13,000",
-    "3,310"
-   ],
-   "hi": [
-    "1,331",
-    "13,310",
-    "13,000",
-    "3,310"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '13,310' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '13,310' सही है।"
-  }
- },
- {
-  "id": 33,
-  "shiftQuestionNo": 33,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "6 × 1/7 ÷ 3/7 + (45/24 − 2/3 + 7/6 × 2/7)",
-   "hi": "6 × 1/7 ÷ 3/7 + (45/24 − 2/3 + 7/6 × 2/7)"
-  },
-  "options": {
-   "en": [
-    "85/24",
-    "25/84",
-    "85/84",
-    "25/24"
-   ],
-   "hi": [
-    "85/24",
-    "25/84",
-    "85/84",
-    "25/24"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '85/24' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '85/24' सही है।"
-  }
- },
- {
-  "id": 14,
-  "shiftQuestionNo": 14,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The price of a car was ₹7,50,000 last year. The price increased by 15% this year. What is the price of the car this year?",
-   "hi": "पिछले वर्ष एक कार का मूल्य ₹7,50,000 था। यदि इस वर्ष कार के मूल्य में 15% की वृद्धि हुई, तो इस वर्ष कार का मूल्य कितना है?"
-  },
-  "options": {
-   "en": [
-    "₹8,50,500",
-    "₹8,62,500",
-    "₹7,75,500",
-    "₹9,02,500"
-   ],
-   "hi": [
-    "₹8,50,500",
-    "₹8,62,500",
-    "₹7,75,500",
-    "₹9,02,500"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '₹8,62,500' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹8,62,500' सही है।"
-  }
- },
- {
-  "id": 7,
-  "shiftQuestionNo": 7,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Two years ago, the population of a city was 1,10,000. The population increased by 10% in the first year and decreased by 10% in the second year. Find the present population.",
-   "hi": "दो वर्ष पूर्व, किसी शहर की जनसंख्या 1,10,000 थी। पहले वर्ष मे जनसंख्या में 10% की वृद्धि हुई तथा दूसरे वर्ष में 10% की कमी हुई। वर्तमान जनसंख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "1,08,500",
-    "1,08,800",
-    "1,08,600",
-    "1,08,900"
-   ],
-   "hi": [
-    "1,08,500",
-    "1,08,800",
-    "1,08,600",
-    "1,08,900"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '1,08,900' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,08,900' सही है।"
-  }
- },
- {
-  "id": 13,
-  "shiftQuestionNo": 13,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 35% of k is 20 less than 3000% of 10, then k is:",
-   "hi": "यदि k का 35%,10 के 3000% से 20 कम है, तो k का मान क्या है?"
-  },
-  "options": {
-   "en": [
-    "760",
-    "840",
-    "800",
-    "780"
-   ],
-   "hi": [
-    "760",
-    "840",
-    "800",
-    "780"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '800' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '800' सही है।"
-  }
- },
- {
-  "id": 15,
-  "shiftQuestionNo": 15,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "In an election between two candidates 90 % of the registered voters cast their vote and 15 % of the votes polled were found invalid. Winning candidate got 51% of the valid votes and won the election by a margin of 2142 votes. How many voters were registered?",
-   "hi": "दो उम्मीदवारों के बीच हुए चुनाव में 90% पंजीकृत मतदाताओं ने अपना वोट डाला और डाले गए वोटों में से 15% अवैध पाए गए। विजयी उम्मीदवार को वैध वोटों में से 51% वोट मिले और उसने 2142 वोटों के अंतर से चुनाव जीता। पंजीकृत मतदाताओं की संख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "140000",
-    "140001",
-    "139999",
-    "140002"
-   ],
-   "hi": [
-    "140000",
-    "140001",
-    "139999",
-    "140002"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '140000' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '140000' सही है।"
-  }
- },
- {
-  "id": 30,
-  "shiftQuestionNo": 30,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "5 3/7 − x = 3 5/14",
-   "hi": "5 3/7 − x = 3 5/14"
-  },
-  "options": {
-   "en": [
-    "3 2/14",
-    "2 1/14",
-    "4 1/7",
-    "5 3/7"
-   ],
-   "hi": [
-    "3 2/14",
-    "2 1/14",
-    "4 1/7",
-    "5 3/7"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '2 1/14' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '2 1/14' सही है।"
-  }
- },
- {
-  "id": 19,
-  "shiftQuestionNo": 19,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The population of a town was 1,20,000 at the end of 2017. It increases at a rate of 7% per annum. What will the population be at the end of 2019?",
-   "hi": "2017 के अंत में किसी शहर की जनसंख्या 1,20,000 थी। यह प्रतिवर्ष 7% की दर से बढ़ रही है। 2019 के अंत में जनसंख्या कितनी होगी?"
-  },
-  "options": {
-   "en": [
-    "1,37,570",
-    "1,37,285",
-    "1,37,388",
-    "1,37,680"
-   ],
-   "hi": [
-    "1,37,570",
-    "1,37,285",
-    "1,37,388",
-    "1,37,680"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '1,37,388' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,37,388' सही है।"
-  }
- },
- {
-  "id": 12,
-  "shiftQuestionNo": 12,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 40% of k is 10 less than 2400% of 15, then k is:",
-   "hi": "यदि k का 40%, 15 के 2400% से 10 कम है, तो k का मान क्या है?"
-  },
-  "options": {
-   "en": [
-    "915",
-    "855",
-    "835",
-    "875"
-   ],
-   "hi": [
-    "915",
-    "855",
-    "835",
-    "875"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '875' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '875' सही है।"
-  }
- },
- {
-  "id": 16,
-  "shiftQuestionNo": 16,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "By selling an article for ₹115, a man loses 45%. At what price (in ₹) should he sell it to gain 32%?",
-   "hi": "एक वस्तु को ₹115 में बेचने पर एक व्यक्ति को 45% की हानि होती है। 32% लाभ प्राप्त करने के लिए उसे इस वस्तु को किस मूल्य पर (₹ में) बेचना चाहिए?"
-  },
-  "options": {
-   "en": [
-    "296",
-    "286",
-    "266",
-    "276"
-   ],
-   "hi": [
-    "296",
-    "286",
-    "266",
-    "276"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '276' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '276' सही है।"
-  }
- },
- {
-  "id": 33,
-  "shiftQuestionNo": 33,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The price of an article was increased by x%. Later the new price was decreased by x%. If the latest price was ₹1, then what was the original price of the article?",
-   "hi": "एक वस्तु की कीमत में x% की वृद्धि की गई। बाद में नई कीमत में x% की कमी की गई। यदि नवीनतम कीमत ₹1 थी, तो वस्तु की मूल कीमत कितनी थी?"
-  },
-  "options": {
-   "en": [
-    "(1 − x)/100",
-    "√(1 − x)/10",
-    "₹100",
-    "10000/((100 − x)(100 + x))"
-   ],
-   "hi": [
-    "(1 − x)/100",
-    "√(1 − x)/10",
-    "₹100",
-    "10000/((100 − x)(100 + x))"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '10000/((100 − x)(100 + x))' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '10000/((100 − x)(100 + x))' सही है।"
-  }
- },
- {
-  "id": 7,
-  "shiftQuestionNo": 7,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "A solid rubber sphere weighs 40 kg when its diameter is 8 cm. Using the same material, a hollow sphere is made with an outer diameter of 16 cm and inner diameter of 12 cm. What is its weight?",
-   "hi": "8 cm व्यास वाले, रबर के एक ठोस गोले का भार 40 kg है। समान सामग्री का उपयोग करके, 16 cm के बाहरी व्यास और 12 cm के आंतरिक व्यास वाला एक खोखला गोला बनाया जाता है। इसका भार कितना होगा?"
-  },
-  "options": {
-   "en": [
-    "185 kg",
-    "120 kg",
-    "240 kg",
-    "80 kg"
-   ],
-   "hi": [
-    "185 kg",
-    "120 kg",
-    "240 kg",
-    "80 kg"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '185 kg' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '185 kg' सही है।"
-  }
- },
- {
-  "id": 35,
-  "shiftQuestionNo": 35,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Three taps P, Q and R can together fill an empty cistern in 12 minutes. Tap P alone can fill the cistern in 36 minutes, and tap Q alone can fill it in 42 minutes. How long will tap R alone take to fill the cistern?",
-   "hi": "तीन नल P, Q और R मिलकर एक खाली टंकी को 12 मिनट में भर सकते हैं। नल P अकेले टंकी को 36 मिनट में भर सकता है, और नल Q अकेले टंकी को 42 मिनट में भर सकता है। नल R अकेले टंकी को भरने में कितना समय लेगा?"
-  },
-  "options": {
-   "en": [
-    "29 1/3 minutes",
-    "30 minutes",
-    "31 1/2 minutes",
-    "28 minutes"
-   ],
-   "hi": [
-    "29 1/3 मिनट",
-    "30 मिनट",
-    "31 1/2 मिनट",
-    "28 मिनट"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '31 1/2 minutes' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '31 1/2 मिनट' सही है।"
-  }
- },
- {
-  "id": 2,
-  "shiftQuestionNo": 2,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The difference (in ₹) between C.I. and S.I. on a certain sum at 12 % per annum compounded annually for 2 years is ₹360. Find the sum (in ₹).",
-   "hi": "किसी निश्चित धनराशि (₹ में) पर, 12% वार्षिक ब्याज दर से 2 वर्ष के लिए वार्षिक रूप से संयोजित चक्रवृद्धि ब्याज और साधारण ब्याज के बीच का अंतर ₹360 है। वह धनराशि (₹ में) ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "25,000",
-    "23,560",
-    "25,060",
-    "23,650"
-   ],
-   "hi": [
-    "25,000",
-    "23,560",
-    "25,060",
-    "23,650"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '25,000' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '25,000' सही है।"
-  }
- },
- {
-  "id": 7,
-  "shiftQuestionNo": 7,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Six bells start ringing simultaneously and ring at an interval of 2, 4, 6, 8, 10 and 12 seconds, respectively. How many times do they ring together in 50 minutes?",
-   "hi": "छह घंटियाँ एक साथ बजना शुरू होती हैं और क्रमशः 2, 4, 6, 8, 10 और 12 सेकंड के अंतराल पर बजती हैं। 50 मिनट में वे एक साथ कितनी बार बजती हैं?"
-  },
-  "options": {
-   "en": [
-    "30",
-    "15",
-    "26",
-    "21"
-   ],
-   "hi": [
-    "30",
-    "15",
-    "26",
-    "21"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '26' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '26' सही है।"
-  }
- },
- {
-  "id": 11,
-  "shiftQuestionNo": 11,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 40% of k is 10 less than 2400% of 10, then k is:",
-   "hi": "यदि k का 40%, 10 के 2400% से 10 कम है, तो k का मान क्या है?"
-  },
-  "options": {
-   "en": [
-    "615",
-    "535",
-    "555",
-    "575"
-   ],
-   "hi": [
-    "615",
-    "535",
-    "555",
-    "575"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '575' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '575' सही है।"
-  }
- },
- {
-  "id": 31,
-  "shiftQuestionNo": 31,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "14 × (14 × (3^2)) ÷ 17 + 25 − 89",
-   "hi": "14 × (14 × (3^2)) ÷ 17 + 25 − 89"
-  },
-  "options": {
-   "en": [
-    "671/17",
-    "672/17",
-    "676/17",
-    "681/17"
-   ],
-   "hi": [
-    "671/17",
-    "672/17",
-    "676/17",
-    "681/17"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '676/17' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '676/17' सही है।"
-  }
- },
- {
-  "id": 2,
-  "shiftQuestionNo": 2,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 40% of k is 10 less than 1200% of 10, then k is:",
-   "hi": "यदि k का 40%, 10 के 1200% से 10 कम है, तो k का मान क्या है?"
-  },
-  "options": {
-   "en": [
-    "235",
-    "275",
-    "315",
-    "255"
-   ],
-   "hi": [
-    "235",
-    "275",
-    "315",
-    "255"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '275' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '275' सही है।"
-  }
- },
- {
-  "id": 3,
-  "shiftQuestionNo": 3,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The price of milk was increased by 15% last year and this year, there is again an increment of 12% in the price. Two years ago, the price was ₹60, now the price of the milk is ₹________.",
-   "hi": "पिछले वर्ष दूध के मूल्य में 15% की वृद्धि हुई थी और इस वर्ष फिर से मूल्य में 12% की वृद्धि हुई है। दो वर्ष पूर्व मूल्य ₹60 था, अब दूध का मूल्य ₹________ है।"
-  },
-  "options": {
-   "en": [
-    "78.72",
-    "77.28",
-    "77.82",
-    "78.27"
-   ],
-   "hi": [
-    "78.72",
-    "77.28",
-    "77.82",
-    "78.27"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '77.28' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '77.28' सही है।"
-  }
- },
- {
-  "id": 20,
-  "shiftQuestionNo": 20,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "What is the greatest common divisor of 90, 1020 and 2340?",
-   "hi": "90, 1020 और 2340 का महत्तम सार्व भाजक ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "10",
-    "45",
-    "5",
-    "30"
-   ],
-   "hi": [
-    "10",
-    "45",
-    "5",
-    "30"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '30' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '30' सही है।"
-  }
- },
- {
-  "id": 3,
-  "shiftQuestionNo": 3,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Deepak was given an increment of 12% on his salary. His new salary is ₹76,720. What was his salary before the increment?",
-   "hi": "दीपक के वेतन में 12% की वृद्धि हुई। उसका नया वेतन ₹76,720 है। वेतन वृद्धि से पूर्व उसका वेतन कितना था?"
-  },
-  "options": {
-   "en": [
-    "₹69,000",
-    "₹68,500",
-    "₹69,300",
-    "₹68,850"
-   ],
-   "hi": [
-    "₹69,000",
-    "₹68,500",
-    "₹69,300",
-    "₹68,850"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '₹68,500' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹68,500' सही है।"
-  }
- },
- {
-  "id": 13,
-  "shiftQuestionNo": 13,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "A town had 1,60,000 inhabitants in 2021. Its population declines at a rate of 5% per annum. What will be its population in 2024?",
-   "hi": "2021 में एक शहर में 1,60,000 निवासी थे। शहर की जनसंख्या 5% वार्षिक की दर से घट जाती है। 2024 में इसकी जनसंख्या कितनी होगी?"
-  },
-  "options": {
-   "en": [
-    "1,00,000",
-    "1,16,640",
-    "1,37,180",
-    "99,000"
-   ],
-   "hi": [
-    "1,00,000",
-    "1,16,640",
-    "1,37,180",
-    "99,000"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '1,37,180' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '1,37,180' सही है।"
-  }
- },
- {
-  "id": 25,
-  "shiftQuestionNo": 25,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "At a traffic signal, a red light flashes two times per minute and a green light flashes six times in five minutes at regular intervals. If both the lights start flashing at the same time, how many times do they flash together in each hour?",
-   "hi": "एक ट्रैैफिक सिग्नल पर, नियमित अंतराल पर एक लाल बत्ती प्रति मिनट दो बार चमकती है और एक हरी बत्ती पाँच मिनट में छह बार चमकती है। यदि दोनों बत्तियाँ एक ही समय पर चमकना शुरू करती हैं, तो वे प्रत्येक घंटे में वे एक साथ कितनी बार चमकती हैं?"
-  },
-  "options": {
-   "en": [
-    "28",
-    "24",
-    "2",
-    "20"
-   ],
-   "hi": [
-    "28",
-    "24",
-    "2",
-    "20"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '24' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '24' सही है।"
-  }
- },
- {
-  "id": 34,
-  "shiftQuestionNo": 34,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 188/0.0188 = 18.8/x, then find x.",
-   "hi": "यदि 188/0.0188 = 18.8/x है, तो x का मान ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "1.88/100000",
-    "18.8/100000",
-    "1.88/1000",
-    "0.188/1000"
-   ],
-   "hi": [
-    "1.88/100000",
-    "18.8/100000",
-    "1.88/1000",
-    "0.188/1000"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '1.88/1000' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '1.88/1000' सही है।"
-  }
- },
- {
-  "id": 3,
-  "shiftQuestionNo": 3,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Aarti and Rita can do a job in 8 hours and 12 hours, respectively. In how many hours can both do the job together?",
-   "hi": "आरती और रीता किसी कार्य को क्रमशः 8 घंटे और 12 घंटे में कर सकती हैं। दोनों मिलकर उस कार्य को कितने घंटे में कर सकती हैं?"
-  },
-  "options": {
-   "en": [
-    "4.4 hours",
-    "4.6 hours",
-    "4.2 hours",
-    "4.8 hours"
-   ],
-   "hi": [
-    "4.4 घंटे",
-    "4.6 घंटे",
-    "4.2 घंटे",
-    "4.8 घंटे"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '4.8 hours' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '4.8 घंटे' सही है।"
-  }
- },
- {
-  "id": 31,
-  "shiftQuestionNo": 31,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "(Use π = 22/7 and √5 = 2.34)",
-   "hi": "8 m ऊंचाई और 4 m आधार त्रिज्या वाले एक लंब वृत्तीय शंकु का संपूण पृष्ठीय क्षेत्रफल (दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए। और का उपयोग कीजिए (Use π = 22/7 and √5 = 2.34)"
-  },
-  "options": {
-   "en": [
-    "173.25 m^2",
-    "182.36 m^2",
-    "167.95 m^2",
-    "178.48 m^2"
-   ],
-   "hi": [
-    "173.25 m^2",
-    "182.36 m^2",
-    "167.95 m^2",
-    "178.48 m^2"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '167.95 m^2' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '167.95 m^2' सही है।"
-  }
- },
- {
-  "id": 6,
-  "shiftQuestionNo": 6,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "There are 380 members in a club; 25% more persons joined the club. What is the new strength of the club?",
-   "hi": "किसी क्लब में 380 सदस्य हैं; क्लब में 25% व्यक्ति और शामिल हो जाते हैं। क्लब में सदस्यों की नई संख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "475",
-    "450",
-    "405",
-    "425"
-   ],
-   "hi": [
-    "475",
-    "450",
-    "405",
-    "425"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '475' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '475' सही है।"
-  }
- },
- {
-  "id": 27,
-  "shiftQuestionNo": 27,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Gursimar was given an increment of 15% on her salary. If her new salary is ₹84,180, what was her salary before the increment?",
-   "hi": "गुरसिमर के वेतन में 15% की वृद्धि हुई। यदि उसका नया वेतन ₹84,180 है, तो वेतन वृद्धि से पूर्व उसका वेतन कितना था?"
-  },
-  "options": {
-   "en": [
-    "₹72,750",
-    "₹72,300",
-    "₹73,050",
-    "₹73,200"
-   ],
-   "hi": [
-    "₹72,750",
-    "₹72,300",
-    "₹73,050",
-    "₹73,200"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '₹73,200' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '₹73,200' सही है।"
-  }
- },
- {
-  "id": 17,
-  "shiftQuestionNo": 17,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "There is 2600 ml oil in a bottle. If the quantity of oil is increased by 22%, the bottle is completely filled. Find the capacity of the bottle.",
-   "hi": "एक बोतल में 2600 ml तेल है। यदि तेल की मात्रा 22% बढ़ाा दी जाए, तो बोतल पूरी तरह भर जाती है। बोतल की धारिता ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "3096 ml",
-    "3136 ml",
-    "3172 ml",
-    "3000 ml"
-   ],
-   "hi": [
-    "3096 ml",
-    "3136 ml",
-    "3172 ml",
-    "3000 ml"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '3172 ml' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '3172 ml' सही है।"
-  }
- },
- {
-  "id": 25,
-  "shiftQuestionNo": 25,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Samrudh has a solid metal ball with a diameter of 9 cm. He melts it and uses the material to make a solid cylinder. If the diameter of the cylinder is same as the ball, then what would be the height of the cylinder?",
-   "hi": "समृद्ध के पास धातु की एक ठोस गेंद है, जिसका व्यास 9 cm है। वह इसे पिघलाता है और इस सामग्री का उपयोग करके एक ठोस बेलन बनाता है। यदि बेलन का व्यास, गेंद के व्यास के समान है, तो बेलन की ऊँचाई ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "8 cm",
-    "12 cm",
-    "6 cm",
-    "18 cm"
-   ],
-   "hi": [
-    "8 cm",
-    "12 cm",
-    "6 cm",
-    "18 cm"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '6 cm' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '6 cm' सही है।"
-  }
- },
- {
-  "id": 11,
-  "shiftQuestionNo": 11,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "How many times 0.25 is 2.5?",
-   "hi": "0.25 का कितना गुना 2.5 है?"
-  },
-  "options": {
-   "en": [
-    "12 times",
-    "10 times",
-    "1 time",
-    "5 times"
-   ],
-   "hi": [
-    "12 गुना",
-    "10 गुना",
-    "1 गुना",
-    "5 गुना"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '10 times' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '10 गुना' सही है।"
-  }
- },
- {
-  "id": 24,
-  "shiftQuestionNo": 24,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The highest common factor of 363, 495, and 561 is N. The digit sum of N is:",
-   "hi": "363, 495, तथा 561 का महत्तम समापर्वतक N है। N के अंकों का योगफल ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "7",
-    "5",
-    "4",
-    "6"
-   ],
-   "hi": [
-    "7",
-    "5",
-    "4",
-    "6"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '6' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '6' सही है।"
-  }
- },
- {
-  "id": 26,
-  "shiftQuestionNo": 26,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "65% of 240 + ?% of 150 = 201",
-   "hi": "240 का 65% + 150 का ?% = 201"
-  },
-  "options": {
-   "en": [
-    "40",
-    "35",
-    "25",
-    "30"
-   ],
-   "hi": [
-    "40",
-    "35",
-    "25",
-    "30"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '30' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '30' सही है।"
-  }
- },
- {
-  "id": 13,
-  "shiftQuestionNo": 13,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "A bedsheet has a length of 148 inches and breadth of 104 inches. How much lace will be required to complete the border of the bedsheet?",
-   "hi": "एक चादर की लंबाई 148 इंच और चौड़ााई 104 इंच है। चादर के चारों ओर लेस लगाने के लिए कितने फीते की आवश्यकता होगी?"
-  },
-  "options": {
-   "en": [
-    "548 inches",
-    "504 inches",
-    "495 inches",
-    "480 inches"
-   ],
-   "hi": [
-    "548 इंच",
-    "504 इंच",
-    "495 इंच",
-    "480 इंच"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '504 inches' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '504 इंच' सही है।"
-  }
- },
- {
-  "id": 15,
-  "shiftQuestionNo": 15,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The tax on petrol is increased by 5%, but its consumption is decreased by 5%. The increase or decrease in the expenditure of money is:",
-   "hi": "पेट्रोल के कर पर 5% की वृद्धि की जाती है, लेकिन उसकी खपत 5% कम हो जाती है। धनराशि के व्यय में वृद्धि या कमी ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "No change",
-    "0.25% increase",
-    "5% increase",
-    "0.25% decrease"
-   ],
-   "hi": [
-    "कोई परिवर्तन नहीं",
-    "0.25% वृद",
-    "5% वृद",
-    "0.25% कमी"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '0.25% decrease' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '0.25% कमी' सही है।"
-  }
- },
- {
-  "id": 16,
-  "shiftQuestionNo": 16,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "Arrange the given quotients in ascending order. 1) 876.48÷83 2) 171.74÷62 3) 369.24÷17",
-   "hi": "निम्नलिखित के भागफलों को आरोही क्रम में व्यवस्थित करें। 1) 876.48÷83 2) 171.74÷62 3) 369.24÷17"
-  },
-  "options": {
-   "en": [
-    "1,2,3",
-    "2,1,3",
-    "3,1,2",
-    "3,2,1"
-   ],
-   "hi": [
-    "1,2,3",
-    "2,1,3",
-    "3,1,2",
-    "3,2,1"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '2,1,3' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '2,1,3' सही है।"
-  }
- },
- {
-  "id": 25,
-  "shiftQuestionNo": 25,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "The population of insects in a colony 2 years ago was 12,000. If the growth rate of the population is 5%, what is the present population of insects in the colony?",
-   "hi": "2 वष पूर्व एक कॉलोनी में कीटों की संख्या 12,000 थी। यदि कीटों की संख्या की वृद्धि दर 5% है, तो कॉलोनी में कीटों की वतमान संख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "13,215",
-    "13,210",
-    "13,225",
-    "13,230"
-   ],
-   "hi": [
-    "13,215",
-    "13,210",
-    "13,225",
-    "13,230"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '13,230' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '13,230' सही है।"
-  }
- },
- {
-  "id": 6,
-  "shiftQuestionNo": 6,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "If 35% of k is 20 less than 1200% of 25, then k is:",
-   "hi": "यदि k का 35%, 25 के 1200% से 20 कम है, तो k का मान क्‍या है?"
-  },
-  "options": {
-   "en": [
-    "840",
-    "800",
-    "760",
-    "780"
-   ],
-   "hi": [
-    "840",
-    "800",
-    "760",
-    "780"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '800' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '800' सही है।"
-  }
- },
- {
-  "id": 11,
-  "shiftQuestionNo": 11,
-  "section": "Arithmetic",
-  "subject": "Arithmetic",
-  "topic": "Arithmetic",
-  "chapter": "Arithmetic",
-  "question": {
-   "en": "For a chemistry experiment, Veena has 60 ml of 25% solution of ferrous sulphate. How many millilitres of 60% solution should she add to make a 30% solution of ferrous sulphate?",
-   "hi": "एक रसायन विज्ञान प्रयोग के लिए, वीना के पास फेरस सल्फेट के 25% विलयन वाली 60 ml मात्र है। फेरस सल्फेट का 30% विलयन बनाने के लिए उसमें 60% विलयन की कितने मिलीलीटर मात्रा मिलाई जानी चाहिए?"
-  },
-  "options": {
-   "en": [
-    "25 ml",
-    "15 ml",
-    "20 ml",
-    "10 ml"
-   ],
-   "hi": [
-    "25 ml",
-    "15 ml",
-    "20 ml",
-    "10 ml"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Standard general knowledge fact.",
-   "keyConcept": "Arithmetic",
-   "en": "Standard general knowledge fact. Hence, '10 ml' is correct.",
-   "hi": "मुख्य अवधारणा: Arithmetic। अतः '10 ml' सही है।"
-  }
- }
 ]

@@ -955,8 +955,8 @@
       "approach": "Official Answer: Option A (**532.5%**).",
       "keyConcept": "2-Year Compound Growth Rate: R = (√K − 1) × 100%",
       "optionTrick": {
-        "en": "Formula is simply **$(\\sqrt{40} - 1) \\times 100$**! Estimate $\\sqrt{40}$ near $6^2=36$ (≈ 6.325) \\Rightarrow \\mathbf{532.5%}!",
-        "hi": "सीधा सूत्र **$(\\sqrt{40} - 1) \\times 100$** लगाएँ! $\\sqrt{40} \\approx 6.325$ से (\\sqrt{40} - 1) \\times 100 \\approx \\mathbf{532.5%} तुरंत मिलता है!"
+        "en": "Formula is simply **$(\\sqrt{40} - 1) \\times 100$**! Estimate $\\sqrt{40}$ near $6^2=36$ (≈ 6.325) $\\Rightarrow \\mathbf{532.5%}$!",
+        "hi": "सीधा सूत्र **$(\\sqrt{40} - 1) \\times 100$** लगाएँ! $\\sqrt{40} \\approx 6.325$ से ($\\sqrt{40} - 1) \\times 100 \\approx \\mathbf{532.5%}$ तुरंत मिलता है!"
       },
       "methods": [
         {
@@ -973,8 +973,8 @@
           "tone": "teal",
           "formula": "$P\\left(1 + \\frac{R}{100}\\right)^2 = 40P \\implies R = (\\sqrt{40} - 1) \\times 100$",
           "steps": {
-            "en": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$.\n2) R = (6.3246 - 1) \\times 100 \\approx \\mathbf{532.5%}.",
-            "hi": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$।\n2) R = (6.3246 - 1) \\times 100 \\approx \\mathbf{532.5%}।"
+            "en": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$.\n2) R = (6.3246 - 1) $\\times 100 \\approx \\mathbf{532.5%}$.",
+            "hi": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$।\n2) R = (6.3246 - 1) $\\times 100 \\approx \\mathbf{532.5%}$।"
           }
         },
         {
@@ -991,12 +991,12 @@
           "tone": "emerald",
           "steps": {
             "en": "Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **532.5%** (Option A).",
-            "hi": "निकटतम पूर्ण वर्ग के उपयोग से \\sqrt{40} \\approx 6.325 \\Rightarrow R \\approx \\mathbf{532.5%} (विकल्प A)।"
+            "hi": "निकटतम पूर्ण वर्ग के उपयोग से $\\sqrt{40} \\approx 6.325 \\Rightarrow R \\approx \\mathbf{532.5%} ($विकल्प A)।"
           }
         }
       ],
-      "en": "Method 1: Compound Amount Equation (1 + r)^2 = K: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$.\n2) R = (6.3246 - 1) \\times 100 \\approx \\mathbf{532.5%}.\n\nMethod 2: Fast Square-Root Approximation: Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **532.5%** (Option A).",
-      "hi": "विधि 1: चक्रवृद्धि मिश्रधन समीकरण: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$।\n2) R = (6.3246 - 1) \\times 100 \\approx \\mathbf{532.5%}।\n\nविधि 2: वर्गमूल सन्निकटन ट्रिक: निकटतम पूर्ण वर्ग के उपयोग से \\sqrt{40} \\approx 6.325 \\Rightarrow R \\approx \\mathbf{532.5%} (विकल्प A)।"
+      "en": "Method 1: Compound Amount Equation (1 + r)^2 = K: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$.\n2) R = (6.3246 - 1) $\\times 100 \\approx \\mathbf{532.5%}$.\n\nMethod 2: Fast Square-Root Approximation: Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **532.5%** (Option A).",
+      "hi": "विधि 1: चक्रवृद्धि मिश्रधन समीकरण: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 40 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{40} \\approx 6.3246$।\n2) R = (6.3246 - 1) $\\times 100 \\approx \\mathbf{532.5%}$।\n\nविधि 2: वर्गमूल सन्निकटन ट्रिक: निकटतम पूर्ण वर्ग के उपयोग से $\\sqrt{40} \\approx 6.325 \\Rightarrow R \\approx \\mathbf{532.5%} ($विकल्प A)।"
     }
   },
   {
@@ -1715,7 +1715,7 @@
     "topic": "Order of Operations • RRB Group D Level-1 (20 Aug 2026 Shift 40)",
     "question": {
       "en": "Evaluate the following: $45 - [38 - {60 \\div 3 - (6 - 9 \\div 3)}]$",
-      "hi": "यदि है , तो का मान ज्ञात"
+      "hi": "निम्नलिखित का मान ज्ञात कीजिए: $45 - [38 - \\{60 \\div 3 - (6 - 9 \\div 3)\\}]$"
     },
     "options": {
       "en": [
@@ -1789,7 +1789,7 @@
     "topic": "Pythagorean Identities • RRB Group D Level-1 (20 Aug 2026 Shift 40)",
     "question": {
       "en": "If $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$, then find the value of $\\cos \\theta - \\sin \\theta$:",
-      "hi": "यदि है , तो का मान"
+      "hi": "यदि $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$ है, तो $\\cos \\theta - \\sin \\theta$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [

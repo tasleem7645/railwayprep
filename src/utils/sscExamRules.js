@@ -66,6 +66,7 @@ export const SSC_EXAMS = {
       ['list3', 'List-3 — All other posts'],
       ['list1-jso', 'List-1 — Junior Statistical Officer (JSO)'],
       ['list2-si', 'List-2 — Statistical Investigator Gr-II'],
+      ['aao', 'Assistant Accounts Officer (AAO) — Paper-III'],
     ],
     stages: {
       tier1: {
@@ -87,6 +88,19 @@ export const SSC_EXAMS = {
           { match: /english/i, name: 'Section-II — English Language & Comprehension', questions: 45, positive: 3, negative: 1, merit: true, group: 'Section-II' },
           { match: /general awareness|awareness/i, name: 'Section-II — General Awareness', questions: 25, positive: 3, negative: 1, merit: true, group: 'Section-II' },
           { match: /computer/i, name: 'Section-III — Computer Knowledge (Qualifying)', questions: 20, positive: 3, negative: 1, merit: false, group: 'Computer Knowledge (Qualifying)' },
+        ],
+      },
+      'tier2-aao': {
+        stageId: 'tier2-aao', stageLabel: 'Tier-II Paper-I + Paper-III AAO (Merit /590)', preset: 'ssc-cgl-tier2-aao-2026',
+        totalQuestions: 250, meritMaxMarks: 590, meritNote: 'AAO merit score — Paper-I Section-I + Section-II (390) + Paper-III Finance/Economics (200). Computer Knowledge and DEST are qualifying only.',
+        sections: [
+          { match: /mathematical abilities/i, name: 'Section-I — Mathematical Abilities', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /reasoning|intelligence/i, name: 'Section-I — Reasoning & General Intelligence', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /english/i, name: 'Section-II — English Language & Comprehension', questions: 45, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /general awareness|awareness/i, name: 'Section-II — General Awareness', questions: 25, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /computer/i, name: 'Section-III — Computer Knowledge (Qualifying)', questions: 20, positive: 3, negative: 1, merit: false, group: 'Computer Knowledge (Qualifying)' },
+          { match: /finance|accounts/i, name: 'Paper-III Part A — Finance & Accounts', questions: 40, positive: 2, negative: 0.5, merit: true, group: 'Paper-III AAO' },
+          { match: /economics|governance/i, name: 'Paper-III Part B — Economics & Governance', questions: 60, positive: 2, negative: 0.5, merit: true, group: 'Paper-III AAO' },
         ],
       },
       'tier2-jso': {

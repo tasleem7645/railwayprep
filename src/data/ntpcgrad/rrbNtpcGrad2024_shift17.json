@@ -1446,16 +1446,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_91f1110c33d0.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f3a047d61516.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5f7e70470dc6.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f6467bdd2cdc.webp)"
+        "$\\frac{3585}{\\pi}$",
+        "$\\frac{3582}{\\pi}$",
+        "$\\frac{3588}{\\pi}$",
+        "$\\frac{3584}{\\pi}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_91f1110c33d0.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f3a047d61516.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5f7e70470dc6.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f6467bdd2cdc.webp)"
+        "$\\frac{3585}{\\pi}$",
+        "$\\frac{3582}{\\pi}$",
+        "$\\frac{3588}{\\pi}$",
+        "$\\frac{3584}{\\pi}$"
       ]
     },
     "correctIndex": 3,
@@ -1475,8 +1475,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "A cylinder is made by rolling a rectangular paper along its breadth. Find the curved surface area of the cylinder, if the length and breadth of the rectangle are 12 m and 7.48 m, respectively. (Use π = ![fig](/crops/ntpcgrad2024/en_2a73ede9c715.webp) )",
-      "hi": "एक आयताकार कागज को उसकी चौड़ाई के अनुदिश रोल करके एक बेलन बनाया जाता है। यदि आयत की लंबाई और चौड़ाई क्रमशः 12 m और 7.48 m है, तो बेलन का वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ( π = ![fig](/crops/ntpcgrad2024/hi_2a73ede9c715.webp) का उपयोग कीजिए)"
+      "en": "A cylinder is made by rolling a rectangular paper along its breadth. Find the curved surface area of the cylinder, if the length and breadth of the rectangle are 12 m and 7.48 m, respectively. (Use π = $\\frac{22}{7}$ )",
+      "hi": "एक आयताकार कागज को उसकी चौड़ाई के अनुदिश रोल करके एक बेलन बनाया जाता है। यदि आयत की लंबाई और चौड़ाई क्रमशः 12 m और 7.48 m है, तो बेलन का वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ( π = $\\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -1611,8 +1611,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_5464910fbe62.webp)",
-      "hi": "रवि शहर A से शहर B तक की यात्रा करता है। यदि रवि अपनी कार को अपनी सामान्य चाल की ![fig](/crops/ntpcgrad2024/hi_5468f9a1488f.webp) चाल से चलाता है, तो वह शहर B, 30 मिनट की देरी से पहुंचता है। यदि रवि अपनी सामान्य चाल से कार चलाता, तो उसे शहर A से शहर B तक जाने में कितना समय (मिनट में) लगता?"
+      "en": "Ravi travels from City A to City B. If Ravi drives his car at $\\frac{2}{7}$ of his normal speed, then he reaches City B 30 minutes late. Find the time (in minutes) that Ravi would have taken to travel from City A to City B if he drove at his normal speed.",
+      "hi": "रवि शहर A से शहर B तक की यात्रा करता है। यदि रवि अपनी कार को अपनी सामान्य चाल की $\\frac{2}{7}$ चाल से चलाता है, तो वह शहर B, 30 मिनट की देरी से पहुंचता है। यदि रवि अपनी सामान्य चाल से कार चलाता, तो उसे शहर A से शहर B तक जाने में कितना समय (मिनट में) लगता?"
     },
     "options": {
       "en": [
@@ -1679,8 +1679,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_646f5172ca2e.webp)",
-      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 165 है, तो x का मान ज्ञात कीजिए। वर्ग 150-155 155-160 160-165 165-170 170-175 बारंबारता 23 25 37 x 28"
+      "en": "If the mode of the following data is 165, then what is the value of x?\n| Class | 150-155 | 155-160 | 160-165 | 165-170 | 170-175 |\n|---|---|---|---|---|---|\n| Frequency | 23 | 25 | 37 | x | 28 |",
+      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 165 है, तो x का मान ज्ञात कीजिए।\n| वर्ग | 150-155 | 155-160 | 160-165 | 165-170 | 170-175 |\n|---|---|---|---|---|---|\n| बारंबारता | 23 | 25 | 37 | x | 28 |"
     },
     "options": {
       "en": [
@@ -1917,8 +1917,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_d53ac82719b2.webp)",
-      "hi": "तीन संख्याएँ ![fig](/crops/ntpcgrad2024/hi_8c25f82cc61e.webp) के अनुपात में हैं। सबसे बड़ी संख्या और सबसे छोटी संख्या के बीच अंतर 30 है। सबसे बड़ी संख्या ज्ञात कीजिए।"
+      "en": "Three numbers are in the ratio $\\frac{5}{14}:\\frac{16}{13}:\\frac{20}{14}$. The difference between the largest and the smallest number is 30. Find the largest number.",
+      "hi": "तीन संख्याएँ $\\frac{5}{14}:\\frac{16}{13}:\\frac{20}{14}$ के अनुपात में हैं। सबसे बड़ी संख्या और सबसे छोटी संख्या के बीच अंतर 30 है। सबसे बड़ी संख्या ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2189,21 +2189,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_68aeddebaec1.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_e97e6ec5e81e.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_36de55dd3e84.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\sin^4\\theta-\\cos^4\\theta=\\frac{1}{2}$, find the value of $2\\sin^2\\theta-1$.",
+      "hi": "यदि $\\sin^4\\theta-\\cos^4\\theta=\\frac{1}{2}$ है, तो $2\\sin^2\\theta-1$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_684ea1efe212.webp)",
+        "$\\frac{1}{\\sqrt{2}}$",
         "1",
-        "![fig](/crops/ntpcgrad2024/en_196cb0c7e1b9.webp)",
-        "![fig](/crops/ntpcgrad2024/en_a14c9e8b612b.webp)"
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{1}{2}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_684ea1efe212.webp)",
+        "$\\frac{1}{\\sqrt{2}}$",
         "1",
-        "![fig](/crops/ntpcgrad2024/hi_196cb0c7e1b9.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_a14c9e8b612b.webp)"
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{1}{2}$"
       ]
     },
     "correctIndex": 3,
@@ -2563,8 +2563,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 05/2024 (12 Jun 2025 Shift 2)",
     "question": {
-      "en": "In this question, a group of letters is coded by using numbers and symbols as per the table given below and the conditions which follow. Conditions:\n1. If the 1 st letter is a vowel and the 3 rd letter is a consonant, both to be coded as the code of the consonant.\n2. If the 1 st and last letters are vowels, both are to be coded as ‘N’.\n3. If the 2 nd and last letters are vowels, their codes are to be interchanged. What is the correct combination of codes (by following only the applicable condition(s)) for the following letters?\nUJEPA",
-      "hi": "इस प्रश्न में, अक्षरों के एक समूह को नीचे दी गई तालिका और उसके बाद दी गई शर्तों के अनुसार संख्याओं और प्रतीकों का उपयोग करके कू टबद्ध किया गया है।\nशर्तें:\n1. यदि पहला अक्षर स्वर है और तीसरा अक्षर व्यंजन है, तो दोनों को व्यंजन के कू ट के रूप में कू टबद्ध किया जाना चाहिए।\n2. यदि पहला और अंतिम अक्षर स्वर हैं, तो दोनों को ‘N’ के रूप में कू टबद्ध किया जाना चाहिए।\n3. यदि दूसरा और अंतिम अक्षर स्वर है, तो उनके कू टों को आपस में बदल दिया जाना चाहिए। निम्नलिखित अक्षरों के लिए कू टों का सही संयोजन (के वल लागू शर्तों का अनुसरण करके ) क्या है?\nUJEPA"
+      "en": "In this question, a group of letters is coded by using numbers and symbols as per the table given below and the conditions which follow. Conditions:\n1. If the 1 st letter is a vowel and the 3 rd letter is a consonant, both to be coded as the code of the consonant.\n2. If the 1 st and last letters are vowels, both are to be coded as ‘N’.\n3. If the 2 nd and last letters are vowels, their codes are to be interchanged. What is the correct combination of codes (by following only the applicable condition(s)) for the following letters?\nUJEPA\n| Letter | U | M | S | J | P | T | F | E | A |\n|---|---|---|---|---|---|---|---|---|---|\n| Code | 7 | 4 | @ | $ | % | * | 6 | 2 | 3 |",
+      "hi": "इस प्रश्न में, अक्षरों के एक समूह को नीचे दी गई तालिका और उसके बाद दी गई शर्तों के अनुसार संख्याओं और प्रतीकों का उपयोग करके कू टबद्ध किया गया है।\nशर्तें:\n1. यदि पहला अक्षर स्वर है और तीसरा अक्षर व्यंजन है, तो दोनों को व्यंजन के कू ट के रूप में कू टबद्ध किया जाना चाहिए।\n2. यदि पहला और अंतिम अक्षर स्वर हैं, तो दोनों को ‘N’ के रूप में कू टबद्ध किया जाना चाहिए।\n3. यदि दूसरा और अंतिम अक्षर स्वर है, तो उनके कू टों को आपस में बदल दिया जाना चाहिए। निम्नलिखित अक्षरों के लिए कू टों का सही संयोजन (के वल लागू शर्तों का अनुसरण करके ) क्या है?\nUJEPA\n| अक्षर | U | M | S | J | P | T | F | E | A |\n|---|---|---|---|---|---|---|---|---|---|\n| कोड | 7 | 4 | @ | $ | % | * | 6 | 2 | 3 |"
     },
     "options": {
       "en": [
@@ -2587,10 +2587,7 @@
       "keyConcept": "Coding-Decoding & Letter Series",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option A (N $ 2 % N) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प A (N $ 2 % N) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_096865f43a30.webp",
-    "image": "/crops/ntpcgrad2024/en_096865f43a30.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_ee1e9809de98.webp"
+    }
   },
   {
     "id": 76,

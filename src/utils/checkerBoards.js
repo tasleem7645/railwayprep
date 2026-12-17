@@ -105,6 +105,10 @@ export const CHECKER_BOARDS = [
           positive: 3, negative: 1, markingLabel: 'Paper-I +3 / -1 · Paper-II +2 / -0.50',
           cutoffBasis: 'Category × Post (All India)',
           note: 'JSO/SI merit is 390 + Paper-II Statistics 200 = 590.' },
+        { id: 'tier2-aao', label: 'Tier-II Paper-I + Paper-III AAO (Merit /590)', preset: 'ssc-cgl-tier2-aao-2026', totalQuestions: 250, maxMarks: 590,
+          positive: 3, negative: 1, markingLabel: 'Paper-I +3 / -1 · Paper-III +2 / -0.50',
+          cutoffBasis: 'Category × Post (All India)',
+          note: 'AAO merit is 390 + Paper-III Finance/Economics 200 = 590.' },
       ] },
       { id: 'ssc-chsl', label: 'SSC CHSL', route: 'tools/ssc-chsl-answer-key-calculator', stages: [
         { id: 'tier1', label: 'Tier-I (Qualifying)', preset: 'ssc-chsl-tier1-2026', totalQuestions: 100, maxMarks: 200,
@@ -247,6 +251,7 @@ export function detectSelectionFromTitle(title = '') {
   if (/ssc|staff selection|combined graduate|combined higher secondary|stenographer|selection post|delhi police|sub.?inspector|capf|hindi translator|scientific assistant|junior engineer/.test(t) || /\bgd constable\b|general duty/.test(t) || /\bmts\b|multi.?tasking|havaldar/.test(t)) {
     const tier2 = /tier\s*-?\s*(ii|2)\b/.test(t);
     if (/\bcgl\b|combined graduate/.test(t)) {
+      if (tier2 && /aao|assistant accounts|paper\s*-?\s*(iii|3)\b/.test(t)) return pick('ssc', 'ssc-cgl', 'tier2-aao');
       if (tier2 && /jso|statistical investigator|paper\s*-?\s*(ii|2)\b/.test(t)) return pick('ssc', 'ssc-cgl', 'tier2-jso');
       return pick('ssc', 'ssc-cgl', tier2 ? 'tier2' : 'tier1');
     }

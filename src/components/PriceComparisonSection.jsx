@@ -37,7 +37,7 @@ export default function PassProValueSection({
 
   const passProPoints = [
     `Railway: 3,110+ mocks, 15 ITI trades, CBAT — unlocked for ${validityDays} days`,
-    'SSC: 976 mocks (GD 567 + MTS 409)',
+    'SSC: 1,136 mocks (GD 567 + MTS 409 + CGL Tier-II 160)',
     `${PYQ_COUNT_LABEL} previous-year questions with solutions`,
     'Complete smart notes, formula vault & reading progress',
     'Answer-key analysis: marks distribution, top 10 & PDF export',

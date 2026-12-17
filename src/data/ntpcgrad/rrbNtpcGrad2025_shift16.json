@@ -1475,21 +1475,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_0daa425680b5.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_4135c37ad527.webp) है, तो ![fig](/crops/ntpcgrad/hi_403e557a5d3f.webp) का मान ज्ञात कीजिए।"
+      "en": "If $p + \\frac{1}{m} = m + \\frac{1}{n} = n + \\frac{1}{p}$ ($p \\neq m \\neq n$), then the value of $p \\times m \\times n$ is:",
+      "hi": "यदि $p + \\frac{1}{m} = m + \\frac{1}{n} = n + \\frac{1}{p}$ ($p \\neq m \\neq n$) है, तो $p \\times m \\times n$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_89d05cc83a7f.webp)",
-        "![fig](/crops/ntpcgrad/en_9e9f0affb1ec.webp)",
-        "![fig](/crops/ntpcgrad/en_392363744cf0.webp)",
-        "![fig](/crops/ntpcgrad/en_e64c97765323.webp)"
+        "$\\pm 1$",
+        "$\\pm 2$",
+        "0",
+        "$\\pm\\frac{1}{2}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_89d05cc83a7f.webp)",
-        "![fig](/crops/ntpcgrad/hi_9e9f0affb1ec.webp)",
-        "![fig](/crops/ntpcgrad/hi_392363744cf0.webp)",
-        "![fig](/crops/ntpcgrad/hi_e64c97765323.webp)"
+        "$\\pm 1$",
+        "$\\pm 2$",
+        "0",
+        "$\\pm\\frac{1}{2}$"
       ]
     },
     "correctIndex": 0,
@@ -1917,21 +1917,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_c5cae8e934a6.webp)",
-      "hi": "एक गोले के भीतर 3 cm त्रिज्या और ![fig](/crops/ntpcgrad/hi_19c4676a6e63.webp) cm ऊँ चाई वाला एक शंकु बना हुआ है। गोले का पृष्ठीय क्षेत्रफल (cm 2 ) ज्ञात कीजिए। [ ![fig](/crops/ntpcgrad/hi_0d5eb9eec43c.webp) ![fig](/crops/ntpcgrad/hi_9cf9422b0244.webp) ![fig](/crops/ntpcgrad/hi_2a73ede9c715.webp) का प्रयोग करें ]"
+      "en": "A sphere inscribes a cone of radius 3 cm and height $3\\sqrt{2}$ cm. Find the surface area (in cm²) of the sphere. [Use $\\pi = \\frac{22}{7}$]",
+      "hi": "एक गोले के भीतर 3 cm त्रिज्या और $3\\sqrt{2}$ cm ऊँ चाई वाला एक शंकु बना हुआ है। गोले का पृष्ठीय क्षेत्रफल (cm 2 ) ज्ञात कीजिए। [ $\\pi$ = $\\frac{22}{7}$ का प्रयोग करें ]"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_ed155411d23d.webp)",
-        "![fig](/crops/ntpcgrad/en_3386d71124b5.webp)",
-        "![fig](/crops/ntpcgrad/en_6592823b9426.webp)",
-        "![fig](/crops/ntpcgrad/en_30bd0bb9ca5a.webp)"
+        "$86\\frac{2}{3}$",
+        "$14\\frac{1}{7}$",
+        "$127\\frac{2}{7}$",
+        "$42\\frac{1}{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_ed155411d23d.webp)",
-        "![fig](/crops/ntpcgrad/hi_3386d71124b5.webp)",
-        "![fig](/crops/ntpcgrad/hi_6592823b9426.webp)",
-        "![fig](/crops/ntpcgrad/hi_30bd0bb9ca5a.webp)"
+        "$86\\frac{2}{3}$",
+        "$14\\frac{1}{7}$",
+        "$127\\frac{2}{7}$",
+        "$42\\frac{1}{3}$"
       ]
     },
     "correctIndex": 2,
@@ -1951,8 +1951,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_f7e1638b2713.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_9becb7cc2d0b.webp) है, तो ![fig](/crops/ntpcgrad/hi_4ccfe0a2cb5f.webp) का मान कितना होगा?"
+      "en": "If $3(\\sin^2\\theta + \\operatorname{cosec}^2\\theta) = 10$, then the value of $\\cot^6\\theta + \\operatorname{cosec}^6\\theta$ is:",
+      "hi": "यदि $3(\\sin^2\\theta + \\operatorname{cosec}^2\\theta) = 10$ है, तो $\\cot^6\\theta + \\operatorname{cosec}^6\\theta$ का मान कितना होगा?"
     },
     "options": {
       "en": [
@@ -2126,16 +2126,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_08f4c0f069e9.webp)",
-        "![fig](/crops/ntpcgrad/en_95bdccd27a4e.webp)",
-        "![fig](/crops/ntpcgrad/en_714e904334e4.webp)",
-        "![fig](/crops/ntpcgrad/en_978f83714fcd.webp)"
+        "$12\\frac{3}{25}$",
+        "$6\\frac{12}{25}$",
+        "$10\\frac{11}{25}$",
+        "$8\\frac{9}{25}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_08f4c0f069e9.webp)",
-        "![fig](/crops/ntpcgrad/hi_95bdccd27a4e.webp)",
-        "![fig](/crops/ntpcgrad/hi_714e904334e4.webp)",
-        "![fig](/crops/ntpcgrad/hi_978f83714fcd.webp)"
+        "$12\\frac{3}{25}$",
+        "$6\\frac{12}{25}$",
+        "$10\\frac{11}{25}$",
+        "$8\\frac{9}{25}$"
       ]
     },
     "correctIndex": 1,
@@ -2223,8 +2223,8 @@
     "subject": "Mathematics",
     "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_779a79277eab.webp)",
-      "hi": "निर्भय किसी वस्तु को उसके वास्तविक विक्रय मूल्य के ![fig](/crops/ntpcgrad/hi_c781ec30f119.webp) पर बेचकर 20% की हानि उठाता है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 71% पर बेचता, तो लाभ प्रतिशत कितना होता?"
+      "en": "By selling an article at $\\frac{4}{11}$ of its actual selling price, Nirbhay incurs a loss of 20%. If he sells it at 71% of its actual selling price, then the profit percentage is:",
+      "hi": "निर्भय किसी वस्तु को उसके वास्तविक विक्रय मूल्य के $\\frac{4}{11}$ पर बेचकर 20% की हानि उठाता है। यदि वह उसे उसके वास्तविक विक्रय मूल्य के 71% पर बेचता, तो लाभ प्रतिशत कितना होता?"
     },
     "options": {
       "en": [
@@ -2257,21 +2257,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_75956364c7a9.webp)",
+      "en": "Find the weighted mean of the first 5 natural numbers whose weights are equal to the corresponding numbers.",
       "hi": "प्रथम 5 प्राकृ तिक संख्याओं का भारित माध्य ज्ञात कीजिए, जिनके भार (weights) संगत संख्याओं के बराबर हैं?"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_1f46ae9792b6.webp)",
-        "![fig](/crops/ntpcgrad/en_695e77743fb8.webp)",
-        "![fig](/crops/ntpcgrad/en_233a594ed693.webp)",
-        "![fig](/crops/ntpcgrad/en_2f9c19c00105.webp)"
+        "$\\frac{13}{3}$",
+        "$\\frac{11}{3}$",
+        "$\\frac{11}{5}$",
+        "$\\frac{12}{5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_1f46ae9792b6.webp)",
-        "![fig](/crops/ntpcgrad/hi_695e77743fb8.webp)",
-        "![fig](/crops/ntpcgrad/hi_233a594ed693.webp)",
-        "![fig](/crops/ntpcgrad/hi_2f9c19c00105.webp)"
+        "$\\frac{13}{3}$",
+        "$\\frac{11}{3}$",
+        "$\\frac{11}{5}$",
+        "$\\frac{12}{5}$"
       ]
     },
     "correctIndex": 1,
@@ -2291,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 1)",
     "question": {
-      "en": "The surface area of a sphere is 154 cm 2 . What is the radius of the sphere? (Use\n![fig](/crops/ntpcgrad/en_d49157cf57d5.webp) )",
-      "hi": "एक गोले का पृष्ठीय क्षेत्रफल 154 cm 2 है। गोले की त्रिज्या ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_d49157cf57d5.webp) का उपयोग कीजिए)"
+      "en": "The surface area of a sphere is 154 cm 2 . What is the radius of the sphere? (Use\n$\\pi = \\frac{22}{7}$ )",
+      "hi": "एक गोले का पृष्ठीय क्षेत्रफल 154 cm 2 है। गोले की त्रिज्या ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [

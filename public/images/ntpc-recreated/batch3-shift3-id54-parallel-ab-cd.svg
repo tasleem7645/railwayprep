@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380">
+<rect width="480" height="380" fill="white"/>
+<g stroke="black" stroke-width="2.5" fill="none">
+<line x1="35" y1="110" x2="445" y2="110"/>
+<line x1="35" y1="310" x2="445" y2="310"/>
+<path d="M 35 110 l 14 -7 M 35 110 l 14 7 M 445 110 l -14 -7 M 445 110 l -14 7"/>
+<path d="M 35 310 l 14 -7 M 35 310 l 14 7 M 445 310 l -14 -7 M 445 310 l -14 7"/>
+<line x1="185" y1="365" x2="355" y2="35"/>
+<path d="M 300 110 L 150 185 L 215 310"/>
+</g>
+<g font-family="serif" font-size="28" fill="black">
+<text x="45" y="145">A</text><text x="415" y="145">B</text>
+<text x="45" y="345">C</text><text x="415" y="345">D</text>
+<text x="360" y="48">t</text>
+<text x="302" y="140">E</text><text x="222" y="342">F</text>
+<text x="118" y="192">G</text>
+<text x="168" y="215" font-size="23">x°</text>
+<text x="158" y="292" font-size="23">25°</text>
+<text x="150" y="345" font-size="23">70°</text>
+</g>
+</svg>

@@ -39,6 +39,10 @@ const SSC_CARDS = [
     href: '/hi/ssc-mts', route: 'hi/ssc-mts', title: 'SSC MTS और Havaldar',
     desc: '2025 की 36 शिफ्ट के 409 टेस्ट — Session-I और Session-II पैटर्न, हिंदी + English में, 72 टेस्ट मुफ़्त।',
   },
+  {
+    href: '/hi/ssc-cgl-tier-2', route: 'hi/ssc-cgl-tier-2', title: 'SSC CGL Tier-II',
+    desc: 'Paper-I, JSO, AAO और DEST के 160 टेस्ट — 13 पिछले वर्ष के पेपर हिंदी + English में, 86 टेस्ट मुफ़्त।',
+  },
 ];
 
 const DAILY_QUIZ_CARD = {
@@ -89,12 +93,12 @@ export default function HindiHomeView({ onNavigateTab }) {
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           RRB NTPC, ALP, Group D, RPF, Technician और JE के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
           मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
-          SSC GD और SSC MTS की तैयारी नीचे अलग SSC परीक्षाएँ अनुभाग में है।
+          SSC GD, SSC MTS और SSC CGL Tier-II की तैयारी नीचे अलग SSC परीक्षाएँ अनुभाग में है।
         </p>
 
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
           {[
-            ['4,090+', 'द्विभाषी CBT मॉक टेस्ट'],
+            ['4,250+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
             ['₹99 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],

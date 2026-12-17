@@ -1,616 +1,616 @@
 [
- {
-  "id": 1,
-  "shiftQuestionNo": 47,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Awards and Honours | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "Who has been honoured with the Goldman Environmental Prize 2024?",
-   "hi": "गोल्डमैन पर्यावरण पुरस्कार 2024 से किसे सम्मानित किया गया है?"
+  {
+    "id": 1,
+    "shiftQuestionNo": 47,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Awards and Honours | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "Who has been honoured with the Goldman Environmental Prize 2024?",
+      "hi": "गोल्डमैन पर्यावरण पुरस्कार 2024 से किसे सम्मानित किया गया है?"
+    },
+    "options": {
+      "en": [
+        "Jadav Payeng",
+        "Alok Shukla",
+        "Maneka Gandhi",
+        "Medha Patkar"
+      ],
+      "hi": [
+        "मेधा पाटकर",
+        "आलोक शुक्ला",
+        "जादव पायेंग",
+        "मेनका गाँधी"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Awards and Honours",
+      "keyConcept": "Awards and Honours",
+      "en": "Alok Shukla received the Goldman Environmental Prize 2024.",
+      "hi": "आलोक शुक्ला को गोल्डमैन पर्यावरण पुरस्कार 2024 मिला।"
+    },
+    "sourceShiftNo": 1
   },
-  "options": {
-   "en": [
-    "Jadav Payeng",
-    "Alok Shukla",
-    "Maneka Gandhi",
-    "Medha Patkar"
-   ],
-   "hi": [
-    "मेधा पाटकर",
-    "आलोक शुक्ला",
-    "जादव पायेंग",
-    "मेनका गाँधी"
-   ]
+  {
+    "id": 2,
+    "shiftQuestionNo": 61,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Science and Space | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "What is the name of the astronaut who was selected for the Axiom-4 mission to the International Space Station (ISS) in August 2024?",
+      "hi": "अगस्त 2024 में अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS) के लिए एक्सि ओम-4 मिशन के लिए चुने गए अंतरिक्ष यात्री का नाम क्या है?"
+    },
+    "options": {
+      "en": [
+        "Sharmila Bhattacharya",
+        "Ashwin Vasavada",
+        "Kamlesh Lulla",
+        "Shubhanshu Shukla"
+      ],
+      "hi": [
+        "शर्मिला भट्टाचार्य",
+        "कमलेश लुल्ला",
+        "अश्विन वासवदा",
+        "शुभांशु शुक्ला"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Science and Space",
+      "keyConcept": "Science and Space",
+      "en": "Shubhanshu Shukla was selected for Axiom-4 mission to ISS.",
+      "hi": "Axiom-4 मिशन के लिए शुभांशु शुक्ला चुने गए थे।"
+    },
+    "sourceShiftNo": 1
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Awards and Honours",
-   "keyConcept": "Awards and Honours",
-   "en": "Alok Shukla received the Goldman Environmental Prize 2024.",
-   "hi": "आलोक शुक्ला को गोल्डमैन पर्यावरण पुरस्कार 2024 मिला।"
+  {
+    "id": 3,
+    "shiftQuestionNo": 64,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Sports | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "After Indian Hockey Federation was dismissed in 2008 by IOA, _________ was formed.",
+      "hi": "आईओए (IOA) द्वारा 2008 में इंडियन हॉकी फेडरेशन को समाप्त करने के बाद, ________ का गठन किया गया था।"
+    },
+    "options": {
+      "en": [
+        "Indian Hockey",
+        "Hockey India",
+        "Hockey Association",
+        "National Hockey Federation"
+      ],
+      "hi": [
+        "इंडियन हॉकी",
+        "हॉकी इंडिया",
+        "हॉकी एसोसिएशन",
+        "नेशनल हॉकी फेडरेशन"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Sports",
+      "keyConcept": "Sports",
+      "en": "Hockey India was formed in 2009 after IHF was dismissed in 2008.",
+      "hi": "2008 में IHF समाप्त होने के बाद Hockey India का गठन हुआ।"
+    },
+    "sourceShiftNo": 1
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 2,
-  "shiftQuestionNo": 61,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Science and Space | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "What is the name of the astronaut who was selected for the Axiom-4 mission to the International Space Station (ISS) in August 2024?",
-   "hi": "अगस्त 2024 में अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS) के लिए एक्सि ओम-4 मिशन के लिए चुने गए अंतरिक्ष यात्री का नाम क्या है?"
+  {
+    "id": 4,
+    "shiftQuestionNo": 67,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Geography | 19 Dec 2024 Shift 1",
+    "question": {
+      "en": "In the given map, the location of the Simlipal National Park is shown at:",
+      "hi": "दिए गए मानचित्र में, सिमलीपाल राष्ट्रीय उद्यान का स्थान किससे दर्शाया गया है?"
+    },
+    "options": {
+      "en": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "hi": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Geography",
+      "keyConcept": "Geography",
+      "en": "Simlipal National Park (Odisha) is marked at C on the map.",
+      "hi": "सिमलीपाल राष्ट्रीय उद्यान (ओडिशा) मानचित्र में C पर दर्शाया गया है।"
+    },
+    "image": "/images/tech1-2024/map-simlipal.svg",
+    "image_hi": "/images/tech1-2024/map-simlipal.svg",
+    "sourceShiftNo": 1
   },
-  "options": {
-   "en": [
-    "Sharmila Bhattacharya",
-    "Ashwin Vasavada",
-    "Kamlesh Lulla",
-    "Shubhanshu Shukla"
-   ],
-   "hi": [
-    "शर्मिला भट्टाचार्य",
-    "कमलेश लुल्ला",
-    "अश्विन वासवदा",
-    "शुभांशु शुक्ला"
-   ]
+  {
+    "id": 5,
+    "shiftQuestionNo": 1,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Sports | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "Which country hosted the 2023 Men's Hockey World Cup?",
+      "hi": "पुरुष हॉकी विश्व कप-2023 की मेजबानी कौन-सा देश किया था?"
+    },
+    "options": {
+      "en": [
+        "Pakistan",
+        "China",
+        "Germany",
+        "India"
+      ],
+      "hi": [
+        "पाकिस्तान",
+        "चीन",
+        "जर्मनी",
+        "भारत"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Sports",
+      "keyConcept": "Sports",
+      "en": "India hosted the 2023 Men's Hockey World Cup (Odisha).",
+      "hi": "2023 पुरुष हॉकी विश्व कप की मेजबानी भारत ने की थी।"
+    },
+    "sourceShiftNo": 2
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Science and Space",
-   "keyConcept": "Science and Space",
-   "en": "Shubhanshu Shukla was selected for Axiom-4 mission to ISS.",
-   "hi": "Axiom-4 मिशन के लिए शुभांशु शुक्ला चुने गए थे।"
+  {
+    "id": 6,
+    "shiftQuestionNo": 30,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Current Affairs | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "Who inaugurated India’s first off-grid Green Hydrogen Plant in the Stainless Steel Sector at Hisar in March 2024?",
+      "hi": "मार्च 2024 में हिसार में स्टेनलेस स्टील सेक्टर में भारत के प्रथम ऑफ-ग्रिड ग्रीन हाइड्रोजन संयंत्र (first off-grid Green Hydrogen Plant) का उद्घाटन किसने किया?"
+    },
+    "options": {
+      "en": [
+        "HD Kumaraswamy",
+        "Amit Shah",
+        "Bhupathiraju Srinivasa Varma",
+        "Jyotiraditya M Scindia"
+      ],
+      "hi": [
+        "एचडी कुमारस्वामी",
+        "अमित शाह",
+        "भूपतिराजू श्रीनिवास वर्मा",
+        "ज्योतिरादित्य एम सिंधिया"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Current Affairs",
+      "keyConcept": "Current Affairs",
+      "en": "Jyotiraditya M. Scindia inaugurated the Hisar green hydrogen plant in March 2024.",
+      "hi": "मार्च 2024 में हिसार संयंत्र का उद्घाटन ज्योतिरादित्य सिंधिया ने किया।"
+    },
+    "sourceShiftNo": 2
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 3,
-  "shiftQuestionNo": 64,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Sports | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "After Indian Hockey Federation was dismissed in 2008 by IOA, _________ was formed.",
-   "hi": "आईओए (IOA) द्वारा 2008 में इंडियन हॉकी फेडरेशन को समाप्त करने के बाद, ________ का गठन किया गया था।"
+  {
+    "id": 7,
+    "shiftQuestionNo": 64,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Geography | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "Which of the following are copper deposits fields in India?",
+      "hi": "निम्नलिखित में से कौन-से भारत में तांबे के भंडार वाले क्षेत्र हैं?"
+    },
+    "options": {
+      "en": [
+        "Singareni and Singrauli",
+        "Pench and Kanhan",
+        "Jharia and Raniganj",
+        "Khetri and Kolihan"
+      ],
+      "hi": [
+        "सिंगरेनी और सिंगरौली (Singareni and Singrauli)",
+        "पेंच और कन्हान (Pench and Kanhan)",
+        "झरिया और रानीगंज (Jharia and Raniganj)",
+        "खेतड़ी और कोलिहान (Khetri and Kolihan)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Geography",
+      "keyConcept": "Geography",
+      "en": "Khetri and Kolihan are copper deposit fields in Rajasthan.",
+      "hi": "खेतड़ी और कोलिहान ताँबा भंडार क्षेत्र हैं।"
+    },
+    "sourceShiftNo": 2
   },
-  "options": {
-   "en": [
-    "Indian Hockey",
-    "Hockey India",
-    "Hockey Association",
-    "National Hockey Federation"
-   ],
-   "hi": [
-    "इंडियन हॉकी",
-    "हॉकी इंडिया",
-    "हॉकी एसोसिएशन",
-    "नेशनल हॉकी फेडरेशन"
-   ]
+  {
+    "id": 8,
+    "shiftQuestionNo": 69,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Science and Technology | 19 Dec 2024 Shift 2",
+    "question": {
+      "en": "What is the name of the service unveiled by Reliance Jio Infocomm Limited, India's first satellite-based gigabit broadband service, in October 2023?",
+      "hi": "रिलायंस जियो इन्फोकॉम लिमिटेड (Reliance Jio Infocomm Limited) द्वारा अक्टूबर 2023 में शुरू की गई भारत की प्रथम उपग्रह-आधारित गीगाबिट ब्रॉडबैंड सेवा (first satellite-based gigabit broadband service) का नाम क्या है?"
+    },
+    "options": {
+      "en": [
+        "Jio Fiber Network",
+        "Digital Subscriber Lines",
+        "Jio Space Fiber",
+        "Mobile Broadband"
+      ],
+      "hi": [
+        "जियो फाइबर नेटवर्क",
+        "डिजिटल सब्सक्राइबर लाइन्स",
+        "जियो स्पेस फाइबर",
+        "मोबाइल ब्रॉडबैंड"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Science and Technology",
+      "keyConcept": "Science and Technology",
+      "en": "Jio Space Fiber is India's first satellite-based gigabit broadband service.",
+      "hi": "Jio Space Fiber भारत की पहली उपग्रह-आधारित गीगाबिट ब्रॉडबैंड सेवा है।"
+    },
+    "sourceShiftNo": 2
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Sports",
-   "keyConcept": "Sports",
-   "en": "Hockey India was formed in 2009 after IHF was dismissed in 2008.",
-   "hi": "2008 में IHF समाप्त होने के बाद Hockey India का गठन हुआ।"
+  {
+    "id": 9,
+    "shiftQuestionNo": 4,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Defence | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "What is the name of the new generation ballistic missile with a range of 1,000-2,000 km that was successfully flight tested at APJ Abdul Kalam Island in April 2024?",
+      "hi": "1,000-2,000 km की मारक क्षमता वाली नई पीढ़ी की बैलिस्टि क मिसाइल का नाम क्या है जिसका अप्रैल 2024 में एपीजे अब्दुल कलाम द्वीप पर सफलतापूर्वक परीक्षण किया गया?"
+    },
+    "options": {
+      "en": [
+        "Agni Prime",
+        "Surya",
+        "Prahaar",
+        "Akash"
+      ],
+      "hi": [
+        "अग्नि प्राइम",
+        "सूर्य",
+        "प्रहार",
+        "आकाश"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Defence",
+      "keyConcept": "Defence",
+      "en": "Agni Prime was flight tested at APJ Abdul Kalam Island in April 2024.",
+      "hi": "अप्रैल 2024 में अग्नि प्राइम का परीक्षण हुआ था।"
+    },
+    "sourceShiftNo": 3
   },
-  "sourceShiftNo": 1
- },
- {
-  "id": 4,
-  "shiftQuestionNo": 67,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Geography | 19 Dec 2024 Shift 1",
-  "question": {
-   "en": "In the given map, the location of the Simlipal National Park is shown at:",
-   "hi": "दिए गए मानचित्र में, सिमलीपाल राष्ट्रीय उद्यान का स्थान किससे दर्शाया गया है?"
+  {
+    "id": 10,
+    "shiftQuestionNo": 11,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Current Affairs | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "According to a National Crime Records Bureau (NCRB) report, which was the most corrupted state in India in December 2023?",
+      "hi": "राष्ट्रीय अपराध रिकॉर्ड ब्यूरो (NCRB) की रिपोर्ट के अनुसार, दिसंबर 2023 में भारत का सबसे भ्रष्ट राज्य कौन-सा था?"
+    },
+    "options": {
+      "en": [
+        "Maharashtra",
+        "Rajasthan",
+        "Bihar",
+        "Uttar Pradesh"
+      ],
+      "hi": [
+        "महाराष्ट्र",
+        "राजस्थान",
+        "बिहार",
+        "उत्तर प्रदेश"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Current Affairs",
+      "keyConcept": "Current Affairs",
+      "en": "As per NCRB report cited, Maharashtra was most corrupted state in Dec 2023.",
+      "hi": "NCRB रिपोर्ट अनुसार महाराष्ट्र सबसे भ्रष्ट राज्य बताया गया।"
+    },
+    "sourceShiftNo": 3
   },
-  "options": {
-   "en": [
-    "D",
-    "B",
-    "C",
-    "A"
-   ],
-   "hi": [
-    "D",
-    "B",
-    "C",
-    "A"
-   ]
+  {
+    "id": 11,
+    "shiftQuestionNo": 34,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Sports | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "Devendra Jhajharia is associated to which of the following games?",
+      "hi": "देवेंद्र झाझड़िया निम्नलिखित में से किस खेल से संबंधित हैं?"
+    },
+    "options": {
+      "en": [
+        "Wrestling",
+        "Boxing",
+        "Javelin throw",
+        "Badminton"
+      ],
+      "hi": [
+        "कुश्ती",
+        "मुक्केबाजी",
+        "भाला फेंक",
+        "बैडमिंटन"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Sports",
+      "keyConcept": "Sports",
+      "en": "Devendra Jhajharia is a Paralympic javelin thrower.",
+      "hi": "देवेंद्र झाझड़िया भाला फेंक खिलाड़ी हैं।"
+    },
+    "sourceShiftNo": 3
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Geography",
-   "keyConcept": "Geography",
-   "en": "Simlipal National Park (Odisha) is marked at C on the map.",
-   "hi": "सिमलीपाल राष्ट्रीय उद्यान (ओडिशा) मानचित्र में C पर दर्शाया गया है।"
+  {
+    "id": 12,
+    "shiftQuestionNo": 41,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Geography | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "Match the following geographical features with their respective region: A. Karewas — I. Eastern Ghats B. Barchans — II. Kashmir region C. Mahendragiri — III. Coastal plain along Bay of Bengal D. Northern Circar — IV. Thar desert",
+      "hi": "निम्नलिखित भौगोलिक विशेषताओं को उनके संबंधित क्षेत्र से सुमेलित करें: A. करेवास (Karewas) — I. पूर्वी घाट B. बरचन्स (Barchans) — II. कश्मीर क्षेत्र C. महेंद्रगिरि (Mahendragiri) — III. बंगाल की खाड़ी के पास के तटीय मैदान D. उत्तरी सरकार (Northern Circar) — IV. थार मरुस्थल"
+    },
+    "options": {
+      "en": [
+        "A-III, B-I, C-IV, D-II",
+        "A-I, B-III, C-II, D-IV",
+        "A-IV, B-II, C-III, D-I",
+        "A-II, B-IV, C-I, D-III"
+      ],
+      "hi": [
+        "A-III, B-I, C-IV, D-II",
+        "A-I, B-III, C-II, D-IV",
+        "A-IV, B-II, C-III, D-I",
+        "A-II, B-IV, C-I, D-III"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Geography",
+      "keyConcept": "Geography",
+      "en": "Karewas-Kashmir, Barchans-Thar, Mahendragiri-Eastern Ghats, Northern Circar-coastal plain.",
+      "hi": "सही मिलान A-II, B-IV, C-I, D-III है।"
+    },
+    "sourceShiftNo": 3
   },
-  "image": "/images/tech1-2024/map-simlipal.svg",
-  "image_hi": "/images/tech1-2024/map-simlipal.svg",
-  "sourceShiftNo": 1
- },
- {
-  "id": 5,
-  "shiftQuestionNo": 1,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Sports | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "Which country hosted the 2023 Men's Hockey World Cup?",
-   "hi": "पुरुष हॉकी विश्व कप-2023 की मेजबानी कौन-सा देश किया था?"
+  {
+    "id": 13,
+    "shiftQuestionNo": 46,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Environment | 19 Dec 2024 Shift 3",
+    "question": {
+      "en": "According to Environment Performance Index (EPI) 2024, what was India's rank in greenhouse gas production in May 2024?",
+      "hi": "पर्यावरण प्रदर्शन सूचकांक (Environment Performance Index - EPI) 2024 के अनुसार, मई 2024 में ग्रीनहाउस गैस उत्पादन में भारत का स्थान कौन-सा था?"
+    },
+    "options": {
+      "en": [
+        "7th",
+        "2nd",
+        "3rd",
+        "11th"
+      ],
+      "hi": [
+        "सातवां",
+        "दूसरा",
+        "तीसरा",
+        "ग्यारहवां"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Environment",
+      "keyConcept": "Environment",
+      "en": "India ranked 3rd in GHG emissions in EPI 2024 report cited.",
+      "hi": "EPI 2024 में भारत GHG उत्सर्जन में तीसरे स्थान पर था।"
+    },
+    "sourceShiftNo": 3
   },
-  "options": {
-   "en": [
-    "Pakistan",
-    "China",
-    "Germany",
-    "India"
-   ],
-   "hi": [
-    "पाकिस्तान",
-    "चीन",
-    "जर्मनी",
-    "भारत"
-   ]
+  {
+    "id": 14,
+    "shiftQuestionNo": 26,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Science and Health | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "In August 2024, Indian Council of Medical Research (ICMR) and Panacea Biotec announced the initiation of the first-ever Phase 3 clinical trial for which of the following vaccines in India?",
+      "hi": "अगस्त 2024 में, भारतीय चिकित्सा अनुसंधान परिषद (ICMR) और पैनेशिया बायोटेक ने भारत में किस टीके के लिए पहली बार चरण 3 नैदानिक ​परीक्षण शुरू करने की घोषणा की?"
+    },
+    "options": {
+      "en": [
+        "Dengue",
+        "Malaria",
+        "Typhoid",
+        "Hepatitis"
+      ],
+      "hi": [
+        "डेंगू",
+        "मलेरिया",
+        "टाइफाइड",
+        "हेपेटाइटिस"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Science and Health",
+      "keyConcept": "Science and Health",
+      "en": "Phase 3 trial was for Dengue vaccine.",
+      "hi": "चरण 3 परीक्षण डेंगू टीके के लिए था।"
+    },
+    "sourceShiftNo": 4
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Sports",
-   "keyConcept": "Sports",
-   "en": "India hosted the 2023 Men's Hockey World Cup (Odisha).",
-   "hi": "2023 पुरुष हॉकी विश्व कप की मेजबानी भारत ने की थी।"
+  {
+    "id": 15,
+    "shiftQuestionNo": 40,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Geography | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "India’s latitudinal extent is:",
+      "hi": "भारत का अक्षांंशीय विस्तार कितना है?"
+    },
+    "options": {
+      "en": [
+        "8°4’ South to 37°6’ South latitudes",
+        "4°8’ South to 63°7’ South latitudes",
+        "4°8’ North to 63°7’ North latitudes",
+        "8°4’ North to 37°6’ North latitudes"
+      ],
+      "hi": [
+        "8°4' दक्षिण से 37°6' दक्षिण अक्षांंश",
+        "4°8' दक्षिण से 63°7' दक्षिण अक्षांंश",
+        "4°8' उत्तर से 63°7' उत्तरी अक्षांंश",
+        "8°4' उत्तर से 37°6' उत्तरी अक्षांंश"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Geography",
+      "keyConcept": "Geography",
+      "en": "India extends 8°4′N to 37°6′N latitude.",
+      "hi": "भारत का अक्षांशीय विस्तार 8°4′N से 37°6′N है।"
+    },
+    "sourceShiftNo": 4
   },
-  "sourceShiftNo": 2
- },
- {
-  "id": 6,
-  "shiftQuestionNo": 30,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Current Affairs | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "Who inaugurated India’s first off-grid Green Hydrogen Plant in the Stainless Steel Sector at Hisar in March 2024?",
-   "hi": "मार्च 2024 में हिसार में स्टेनलेस स्टील सेक्टर में भारत के प्रथम ऑफ-ग्रिड ग्रीन हाइड्रोजन संयंत्र (first off-grid Green Hydrogen Plant) का उद्घाटन किसने किया?"
+  {
+    "id": 16,
+    "shiftQuestionNo": 63,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Awards and Honours | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Who among the following won the Vigyan Shri Award 2024?",
+      "hi": "निम्नलिखित में से किसने विज्ञान श्री पुरस्कार 2024 जीता?"
+    },
+    "options": {
+      "en": [
+        "Bappi Paul",
+        "Vivek Polshettiwar",
+        "Purabi Saikia",
+        "Rohit Srivastava"
+      ],
+      "hi": [
+        "बप्पी पॉल",
+        "विवेक पोलशेट्टीवार",
+        "पूरबी सैकिया",
+        "रोहित श्रीवास्तव"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Awards and Honours",
+      "keyConcept": "Awards and Honours",
+      "en": "Rohit Srivastava won Vigyan Shri Award 2024 (official key).",
+      "hi": "रोहित श्रीवास्तव को विज्ञान श्री पुरस्कार 2024 मिला।"
+    },
+    "sourceShiftNo": 4
   },
-  "options": {
-   "en": [
-    "HD Kumaraswamy",
-    "Amit Shah",
-    "Bhupathiraju Srinivasa Varma",
-    "Jyotiraditya M Scindia"
-   ],
-   "hi": [
-    "एचडी कुमारस्वामी",
-    "अमित शाह",
-    "भूपतिराजू श्रीनिवास वर्मा",
-    "ज्योतिरादित्य एम सिंधिया"
-   ]
+  {
+    "id": 17,
+    "shiftQuestionNo": 65,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Education | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "Performance Grading Index, which is designed to catalyse transformational change in the field of school education, comprises of ____ indicators.",
+      "hi": "पर्फोर्मेंस ग्रेडिंग इंडेक्स (Performance Grading Index), जिसे स्कूली शिक्षा के क्षेत्र में परिवर्तनकारी परिवर्तन को उत्प्रेरित करने के लिए डिज़ाइन किया गया है, में ____ संकेतक शामिल हैं।"
+    },
+    "options": {
+      "en": [
+        "100",
+        "70",
+        "90",
+        "50"
+      ],
+      "hi": [
+        "100",
+        "70",
+        "90",
+        "50"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Education",
+      "keyConcept": "Education",
+      "en": "Performance Grading Index comprises 70 indicators.",
+      "hi": "PGI में 70 संकेतक हैं।"
+    },
+    "sourceShiftNo": 4
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Current Affairs",
-   "keyConcept": "Current Affairs",
-   "en": "Jyotiraditya M. Scindia inaugurated the Hisar green hydrogen plant in March 2024.",
-   "hi": "मार्च 2024 में हिसार संयंत्र का उद्घाटन ज्योतिरादित्य सिंधिया ने किया।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 7,
-  "shiftQuestionNo": 64,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Geography | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "Which of the following are copper deposits fields in India?",
-   "hi": "निम्नलिखित में से कौन-से भारत में तांबे के भंडार वाले क्षेत्र हैं?"
-  },
-  "options": {
-   "en": [
-    "Singareni and Singrauli",
-    "Pench and Kanhan",
-    "Jharia and Raniganj",
-    "Khetri and Kolihan"
-   ],
-   "hi": [
-    "सिंगरेनी और सिंगरौली (Singareni and Singrauli)",
-    "पेंच और कन्हान (Pench and Kanhan)",
-    "झरिया और रानीगंज (Jharia and Raniganj)",
-    "खेतड़ी और कोलिहान (Khetri and Kolihan)"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Geography",
-   "keyConcept": "Geography",
-   "en": "Khetri and Kolihan are copper deposit fields in Rajasthan.",
-   "hi": "खेतड़ी और कोलिहान ताँबा भंडार क्षेत्र हैं।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 8,
-  "shiftQuestionNo": 69,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Science and Technology | 19 Dec 2024 Shift 2",
-  "question": {
-   "en": "What is the name of the service unveiled by Reliance Jio Infocomm Limited, India's first satellite-based gigabit broadband service, in October 2023?",
-   "hi": "रिलायंस जियो इन्फोकॉम लिमिटेड (Reliance Jio Infocomm Limited) द्वारा अक्टूबर 2023 में शुरू की गई भारत की प्रथम उपग्रह-आधारित गीगाबिट ब्रॉडबैंड सेवा (first satellite-based gigabit broadband service) का नाम क्या है?"
-  },
-  "options": {
-   "en": [
-    "Jio Fiber Network",
-    "Digital Subscriber Lines",
-    "Jio Space Fiber",
-    "Mobile Broadband"
-   ],
-   "hi": [
-    "जियो फाइबर नेटवर्क",
-    "डिजिटल सब्सक्राइबर लाइन्स",
-    "जियो स्पेस फाइबर",
-    "मोबाइल ब्रॉडबैंड"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Science and Technology",
-   "keyConcept": "Science and Technology",
-   "en": "Jio Space Fiber is India's first satellite-based gigabit broadband service.",
-   "hi": "Jio Space Fiber भारत की पहली उपग्रह-आधारित गीगाबिट ब्रॉडबैंड सेवा है।"
-  },
-  "sourceShiftNo": 2
- },
- {
-  "id": 9,
-  "shiftQuestionNo": 4,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Defence | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "What is the name of the new generation ballistic missile with a range of 1,000-2,000 km that was successfully flight tested at APJ Abdul Kalam Island in April 2024?",
-   "hi": "1,000-2,000 km की मारक क्षमता वाली नई पीढ़ी की बैलिस्टि क मिसाइल का नाम क्या है जिसका अप्रैल 2024 में एपीजे अब्दुल कलाम द्वीप पर सफलतापूर्वक परीक्षण किया गया?"
-  },
-  "options": {
-   "en": [
-    "Agni Prime",
-    "Surya",
-    "Prahaar",
-    "Akash"
-   ],
-   "hi": [
-    "अग्नि प्राइम",
-    "आकाश",
-    "सूर्य",
-    "प्रहार"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Defence",
-   "keyConcept": "Defence",
-   "en": "Agni Prime was flight tested at APJ Abdul Kalam Island in April 2024.",
-   "hi": "अप्रैल 2024 में अग्नि प्राइम का परीक्षण हुआ था।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 10,
-  "shiftQuestionNo": 11,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Current Affairs | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "According to a National Crime Records Bureau (NCRB) report, which was the most corrupted state in India in December 2023?",
-   "hi": "राष्ट्रीय अपराध रिकॉर्ड ब्यूरो (NCRB) की रिपोर्ट के अनुसार, दिसंबर 2023 में भारत का सबसे भ्रष्ट राज्य कौन-सा था?"
-  },
-  "options": {
-   "en": [
-    "Maharashtra",
-    "Rajasthan",
-    "Bihar",
-    "Uttar Pradesh"
-   ],
-   "hi": [
-    "महाराष्ट्र",
-    "राजस्थान",
-    "बिहार",
-    "उत्तर प्रदेश"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Current Affairs",
-   "keyConcept": "Current Affairs",
-   "en": "As per NCRB report cited, Maharashtra was most corrupted state in Dec 2023.",
-   "hi": "NCRB रिपोर्ट अनुसार महाराष्ट्र सबसे भ्रष्ट राज्य बताया गया।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 11,
-  "shiftQuestionNo": 34,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Sports | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "Devendra Jhajharia is associated to which of the following games?",
-   "hi": "देवेंद्र झाझड़िया निम्नलिखित में से किस खेल से संबंधित हैं?"
-  },
-  "options": {
-   "en": [
-    "Wrestling",
-    "Boxing",
-    "Javelin throw",
-    "Badminton"
-   ],
-   "hi": [
-    "कुश्ती",
-    "मुक्केबाजी",
-    "भाला फेंक",
-    "बैडमिंटन"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Sports",
-   "keyConcept": "Sports",
-   "en": "Devendra Jhajharia is a Paralympic javelin thrower.",
-   "hi": "देवेंद्र झाझड़िया भाला फेंक खिलाड़ी हैं।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 12,
-  "shiftQuestionNo": 41,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Geography | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "Match the following geographical features with their respective region: A. Karewas — I. Eastern Ghats B. Barchans — II. Kashmir region C. Mahendragiri — III. Coastal plain along Bay of Bengal D. Northern Circar — IV. Thar desert",
-   "hi": "निम्नलिखित भौगोलिक विशेषताओं को उनके संबंधित क्षेत्र से सुमेलित करें: A. करेवास (Karewas) — I. पूर्वी घाट B. बरचन्स (Barchans) — II. कश्मीर क्षेत्र C. महेंद्रगिरि (Mahendragiri) — III. बंगाल की खाड़ी के पास के तटीय मैदान D. उत्तरी सरकार (Northern Circar) — IV. थार मरुस्थल"
-  },
-  "options": {
-   "en": [
-    "A-III, B-I, C-IV, D-II",
-    "A-I, B-III, C-II, D-IV",
-    "A-IV, B-II, C-III, D-I",
-    "A-II, B-IV, C-I, D-III"
-   ],
-   "hi": [
-    "A-III, B-I, C-IV, D-II",
-    "A-I, B-III, C-II, D-IV",
-    "A-IV, B-II, C-III, D-I",
-    "A-II, B-IV, C-I, D-III"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Geography",
-   "keyConcept": "Geography",
-   "en": "Karewas-Kashmir, Barchans-Thar, Mahendragiri-Eastern Ghats, Northern Circar-coastal plain.",
-   "hi": "सही मिलान A-II, B-IV, C-I, D-III है।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 13,
-  "shiftQuestionNo": 46,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Environment | 19 Dec 2024 Shift 3",
-  "question": {
-   "en": "According to Environment Performance Index (EPI) 2024, what was India's rank in greenhouse gas production in May 2024?",
-   "hi": "पर्यावरण प्रदर्शन सूचकांक (Environment Performance Index - EPI) 2024 के अनुसार, मई 2024 में ग्रीनहाउस गैस उत्पादन में भारत का स्थान कौन-सा था?"
-  },
-  "options": {
-   "en": [
-    "7th",
-    "2nd",
-    "3rd",
-    "11th"
-   ],
-   "hi": [
-    "सातवां",
-    "दूसरा",
-    "तीसरा",
-    "ग्यारहवां"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "approach": "Environment",
-   "keyConcept": "Environment",
-   "en": "India ranked 3rd in GHG emissions in EPI 2024 report cited.",
-   "hi": "EPI 2024 में भारत GHG उत्सर्जन में तीसरे स्थान पर था।"
-  },
-  "sourceShiftNo": 3
- },
- {
-  "id": 14,
-  "shiftQuestionNo": 26,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Science and Health | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "In August 2024, Indian Council of Medical Research (ICMR) and Panacea Biotec announced the initiation of the first-ever Phase 3 clinical trial for which of the following vaccines in India?",
-   "hi": "अगस्त 2024 में, भारतीय चिकित्सा अनुसंधान परिषद (ICMR) और पैनेशिया बायोटेक ने भारत में किस टीके के लिए पहली बार चरण 3 नैदानिक ​परीक्षण शुरू करने की घोषणा की?"
-  },
-  "options": {
-   "en": [
-    "Dengue",
-    "Malaria",
-    "Typhoid",
-    "Hepatitis"
-   ],
-   "hi": [
-    "डेंगू",
-    "मलेरिया",
-    "टाइफाइड",
-    "हेपेटाइटिस"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "approach": "Science and Health",
-   "keyConcept": "Science and Health",
-   "en": "Phase 3 trial was for Dengue vaccine.",
-   "hi": "चरण 3 परीक्षण डेंगू टीके के लिए था।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 15,
-  "shiftQuestionNo": 40,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Geography | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "India’s latitudinal extent is:",
-   "hi": "भारत का अक्षांंशीय विस्तार कितना है?"
-  },
-  "options": {
-   "en": [
-    "8°4’ South to 37°6’ South latitudes",
-    "4°8’ South to 63°7’ South latitudes",
-    "4°8’ North to 63°7’ North latitudes",
-    "8°4’ North to 37°6’ North latitudes"
-   ],
-   "hi": [
-    "8°4' दक्षिण से 37°6' दक्षिण अक्षांंश",
-    "4°8' दक्षिण से 63°7' दक्षिण अक्षांंश",
-    "4°8' उत्तर से 63°7' उत्तरी अक्षांंश",
-    "8°4' उत्तर से 37°6' उत्तरी अक्षांंश"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Geography",
-   "keyConcept": "Geography",
-   "en": "India extends 8°4′N to 37°6′N latitude.",
-   "hi": "भारत का अक्षांशीय विस्तार 8°4′N से 37°6′N है।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 16,
-  "shiftQuestionNo": 63,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Awards and Honours | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Who among the following won the Vigyan Shri Award 2024?",
-   "hi": "निम्नलिखित में से किसने विज्ञान श्री पुरस्कार 2024 जीता?"
-  },
-  "options": {
-   "en": [
-    "Bappi Paul",
-    "Vivek Polshettiwar",
-    "Purabi Saikia",
-    "Rohit Srivastava"
-   ],
-   "hi": [
-    "बप्पी पॉल",
-    "विवेक पोलशेट्टीवार",
-    "पूरबी सैकिया",
-    "रोहित श्रीवास्तव"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Awards and Honours",
-   "keyConcept": "Awards and Honours",
-   "en": "Rohit Srivastava won Vigyan Shri Award 2024 (official key).",
-   "hi": "रोहित श्रीवास्तव को विज्ञान श्री पुरस्कार 2024 मिला।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 17,
-  "shiftQuestionNo": 65,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Education | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "Performance Grading Index, which is designed to catalyse transformational change in the field of school education, comprises of ____ indicators.",
-   "hi": "पर्फोर्मेंस ग्रेडिंग इंडेक्स (Performance Grading Index), जिसे स्कूली शिक्षा के क्षेत्र में परिवर्तनकारी परिवर्तन को उत्प्रेरित करने के लिए डिज़ाइन किया गया है, में ____ संकेतक शामिल हैं।"
-  },
-  "options": {
-   "en": [
-    "100",
-    "70",
-    "90",
-    "50"
-   ],
-   "hi": [
-    "100",
-    "70",
-    "90",
-    "50"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "approach": "Education",
-   "keyConcept": "Education",
-   "en": "Performance Grading Index comprises 70 indicators.",
-   "hi": "PGI में 70 संकेतक हैं।"
-  },
-  "sourceShiftNo": 4
- },
- {
-  "id": 18,
-  "shiftQuestionNo": 78,
-  "section": "General Awareness",
-  "subject": "General Awareness",
-  "topic": "Sports | 20 Dec 2024 Shift 1",
-  "question": {
-   "en": "In which year and city/cities India hosted the FIH Men’s World Cup?",
-   "hi": "भारत किस वर्ष और शहर/शहरों में FIH पुरुष विश्व कप की मेजबानी किया था?"
-  },
-  "options": {
-   "en": [
-    "2024 Mumbai",
-    "2022 Lucknow",
-    "2022 New Delhi",
-    "2023 Bhubaneswar and Rourkela"
-   ],
-   "hi": [
-    "2024 मुंबई",
-    "2022 लखनऊ",
-    "2022 नई दिल्ली",
-    "2023 भुवनेश्वर और राउरकेला"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "approach": "Sports",
-   "keyConcept": "Sports",
-   "en": "India hosted FIH Men's World Cup 2023 at Bhubaneswar and Rourkela.",
-   "hi": "2023 विश्व कप भुवनेश्वर और राउरकेला में हुआ।"
-  },
-  "sourceShiftNo": 4
- }
+  {
+    "id": 18,
+    "shiftQuestionNo": 78,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Sports | 20 Dec 2024 Shift 1",
+    "question": {
+      "en": "In which year and city/cities India hosted the FIH Men’s World Cup?",
+      "hi": "भारत किस वर्ष और शहर/शहरों में FIH पुरुष विश्व कप की मेजबानी किया था?"
+    },
+    "options": {
+      "en": [
+        "2024 Mumbai",
+        "2022 Lucknow",
+        "2022 New Delhi",
+        "2023 Bhubaneswar and Rourkela"
+      ],
+      "hi": [
+        "2024 मुंबई",
+        "2022 लखनऊ",
+        "2022 नई दिल्ली",
+        "2023 भुवनेश्वर और राउरकेला"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Sports",
+      "keyConcept": "Sports",
+      "en": "India hosted FIH Men's World Cup 2023 at Bhubaneswar and Rourkela.",
+      "hi": "2023 विश्व कप भुवनेश्वर और राउरकेला में हुआ।"
+    },
+    "sourceShiftNo": 4
+  }
 ]

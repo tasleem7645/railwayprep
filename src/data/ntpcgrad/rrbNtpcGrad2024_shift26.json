@@ -1543,8 +1543,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_62cdbda62a04.webp)",
-      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 160 है, तो x का मान ज्ञात कीजिए। वर्ग 145-150 150-155 155-160 160-165 165-170 बारंबारता 10 18 31 x 24"
+      "en": "If the mode of the following data is 160, then what is the value of x?\n| Class | 145-150 | 150-155 | 155-160 | 160-165 | 165-170 |\n|---|---|---|---|---|---|\n| Frequency | 10 | 18 | 31 | x | 24 |",
+      "hi": "यदि निम्नलिखित आँकड़ों का बहुलक 160 है, तो x का मान ज्ञात कीजिए।\n| वर्ग | 145-150 | 150-155 | 155-160 | 160-165 | 165-170 |\n|---|---|---|---|---|---|\n| बारंबारता | 10 | 18 | 31 | x | 24 |"
     },
     "options": {
       "en": [
@@ -1679,8 +1679,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_25ce0d601d26.webp)",
-      "hi": "चेतन शहर A से शहर B तक की यात्रा करता है। यदि चेतन अपनी कार को अपनी सामान्य चाल की ![fig](/crops/ntpcgrad2024/hi_bb8024d1f05e.webp) चाल से चलाता है, तो वह शहर B, 46 मिनट देरी से पहुंचता है। यदि चेतन अपनी सामान्य चाल से कार चलाता, तो उसे शहर A से शहर B तक जाने में कितना समय (मिनट में) लगता?"
+      "en": "Chetan travels from City A to City B. If Chetan drives his car at $\\frac{2}{3}$ of his normal speed, then he reaches City B 46 minutes late. Find the time (in minutes) that Chetan would have taken to travel from City A to City B if he drove at his normal speed.",
+      "hi": "चेतन शहर A से शहर B तक की यात्रा करता है। यदि चेतन अपनी कार को अपनी सामान्य चाल की $\\frac{2}{3}$ चाल से चलाता है, तो वह शहर B, 46 मिनट देरी से पहुंचता है। यदि चेतन अपनी सामान्य चाल से कार चलाता, तो उसे शहर A से शहर B तक जाने में कितना समय (मिनट में) लगता?"
     },
     "options": {
       "en": [
@@ -1781,8 +1781,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c509aea9003c.webp)",
-      "hi": "X का कौन-सा धनात्मक मान समीकरण ![fig](/crops/ntpcgrad2024/hi_df825bb541b2.webp) को संतुष्ट करता है?"
+      "en": "What positive value of X satisfies the equation $\\frac{X}{147}=\\frac{48}{X}$?",
+      "hi": "X का कौन-सा धनात्मक मान समीकरण $\\frac{X}{147}=\\frac{48}{X}$ को संतुष्ट करता है?"
     },
     "options": {
       "en": [
@@ -1917,21 +1917,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_df2b2d42fd7b.webp)",
-      "hi": "यदि बहुपद ![fig](/crops/ntpcgrad2024/hi_ab066a9f32c0.webp) और ![fig](/crops/ntpcgrad2024/hi_8eb2d7e35fa0.webp) को ![fig](/crops/ntpcgrad2024/hi_a6efe4ee5a48.webp) से विभाजित करने पर समान शेषफल प्राप्त होता है, तो a का मान ज्ञात कीजिए।"
+      "en": "If the polynomial $ax^3+4x^2+3x-4$ and $x^3-7x+a$ leaves the same remainder, when divided by $(x-2)$, then find the value of a.",
+      "hi": "यदि बहुपद $ax^3+4x^2+3x-4$ और $x^3-7x+a$ को $(x-2)$ से विभाजित करने पर समान शेषफल प्राप्त होता है, तो a का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_77279944c150.webp)",
-        "![fig](/crops/ntpcgrad2024/en_89c88448212c.webp)",
-        "![fig](/crops/ntpcgrad2024/en_9564297bf49c.webp)",
-        "![fig](/crops/ntpcgrad2024/en_acd9737140bf.webp)"
+        "$\\frac{-36}{5}$",
+        "$\\frac{-24}{7}$",
+        "$\\frac{-21}{8}$",
+        "$\\frac{-17}{5}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_77279944c150.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_89c88448212c.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_9564297bf49c.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_acd9737140bf.webp)"
+        "$\\frac{-36}{5}$",
+        "$\\frac{-24}{7}$",
+        "$\\frac{-21}{8}$",
+        "$\\frac{-17}{5}$"
       ]
     },
     "correctIndex": 1,
@@ -1951,8 +1951,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c961a8798388.webp)",
-      "hi": "तीन संख्याएँ ![fig](/crops/ntpcgrad2024/hi_ba1cc6902aa4.webp) के अनुपात में हैं। सबसे बड़ी संख्या और सबसे छोटी संख्या के बीच अंतर 41 है। सबसे बड़ी संख्या ज्ञात कीजिए।"
+      "en": "Three numbers are in the ratio $\\frac{4}{14}:\\frac{7}{14}:\\frac{16}{15}$. The difference between the largest and the smallest number is 41. Find the largest number.",
+      "hi": "तीन संख्याएँ $\\frac{4}{14}:\\frac{7}{14}:\\frac{16}{15}$ के अनुपात में हैं। सबसे बड़ी संख्या और सबसे छोटी संख्या के बीच अंतर 41 है। सबसे बड़ी संख्या ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2189,8 +2189,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_91232becef86.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_7636e46c0493.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{\\sqrt{0.018496}}{\\sqrt{0.001156}}$",
+      "hi": "$\\frac{\\sqrt{0.018496}}{\\sqrt{0.001156}}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2223,8 +2223,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "In a circle of radius 10.5 cm, if the angle of a sector is ![fig](/crops/ntpcgrad2024/en_f00656398217.webp) , then the perimeter of the sector is (in cm):\n(Take ![fig](/crops/ntpcgrad2024/en_77d674a9e466.webp) )",
-      "hi": "10.5 cm त्रिज्या वाले एक वृत्त में, यदि किसी त्रिज्यखंड का कोण ![fig](/crops/ntpcgrad2024/hi_f00656398217.webp) है, तो त्रिज्यखंड का परिमाप (cm में) ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad2024/hi_77d674a9e466.webp) लीजिए)"
+      "en": "In a circle of radius 10.5 cm, if the angle of a sector is $\\frac{2\\pi}{3}$ , then the perimeter of the sector is (in cm):\n(Take $\\pi=\\frac{22}{7}$ )",
+      "hi": "10.5 cm त्रिज्या वाले एक वृत्त में, यदि किसी त्रिज्यखंड का कोण $\\frac{2\\pi}{3}$ है, तो त्रिज्यखंड का परिमाप (cm में) ज्ञात कीजिए। ( $\\pi=\\frac{22}{7}$ लीजिए)"
     },
     "options": {
       "en": [
@@ -2257,8 +2257,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "A cylindrical rod has an curved surface area of 4,900 cm 2 . If the length of the rod is 97 cm, then the radius (in cm) of the rod, correct to two places of decimal, is:\n![fig](/crops/ntpcgrad2024/en_c90ba3161664.webp)",
-      "hi": "एक बेलनाकार छड़ का वक्र पृष्ठीय क्षेत्रफल 4,900 cm 2 है। यदि छड़ की लंबाई 97 cm है, तो छड़ की त्रिज्या (cm में) (दशमलव के दो स्थान तक पूर्णांकित) ज्ञात कीजिए।\n![fig](/crops/ntpcgrad2024/hi_3211dee4e946.webp) लीजिए।"
+      "en": "A cylindrical rod has an curved surface area of 4,900 cm 2 . If the length of the rod is 97 cm, then the radius (in cm) of the rod, correct to two places of decimal, is:\nTake $\\pi=\\frac{22}{7}$",
+      "hi": "एक बेलनाकार छड़ का वक्र पृष्ठीय क्षेत्रफल 4,900 cm 2 है। यदि छड़ की लंबाई 97 cm है, तो छड़ की त्रिज्या (cm में) (दशमलव के दो स्थान तक पूर्णांकित) ज्ञात कीजिए।\n$\\pi=\\frac{22}{7}$ लीजिए।"
     },
     "options": {
       "en": [
@@ -2291,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "Find the circumference (in m) of the largest circle that can be inscribed in a rectangle whose dimensions are given as 114 m and 63 m.\n![fig](/crops/ntpcgrad2024/en_c90ba3161664.webp)",
-      "hi": "उस सबसे बड़े वृत्त की परिधि (m में) ज्ञात कीजिए जिसे 114 m और 63 m विमा वाले आयत में अंतर्निहित किया जा सकता है।\n![fig](/crops/ntpcgrad2024/hi_c18f2eda59f0.webp) लीजिए।"
+      "en": "Find the circumference (in m) of the largest circle that can be inscribed in a rectangle whose dimensions are given as 114 m and 63 m.\nTake $\\pi=\\frac{22}{7}$",
+      "hi": "उस सबसे बड़े वृत्त की परिधि (m में) ज्ञात कीजिए जिसे 114 m और 63 m विमा वाले आयत में अंतर्निहित किया जा सकता है।\n$\\pi=\\frac{22}{7}$ लीजिए।"
     },
     "options": {
       "en": [
@@ -2364,16 +2364,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_08cba9631066.webp)",
-        "![fig](/crops/ntpcgrad2024/en_10bb50f384e4.webp)",
-        "![fig](/crops/ntpcgrad2024/en_252d59c0bef0.webp)",
-        "![fig](/crops/ntpcgrad2024/en_149c9664b70f.webp)"
+        "$5\\frac{24}{25}$ days",
+        "$5\\frac{6}{25}$ days",
+        "$5\\frac{13}{25}$ days",
+        "$5\\frac{8}{25}$ days"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_3346b6255ed8.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_3872e7821223.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_90b54b272c14.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_c49938e2a2cf.webp) दिन"
+        "$5\\frac{24}{25}$ दिन",
+        "$5\\frac{6}{25}$ दिन",
+        "$5\\frac{13}{25}$ दिन",
+        "$5\\frac{8}{25}$ दिन"
       ]
     },
     "correctIndex": 2,
@@ -2393,21 +2393,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (16 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_9455276b451b.webp)",
+      "en": "The angle of elevation of a ladder leaning against a wall is $60^{\\circ}$ and the foot of the ladder is 4.5 m away from the wall. The length of the ladder is:",
       "hi": "एक दीवार के सहारे टिकी हुई सीढ़ी का उन्नयन कोण 60° है तथा सीढ़ी का पाद दीवार से 4.5 m दूर है।\nसीढ़ी की लंबाई ज्ञात करें।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_3b3162c915f0.webp)",
-        "![fig](/crops/ntpcgrad2024/en_526e8812892b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_a8ec51dc6c36.webp)",
-        "![fig](/crops/ntpcgrad2024/en_eda8db136be7.webp)"
+        "9 m",
+        "$4\\sqrt{2}$ m",
+        "$3\\sqrt{2}$ m",
+        "8 m"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_3b3162c915f0.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_526e8812892b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_a8ec51dc6c36.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_eda8db136be7.webp)"
+        "9 m",
+        "$4\\sqrt{2}$ m",
+        "$3\\sqrt{2}$ m",
+        "8 m"
       ]
     },
     "correctIndex": 0,

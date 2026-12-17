@@ -1136,8 +1136,8 @@
           "tone": "teal",
           "formula": "$CI = P\\left[\\left(1 + \\frac{R}{200}\\right)^{2T} - 1\\right]$",
           "steps": {
-            "en": "1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1.5 = 3$.\n2) Amount $= 12000 \\times (1.05)^3 \\approx 13891.5$.\n3) Compound Interest $= A - P $= 1,891.5$ $\\approx$ **1,890**.",
-            "hi": "1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1.5 = 3$।\n2) मिश्रधन $A = 12000 \\times (1.05)^3 \\approx 13,891.50$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 1,891.5$ $\\approx$ **1,890**।"
+            "en": "1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1.5 = 3$.\n2) Amount $= 12000 \\times (1.05)^3 \\approx 13891.5$.\n3) Compound Interest $= A - P $= 1,891.5$ $$\\approx$$ **1,890**.",
+            "hi": "1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1.5 = 3$।\n2) मिश्रधन $A = 12000 \\times (1.05)^3 \\approx 13,891.50$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 1,891.5$ $$\\approx$$ **1,890**।"
           }
         },
         {
@@ -1158,8 +1158,8 @@
           }
         }
       ],
-      "en": "Method 1: Half-Yearly Rule (r = 5%, n = 3): 1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1.5 = 3$.\n2) Amount $= 12000 \\times (1.05)^3 \\approx 13891.5$.\n3) Compound Interest $= A - P $= 1,891.5$ $\\approx$ **1,890**.\n\nMethod 2: Pascal / Effective CI % Trick: Total effective CI $= 15.7625\\%$ of 12,000 $\\Rightarrow$ **1,890**!",
-      "hi": "विधि 1: अर्धवार्षिक नियम (r = 5%, n = 3): 1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1.5 = 3$।\n2) मिश्रधन $A = 12000 \\times (1.05)^3 \\approx 13,891.50$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 1,891.5$ $\\approx$ **1,890**।\n\nविधि 2: पास्कल गुणांक / प्रभावी % ट्रिक: 3 चक्रों की कुल प्रभावी ब्याज दर $= 15.7625\\%$ से तुरंत **1,890** प्राप्त होता है!"
+      "en": "Method 1: Half-Yearly Rule (r = 5%, n = 3): 1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1.5 = 3$.\n2) Amount $= 12000 \\times (1.05)^3 \\approx 13891.5$.\n3) Compound Interest $= A - P $= 1,891.5$ $$\\approx$$ **1,890**.\n\nMethod 2: Pascal / Effective CI % Trick: Total effective CI $= 15.7625\\%$ of 12,000 $\\Rightarrow$ **1,890**!",
+      "hi": "विधि 1: अर्धवार्षिक नियम (r = 5%, n = 3): 1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1.5 = 3$।\n2) मिश्रधन $A = 12000 \\times (1.05)^3 \\approx 13,891.50$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 1,891.5$ $$\\approx$$ **1,890**।\n\nविधि 2: पास्कल गुणांक / प्रभावी % ट्रिक: 3 चक्रों की कुल प्रभावी ब्याज दर $= 15.7625\\%$ से तुरंत **1,890** प्राप्त होता है!"
     }
   },
   {
@@ -1794,7 +1794,7 @@
     "topic": "Pythagorean Identities • RRB Group D Level-1 (04 Aug 2026 Shift 5)",
     "question": {
       "en": "If $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$, then find the value of $\\cos \\theta - \\sin \\theta$:",
-      "hi": "यदि है , तो का"
+      "hi": "यदि $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$ है, तो $\\cos \\theta - \\sin \\theta$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [

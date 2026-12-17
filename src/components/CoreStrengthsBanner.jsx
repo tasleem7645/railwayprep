@@ -19,21 +19,22 @@ function resolveExamContext(routeKey = '') {
   const k = String(routeKey || '').toLowerCase().replace(/^hi\//, '');
   // SSC routes get SSC tiles only — never the Railway promo. Anchored to
   // the real SSC routes so bssc/upsssc pages do not match.
-  if (k === 'ssc-gd' || k === 'ssc-mts' || k.startsWith('tools/ssc-')) {
+  if (k === 'ssc-gd' || k === 'ssc-mts' || k === 'ssc-cgl-tier-2' || k.startsWith('tools/ssc-')) {
+    const isCgl = k.includes('ssc-cgl');
     const isMts = k.includes('ssc-mts');
     const isGd = k.includes('ssc-gd');
     return {
       isSsc: true,
-      examLabel: isMts ? 'SSC MTS' : isGd ? 'SSC GD' : 'SSC',
-      mockTab: isMts ? 'ssc-mts' : 'ssc-gd',
-      mockHref: isMts ? '/ssc-mts' : '/ssc-gd',
-      mockTag: isMts ? '409 SSC MTS TESTS' : '567 SSC GD TESTS',
-      otherLabel: isMts ? 'SSC GD' : 'SSC MTS',
-      otherTab: isMts ? 'ssc-gd' : 'ssc-mts',
-      otherHref: isMts ? '/ssc-gd' : '/ssc-mts',
-      otherTag: isMts ? '567 SSC GD TESTS' : '409 SSC MTS TESTS',
-      akTab: isMts ? 'tools/ssc-mts-answer-key-calculator' : 'tools/ssc-gd-answer-key-calculator',
-      akHref: isMts ? '/tools/ssc-mts-answer-key-calculator' : '/tools/ssc-gd-answer-key-calculator',
+      examLabel: isCgl ? 'SSC CGL Tier-II' : isMts ? 'SSC MTS' : isGd ? 'SSC GD' : 'SSC',
+      mockTab: isCgl ? 'ssc-cgl-tier-2' : isMts ? 'ssc-mts' : 'ssc-gd',
+      mockHref: isCgl ? '/ssc-cgl-tier-2' : isMts ? '/ssc-mts' : '/ssc-gd',
+      mockTag: isCgl ? '160 SSC CGL TIER-II TESTS' : isMts ? '409 SSC MTS TESTS' : '567 SSC GD TESTS',
+      otherLabel: isCgl ? 'SSC GD' : isMts ? 'SSC GD' : 'SSC MTS',
+      otherTab: isCgl || isMts ? 'ssc-gd' : 'ssc-mts',
+      otherHref: isCgl || isMts ? '/ssc-gd' : '/ssc-mts',
+      otherTag: isCgl || isMts ? '567 SSC GD TESTS' : '409 SSC MTS TESTS',
+      akTab: isCgl ? 'tools/ssc-cgl-answer-key-calculator' : isMts ? 'tools/ssc-mts-answer-key-calculator' : 'tools/ssc-gd-answer-key-calculator',
+      akHref: isCgl ? '/tools/ssc-cgl-answer-key-calculator' : isMts ? '/tools/ssc-mts-answer-key-calculator' : '/tools/ssc-gd-answer-key-calculator',
     };
   }
   if (k.includes('alp')) {
@@ -169,7 +170,7 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
       },
       icon: ClipboardList,
       tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-      tag: '4,090+ CBT MOCKS',
+      tag: '4,250+ CBT MOCKS',
       title: isHi ? `${ctx.examLabel} CBT टेस्ट सीरीज़` : `${ctx.examLabel} CBT Mock Test Series`,
       desc: isHi
         ? 'CBT-1, CBT-2, ट्रेड टेस्ट और साल-वार फुल/सेक्शनल पेपर हिंदी व अंग्रेज़ी में।'
@@ -240,8 +241,8 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
           <p className="text-xs text-slate-300 max-w-md">
             {ctx.isSsc
               ? isHi
-                ? 'SSC GD व MTS टेस्ट सीरीज़ और SSC आंसर की चेकर — हर पेज से 1 क्लिक में पहुँचें।'
-                : 'Jump straight into SSC GD & MTS mocks or the SSC answer key checker.'
+                ? 'SSC GD, MTS व CGL Tier-II टेस्ट सीरीज़ और SSC आंसर की चेकर — हर पेज से 1 क्लिक में पहुँचें।'
+                : 'Jump straight into SSC GD, MTS & CGL Tier-II mocks or the SSC answer key checker.'
               : isHi
                 ? 'टेस्ट सीरीज़, 21,483+ PYQ और Digialm आंसर की — हर पेज से 1 क्लिक में पहुँचें।'
                 : 'Jump straight into exam-wise CBT mocks, 21,483+ PYQs, or Digialm rank checking.'}

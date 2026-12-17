@@ -22,6 +22,8 @@ const COLUMNS = [
     links: [
       { label: 'SSC GD Constable', tab: 'ssc-gd', href: '/ssc-gd' },
       { label: 'SSC MTS & Havaldar', tab: 'ssc-mts', href: '/ssc-mts' },
+      { label: 'SSC CGL Tier-II', tab: 'ssc-cgl-tier-2', href: '/ssc-cgl-tier-2' },
+      { label: 'SSC CGL DEST Typing Practice', tab: 'tools/ssc-cgl-dest-typing-test', href: '/tools/ssc-cgl-dest-typing-test' },
       { label: 'SSC Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
     ],
   },
@@ -111,7 +113,7 @@ export default function Footer({ onNavigateTab }) {
               </span>
             </a>
             <p className="mt-3.5 text-[13px] leading-relaxed text-slate-300 max-w-[290px]">
-              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics, plus a separate SSC GD &amp; MTS section.
+              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics, plus a separate SSC GD, MTS &amp; CGL section.
             </p>
             {!isAndroidApp() && (
               <a

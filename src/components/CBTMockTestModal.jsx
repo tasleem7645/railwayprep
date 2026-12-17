@@ -53,7 +53,16 @@ export default function CBTMockTestModal({
   const [reviewStatus, setReviewStatus] = useState(() => savedSession?.reviewStatus ?? {}); // { [qId]: boolean }
   const [visitedStatus, setVisitedStatus] = useState(() => savedSession?.visitedStatus ?? { [questions[0]?.id || 1]: true });
   const [hasStarted, setHasStarted] = useState(() => savedSession?.hasStarted ?? false);
-  const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? (test.durationMinutes * 60));
+  // SSC CGL Tier-II Paper-I sectional hard-split timer (30/30/40/20/15):
+  // timeLeft is the CURRENT section countdown; unused time does not carry.
+  const sectionTimers = Array.isArray(test.sectionTimers) && test.sectionTimers.length ? test.sectionTimers : null;
+  const sectionRanges = sectionTimers ? sectionTimers.map((st) => {
+    const secs = st.sections || [st.section];
+    const idxs = questions.map((q, i) => (secs.includes(q.section) ? i : -1)).filter((i) => i >= 0);
+    return { ...st, start: idxs[0] ?? 0, end: idxs[idxs.length - 1] ?? 0 };
+  }) : null;
+  const [sectionIdx, setSectionIdx] = useState(() => savedSession?.sectionIdx ?? 0);
+  const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? (sectionTimers ? sectionTimers[savedSession?.sectionIdx ?? 0].minutes * 60 : test.durationMinutes * 60));
   const [isPaused, setIsPaused] = useState(false);
   const mockCompleteFiredRef = useRef(false);
   const [showPauseModal, setShowPauseModal] = useState(false);
@@ -142,6 +151,7 @@ export default function CBTMockTestModal({
     reviewStatus,
     visitedStatus,
     timeLeft,
+    sectionIdx,
     questionTimes,
     savedAt: Date.now(),
     ...(needsSnapshot ? { testSnapshot: test } : {}),
@@ -155,7 +165,7 @@ export default function CBTMockTestModal({
     } catch (e) {
       console.warn('Failed to save test session:', e);
     }
-  }, [test.id, hasStarted, globalLang, partDVariant, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, questionTimes]);
+  }, [test.id, hasStarted, globalLang, partDVariant, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, sectionIdx, questionTimes]);
 
   // Timer countdown — wall-clock based so tab-switch throttling,
   // rotation and resize never steal or gift time.
@@ -187,7 +197,18 @@ export default function CBTMockTestModal({
   }, [hasStarted, isPaused, showPauseModal]);
 
   useEffect(() => {
-    if (hasStarted && !isPaused && timeLeft <= 0) handleFinalSubmit();
+    if (!hasStarted || isPaused || timeLeft > 0) return;
+    if (sectionRanges && sectionIdx < sectionRanges.length - 1) {
+      const next = sectionIdx + 1;
+      setSectionIdx(next);
+      setTimeLeft(sectionRanges[next].minutes * 60);
+      setCurrentIndex(sectionRanges[next].start);
+      setActiveSectionFilter(sectionRanges[next].sections?.length > 1 ? 'All Sections' : sectionRanges[next].section);
+      setVisitedStatus(prev => ({ ...prev, [questions[sectionRanges[next].start]?.id]: true }));
+      showReportToast(`Section time over. Now: ${sectionRanges[next].section} (${sectionRanges[next].minutes} mins). Previous section is locked.`);
+    } else {
+      handleFinalSubmit();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft, hasStarted, isPaused]);
 
@@ -368,7 +389,8 @@ export default function CBTMockTestModal({
   };
 
   const handleNext = () => {
-    if (currentIndex < questions.length - 1) {
+    const maxIdx = sectionRanges ? sectionRanges[sectionIdx].end : questions.length - 1;
+    if (currentIndex < maxIdx) {
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
       setVisitedStatus(prev => ({ ...prev, [questions[nextIdx].id]: true }));
@@ -376,7 +398,8 @@ export default function CBTMockTestModal({
   };
 
   const handlePrev = () => {
-    if (currentIndex > 0) {
+    const minIdx = sectionRanges ? sectionRanges[sectionIdx].start : 0;
+    if (currentIndex > minIdx) {
       setCurrentIndex(currentIndex - 1);
     }
   };
@@ -433,6 +456,10 @@ export default function CBTMockTestModal({
   });
 
   const handleJumpToQuestion = (targetIdx) => {
+    if (sectionRanges && (targetIdx < sectionRanges[sectionIdx].start || targetIdx > sectionRanges[sectionIdx].end)) {
+      showReportToast('Sectional timer: you can move only within the current section. Other sections unlock when their time starts.');
+      return;
+    }
     setCurrentIndex(targetIdx);
     setVisitedStatus(prev => ({ ...prev, [questions[targetIdx].id]: true }));
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
@@ -441,6 +468,10 @@ export default function CBTMockTestModal({
   };
 
   const handleSectionTabClick = (sectionName) => {
+    if (sectionRanges && !(sectionRanges[sectionIdx].sections || [sectionRanges[sectionIdx].section]).includes(sectionName)) {
+      showReportToast(`Sectional timer running: ${sectionRanges[sectionIdx].section} only. ${sectionName} will open in its own time slot.`);
+      return;
+    }
     setActiveSectionFilter(sectionName);
     if (sectionName !== 'All Sections') {
       const sectionIndices = questions
@@ -684,6 +715,7 @@ export default function CBTMockTestModal({
     const posMarks = test.positiveMarks ?? 1.0;
     const negMarks = test.negativeMarks ?? 0.33;
     const isMts = test.examYear === 'ssc-mts-2025';
+    const isCgl = test.examYear === 'ssc-cgl-tier2';
 
     return (
       <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col justify-between overflow-y-auto overscroll-contain`}>
@@ -739,7 +771,9 @@ export default function CBTMockTestModal({
               <div className="flex items-start gap-2.5">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
-                  {isMts ? (
+                  {isCgl ? (
+                    <>SSC CGL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks}</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> for each wrong answer. Paper-I merit is <strong>390</strong> (Section-I 180 + Section-II 210); Computer Knowledge is <strong>qualifying only</strong> and every section must be qualified separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English. DEST is a separate qualifying typing test.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
+                  ) : isMts ? (
                     <>Session-I (Maths + Reasoning) is <strong>qualifying only — +3 for correct, no negative marking</strong>. Session-II (General Awareness + English) decides merit — <strong className="text-[#16A34A] dark:text-[#4ADE80]">+3</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-1</strong> for each wrong answer. The English section is in English only, like the real exam; other sections can be switched between Hindi and English.</>
                   ) : (
                     <>You will be awarded <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks} mark</strong> for each correct answer and{' '}
@@ -863,7 +897,7 @@ export default function CBTMockTestModal({
 
           <div className="flex items-center justify-center gap-1.5 min-w-[78px] h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-[#242936] border border-[#323949] text-white font-mono font-bold text-xs sm:text-sm tabular-nums whitespace-nowrap shrink-0" aria-label="Time remaining">
             <Clock className="w-3.5 h-3.5 text-[#FB923C] shrink-0" />
-            <span>{formatTimerPill(timeLeft)}</span>
+            <span>{sectionRanges ? `${{ 'Mathematical Abilities': 'Maths', 'Reasoning and General Intelligence': 'Reasoning', 'English Language and Comprehension': 'English', 'General Awareness': 'GA', 'Computer Knowledge': 'Computer' }[sectionRanges[sectionIdx].section] || sectionRanges[sectionIdx].section} • ` : ''}{formatTimerPill(timeLeft)}</span>
             <span className="hidden min-[480px]:inline-flex items-center gap-1 ml-1 pl-1.5 border-l border-[#374054] font-sans text-[10px] font-semibold text-[#4ADE80]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
               <span className="hidden sm:inline">Auto-saved</span>
@@ -1054,7 +1088,7 @@ export default function CBTMockTestModal({
                       aria-label="Question language"
                       value={currentQLang}
                       disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? (test.examYear === 'ssc-mts-2025' ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
+                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >
@@ -1494,7 +1528,7 @@ export default function CBTMockTestModal({
 
             <div className="text-xs text-[#1C2733] dark:text-[#CBD5E1] space-y-2.5 leading-relaxed">
               <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
-              <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
+              <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-cgl-tier2' ? 'Paper-I merit 390 (Section-I 180 + Section-II 210), +3 / -1. Computer Knowledge qualifying only; every section must be qualified separately. English section is in English only. JSO/AAO papers: +2 / -0.50, combined merit /590.' : test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
               <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
               <p>• <strong>Save &amp; Exit:</strong> You can pause and exit anytime using the Pause icon; all your answers and remaining time are preserved.</p>
             </div>

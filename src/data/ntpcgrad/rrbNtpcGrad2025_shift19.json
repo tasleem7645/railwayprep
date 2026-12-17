@@ -1441,8 +1441,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "A cylindrical rod has an outer curved surface area of 1300 cm 2 . If the length of the rod is 60 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is:\n![fig](/crops/ntpcgrad/en_0e4ffac9d97d.webp)",
-      "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 1300 cm 2 है। यदि छड़ की लंबाई 60 cm है, तो छड़ की बाह्य त्रिज्या (cm में, दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_18f4cd04c5b1.webp) मानिए)"
+      "en": "A cylindrical rod has an outer curved surface area of 1300 cm 2 . If the length of the rod is 60 cm, then the outer radius (in cm) of the rod, correct to two places of decimal, is:\nTake $\\pi = \\frac{22}{7}$",
+      "hi": "एक बेलनाकार छड़ का बाह्य वक्र पृष्ठीय क्षेत्रफल 1300 cm 2 है। यदि छड़ की लंबाई 60 cm है, तो छड़ की बाह्य त्रिज्या (cm में, दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ मानिए)"
     },
     "options": {
       "en": [
@@ -1475,21 +1475,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_2269a648231d.webp)",
-      "hi": "यदि किसी भिन्न ![fig](/crops/ntpcgrad/hi_1bd03f0a28a2.webp) के अंश और हर दोनों में से 2 घटाया जाता है, तो वह ![fig](/crops/ntpcgrad/hi_c68ec4a306e4.webp) हो जाती है। यदि मूल भिन्न के अंश में 17 जोड़ा जाता है और हर में 8 जोड़ा जाता है, तो भिन्न ![fig](/crops/ntpcgrad/hi_9c66fbead405.webp) हो जाती है। ![fig](/crops/ntpcgrad/hi_2640ffe859ac.webp) का मान ज्ञात कीजिए।"
+      "en": "If 2 is subtracted from each of the numerator and the denominator of a fraction $\\frac{a}{b}$, it becomes $\\frac{1}{4}$. If 17 is added to the numerator and 8 is added to the denominator of the original fraction, then the fraction becomes $\\frac{7}{7}$. What is the value of $(4a - b)$?",
+      "hi": "यदि किसी भिन्न $\\frac{a}{b}$ के अंश और हर दोनों में से 2 घटाया जाता है, तो वह $\\frac{1}{4}$ हो जाती है। यदि मूल भिन्न के अंश में 17 जोड़ा जाता है और हर में 8 जोड़ा जाता है, तो भिन्न $\\frac{7}{7}$ हो जाती है। $(4a - b)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_aa525a6805c5.webp)",
-        "![fig](/crops/ntpcgrad/en_81151e7139fc.webp)",
-        "![fig](/crops/ntpcgrad/en_caed81814e61.webp)",
-        "![fig](/crops/ntpcgrad/en_b94e112bdcf8.webp)"
+        "6",
+        "7",
+        "3",
+        "4"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_aa525a6805c5.webp)",
-        "![fig](/crops/ntpcgrad/hi_81151e7139fc.webp)",
-        "![fig](/crops/ntpcgrad/hi_caed81814e61.webp)",
-        "![fig](/crops/ntpcgrad/hi_b94e112bdcf8.webp)"
+        "6",
+        "7",
+        "3",
+        "4"
       ]
     },
     "correctIndex": 0,
@@ -1611,8 +1611,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_ac509e8912ac.webp)",
-      "hi": "निम्नलिखित बंटन का माध्य ज्ञात कीजिए।"
+      "en": "What is the mean of the following distribution?\n\n| Marks | 11 | 34 | 51 | 62 | 98 |\n|---|---|---|---|---|---|\n| No. of Students | 57 | 23 | 95 | 14 | 96 |",
+      "hi": "निम्नलिखित बंटन का माध्य ज्ञात कीजिए।\n\n| अंक | 11 | 34 | 51 | 62 | 98 |\n|---|---|---|---|---|---|\n| विद्यार्थियों की संख्या | 57 | 23 | 95 | 14 | 96 |"
     },
     "options": {
       "en": [
@@ -1635,9 +1635,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (58) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (58) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_1732c08e0d7e.webp",
-    "image": "/crops/ntpcgrad/hi_1732c08e0d7e.webp"
+    }
   },
   {
     "id": 48,
@@ -1681,8 +1679,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_2e2bc87004d7.webp)",
-      "hi": "सरल कीजिएः\n![fig](/crops/ntpcgrad/hi_6474f62e20f6.webp)"
+      "en": "Simplify: $25 - 5.6 \\div 7 + 1.6 \\times 0.5$",
+      "hi": "सरल कीजिएः\n$25 - 5.6 \\div 7 + 1.6 \\times 0.5$"
     },
     "options": {
       "en": [
@@ -1715,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_524083596de1.webp)",
-      "hi": "![fig](/crops/ntpcgrad/hi_0bafe6f88444.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{2\\tan 30^\\circ}{1 + \\tan^2 30^\\circ}$.",
+      "hi": "$\\frac{2\\tan 30^\\circ}{1 + \\tan^2 30^\\circ}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1749,7 +1747,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_dfebbfec9571.webp)",
+      "en": "The areas of similar triangles ΔABC and ΔPQR are 432 cm² and 588 cm², respectively. If the longest side PR of ΔPQR is 56 cm, then find the longest side AC of ΔABC.",
       "hi": "समरूप त्रिभुजों ΔABC और ΔPQR का क्षेत्रफल क्रमशः 432 cm 2 और 588 cm 2 है। यदि ΔPQR की सबसे लंबी भुजा PR, 56 cm है, तो ΔABC की सबसे लंबी भुजा AC ज्ञात कीजिए।"
     },
     "options": {
@@ -1920,7 +1918,7 @@
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
       "en": "A car covers one-fifth of the distance from A to B at the speed of 8 km/h, one-tenth of the distance at 25 km/h and the remaining at the speed of 20 km/h. Find the average speed of the whole journey.",
-      "hi": "एक कार, A से B तक की दूरी का ![fig](/crops/ntpcgrad/hi_d6e81dd32dcd.webp) भाग 8 km/h की चाल से, ![fig](/crops/ntpcgrad/hi_46b51c0d6a68.webp) भाग 25 km/h की चाल से और शेष भाग 20 km/h की चाल से तय करती है। संपूर्ण यात्रा की औसत चाल ज्ञात कीजिए।"
+      "hi": "एक कार, A से B तक की दूरी का $\\frac{1}{5}$ भाग 8 km/h की चाल से, $\\frac{1}{10}$ भाग 25 km/h की चाल से और शेष भाग 20 km/h की चाल से तय करती है। संपूर्ण यात्रा की औसत चाल ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2055,21 +2053,21 @@
     "subject": "Mathematics",
     "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "Find the value of m, satisfying equation:",
-      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।"
+      "en": "Find the value of m, satisfying equation:\n\n$\\left(\\frac{12}{9}\\right)^{19} \\times \\left(\\frac{9}{12}\\right)^5 \\times \\left(\\frac{12}{9}\\right)^8 = \\left(\\frac{9}{12}\\right)^{6m+11}$",
+      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।\n\n$\\left(\\frac{12}{9}\\right)^{19} \\times \\left(\\frac{9}{12}\\right)^5 \\times \\left(\\frac{12}{9}\\right)^8 = \\left(\\frac{9}{12}\\right)^{6m+11}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_575e20e7980f.webp)",
-        "![fig](/crops/ntpcgrad/en_a65f4cab327e.webp)",
-        "![fig](/crops/ntpcgrad/en_c7186a4c201d.webp)",
-        "![fig](/crops/ntpcgrad/en_824ad913f830.webp)"
+        "$-\\frac{33}{6}$",
+        "$-\\frac{37}{6}$",
+        "$-\\frac{35}{6}$",
+        "$-\\frac{34}{6}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_575e20e7980f.webp)",
-        "![fig](/crops/ntpcgrad/hi_a65f4cab327e.webp)",
-        "![fig](/crops/ntpcgrad/hi_c7186a4c201d.webp)",
-        "![fig](/crops/ntpcgrad/hi_824ad913f830.webp)"
+        "$-\\frac{33}{6}$",
+        "$-\\frac{37}{6}$",
+        "$-\\frac{35}{6}$",
+        "$-\\frac{34}{6}$"
       ]
     },
     "correctIndex": 0,
@@ -2079,10 +2077,7 @@
       "keyConcept": "Algebra & Equations",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad/en_477531ff2360.webp",
-    "image": "/crops/ntpcgrad/en_477531ff2360.webp",
-    "image_hi": "/crops/ntpcgrad/hi_477531ff2360.webp"
+    }
   },
   {
     "id": 61,
@@ -2301,16 +2296,16 @@
     },
     "options": {
       "en": [
-        "x = ![fig](/crops/ntpcgrad/en_1b434320a6b9.webp) , y = ![fig](/crops/ntpcgrad/en_f8be02646b1f.webp) , z = ![fig](/crops/ntpcgrad/en_71929013fc73.webp)",
-        "x = ![fig](/crops/ntpcgrad/en_71929013fc73.webp) , y = ![fig](/crops/ntpcgrad/en_f8be02646b1f.webp) , z = ![fig](/crops/ntpcgrad/en_1b434320a6b9.webp)",
-        "x = ![fig](/crops/ntpcgrad/en_f8be02646b1f.webp) , y = ![fig](/crops/ntpcgrad/en_71929013fc73.webp) , z = ![fig](/crops/ntpcgrad/en_1b434320a6b9.webp)",
-        "x = ![fig](/crops/ntpcgrad/en_f8be02646b1f.webp) , y = ![fig](/crops/ntpcgrad/en_1b434320a6b9.webp) , z = ![fig](/crops/ntpcgrad/en_71929013fc73.webp)"
+        "x = $\\frac{7}{4}$ , y = $\\frac{55}{4}$ , z = $\\frac{-17}{4}$",
+        "x = $\\frac{-17}{4}$ , y = $\\frac{55}{4}$ , z = $\\frac{7}{4}$",
+        "x = $\\frac{55}{4}$ , y = $\\frac{-17}{4}$ , z = $\\frac{7}{4}$",
+        "x = $\\frac{55}{4}$ , y = $\\frac{7}{4}$ , z = $\\frac{-17}{4}$"
       ],
       "hi": [
-        "x = ![fig](/crops/ntpcgrad/hi_1b434320a6b9.webp) , y = ![fig](/crops/ntpcgrad/hi_f8be02646b1f.webp) , z = ![fig](/crops/ntpcgrad/hi_71929013fc73.webp)",
-        "x = ![fig](/crops/ntpcgrad/hi_71929013fc73.webp) , y = ![fig](/crops/ntpcgrad/hi_f8be02646b1f.webp) , z = ![fig](/crops/ntpcgrad/hi_1b434320a6b9.webp)",
-        "x = ![fig](/crops/ntpcgrad/hi_f8be02646b1f.webp) , y = ![fig](/crops/ntpcgrad/hi_71929013fc73.webp) , z = ![fig](/crops/ntpcgrad/hi_1b434320a6b9.webp)",
-        "x = ![fig](/crops/ntpcgrad/hi_f8be02646b1f.webp) , y = ![fig](/crops/ntpcgrad/hi_1b434320a6b9.webp) , z = ![fig](/crops/ntpcgrad/hi_71929013fc73.webp)"
+        "x = $\\frac{7}{4}$ , y = $\\frac{55}{4}$ , z = $\\frac{-17}{4}$",
+        "x = $\\frac{-17}{4}$ , y = $\\frac{55}{4}$ , z = $\\frac{7}{4}$",
+        "x = $\\frac{55}{4}$ , y = $\\frac{-17}{4}$ , z = $\\frac{7}{4}$",
+        "x = $\\frac{55}{4}$ , y = $\\frac{7}{4}$ , z = $\\frac{-17}{4}$"
       ]
     },
     "correctIndex": 3,
@@ -2364,8 +2359,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_d7a4bc9b71fc.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_fb15f2ac8a98.webp) और ![fig](/crops/ntpcgrad/hi_a811703d13b2.webp) है, तो ![fig](/crops/ntpcgrad/hi_7330374d5cae.webp) का मान ज्ञात कीजिए।"
+      "en": "If $a = \\frac{3 + \\sqrt{5}}{3 - \\sqrt{5}}$ and $b = \\frac{3 - \\sqrt{5}}{3 + \\sqrt{5}}$, find the value of $a^2 + b^2 + 3ab$.",
+      "hi": "यदि $a = \\frac{3 + \\sqrt{5}}{3 - \\sqrt{5}}$ और $b = \\frac{3 - \\sqrt{5}}{3 + \\sqrt{5}}$ है, तो $a^2 + b^2 + 3ab$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [

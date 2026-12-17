@@ -574,8 +574,8 @@
           "tone": "teal",
           "formula": "$CI = P\\left[\\left(1 + \\frac{R}{200}\\right)^{2T} - 1\\right]$",
           "steps": {
-            "en": "1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1 = 2$.\n2) Amount $= 8680 \\times (1.05)^2 \\approx 9569.7$.\n3) Compound Interest $= A - P $= 889.7$ $\\approx$ **₹ 890**.",
-            "hi": "1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1 = 2$।\n2) मिश्रधन $A = 8680 \\times (1.05)^2 \\approx 9,569.70$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 889.7$ $\\approx$ **₹890**।"
+            "en": "1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1 = 2$.\n2) Amount $= 8680 \\times (1.05)^2 \\approx 9569.7$.\n3) Compound Interest $= A - P $= 889.7$ $$\\approx$$ **₹ 890**.",
+            "hi": "1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1 = 2$।\n2) मिश्रधन $A = 8680 \\times (1.05)^2 \\approx 9,569.70$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 889.7$ $$\\approx$$ **₹890**।"
           }
         },
         {
@@ -596,8 +596,8 @@
           }
         }
       ],
-      "en": "Method 1: Half-Yearly Rule (r = 5%, n = 2): 1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1 = 2$.\n2) Amount $= 8680 \\times (1.05)^2 \\approx 9569.7$.\n3) Compound Interest $= A - P $= 889.7$ $\\approx$ **₹ 890**.\n\nMethod 2: 2-Cycle Successive % Formula (2r + r²/100): 2 cycles at 5% give effective CI rate $= 5+5+\\frac{5^2}{100} = 10.25\\%$ of 8,680 $= \\mathbf{Rs. 890}$!",
-      "hi": "विधि 1: अर्धवार्षिक नियम (r = 5%, n = 2): 1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1 = 2$।\n2) मिश्रधन $A = 8680 \\times (1.05)^2 \\approx 9,569.70$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 889.7$ $\\approx$ **₹890**।\n\nविधि 2: 2-छमाही क्रमिक % सूत्र (2r + r²/100): 2 छमाही के लिए कुल ब्याज दर $= 5+5+0.25\\% = 10.25\\%$ $\\Rightarrow$ **₹890**!"
+      "en": "Method 1: Half-Yearly Rule (r = 5%, n = 2): 1) Half-yearly rate $r = \\frac{10\\%}{2} = 5\\% = \\frac{1}{20}$; cycles $n = 2 \\times 1 = 2$.\n2) Amount $= 8680 \\times (1.05)^2 \\approx 9569.7$.\n3) Compound Interest $= A - P $= 889.7$ $$\\approx$$ **₹ 890**.\n\nMethod 2: 2-Cycle Successive % Formula (2r + r²/100): 2 cycles at 5% give effective CI rate $= 5+5+\\frac{5^2}{100} = 10.25\\%$ of 8,680 $= \\mathbf{Rs. 890}$!",
+      "hi": "विधि 1: अर्धवार्षिक नियम (r = 5%, n = 2): 1) छमाही दर $r = \\frac{10\\%}{2} = 5\\%$ व छमाही चक्र $n = 2 \\times 1 = 2$।\n2) मिश्रधन $A = 8680 \\times (1.05)^2 \\approx 9,569.70$ रुपये।\n3) चक्रवृद्धि ब्याज $CI = A - P $= 889.7$ $$\\approx$$ **₹890**।\n\nविधि 2: 2-छमाही क्रमिक % सूत्र (2r + r²/100): 2 छमाही के लिए कुल ब्याज दर $= 5+5+0.25\\% = 10.25\\%$ $\\Rightarrow$ **₹890**!"
     },
     "correctIndexHi": 0
   },

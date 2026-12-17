@@ -1267,12 +1267,12 @@
           "timeTag": "2 sec",
           "tone": "emerald",
           "steps": {
-            "en": "Whenever a \\mid b, $\\text{HCF} + \\text{LCM} = a + b = 19 + 57 = \\mathbf{76}$!",
+            "en": "Whenever a $\\mid b$, $\\text{HCF} + \\text{LCM} = a + b = 19 + 57 = \\mathbf{76}$!",
             "hi": "जब पहली संख्या दूसरी को विभाजित करे, तो $\\text{HCF} + \\text{LCM} = 19 + 57 = \\mathbf{76}$!"
           }
         }
       ],
-      "en": "Method 1: Standard Multiple Property: 1) Since $57 = 3 \\times 19$, $\\text{HCF}(19, 57) = 19$ and $\\text{LCM}(19, 57) = 57$.\n2) Sum $= 19 + 57 = \\mathbf{76}$.\n\nMethod 2: Direct Pair Addition 19+57 (2 sec): Whenever a \\mid b, $\\text{HCF} + \\text{LCM} = a + b = 19 + 57 = \\mathbf{76}$!",
+      "en": "Method 1: Standard Multiple Property: 1) Since $57 = 3 \\times 19$, $\\text{HCF}(19, 57) = 19$ and $\\text{LCM}(19, 57) = 57$.\n2) Sum $= 19 + 57 = \\mathbf{76}$.\n\nMethod 2: Direct Pair Addition 19+57 (2 sec): Whenever a $\\mid b$, $\\text{HCF} + \\text{LCM} = a + b = 19 + 57 = \\mathbf{76}$!",
       "hi": "विधि 1: गुणज आधारित HCF व LCM: 1) चूँकि 57, 19 का गुणज है, इसलिए $\\text{HCF} = 19$ व $\\text{LCM} = 57$।\n2) योगफल $= 19 + 57 = \\mathbf{76}$।\n\nविधि 2: सीधा 19+57 योग नियम: जब पहली संख्या दूसरी को विभाजित करे, तो $\\text{HCF} + \\text{LCM} = 19 + 57 = \\mathbf{76}$!"
     }
   },

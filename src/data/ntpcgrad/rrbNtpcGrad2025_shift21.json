@@ -1509,8 +1509,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_a49d800cd83a.webp)",
-      "hi": "y का वह मान ज्ञात कीजिए, जो ![fig](/crops/ntpcgrad/hi_049c76acf283.webp) को संतुष्ट करता है।"
+      "en": "Find the value of y, satisfying $22 \\times 3 \\times 816 \\div \\sqrt{2601} = y + 794$",
+      "hi": "y का वह मान ज्ञात कीजिए, जो $22 \\times 3 \\times 816 \\div \\sqrt{2601} = y + 794$ को संतुष्ट करता है।"
     },
     "options": {
       "en": [
@@ -1752,16 +1752,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_5c0462bb635a.webp)",
-        "![fig](/crops/ntpcgrad/en_d99fa36009b3.webp)",
-        "![fig](/crops/ntpcgrad/en_71b971bb9a5d.webp)",
-        "![fig](/crops/ntpcgrad/en_6e17f9608ac2.webp)"
+        "$m \\neq 2$",
+        "$m = -1$",
+        "$m = \\frac{-3}{2}$",
+        "$m \\neq \\frac{3}{2}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_5c0462bb635a.webp)",
-        "![fig](/crops/ntpcgrad/hi_d99fa36009b3.webp)",
-        "![fig](/crops/ntpcgrad/hi_71b971bb9a5d.webp)",
-        "![fig](/crops/ntpcgrad/hi_6e17f9608ac2.webp)"
+        "$m \\neq 2$",
+        "$m = -1$",
+        "$m = \\frac{-3}{2}$",
+        "$m \\neq \\frac{3}{2}$"
       ]
     },
     "correctIndex": 3,
@@ -1854,16 +1854,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_71ea2c09ade2.webp)",
-        "![fig](/crops/ntpcgrad/en_6f51fd67f2ed.webp)",
-        "![fig](/crops/ntpcgrad/en_237ebdd4ff5c.webp)",
-        "![fig](/crops/ntpcgrad/en_425ed4ce3fba.webp)"
+        "120°",
+        "30°",
+        "100°",
+        "60°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_71ea2c09ade2.webp)",
-        "![fig](/crops/ntpcgrad/hi_6f51fd67f2ed.webp)",
-        "![fig](/crops/ntpcgrad/hi_237ebdd4ff5c.webp)",
-        "![fig](/crops/ntpcgrad/hi_425ed4ce3fba.webp)"
+        "120°",
+        "30°",
+        "100°",
+        "60°"
       ]
     },
     "correctIndex": 1,
@@ -1951,8 +1951,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_2281188308ce.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_866d57de0f30.webp) है, तो ![fig](/crops/ntpcgrad/hi_fb2ee04fa192.webp) का मान ज्ञात कीजिए।"
+      "en": "If $a + \\frac{1}{a} = 3$, then find the value of $a^6 + \\frac{1}{a^6}$.",
+      "hi": "यदि $a + \\frac{1}{a} = 3$ है, तो $a^6 + \\frac{1}{a^6}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2053,21 +2053,21 @@
     "subject": "Mathematics",
     "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "Find the value of m, satisfying equation:",
-      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।"
+      "en": "Find the value of m, satisfying equation:\n\n$\\left(\\frac{28}{9}\\right)^{11} \\times \\left(\\frac{9}{28}\\right)^{16} \\times \\left(\\frac{28}{9}\\right)^{17} = \\left(\\frac{9}{28}\\right)^{2m+8}$",
+      "hi": "m का वह मान ज्ञात कीजिए, जो निम्न समीकरण को संतुलित करेगा।\n\n$\\left(\\frac{28}{9}\\right)^{11} \\times \\left(\\frac{9}{28}\\right)^{16} \\times \\left(\\frac{28}{9}\\right)^{17} = \\left(\\frac{9}{28}\\right)^{2m+8}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_ed93230666c2.webp)",
-        "![fig](/crops/ntpcgrad/en_0a85b04808ba.webp)",
-        "![fig](/crops/ntpcgrad/en_e566358ca239.webp)",
-        "![fig](/crops/ntpcgrad/en_6cc564a464aa.webp)"
+        "1",
+        "-26",
+        "-10",
+        "-9"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_ed93230666c2.webp)",
-        "![fig](/crops/ntpcgrad/hi_0a85b04808ba.webp)",
-        "![fig](/crops/ntpcgrad/hi_e566358ca239.webp)",
-        "![fig](/crops/ntpcgrad/hi_6cc564a464aa.webp)"
+        "1",
+        "-26",
+        "-10",
+        "-9"
       ]
     },
     "correctIndex": 2,
@@ -2077,10 +2077,7 @@
       "keyConcept": "Algebra & Equations",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Given Expression/Figure) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad/en_de1d0d01b6e7.webp",
-    "image": "/crops/ntpcgrad/en_de1d0d01b6e7.webp",
-    "image_hi": "/crops/ntpcgrad/hi_de1d0d01b6e7.webp"
+    }
   },
   {
     "id": 61,
@@ -2158,8 +2155,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_b24c9209b319.webp)",
-      "hi": "![fig](/crops/ntpcgrad/hi_a440c57fdaab.webp) को सरल कीजिए।"
+      "en": "Simplify: $\\frac{(555 + 444)^2 + (555 - 444)^2}{555 \\times 555 + 444 \\times 444}$.",
+      "hi": "$\\frac{(555 + 444)^2 + (555 - 444)^2}{555 \\times 555 + 444 \\times 444}$ को सरल कीजिए।"
     },
     "options": {
       "en": [
@@ -2197,16 +2194,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_3398132a7d3e.webp)",
-        "![fig](/crops/ntpcgrad/en_a6cf5f9827af.webp)",
-        "![fig](/crops/ntpcgrad/en_e88dcb7c65c3.webp)",
-        "![fig](/crops/ntpcgrad/en_d9f8b7439a8c.webp)"
+        "180°",
+        "540°",
+        "240°",
+        "360°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_3398132a7d3e.webp)",
-        "![fig](/crops/ntpcgrad/hi_a6cf5f9827af.webp)",
-        "![fig](/crops/ntpcgrad/hi_e88dcb7c65c3.webp)",
-        "![fig](/crops/ntpcgrad/hi_d9f8b7439a8c.webp)"
+        "180°",
+        "540°",
+        "240°",
+        "360°"
       ]
     },
     "correctIndex": 3,
@@ -2294,8 +2291,8 @@
     "subject": "Mathematics",
     "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "A manufacturer is making conical paper cups of height 24 cm and radius 7 cm. How much paper (in m 2 correct up to 2 decimal places) is needed to make 1000 such cups?\n![fig](/crops/ntpcgrad/en_0337a47faa1c.webp)",
-      "hi": "एक निर्माता 24 cm ऊँ चाई और 7 cm त्रिज्या वाले शंकु के आकार के कागज़ के कप बना रहा है। ऐसे 1000 कप बनाने के लिए कितने कागज़ (m 2 में, 2 दशमलव स्थानों तक सही उत्तर) की आवश्यकता होगी?\n![fig](/crops/ntpcgrad/hi_a6ad832cee69.webp) लें )"
+      "en": "A manufacturer is making conical paper cups of height 24 cm and radius 7 cm. How much paper (in m 2 correct up to 2 decimal places) is needed to make 1000 such cups?\n(Take $\\pi = 3.14$)",
+      "hi": "एक निर्माता 24 cm ऊँ चाई और 7 cm त्रिज्या वाले शंकु के आकार के कागज़ के कप बना रहा है। ऐसे 1000 कप बनाने के लिए कितने कागज़ (m 2 में, 2 दशमलव स्थानों तक सही उत्तर) की आवश्यकता होगी?\n($\\pi = 3.14$ लें )"
     },
     "options": {
       "en": [
@@ -2362,21 +2359,21 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (25 Mar 2026 Shift 3)",
     "question": {
-      "en": "The total surface area of a solid hemisphere is 200 cm 2 . Its radius (in cm) is:\n![fig](/crops/ntpcgrad/en_04abd9e64089.webp)",
-      "hi": "एक ठोस अर्धगोले का संपूर्ण पृष्ठीय क्षेत्रफल 200 cm 2 है। इसकी त्रिज्या (cm में) ज्ञात कीजिए। ( ![fig](/crops/ntpcgrad/hi_18f4cd04c5b1.webp) लीजिए)"
+      "en": "The total surface area of a solid hemisphere is 200 cm 2 . Its radius (in cm) is:\n(Take $\\pi = \\frac{22}{7}$)",
+      "hi": "एक ठोस अर्धगोले का संपूर्ण पृष्ठीय क्षेत्रफल 200 cm 2 है। इसकी त्रिज्या (cm में) ज्ञात कीजिए। ( $\\pi = \\frac{22}{7}$ लीजिए)"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_b3dc49f3aaf1.webp)",
-        "![fig](/crops/ntpcgrad/en_acf015ea45d2.webp)",
-        "![fig](/crops/ntpcgrad/en_6f8326b0167c.webp)",
-        "![fig](/crops/ntpcgrad/en_6615ea822cde.webp)"
+        "$\\sqrt{\\frac{700}{33}}$",
+        "$\\sqrt{\\frac{710}{33}}$",
+        "$\\sqrt{\\frac{703}{33}}$",
+        "$\\sqrt{\\frac{692}{33}}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_b3dc49f3aaf1.webp)",
-        "![fig](/crops/ntpcgrad/hi_acf015ea45d2.webp)",
-        "![fig](/crops/ntpcgrad/hi_6f8326b0167c.webp)",
-        "![fig](/crops/ntpcgrad/hi_6615ea822cde.webp)"
+        "$\\sqrt{\\frac{700}{33}}$",
+        "$\\sqrt{\\frac{710}{33}}$",
+        "$\\sqrt{\\frac{703}{33}}$",
+        "$\\sqrt{\\frac{692}{33}}$"
       ]
     },
     "correctIndex": 0,

@@ -328,14 +328,14 @@
     "options": {
       "en": [
         "Particulate matter (PM2.5)",
-        "Ozone (O\\u2083)",
-        "Sulphur dioxide (SO\\u2082)",
+        "Ozone (O₃)",
+        "Sulphur dioxide (SO₂)",
         "Carbon monoxide (CO)"
       ],
       "hi": [
         "कण पदार्थ (PM2.5)",
-        "ओजोन (O\\u2083)",
-        "सल्फर डाइऑक्साइड (SO\\u2082)",
+        "ओजोन (O₃)",
+        "सल्फर डाइऑक्साइड (SO₂)",
         "कार्बन मोनोऑक्साइड (CO)"
       ]
     },
@@ -1407,8 +1407,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "Priyanshi wants to solve the expression:\n![fig](/crops/ntpcgrad/en_d0ae459c118f.webp) What is the value of the expression?",
-      "hi": "प्रियांशी इस व्यंजक को हल करना चाहती है:\n![fig](/crops/ntpcgrad/hi_d0ae459c118f.webp) इस व्यंजक का मान कितना है?"
+      "en": "Priyanshi wants to solve the expression:\n$3.6 + \\frac{5}{4} \\times 2.4 - \\frac{1}{2}$ What is the value of the expression?",
+      "hi": "प्रियांशी इस व्यंजक को हल करना चाहती है:\n$3.6 + \\frac{5}{4} \\times 2.4 - \\frac{1}{2}$ इस व्यंजक का मान कितना है?"
     },
     "options": {
       "en": [
@@ -1446,16 +1446,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_ae8e66e90f6a.webp)",
-        "![fig](/crops/ntpcgrad/en_9291c86968f9.webp)",
-        "![fig](/crops/ntpcgrad/en_fcf257832537.webp)",
-        "![fig](/crops/ntpcgrad/en_6deb5d7b7e3c.webp)"
+        "50°",
+        "70°",
+        "40°",
+        "60°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_ae8e66e90f6a.webp)",
-        "![fig](/crops/ntpcgrad/hi_9291c86968f9.webp)",
-        "![fig](/crops/ntpcgrad/hi_fcf257832537.webp)",
-        "![fig](/crops/ntpcgrad/hi_6deb5d7b7e3c.webp)"
+        "50°",
+        "70°",
+        "40°",
+        "60°"
       ]
     },
     "correctIndex": 2,
@@ -1577,8 +1577,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_b07d69a23d95.webp)",
-      "hi": "नीचे दिए गए समीकरणों के निकाय को X, Y और Z के लिए हल कीजिए:"
+      "en": "Solve the system of equations below for X, Y and Z:\n\n$X + 2Y + 4Z = 12$\n\n$2X + 2Y + 3Z = 10$\n\n$3X + 2Y + Z = 8$",
+      "hi": "नीचे दिए गए समीकरणों के निकाय को X, Y और Z के लिए हल कीजिए:\n\n$X + 2Y + 4Z = 12$\n\n$2X + 2Y + 3Z = 10$\n\n$3X + 2Y + Z = 8$"
     },
     "options": {
       "en": [
@@ -1601,9 +1601,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (X = −2, Y = 7, Z = 0) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (X = −2, Y = 7, Z = 0) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_6784d62eead1.webp",
-    "image": "/crops/ntpcgrad/hi_6784d62eead1.webp"
+    }
   },
   {
     "id": 47,
@@ -1885,8 +1883,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "Two parallel lines AB ∥ CD are cut by a transversal line PQ, as shown in the figure. If the angle ∠ PMB=55° then find the angle ∠ CNM.",
-      "hi": "चित्र में दर्शाए अनुसार, दो समांतर रेखाओं, AB ∥ CD को एक तिर्यक रेखा PQ द्वारा काटा जाता है। यदि कोण ∠ PMB = 55° है, तो कोण ∠ CNM का मान ज्ञात कीजिए।"
+      "en": "Two parallel lines AB ∥ CD are cut by a transversal line PQ, as shown in the figure. If the angle ∠ PMB=55° then find the angle ∠ CNM.\n\n![fig](/images/ntpc-recreated/batch3-shift18-id55-parallel-lines.svg)",
+      "hi": "चित्र में दर्शाए अनुसार, दो समांतर रेखाओं, AB ∥ CD को एक तिर्यक रेखा PQ द्वारा काटा जाता है। यदि कोण ∠ PMB = 55° है, तो कोण ∠ CNM का मान ज्ञात कीजिए।\n\n![fig](/images/ntpc-recreated/batch3-shift18-id55-parallel-lines.svg)"
     },
     "options": {
       "en": [
@@ -1910,9 +1908,9 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (125°) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (125°) सही उत्तर है।"
     },
-    "image_en": "/crops/ntpcgrad/en_c808aeb22a72.webp",
-    "image": "/crops/ntpcgrad/en_c808aeb22a72.webp",
-    "image_hi": "/crops/ntpcgrad/hi_c808aeb22a72.webp"
+    "image_en": "/images/ntpc-recreated/batch3-shift18-id55-parallel-lines.svg",
+    "image": "/images/ntpc-recreated/batch3-shift18-id55-parallel-lines.svg",
+    "image_hi": "/images/ntpc-recreated/batch3-shift18-id55-parallel-lines.svg"
   },
   {
     "id": 56,
@@ -1956,21 +1954,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_7c9a335608db.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_3ec346dce5be.webp) द्विघात समीकरण ![fig](/crops/ntpcgrad/hi_7d186e220d6c.webp) के मूल हैं, तो ![fig](/crops/ntpcgrad/hi_c1018fea9433.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\alpha$, $\\beta$ are roots of the quadratic equation $2x^2 - 3x + 5 = 0$, find the value of $\\alpha^2 + \\beta^2$.",
+      "hi": "यदि $\\alpha$, $\\beta$ द्विघात समीकरण $2x^2 - 3x + 5 = 0$ के मूल हैं, तो $\\alpha^2 + \\beta^2$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_88eb242f1a69.webp)",
-        "![fig](/crops/ntpcgrad/en_7effc4282935.webp)",
-        "![fig](/crops/ntpcgrad/en_3be04e26dab5.webp)",
-        "![fig](/crops/ntpcgrad/en_1b434320a6b9.webp)"
+        "$-\\frac{11}{4}$",
+        "$-\\frac{13}{4}$",
+        "$\\frac{17}{4}$",
+        "$\\frac{7}{4}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_88eb242f1a69.webp)",
-        "![fig](/crops/ntpcgrad/hi_7effc4282935.webp)",
-        "![fig](/crops/ntpcgrad/hi_3be04e26dab5.webp)",
-        "![fig](/crops/ntpcgrad/hi_1b434320a6b9.webp)"
+        "$-\\frac{11}{4}$",
+        "$-\\frac{13}{4}$",
+        "$\\frac{17}{4}$",
+        "$\\frac{7}{4}$"
       ]
     },
     "correctIndex": 0,
@@ -2024,8 +2022,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "Find the area of the rectangle with length 10 cm and width ![fig](/crops/ntpcgrad/en_edaa4b7d4cdc.webp) cm. (Round off the answer to 2 decimal places.)",
-      "hi": "10 cm लंबाई और ![fig](/crops/ntpcgrad/hi_edaa4b7d4cdc.webp) cm चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए। (उत्तर को 2 दशमलव स्थानों तक पूर्णांकित कीजिए)"
+      "en": "Find the area of the rectangle with length 10 cm and width $\\sqrt{5}$ cm. (Round off the answer to 2 decimal places.)",
+      "hi": "10 cm लंबाई और $\\sqrt{5}$ cm चौड़ाई वाले आयत का क्षेत्रफल ज्ञात कीजिए। (उत्तर को 2 दशमलव स्थानों तक पूर्णांकित कीजिए)"
     },
     "options": {
       "en": [
@@ -2092,21 +2090,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_4ad37b95e110.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_012f45b2f2ed.webp) है, तो ![fig](/crops/ntpcgrad/hi_533c09c56f4a.webp) का मान ज्ञात कीजिए।"
+      "en": "If $2\\operatorname{cosec}A = 3\\sec A$, then find the value of $\\frac{(1 - \\cos A)(1 + \\cos A)}{(1 - \\sin A)(1 + \\sin A)}$.",
+      "hi": "यदि $2\\operatorname{cosec}A = 3\\sec A$ है, तो $\\frac{(1 - \\cos A)(1 + \\cos A)}{(1 - \\sin A)(1 + \\sin A)}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_bb8024d1f05e.webp)",
-        "![fig](/crops/ntpcgrad/en_8a398fe5ba4b.webp)",
-        "![fig](/crops/ntpcgrad/en_4684b0f698d9.webp)",
-        "![fig](/crops/ntpcgrad/en_906c49e7b1aa.webp)"
+        "$\\frac{2}{3}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{4}{\\sqrt{13}}$",
+        "$\\frac{\\sqrt{13}}{9}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_bb8024d1f05e.webp)",
-        "![fig](/crops/ntpcgrad/hi_8a398fe5ba4b.webp)",
-        "![fig](/crops/ntpcgrad/hi_4684b0f698d9.webp)",
-        "![fig](/crops/ntpcgrad/hi_906c49e7b1aa.webp)"
+        "$\\frac{2}{3}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{4}{\\sqrt{13}}$",
+        "$\\frac{\\sqrt{13}}{9}$"
       ]
     },
     "correctIndex": 1,
@@ -2160,8 +2158,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "The breadth of a rectangular field is ![fig](/crops/ntpcgrad/en_07a6fa840e4f.webp) of its length. Its area is 600 m 2 . Find the cost of fencing it all around at the cost of ₹200/m.",
-      "hi": "एक आयताकार खेत की चौड़ाई उसकी लंबाई की ![fig](/crops/ntpcgrad/hi_bb8024d1f05e.webp) है। उसका क्षेत्रफल 600 m 2 है। ₹200/m की दर से खेत के चारों ओर बाड़ लगाने का व्यय ज्ञात कीजिए।"
+      "en": "The breadth of a rectangular field is $\\frac{2}{3}$ of its length. Its area is 600 m 2 . Find the cost of fencing it all around at the cost of ₹200/m.",
+      "hi": "एक आयताकार खेत की चौड़ाई उसकी लंबाई की $\\frac{2}{3}$ है। उसका क्षेत्रफल 600 m 2 है। ₹200/m की दर से खेत के चारों ओर बाड़ लगाने का व्यय ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2262,8 +2260,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (24 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_7080999bf0df.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_1f610d0e0a7a.webp) और ![fig](/crops/ntpcgrad/hi_c21ee6873074.webp) है, तो ![fig](/crops/ntpcgrad/hi_8b2d7a146013.webp) का धनात्मक मान ज्ञात कीजिए।"
+      "en": "If $3x + 2y = 10$ and $2xy = 3$, then find the positive value of $3x - 2y$.",
+      "hi": "यदि $3x + 2y = 10$ और $2xy = 3$ है, तो $3x - 2y$ का धनात्मक मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
