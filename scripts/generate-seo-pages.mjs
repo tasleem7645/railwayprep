@@ -48,6 +48,13 @@ import {
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
+import {
+  ALP_CBAT_DV_CHECKLIST,
+  ALP_CBAT_FAQS,
+  ALP_CBAT_LAST_UPDATED,
+  ALP_CBAT_SCORECARD,
+  ALP_CBAT_ZONES,
+} from '../src/data/alpCbatResultData.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
@@ -367,11 +374,29 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
              <ul>${s.stages.map((st) => `<li><strong>${escapeHtml(st.stageName)}:</strong> ${st.totalQuestions || ''} Questions · ${st.durationMinutes || ''} Mins · ${escapeHtml(st.negativeMarking || '-1/3 Negative Marking')}</li>`).join('')}</ul>`
           : '')).join('')}`
       : '';
+    const alpCbatHtml = route.routeKey === 'rrb-alp-result'
+      ? `<h2 style="color:#102A43;">Quick answer — ALP CBAT result out, scorecard live 17 Dec 2026, 2:00 PM IST</h2>
+        <p>The RRB ALP CEN 01/2025 CBAT result and Document Verification shortlist started coming zone-wise on ${escapeHtml(ALP_CBAT_SCORECARD.resultDate)}. ${ALP_CBAT_ZONES.filter((z) => z.status === 'out').length} of 20 RRB regions have published their lists so far. Your individual scorecard is live from ${escapeHtml(ALP_CBAT_SCORECARD.scorecardFrom)} for ${ALP_CBAT_SCORECARD.scorecardDays} days. Login needs: ${escapeHtml(ALP_CBAT_SCORECARD.loginNeeds)}. The scorecard shows ${escapeHtml(ALP_CBAT_SCORECARD.shows.join(', '))}. CBAT has no answer key — marks only. ${escapeHtml(ALP_CBAT_SCORECARD.formula)}. Minimum T-score ${ALP_CBAT_SCORECARD.minTScore} in each battery to qualify.</p>
+        <p><a href="${escapeHtml(ALP_CBAT_SCORECARD.loginUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Open official CBAT scorecard login</a>
+        <a href="/mock-tests?exam=alp" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Free ALP mock tests</a>
+        <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Today's Daily Quiz</a></p>
+        <h2 style="color:#102A43;">Zone-wise DV shortlist status (checked ${escapeHtml(ALP_CBAT_LAST_UPDATED)})</h2>
+        <div style="overflow-x:auto;margin:14px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:14px;">
+          <thead><tr style="background:#F8FAFC;text-align:left;"><th style="padding:8px 10px;border:1px solid #DFE3E8;">RRB region</th><th style="padding:8px 10px;border:1px solid #DFE3E8;">Status</th><th style="padding:8px 10px;border:1px solid #DFE3E8;">Shortlisted for DV</th><th style="padding:8px 10px;border:1px solid #DFE3E8;">Official link</th></tr></thead>
+          <tbody>${ALP_CBAT_ZONES.map((z) => `<tr><td style="padding:8px 10px;border:1px solid #DFE3E8;">${escapeHtml(z.name)}</td><td style="padding:8px 10px;border:1px solid #DFE3E8;">${z.status === 'out' ? 'Result out' : 'Awaited'}</td><td style="padding:8px 10px;border:1px solid #DFE3E8;">${z.shortlisted ? z.shortlisted.toLocaleString('en-IN') : '—'}</td><td style="padding:8px 10px;border:1px solid #DFE3E8;"><a href="${escapeHtml(z.url)}" style="color:#1D6FB8;">${escapeHtml(z.linkLabel)}</a></td></tr>`).join('')}</tbody>
+        </table></div>
+        <p>Check your 16-digit roll number in the DV shortlist on this page, or view the full zone-wise shortlisted list taken from each zone official result PDF. Category-wise cutoff marks are in each zone's official result PDF. Shortlisted counts are against ${escapeHtml(ALP_CBAT_SCORECARD.totalVacancies)} revised ALP vacancies (CEN 01/2025).</p>
+        <h2 style="color:#102A43;">Document Verification &amp; Medical checklist</h2>
+        <ul>${ALP_CBAT_DV_CHECKLIST.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        <h2 style="color:#102A43;">ALP CBAT result &amp; scorecard FAQs</h2>
+        ${ALP_CBAT_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`
+      : '';
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${alpCbatHtml}
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
         ${syllabusTableHtml}
         <h2 style="color:#102A43;">Candidate Verification Checklist</h2>

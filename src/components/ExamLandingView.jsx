@@ -714,6 +714,35 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
           </div>
         </section>
 
+        {baseKey === 'rrb-alp' && (
+          <section className={`mt-6 ${SEO_CARD} border-l-4 border-l-[#EA580C] p-5 sm:p-6`} aria-label="ALP CBAT result update">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="min-w-0">
+                <span className="inline-block px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold uppercase tracking-wider">
+                  {lang === 'hi' ? 'रिज़ल्ट अपडेट · CEN 01/2025' : 'Result update · CEN 01/2025'}
+                </span>
+                <h2 className="mt-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight leading-snug text-[#111827] dark:text-[#F8FAFC] break-words">
+                  {lang === 'hi'
+                    ? 'ALP CBAT रिज़ल्ट आ गया — स्कोरकार्ड आज दोपहर 2 बजे से'
+                    : 'ALP CBAT result out — scorecard live today at 2:00 PM'}
+                </h2>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                  {lang === 'hi'
+                    ? 'DV शॉर्टलिस्ट ज़ोन-वार आ गई है। अपना रोल नंबर चेक करें, आधिकारिक स्कोरकार्ड लॉगिन लिंक और DV चेकलिस्ट देखें।'
+                    : 'DV shortlist is out zone-wise. Check your roll number in the shortlisted list, plus the official scorecard login link and DV checklist.'}
+                </p>
+              </div>
+              <a
+                href="/rrb-alp-result"
+                onClick={nav('rrb-alp-result')}
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[14.5px] font-bold text-center transition-colors"
+              >
+                {lang === 'hi' ? 'रिज़ल्ट व स्कोरकार्ड देखें' : 'Check result & scorecard'}
+              </a>
+            </div>
+          </section>
+        )}
+
         {heroJourney.length > 0 && (
           <section className={`mt-6 ${SEO_CARD} px-4 sm:px-6 py-5`} aria-label={L.stages}>
             <StageJourney steps={heroJourney} showDetails={false} />

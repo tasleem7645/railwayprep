@@ -794,8 +794,14 @@ export const EXAM_INFO_SEO_ROUTES = EXAM_INFO_EXAMS.flatMap((exam) =>
   EXAM_INFO_KINDS.map(({ kind }) => ({
     routeKey: examInfoRouteKey(exam, kind),
     path: `/${examInfoRouteKey(exam, kind)}`,
-    title: EXAM_INFO_KIND_COPY[kind].title(exam),
-    description: EXAM_INFO_KIND_COPY[kind].description(exam),
+    title:
+      exam.key === 'alp' && kind === 'result'
+        ? 'RRB ALP CBAT Result 2026 Out: Scorecard Link, Zone-wise DV List & Cutoff (CEN 01/2025)'
+        : EXAM_INFO_KIND_COPY[kind].title(exam),
+    description:
+      exam.key === 'alp' && kind === 'result'
+        ? 'RRB ALP CEN 01/2025 CBAT result and DV shortlist out zone-wise from 16 Dec 2026. Individual scorecard live 17 Dec 2026, 2 PM IST for 15 days — official Digialm login link, roll-number check in the zone-wise DV shortlist, final merit formula and DV/medical checklist.'
+        : EXAM_INFO_KIND_COPY[kind].description(exam),
     keywords: `${exam.name} ${kind.replaceAll('-', ' ')}, ${exam.name} notification, ${exam.name} admit card, ${exam.name} result, ${exam.name} vacancy`,
     changefreq: 'daily',
     priority: '0.9',
