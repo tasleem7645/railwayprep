@@ -76,7 +76,7 @@ create index if not exists coupon_redemptions_code_idx
   on public.coupon_redemptions (code);
 
 -- 6) Coupon preview brute-force: checkout already requires login.
-revoke execute on function public.preview_discount_coupon(text) from anon;
+revoke execute on function public.preview_discount_coupon(text, integer) from anon;
 
 -- 7) Contributor roles search precedence: searching a name returned that
 --    student PLUS every contributor/grantee.
@@ -120,12 +120,14 @@ begin
   def := replace(def,
     'if p_action = ''approve'' then',
     'if p_action = ''approve'' then
-    if coalesce(array_length(coalesce(p_options, row.options), 1), 0) < 2 then
+    if coalesce(case when jsonb_typeof(coalesce(p_options, row.options)) = ''array''
+                     then jsonb_array_length(coalesce(p_options, row.options)) end, 0) < 2 then
       raise exception ''Add at least 2 options before approving'';
     end if;
     if coalesce(p_correct, row.correct_option) is null
        or coalesce(p_correct, row.correct_option) < 0
-       or coalesce(p_correct, row.correct_option) >= array_length(coalesce(p_options, row.options), 1) then
+       or coalesce(p_correct, row.correct_option) >= coalesce(case when jsonb_typeof(coalesce(p_options, row.options)) = ''array''
+                     then jsonb_array_length(coalesce(p_options, row.options)) end, 0) then
       raise exception ''Confirm the correct option before approving'';
     end if;');
   execute def;
