@@ -2420,16 +2420,16 @@
     },
     "options": {
       "en": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "Q = A × V",
+        "Q = A / V",
+        "Q = V / A",
+        "Q = A × V²"
       ],
       "hi": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "Q = A × V",
+        "Q = A / V",
+        "Q = V / A",
+        "Q = A × V²"
       ]
     },
     "correctIndex": 0,
@@ -2437,8 +2437,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option A (V_L = √3 V_ph). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (V_L = √3 V_ph)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option A (Q = A × V). Flow rate equals cross-sectional area multiplied by fluid velocity.",
+      "hi": "सही उत्तर: विकल्प A (Q = A × V)। प्रवाह दर = अनुप्रस्थ-काट क्षेत्रफल × तरल वेग।"
     }
   },
   {
@@ -2465,13 +2465,13 @@
         "ऑसिलेटर"
       ]
     },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
+    "correctIndex": 2,
+    "correctIndexHi": 2,
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option D is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "Correct Answer: Option D (Oscillator). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प D (ऑसिलेटर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "en": "Correct Answer: Option C (Analog-to-digital converter). An ADC converts an analog voltage signal into digital data.",
+      "hi": "सही उत्तर: विकल्प C (एनालॉग-टू-डिजिटल कन्वर्टर)। ADC एनालॉग वोल्टेज सिग्नल को डिजिटल डेटा में बदलता है।"
     }
   }
 ]

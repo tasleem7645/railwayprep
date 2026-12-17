@@ -2453,16 +2453,16 @@
     },
     "options": {
       "en": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "2.54 Ω",
+        "1.6 Ω",
+        "3 Ω",
+        "0.94 Ω"
       ],
       "hi": [
-        "V_L = √3 V_ph",
-        "V_L = V_ph",
-        "V_L = V_ph / √3",
-        "V_L = 3 V_ph"
+        "2.54 Ω",
+        "1.6 Ω",
+        "3 Ω",
+        "0.94 Ω"
       ]
     },
     "correctIndex": 0,
@@ -2470,8 +2470,8 @@
     "solution": {
       "approach": "Official RRB ALP CBT-2 Part B (Instrument Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Instrument Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
-      "en": "In a star (Y) connection, Line Voltage = √3 * Phase Voltage, while Line Current = Phase Current. Correct: Option A (V_L = √3 V_ph).",
-      "hi": "स्टार संयोजन में: Line Voltage = √3 × Phase Voltage। सही उत्तर: विकल्प A (V_L = √3 V_ph)।"
+      "en": "Correct Answer: Option A (2.54 Ω). Zeq = 15/5 = 3 Ω, Req = 40/25 = 1.6 Ω, Xeq = √(3² − 1.6²) = 2.54 Ω.",
+      "hi": "सही उत्तर: विकल्प A (2.54 Ω)। Zeq = 15/5 = 3 Ω, Req = 40/25 = 1.6 Ω, Xeq = √(3² − 1.6²) = 2.54 Ω।"
     }
   }
 ]
