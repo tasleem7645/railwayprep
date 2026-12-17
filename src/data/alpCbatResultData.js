@@ -1,16 +1,12 @@
 // RRB ALP CEN 01/2025 CBAT result + scorecard update (17 Dec 2026).
 //
 // Sources / honesty:
-// - Zone-wise DV shortlist status + shortlisted counts: cross-checked
-//   17 Dec 2026 morning against published result reporting (9 RRB regions
-//   out, 11 awaited). Counts equal the revised vacancy count for each
-//   region except Patna (31 shortlisted vs 33 vacancies).
-// - Direct official PDF links only where verified in the site's own
-//   official-notices cache (public/live_notices_cache.json, updated
-//   17 Dec 2026 05:34 IST): RRB Chennai result PDF, RRB Guwahati result
-//   PDF + cutoff PDF. Every other zone links to its official RRB website
-//   (src/data/trafficToolsData.js OFFICIAL_21_RRB_ZONES_LINKS) — students
-//   open the CEN 01/2025 result notice there. No cutoff numbers are
+// - Zone-wise DV shortlist status, counts and official PDF links:
+//   verified 17 Dec 2026 from each zone's official notice on
+//   rrb.indianrailways.gov.in (10 RRB regions out incl. Bhubaneswar,
+//   10 awaited). Shortlisted roll numbers extracted from those PDFs
+//   live in src/data/alpCbatShortlist.js; every extracted count matched
+//   the total printed in its PDF exactly. No cutoff numbers are
 //   reproduced here; category cutoffs are in each zone's official PDF.
 // - Scorecard login is the official Digialm link shared in the RRB
 //   notice. CBAT has no answer key: the scorecard shows marks only.
@@ -41,30 +37,18 @@ const zone = (name, shortlisted, status, url, linkLabel) => ({
 // 20 participating RRBs for CEN 01/2025 (RRB Bengaluru has no ALP posts
 // in this cycle). Order: result-out zones first, then awaited zones.
 export const ALP_CBAT_ZONES = [
-  zone('RRB Ahmedabad', 497, 'out', 'https://www.rrbahmedabad.gov.in', 'Official website'),
-  zone('RRB Prayagraj', 588, 'out', 'https://www.rrbald.gov.in', 'Official website'),
-  zone(
-    'RRB Chennai',
-    362,
-    'out',
-    'https://rrb.indianrailways.gov.in/-/image/1797431435214publish_report_01-2025_shortlist_for_dv.pdf/examsDocuments',
-    'Official PDF'
-  ),
-  zone('RRB Gorakhpur', 100, 'out', 'https://www.rrbgkp.gov.in', 'Official website'),
-  zone(
-    'RRB Guwahati',
-    30,
-    'out',
-    'https://rrb.indianrailways.gov.in/-/image/179743212044520-GUWAHATI-RRB_ALP_CBAT_CEN_01_2025_Publishing_report-v1.0.pdf/examsDocuments',
-    'Official PDF'
-  ),
-  zone('RRB Patna', 31, 'out', 'https://www.rrbpatna.gov.in', 'Official website'),
-  zone('RRB Secunderabad', 1573, 'out', 'https://rrbsecunderabad.gov.in', 'Official website'),
-  zone('RRB Siliguri', 95, 'out', 'https://www.rrbsiliguri.gov.in', 'Official website'),
-  zone('RRB Thiruvananthapuram', 148, 'out', 'https://www.rrbthiruvananthapuram.gov.in', 'Official website'),
+  zone('RRB Ahmedabad', 497, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797429230758CBAT_result_CEN.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Prayagraj', 588, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797438930159Result_and_cut_off_ALP_under_CEN_01_2025.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Chennai', 362, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797431435214publish_report_01-2025_shortlist_for_dv.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Gorakhpur', 100, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797433042755CEN_01_2025_RESULT.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Guwahati', 30, 'out', 'https://rrb.indianrailways.gov.in/-/image/179743212044520-GUWAHATI-RRB_ALP_CBAT_CEN_01_2025_Publishing_report-v1.0.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Patna', 31, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797427493702cbat_result_01_2025.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Secunderabad', 1573, 'out', 'https://rrb.indianrailways.gov.in/-/image/179742452523728-SECUNDERABAD-RRB_ALP_CBAT_CEN_01_2025_Publishing_report-v1.0.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Siliguri', 95, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797428866748Publishing_Report_RRB_Siliguri_01_2025_DV.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Thiruvananthapuram', 148, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797437322558CEN_01_2025_ALP_CBAT_result_notice.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Bhubaneswar', 1355, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797477665044final_Result_and_Cutoff_Marks__ALP_CEN_No_01-2025.pdf/examsDocuments', 'Official PDF'),
   zone('RRB Ajmer', null, 'awaited', 'https://www.rrbajmer.gov.in', 'Official website'),
   zone('RRB Bhopal', null, 'awaited', 'https://rrbbhopal.gov.in', 'Official website'),
-  zone('RRB Bhubaneswar', null, 'awaited', 'https://rrbbbs.gov.in', 'Official website'),
   zone('RRB Bilaspur', null, 'awaited', 'https://rrbbilaspur.gov.in', 'Official website'),
   zone('RRB Chandigarh', null, 'awaited', 'https://www.rrbcdg.gov.in', 'Official website'),
   zone('RRB Jammu-Srinagar', null, 'awaited', 'https://www.rrbjammu.nic.in', 'Official website'),
@@ -92,7 +76,11 @@ export const ALP_CBAT_FAQS = [
   },
   {
     q: 'Is the RRB ALP CBAT final result out?',
-    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Nine RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri and Thiruvananthapuram) have published their lists; the remaining regions are awaited. Check your roll number in your zone result PDF from the table above.',
+    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Ten RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri, Thiruvananthapuram and Bhubaneswar) have published their lists; the remaining regions are awaited. Use the roll-number check above, or open the official result PDF for your zone from the table.',
+  },
+  {
+    q: 'How do I check if my roll number is shortlisted for DV?',
+    a: 'Select your RRB zone in the roll-number check above and enter your 16-digit roll number. The lists shown here are taken from each zone official CEN 01/2025 CBAT result PDF; the official PDF is final, so confirm there before planning travel.',
   },
   {
     q: 'What does the CBAT scorecard show? Is there an answer key?',

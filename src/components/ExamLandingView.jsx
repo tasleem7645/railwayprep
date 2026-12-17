@@ -728,8 +728,8 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 </h2>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                   {lang === 'hi'
-                    ? 'DV शॉर्टलिस्ट ज़ोन-वार आ गई है। आधिकारिक स्कोरकार्ड लॉगिन लिंक, ज़ोन-वार स्थिति और DV चेकलिस्ट देखें।'
-                    : 'DV shortlist is out zone-wise. See the official scorecard login link, zone-wise status and DV checklist.'}
+                    ? 'DV शॉर्टलिस्ट ज़ोन-वार आ गई है। अपना रोल नंबर चेक करें, आधिकारिक स्कोरकार्ड लॉगिन लिंक और DV चेकलिस्ट देखें।'
+                    : 'DV shortlist is out zone-wise. Check your roll number in the shortlisted list, plus the official scorecard login link and DV checklist.'}
                 </p>
               </div>
               <a

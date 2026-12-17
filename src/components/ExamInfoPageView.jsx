@@ -26,6 +26,7 @@ import {
 } from '../data/alpCbatResultData';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
+import { AlpCbatRollCheck, AlpCbatZoneListPanel } from './AlpCbatShortlist';
 
 // Exam info pages: vacancy / notification / admit card / result / apply-online /
 // application-status / exam-date / city-intimation-slip for the 6 exams.
@@ -123,6 +124,13 @@ const KIND_GUIDANCE = {
 // only — so this is an information + official-link section, not a checker.
 function AlpCbatResultSection({ nav, user, onOpenAuth }) {
   const outZones = ALP_CBAT_ZONES.filter((z) => z.status === 'out');
+  const [expandedZone, setExpandedZone] = useState(null);
+  const toggleZoneList = (name) => {
+    setExpandedZone((prev) => (prev === name ? null : name));
+    requestAnimationFrame(() => {
+      document.getElementById('alp-cbat-zone-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
   return (
     <>
       <section className={`mt-5 ${SEO_CARD} p-5 sm:p-6 border-l-4 border-l-[#EA580C]`} aria-label="ALP CBAT result quick answer">
@@ -161,10 +169,10 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
-            href="#alp-cbat-zone-result"
+            href="#alp-cbat-roll-check"
             className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl"
           >
-            <ListChecks className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Check zone-wise result
+            <ListChecks className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Check your roll number
           </a>
         </div>
         <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
@@ -196,6 +204,8 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
         )}
       </section>
 
+      <AlpCbatRollCheck />
+
       <section id="alp-cbat-zone-result" className="mt-8 scroll-mt-24">
         <SectionHeading
           icon={Landmark}
@@ -222,6 +232,17 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                   {z.linkLabel} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
+              {z.status === 'out' && (
+                <button
+                  type="button"
+                  onClick={() => toggleZoneList(z.name)}
+                  aria-expanded={expandedZone === z.name}
+                  className="mt-2.5 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[#EA580C]/50 text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C]"
+                >
+                  <ListChecks className="w-4 h-4" aria-hidden="true" />
+                  {expandedZone === z.name ? 'Hide shortlisted list' : 'View shortlisted list'}
+                </button>
+              )}
             </div>
           ))}
         </div>
@@ -233,6 +254,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Status</th>
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC] text-right">Shortlisted</th>
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Official link</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Shortlisted list</th>
               </tr>
             </thead>
             <tbody>
@@ -254,14 +276,32 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                       {z.linkLabel} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </td>
+                  <td className="px-4 py-3">
+                    {z.status === 'out' ? (
+                      <button
+                        type="button"
+                        onClick={() => toggleZoneList(z.name)}
+                        aria-expanded={expandedZone === z.name}
+                        className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[#EA580C]/50 text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C] whitespace-nowrap"
+                      >
+                        <ListChecks className="w-4 h-4" aria-hidden="true" />
+                        {expandedZone === z.name ? 'Hide list' : 'View list'}
+                      </button>
+                    ) : (
+                      <span className="text-[#94A3B8]">—</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers in the result PDF are in ascending order, not merit order. Last checked: {ALP_CBAT_LAST_UPDATED}.
+          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers are in ascending order, not merit order, and are taken from each zone's official result PDF — the official PDF is final. Last checked: {ALP_CBAT_LAST_UPDATED}.
         </p>
+        {expandedZone && (
+          <AlpCbatZoneListPanel zoneName={expandedZone} onClose={() => setExpandedZone(null)} />
+        )}
       </section>
 
       <section className={`mt-8 ${SEO_CARD} p-5 sm:p-6`}>
