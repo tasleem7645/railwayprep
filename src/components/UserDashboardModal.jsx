@@ -641,7 +641,7 @@ export default function UserDashboardModal({
         p_approve: approve,
       });
       if (error) throw error;
-      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
+      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 18 Months!' : '❌ Payment Marked Rejected.');
       // Non-blocking sync of approved/rejected row to Google Sheets Ledger + Email Receipt
       supabase.functions
         .invoke('sheets-sync', {

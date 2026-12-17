@@ -86,7 +86,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
   const load = useCallback(async () => {
     if (demo || !profile) return;
     const { data, error } = await supabase.rpc('get_my_contributor_panel');
-    if (error) setMsg(error.message);
+    if (error) { console.error('Contributor panel load failed:', error); setMsg('Your contributor panel could not be loaded right now. Please try again.'); }
     else setPanel(data);
   }, [demo, profile]);
 
@@ -231,7 +231,7 @@ export function TrustedReviewPanel({ demo = false }) {
   const load = useCallback(async () => {
     if (demo) return;
     const { data, error } = await supabase.rpc('trusted_list_shift_questions', { p_limit: 50 });
-    if (error) setMsg(error.message);
+    if (error) { console.error('Trusted review queue load failed:', error); setMsg('The review queue could not be loaded right now. Please try again.'); }
     else setQueue(Array.isArray(data) ? data : []);
   }, [demo]);
 
@@ -250,7 +250,7 @@ export function TrustedReviewPanel({ demo = false }) {
       p_note: notes[item.id] || '',
     });
     setBusy('');
-    if (error) setMsg(error.message);
+    if (error) { console.error('Trusted pre-review failed:', error); setMsg('Your pre-review could not be sent right now. Please try again.'); }
     else {
       setMsg(data?.message || 'Pre-review sent to admin.');
       load();

@@ -917,7 +917,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 3,680+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 3,680+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway',
     changefreq: 'daily',
@@ -927,9 +927,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Mock Tests (3,680+ — Shift 1 Free): NTPC, ALP & Group D',
+    title: 'Railway & SSC CBT Mock Tests (3,680+ — Shift 1 Free): NTPC, ALP, Group D & SSC GD',
     description:
-      'Attempt 3,680+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D & Technician — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
+      'Attempt 3,680+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -1150,12 +1150,13 @@ export const SEO_ROUTES = [
     routeKey: 'pass-pro',
     path: '/pass-pro',
     title: 'Pass Pro Checkout | RailwayPrep PRO',
-    description: 'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied.',
+    description: 'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied.',
     keywords: 'RailwayPrep Pass Pro checkout',
     changefreq: 'monthly',
-    priority: '0.1',
+    priority: '0.8',
     ogType: 'website',
     noindex: true,
+    excludeFromSitemap: true,
   },
   {
     routeKey: 'signup',
@@ -1404,7 +1405,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro for 18 months: base ₹99, pay just ₹49 with ₹40 wallet + ₹10 gift applied. Unlock 3,680+ CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 3,680+ RRB + SSC GD CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1640,9 +1641,9 @@ export const SEO_ROUTES = [
   {
     // Help & Support hub: generated as a static app shell (like leaderboard)
     // so Cloudflare serves /support directly instead of clean-URL
-    // redirecting a _redirects rewrite to the home page. Kept out of the
-    // sitemap and marked noindex — support is an app screen, not search
-    // content.
+    // redirecting a _redirects rewrite to the home page. Included in the
+    // sitemap (deep-audit 2026-12-17) so students searching for help,
+    // payment or Pass Pro support can find it.
     routeKey: 'support',
     path: '/support',
     title: 'Help & Support | RailwayPrep PRO',
@@ -1650,10 +1651,8 @@ export const SEO_ROUTES = [
       'Get help with payment, Pass Pro, tests, account and notes on RailwayPrep. Raise a support ticket and track its status.',
     keywords: 'RailwayPrep support, help, payment issue, Pass Pro help',
     changefreq: 'monthly',
-    priority: '0.1',
+    priority: '0.6',
     ogType: 'website',
-    noindex: true,
-    excludeFromSitemap: true,
   },
   ...NTPC_POST_SEO_ROUTES,
 ];

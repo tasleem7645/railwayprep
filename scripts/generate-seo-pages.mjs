@@ -659,7 +659,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
-        <p>Pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift on the ₹${meta.passProPrice} base price. Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
+        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -1065,7 +1065,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD Tests)</h2>
           ${renderHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
@@ -1147,7 +1147,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:22px;">
           <h2 style="color:#102A43;">अभ्यास शुरू करें और सरकारी भर्ती विवरण देखें</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी रेलवे मॉक टेस्ट</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी RRB + SSC GD मॉक टेस्ट</a></li>
             <li><a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
             <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
             <li><a href="/hi/tools/free-railway-tools" style="color:#1D6FB8;">मुफ़्त सैलरी, पात्रता, टाइपिंग व नॉर्मलाइज़ेशन टूल्स</a></li>
@@ -1196,7 +1196,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               .map((item) => `<li><strong>${escapeHtml(item.topic)}:</strong> ${escapeHtml(item.examTip)}</li>`)
               .join('\n')}
           </ul>
-          <p><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नॉर्मलाइज़ेशन कैलकुलेटर</a> · <a href="/hi/rrb" style="color:#1D6FB8;">सभी 21 RRB ज़ोन पोर्टल</a> · <a href="/notes" style="color:#1D6FB8;">NCERT विज्ञान नोट्स</a></p>
+          <p><a href="/hi/tools/railway-marks-normalisation-calculator" style="color:#1D6FB8;">नॉर्मलाइज़ेशन कैलकुलेटर</a> · <a href="/hi/tools/rrb-zone-finder" style="color:#1D6FB8;">सभी 21 RRB ज़ोन पोर्टल</a> · <a href="/notes" style="color:#1D6FB8;">NCERT विज्ञान नोट्स</a></p>
         </section>
       </article>`;
   } else if (route.routeKey === 'login' || route.routeKey === 'signup' || route.routeKey === 'pass-pro') {
@@ -1768,7 +1768,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:16px;">
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
           <a href="${hi ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
-          <a href="${hi ? '/hi/rrb' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
+          <a href="${hi ? '/hi/tools/rrb-zone-finder' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
         </p>
       </article>`;
   } else if (route.routeKey === 'books') {
@@ -1799,6 +1799,29 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual CBT Mocks</a>.</p>
         </section>
       </article>`;
+  } else if (route.routeKey === 'support') {
+    mainInner = `
+      <article>
+        <h1>Help &amp; Support — RailwayPrep PRO</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>Support categories</h2>
+          <ul>
+            <li><strong>Payment &amp; Pass</strong> — paid but Pass not active, payment failed, duplicate debit</li>
+            <li><strong>Refund</strong> — refund request or wrong plan purchased</li>
+            <li><strong>Test / Course</strong> — test not opening, wrong answer, result issue</li>
+            <li><strong>Account / Login</strong> — OTP, password, email change, delete account</li>
+            <li><strong>Notes / Content</strong> — notes not loading, chapter missing</li>
+            <li><strong>Other</strong> — anything else</li>
+          </ul>
+        </section>
+        <section style="margin-top:22px;">
+          <h2>Response time &amp; contact</h2>
+          <p>Instant answers are available 24×7 on this page. Our team replies within 24–48 business hours (Mon–Sat, 10 AM–6 PM IST). Payment tickets are checked first.</p>
+          <p>Email: <a href="mailto:support@railwayprep.com" style="color:#1D6FB8;">support@railwayprep.com</a> · Telegram community: <a href="https://t.me/RailwayPrepDiscuss" style="color:#1D6FB8;">t.me/RailwayPrepDiscuss</a> (general doubts only — never share your Payment ID, password or OTP in a public group).</p>
+          <p><a href="/support" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Raise a support ticket</a></p>
+        </section>
+      </article>`;
   } else {
     // Rich Home Page (routeKey === 'home')
     const guides = getAllStudyGuides();
@@ -1808,7 +1831,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using ${TEST_COUNT_LABEL} official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE, RPF &amp; SSC GD using ${TEST_COUNT_LABEL} official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1830,7 +1853,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2>Core Portal Modules</h2>
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
-            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
+            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">All 17 Free Railway Exam Calculators, Normalization &amp; Tools</a></li>

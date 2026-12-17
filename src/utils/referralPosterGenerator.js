@@ -31,7 +31,7 @@ export function buildReferralShareMessage({
 
   if (channel === 'youtube') {
     return [
-      `RRB ALP / NTPC / Group D / JE — 3,680+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
+      `RRB ALP / NTPC / Group D / JE + SSC GD — 3,680+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
       `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — ₹99 only (Regular ₹350)`,
       `₹40 Welcome Bonus on Signup + ₹40 per Refer (up to 5 Friends)`,
       cleanCode ? `Use Invite Code: ${cleanCode} -> ${targetUrl}` : `Join Free -> ${targetUrl}`,
@@ -58,7 +58,7 @@ export function buildReferralShareMessage({
     ``,
     `🎁 *₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)*`,
     `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> ₹99 Only*`,
-    `✅ 3,680+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF) + 21,483+ Solved PYQs + NCERT Notes`,
+    `✅ 3,680+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF, SSC GD) + 21,483+ Solved PYQs + NCERT Notes`,
     ``,
     cleanCode ? `🎟️ *Invite Code:* ${cleanCode}` : '',
     `👉 *Join Free & Claim ₹40 Bonus:* ${targetUrl}`,

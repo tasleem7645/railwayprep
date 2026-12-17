@@ -105,7 +105,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
     setBusy(true); setNote('');
     const { data, error } = await supabase.rpc('redeem_points');
     setBusy(false);
-    if (error) setNote(error.message);
+    if (error) { console.error('Points redemption failed:', error); setNote('Points could not be redeemed right now. Please try again.'); }
     else { setNote('Points redeemed. 7 days of Pass Pro added.'); load(); onRefreshProfile?.(); }
     return data;
   };
@@ -114,7 +114,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
     setBusy(true); setNote('');
     const { data, error } = await supabase.rpc('redeem_coupon', { p_code: coupon.trim() });
     setBusy(false);
-    if (error) setNote(error.message);
+    if (error) { console.error('Coupon redemption failed:', error); setNote('Coupon could not be applied right now. Please check the code and try again.'); }
     else { setNote(data?.message || 'Coupon applied successfully.'); setCoupon(''); load(); onRefreshProfile?.(); }
   };
   return (

@@ -1,5 +1,5 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 3,068-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 3,684-test catalog (3,117 RRB + 567 SSC GD) loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
   total: 3684,
@@ -26,15 +26,17 @@ export const HOME_CATALOG_COUNTS = {
   'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (3,068 tests, verified 2026-12-14):
-// NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27); ALP 459; Group D 775
-// (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129); RPF 366 (SI 113 + Constable 253).
+// Real per-exam counts from the full catalog (3,684 tests = 3,117 RRB + 567 SSC GD, verified 2026-12-17):
+// NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27;
+// so NTPC Grad 459, NTPC UG 620); ALP 459; Group D 775 (2025 52 + 2024 723);
+// Technician 164 (Grade III 115 + Grade I 49); JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129);
+// RPF 366 (SI 113 + Constable 253); SSC GD 567.
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
   alp: 459,
   groupd: 775,
-  technician: 115,
+  technician: 164,
   je: 274,
   rpf: 366,
   'ssc-gd': 567,

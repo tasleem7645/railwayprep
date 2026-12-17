@@ -34,6 +34,14 @@ import {
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
+import { MONETIZATION_CONFIG, resolvePassProCoupon } from '../config/monetizationConfig';
+
+// Maha Pack offer price from the single pricing config (base price minus the
+// MAHA20 coupon), so this label can never drift from the configured price.
+const MAHA_OFFER_PRICE = resolvePassProCoupon(
+  'MAHA20',
+  MONETIZATION_CONFIG.payments.plans.maha_pack_vip.price,
+).finalPrice;
 
 export default function PhotoDoubtSolverPanel({
   user = null,
@@ -517,7 +525,7 @@ export default function PhotoDoubtSolverPanel({
                   className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Crown className="w-3.5 h-3.5" />
-                  <span>Unlock Maha Pack VIP ₹129 (MAHA20)</span>
+                  <span>Unlock Maha Pack VIP ₹{MAHA_OFFER_PRICE} (MAHA20)</span>
                 </button>
               )}
             </div>
