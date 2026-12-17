@@ -391,6 +391,29 @@ export default function HomeExactA({
     },
   ];
 
+  // SSC stays a separate labeled section below the Railway exams; these
+  // cards open the SSC landing pages and never change the saved Railway goal.
+  const sscExamCards = [
+    {
+      id: 'ssc-gd',
+      title: 'SSC GD Constable',
+      sub: 'GD Constable · 2026 Shifts',
+      pill: 'SSC CBT',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '567 Tests  •  60 Shifts  •  67 Free',
+      action: () => openAction('ssc-gd'),
+    },
+    {
+      id: 'ssc-mts',
+      title: 'SSC MTS & Havaldar',
+      sub: 'MTS & Havaldar · 2025 Shifts',
+      pill: 'Session I & II',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '409 Tests  •  36 Shifts  •  72 Free',
+      action: () => openAction('ssc-mts'),
+    },
+  ];
+
   const trendingItems = [
     {
       tag: '🔥 HOT',
@@ -902,7 +925,7 @@ export default function HomeExactA({
             onClick={() => openAction('mock-tests')}
             className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
           >
-            View All Exams →
+            View All Railway Exams →
           </button>
         </div>
 
@@ -1006,6 +1029,51 @@ export default function HomeExactA({
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* 5a. SSC Exams — separate labeled section, same card design */}
+      <section aria-label="SSC Exams" className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Target className="w-4 h-4 text-[#7C3AED]" aria-hidden="true" />
+          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+            SSC Exams
+          </h2>
+          <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50">
+            Separate Section
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {sscExamCards.map((card) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={card.action}
+              className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                    {card.title}
+                  </div>
+                  <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                    {card.sub}
+                  </div>
+                </div>
+                <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                  {card.pill}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
+                <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
+                  {card.meta}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 

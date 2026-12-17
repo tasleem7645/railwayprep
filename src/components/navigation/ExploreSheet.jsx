@@ -1,23 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Search, ChevronRight, Compass, Crown, LogIn } from 'lucide-react';
-import { NAV_EXAMS, buildNavMenus, examFromGoal, examSubSections } from './navData';
+import { NAV_EXAMS, NAV_SSC_EXAMS, buildNavMenus, examFromGoal, examSubSections } from './navData';
 import { StepOptions, StepPathBar } from './CascadeSelector';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
 // Full-screen Explore selector — the single mobile discovery surface
 // (no duplicate hamburger). Search first, then a step-by-step flow with
 // only one step visible at a time:
-//   Step 1: Select Exam (incl. All Exams, tick on the current exam)
+//   Step 1: Select Exam — 'Railway Exams' group (incl. All Railway Exams,
+//   tick on the current exam) and a separate labeled 'SSC Exams' group
 //   Step 2: only that exam's sections / categories (exam list hidden)
 //   Step 3: only the chosen category's sub-items
 // A path bar (Back / Change, tappable path items) sits on top of Steps 2
 // and 3. Pass Pro / Login stay in a footer that is always accessible.
 //
-// 'All Exams' is a local browsing choice in this sheet only: Step 2 then
-// offers each exam's material as its own category plus every section,
-// without overwriting the saved selected exam (site scoping always needs
-// one specific exam). Choosing a specific exam, or following a link for
-// another exam, updates the saved exam.
+// 'All Railway Exams' is a local browsing choice in this sheet only:
+// Step 2 then offers each Railway exam's material as its own category
+// plus every section, without overwriting the saved selected exam (site
+// scoping always needs one specific exam). Choosing a specific Railway
+// exam, or following a link for another exam, updates the saved exam.
+// SSC exams are a separate labeled group and open their own landing page
+// directly — they never overwrite the saved Railway exam.
 export default function ExploreSheet({
   open,
   onClose,
@@ -30,7 +33,7 @@ export default function ExploreSheet({
   onOpenDashboard = null,
 }) {
   const [step, setStep] = useState(1);
-  // 'all' for All Exams, an exam id for a specific exam, null before the
+  // 'all' for All Railway Exams, an exam id for a specific exam, null before the
   // student has chosen in this opening of the sheet.
   const [chosenExamId, setChosenExamId] = useState(null);
   const [category, setCategory] = useState(null);
@@ -46,7 +49,7 @@ export default function ExploreSheet({
   const chosenExam = browseAllExams
     ? null
     : NAV_EXAMS.find((e) => e.id === chosenExamId) || null;
-  const chosenLabel = browseAllExams ? 'All Exams' : chosenExam?.label;
+  const chosenLabel = browseAllExams ? 'All Railway Exams' : chosenExam?.label;
 
   useEffect(() => {
     // Reset to Step 1 only when the sheet actually opens. The parent
@@ -95,6 +98,11 @@ export default function ExploreSheet({
     showStep(2);
   };
 
+  const chooseSscExam = (e) => {
+    // SSC stays separate: open its landing page, keep the saved Railway exam.
+    go({ tab: e.landing });
+  };
+
   const chooseAllExams = () => {
     setChosenExamId('all');
     setCategory(null);
@@ -119,6 +127,7 @@ export default function ExploreSheet({
     NAV_EXAMS.forEach((e) => {
       categories.push({
         key: `material-${e.id}`,
+        group: 'Railway Exams',
         label: `${e.label} Material`,
         sub: e.sub,
         items: materialItems(e),
@@ -128,6 +137,7 @@ export default function ExploreSheet({
   } else if (chosenExam) {
     categories.push({
       key: `material-${chosenExam.id}`,
+      group: 'Your Railway Exam',
       label: `All Material for ${chosenExam.label}`,
       sub: 'Mock tests, PYQ practice, notes, syllabus and more',
       items: materialItems(chosenExam),
@@ -140,6 +150,7 @@ export default function ExploreSheet({
       menu.rail.forEach((r) => {
         categories.push({
           key: `${menu.id}:${r.id}`,
+          group: r.group || menu.label,
           label: r.label,
           sub: `${menu.label} · ${r.sub}${r.badge ? ` · ${r.badge}` : ''}`,
           items: r.items,
@@ -150,6 +161,17 @@ export default function ExploreSheet({
       });
     });
 
+  // Labeled groups in menu order (Railway Test Series / SSC Test Series /
+  // SSC Tools / ...); consecutive categories with the same group share one
+  // heading so Railway and SSC entries never mix in an unlabeled list.
+  const categoryGroups = [];
+  categories.forEach((cat) => {
+    const label = cat.group || 'Sections and Categories';
+    const last = categoryGroups[categoryGroups.length - 1];
+    if (last && last.label === label) last.cats.push(cat);
+    else categoryGroups.push({ label, cats: [cat] });
+  });
+
   const stepHeading =
     step === 1
       ? '1. Select Exam'
@@ -158,10 +180,10 @@ export default function ExploreSheet({
         : `3. ${category?.label || ''}`;
   const stepHelp =
     step === 1
-      ? 'Your selection is saved — tests and links will match your exam. Choose All Exams to browse every exam without changing your saved exam.'
+      ? 'Your Railway selection is saved — tests and links will match your exam. Choose All Railway Exams to browse every Railway exam without changing your saved exam. SSC exams are listed separately below.'
       : step === 2
         ? browseAllExams
-          ? `Showing material for every exam, grouped by exam, plus all sections. Your saved exam stays ${exam.label} until you choose another.`
+          ? `Showing material for every Railway exam, grouped by exam, plus all sections (SSC is in its own labeled groups). Your saved exam stays ${exam.label} until you choose another.`
           : `Showing only ${chosenLabel} sections and categories. Use Back or Change to choose a different exam.`
         : 'Choose an item to open it. Use Back to return to sections and categories.';
 
@@ -233,14 +255,14 @@ export default function ExploreSheet({
                 }]}
               />
               <StepOptions
-                label="Select Exam"
+                label="Railway Exams"
                 stepNumber={1}
                 totalSteps={3}
                 options={[
                   {
                     key: 'all',
-                    label: 'All Exams',
-                    sub: 'Material for every exam, grouped by exam',
+                    label: 'All Railway Exams',
+                    sub: 'Material for every Railway exam, grouped by exam',
                     selected: browseAllExams,
                     onSelect: chooseAllExams,
                   },
@@ -253,6 +275,16 @@ export default function ExploreSheet({
                   })),
                 ]}
               />
+              <StepOptions
+                label="SSC Exams"
+                options={NAV_SSC_EXAMS.map((e) => ({
+                  key: e.id,
+                  label: e.label,
+                  sub: e.sub,
+                  selected: false,
+                  onSelect: () => chooseSscExam(e),
+                }))}
+              />
             </>
           )}
 
@@ -263,19 +295,22 @@ export default function ExploreSheet({
                 onBack={() => showStep(1)}
                 onChange={() => showStep(1)}
               />
-              <StepOptions
-                label="Sections and Categories"
-                stepNumber={2}
-                totalSteps={3}
-                options={categories.map((cat) => ({
-                  key: cat.key,
-                  label: cat.label,
-                  sub: cat.sub,
-                  count: `${cat.items.length} links`,
-                  selected: category?.key === cat.key,
-                  onSelect: () => chooseCategory(cat),
-                }))}
-              />
+              {categoryGroups.map((grp, gi) => (
+                <StepOptions
+                  key={`${grp.label}-${gi}`}
+                  label={grp.label}
+                  stepNumber={gi === 0 ? 2 : null}
+                  totalSteps={gi === 0 ? 3 : null}
+                  options={grp.cats.map((cat) => ({
+                    key: cat.key,
+                    label: cat.label,
+                    sub: cat.sub,
+                    count: `${cat.items.length} links`,
+                    selected: category?.key === cat.key,
+                    onSelect: () => chooseCategory(cat),
+                  }))}
+                />
+              ))}
             </>
           )}
 

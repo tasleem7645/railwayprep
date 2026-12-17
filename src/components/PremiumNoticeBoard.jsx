@@ -102,12 +102,14 @@ export default function PremiumNoticeBoard({
       const isWeekend = dow === 0 || dow === 6;
       list.push({
         id: 'live-contest',
+        // The live contest is a Railway contest — label it clearly so it
+        // is never mistaken for an SSC contest on SSC pages.
         category:
           state === 'live'
-            ? 'Live Contest'
+            ? 'Railway Live Contest'
             : state === 'closed'
-              ? 'Result Out'
-              : 'Contest Today',
+              ? 'Railway Live Result'
+              : 'Railway Contest Today',
         live: state === 'live',
         timeLabel:
           countdownMs > 0
@@ -115,15 +117,15 @@ export default function PremiumNoticeBoard({
             : '9 PM Reveal Out',
         headline: isHindi
           ? state === 'live'
-            ? `${exam.label} मिक्स्ड ऑल-इंडिया लाइव कॉन्टेस्ट — ₹100 वॉलेट जीतो`
+            ? `रेलवे लाइव कॉन्टेस्ट: ${exam.label} मिक्स्ड ऑल-इंडिया — ₹100 वॉलेट जीतो`
             : state === 'closed'
-              ? 'लाइव टेस्ट रिजल्ट, AIR रैंक व विनर सर्टिफिकेट अनलॉक'
-              : `${exam.label} मिक्स्ड ऑल-इंडिया कॉन्टेस्ट सुबह 9 बजे से`
+              ? 'रेलवे लाइव टेस्ट रिजल्ट, AIR रैंक व विनर सर्टिफिकेट अनलॉक'
+              : `रेलवे लाइव कॉन्टेस्ट: ${exam.label} मिक्स्ड ऑल-इंडिया सुबह 9 बजे से`
           : state === 'live'
-            ? `${exam.label} Mixed All-India Live Contest — Win ₹100 Wallet`
+            ? `Railway Live Contest: ${exam.label} Mixed All-India — Win ₹100 Wallet`
             : state === 'closed'
-              ? 'Live Scorecard, AIR Rank & Winner Certificates Unlocked'
-              : `${exam.label} Mixed All-India Contest Opens 9 AM IST`,
+              ? 'Railway Live Scorecard, AIR Rank & Winner Certificates Unlocked'
+              : `Railway Live Contest: ${exam.label} Mixed All-India Opens 9 AM IST`,
         subline: isHindi
           ? `9 PM मिस्ट्री गिफ्ट व ऑफिशियल सर्टिफिकेट${isWeekend ? ' · Weekend Mega Live' : ''}`
           : `9 PM Mystery Gift & Official Winner Certificate${isWeekend ? ' · Weekend Mega Live' : ''}`,

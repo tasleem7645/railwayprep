@@ -25,7 +25,6 @@ import {
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
   routeKeyToLegalTab,
-  TOOL_SUBROUTES,
   buildBreadcrumbListSchema,
   buildFaqPageSchema,
   LIVE_TEST_FAQS,
@@ -94,7 +93,7 @@ import {
 } from '../src/utils/cutoffCalculator.js';
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
-import { cleanReadableText, escapeHtml, checkerBoardOf, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
+import { cleanReadableText, escapeHtml, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
 import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -116,6 +115,18 @@ function renderHtmlTable(headers = [], rows = []) {
     .join('')}</tbody></table></div>`;
 }
 
+// Table with full-width group header rows (e.g. Railway (RRB) / SSC Exams
+// groups in the mock-tests table) so boards are never one mixed list.
+function renderGroupedHtmlTable(headers = [], groups = []) {
+  const body = groups
+    .map((g) => `<tr style="background:#1e293b;color:#5eead4;"><th colspan="${headers.length}" style="padding:8px 10px;border:1px solid #1e293b;text-align:left;">${escapeHtml(g.label)}</th></tr>`
+      + g.rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px 10px;border:1px solid #1e293b;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`).join('')}</tr>`).join(''))
+    .join('');
+  return `<div style="overflow-x:auto;margin:14px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #1e293b;font-size:13px;"><thead><tr style="background:#0f172a;color:#5eead4;">${headers
+    .map((h) => `<th style="padding:8px 10px;border:1px solid #1e293b;text-align:left;">${escapeHtml(h)}</th>`)
+    .join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 function renderGuideSectionsHtml(sections = []) {
   return sections
     .map(
@@ -134,21 +145,40 @@ function buildStaticNavAndFooterHtml(meta) {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/mock-tests', label: 'Test Series' },
-    { href: '/pyq-explorer', label: 'PYQ Bank' },
+    { href: '/pyq-explorer', label: 'Railway PYQ Bank' },
     { href: '/notes', label: 'NCERT Science Notes' },
     { href: '/guides', label: 'Study Guides' },
-    { href: '/rrb', label: '21 RRB Zones' },
-    { href: '/rrb-ntpc', label: 'RRB NTPC' },
-    { href: '/rrb-alp', label: 'RRB ALP' },
-    { href: '/rrb-group-d', label: 'RRB Group D' },
-    { href: '/rrb-technician', label: 'RRB Technician' },
-    { href: '/rrb-je', label: 'RRB JE' },
-    { href: '/rrb-rpf', label: 'RPF SI & Constable' },
-    { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
     { href: '/pricing', label: 'Pricing (Pay ₹49)' },
     { href: '/tools', label: 'Tools' },
     { href: '/books', label: 'Books' },
+  ];
+  // Railway and SSC are separate boards: separate labelled nav groups,
+  // never one mixed exam list.
+  const navGroups = [
+    {
+      label: 'Railway Exams',
+      links: [
+        { href: '/rrb', label: '21 RRB Zones' },
+        { href: '/rrb-ntpc', label: 'RRB NTPC' },
+        { href: '/rrb-alp', label: 'RRB ALP' },
+        { href: '/rrb-group-d', label: 'RRB Group D' },
+        { href: '/rrb-technician', label: 'RRB Technician' },
+        { href: '/rrb-je', label: 'RRB JE' },
+        { href: '/rrb-rpf', label: 'RPF SI & Constable' },
+        { href: '/syllabus', label: 'Railway Syllabus' },
+        { href: '/tools/rrb-answer-key-calculator', label: 'RRB Answer Key Checker' },
+      ],
+    },
+    {
+      label: 'SSC Exams',
+      links: [
+        { href: '/ssc-gd', label: 'SSC GD Constable' },
+        { href: '/ssc-mts', label: 'SSC MTS & Havaldar' },
+        { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD Answer Key Checker' },
+        { href: '/tools/ssc-mts-answer-key-calculator', label: 'SSC MTS Answer Key Checker' },
+      ],
+    },
   ];
 
   const footerLinks = [
@@ -168,9 +198,13 @@ function buildStaticNavAndFooterHtml(meta) {
       <nav aria-label="Main navigation" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;">
         ${navLinks.map((l) => `<a href="${l.href}" style="color:#5eead4;font-size:13px;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}
       </nav>
+      ${navGroups.map((g) => `<nav aria-label="${escapeHtml(g.label)}" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <span style="color:#94a3b8;font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(g.label)}</span>
+        ${g.links.map((l) => `<a href="${l.href}" style="color:#5eead4;font-size:13px;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}
+      </nav>`).join('')}
     </header>`,
     footer: `<footer style="padding:24px 20px;border-top:1px solid #1e293b;background:#102A43;color:#C3CCD4;font-size:12px;">
-      <p>${escapeHtml(meta.brandName)} is an independent educational portal not affiliated with Ministry of Railways, RRBs, RDSO, or TCS iON.</p>
+      <p>${escapeHtml(meta.brandName)} is an independent educational portal not affiliated with the Ministry of Railways, the Railway Recruitment Boards (RRBs), the Staff Selection Commission (SSC), RDSO, or TCS iON. Always verify notifications, dates and eligibility on the official RRB zone websites (Railway exams) or ssc.gov.in (SSC exams).</p>
       <p>Support: <a href="mailto:${escapeHtml(meta.supportEmail)}" style="color:#5eead4;">${escapeHtml(meta.supportEmail)}</a></p>
       <nav aria-label="Legal &amp; Support Links" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;">
         ${footerLinks.map((l) => `<a href="${l.href}" style="color:#cbd5e1;">${escapeHtml(l.label)}</a>`).join('')}
@@ -280,6 +314,12 @@ function buildFreePageDetailsHtml(baseKey, hi) {
           <li><a href="/hi/tools/railway-typing-test" style="color:#1D6FB8;">60 सेकंड व 10 मिनट रेलवे टाइपिंग स्पीड टेस्ट</a> — NTPC स्किल टेस्ट के लिए WPM व सटीकता जाँचें</li>
           <li><a href="/tools/rrb-answer-key-calculator" style="color:#1D6FB8;">Digialm आधिकारिक आंसर की URL स्कोर व रैंक चेकर</a> — अपनी आधिकारिक रिस्पॉन्स शीट का विश्लेषण करें</li>
         </ul>
+        <h3>${hi ? 'SSC टूल (अलग बोर्ड)' : 'SSC Tools (Separate Board)'}</h3>
+        <ul>
+          <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC GD आंसर की स्कोर चेकर (+2 / -0.25)' : 'SSC GD Answer Key Checker (+2 / -0.25)'}</a></li>
+          <li><a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC MTS आंसर की स्कोर चेकर (Session-II +3 / -1)' : 'SSC MTS Answer Key Checker (Session-II +3 / -1)'}</a></li>
+          <li><a href="/ssc-gd" style="color:#1D6FB8;">${hi ? 'SSC GD कांस्टेबल मॉक टेस्ट' : 'SSC GD Constable Mock Tests'}</a> · <a href="/ssc-mts" style="color:#1D6FB8;">${hi ? 'SSC MTS मॉक टेस्ट' : 'SSC MTS Mock Tests'}</a></li>
+        </ul>
       </section>`;
   }
 
@@ -287,7 +327,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
     return `
       <section style="margin-top:20px;">
         <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
-        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} CBT mock tests and 21,483+ PYQs error-free.`}</p>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD & MTS CBT mock tests and 21,483+ PYQs error-free.`}</p>
         <ul>
           <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
           <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
@@ -466,6 +506,10 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   } else if (isExamLandingRoute(route.routeKey)) {
     const landing = EXAM_LANDING_STATIC[route.routeKey];
     const L = landing.lang === 'hi' ? HI_LABELS : EN_LABELS;
+    const isSscLanding = landing.board === 'ssc';
+    const crumbParent = isSscLanding
+      ? { href: '/mock-tests', label: L.sscExams }
+      : { href: '/syllabus', label: L.exams };
     const trSub = (name) => (landing.lang === 'hi' ? SUBJECT_HI_STATIC[name] || name : name);
     const counterpartHtml = landing.lang === 'hi'
       ? `<p><strong>हिंदी</strong> | <a href="/${route.routeKey.slice(3)}" style="color:#1D6FB8;">English</a></p>`
@@ -488,7 +532,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         .join('')}</tbody></table></div>`;
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="${landing.lang === 'hi' ? '/hi' : '/'}" style="color:#1D6FB8;">${L.home}</a> › <a href="/syllabus" style="color:#1D6FB8;">${L.exams}</a> › ${escapeHtml(landing.crumb)}</p>
+        <p style="margin-top:0;"><a href="${landing.lang === 'hi' ? '/hi' : '/'}" style="color:#1D6FB8;">${L.home}</a> › <a href="${crumbParent.href}" style="color:#1D6FB8;">${crumbParent.label}</a> › ${escapeHtml(landing.crumb)}</p>
         ${counterpartHtml}
         <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
         <p>${escapeHtml(route.description)}</p>
@@ -499,7 +543,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
                 `<a href="${escapeHtml(l.href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;${i === 0 ? 'background:#C24E0A;color:#ffffff;' : 'background:#ffffff;color:#102A43;border:1px solid #C3CCD4;'}">${escapeHtml(l.label)}</a>`
             )
             .join('')}
-          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${isSscLanding ? L.railwayPyq : L.pyq}</a>
         </p>
         ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
           <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 17 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)'}</h2>
@@ -581,8 +625,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2 style="color:#102A43;">${L.start}</h2>
           <ul>
             ${landing.mockLinks.map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}
-            <li><a href="/pyq-explorer" style="color:#1D6FB8;">${L.pyqTopic}</a></li>
-            <li><a href="/syllabus" style="color:#1D6FB8;">${L.fullSyllabus}</a></li>
+            ${isSscLanding ? '' : `<li><a href="/pyq-explorer" style="color:#1D6FB8;">${L.pyqTopic}</a></li>
+            <li><a href="/syllabus" style="color:#1D6FB8;">${L.fullSyllabus}</a></li>`}
             <li><a href="${escapeHtml(landing.guide.href)}" style="color:#1D6FB8;">${escapeHtml(landing.guide.label)}</a></li>
             <li><a href="${escapeHtml(landing.answerKey.href)}" style="color:#1D6FB8;">${escapeHtml(landing.answerKey.label)}</a></li>
             ${landing.cutoff ? `<li><a href="${escapeHtml(landing.cutoff.href)}" style="color:#1D6FB8;">${escapeHtml(landing.cutoff.label)}</a></li>` : ''}
@@ -591,6 +635,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/notes/maths" style="color:#1D6FB8;">Maths notes</a> · <a href="/notes/science" style="color:#1D6FB8;">Science notes</a> · <a href="/notes/reasoning" style="color:#1D6FB8;">Reasoning notes</a> · <a href="/notes/general-awareness" style="color:#1D6FB8;">General Awareness notes</a></li>
             <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">${escapeHtml(landing.otherExam.label)}</a></li>
           </ul>
+          ${isSscLanding ? `<h3 style="color:#102A43;">${L.otherBoardResources}</h3>
+          <ul>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">${L.railwayPyqTopic}</a></li>
+            <li><a href="/syllabus" style="color:#1D6FB8;">${L.railwayFullSyllabus}</a></li>
+          </ul>` : ''}
         </section>
         <section style="margin-top:26px;">
           <h2 style="color:#102A43;">${L.faq}</h2>
@@ -602,7 +651,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </details>`
             )
             .join('\n')}
-          <p style="color:#68707A;font-size:13px;">${L.disclaimer}</p>
+          <p style="color:#68707A;font-size:13px;">${isSscLanding ? L.sscDisclaimer : L.disclaimer}</p>
         </section>
       </article>`;
   } else if (isCutoffRoute(route.routeKey)) {
@@ -659,7 +708,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
-        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
+        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD &amp; MTS CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -668,7 +717,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
+            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD &amp; MTS mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
@@ -1065,24 +1114,36 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD Tests)</h2>
-          ${renderHtmlTable(
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD &amp; MTS Tests)</h2>
+          ${renderGroupedHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
-              ['RRB ALP 2026 CBT-1 (CEN 01/2026)', '9 Full Shifts (75 Qs / 60 Mins) + Subject Sectionals', 'Shift 1 Free (No Login) • Shifts 2–3 Free Login', '+1 Correct, -0.33 Negative'],
-              ['RRB ALP 2025 CBT-1 Solved Papers', '10 Official Shift Papers + Topic Sectionals', 'Shift 1 Free • Full Series via Pass Pro / Referral', '+1 Correct, -0.33 Negative'],
-              ['RRB ALP CBT-2 Part A & 15 ITI Trades', '2 Part-A Shifts (100 Qs) + 30 Technical Trade Tests', 'Part-A & Trade Shift 1 Free • 35% Trade Gauge', '+1 Correct, -0.33 Negative'],
-              ['RRB NTPC Graduate CBT-1 (CEN 06/2025 & CEN 05/2024)', '71 Official Shifts (24 Mar 2026 + 47 Jun 2025 • 355 Sectionals)', 'Shift 1 + 5 Sectionals Free per Cycle', '+1 Correct, -0.33 Negative'],
-              ['RRB NTPC UG CBT-1 (CEN 06/2024)', '57 Official Shifts (GA 40, Maths 30, Reasoning 30)', 'Shift 1 + 3 Sectionals Free', '+1 Correct, -0.33 Negative'],
-              ['RRB Group D Level-1 (CEN 09/2025)', '48 Official 100-Q Bilingual Shifts + Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
-              ['RRB Technician Grade III (CEN 02/2024)', '23 Full 100-Q Shifts + 92 Subject Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
-              ['SSC GD Constable 2026', '60 Shifts (80 Qs / 60 Mins) + 240 Sectionals + 267 Chapter-wise', '3 Shifts + Chapter Part 1 Free', '+2 Correct, -0.25 Negative'],
-              ['SSC MTS 2025 (Held Feb 2026)', '36 Shifts (90 Qs / 90 Mins) + 72 Session + 144 Sectionals + 157 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
+              {
+                label: 'Railway Exams (RRB)',
+                rows: [
+                  ['RRB ALP 2026 CBT-1 (CEN 01/2026)', '9 Full Shifts (75 Qs / 60 Mins) + Subject Sectionals', 'Shift 1 Free (No Login) • Shifts 2–3 Free Login', '+1 Correct, -0.33 Negative'],
+                  ['RRB ALP 2025 CBT-1 Solved Papers', '10 Official Shift Papers + Topic Sectionals', 'Shift 1 Free • Full Series via Pass Pro / Referral', '+1 Correct, -0.33 Negative'],
+                  ['RRB ALP CBT-2 Part A & 15 ITI Trades', '2 Part-A Shifts (100 Qs) + 30 Technical Trade Tests', 'Part-A & Trade Shift 1 Free • 35% Trade Gauge', '+1 Correct, -0.33 Negative'],
+                  ['RRB NTPC Graduate CBT-1 (CEN 06/2025 & CEN 05/2024)', '71 Official Shifts (24 Mar 2026 + 47 Jun 2025 • 355 Sectionals)', 'Shift 1 + 5 Sectionals Free per Cycle', '+1 Correct, -0.33 Negative'],
+                  ['RRB NTPC UG CBT-1 (CEN 06/2024)', '57 Official Shifts (GA 40, Maths 30, Reasoning 30)', 'Shift 1 + 3 Sectionals Free', '+1 Correct, -0.33 Negative'],
+                  ['RRB Group D Level-1 (CEN 09/2025)', '48 Official 100-Q Bilingual Shifts + Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
+                  ['RRB Technician Grade III (CEN 02/2024)', '23 Full 100-Q Shifts + 92 Subject Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
+                ],
+              },
+              {
+                label: 'SSC Exams',
+                rows: [
+                  ['SSC GD Constable 2026', '60 Shifts (80 Qs / 60 Mins) + 240 Sectionals + 267 Chapter-wise', '3 Shifts + Chapter Part 1 Free', '+2 Correct, -0.25 Negative'],
+                  ['SSC MTS 2025 (Held Feb 2026)', '36 Shifts (90 Qs / 90 Mins) + 72 Session + 144 Sectionals + 157 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
+                ],
+              },
             ]
           )}
+          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1.</p>
         </section>
         <section style="margin-top:20px;">
           <h2>Official Railway Recruitment Exam Stages &amp; Passing Rules</h2>
+          <p>SSC exams follow their own stages, separately from Railway: SSC GD Constable — CBT (80 questions, 160 marks), then PET/PST, medical examination and document verification. SSC MTS &amp; Havaldar — two-session CBT (Session-I qualifying, Session-II merit out of 150), then document verification; Havaldar posts also have a Physical Efficiency Test.</p>
           ${renderHtmlTable(
             ['Exam Track', 'Official Notification', 'Total Vacancies', 'Selection Stages'],
             RAILWAY_SYLLABUS.slice(0, 6).map((ex) => [
@@ -1096,7 +1157,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:18px;">
           <h2>Post-Test Analytics, Mistake Notebook &amp; Offline PDFs</h2>
           <ul>
-            <li>Instant raw score, +1 / -0.33 negative marking deduction analysis, accuracy percentage, and per-question speed radar.</li>
+            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1), accuracy percentage, and per-question speed radar.</li>
             <li>Mistake Notebook automatic capture with SM-2 Spaced Repetition (Day 1 → Day 3 → Day 7 → Day 21) CBT re-tests.</li>
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
@@ -1145,11 +1206,17 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/hi/rrb-je" style="color:#1D6FB8;">RRB JE (Junior Engineer) — CBT-1 और CBT-2 पैटर्न, सिलेबस और प्रैक्टिस सेट</a></li>
             <li><a href="/hi/daily-quiz" style="color:#1D6FB8;">रोज़ का डेली क्विज़ (10 प्रश्न)</a></li>
           </ul>
+          <h3 style="color:#102A43;">SSC परीक्षाएँ (अलग बोर्ड)</h3>
+          <ul>
+            <li><a href="/hi/ssc-gd" style="color:#1D6FB8;">SSC GD कांस्टेबल — पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट</a></li>
+            <li><a href="/hi/ssc-mts" style="color:#1D6FB8;">SSC MTS — पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट</a></li>
+            <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">SSC GD आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">SSC MTS आंसर की स्कोर चेकर</a></li>
+          </ul>
         </section>
         <section style="margin-top:22px;">
           <h2 style="color:#102A43;">अभ्यास शुरू करें और सरकारी भर्ती विवरण देखें</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी RRB + SSC GD मॉक टेस्ट</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी RRB + SSC GD व MTS मॉक टेस्ट</a></li>
             <li><a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
             <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
             <li><a href="/hi/tools/free-railway-tools" style="color:#1D6FB8;">मुफ़्त सैलरी, पात्रता, टाइपिंग व नॉर्मलाइज़ेशन टूल्स</a></li>
@@ -1162,7 +1229,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               (ex.stages || []).map((s) => s.stageName).join(' → '),
             ])
           )}
-          <p style="color:#68707A;font-size:13px;">RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।</p>
+          <p style="color:#68707A;font-size:13px;">RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल, रेलवे भर्ती बोर्डों या कर्मचारी चयन आयोग (SSC) से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता रेलवे परीक्षाओं के लिए अपने ज़ोन की आधिकारिक RRB वेबसाइट पर और SSC परीक्षाओं के लिए ssc.gov.in पर ज़रूर जाँचें।</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'hi/daily-quiz') {
@@ -1250,7 +1317,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Balanced 50-Q Mini CBT', 'Mixed difficulty matching official RRB CEN ratios', 'Checking before/after accuracy growth across chapters'],
             ]
           )}
-          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} CBT Mock Tests</a>.</p>`
+          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} RRB + SSC GD &amp; MTS CBT Mock Tests</a>.</p>`
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
@@ -1302,24 +1369,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   } else if (route.routeKey === 'tools' || isToolRoute(route.routeKey)) {
     const subTab = extractToolSubTab(route.routeKey);
     const alpExam = RAILWAY_SYLLABUS.find((e) => e.id === 'rrb-alp');
-    const siblingLinksHtml = subTab === 'answer-key'
-      ? relatedCheckerLinksHtml(route)
-      : `
-      <section style="margin-top:24px;">
-        <h2>All Free Railway Aspirant Tools on RailwayPrep PRO</h2>
-        <ul>
-          ${TOOL_SUBROUTES.map(
-            (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', ''))}</a> — ${escapeHtml(t.description)}</li>`
-          ).join('\n')}
-        </ul>
-      </section>`;
+    const siblingLinksHtml = relatedCheckerLinksHtml(route);
 
     let specificHtml = '';
     const checkerContent = subTab === 'answer-key' ? checkerSeoContent(route) : null;
     if (checkerContent) {
-      const relatedSameBoard = TOOL_SUBROUTES.filter(
-        (t) => t.subTab === 'answer-key' && t.routeKey !== route.routeKey && checkerBoardOf(t.routeKey) === checkerContent.board
-      ).slice(0, 8);
       specificHtml = `
         <section style="margin-top:20px;">
           <h2>How to Check ${escapeHtml(checkerContent.examLabel)} Answer Key Score</h2>
@@ -1338,10 +1392,6 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>${escapeHtml(checkerContent.objection)}</p>
           <h2 style="margin-top:22px;">Frequently Asked Questions</h2>
           ${checkerContent.faqs.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join('\n')}
-          ${relatedSameBoard.length ? `<h2 style="margin-top:22px;">Related ${checkerContent.board === 'ssc' ? 'SSC' : ''} Answer Key Checkers</h2>
-          <ul>
-            ${relatedSameBoard.map((t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a></li>`).join('\n')}
-          </ul>` : ''}
         </section>`;
     } else if (subTab === 'answer-key') {
       const EXAM_FOCUS_COPY = {
@@ -1417,16 +1467,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['RRB Paramedical Categories (CEN 05/2026)', '100 Qs • 90 Mins (Prof Ability 70, GA 10, Math/Reas 10, Sci 10)', '+1 Correct, -1/3 Wrong • 1:1 DV &amp; Medical Shortlist'],
             ]
           )}
-          <h2 style="margin-top:22px;">Related Exam Calculators, Zone Portals &amp; Syllabus Guides</h2>
+          <h2 style="margin-top:22px;">Railway Guides &amp; Zone Portals</h2>
           <ul>
             <li><a href="${escapeHtml(focused.guideHref)}" style="color:#5eead4;">${escapeHtml(focused.guideTitle)}</a></li>
             <li><a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">21 RRB Zones Expected Cutoff &amp; Vacancy Strategy Guide</a></li>
             <li><a href="/rrb" style="color:#5eead4;">Explore All 21 Official RRB Regional Websites &amp; Cutoffs</a></li>
-            <li><a href="/tools/rrb-paramedical-answer-key-calculator" style="color:#5eead4;">RRB Paramedical Categories 2026 Answer Key &amp; Rank Checker</a></li>
-            <li><a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">RRB ALP Answer Key Score &amp; Trade Cutoff Calculator</a></li>
-            <li><a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">RRB NTPC CBT-1 &amp; CBT-2 Answer Key Rank Predictor</a></li>
-            <li><a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">RRB Group D Answer Key Marks &amp; PET Rank Calculator</a></li>
-            <li><a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">RRB Technician Gr I/III &amp; JE Answer Key Calculator</a></li>
           </ul>
         </section>`;
     } else if (subTab === 'cheatsheets') {
@@ -1798,7 +1843,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
             ]
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD &amp; MTS CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'support') {
@@ -1833,7 +1878,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE, RPF &amp; SSC GD using ${TEST_COUNT_LABEL} official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable and SSC MTS &amp; Havaldar, using ${TEST_COUNT_LABEL} official bilingual RRB + SSC GD &amp; MTS mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1855,10 +1900,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2>Core Portal Modules</h2>
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
-            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
+            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD &amp; MTS CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD &amp; MTS free shifts included)</li>
+            <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a></li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
-            <li><a href="/tools" style="color:#5eead4;">All 17 Free Railway Exam Calculators, Normalization &amp; Tools</a></li>
+            <li><a href="/tools" style="color:#5eead4;">Free RRB &amp; SSC Answer Key Checkers, Calculators &amp; Tools (grouped board-wise)</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
             <li><a href="/pass-pro" style="color:#5eead4;">Pass Pro Plan (Pay ₹49 / 18 Months, base ₹${meta.passProPrice})</a> or Free 4-Referral Unlock</li>
           </ul>

@@ -223,19 +223,42 @@ export function checkerSeoContent(route) {
   }
   return null;
 }
+export const CHECKER_BOARD_LABELS = {
+  rrb: 'Railway (RRB) Answer Key Checkers',
+  ssc: 'SSC Answer Key Checkers',
+  'up-police': 'UP Police Answer Key Checkers',
+  ctet: 'CTET Answer Key Checkers',
+  banking: 'Banking Score Estimators',
+  upsc: 'UPSC Answer Key Checkers',
+  state: 'State Exams Answer Key Checkers',
+  other: 'More Answer Key Checkers',
+};
+const CHECKER_BOARD_ORDER = ['rrb', 'ssc', 'up-police', 'ctet', 'banking', 'upsc', 'state', 'other'];
 export function relatedCheckerLinksHtml(route) {
   const board = checkerBoardOf(route.routeKey);
-  const answerKeyTools = TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key' && t.routeKey !== route.routeKey);
-  const sameBoard = answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) === board);
-  const otherBoards = answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) !== board);
-  const otherTools = TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key');
+  const seen = new Set([route.path]);
+  const dedupe = (list) => list.filter((t) => {
+    if (seen.has(t.path)) return false;
+    seen.add(t.path);
+    return true;
+  });
+  const answerKeyTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key'));
+  const otherTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key'));
   const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a> — ${escapeHtml(t.description)}</li>`;
+  // Current board first, then every other board under its own label —
+  // boards are never mixed into one unlabelled list.
+  const orderedBoards = [board, ...CHECKER_BOARD_ORDER.filter((b) => b !== board)];
+  const groups = orderedBoards
+    .map((b) => ({ label: CHECKER_BOARD_LABELS[b] || CHECKER_BOARD_LABELS.other, tools: answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) === b) }))
+    .filter((g) => g.tools.length);
+  if (otherTools.length) groups.push({ label: 'More Free Tools', tools: otherTools });
   return `
       <section style="margin-top:24px;">
-        <h2>${board === 'rrb' ? 'All Free Railway Aspirant Tools on RailwayPrep PRO' : 'Related Answer Key Checkers &amp; Free Tools'}</h2>
+        <h2>Related Answer Key Checkers &amp; Free Tools</h2>
+        ${groups.map((g) => `<h3 style="margin-top:18px;">${escapeHtml(g.label)}</h3>
         <ul>
-          ${[...sameBoard, ...otherBoards, ...otherTools].map(item).join('\n')}
-        </ul>
+          ${g.tools.map(item).join('\n')}
+        </ul>`).join('\n')}
       </section>`;
 }
 
@@ -303,15 +326,15 @@ export function buildStructuredData(route, meta, extra = {}) {
           name: 'Are Shift-1 CBT mock tests and NCERT science notes free on RailwayPrep PRO?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC Grad/UG, Group D, Technician Grade III) and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
+            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC Grad/UG, Group D, Technician Grade III), the free SSC GD and SSC MTS shifts, and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How are Shifts 2 and 3 and all 4,090+ mock tests unlocked?',
+          name: 'How are Shifts 2 and 3 and all 4,090+ RRB + SSC GD & MTS mock tests unlocked?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 4,090+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
+            text: `Signing into a free student account immediately unlocks RRB Shifts 2 and 3. Full access to all 4,090+ RRB + SSC GD & MTS mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
           },
         },
         {
@@ -449,7 +472,9 @@ export function buildStructuredData(route, meta, extra = {}) {
     schemas.push(
       buildBreadcrumbListSchema([
         { name: L.home, path: landing.lang === 'hi' ? '/hi' : '/' },
-        { name: L.exams, path: '/syllabus' },
+        landing.board === 'ssc'
+          ? { name: L.sscExams, path: '/mock-tests' }
+          : { name: L.exams, path: '/syllabus' },
         { name: landing.crumb, path: route.path },
       ])
     );

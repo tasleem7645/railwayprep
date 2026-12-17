@@ -12,7 +12,7 @@ function checkedLabel(ts) {
   } catch { return ''; }
 }
 
-export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll, onRename, busyId = null }) {
+export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll, onRename, busyId = null, boardLabel = '' }) {
   const [query, setQuery] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [draftName, setDraftName] = useState('');
@@ -20,7 +20,7 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return checks;
-    return checks.filter((c) => [c.nickname, c.candidateName, c.examTitle, c.shiftLabel, c.category, zoneName(c.zoneCode)]
+    return checks.filter((c) => [c.nickname, c.candidateName, c.examTitle, c.examLabel, c.shiftLabel, c.category, zoneName(c.zoneCode)]
       .join(' ').toLowerCase().includes(q));
   }, [checks, query]);
 
@@ -30,12 +30,12 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
     <section aria-label="Previous checks" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-black text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1.5">
-          <History className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" /> Previous checks
+          <History className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" /> Previous{boardLabel ? ` ${boardLabel}` : ''} checks
           <span className="text-[11px] font-bold text-[#5B6570] dark:text-slate-400">({checks.length})</span>
         </h3>
         <button type="button" onClick={onClearAll}
           className="text-[11px] font-bold text-[#BE123C] hover:underline cursor-pointer">
-          Clear all
+          Clear all{boardLabel ? ` ${boardLabel}` : ''} checks
         </button>
       </div>
 
@@ -85,7 +85,7 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
                     </div>
                   )}
                   <div className="text-[11px] text-[#5B6570] leading-relaxed">
-                    {c.examTitle}{c.shiftLabel ? ` · ${c.shiftLabel}` : ''}
+                    {c.examLabel || c.examTitle}{c.shiftLabel ? ` · ${c.shiftLabel}` : ''}
                   </div>
                   <div className="text-[11px] text-[#5B6570]">
                     {[c.category, zoneName(c.zoneCode)].filter(Boolean).join(' · ')}

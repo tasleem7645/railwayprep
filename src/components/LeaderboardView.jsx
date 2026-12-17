@@ -46,15 +46,20 @@ function initials(name = '') {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function normalizeRow(r) {
+function normalizeRow(r, board = 'railway') {
   const pct = r.best_score_pct != null ? Number(r.best_score_pct) : null;
-  const zone = zoneLabel(r.rrb_zone);
-  const subParts = [r.target_exam || 'Railway aspirant', zone, r.category || null].filter(Boolean);
+  const zone = board === 'ssc' ? '' : zoneLabel(r.rrb_zone);
+  const target = String(r.target_exam || '');
+  const subParts =
+    board === 'ssc'
+      ? [/ssc/i.test(target) ? target : 'SSC aspirant', r.category || null].filter(Boolean)
+      : [target || 'Railway aspirant', zone, r.category || null].filter(Boolean);
   return {
     rank: Number(r.rank),
     name: r.display_name || 'Student',
     sub: subParts.join(' · '),
-    zone: r.rrb_zone || null,
+    zone: board === 'ssc' ? null : r.rrb_zone || null,
+    targetExam: target || null,
     zoneLabelText: zone || '',
     category: r.category || null,
     score: pct,
@@ -140,19 +145,6 @@ function PodiumCard({ row, first = false, rewardsCfg }) {
           {Number(row.accuracy).toFixed(0)}% acc
         </p>
       )}
-      {certModalOpen && myRow && (
-        <WinnerCertificateModal
-          studentName={profile?.full_name || myRow.name || 'Railway Aspirant'}
-          eventTitle={`RailwayPrep All-India ${periodLabel} Leaderboard (${scopeLabel})`}
-          targetExam={profile?.target_exam || 'Railway CBT'}
-          rrbZone={profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}
-          rank={myRow.rank}
-          totalParticipants={Math.max(rows.length, myRow.rank)}
-          scoreDisplay={myRow.scoreDisplay}
-          accuracy={myRow.accuracy}
-          onClose={() => setCertModalOpen(false)}
-        />
-      )}
     </div>
   );
 }
@@ -223,6 +215,9 @@ export default function LeaderboardView({
   embedded = false,
 }) {
   const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
+  const [board, setBoard] = useState('railway'); // 'railway' | 'ssc'
+  const [sscExam, setSscExam] = useState('all'); // 'all' | 'ssc-gd' | 'ssc-mts'
+  const isSsc = board === 'ssc';
   const [scope, setScope] = useState('all-india'); // 'all-india' | 'zone' | 'category' | 'per-test'
   const [period, setPeriod] = useState('daily');
   const [periodTouched, setPeriodTouched] = useState(false);
@@ -296,22 +291,44 @@ export default function LeaderboardView({
     setRows(null);
     setFailed(false);
     import('../lib/supabaseClient')
-      .then(({ supabase }) =>
-        supabase.rpc('get_leaderboard', {
+      .then(async ({ supabase }) => {
+        const baseArgs = {
           p_period: period,
           p_limit: 50,
-          p_zone: scope === 'zone' && zoneFilter !== 'all' ? zoneFilter : null,
+          p_zone: !isSsc && scope === 'zone' && zoneFilter !== 'all' ? zoneFilter : null,
           p_category: scope === 'category' && categoryFilter !== 'all' ? categoryFilter : null,
           p_gender: null,
-        })
-      )
-      .then(({ data, error }) => {
+        };
+        // Board filter lives in the RPC (test_attempts.test_id prefix:
+        // 'ssc-gd-%' / 'ssc-mts-%' vs everything else = Railway). The RPC
+        // returns no per-test field, so the frontend cannot filter reliably
+        // on its own — see migration 20261217_leaderboard_board_filter.sql.
+        const boardArg = isSsc ? (sscExam === 'all' ? 'ssc' : sscExam) : 'railway';
+        const primary = await supabase.rpc('get_leaderboard', { ...baseArgs, p_board: boardArg });
+        if (!primary.error) return { data: primary.data, boardFiltered: true };
+        // Fallback until that migration is deployed: old signature, then a
+        // best-effort filter on the profile target_exam the RPC does return.
+        const legacy = await supabase.rpc('get_leaderboard', baseArgs);
+        return { data: legacy.data, error: legacy.error, boardFiltered: false };
+      })
+      .then(({ data, error, boardFiltered }) => {
         if (cancelled) return;
         if (error) {
           setFailed(true);
           setRows([]);
         } else {
-          setRows((Array.isArray(data) ? data : []).map(normalizeRow));
+          let list = Array.isArray(data) ? data : [];
+          if (!boardFiltered) {
+            list = list.filter((r) => {
+              const t = String(r.target_exam || '').toLowerCase();
+              if (!isSsc) return !t.includes('ssc');
+              if (sscExam === 'ssc-gd') return t.includes('ssc') && (t.includes('gd') || t.includes('constable'));
+              if (sscExam === 'ssc-mts') return t.includes('ssc') && (t.includes('mts') || t.includes('havaldar'));
+              return t.includes('ssc');
+            });
+            list = list.map((r, i) => ({ ...r, rank: i + 1 }));
+          }
+          setRows(list.map((r) => normalizeRow(r, board)));
         }
       })
       .catch(() => {
@@ -323,7 +340,7 @@ export default function LeaderboardView({
     return () => {
       cancelled = true;
     };
-  }, [period, scope, zoneFilter, categoryFilter]);
+  }, [period, scope, zoneFilter, categoryFilter, board, sscExam, isSsc]);
 
   const loading = rows === null && scope !== 'per-test';
   const allRows = rows || [];
@@ -366,8 +383,15 @@ export default function LeaderboardView({
   }, [attemptSummaries]);
 
   const periodLabel = formatLeaderboardPeriodLabel(period);
-  const scopeLabel =
-    scope === 'zone'
+  const scopeLabel = isSsc
+    ? sscExam === 'ssc-gd'
+      ? 'SSC GD'
+      : sscExam === 'ssc-mts'
+        ? 'SSC MTS'
+        : scope === 'category' && categoryFilter !== 'all'
+          ? `${categoryFilter} Category`
+          : 'All-India SSC'
+    : scope === 'zone'
       ? zoneFilter === 'all'
         ? 'Zone-wise'
         : zoneLabel(zoneFilter) || zoneFilter
@@ -392,6 +416,40 @@ export default function LeaderboardView({
 
   return (
     <div className={embedded ? 'space-y-5' : 'max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5'}>
+      {/* Board separation tabs */}
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Leaderboard board">
+        {[
+          { id: 'railway', label: 'Railway Leaderboard' },
+          { id: 'ssc', label: 'SSC Leaderboard' },
+        ].map((item) => {
+          const active = board === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setBoard(item.id);
+                if (item.id === 'ssc' && scope === 'zone') setScope('all-india');
+              }}
+              className={`min-h-[42px] px-4 py-2 rounded-xl text-[13.5px] font-extrabold border cursor-pointer transition ${
+                active
+                  ? 'bg-[#EA580C] border-[#EA580C] text-white'
+                  : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#EA580C]/60'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+      {embedded && (
+        <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+          {isSsc ? 'All-India SSC Leaderboard' : 'All-India Railway Leaderboard'}
+        </h2>
+      )}
+
       {/* Flagship Charcoal Hero Banner (unless embedded cleanly inside LiveTestsView Hero) */}
       {!embedded && (
         <section className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#242936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm">
@@ -411,12 +469,16 @@ export default function LeaderboardView({
               </div>
 
               <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white">
-                All-India Railway Leaderboard &amp; Topper Rewards
+                {isSsc
+                  ? 'All-India SSC Leaderboard & Topper Rewards'
+                  : 'All-India Railway Leaderboard & Topper Rewards'}
               </h1>
               <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-2xl">
-                {rewardsCfg.active
-                  ? rewardsCfg.headline + ' — ' + rewardsCfg.subheadline
-                  : 'Compare live mock & PYQ scores across every RRB Zone and Category in real time.'}
+                {isSsc
+                  ? 'Compare live SSC GD and SSC MTS mock scores across India in real time.'
+                  : rewardsCfg.active
+                    ? rewardsCfg.headline + ' — ' + rewardsCfg.subheadline
+                    : 'Compare live mock & PYQ scores across every RRB Zone and Category in real time.'}
               </p>
             </div>
 
@@ -549,7 +611,7 @@ export default function LeaderboardView({
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Leaderboard scope">
             {[
               { id: 'all-india', label: 'All India', icon: Trophy },
-              { id: 'zone', label: 'Zone-wise', icon: MapPin },
+              ...(!isSsc ? [{ id: 'zone', label: 'Zone-wise', icon: MapPin }] : []),
               { id: 'category', label: 'Category-wise', icon: Users },
               { id: 'per-test', label: 'Per-Test Ranks', icon: ClipboardList },
             ].map((item) => {
@@ -583,8 +645,8 @@ export default function LeaderboardView({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search name or RRB zone..."
-                  aria-label="Search aspirant or RRB zone"
+                  placeholder={isSsc ? "Search name..." : "Search name or RRB zone..."}
+                  aria-label={isSsc ? "Search SSC aspirant" : "Search aspirant or RRB zone"}
                   className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] text-[12.5px] text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#EA580C]"
                 />
               </div>
@@ -606,8 +668,37 @@ export default function LeaderboardView({
           )}
         </div>
 
+        {/* SSC exam filter (GD / MTS) — no RRB zone filter on the SSC board */}
+        {isSsc && scope !== 'per-test' && (
+          <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center gap-2">
+            <span className="text-[12px] font-extrabold text-[#111827] dark:text-[#F8FAFC] mr-1">SSC Exam:</span>
+            {[
+              { id: 'all', label: 'All SSC' },
+              { id: 'ssc-gd', label: 'SSC GD' },
+              { id: 'ssc-mts', label: 'SSC MTS' },
+            ].map((item) => {
+              const active = sscExam === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSscExam(item.id)}
+                  className={`h-8 px-3 rounded-lg text-[12px] font-bold border cursor-pointer transition ${
+                    active
+                      ? 'bg-[#EA580C] border-[#EA580C] text-white'
+                      : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#94A3B8]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Conditional Sub-Filter: Clean RRB Zone Picker OR Category Chips */}
-        {scope === 'zone' && (
+        {!isSsc && scope === 'zone' && (
           <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center gap-2.5">
             <label htmlFor="lb-zone-select" className="text-[12px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
               RRB Zone:
@@ -664,7 +755,7 @@ export default function LeaderboardView({
             Every Mock Test &amp; PYQ Shift Has Its Own Live Rank
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-            Submit any full mock test, sectional test, or official PYQ paper to unlock that paper&rsquo;s instant
+            Submit any Railway or SSC full mock test, sectional test, or PYQ paper to unlock that paper&rsquo;s instant
             percentile &amp; topper table right on the result screen — no extra registration required.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -726,10 +817,10 @@ export default function LeaderboardView({
                 {onNavigateTab && (
                   <button
                     type="button"
-                    onClick={() => onNavigateTab('live-tests')}
+                    onClick={() => onNavigateTab(isSsc ? 'mock-tests' : 'live-tests')}
                     className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold cursor-pointer"
                   >
-                    Attempt Live Test →
+                    {isSsc ? 'Attempt SSC Mock →' : 'Attempt Live Test →'}
                   </button>
                 )}
               </div>
@@ -771,8 +862,10 @@ export default function LeaderboardView({
             <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 w-4 h-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
               <span>
-                Showing <strong>{scopeLabel}</strong> · <strong>{periodLabel}</strong> standings. Set your RRB Zone &amp;
-                Category in Dashboard settings to appear in Zone/Category leaderboards.
+                Showing <strong>{scopeLabel}</strong> · <strong>{periodLabel}</strong> standings.{' '}
+                {isSsc
+                  ? 'SSC ranks are All-India — set your Category in Dashboard settings to appear in Category leaderboards.'
+                  : 'Set your RRB Zone & Category in Dashboard settings to appear in Zone/Category leaderboards.'}
               </span>
             </div>
             <button
@@ -809,7 +902,7 @@ export default function LeaderboardView({
                     </p>
                   ) : (
                     <p className="mt-1 text-[13px] leading-relaxed text-slate-300">
-                      {scope === 'zone' && !isSharedValue(profile?.rrb_zone)
+                      {!isSsc && scope === 'zone' && !isSharedValue(profile?.rrb_zone)
                         ? 'Set your RRB Zone in Dashboard settings to appear in Zone rankings.'
                         : scope === 'category' && !isSharedValue(profile?.category)
                           ? 'Set your Category in Dashboard settings to appear in Category rankings.'
@@ -888,7 +981,7 @@ export default function LeaderboardView({
                 4,090+ CBT Mock Tests
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                RRB ALP, NTPC, Group D &amp; Technician full &amp; sectional series.
+                Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
               </p>
             </div>
             <Layers className="w-6 h-6 text-[#EA580C] shrink-0" aria-hidden="true" />
@@ -902,10 +995,10 @@ export default function LeaderboardView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#16A34A]">Instant URL Parser</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                Digialm Answer Key Rank Checker
+                Answer Key Rank Checker — Railway &amp; SSC
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                Paste your RRB response URL for instant normalized score &amp; cutoff.
+                Paste your RRB Digialm response URL, or check your SSC GD / SSC MTS score, shift rank &amp; expected cutoff.
               </p>
             </div>
             <FileCheck2 className="w-6 h-6 text-[#16A34A] shrink-0" aria-hidden="true" />
@@ -914,10 +1007,20 @@ export default function LeaderboardView({
       )}
       {certModalOpen && myRow && (
         <WinnerCertificateModal
-          studentName={profile?.full_name || myRow.name || 'Railway Aspirant'}
-          eventTitle={`RailwayPrep All-India ${periodLabel} Leaderboard (${scopeLabel})`}
-          targetExam={profile?.target_exam || 'Railway CBT'}
-          rrbZone={profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}
+          studentName={profile?.full_name || myRow.name || (isSsc ? 'SSC Aspirant' : 'Railway Aspirant')}
+          eventTitle={`RailwayPrep All-India ${isSsc ? 'SSC ' : 'Railway '}${periodLabel} Leaderboard (${scopeLabel})`}
+          targetExam={
+            isSsc
+              ? /ssc/i.test(String(profile?.target_exam || ''))
+                ? profile.target_exam
+                : sscExam === 'ssc-gd'
+                  ? 'SSC GD'
+                  : sscExam === 'ssc-mts'
+                    ? 'SSC MTS'
+                    : 'SSC GD / MTS'
+              : profile?.target_exam || 'Railway CBT'
+          }
+          rrbZone={!isSsc && profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}
           rank={myRow.rank}
           totalParticipants={Math.max(rows.length, myRow.rank)}
           scoreDisplay={myRow.scoreDisplay}

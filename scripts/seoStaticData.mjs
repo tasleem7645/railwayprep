@@ -10,6 +10,7 @@ export const ZONE_SEO_CUTOFF_TRACKS = [
 
 export const EXAM_LANDING_STATIC = {
   'rrb-ntpc': {
+    board: 'rrb',
     crumb: 'RRB NTPC', cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC expected cutoff benchmarks' },
     heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
@@ -29,6 +30,7 @@ export const EXAM_LANDING_STATIC = {
     ],
   },
   'rrb-alp': {
+    board: 'rrb',
     crumb: 'RRB ALP', cutoff: { href: '/rrb-alp-cutoff', label: 'ALP expected cutoff benchmarks' },
     heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-alp'],
@@ -45,6 +47,7 @@ export const EXAM_LANDING_STATIC = {
   },
 
   'rrb-group-d': {
+    board: 'rrb',
     crumb: 'RRB Group D', cutoff: { href: '/rrb-group-d-cutoff', label: 'Group D expected cutoff benchmarks' },
     heading: 'RRB Group D (Level-1) — CBT Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-group-d'],
@@ -60,6 +63,7 @@ export const EXAM_LANDING_STATIC = {
     ],
   },
   'rrb-rpf': {
+    board: 'rrb',
     crumb: 'RPF SI & Constable',
     heading: 'RPF SI & Constable — CBT Pattern, Syllabus and Practice',
     syllabusIds: ['rpf-si-constable'],
@@ -90,6 +94,7 @@ export const EXAM_LANDING_STATIC = {
     ],
   },
   'rrb-technician': {
+    board: 'rrb',
     crumb: 'RRB Technician', cutoff: { href: '/rrb-technician-cutoff', label: 'Technician expected cutoff benchmarks' },
     heading: 'RRB Technician Grade I & III — CBT Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-technician'],
@@ -105,6 +110,7 @@ export const EXAM_LANDING_STATIC = {
     ],
   },
   'rrb-je': {
+    board: 'rrb',
     crumb: 'RRB JE',
     heading: 'RRB JE (Junior Engineer) — CBT-1 & CBT-2 Pattern, Syllabus and Practice',
     syllabusIds: ['rrb-je'],
@@ -141,7 +147,7 @@ export const EXAM_LANDING_STATIC = {
 
 // Hindi landing static copy (/hi/*). Pattern numbers mirror English entries.
 export const HI_LABELS = {
-  home: 'होम', exams: 'रेलवे परीक्षाएँ', qualification: 'योग्यता', pattern: 'परीक्षा पैटर्न',
+  home: 'होम', exams: 'रेलवे परीक्षाएँ', sscExams: 'SSC परीक्षाएँ', qualification: 'योग्यता', pattern: 'परीक्षा पैटर्न',
   subject: 'विषय', questions: 'प्रश्न', marks: 'अंक', syllabus: 'सिलेबस सारांश',
   stages: 'चयन चरण', start: 'अभ्यास शुरू करें', pyq: 'पिछले वर्षों के प्रश्न',
   pyqTopic: 'विषयवार पिछले वर्षों के प्रश्न (PYQ)',
@@ -152,9 +158,14 @@ export const HI_LABELS = {
   practiceTitle: 'पिछले वर्षों के प्रश्नों से प्रैक्टिस सेट', practiceMore: 'और अभ्यास संसाधन',
   practiceStart: 'विषय प्रैक्टिस सेट खोलें',
   disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
+  sscDisclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और कर्मचारी चयन आयोग (SSC) से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा आधिकारिक SSC वेबसाइट (ssc.gov.in) पर ज़रूर जाँचें।',
+  railwayPyq: 'रेलवे पिछले वर्षों के प्रश्न (PYQ)',
+  railwayPyqTopic: 'रेलवे विषयवार पिछले वर्षों के प्रश्न (PYQ)',
+  railwayFullSyllabus: 'रेलवे पूरा सिलेबस, योग्यता और मेडिकल मानक',
+  otherBoardResources: 'रेलवे (RRB) संसाधन — अलग बोर्ड',
 };
 export const EN_LABELS = {
-  home: 'Home', exams: 'Railway Exams', qualification: 'Qualification', pattern: 'Exam pattern',
+  home: 'Home', exams: 'Railway Exams', sscExams: 'SSC Exams', qualification: 'Qualification', pattern: 'Exam pattern',
   subject: 'Subject', questions: 'Questions', marks: 'Marks', syllabus: 'Syllabus summary',
   stages: 'Selection stages', start: 'Start practising', pyq: 'Previous-year questions',
   pyqTopic: 'Topic-wise previous-year questions (PYQs)',
@@ -165,6 +176,11 @@ export const EN_LABELS = {
   practiceTitle: 'Practice sets from previous-year questions', practiceMore: 'More practice resources',
   practiceStart: 'Open subject practice set',
   disclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.',
+  sscDisclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with the Staff Selection Commission (SSC). Always verify the latest notification, dates and eligibility on the official SSC website (ssc.gov.in).',
+  railwayPyq: 'Railway previous-year questions (PYQs)',
+  railwayPyqTopic: 'Railway topic-wise previous-year questions (PYQs)',
+  railwayFullSyllabus: 'Railway full syllabus, eligibility & medical standards',
+  otherBoardResources: 'Railway (RRB) resources — a separate board',
 };
 export const SUBJECT_HI_STATIC = {
   'General Awareness': 'सामान्य जागरूकता',
@@ -361,6 +377,7 @@ EXAM_LANDING_STATIC['hi/rrb-je'] = {
 // Constable (GD) 2026 notice, ssc.gov.in 01.12.2025). syllabusIds is empty:
 // SSC is not part of railwaySyllabusData, patternRows renders instead.
 EXAM_LANDING_STATIC['ssc-gd'] = {
+  board: 'ssc',
   crumb: 'SSC GD Constable',
   heading: 'SSC GD Constable — Exam Pattern, Syllabus & Previous-Year Mock Tests',
   syllabusIds: [],
@@ -370,7 +387,7 @@ EXAM_LANDING_STATIC['ssc-gd'] = {
   ],
   guide: { href: '/ssc-gd', label: 'SSC GD pattern & syllabus' },
   answerKey: { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD answer key score checker' },
-  otherExam: { href: '/rrb-group-d', label: 'RRB Group D (Level-1)' },
+  otherExam: { href: '/ssc-mts', label: 'SSC MTS & Havaldar' },
   patternTitle: 'SSC GD CBT Exam Pattern',
   patternNote: 'One computer-based test, Matriculation (10th) level: 80 questions, 160 marks, 60 minutes, +2 for correct and −0.25 for wrong. Part-D is your choice of English or Hindi — different question sets, locked for the paper. 60 shifts of the 2026 cycle are available here as 567 bilingual tests (67 free); 11 shifts are not publicly available, so this is not every shift.',
   patternRows: [
@@ -397,7 +414,7 @@ EXAM_LANDING_STATIC['hi/ssc-gd'] = {
   ],
   guide: { href: '/hi/ssc-gd', label: 'SSC GD पैटर्न व सिलेबस' },
   answerKey: { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD आंसर की स्कोर चेकर' },
-  otherExam: { href: '/hi/rrb-group-d', label: 'RRB Group D (लेवल-1)' },
+  otherExam: { href: '/hi/ssc-mts', label: 'SSC MTS व हवलदार' },
   patternTitle: 'SSC GD CBT परीक्षा पैटर्न',
   patternNote: 'एक कंप्यूटर आधारित परीक्षा, मैट्रिक (10वीं) स्तर: 80 प्रश्न, 160 अंक, 60 मिनट, सही पर +2 और गलत पर −0.25। Part-D में English या हिंदी आपकी पसंद है — अलग-अलग प्रश्न सेट, पूरे पेपर के लिए लॉक। यहाँ 2026 चक्र की 60 शिफ्ट 567 द्विभाषी टेस्ट के रूप में उपलब्ध हैं (67 मुफ़्त); 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए यह हर शिफ्ट नहीं है।',
   patternRows: [
@@ -420,6 +437,7 @@ EXAM_LANDING_STATIC['hi/ssc-gd'] = {
 // Feb 2026). All 36 shifts available; previous-year questions compiled
 // for practice, not an official SSC publication.
 EXAM_LANDING_STATIC['ssc-mts'] = {
+  board: 'ssc',
   crumb: 'SSC MTS',
   heading: 'SSC MTS — Exam Pattern, Syllabus & Previous-Year Mock Tests',
   syllabusIds: [],

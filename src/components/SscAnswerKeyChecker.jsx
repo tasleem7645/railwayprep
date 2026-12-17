@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, BarChart3, Copy, Flag, History, Share2, Trophy, Upload, Users,
+  ArrowLeft, BarChart3, Copy, Flag, History, Share2, Upload, Users,
 } from 'lucide-react';
 import { SSC_EXAMS, SSC_STATES, SSC_CATEGORIES, qualifyingPct, scoreSscSheet, buildSscSampleHtml, equipercentileEstimate, getSscStageConfig } from '../utils/sscExamRules';
-import { loadPreviousChecks, savePreviousCheck, previousCheckId } from '../utils/previousChecks';
+import { loadPreviousChecks, savePreviousCheck, clearPreviousChecks, previousCheckId } from '../utils/previousChecks';
 import { fetchCutoffPredictor } from '../utils/cutoffPredictor';
 import { getOrCreateAnonDeviceHash } from '../utils/shiftRankService';
 import { supabase } from '../lib/supabaseClient';
@@ -44,7 +44,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   const [error, setError] = useState('');
   const [pool, setPool] = useState(null);
   const [publicData, setPublicData] = useState(null);
-  const [previous, setPrevious] = useState(() => loadPreviousChecks());
+  const [previous, setPrevious] = useState(() => loadPreviousChecks('ssc'));
   const [copied, setCopied] = useState('');
   const fileRef = useRef(null);
 
@@ -112,6 +112,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       submitPool(r);
       const id = previousCheckId({ candidateName: r.candidateName, shiftKey: r.shiftKey, examPreset: r.exam.preset });
       setPrevious(savePreviousCheck({
+        board: 'ssc',
         id, candidateName: r.candidateName, examPreset: r.exam.preset, examLabel: `${r.exam.label} · ${r.stageLabel || selectedStage?.label || 'CBE'}`,
         shiftKey: r.shiftKey, shiftLabel: `${r.shiftDate} ${r.shiftTime}`.trim(),
         category, zoneCode: stateCode, score: r.meritScore, maxMarks: r.exam.meritMaxMarks,
@@ -139,20 +140,16 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   const tiles = [
     { group: 'FOR STUDENTS — CHECK YOUR RESULT', items: [
       { key: 'check', icon: Upload, title: 'Check Score & Rank', sub: 'Upload response sheet' },
-      { key: 'previous', icon: History, title: 'Previous Checks', sub: 'Saved on this device — recheck in 1 tap' },
+      { key: 'previous', icon: History, title: 'Previous SSC Checks', sub: 'Saved on this device — SSC checks only' },
       { key: 'challenge', icon: Users, title: 'Friend Challenge', sub: 'Check first, then challenge a friend' },
       { key: 'objection', icon: Flag, title: 'Objection Helper', sub: '₹50 per question on ssc.gov.in' },
     ] },
     { group: 'PUBLIC DATA — NO CHECK NEEDED', items: [
       { key: 'public', icon: BarChart3, title: isStateWise ? 'State-wise Cutoff & Toppers' : 'Category-wise Cutoff & Toppers', sub: 'No answer key paste, no login' },
-      { key: 'shift', icon: BarChart3, title: 'Shift-wise Analysis', sub: 'Easy vs tough shift, normalisation' },
-      { key: 'toughest', icon: Trophy, title: 'Toughest Questions', sub: 'Chapter-wise PDF download + mock' },
     ] },
   ];
 
   function openTile(key) {
-    if (key === 'shift') return onNavigateRoute?.(`shift-wise-marks-analysis?exam=${cfg.preset}`);
-    if (key === 'toughest') return onNavigateRoute?.(`toughest-questions?exam=${cfg.preset}`);
     setService(key);
   }
 
@@ -402,8 +399,16 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
 
       {service === 'previous' && (
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
-          <h3 className="font-extrabold text-[#102A43]">Previous Checks</h3>
-          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">No checks are saved yet. Check your score first and it will be remembered here with the name and exam.</p>}
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-extrabold text-[#102A43]">Previous SSC Checks</h3>
+            {previous.length > 0 && (
+              <button type="button" onClick={() => setPrevious(clearPreviousChecks('ssc'))}
+                className="text-[11px] font-bold text-[#BE123C] hover:underline cursor-pointer">
+                Clear all SSC checks
+              </button>
+            )}
+          </div>
+          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">No SSC checks are saved yet. Check your score first and it will be remembered here with the name and exam.</p>}
           {previous.map((p) => (
             <div key={p.id} className="flex justify-between py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
               <span><b className="text-[#102A43]">{p.nickname || p.candidateName || 'Student'}</b>
@@ -450,8 +455,6 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('shift')}>Shift-wise Analysis</button>
-            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('toughest')}>Toughest Questions PDF</button>
             <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm inline-flex items-center gap-1"
               onClick={() => { navigator.clipboard?.writeText(`https://railwayprep.com${exam.route}`); setCopied('link'); }}>
               <Share2 className="w-4 h-4" /> {copied === 'link' ? 'Copied' : 'Copy Page Link'}
