@@ -57,7 +57,8 @@ export default function CBTMockTestModal({
   // timeLeft is the CURRENT section countdown; unused time does not carry.
   const sectionTimers = Array.isArray(test.sectionTimers) && test.sectionTimers.length ? test.sectionTimers : null;
   const sectionRanges = sectionTimers ? sectionTimers.map((st) => {
-    const idxs = questions.map((q, i) => (q.section === st.section ? i : -1)).filter((i) => i >= 0);
+    const secs = st.sections || [st.section];
+    const idxs = questions.map((q, i) => (secs.includes(q.section) ? i : -1)).filter((i) => i >= 0);
     return { ...st, start: idxs[0] ?? 0, end: idxs[idxs.length - 1] ?? 0 };
   }) : null;
   const [sectionIdx, setSectionIdx] = useState(() => savedSession?.sectionIdx ?? 0);
@@ -202,7 +203,7 @@ export default function CBTMockTestModal({
       setSectionIdx(next);
       setTimeLeft(sectionRanges[next].minutes * 60);
       setCurrentIndex(sectionRanges[next].start);
-      setActiveSectionFilter(sectionRanges[next].section);
+      setActiveSectionFilter(sectionRanges[next].sections?.length > 1 ? 'All Sections' : sectionRanges[next].section);
       setVisitedStatus(prev => ({ ...prev, [questions[sectionRanges[next].start]?.id]: true }));
       showReportToast(`Section time over. Now: ${sectionRanges[next].section} (${sectionRanges[next].minutes} mins). Previous section is locked.`);
     } else {
@@ -467,7 +468,7 @@ export default function CBTMockTestModal({
   };
 
   const handleSectionTabClick = (sectionName) => {
-    if (sectionRanges && sectionName !== sectionRanges[sectionIdx].section) {
+    if (sectionRanges && !(sectionRanges[sectionIdx].sections || [sectionRanges[sectionIdx].section]).includes(sectionName)) {
       showReportToast(`Sectional timer running: ${sectionRanges[sectionIdx].section} only. ${sectionName} will open in its own time slot.`);
       return;
     }

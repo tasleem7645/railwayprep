@@ -50,7 +50,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-04-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -323,7 +341,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-05-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -596,7 +632,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-05-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -869,7 +923,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-05-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -1142,7 +1214,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-06-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -1415,7 +1505,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-06-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -1688,7 +1796,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-06-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -1961,7 +2087,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-09-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -2234,7 +2378,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-09-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -2507,7 +2669,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-09-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -2780,7 +2960,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-10-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -3053,7 +3251,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-10-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -3326,7 +3542,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-10-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -3599,7 +3833,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-11-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -3872,7 +4124,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-11-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -4145,7 +4415,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-11-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -4418,7 +4706,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-12-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -4691,7 +4997,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-12-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -4964,7 +5288,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-12-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -5237,7 +5579,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-13-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -5510,7 +5870,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-13-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -5783,7 +6161,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-13-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -6056,7 +6452,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-16-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -6329,7 +6743,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-16-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -6602,7 +7034,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-16-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -6875,7 +7325,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-17-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -7148,7 +7616,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-17-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -7421,7 +7907,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-17-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -7694,7 +8198,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-18-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -7967,7 +8489,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-18-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -8240,7 +8780,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-18-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -8513,7 +9071,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-19-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -8786,7 +9362,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-19-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -9059,7 +9653,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-19-shift3.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -9332,7 +9944,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-20-shift1.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
@@ -9605,7 +10235,25 @@ export const SSC_MTS_2025_TESTS = [
   "sectionSummary": "Session-I: Maths 20 | Reasoning 20 || Session-II: GA 25 | English 25",
   "questionSource": {
    "file": "./sscmts/sscMts2025-2026-02-20-shift2.json"
-  }
+  },
+  "sectionTimers": [
+   {
+    "section": "Session-I",
+    "sections": [
+     "Numerical & Mathematical Ability",
+     "Reasoning Ability & Problem Solving"
+    ],
+    "minutes": 45
+   },
+   {
+    "section": "Session-II",
+    "sections": [
+     "General Awareness",
+     "English Language & Comprehension"
+    ],
+    "minutes": 45
+   }
+  ]
  },
  {
   "examYear": "ssc-mts-2025",
