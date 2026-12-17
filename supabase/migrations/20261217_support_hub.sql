@@ -160,3 +160,11 @@ begin
 end $$;
 revoke all on function public.create_guest_support_ticket(text,text,text,text,text,text,numeric,jsonb) from public;
 grant execute on function public.create_guest_support_ticket(text,text,text,text,text,text,numeric,jsonb) to anon, authenticated;
+
+-- service_role grants for the support-notify edge function: it reads the
+-- ticket + thread and writes reply thread rows with the service key.
+-- Without these grants it cannot read tickets when the DB is rebuilt from
+-- migrations (bug found in live email test 2026-12-17; grant already
+-- applied on the live DB, this keeps the repo migration in sync).
+grant select, insert, update on public.support_tickets to service_role;
+grant select, insert, update on public.support_ticket_messages to service_role;
