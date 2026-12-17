@@ -1684,8 +1684,8 @@
           "timeTag": "18 sec",
           "tone": "teal",
           "steps": {
-            "en": "Let $x = 5.22\\dots$ Multiply by $10$ and subtract $x$: $9x = 47 \\Rightarrow x = \\frac{47}{9} = \\mathbf{$\\frac{47}{9}$}$.",
-            "hi": "$x = 5.2\\dots$ को $10$ से गुणा कर घटाने पर $9x = 47 \\Rightarrow x = \\mathbf{$\\frac{47}{9}$}$।"
+            "en": "Let $x = 5.22\\dots$ Multiply by $10$ and subtract $x$: $9x = 47 \\Rightarrow x = \\frac{47}{9} = \\mathbf{\\frac{47}{9}}$.",
+            "hi": "$x = 5.2\\dots$ को $10$ से गुणा कर घटाने पर $9x = 47 \\Rightarrow x = \\mathbf{\\frac{47}{9}}$।"
           }
         },
         {
@@ -1697,13 +1697,13 @@
           "timeTag": "2 sec",
           "tone": "emerald",
           "steps": {
-            "en": "Total digits minus non-bar part over `9` ⇒ $\\frac{52 - 5}{9} = \\mathbf{$\\frac{47}{9}$}$!",
+            "en": "Total digits minus non-bar part over `9` ⇒ $\\frac{52 - 5}{9} = \\mathbf{\\frac{47}{9}}$!",
             "hi": "कुल से पूर्णांक भाग घटाकर हर में `9` रखें ⇒ सीधे **$\\frac{47}{9}$**!"
           }
         }
       ],
-      "en": "Method 1: Algebraic Multiplication by `10x − x`: Let $x = 5.22\\dots$ Multiply by $10$ and subtract $x$: $9x = 47 \\Rightarrow x = \\frac{47}{9} = \\mathbf{$\\frac{47}{9}$}$.\n\nMethod 2: `9`s Denominator 2-Sec Shortcut: Total digits minus non-bar part over `9` ⇒ $\\frac{52 - 5}{9} = \\mathbf{$\\frac{47}{9}$}$!",
-      "hi": "विधि 1: समीकरण विधि: $x = 5.2\\dots$ को $10$ से गुणा कर घटाने पर $9x = 47 \\Rightarrow x = \\mathbf{$\\frac{47}{9}$}$।\n\nविधि 2: जितने बार उतने `9` (`2 सेकंड`): कुल से पूर्णांक भाग घटाकर हर में `9` रखें ⇒ सीधे **$\\frac{47}{9}$**!"
+      "en": "Method 1: Algebraic Multiplication by `10x − x`: Let $x = 5.22\\dots$ Multiply by $10$ and subtract $x$: $9x = 47 \\Rightarrow x = \\frac{47}{9} = \\mathbf{\\frac{47}{9}}$.\n\nMethod 2: `9`s Denominator 2-Sec Shortcut: Total digits minus non-bar part over `9` ⇒ $\\frac{52 - 5}{9} = \\mathbf{\\frac{47}{9}}$!",
+      "hi": "विधि 1: समीकरण विधि: $x = 5.2\\dots$ को $10$ से गुणा कर घटाने पर $9x = 47 \\Rightarrow x = \\mathbf{\\frac{47}{9}}$।\n\nविधि 2: जितने बार उतने `9` (`2 सेकंड`): कुल से पूर्णांक भाग घटाकर हर में `9` रखें ⇒ सीधे **$\\frac{47}{9}$**!"
     }
   },
   {

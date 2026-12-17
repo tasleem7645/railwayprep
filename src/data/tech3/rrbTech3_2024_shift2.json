@@ -2618,8 +2618,8 @@
           "timeTag": "18 sec",
           "tone": "teal",
           "steps": {
-            "en": "Let $x = 0.512512\\dots$ Multiply by $1000$ and subtract $x$: $999x = 512 \\Rightarrow x = \\frac{512}{999} = \\mathbf{$\\frac{512}{999}$}$.",
-            "hi": "$x = 0.512\\dots$ को $1000$ से गुणा कर घटाने पर $999x = 512 \\Rightarrow x = \\mathbf{$\\frac{512}{999}$}$।"
+            "en": "Let $x = 0.512512\\dots$ Multiply by $1000$ and subtract $x$: $999x = 512 \\Rightarrow x = \\frac{512}{999} = \\mathbf{\\frac{512}{999}}$.",
+            "hi": "$x = 0.512\\dots$ को $1000$ से गुणा कर घटाने पर $999x = 512 \\Rightarrow x = \\mathbf{\\frac{512}{999}}$।"
           }
         },
         {
@@ -2631,13 +2631,13 @@
           "timeTag": "2 sec",
           "tone": "emerald",
           "steps": {
-            "en": "Total digits minus non-bar part over `999` ⇒ $\\frac{512}{999} = \\mathbf{$\\frac{512}{999}$}$!",
+            "en": "Total digits minus non-bar part over `999` ⇒ $\\frac{512}{999} = \\mathbf{\\frac{512}{999}}$!",
             "hi": "कुल से पूर्णांक भाग घटाकर हर में `999` रखें ⇒ सीधे **$\\frac{512}{999}$**!"
           }
         }
       ],
-      "en": "Method 1: Algebraic Multiplication by `1000x − x`: Let $x = 0.512512\\dots$ Multiply by $1000$ and subtract $x$: $999x = 512 \\Rightarrow x = \\frac{512}{999} = \\mathbf{$\\frac{512}{999}$}$.\n\nMethod 2: `9`s Denominator 2-Sec Shortcut: Total digits minus non-bar part over `999` ⇒ $\\frac{512}{999} = \\mathbf{$\\frac{512}{999}$}$!",
-      "hi": "विधि 1: समीकरण विधि: $x = 0.512\\dots$ को $1000$ से गुणा कर घटाने पर $999x = 512 \\Rightarrow x = \\mathbf{$\\frac{512}{999}$}$।\n\nविधि 2: जितने बार उतने `9` (`2 सेकंड`): कुल से पूर्णांक भाग घटाकर हर में `999` रखें ⇒ सीधे **$\\frac{512}{999}$**!"
+      "en": "Method 1: Algebraic Multiplication by `1000x − x`: Let $x = 0.512512\\dots$ Multiply by $1000$ and subtract $x$: $999x = 512 \\Rightarrow x = \\frac{512}{999} = \\mathbf{\\frac{512}{999}}$.\n\nMethod 2: `9`s Denominator 2-Sec Shortcut: Total digits minus non-bar part over `999` ⇒ $\\frac{512}{999} = \\mathbf{\\frac{512}{999}}$!",
+      "hi": "विधि 1: समीकरण विधि: $x = 0.512\\dots$ को $1000$ से गुणा कर घटाने पर $999x = 512 \\Rightarrow x = \\mathbf{\\frac{512}{999}}$।\n\nविधि 2: जितने बार उतने `9` (`2 सेकंड`): कुल से पूर्णांक भाग घटाकर हर में `999` रखें ⇒ सीधे **$\\frac{512}{999}$**!"
     }
   },
   {
