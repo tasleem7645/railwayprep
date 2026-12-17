@@ -1446,16 +1446,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_fc5830cc5115.webp)",
-        "![fig](/crops/ntpcgrad2024/en_7f7372458b7a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0f625dc5e72c.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0032bed7af13.webp)"
+        "$7\\frac{2}{13}$ days",
+        "$7\\frac{5}{13}$ days",
+        "$7\\frac{9}{13}$ days",
+        "$7\\frac{8}{13}$ days"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_7e75201e0c8d.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_3f223a852644.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_be5910ca60d2.webp) दिन",
-        "![fig](/crops/ntpcgrad2024/hi_9ff7c5115371.webp) दिन"
+        "$7\\frac{5}{13}$ दिन",
+        "$7\\frac{2}{13}$ दिन",
+        "$7\\frac{9}{13}$ दिन",
+        "$7\\frac{8}{13}$ दिन"
       ]
     },
     "correctIndex": 2,
@@ -1611,8 +1611,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_b426e67d51a1.webp)",
-      "hi": "निम्‍नलिखित बंटन की माध्यिका ज्ञात कीजिए।\nवर्ग 120-170 170-220 220-270 270-320 320-370 बारंबारता 18 34 17 13 22"
+      "en": "What is the median of the following distribution?\n| Class | 120-170 | 170-220 | 220-270 | 270-320 | 320-370 |\n|---|---|---|---|---|---|\n| Frequency | 18 | 34 | 17 | 13 | 22 |",
+      "hi": "निम्‍नलिखित बंटन की माध्यिका ज्ञात कीजिए।\n| वर्ग | 120-170 | 170-220 | 220-270 | 270-320 | 320-370 |\n|---|---|---|---|---|---|\n| बारंबारता | 18 | 34 | 17 | 13 | 22 |"
     },
     "options": {
       "en": [
@@ -1679,21 +1679,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_0fb4484af3d6.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_0437528d1db7.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_da6e04f824f3.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\sin A=\\frac{4}{5}$, then find the value of $(2+\\tan A)(4+\\cos A)$.",
+      "hi": "यदि $\\sin A=\\frac{4}{5}$ है, तो $(2+\\tan A)(4+\\cos A)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_ea3515aba7ba.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e3c0573a588d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_24cb3a0300c7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_d5ab9ffea337.webp)"
+        "$\\frac{46}{3}$",
+        "$\\frac{208}{15}$",
+        "$\\frac{3}{46}$",
+        "$\\frac{15}{208}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_ea3515aba7ba.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e3c0573a588d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_24cb3a0300c7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_d5ab9ffea337.webp)"
+        "$\\frac{46}{3}$",
+        "$\\frac{208}{15}$",
+        "$\\frac{3}{46}$",
+        "$\\frac{15}{208}$"
       ]
     },
     "correctIndex": 0,
@@ -1713,8 +1713,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "The volume (in cm 3 ) of a wire of diameter 6 cm and length 56 m is:\n![fig](/crops/ntpcgrad2024/en_c90ba3161664.webp)",
-      "hi": "6 cm व्यास और 56 cm लंबाई वाले एक तार का आयतन (cm 3 में) ज्ञात कीजिए।\n![fig](/crops/ntpcgrad2024/hi_52340a6a2543.webp) का उपयोग कीजिए)"
+      "en": "The volume (in cm 3 ) of a wire of diameter 6 cm and length 56 m is:\nTake $\\pi=\\frac{22}{7}$",
+      "hi": "6 cm व्यास और 56 cm लंबाई वाले एक तार का आयतन (cm 3 में) ज्ञात कीजिए।\n$(\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
     },
     "options": {
       "en": [
@@ -1849,21 +1849,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_a9ed12647441.webp)",
+      "en": "The side AB and AC of $\\triangle ABC$ are produced to points D and E, respectively. The bisectors of $\\angle CBD$ and $\\angle BCE$ meet at P. If $\\angle A=84^{\\circ}$, then the measure of $\\angle P$ is:",
       "hi": "△ ABC की भुजा AB और AC को क्रमशः बिन्दुओं D और E तक बढ़ाया गया है। ∠ CBD और ∠ BCE के समद्विभाजक बिंदु P पर मिलते हैं। यदि ∠ A = 84° है, तो ∠ P का माप ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_913247996481.webp)",
-        "![fig](/crops/ntpcgrad2024/en_d3cab49bac6b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_71563c582f85.webp)",
-        "![fig](/crops/ntpcgrad2024/en_8a4169930828.webp)"
+        "$66^{\\circ}$",
+        "$36^{\\circ}$",
+        "$48^{\\circ}$",
+        "$56^{\\circ}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_913247996481.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_d3cab49bac6b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_71563c582f85.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_8a4169930828.webp)"
+        "$66^{\\circ}$",
+        "$36^{\\circ}$",
+        "$48^{\\circ}$",
+        "$56^{\\circ}$"
       ]
     },
     "correctIndex": 2,
@@ -2053,21 +2053,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_4de92bd9a797.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_12f4226d64cc.webp) और a > b है, तो ![fig](/crops/ntpcgrad2024/hi_783a8929bef4.webp) का मान ज्ञात कीजिए।"
+      "en": "If $a^2+b^2=169$, $a\\times b=10$, and $a>b$, find $\\frac{a-b}{a+b}$.",
+      "hi": "यदि $a^2+b^2=169$, $a\\times b=10$, और a > b है, तो $\\frac{a-b}{a+b}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_febc4d829e3d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_db392538fa9d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_3330f51f2798.webp)",
-        "![fig](/crops/ntpcgrad2024/en_377ef728f520.webp)"
+        "$\\sqrt{\\frac{158}{199}}$",
+        "$\\frac{158}{199}$",
+        "$\\sqrt{\\frac{149}{189}}$",
+        "$\\frac{149}{189}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_febc4d829e3d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_db392538fa9d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_3330f51f2798.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_377ef728f520.webp)"
+        "$\\sqrt{\\frac{158}{199}}$",
+        "$\\frac{158}{199}$",
+        "$\\sqrt{\\frac{149}{189}}$",
+        "$\\frac{149}{189}$"
       ]
     },
     "correctIndex": 2,
@@ -2121,21 +2121,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_54039294833e.webp)",
-      "hi": "उस घन की चार दीवारों का क्षेत्रफल ज्ञात कीजिए, जिसकी कोर की लंबाई ![fig](/crops/ntpcgrad2024/hi_c9390a994185.webp) है।"
+      "en": "Find the area of four walls of a cube, the length of whose edge is (3x + 8y + 5) m.",
+      "hi": "उस घन की चार दीवारों का क्षेत्रफल ज्ञात कीजिए, जिसकी कोर की लंबाई (3x + 8y + 5) m है।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_55023a529908.webp)",
-        "![fig](/crops/ntpcgrad2024/en_4ed10614e7ee.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5a42a20d8f98.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f000dda78ab4.webp)"
+        "$(36x^2+184y^2+100+192xy+160y+80x)\\ \\text{m}^2$",
+        "$(36x^2+256y^2+100+192xy+160y+120x)\\ \\text{m}^2$",
+        "$(36x^2+124y^2+100+82xy+160y+80x)\\ \\text{m}^2$",
+        "$(36x^2+256y^2+100+192xy+320y+120x)\\ \\text{m}^2$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_55023a529908.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_4ed10614e7ee.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5a42a20d8f98.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f000dda78ab4.webp)"
+        "$(36x^2+184y^2+100+192xy+160y+80x)\\ \\text{m}^2$",
+        "$(36x^2+256y^2+100+192xy+160y+120x)\\ \\text{m}^2$",
+        "$(36x^2+124y^2+100+82xy+160y+80x)\\ \\text{m}^2$",
+        "$(36x^2+256y^2+100+192xy+320y+120x)\\ \\text{m}^2$"
       ]
     },
     "correctIndex": 3,
@@ -2262,16 +2262,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_eff3539b8d51.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5975348ea97d.webp)",
-        "![fig](/crops/ntpcgrad2024/en_46a4405f59f3.webp)",
-        "![fig](/crops/ntpcgrad2024/en_87b293b33bb9.webp)"
+        "$\\frac{4}{11}$",
+        "$\\frac{3}{7}$",
+        "$\\frac{4}{5}$",
+        "$\\frac{4}{7}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_eff3539b8d51.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5975348ea97d.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_46a4405f59f3.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_87b293b33bb9.webp)"
+        "$\\frac{4}{11}$",
+        "$\\frac{3}{7}$",
+        "$\\frac{4}{5}$",
+        "$\\frac{4}{7}$"
       ]
     },
     "correctIndex": 3,
@@ -2325,8 +2325,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (17 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_e9a3ec87d712.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_8178262e6c43.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{\\sqrt{0.038025}}{\\sqrt{0.004225}}$.",
+      "hi": "$\\frac{\\sqrt{0.038025}}{\\sqrt{0.004225}}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
