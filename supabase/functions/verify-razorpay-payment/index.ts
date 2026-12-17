@@ -42,10 +42,14 @@ Deno.serve(async (req) => {
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 
     if (!RAZORPAY_KEY_SECRET || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-      return new Response(JSON.stringify({ error: 'Server secrets missing' }), {
-        status: 503,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      console.error('verify-razorpay-payment: server configuration incomplete');
+      return new Response(
+        JSON.stringify({ error: 'Payment activation is temporarily unavailable. Please email support@railwayprep.com with your Payment ID.' }),
+        {
+          status: 503,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     }
 
     const authHeader = req.headers.get('Authorization') || '';
@@ -158,8 +162,17 @@ Deno.serve(async (req) => {
     if (existing.status === 'approved') {
       // Idempotent retry of the same payment: do not extend expiry again.
       const samePayment = existing.utr_or_payment_id === razorpay_payment_id;
+      let expiresAt = null;
+      if (samePayment) {
+        const { data: profRow } = await adminClient
+          .from('profiles')
+          .select('paid_until')
+          .eq('id', user.id)
+          .maybeSingle();
+        expiresAt = profRow?.paid_until || null;
+      }
       return new Response(
-        JSON.stringify({ verified: samePayment, already_approved: true }),
+        JSON.stringify({ verified: samePayment, already_approved: true, expires_at: expiresAt }),
         { status: samePayment ? 200 : 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -170,8 +183,23 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Legacy cbat_express_15d rows already paid for still honour 15 days;
+    // the plan is no longer sold (removed from create-razorpay-order).
     const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 547;
-    const expiryIso = new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString();
+    // Renewal extends from the current paid expiry, never resets it:
+    // expiry = max(now, paid_until) + planDays, so remaining days survive.
+    const { data: currentProfile } = await adminClient
+      .from('profiles')
+      .select('paid_until')
+      .eq('id', user.id)
+      .maybeSingle();
+    const paidUntilMs = currentProfile?.paid_until
+      ? new Date(currentProfile.paid_until).getTime()
+      : NaN;
+    const extensionBaseMs = Number.isFinite(paidUntilMs)
+      ? Math.max(Date.now(), paidUntilMs)
+      : Date.now();
+    const expiryIso = new Date(extensionBaseMs + planDays * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: payRow } = await adminClient
       .from('pass_pro_payments')
@@ -224,9 +252,13 @@ Deno.serve(async (req) => {
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err) }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    console.error('verify-razorpay-payment failed', err);
+    return new Response(
+      JSON.stringify({ error: 'Payment activation could not be completed automatically. Please email support@railwayprep.com with your Payment ID — please do not pay again.' }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      }
+    );
   }
 });

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   X, Crown, CheckCircle2, Copy, Check, CreditCard,
   ArrowRight, Clock, AlertCircle, ShieldCheck, LogIn, Gift,
@@ -8,7 +8,7 @@ import {
 import { MONETIZATION_CONFIG, isPlaceholderValue, resolvePassProCoupon } from '../config/monetizationConfig';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { supabase } from '../lib/supabaseClient';
-import { loadRazorpayCheckout } from '../utils/razorpayLoader';
+import { loadRazorpayCheckout, preloadRazorpayCheckout } from '../utils/razorpayLoader';
 import {
   generateOrderCode,
   downloadPaymentReceiptPng,
@@ -22,6 +22,33 @@ import { trackEvent } from '../analytics';
 import { TEST_COUNT_LABEL } from '../constants';
 import { isAdFreeUser } from '../utils/passType';
 
+const SUPPORT_EMAIL = 'support@railwayprep.com';
+// Student-facing checkout failure: never show server/secret configuration
+// detail. The real error goes to console only.
+const GENERIC_CHECKOUT_ERROR =
+  `Online payment could not be started right now. Please try again in a few minutes. ` +
+  `If the problem continues, email ${SUPPORT_EMAIL} and we will help you activate Pass Pro.`;
+
+// A pending row whose utr is `order_<id>` is only an order that was created
+// before checkout opened — the student may have closed Razorpay, failed or
+// cancelled without paying. It must never block paying again. Only a recent
+// pending row with a real Razorpay payment id (pay_…) means money may have
+// been taken and activation is still catching up.
+const REAL_PENDING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+function isRecentRealPendingPayment(payment) {
+  if (!payment || payment.status !== 'pending') return false;
+  const utr = String(payment.utr_or_payment_id || '');
+  if (!utr.startsWith('pay_')) return false;
+  const created = new Date(payment.created_at || 0).getTime();
+  return Number.isFinite(created) && Date.now() - created < REAL_PENDING_WINDOW_MS;
+}
+function isAbandonedOrderPayment(payment) {
+  return (
+    payment?.status === 'pending' &&
+    String(payment.utr_or_payment_id || '').startsWith('order_')
+  );
+}
+
 export default function PassProModal({
   user,
   profile,
@@ -30,15 +57,23 @@ export default function PassProModal({
   sitePricing = null,
   initialTab = null,
   initialPlanKey = 'pass_pro_annual',
+  // 'modal' = legacy overlay (kept for compatibility). 'page' = full-page
+  // checkout for the /pass-pro route: no backdrop, no close-X, back link,
+  // order summary first, referral as a secondary section below the buy flow.
+  // Prefer PassProPageView.jsx for the page route.
+  variant = 'modal',
   onClose,
   onOpenAuth,
   onUnlockSuccess,
   onNavigateRoute,
 }) {
+  const isPage = variant === 'page';
   const { payments, referral, community } = MONETIZATION_CONFIG;
   const rawPlanCatalog = payments.plans || {};
   const planCatalog = useMemo(() => {
     const next = { ...rawPlanCatalog };
+    // CBAT practice is free inside Pass Pro — never sell it as a separate plan.
+    delete next.cbat_express_15d;
     if (sitePricing?.active) {
       if (Number(sitePricing.passProPrice) >= 19 && next.pass_pro_annual) {
         next.pass_pro_annual = {
@@ -57,22 +92,24 @@ export default function PassProModal({
     return next;
   }, [rawPlanCatalog, sitePricing]);
   const isPaidPro = isAdFreeUser(profile, hasPassPro);
+  // Buy intent is the default: with no explicit tab, always land on the paid
+  // tab. Referral opens only on explicit referral intent (initialTab).
   const resolvedDefaultTab =
-    initialTab === 'paid' || initialTab === 'referral'
-      ? initialTab
-      : isPaidPro
-      ? 'paid'
-      : campaignStatus?.is_active !== false
-      ? 'referral'
-      : 'paid';
+    initialTab === 'paid' || initialTab === 'referral' ? initialTab : 'paid';
   const [activeTab, setActiveTab] = useState(resolvedDefaultTab); // 'referral' | 'paid'
   // Explicit referral intent: every "Refer and Earn" entry point (side panel,
   // pricing tracker, in-modal buttons) must land on the referral view for
   // every user type. Without this, the paid-user status screen and the
   // pending-payment screen below blocked the referral tab completely.
   const [referralIntent, setReferralIntent] = useState(initialTab === 'referral');
+  // Page mode: referral is a secondary section below the buy flow, expanded
+  // only on explicit referral intent — it never replaces checkout.
+  const [showReferral, setShowReferral] = useState(initialTab === 'referral');
+  // Lets an already-active paid PRO reach checkout to renew/extend.
+  const [forceCheckout, setForceCheckout] = useState(false);
   const openReferralTab = () => {
     setReferralIntent(true);
+    setShowReferral(true);
     setActiveTab('referral');
   };
   const openPaidTab = () => {
@@ -80,7 +117,9 @@ export default function PassProModal({
     setActiveTab('paid');
   };
   const [selectedPlanKey, setSelectedPlanKey] = useState(
-    planCatalog[initialPlanKey] ? initialPlanKey : 'pass_pro_annual'
+    initialPlanKey !== 'cbat_express_15d' && planCatalog[initialPlanKey]
+      ? initialPlanKey
+      : 'pass_pro_annual'
   );
   const [copiedRef, setCopiedRef] = useState(false);
   const [copiedYt, setCopiedYt] = useState(false);
@@ -100,6 +139,12 @@ export default function PassProModal({
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [successExpiry, setSuccessExpiry] = useState('');
+  // Active paid PRO buying again must confirm first (renewal extends expiry).
+  const [renewConfirm, setRenewConfirm] = useState(false);
+  // Synchronous re-entry guard: state updates are async, so a fast double
+  // tap could otherwise create two orders before checkoutBusy re-renders.
+  const checkoutBusyRef = useRef(false);
   const [pendingPayment, setPendingPayment] = useState(null);
   const [runtimeRzp, setRuntimeRzp] = useState({ checked: false, configured: false, keyId: '', mode: '' });
 
@@ -121,8 +166,12 @@ export default function PassProModal({
 
   const envRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId) ? payments.razorpayKeyId : '';
   const resolvedRazorpayKey = envRazorpayKey || runtimeRzp.keyId || '';
-  const hasRazorpayKey = Boolean(resolvedRazorpayKey || runtimeRzp.configured);
-  const walletBalance = getEffectiveWalletBalance(profile, user);
+  // null = signed in but profile (and real wallet balance) not loaded yet.
+  // Show loading/— instead of inventing ₹40; quote math uses 0 meanwhile and
+  // the auto offer still resolves to the ₹49 offer price.
+  const walletBalanceRaw = getEffectiveWalletBalance(profile, user);
+  const walletKnown = walletBalanceRaw !== null;
+  const walletBalance = user ? (walletBalanceRaw ?? 0) : 40; // guest preview: ₹40 welcome wallet after free signup
   const couponRes = useMemo(() => {
     if (activePlan.key === 'cbat_express_15d' || !appliedCoupon?.valid) {
       return { valid: false, discountInr: 0 };
@@ -141,9 +190,9 @@ export default function PassProModal({
     basePrice: activePlan.price,
     walletBalance,
     couponDiscountInr: couponRes.discountInr || 0,
-    useWallet: Boolean(user && useWallet),
+    useWallet: Boolean(useWallet),
     referralCount: Number(profile?.referral_count || 0),
-    autoCheckoutOffer: Boolean(user && activeTab === 'paid'),
+    autoCheckoutOffer: activeTab === 'paid',
   });
   const effectivePrice = checkoutQuote.finalPayable;
   const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP99');
@@ -173,20 +222,28 @@ export default function PassProModal({
     return () => { live = false; };
   }, [envRazorpayKey, activeTab]);
 
+  // Warm the Razorpay SDK as soon as the paid tab is visible so checkout
+  // opens without waiting for the script download after order creation.
+  useEffect(() => {
+    if (activeTab === 'paid' || isPage) preloadRazorpayCheckout();
+  }, [activeTab, isPage]);
+
   useEffect(() => {
     if (initialTab === 'paid' || initialTab === 'referral') {
       setActiveTab(initialTab);
       setReferralIntent(initialTab === 'referral');
+      if (initialTab === 'referral') setShowReferral(true);
     }
   }, [initialTab]);
 
   useEffect(() => {
+    if (isPage) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape' && onClose) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  }, [onClose, isPage]);
 
   const handleApplyCoupon = async (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
@@ -247,16 +304,22 @@ export default function PassProModal({
   const campaignActive = campaignStatus?.is_active !== false && seatsLeft > 0;
 
   const fetchLatestPayment = React.useCallback(async () => {
-    if (!user?.id) return;
+    if (!user?.id) return null;
+    // Only the columns the modal/receipt actually render (was select *).
     const { data } = await supabase
       .from('pass_pro_payments')
-      .select('*')
+      .select('id, status, amount, plan_key, utr_or_payment_id, user_email, payment_method, created_at, verified_at')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
-      .limit(1);
+      .limit(5);
     if (data && data.length > 0) {
-      setPendingPayment(data[0]);
+      // A newer abandoned order_ row must not hide an earlier real pay_
+      // payment that is still activating — surface that one first.
+      const chosen = data.find(isRecentRealPendingPayment) || data[0];
+      setPendingPayment(chosen);
+      return chosen;
     }
+    return null;
   }, [user?.id]);
 
   useEffect(() => {
@@ -296,12 +359,30 @@ export default function PassProModal({
   };
 
   const handleRazorpayCheckout = async () => {
+    // Re-entry guard: one order per attempt. Busy stays on until Razorpay
+    // is dismissed, fails, or verification finishes — never just until
+    // rzp.open() returns.
+    if (checkoutBusyRef.current) return;
     setErrorMsg('');
     setSuccessMsg('');
+    setSuccessExpiry('');
     if (!user) {
       if (onOpenAuth) onOpenAuth('Please sign in to your free account to unlock Pass Pro.');
       return;
     }
+    // Already-PRO renewal: warn once that this extends the current expiry
+    // (server adds validity from max(now, paid_until)); second tap proceeds.
+    if (isPaidPro && profile?.pass_pro_plan === 'paid' && !renewConfirm) {
+      setRenewConfirm(true);
+      return;
+    }
+
+    checkoutBusyRef.current = true;
+    setCheckoutBusy(true);
+    const releaseBusy = () => {
+      checkoutBusyRef.current = false;
+      setCheckoutBusy(false);
+    };
 
     markCheckoutIntentStarted();
     trackEvent('pass_pro_click', {
@@ -310,8 +391,12 @@ export default function PassProModal({
       method: 'razorpay',
       amount: effectivePrice,
     });
-    setCheckoutBusy(true);
     try {
+      // Start the SDK download in parallel with order creation instead of
+      // serially after it.
+      const sdkPromise = loadRazorpayCheckout();
+      sdkPromise.catch(() => {});
+
       let orderPayload = null;
       let orderErrMsg = '';
 
@@ -321,7 +406,7 @@ export default function PassProModal({
           body: {
             planKey: activePlan.key,
             couponCode: activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid ? appliedCoupon.code : '',
-            useWallet: Boolean(user && useWallet),
+            useWallet: Boolean(useWallet),
           },
         });
         if (!fnErr && orderData?.order_id) {
@@ -342,125 +427,206 @@ export default function PassProModal({
       }
 
       if (!orderPayload?.order_id) {
-        setErrorMsg(
-          orderErrMsg ||
-            'Razorpay checkout is not configured on the server yet. Add RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET in Supabase Secrets and retry.'
-        );
+        // Detail (may mention server configuration) stays in console only.
+        console.warn('Razorpay order creation failed:', orderErrMsg || 'no order_id returned');
+        setErrorMsg(GENERIC_CHECKOUT_ERROR);
+        releaseBusy();
         return;
       }
 
       const checkoutKey = orderPayload.key_id || resolvedRazorpayKey;
       if (!checkoutKey) {
-        setErrorMsg('Razorpay Key ID is missing. Configure RAZORPAY_KEY_ID in Supabase Secrets to open checkout.');
+        console.warn('Razorpay checkout key missing in order payload and runtime config');
+        setErrorMsg(GENERIC_CHECKOUT_ERROR);
+        releaseBusy();
         return;
       }
 
-      const RazorpaySDK = await loadRazorpayCheckout();
+      const RazorpaySDK = await sdkPromise;
+      // Set once Razorpay reports a terminal outcome, so the dismiss
+      // handler does not overwrite a success/failure message.
+      let checkoutSettled = false;
       const options = {
         key: checkoutKey,
         amount: orderPayload.amount || effectivePrice * 100,
         currency: orderPayload.currency || 'INR',
         order_id: orderPayload.order_id,
         name: payments.payeeName || 'RailwayPrep PRO',
-        description: orderPayload.description || 'RailwayPrep Pass Pro (1 Year + 6 Months Free)',
+        description: orderPayload.description || 'RailwayPrep Pass Pro (18 Months · 547 Days)',
         prefill: {
           name: profile?.full_name || '',
           email: user.email || '',
           ...(profile?.phone ? { contact: profile.phone } : {}),
         },
         theme: { color: '#C24E0A' },
-        handler: async function (response) {
-          if (response?.razorpay_payment_id && response?.razorpay_order_id && response?.razorpay_signature) {
-            const { data: verifyData, error: verifyErr } = await supabase.functions.invoke(
-              'verify-razorpay-payment',
-              {
-                body: {
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                },
-              }
-            );
-            if (!verifyErr && verifyData?.verified) {
-              try {
-                localStorage.removeItem('railwayprep_checkout_started_ts');
-              } catch {}
-              setAbandonedCheckout(false);
-              setSuccessMsg('Payment verified! Your 18-Month Pass Pro (1 Year + 6 Months Free) is now active.');
-              fetchLatestPayment().catch(() => {});
-              if (onUnlockSuccess) onUnlockSuccess();
-              return;
-            }
-          }
-
-          if (response?.razorpay_payment_id) {
-            const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
-            const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
-            const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
-            const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
-            const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
-            const { data: insRow, error: insErr } = await supabase
-              .from('pass_pro_payments')
-              .insert({
-                user_id: user.id,
-                user_email: user.email,
-                amount: effectivePrice,
-                plan_key: activePlan.key,
-                wallet_used_inr: checkoutQuote.walletApplied,
-                payment_method: 'razorpay',
-                utr_or_payment_id: response.razorpay_payment_id,
-                notes: payNotes,
-                status: 'pending',
-              })
-              .select()
-              .single();
-            if (insRow) {
-              setPendingPayment(insRow);
-              supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: insRow.id } }).catch(() => {});
-              supabase.functions.invoke('telegram-notify', { body: { mode: 'payment_alert', payment_id: insRow.id } }).catch(() => {});
-            } else if (insErr) {
-              console.warn('Pending payment record insert failed:', insErr);
-            }
+        modal: {
+          ondismiss: () => {
+            if (checkoutSettled) return;
+            checkoutSettled = true;
+            releaseBusy();
             setErrorMsg(
-              `Payment received (Payment ID: ${response.razorpay_payment_id}) but activation is pending. ` +
-                'Please wait a minute and reopen the app; if Pass Pro is still not active, contact support with this Payment ID. Do not pay again.'
+              'Checkout was closed before payment. No payment was completed — ' +
+                'you can tap Pay again whenever you are ready.'
             );
-            fetchLatestPayment().catch(() => {});
+          },
+        },
+        handler: async function (response) {
+          checkoutSettled = true;
+          try {
+            if (response?.razorpay_payment_id && response?.razorpay_order_id && response?.razorpay_signature) {
+              const { data: verifyData, error: verifyErr } = await supabase.functions.invoke(
+                'verify-razorpay-payment',
+                {
+                  body: {
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                  },
+                }
+              );
+              if (!verifyErr && verifyData?.verified) {
+                try {
+                  localStorage.removeItem('railwayprep_checkout_started_ts');
+                } catch {}
+                setAbandonedCheckout(false);
+                setRenewConfirm(false);
+                const expiry = verifyData.expires_at || profile?.paid_until || profile?.pass_pro_expires_at || '';
+                setSuccessExpiry(expiry);
+                setSuccessMsg(
+                  'Payment successful — your Pass Pro is now active' +
+                    (expiry ? '.' : ' for 18 months (547 days).')
+                );
+                fetchLatestPayment().catch(() => {});
+                // Await the profile refresh so the rest of the app already
+                // shows PRO when the student taps Start Practising.
+                if (onUnlockSuccess) {
+                  try {
+                    await onUnlockSuccess();
+                  } catch (refreshErr) {
+                    console.warn('Profile refresh after payment failed:', refreshErr);
+                  }
+                }
+                return;
+              }
+              console.warn('Payment verification did not confirm activation:', verifyErr || verifyData);
+            }
+
+            if (response?.razorpay_payment_id) {
+              const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
+              const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
+              const autoCouponTag = checkoutQuote.autoCouponApplied > 0 ? `Auto ${checkoutQuote.autoCouponCode} (-₹${checkoutQuote.autoCouponApplied}) | ` : '';
+              const manualCouponTag = checkoutQuote.manualCouponApplied > 0 && appliedCoupon?.valid ? `Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.manualCouponApplied}) | ` : '';
+              const payNotes = `${planNotePrefix}${walletTag}${manualCouponTag}${autoCouponTag}Ref: ${orderCode}`;
+              const { data: insRow, error: insErr } = await supabase
+                .from('pass_pro_payments')
+                .insert({
+                  user_id: user.id,
+                  user_email: user.email,
+                  amount: effectivePrice,
+                  plan_key: activePlan.key,
+                  wallet_used_inr: checkoutQuote.walletApplied,
+                  payment_method: 'razorpay',
+                  utr_or_payment_id: response.razorpay_payment_id,
+                  notes: payNotes,
+                  status: 'pending',
+                })
+                .select('id, status, amount, plan_key, utr_or_payment_id, user_email, payment_method, created_at, verified_at')
+                .single();
+              if (insRow) {
+                setPendingPayment(insRow);
+                supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: insRow.id } }).catch(() => {});
+                supabase.functions.invoke('telegram-notify', { body: { mode: 'payment_alert', payment_id: insRow.id } }).catch(() => {});
+              } else if (insErr) {
+                console.warn('Pending payment record insert failed:', insErr);
+              }
+              setErrorMsg(
+                `Payment received (Payment ID: ${response.razorpay_payment_id}) and activation is being completed automatically. ` +
+                  `Please wait a minute and tap Check Activation Status; if Pass Pro is still not active, email ${SUPPORT_EMAIL} with this Payment ID. Please do not pay again.`
+              );
+              fetchLatestPayment().catch(() => {});
+            }
+          } finally {
+            releaseBusy();
           }
         },
       };
 
       const rzp = new RazorpaySDK(options);
       rzp.on('payment.failed', (resp) => {
-        setErrorMsg(resp?.error?.description || 'The payment failed or was cancelled. No amount was deducted.');
+        checkoutSettled = true;
+        console.warn('Razorpay payment failed:', resp?.error);
+        releaseBusy();
+        setErrorMsg(
+          'The payment could not be completed. If any amount was deducted, it is ' +
+            'auto-refunded by your bank within 5–7 working days. You can try again.'
+        );
       });
       rzp.open();
+      // Busy intentionally stays on: ondismiss / payment.failed / handler
+      // release it when Razorpay reaches a terminal state.
     } catch (err) {
-      setErrorMsg(err?.message || 'Unable to launch Razorpay Checkout right now. Please try again.');
-    } finally {
-      setCheckoutBusy(false);
+      console.warn('Unable to launch Razorpay Checkout:', err);
+      setErrorMsg(GENERIC_CHECKOUT_ERROR);
+      releaseBusy();
     }
   };
 
   const openPolicyLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {
       e.preventDefault();
-      onClose();
+      if (!isPage && onClose) onClose();
       onNavigateRoute(routeKey);
     }
   };
 
+  const realPending = isRecentRealPendingPayment(pendingPayment);
+  const abandonedOrder = isAbandonedOrderPayment(pendingPayment);
+  const staleRealPending =
+    pendingPayment?.status === 'pending' &&
+    String(pendingPayment.utr_or_payment_id || '').startsWith('pay_') &&
+    !realPending;
+  const activeExpiry = profile?.paid_until || profile?.pass_pro_expires_at || '';
+  const activeExpiryLabel = activeExpiry
+    ? new Date(activeExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    : '';
+
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="passpro-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget && onClose) onClose();
-      }}
-      className="fixed inset-0 z-[70] bg-[#0B0E14]/75 backdrop-blur-xs flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overscroll-contain"
+      {...(isPage
+        ? { 'aria-labelledby': 'passpro-modal-title' }
+        : { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'passpro-modal-title' })}
+      onClick={
+        isPage
+          ? undefined
+          : (e) => {
+              if (e.target === e.currentTarget && onClose) onClose();
+            }
+      }
+      className={
+        isPage
+          ? 'min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-4 sm:py-8'
+          : 'fixed inset-0 z-[70] bg-[#0B0E14]/75 backdrop-blur-xs flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overscroll-contain'
+      }
     >
-      <div className="max-w-lg w-full max-h-[calc(100dvh-1.5rem)] rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-y-auto overscroll-contain custom-scrollbar text-[#111827] dark:text-[#F8FAFC] relative">
+      {isPage && (
+        <div className="max-w-3xl mx-auto mb-3">
+          <a
+            href="/pricing"
+            onClick={(e) => openPolicyLink(e, 'pricing')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] hover:underline underline-offset-2"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back to Pricing</span>
+          </a>
+        </div>
+      )}
+      <div
+        className={
+          isPage
+            ? 'max-w-3xl mx-auto w-full rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm text-[#111827] dark:text-[#F8FAFC] relative overflow-hidden'
+            : 'max-w-lg w-full max-h-[calc(100dvh-1.5rem)] rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-y-auto overscroll-contain custom-scrollbar text-[#111827] dark:text-[#F8FAFC] relative'
+        }
+      >
         {/* Sticky Charcoal Masthead (Option 4 Flagship) */}
         <div className="rp-keep-dark sticky top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-r from-[#181B22] to-[#242936] px-4 sm:px-6 py-3.5 border-b border-[#2A303E] text-white">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -476,18 +642,20 @@ export default function PassProModal({
               </div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close Pass Pro dialog"
-            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          {!isPage && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close Pass Pro dialog"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         <div className="p-4 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        {isPaidPro && !referralIntent ? (
+        {isPaidPro && !referralIntent && !forceCheckout ? (
           <div className="text-center py-6 space-y-4">
             <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8" aria-hidden="true" />
@@ -497,6 +665,7 @@ export default function PassProModal({
             </h2>
             <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-sm mx-auto">
               All {TEST_COUNT_LABEL} CBT mock tests, NCERT Science labs and solved PDFs are unlocked on your account ({user?.email}){profile?.pass_pro_plan === 'paid' ? ', with a 100% ad-free experience' : '. Ads still show on points/referral PRO — paid Pass Pro removes them'}.
+              {activeExpiryLabel ? <> Your pass is active until <b>{activeExpiryLabel}</b>.</> : null}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <button
@@ -531,6 +700,19 @@ export default function PassProModal({
                 <Gift className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                 <span>Refer and Earn Points</span>
               </button>
+              {profile?.pass_pro_plan === 'paid' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForceCheckout(true);
+                    setActiveTab('paid');
+                  }}
+                  className="px-5 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Crown className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <span>Renew / Extend Pass Pro</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onClose}
@@ -540,16 +722,18 @@ export default function PassProModal({
               </button>
             </div>
           </div>
-        ) : pendingPayment?.status === 'pending' && !referralIntent ? (
+        ) : realPending && !referralIntent && !forceCheckout ? (
           <div className="text-center py-5 space-y-4">
             <div className="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
               <Clock className="w-7 h-7" />
             </div>
             <h2 id="passpro-modal-title" className="font-display text-xl font-black text-[#111827] dark:text-[#F8FAFC]">
-              Payment Verification Pending
+              Activating Your Pass Pro
             </h2>
             <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-sm mx-auto">
-              We have received your payment reference <b className="text-[#111827] dark:text-white font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). Pass Pro will be activated once manual verification is complete. You can check the status here at any time.
+              We have received your payment reference <b className="text-[#111827] dark:text-white font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). Activation is automatic and usually completes within a minute — please do not pay again. Tap Check Activation Status to refresh, or email{' '}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#EA580C] font-bold hover:underline">{SUPPORT_EMAIL}</a>{' '}
+              with this Payment ID if it stays inactive.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
@@ -593,6 +777,12 @@ export default function PassProModal({
                 <Send className="w-3.5 h-3.5" />
                 <span>Contact Support on Telegram</span>
               </a>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Pass Pro activation help')}`}
+                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs inline-flex items-center gap-1.5"
+              >
+                <span>Email {SUPPORT_EMAIL}</span>
+              </a>
               <button
                 type="button"
                 onClick={openReferralTab}
@@ -611,14 +801,14 @@ export default function PassProModal({
             </div>
           </div>
         ) : (
-          <>
+          <div className="flex flex-col">
             {/* Intro Summary + Active Notice */}
-            <div className="pb-3">
+            <div className="pb-3 order-1">
               <h2 id="passpro-modal-title" className="font-display text-xl sm:text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tracking-tight">
                 Unlock All {TEST_COUNT_LABEL} Mocks &amp; PYQs
               </h2>
               <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-1">
-                New Year Limited Offer: 1 Year + 6 Months FREE (547 Days) — 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
+                Pass Pro base price ₹{payments.passProPrice} — pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift, for 18 months (547 days: 1 Year + 6 Months FREE). 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
               </p>
               {isPaidPro && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
@@ -629,13 +819,15 @@ export default function PassProModal({
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>90-day referral pass active. Upgrade for ₹{payments.passProPrice} (was ₹{payments.passProRegularPrice || 350}) for 18 months ad-free.</span>
+                  <span>90-day referral pass active. Upgrade: base ₹{payments.passProPrice}, pay ₹49 with ₹40 wallet + ₹10 gift — 18 months ad-free.</span>
                 </div>
               )}
             </div>
 
-            {/* Option 4 Segmented Pill Tab Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] mb-4" role="tablist" aria-label="Pass Pro options">
+            {/* Segmented tab switcher — modal only. On the /pass-pro page the
+                buy flow is primary and referral sits below it, no tabs. */}
+            {!isPage && (
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] mb-4 order-1" role="tablist" aria-label="Pass Pro options">
               <button
                 type="button"
                 role="tab"
@@ -673,9 +865,7 @@ export default function PassProModal({
                   {isPaidPro ? (
                     'Pass Pro Status'
                   ) : (
-                    <>
-                      Offer <span className="line-through opacity-75">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice}
-                    </>
+                    <>Offer ₹{payments.passProPrice} → Pay ₹49</>
                   )}
                 </span>
                 <span className={`text-[10px] font-semibold ${activeTab === 'paid' ? 'text-white/90' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>
@@ -683,10 +873,12 @@ export default function PassProModal({
                 </span>
               </button>
             </div>
+            )}
 
-            {/* TAB 1: REFERRAL ENGINE (5-Friend ₹40+₹40 Circle Progress UI + Poster Studio) */}
-            {activeTab === 'referral' && (
-              <div className="space-y-4">
+            {/* REFERRAL ENGINE — modal tab, or secondary section below the
+                buy flow on the page (order-4, after checkout + toggle). */}
+            {(activeTab === 'referral' || (isPage && showReferral)) && (
+              <div className={`space-y-4 ${isPage ? 'order-4 mt-5 pt-5 border-t border-[#DFE3E8] dark:border-[#252B3B]' : ''}`}>
                 <div className="p-3.5 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631]">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
@@ -828,13 +1020,52 @@ export default function PassProModal({
               </div>
             )}
 
-            {/* TAB 2: TIERED PASS PRO CHECKOUT (Option 4 Flagship) */}
-            {activeTab === 'paid' && (
-              <div className="space-y-3.5">
+            {/* CHECKOUT — modal paid tab; on the page always visible first. */}
+            {(activeTab === 'paid' || isPage) && (
+              <div className={`space-y-3.5 ${isPage ? 'order-2' : ''}`}>
+                {abandonedOrder && !successMsg && (
+                  <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 text-[#9A3412] dark:text-[#FDBA74] text-xs font-bold">
+                    Your previous checkout was not completed, so no payment was taken for that order. You can pay again below.
+                  </div>
+                )}
+                {staleRealPending && !successMsg && (
+                  <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 text-[#9A3412] dark:text-[#FDBA74] text-xs font-bold">
+                    An older payment ({pendingPayment.utr_or_payment_id}) is still showing as pending. Please email {SUPPORT_EMAIL} with this Payment ID before paying again, so you are not charged twice.
+                  </div>
+                )}
+                {isPage && (
+                  <section aria-label="Order summary" className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5 text-xs tabular-nums">
+                    <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Order Summary</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold">{activePlan.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro'} · 18 months (547 days)</span>
+                      <span className="font-black">₹{activePlan.price}</span>
+                    </div>
+                    {checkoutQuote.walletApplied > 0 && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Study Wallet</span><span>−₹{checkoutQuote.walletApplied}</span>
+                      </div>
+                    )}
+                    {checkoutQuote.autoCouponApplied > 0 && !checkoutQuote.autoOfferCoversWalletGap && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Auto gift</span><span>−₹{checkoutQuote.autoCouponApplied}</span>
+                      </div>
+                    )}
+                    {checkoutQuote.manualCouponApplied > 0 && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Coupon</span><span>−₹{checkoutQuote.manualCouponApplied}</span>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#DFE3E8] dark:border-[#252B3B]">
+                      <span className="font-black">{checkoutQuote.autoOfferCoversWalletGap ? 'Offer price payable' : 'Total payable'}</span>
+                      <span className="text-base font-black">₹{effectivePrice}</span>
+                    </div>
+                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">One-time payment · No auto-debit · Activates automatically after payment{user ? '' : ' · ₹40 wallet + ₹10 gift apply after free signup'}</p>
+                  </section>
+                )}
                 {Object.keys(planCatalog).length > 1 && (
                   <div>
                     <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2">
-                      Select Membership Plan
+                      {isPage ? 'Step 1 · Select Membership Plan' : 'Select Membership Plan'}
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 text-left" role="radiogroup" aria-label="Choose a plan">
                       {[
@@ -877,12 +1108,14 @@ export default function PassProModal({
                                 {pl.key === 'maha_pack_vip' ? 'Maha Pack VIP (18M)' : 'Pass Pro (18M)'}
                               </div>
                               <div className="text-[10px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
-                                {pl.key === 'maha_pack_vip' ? 'All Exams + Unlimited AI' : '547 Days · CBAT Free'}
+                                {pl.key === 'maha_pack_vip'
+                                  ? 'Separate VIP pack · Unlimited AI'
+                                  : '547 Days · CBAT Free Inside'}
                               </div>
                               <div className="text-base font-black mt-1 tabular-nums text-[#111827] dark:text-white flex items-baseline gap-1.5">
                                 <span>₹{pl.price}</span>
-                                {pl.regularPrice > pl.price && (
-                                  <span className="text-[11px] font-bold text-[#94A3B8] line-through">₹{pl.regularPrice}</span>
+                                {pl.key === 'pass_pro_annual' && (
+                                  <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">→ Pay ₹49</span>
                                 )}
                               </div>
                             </button>
@@ -910,12 +1143,14 @@ export default function PassProModal({
                     <div className="min-w-0">
                       <div className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                         <Wallet className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80] shrink-0" />
-                        <span>Study Wallet: ₹{walletBalance}</span>
+                        <span>{isPage ? 'Step 2 · ' : ''}Study Wallet: {walletKnown ? `₹${walletBalance}` : '—'}</span>
                       </div>
                       <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                        {checkoutQuote.walletAllowedOnPlan
-                          ? 'Applied automatically toward your 18-Month Pass Pro or Maha VIP checkout'
-                          : `Wallet applies to Pass Pro (₹${payments.passProPrice}) and Maha Pack (₹149)`}
+                        {!walletKnown
+                          ? 'Loading your wallet balance… your final payable is confirmed at checkout.'
+                          : checkoutQuote.walletAllowedOnPlan
+                            ? 'Applied automatically toward your 18-Month Pass Pro or Maha VIP checkout'
+                            : `Wallet applies to Pass Pro (₹${payments.passProPrice}) and Maha Pack (₹149)`}
                       </div>
                     </div>
                     {checkoutQuote.walletAllowedOnPlan && walletBalance > 0 && (
@@ -992,15 +1227,10 @@ export default function PassProModal({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="text-lg font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums flex flex-wrap items-baseline gap-1.5">
-                        <span>Total payable ₹{effectivePrice}</span>
-                        {activePlan.regularPrice > effectivePrice && (
-                          <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] line-through">
-                            ₹{activePlan.regularPrice}
-                          </span>
-                        )}
+                        <span>{checkoutQuote.autoOfferCoversWalletGap ? 'Offer price' : 'Total payable'} ₹{effectivePrice}</span>
                         {checkoutQuote.totalDiscount > 0 && (
                           <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
-                            (offer ₹{activePlan.price})
+                            (base ₹{activePlan.price})
                           </span>
                         )}
                       </div>
@@ -1012,7 +1242,13 @@ export default function PassProModal({
                       {checkoutQuote.autoCouponApplied > 0 ? 'Gift Auto-Applied' : 'No Auto-Debit'}
                     </span>
                   </div>
-                  {checkoutQuote.totalDiscount > 0 && (
+                  {checkoutQuote.totalDiscount > 0 && checkoutQuote.autoOfferCoversWalletGap && (
+                    <div className="text-[11px] font-extrabold text-[#15803D] dark:text-[#4ADE80]">
+                      Offer price ₹{effectivePrice} applied on the ₹{activePlan.price} base price
+                      {checkoutQuote.walletApplied > 0 ? ` (includes wallet −₹${checkoutQuote.walletApplied})` : ''}
+                    </div>
+                  )}
+                  {checkoutQuote.totalDiscount > 0 && !checkoutQuote.autoOfferCoversWalletGap && (
                     <div className="text-[11px] font-extrabold text-[#15803D] dark:text-[#4ADE80]">
                       You save ₹{checkoutQuote.totalDiscount}
                       {checkoutQuote.walletApplied > 0 ? ` (wallet −₹${checkoutQuote.walletApplied}` : ''}
@@ -1032,12 +1268,31 @@ export default function PassProModal({
                     <ShieldOff className="w-3.5 h-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
                     <span>{activePlan.tagline}</span>
                   </div>
+                  {activePlan.key === 'maha_pack_vip' && (
+                    <p className="text-[10.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                      Maha Pack VIP is a separate pack — it is not included in Pass Pro. CBAT practice is free inside Pass Pro.
+                    </p>
+                  )}
                 </div>
 
                 {successMsg && (
-                  <div className="p-3 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631] text-[#15803D] dark:text-[#4ADE80] text-xs font-bold flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>{successMsg}</span>
+                  <div className="p-4 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631] text-[#15803D] dark:text-[#4ADE80] text-xs font-bold space-y-3">
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        {successMsg}
+                        {successExpiry
+                          ? ` Valid until ${new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.`
+                          : ''}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="w-full min-h-[44px] py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-extrabold text-xs sm:text-sm cursor-pointer transition-colors"
+                    >
+                      Start Practising
+                    </button>
                   </div>
                 )}
 
@@ -1090,6 +1345,12 @@ export default function PassProModal({
                       ))}
                     </div>
 
+                    {renewConfirm && !successMsg && (
+                      <div role="alert" className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 text-[#9A3412] dark:text-[#FDBA74] text-xs font-bold">
+                        Your Pass Pro is already active{activeExpiryLabel ? ` until ${activeExpiryLabel}` : ''}. Renewing adds 547 days from your current expiry date — no days are lost. Tap Pay again to confirm the renewal.
+                      </div>
+                    )}
+
                     <button
                       type="button"
                       disabled={checkoutBusy}
@@ -1099,16 +1360,16 @@ export default function PassProModal({
                       <Lock className="w-4 h-4" />
                       <span>
                         {checkoutBusy
-                          ? 'Opening Secure Razorpay Checkout…'
-                          : `Pay ₹${effectivePrice} Instantly via Razorpay`}
+                          ? 'Processing… please do not close this page'
+                          : renewConfirm
+                            ? `Confirm Renewal — Pay ₹${effectivePrice} via Razorpay`
+                            : `Pay ₹${effectivePrice} Instantly via Razorpay`}
                       </span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
                     <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed text-center">
-                      {!hasRazorpayKey && runtimeRzp.checked
-                        ? 'Finalizing Razorpay server keys — once RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET are saved in Supabase Secrets, checkout opens here instantly.'
-                        : 'Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment.'}
+                      Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment. Need help? Email {SUPPORT_EMAIL}.
                     </p>
                   </div>
                 )}
@@ -1133,7 +1394,24 @@ export default function PassProModal({
                 </div>
               </div>
             )}
-          </>
+
+            {isPage && (
+              <div className="order-3 mt-5 pt-5 border-t border-[#DFE3E8] dark:border-[#252B3B]">
+                <button
+                  type="button"
+                  aria-expanded={showReferral}
+                  onClick={() => setShowReferral((v) => !v)}
+                  className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Gift className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    Refer Friends &amp; Earn ₹40 Study Wallet Each
+                  </span>
+                  <span className="text-[#EA580C]">{showReferral ? 'Hide' : 'Show'}</span>
+                </button>
+              </div>
+            )}
+          </div>
         )}
         </div>
       </div>

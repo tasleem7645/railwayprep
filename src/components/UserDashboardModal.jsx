@@ -814,7 +814,7 @@ export default function UserDashboardModal({
                   title="Study Wallet"
                 >
                   <Wallet className="w-3.5 h-3.5 text-[#4ADE80]" />
-                  <span className="tabular-nums">₹{getEffectiveWalletBalance(profile, user)}</span>
+                  <span className="tabular-nums">₹{getEffectiveWalletBalance(profile, user) ?? '—'}</span>
                 </button>
               </div>
 
@@ -1273,7 +1273,7 @@ export default function UserDashboardModal({
                       <div>
                         <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Wallet Balance</div>
                         <div className="text-base font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
-                          ₹{getEffectiveWalletBalance(profile, user)}
+                          ₹{getEffectiveWalletBalance(profile, user) ?? '—'}
                         </div>
                       </div>
                       <div className="text-right">
@@ -1914,7 +1914,7 @@ export default function UserDashboardModal({
                   <div className="text-[#5B6570] dark:text-[#94A3B8]">Study Wallet Balance</div>
                   <div className="font-black text-[#16A34A] dark:text-[#4ADE80] text-sm mt-1 flex items-center gap-1.5 tabular-nums">
                     <Wallet className="w-3.5 h-3.5" />
-                    <span>₹{getEffectiveWalletBalance(profile, user)}</span>
+                    <span>₹{getEffectiveWalletBalance(profile, user) ?? '—'}</span>
                   </div>
                   <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
                     {hasPassPro
