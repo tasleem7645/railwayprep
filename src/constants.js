@@ -9,5 +9,5 @@
 //   (src/data/pyqWeightageStatsData.js summary.totalUniqueQuestions).
 // Exact per-exam / per-chapter figures inside analytics views still come
 // from their data files; headline marketing counts must use these labels.
-export const TEST_COUNT_LABEL = '3,880+';
+export const TEST_COUNT_LABEL = '4,090+';
 export const PYQ_COUNT_LABEL = '21,483+';
