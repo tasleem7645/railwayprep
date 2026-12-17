@@ -1509,8 +1509,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_79522437c432.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_d62b0b69a569.webp) का मान ज्ञात करें।"
+      "en": "Find the value of $\\left[\\frac{2\\cos A}{(1 - \\sin A)} + \\frac{2\\cos A}{(1 + \\sin A)}\\right] \\times 3\\sqrt{\\sec^2 A - 1}$.",
+      "hi": "$\\left[\\frac{2\\cos A}{(1 - \\sin A)} + \\frac{2\\cos A}{(1 + \\sin A)}\\right] \\times 3\\sqrt{\\sec^2 A - 1}$ का मान ज्ञात करें।"
     },
     "options": {
       "en": [
@@ -1577,7 +1577,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_552b073ecae4.webp)",
+      "en": "What is the mode of the data given below? [Give your answer correct to 2 decimal places.]\n\n| Age in years | 15-25 | 25-35 | 35-45 | 45-55 | 55-65 | 65-75 | 75-85 |\n|---|---|---|---|---|---|---|---|\n| No. of patients | 31 | 34 | 13 | 19 | 30 | 28 | 29 |",
       "hi": "नीचे दिए गए आँकड़ों का बहुलक ज्ञात कीजिए। [दशमलव के 2 स्थानों तक उत्तर दीजिए।] वर्षों में आयु 15-25 25-35 35-45 45-55 55-65 65-75 75-85 मरीजों की संख्या 31 34 13 19 30 28 29"
     },
     "options": {
@@ -1611,8 +1611,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_97770a3b2620.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_dbf2f766f480.webp) है तथा ![fig](/crops/ntpcgrad2024/hi_1a182467fcc4.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_b6bae1f77c47.webp) का मान ज्ञात कीजिए।"
+      "en": "If $x + \\frac{1}{x} = \\sqrt{5}$, $x > 0$, find the value of $x^4 + \\frac{1}{x^4}$.",
+      "hi": "यदि $x + \\frac{1}{x} = \\sqrt{5}$ है तथा $x > 0$ है, तो $x^4 + \\frac{1}{x^4}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1985,21 +1985,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_d07d3ced326f.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_70ca2531c604.webp) को ![fig](/crops/ntpcgrad2024/hi_86e322b1165b.webp) के रूप में व्यक्त करें, जहां ![fig](/crops/ntpcgrad2024/hi_fbca03462c06.webp) और ![fig](/crops/ntpcgrad2024/hi_316a50bb35fd.webp) पूर्णांक हैं तथा ![fig](/crops/ntpcgrad2024/hi_fb325523b506.webp) है।"
+      "en": "Express $0.\\overline{583}$ in the form $\\frac{p}{q}$, where p and q are integers and $q \\ne 0$.",
+      "hi": "$0.\\overline{583}$ को $\\frac{p}{q}$ के रूप में व्यक्त करें, जहां $p$ और $q$ पूर्णांक हैं तथा $q \\ne 0$ है।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_5b7390a029fc.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5c5cfcc895ad.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0e24010eab09.webp)",
-        "![fig](/crops/ntpcgrad2024/en_d165ac0ad508.webp)"
+        "$\\frac{277}{333}$",
+        "$\\frac{583}{999}$",
+        "$\\frac{141}{256}$",
+        "$\\frac{141}{499}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_5b7390a029fc.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5c5cfcc895ad.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0e24010eab09.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_d165ac0ad508.webp)"
+        "$\\frac{277}{333}$",
+        "$\\frac{583}{999}$",
+        "$\\frac{141}{256}$",
+        "$\\frac{141}{499}$"
       ]
     },
     "correctIndex": 1,
@@ -2019,21 +2019,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_c302e3994b44.webp)",
+      "en": "The average of three numbers is 154. The first number is twice the second and the second number is twice the third. What is the first number?",
       "hi": "तीन संख्‍याओं का औसत 154 है। पहली संख्‍या , दूसरी संख्‍या की दो गुनी है और दूसरी संख्‍या , तीसरी की दो गुनी है। पहली संख्‍या ज्ञात करें।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_bf007bc672f2.webp)",
-        "![fig](/crops/ntpcgrad2024/en_be25ce0b8757.webp)",
-        "![fig](/crops/ntpcgrad2024/en_a638db234fa5.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5c8afc40fce5.webp)"
+        "252",
+        "258",
+        "268",
+        "264"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_bf007bc672f2.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_be25ce0b8757.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_a638db234fa5.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5c8afc40fce5.webp)"
+        "252",
+        "258",
+        "268",
+        "264"
       ]
     },
     "correctIndex": 3,
@@ -2393,21 +2393,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_dff5ae69960c.webp)",
-      "hi": "यदि किसी संख्या का 20% किसी अन्य संख्या के ![fig](/crops/ntpcgrad2024/hi_ab81d359657d.webp) वें भाग के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
+      "en": "If 20% of a number is equal to $\\frac{3}{4}$ of another number, then what is the ratio of the first number to the second number?",
+      "hi": "यदि किसी संख्या का 20% किसी अन्य संख्या के $\\frac{3}{4}$ वें भाग के बराबर है, तो पहली संख्या संख्या और दूसरी संख्या का अनुपात ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_875e2de08b0f.webp)",
-        "![fig](/crops/ntpcgrad2024/en_9989f14991d7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_86432122e3a9.webp)",
-        "![fig](/crops/ntpcgrad2024/en_bccecd2d1fb6.webp)"
+        "10 : 7",
+        "15 : 4",
+        "13 : 5",
+        "20 : 1"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_875e2de08b0f.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_9989f14991d7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_86432122e3a9.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_bccecd2d1fb6.webp)"
+        "10 : 7",
+        "15 : 4",
+        "13 : 5",
+        "20 : 1"
       ]
     },
     "correctIndex": 1,
@@ -2699,8 +2699,8 @@
     "subject": "General Intelligence & Reasoning",
     "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 3)",
     "question": {
-      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is a number and the last element is a symbol, then the codes for the first and last element are interchanged.\n(ii) If the first element is divisible by 2 and the last element is divisible by 3, then the first and last elements are to be coded *.\n(iii) If the first element is a symbol and the last element is an even number, then their codes (i.e. first and last element) are to be changed to the code for 3. What is the code for the following?\n@&238",
-      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव एक संख्या है और अंतिम अवयव एक प्रतीक है, तो पहले और अंतिम अवयव के कू ट आपस में बदल दिए जाने हैं।\n(ii) यदि पहला अवयव 2 से विभाज्य है और अंतिम अवयव 3 से विभाज्य है, तो पहले और अंतिम अवयवों को * कू टबद्ध किया जाना है।\n(iii) यदि पहला अवयव एक प्रतीक है और अंतिम अवयव एक सम संख्या है, तो उनके कू ट (अर्थात पहले और अंतिम अवयव) को 3 के कू ट में बदला जाना है।\nनिम्नलिखित के लिए कू ट क्या है?\n@&238"
+      "en": "In this question, a group of numbers/symbols are coded using letter codes as per the codes given below and the conditions that follow. The correct combination of codes (following only the condition/s that apply) is your answer. Note: If none of the conditions apply, then codes for the respective number/symbol are to be followed directly as given in the table. Conditions:\n(i) If the first element is a number and the last element is a symbol, then the codes for the first and last element are interchanged.\n(ii) If the first element is divisible by 2 and the last element is divisible by 3, then the first and last elements are to be coded *.\n(iii) If the first element is a symbol and the last element is an even number, then their codes (i.e. first and last element) are to be changed to the code for 3. What is the code for the following?\n@&238\n\n| Number/symbol | 4 | # | \\$ | 7 | 9 | 2 | 6 | @ | 3 | & | 5 | + | % | 8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Code | B | W | Q | C | A | T | J | N | P | D | G | E | Y | S |",
+      "hi": "इस प्रश्न में, संख्याओं और प्रतीकों के एक समूह को नीचे दिए गए अक्षर कू ट का उपयोग करके कू टबद्ध किया गया है तथा उसके बाद नीचे शर्तें दी गई हैं। कू टों का सही संयोजन (के वल लागू होने वाली शर्त/शर्तों का पालन करते हुए) आपका उत्तर है।\nनोट: यदि कोई भी शर्त लागू नहीं होती है, तो संबंधित संख्या/प्रतीक के लिए कू ट का प्रत्यक्ष रूप से पालन किया जाना चाहिए, जैसा कि तालिका में दिया गया है।\nसंदर्भ:\nNumber/symbol - संख्या/प्रतीक\nCode - कू ट\nशर्तें:\n(i) यदि पहला अवयव एक संख्या है और अंतिम अवयव एक प्रतीक है, तो पहले और अंतिम अवयव के कू ट आपस में बदल दिए जाने हैं।\n(ii) यदि पहला अवयव 2 से विभाज्य है और अंतिम अवयव 3 से विभाज्य है, तो पहले और अंतिम अवयवों को * कू टबद्ध किया जाना है।\n(iii) यदि पहला अवयव एक प्रतीक है और अंतिम अवयव एक सम संख्या है, तो उनके कू ट (अर्थात पहले और अंतिम अवयव) को 3 के कू ट में बदला जाना है।\nनिम्नलिखित के लिए कू ट क्या है?\n@&238\n\n| संख्या/प्रतीक | 4 | # | \\$ | 7 | 9 | 2 | 6 | @ | 3 | & | 5 | + | % | 8 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| कोड | B | W | Q | C | A | T | J | N | P | D | G | E | Y | S |"
     },
     "options": {
       "en": [
@@ -2723,10 +2723,7 @@
       "keyConcept": "Mathematical Operations & Number Analogy",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option C (PDTPP) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प C (PDTPP) सही उत्तर है।"
-    },
-    "image_en": "/crops/ntpcgrad2024/en_4e523420cf01.webp",
-    "image": "/crops/ntpcgrad2024/en_4e523420cf01.webp",
-    "image_hi": "/crops/ntpcgrad2024/hi_4e523420cf01.webp"
+    }
   },
   {
     "id": 80,

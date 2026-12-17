@@ -1407,8 +1407,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_88ed3e67c610.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_6a25fb9ff98b.webp) में, ![fig](/crops/ntpcgrad2024/hi_9113bd51db37.webp) है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 17 cm और AD = 14 cm है, तो ![fig](/crops/ntpcgrad2024/hi_c23c10aa8477.webp) के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात क्या है?"
+      "en": "In $\\triangle ABC$, $DE \\parallel AC$, where D and E are the points on sides AB and BC, respectively. If $BD = 17$ cm and $AD = 14$ cm, then what is the ratio of the area of $\\triangle BDE$ to that of the trapezium ADEC?",
+      "hi": "$\\triangle ABC$ में, $DE \\parallel AC$ है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 17 cm और AD = 14 cm है, तो $\\triangle BDE$ के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात क्या है?"
     },
     "options": {
       "en": [
@@ -1543,21 +1543,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_563bb793e69a.webp)",
+      "en": "Three water pipes m, n and p, take 5, 6 and 12 hours, respectively, to fill a water tank. If all three pipes are opened at the same time, then the required time to fill the water tank will be:",
       "hi": "तीन वॉटर पाइप m, n और p, एक पानी की टंकी को भरने में क्रमशः 5, 6 और 12 घंटे लेते हैं। यदि तीनों पाइप एक ही समय पर खोले जाते हैं, तो पानी की टंकी को भरने में लगने वाला समय ज्ञात कीजिए। (hours = घंटा)"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_08e7a276a635.webp)",
-        "![fig](/crops/ntpcgrad2024/en_9930e1cd6b9b.webp)",
-        "![fig](/crops/ntpcgrad2024/en_bd237fe8d7b5.webp)",
-        "![fig](/crops/ntpcgrad2024/en_22c0f694ef6e.webp)"
+        "$2\\frac{1}{9}$ hours",
+        "$2\\frac{2}{7}$ hours",
+        "$1\\frac{1}{9}$ hours",
+        "$2\\frac{2}{9}$ hours"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_08e7a276a635.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_9930e1cd6b9b.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_bd237fe8d7b5.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_22c0f694ef6e.webp)"
+        "$2\\frac{1}{9}$ hours",
+        "$2\\frac{2}{7}$ hours",
+        "$1\\frac{1}{9}$ hours",
+        "$2\\frac{2}{9}$ hours"
       ]
     },
     "correctIndex": 3,
@@ -1577,21 +1577,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_6a31cb9d7330.webp)",
+      "en": "The average of fifty numbers is 34. If two numbers, namely 34 and 22 are discarded, the average of the remaining numbers is:",
       "hi": "पचास संख्‍याओं का औसत 34 है। यदि दो संख्‍याएं अर्थात 34 और 22 हटा दी जाएं तो शेष संख्‍याओं का औसत ज्ञात करें।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_3222651527b4.webp)",
-        "![fig](/crops/ntpcgrad2024/en_2d9053bd0e7c.webp)",
-        "![fig](/crops/ntpcgrad2024/en_78f0c26c220e.webp)",
-        "![fig](/crops/ntpcgrad2024/en_455db1751e63.webp)"
+        "34.25",
+        "31.25",
+        "32.25",
+        "35.25"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_3222651527b4.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_2d9053bd0e7c.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_78f0c26c220e.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_455db1751e63.webp)"
+        "34.25",
+        "31.25",
+        "32.25",
+        "35.25"
       ]
     },
     "correctIndex": 0,
@@ -1611,8 +1611,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_93574145352b.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_ec7b8432a19c.webp) का मान ज्ञात कीजिए।"
+      "en": "Find the value of $\\frac{(3 + 3\\tan^2 A)\\cot A}{(1 + \\cot^2 A)\\sec A}$.",
+      "hi": "$\\frac{(3 + 3\\tan^2 A)\\cot A}{(1 + \\cot^2 A)\\sec A}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1679,7 +1679,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_36538ef04237.webp)",
+      "en": "ABCD is a quadrilateral in which $AB \\parallel DC$, and E and F are the mid points of the diagonals AC and BD, respectively. If $AB = 30$ cm, $BC = 20$ cm, $DC = 86$ cm and $AD = 84$ cm, then what is the length (in cm) of EF?",
       "hi": "ABCD एक चतुर्भुज है जिसमें AB || DC है, तथा E और F क्रमशः विकर्ण AC और BD के मध्य बिंदु हैं। यदि AB = 30 cm, BC = 20 cm, DC = 86 cm और AD = 84 cm है, तो EF की लंबाई (cm में) कितनी है?"
     },
     "options": {
@@ -1747,8 +1747,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_97f87b7b524a.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_c942fa80c12b.webp) और ![fig](/crops/ntpcgrad2024/hi_b93964db4394.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_f59ab63032e1.webp) का मान ज्ञात कीजिए।"
+      "en": "If $5x + 4y = 12$ and $xy = 2$, then find the value of $125x^3 + 64y^3$.",
+      "hi": "यदि $5x + 4y = 12$ और $xy = 2$ है, तो $125x^3 + 64y^3$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2019,7 +2019,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_ba4d6eb375e7.webp)",
+      "en": "What is the mode of the data given below? [Give your answer correct to 2 decimal places.]\n\n| Age in years | 15-25 | 25-35 | 35-45 | 45-55 | 55-65 | 65-75 | 75-85 |\n|---|---|---|---|---|---|---|---|\n| No. of patients | 14 | 32 | 39 | 38 | 10 | 36 | 22 |",
       "hi": "नीचे दिए गए आँकड़ों का बहुलक ज्ञात कीजिए। [दशमलव के 2 स्थानों तक उत्तर दीजिए।] वर्षों में आयु 15-25 25-35 35-45 45-55 55-65 65-75 75-85 मरीजों की संख्या 14 32 39 38 10 36 22"
     },
     "options": {
@@ -2121,21 +2121,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_3e749a66fe15.webp)",
-      "hi": "निम्नलिखित समीकरण में दोनों प्रश्न-चिह्नों को किस धनात्मक संख्या द्वारा प्रतिस्थापित किया जाना चाहिए?\n![fig](/crops/ntpcgrad2024/hi_4778bf1086cc.webp)"
+      "en": "Which positive number should replace both question marks in the following equation? $\\frac{?}{11} = \\frac{275}{?}$",
+      "hi": "निम्नलिखित समीकरण में दोनों प्रश्न-चिह्नों को किस धनात्मक संख्या द्वारा प्रतिस्थापित किया जाना चाहिए?\n$\\frac{?}{11} = \\frac{275}{?}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_c5332e31bbf5.webp)",
-        "![fig](/crops/ntpcgrad2024/en_fea67f985bd1.webp)",
-        "![fig](/crops/ntpcgrad2024/en_7ca2b6bc8587.webp)",
-        "![fig](/crops/ntpcgrad2024/en_40861750f3fb.webp)"
+        "54",
+        "55",
+        "49",
+        "46"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_c5332e31bbf5.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_fea67f985bd1.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_7ca2b6bc8587.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_40861750f3fb.webp)"
+        "54",
+        "55",
+        "49",
+        "46"
       ]
     },
     "correctIndex": 1,
@@ -2189,8 +2189,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 05/2024 (21 Jun 2025 Shift 1)",
     "question": {
-      "en": "The curved surface area of a cone is 2970 cm 2 , and its diameter is 70 cm. What is its total surface area (in cm 2 )?\n![fig](/crops/ntpcgrad2024/en_fbe7192c3995.webp)",
-      "hi": "एक शंकु का वक्र पृष्ठीय क्षेत्रफल 2970 cm 2 है, तथा इसका व्यास 70 cm है। इसका सम्‍पूर्ण पृष्ठीय क्षेत्रफल (cm 2 में) कितना है?\n(π = ![fig](/crops/ntpcgrad2024/hi_2a73ede9c715.webp) का उपयोग करें)"
+      "en": "The curved surface area of a cone is 2970 cm 2 , and its diameter is 70 cm. What is its total surface area (in cm 2 )?\nUse $\\pi = \\frac{22}{7}$",
+      "hi": "एक शंकु का वक्र पृष्ठीय क्षेत्रफल 2970 cm 2 है, तथा इसका व्यास 70 cm है। इसका सम्‍पूर्ण पृष्ठीय क्षेत्रफल (cm 2 में) कितना है?\n(π = $\\frac{22}{7}$ का उपयोग करें)"
     },
     "options": {
       "en": [

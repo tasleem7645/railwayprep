@@ -1441,8 +1441,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_6eb9a985587b.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_6a25fb9ff98b.webp) में, ![fig](/crops/ntpcgrad2024/hi_9113bd51db37.webp) है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 12 cm और AD = 11 cm है, तो ![fig](/crops/ntpcgrad2024/hi_c23c10aa8477.webp) के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात ज्ञात कीजिए।"
+      "en": "In $\\triangle ABC$, $DE \\parallel AC$, where D and E are the points on sides AB and BC, respectively. If $BD = 12$ cm and $AD = 11$ cm, then what is the ratio of the area of $\\triangle BDE$ to that of the trapezium ADEC?",
+      "hi": "$\\triangle ABC$ में, $DE \\parallel AC$ है, जहाँ D और E क्रमशः भुजाओं AB और BC पर स्थित बिंदु हैं। यदि BD = 12 cm और AD = 11 cm है, तो $\\triangle BDE$ के क्षेत्रफल और समलम्ब चतुर्भुज ADEC के क्षेत्रफल का अनुपात ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1475,21 +1475,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_82b48e06dff9.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad2024/hi_84e47b4f6879.webp) है, तो ![fig](/crops/ntpcgrad2024/hi_b546557f9a92.webp) का मान ज्ञात करें।"
+      "en": "If $\\sqrt{3} \\tan A = 3 \\sin A$, find the value of $(2\\sqrt{3} \\operatorname{cosec} A \\times \\tan A)$.",
+      "hi": "यदि $\\sqrt{3} \\tan A = 3 \\sin A$ है, तो $(2\\sqrt{3} \\operatorname{cosec} A \\times \\tan A)$ का मान ज्ञात करें।"
     },
     "options": {
       "en": [
         "6",
-        "![fig](/crops/ntpcgrad2024/en_5806575c0775.webp)",
+        "$2\\sqrt{3}$",
         "2",
-        "![fig](/crops/ntpcgrad2024/en_e21c3a57078d.webp)"
+        "$\\sqrt{3}$"
       ],
       "hi": [
         "6",
-        "![fig](/crops/ntpcgrad2024/hi_5806575c0775.webp)",
+        "$2\\sqrt{3}$",
         "2",
-        "![fig](/crops/ntpcgrad2024/hi_e21c3a57078d.webp)"
+        "$\\sqrt{3}$"
       ]
     },
     "correctIndex": 0,
@@ -1718,16 +1718,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_32fa78977b56.webp)",
-        "![fig](/crops/ntpcgrad2024/en_407897052124.webp)",
-        "![fig](/crops/ntpcgrad2024/en_fae59b22b280.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e2538d47802d.webp)"
+        "$\\frac{50}{7}$% loss",
+        "70% gain",
+        "$\\frac{50}{7}$% gain",
+        "70% loss"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_076f3216e8ff.webp) लाभ",
-        "![fig](/crops/ntpcgrad2024/hi_ce0751854341.webp) लाभ",
-        "![fig](/crops/ntpcgrad2024/hi_076f3216e8ff.webp) हानि",
-        "![fig](/crops/ntpcgrad2024/hi_ce0751854341.webp) हानि"
+        "$\\frac{50}{7}$% हानि लाभ",
+        "70% लाभ लाभ",
+        "$\\frac{50}{7}$% हानि हानि",
+        "70% लाभ हानि"
       ]
     },
     "correctIndex": 3,
@@ -1854,16 +1854,16 @@
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_94ccb39895dc.webp)",
-        "![fig](/crops/ntpcgrad2024/en_ff82f21b1b41.webp)",
-        "![fig](/crops/ntpcgrad2024/en_0a25ce1bfb5c.webp)",
-        "![fig](/crops/ntpcgrad2024/en_21561577c9ed.webp)"
+        "10",
+        "15",
+        "18",
+        "16"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_94ccb39895dc.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_ff82f21b1b41.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_0a25ce1bfb5c.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_21561577c9ed.webp)"
+        "10",
+        "15",
+        "18",
+        "16"
       ]
     },
     "correctIndex": 0,
@@ -2223,21 +2223,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_7dd902da5be0.webp)",
-      "hi": "निम्नलिखित समीकरण में दोनों प्रश्न-चिह्नों को किस धनात्मक संख्या द्वारा प्रतिस्थापित किया जाना चाहिए?\n![fig](/crops/ntpcgrad2024/hi_944248ee0ea3.webp)"
+      "en": "Which positive number should replace both question marks in the following equation? $\\frac{?}{56} = \\frac{504}{?}$",
+      "hi": "निम्नलिखित समीकरण में दोनों प्रश्न-चिह्नों को किस धनात्मक संख्या द्वारा प्रतिस्थापित किया जाना चाहिए?\n$\\frac{?}{56} = \\frac{504}{?}$"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_5d43a9bb94ef.webp)",
-        "![fig](/crops/ntpcgrad2024/en_edca758665fd.webp)",
-        "![fig](/crops/ntpcgrad2024/en_5baa43bc7cb9.webp)",
-        "![fig](/crops/ntpcgrad2024/en_718bd2a0a38b.webp)"
+        "174",
+        "184",
+        "168",
+        "183"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_5d43a9bb94ef.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_edca758665fd.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_5baa43bc7cb9.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_718bd2a0a38b.webp)"
+        "174",
+        "184",
+        "168",
+        "183"
       ]
     },
     "correctIndex": 2,
@@ -2325,21 +2325,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_78cf956785b3.webp)",
-      "hi": "![fig](/crops/ntpcgrad2024/hi_93fedebbf7c7.webp) के मूल ज्ञात करें।"
+      "en": "Find the roots of $x^{-4} - 10x^{-2} + 9 = 0$.",
+      "hi": "$x^{-4} - 10x^{-2} + 9 = 0$ के मूल ज्ञात करें।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad2024/en_04b8cba7ff56.webp)",
-        "![fig](/crops/ntpcgrad2024/en_f9069ade209a.webp)",
-        "![fig](/crops/ntpcgrad2024/en_e3f0077e64b7.webp)",
-        "![fig](/crops/ntpcgrad2024/en_cf95b8366d2b.webp)"
+        "$\\pm 1, \\pm \\frac{1}{4}$",
+        "$\\pm 1, \\pm \\frac{1}{3}$",
+        "$\\pm 1, \\pm \\frac{1}{5}$",
+        "$\\pm 1, \\pm \\frac{2}{3}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad2024/hi_04b8cba7ff56.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_f9069ade209a.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_e3f0077e64b7.webp)",
-        "![fig](/crops/ntpcgrad2024/hi_cf95b8366d2b.webp)"
+        "$\\pm 1, \\pm \\frac{1}{4}$",
+        "$\\pm 1, \\pm \\frac{1}{3}$",
+        "$\\pm 1, \\pm \\frac{1}{5}$",
+        "$\\pm 1, \\pm \\frac{2}{3}$"
       ]
     },
     "correctIndex": 1,
@@ -2359,7 +2359,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_f5abfe05681a.webp)",
+      "en": "The product of two numbers x and y is 45 and their sum is 14. Find the sum of their cubes.",
       "hi": "दो संख्याओं x और y का गुणनफल 45 है तथा उनका योगफल 14 है। उनके घनों का योगफल ज्ञात कीजिए।"
     },
     "options": {
@@ -2393,8 +2393,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 05/2024 (20 Jun 2025 Shift 2)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad2024/en_765f13a0b060.webp)",
-      "hi": "एक इलेक्ट्रिक पंप एक टैंक को 6 घंटे में भर सकता है। टैंक में रिसाव के कारण, टैंक को भरने में ![fig](/crops/ntpcgrad2024/hi_e9a734981f64.webp) घंटे लगते हैं। यदि इस अवधि के दौरान किसी अन्य बिंदु से पानी टैंक में न तो आता है और न ही बाहर जाता है, तो इस रिसाव से पूरा टैंक कितने समय में खाली हो जाएगा?"
+      "en": "An electric pump can fill a tank in 6 hours. Due to a leakage in the tank, it takes $7\\frac{1}{2}$ hours to fill the tank. How much time will this leak take to empty the full tank if water does not get in or out of the tank through any other point during this period?",
+      "hi": "एक इलेक्ट्रिक पंप एक टैंक को 6 घंटे में भर सकता है। टैंक में रिसाव के कारण, टैंक को भरने में $7\\frac{1}{2}$ घंटे लगते हैं। यदि इस अवधि के दौरान किसी अन्य बिंदु से पानी टैंक में न तो आता है और न ही बाहर जाता है, तो इस रिसाव से पूरा टैंक कितने समय में खाली हो जाएगा?"
     },
     "options": {
       "en": [
