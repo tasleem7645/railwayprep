@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460" viewBox="0 0 400 460">
+<rect width="400" height="460" fill="white"/>
+<g stroke="black" stroke-width="2.5" fill="none">
+<line x1="70" y1="55" x2="70" y2="425"/>
+<line x1="200" y1="55" x2="200" y2="425" stroke-dasharray="10 8"/>
+<line x1="330" y1="55" x2="330" y2="425"/>
+<path d="M 70 55 l -13 18 M 70 55 l 13 18 M 200 55 l -13 18 M 200 55 l 13 18 M 330 55 l -13 18 M 330 55 l 13 18"/>
+<path d="M 70 425 l -13 -18 M 70 425 l 13 -18 M 200 425 l -13 -18 M 200 425 l 13 -18 M 330 425 l -13 -18 M 330 425 l 13 -18"/>
+<path d="M 70 330 L 200 235 L 330 330"/>
+<path d="M 168 258 A 40 40 0 0 0 200 275"/>
+<path d="M 232 258 A 40 40 0 0 1 200 275"/>
+</g>
+<g font-family="serif" font-size="30" fill="black">
+<text x="62" y="38">l</text><text x="192" y="38">m</text><text x="322" y="38">n</text>
+<text x="172" y="292" font-size="24">x</text><text x="212" y="292" font-size="24">y</text>
+<text x="78" y="372" font-size="22" transform="rotate(52 78 372)">α = 130°</text>
+<text x="268" y="300" font-size="22" transform="rotate(52 268 300)">β = 50°</text>
+</g>
+</svg>

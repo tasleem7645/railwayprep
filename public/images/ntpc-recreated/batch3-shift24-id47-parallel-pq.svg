@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="380" viewBox="0 0 460 380">
+<rect width="460" height="380" fill="white"/>
+<g stroke="black" stroke-width="2.5" fill="none">
+<line x1="40" y1="120" x2="400" y2="120"/>
+<line x1="40" y1="270" x2="400" y2="270"/>
+<line x1="120" y1="360" x2="330" y2="40"/>
+<path d="M 300 120 A 42 42 0 0 0 282 88"/>
+<path d="M 150 270 L 205 238"/>
+</g>
+<g font-family="serif" font-size="30" fill="black">
+<text x="408" y="130">P</text><text x="408" y="280">Q</text>
+<text x="312" y="92" font-size="24">x°</text>
+<text x="110" y="228" font-size="24">48° + x°</text>
+</g>
+</svg>
