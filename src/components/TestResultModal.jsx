@@ -32,6 +32,7 @@ import ExpectedCutoffCard from './ExpectedCutoffCard';
 import ShiftLeaderboardTab from './ShiftLeaderboardTab';
 import ShareScoreCardModal from './ShareScoreCardModal';
 import TelegramCta from './TelegramCta';
+import PushPermissionPrompt from './PushPermissionPrompt';
 import ReportQuestionModal from './ReportQuestionModal';
 import { getCutoffBenchmark, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import { renderPrintableShiftWindow } from '../utils/shiftPdfGenerator';
@@ -1048,6 +1049,7 @@ export default function TestResultModal({
           {/* =========================================================== */}
           {activeTab === 'overview' && (
             <>
+              {!isHistoricalReview && <PushPermissionPrompt user={user} profile={profile} />}
               {/* Friend Challenge Win/Loss Banner if opened via 1v1 challenge link */}
               {test.challengedBy && (
                 <section

@@ -240,7 +240,7 @@ export function ChangePasswordCard({ user }) {
 export function SettingsExtras({ user, profile, onRefreshProfile }) {
   const [name, setName] = useState(profile?.full_name || '');
   const [goal, setGoal] = useState(profile?.daily_goal_questions || 20);
-  const [prefs, setPrefs] = useState(() => ({ friend_attempts: true, live_tests: true, results: true, exam_alerts: true, ...(profile?.notification_prefs || {}) }));
+  const [prefs, setPrefs] = useState(() => ({ friend_attempts: true, live_tests: true, results: true, exam_alerts: true, offers: true, daily_quiz: true, ...(profile?.notification_prefs || {}) }));
   const [theme, setThemeState] = useState(getStoredTheme());
   const [lang, setLang] = useState(() => { try { return localStorage.getItem('railwayprep_lang_pref_v1') === 'en' ? 'en' : 'hi'; } catch { return 'hi'; } });
   const [tickets, setTickets] = useState([]);
@@ -287,6 +287,8 @@ export function SettingsExtras({ user, profile, onRefreshProfile }) {
         <Toggle label="Live tests" desc="Daily live test reminders" value={prefs.live_tests !== false} onChange={(v) => setPref('live_tests', v)} />
         <Toggle label="Results and ranks" desc="Rank changes and result updates" value={prefs.results !== false} onChange={(v) => setPref('results', v)} />
         <Toggle label="Exam alerts" desc="Vacancy, admit card and answer key notices" value={prefs.exam_alerts !== false} onChange={(v) => setPref('exam_alerts', v)} />
+        <Toggle label="Daily Quiz" desc="One reminder when the daily quiz and current affairs are live" value={prefs.daily_quiz !== false} onChange={(v) => setPref('daily_quiz', v)} />
+        <Toggle label="Pass Pro offers" desc="Occasional offers, at most twice a week" value={prefs.offers !== false} onChange={(v) => setPref('offers', v)} />
       </div>
       <div className={card}><div className={title}>Appearance and Language</div>
         <div className="mt-3 grid grid-cols-2 gap-2">

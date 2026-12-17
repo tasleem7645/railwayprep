@@ -38,6 +38,23 @@ export default function NotificationBell({ user = null, profile = null }) {
         const beat = () => supabase.rpc('heartbeat', { p_page: window.location.pathname }).then(() => {}, () => {});
         beat();
         timerId = setInterval(beat, 60000);
+        // Push registration refresh (no prompt here): Android FCM token +
+        // browser subscription claim for this signed-in user.
+        import('../utils/nativePush').then((m) => m.initNativePush(user.id)).catch(() => {});
+        import('../utils/webPushHelper').then((m) => m.refreshPushSubscription(user.id)).catch(() => {});
+        // Campaign click attribution from push links (?utm_campaign=<id>)
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const campaignId = params.get('utm_campaign');
+          if (campaignId) supabase.rpc('log_campaign_click', { p_campaign_id: campaignId }).then(() => {}, () => {});
+          // Offer push links carry ?coupon=CODE — prefill the redeem box
+          // and open the bell so the student can apply it in one tap.
+          const couponCode = params.get('coupon');
+          if (couponCode) {
+            setCoupon(couponCode.trim().toUpperCase().slice(0, 40));
+            setOpen(true);
+          }
+        } catch {}
       } catch {}
     })();
     return () => {

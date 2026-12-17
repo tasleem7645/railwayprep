@@ -79,7 +79,8 @@ self.addEventListener('push', (event) => {
       body: payload.body,
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
-      data: { url: payload.url || '/' },
+      tag: payload.campaign_id ? `rp-campaign-${payload.campaign_id}` : undefined,
+      data: { url: payload.url || '/', campaign_id: payload.campaign_id || null },
     })
   );
 });

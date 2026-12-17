@@ -122,3 +122,64 @@ export async function enableExamPushAlerts({
     return { ok: false, permission: Notification.permission || 'default', saved, pushSubscribed: false };
   }
 }
+
+/** Current browser notification permission: granted | denied | default | unsupported */
+export function getPushPermissionState() {
+  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+  return Notification.permission || 'default';
+}
+
+/**
+ * If permission is already granted, make sure a subscription exists and is
+ * attached to the signed-in user (guest subscriptions get claimed on login).
+ * Never prompts. Returns true when an active subscription is stored.
+ */
+export async function refreshPushSubscription(userId = null) {
+  try {
+    if (getPushPermissionState() !== 'granted' || !('serviceWorker' in navigator)) return false;
+    const vapidKey = MONETIZATION_CONFIG?.analytics?.vapidPublicKey;
+    if (!vapidKey) return false;
+    const reg = await navigator.serviceWorker.ready;
+    if (!reg?.pushManager) return false;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapidKey),
+      });
+    }
+    const jsonSub = sub?.toJSON?.() || {};
+    if (!jsonSub.endpoint || !jsonSub.keys?.p256dh || !jsonSub.keys?.auth) return false;
+    const { supabase } = await import('../lib/supabaseClient');
+    const row = {
+      endpoint: jsonSub.endpoint,
+      p256dh: jsonSub.keys.p256dh,
+      auth: jsonSub.keys.auth,
+      is_active: true,
+      user_agent: String(navigator.userAgent || '').slice(0, 220),
+      updated_at: new Date().toISOString(),
+    };
+    if (userId) row.user_id = userId;
+    const { error } = await supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' });
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+/** Deactivate this browser's subscription (profile toggle off). */
+export async function deactivatePushSubscription() {
+  try {
+    if (!('serviceWorker' in navigator)) return false;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg?.pushManager?.getSubscription?.();
+    if (!sub) return true;
+    const { supabase } = await import('../lib/supabaseClient');
+    await supabase.from('push_subscriptions')
+      .update({ is_active: false, updated_at: new Date().toISOString() })
+      .eq('endpoint', sub.endpoint);
+    return true;
+  } catch {
+    return false;
+  }
+}

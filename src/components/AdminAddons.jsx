@@ -5,6 +5,7 @@ import {
 import { supabase } from '../lib/supabaseClient';
 import AdminDrilldownPanel from './AdminDrilldownPanel';
 import AdminLeaderboardRewardsPanel from './AdminLeaderboardRewardsPanel';
+import AdminPushCampaign from './AdminPushCampaign';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -231,27 +232,10 @@ export default function AdminAddons({
   };
 
   if (view === 'notify') return (
-    <section className="grid lg:grid-cols-2 gap-4 items-start">
-      <div className={cardCls + ' space-y-3'}>
-        <h2 className={titleCls}>Send In-App Bell Notification</h2>
-        <p className={subCls}>Students see this in their bell menu. Segment by exam preference, or broadcast to all.</p>
-        <input className={inputCls} placeholder="Title" value={form.title || ''} onChange={(e) => f('title', e.target.value)} />
-        <textarea className={inputCls} rows={4} placeholder="Message" value={form.body || ''} onChange={(e) => f('body', e.target.value)} />
-        <input className={inputCls} placeholder="Target link (optional, e.g. /daily-quiz)" value={form.link || ''} onChange={(e) => f('link', e.target.value)} />
-        <select className={inputCls} value={form.segment || 'all'} onChange={(e) => f('segment', e.target.value)}>
-          {SEGMENTS.map((s) => <option key={s} value={s}>{s === 'all' ? 'All students' : s}</option>)}
-        </select>
-        <button className={btnCls} disabled={busy || !form.title} onClick={() => act(async () => {
-          const { error } = await supabase.rpc('admin_send_notification', {
-            p_title: form.title,
-            p_body: form.body || '',
-            p_link: form.link || null,
-            p_segment: form.segment || 'all',
-          });
-          if (error) throw error;
-        }, 'Notification sent to students.')}>Send Notification</button>
-      </div>
+    <section className="space-y-4">
+      <AdminPushCampaign setMsg={setMsg} />
       <div className="space-y-3">
+        <h3 className={titleCls}>Earlier Bell Notifications</h3>
         {rows.map((r) => (
           <div key={r.id} className={cardCls}>
             <div className="flex justify-between gap-3">
@@ -268,7 +252,7 @@ export default function AdminAddons({
             </div>
           </div>
         ))}
-        {!rows.length && <div className={cardCls}><p className={subCls}>No notifications sent yet.</p></div>}
+        {!rows.length && <div className={cardCls}><p className={subCls}>No earlier bell notifications.</p></div>}
       </div>
     </section>
   );

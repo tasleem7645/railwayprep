@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "207685121783",
+    "project_id": "gen-lang-client-0193981907",
+    "storage_bucket": "gen-lang-client-0193981907.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207685121783:android:539e8389cfdd5cf27405f2",
+        "android_client_info": {
+          "package_name": "com.railwayprep.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "207685121783-avdcn78jp7qmmd69nge0ojc5v9jvt5it.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbAUHtMwDqp4bmNcy2RU4sShxHincQJ4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "207685121783-avdcn78jp7qmmd69nge0ojc5v9jvt5it.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
