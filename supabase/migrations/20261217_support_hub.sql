@@ -128,3 +128,35 @@ drop trigger if exists trg_support_admin_reply_notify on public.support_tickets;
 create trigger trg_support_admin_reply_notify
   after update of admin_reply on public.support_tickets
   for each row execute function public.support_admin_reply_notify();
+
+-- Guest ticket creation RPC. A plain anon INSERT ... RETURNING would fail
+-- RLS (anon has no SELECT policy, by design), so guests create through this
+-- function and receive only their own ticket id/number back. Rate limit
+-- trigger above still applies to the inserted row.
+create or replace function public.create_guest_support_ticket(
+  p_email text, p_subject text, p_message text, p_category text,
+  p_issue_type text default null, p_payment_id text default null,
+  p_amount numeric default null, p_meta jsonb default null
+) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare r public.support_tickets;
+begin
+  if p_category not in ('payment', 'account') then
+    raise exception 'Guest tickets are only for payment or account issues.';
+  end if;
+  if p_email is null or length(trim(p_email)) <= 3 or position('@' in p_email) = 0 then
+    raise exception 'A valid email is required.';
+  end if;
+  if p_message is null or length(trim(p_message)) = 0 or length(p_message) > 5000 then
+    raise exception 'Message is required (max 5000 characters).';
+  end if;
+  insert into public.support_tickets
+    (user_id, email, subject, message, status, category, issue_type, payment_id, amount, meta)
+  values
+    (null, trim(p_email), left(coalesce(p_subject, 'Support request'), 200),
+     p_message, 'open', p_category, p_issue_type, p_payment_id, p_amount, p_meta)
+  returning * into r;
+  return jsonb_build_object('id', r.id, 'ticket_no', r.ticket_no, 'subject', r.subject);
+end $$;
+revoke all on function public.create_guest_support_ticket(text,text,text,text,text,text,numeric,jsonb) from public;
+grant execute on function public.create_guest_support_ticket(text,text,text,text,text,text,numeric,jsonb) to anon, authenticated;

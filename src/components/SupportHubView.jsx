@@ -192,12 +192,24 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       amount: isPaymentLike && amount ? Number(amount) : null,
       meta: detail.trim() ? { detail: detail.trim() } : null,
     };
-    let { data, error } = await supabase.from('support_tickets').insert(extended).select('*').single();
-    if (error) {
-      // Migration not applied yet (or guest policy pending): retry with the
-      // columns that exist today so the ticket still reaches the admin inbox.
-      const basic = { user_id: user?.id || null, email: finalEmail, subject, message: body };
-      ({ data, error } = await supabase.from('support_tickets').insert(basic).select('*').single());
+    let data; let error;
+    if (!user) {
+      // Guests have no SELECT policy (by design), so create via RPC and get
+      // only their own ticket number back.
+      ({ data, error } = await supabase.rpc('create_guest_support_ticket', {
+        p_email: finalEmail, p_subject: subject, p_message: body,
+        p_category: cat.id, p_issue_type: issue || null,
+        p_payment_id: extended.payment_id, p_amount: extended.amount, p_meta: extended.meta,
+      }));
+      if (!error && data?.id) {
+        supabase.functions.invoke('support-notify', { body: { ticket_id: data.id, kind: 'created' } }).catch(() => {});
+      }
+    } else {
+      ({ data, error } = await supabase.from('support_tickets').insert(extended).select('*').single());
+      if (error) {
+        const basic = { user_id: user.id, email: finalEmail, subject, message: body };
+        ({ data, error } = await supabase.from('support_tickets').insert(basic).select('*').single());
+      }
     }
     if (error) {
       setState(user ? 'error' : 'guest-blocked');
