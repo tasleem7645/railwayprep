@@ -32,9 +32,9 @@ const SLIDES = [
   {
     id: 'passpro',
     eyebrow: 'Limited Offer · 1 Yr + 6M FREE',
-    title: 'Pass Pro — ₹99 Only (Was ₹350)',
-    desc: '18 Months Unlimited · ₹40 Signup + ₹40/Refer (Max 5)',
-    cta: 'Claim ₹99 Offer',
+    title: 'Pass Pro — Pay ₹49 (₹99 Base, Was ₹350)',
+    desc: '18 Months Unlimited · ₹40 Wallet + ₹10 Gift Applied',
+    cta: 'Claim ₹49 Offer',
     icon: Crown,
     passPro: true,
   },

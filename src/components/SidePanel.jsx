@@ -527,7 +527,7 @@ export default function SidePanel({
               <span className="px-2 py-0.5 rounded-md bg-[#EA580C] text-white text-[10px] font-black tracking-wide rp-keep-white">
                 PRO
               </span>
-              <span className="text-[11px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>₹99 · 18M</span>
+              <span className="text-[11px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>₹99 base → Pay ₹49 · 18M</span>
             </div>
             <p className="text-[12.5px] font-bold text-white leading-snug">
               Unlock {TEST_COUNT_LABEL} Mocks &amp; {PYQ_COUNT_LABEL} PYQs

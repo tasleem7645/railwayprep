@@ -12,6 +12,7 @@ import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 import { PYQ_COUNT_LABEL } from '../constants';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
+import LandingFunnelTiles from './LandingFunnelTiles';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
 
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
@@ -1003,6 +1004,20 @@ export default function AspirantToolsHub({
             </div>
           </div>
         </header>
+
+        {/* Landing funnel near the top of tools/checker pages. Skipped on
+            SSC / other-board checker landings, where a railway mock tile
+            would be off-topic. */}
+        {!/ssc-|up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
+          <LandingFunnelTiles
+            source="tools_hub"
+            user={user}
+            hasPassPro={hasPassPro}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+            onNavigate={(route) => onNavigateRoute?.(route)}
+          />
+        )}
 
         {/* DIRECTORY VIEW (Option 1 + Option 5) */}
         {hubOpen && (

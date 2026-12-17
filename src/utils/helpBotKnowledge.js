@@ -9,9 +9,9 @@ export const HELP_TOPICS = [
     label: 'Pass Pro price',
     keywords: ['pass pro', 'price', 'kitne ka', 'kitna', 'cost', '99', 'plan', 'premium', 'pro lena', 'pro chahiye', 'subscription'],
     answer:
-      'Limited-Time Offer: Pass Pro is ₹99 (cut from ₹350) for 1 Year + 6 Months FREE (18 months full access). You also earn ₹40 Welcome Bonus on signup + ₹40 per friend referral (up to 5 friends). No auto-debit.',
+      'Limited-Time Offer: Pass Pro offer/base price is ₹99 (cut from ₹350) for 1 Year + 6 Months FREE (18 months / 547 days full access). After your ₹40 signup/study wallet + ₹10 auto gift are applied to ₹99, the standard payable is ₹49. You also earn ₹40 per friend referral (up to 5 friends). Maha Pack VIP is a separate ₹149 / 18-month pack. No auto-debit.',
     answerHi:
-      'Limited-Time Offer: Pass Pro sirf ₹99 mein (₹350 ki jagah) poore 1 saal + 6 mahine FREE (18 months) ke liye mil raha hai. Signup par ₹40 bonus aur har friend refer par ₹40 (up to 5 friends) bhi milte hain. Koi auto-debit nahi hai.',
+      'Limited-Time Offer: Pass Pro ka offer/base price ₹99 hai (₹350 ki jagah) poore 1 saal + 6 mahine FREE (18 months / 547 days) ke liye. ₹40 signup/study wallet + ₹10 auto gift ₹99 par lagne ke baad standard payable ₹49 hai. Har friend refer par ₹40 (up to 5 friends) bhi milte hain. Maha Pack VIP alag ₹149 / 18-month pack hai. Koi auto-debit nahi hai.',
     actions: [{ label: 'View Pass Pro', type: 'pass' }, { label: 'Pricing page', route: 'pricing' }],
   },
   {

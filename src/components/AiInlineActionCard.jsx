@@ -154,7 +154,7 @@ export default function AiInlineActionCard({
               className="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] inline-flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <Crown className="w-3 h-3" />
-              <span>Premium Pack ₹129 (MAHA20)</span>
+              <span>Maha Pack VIP ₹149 (₹129 with MAHA20)</span>
             </button>
           )}
         </div>

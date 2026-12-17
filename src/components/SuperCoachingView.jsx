@@ -14,6 +14,7 @@ import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
+import LandingFunnelTiles from './LandingFunnelTiles';
 import RevisionDueCard from './RevisionDueCard';
 import { chaptersReadingProgress, chapterTileProgress } from '../utils/progressSummary';
 import { chapterPyqStatsByChapter } from '../utils/pyqProgress';
@@ -459,6 +460,21 @@ export default function SuperCoachingView({
   if (activeMathsData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        <LandingFunnelTiles
+          source="notes_chapter_maths"
+          user={user}
+          hasPassPro={hasPassPro}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          onNavigate={(route) => {
+            if (onNavigateTab) {
+              onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              window.location.assign(`/${route}`);
+            }
+          }}
+        />
         <Suspense
           fallback={
             <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
@@ -499,6 +515,21 @@ export default function SuperCoachingView({
   if (activeChapterData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        <LandingFunnelTiles
+          source="notes_chapter_ncert"
+          user={user}
+          hasPassPro={hasPassPro}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          onNavigate={(route) => {
+            if (onNavigateTab) {
+              onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              window.location.assign(`/${route}`);
+            }
+          }}
+        />
         <Suspense
           fallback={
             <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm py-20 text-center text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">
@@ -1569,7 +1600,7 @@ export default function SuperCoachingView({
                         onClick={handleDownloadClick}
                         className="min-h-[44px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-black shrink-0 cursor-pointer transition-colors"
                       >
-                        {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹99 · 18M)'}
+                        {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro — Pay ₹49 (₹99 base · 18M)'}
                       </button>
                     </div>
                   </div>

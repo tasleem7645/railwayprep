@@ -409,3 +409,144 @@ export const CUTOFF_STATIC_PAGES = {
 };
 
 // Zone FAQs mirror buildZoneFaqs in RrbZonePageView.jsx verbatim.
+
+// ---------------------------------------------------------------------------
+// Scope B (static SEO mirror P0): canonical price, funnel copy, mock-test
+// mirror, NTPC admit-card status, PYQ sample sourcing, zone CTR titles.
+// Price rule (canonical, do not drift): Pass Pro base ₹99 / 18 months,
+// payable ₹49 after ₹40 Study Wallet + ₹10 auto gift. No auto-debit.
+// ---------------------------------------------------------------------------
+export const PASS_PRO_STATIC = {
+  basePrice: 99,
+  payablePrice: 49,
+  walletAmount: 40,
+  autoGift: 10,
+  months: 18,
+  lineEn: 'Pass Pro: ₹99 for 18 months — pay ₹49 after your ₹40 Study Wallet + ₹10 auto gift are applied. One-time payment, no auto-debit.',
+  lineHi: 'Pass Pro: 18 महीने के लिए ₹99 — आपके ₹40 Study Wallet + ₹10 auto gift लगने के बाद सिर्फ़ ₹49 देने हैं। एक बार का भुगतान, कोई auto-debit नहीं।',
+  shortEn: 'Pass ₹99/18 months, pay ₹49 with wallet',
+  shortHi: 'Pass ₹99/18 महीने, wallet से ₹49',
+};
+
+export const FUNNEL_COPY = {
+  en: {
+    heading: 'Start free — no login needed for Shift 1',
+    freeMock: 'Start a free mock test',
+    signup: 'Create free account (Shifts 2–3 free)',
+    pass: 'Get Pass Pro — ₹99/18 months, pay ₹49 with wallet',
+    note: PASS_PRO_STATIC.lineEn,
+  },
+  hi: {
+    heading: 'मुफ़्त शुरू करें — Shift 1 के लिए लॉगिन ज़रूरी नहीं',
+    freeMock: 'मुफ़्त मॉक टेस्ट शुरू करें',
+    signup: 'मुफ़्त अकाउंट बनाएँ (Shift 2–3 मुफ़्त)',
+    pass: 'Pass Pro लें — ₹99/18 महीने, wallet से ₹49',
+    note: PASS_PRO_STATIC.lineHi,
+  },
+};
+
+// Exam-wise mock links for the /mock-tests static mirror. Only exams with a
+// real dedicated track get an ?exam= link; RPF/JE link to their honest
+// practice-set landing pages (no dedicated mock track yet).
+export const MOCK_EXAM_STATIC_LINKS = [
+  { href: '/mock-tests?exam=ntpc-grad', label: 'RRB NTPC Graduate mock tests', detail: 'CBT-1 & CBT-2 shift papers, GA 40 + Maths 30 + Reasoning 30' },
+  { href: '/mock-tests?exam=ntpc-ug', label: 'RRB NTPC UG (12th) mock tests', detail: 'Undergraduate CBT-1 shift papers in Hindi & English' },
+  { href: '/mock-tests?exam=alp', label: 'RRB ALP mock tests', detail: 'CBT-1, CBT-2 Part A and 15 ITI trade tests (CBAT practice in Pass Pro)' },
+  { href: '/mock-tests?exam=groupd', label: 'RRB Group D (Level-1) mock tests', detail: '100-question CBT shift papers with sectionals' },
+  { href: '/mock-tests?exam=tech3', label: 'RRB Technician Grade I & III mock tests', detail: 'Grade-III and Grade-I Signal CBT shift papers' },
+  { href: '/rrb-rpf', label: 'RPF SI & Constable practice sets', detail: 'PYQ-based GA, Arithmetic & Reasoning sets (no dedicated RPF track yet)' },
+  { href: '/rrb-je', label: 'RRB JE practice sets', detail: 'PYQ-based CBT-1 subject sets (no dedicated JE track yet)' },
+];
+
+export const MOCK_STATIC_FAQS = [
+  ['Are RailwayPrep mock tests free?', 'Yes. Shift 1 of every exam series is free without login, and Shifts 2–3 are free after creating a free account. Pass Pro (₹99 for 18 months, payable ₹49 after your ₹40 Study Wallet + ₹10 auto gift) unlocks the full test series ad-free.'],
+  ['Are the mock tests in Hindi and English?', 'Yes. Mock tests and previous-year questions are bilingual — you can attempt in Hindi or English and switch language during the test, with options in the same A–D order in both languages.'],
+  ['What marking scheme do the mock tests follow?', 'The official RRB pattern: +1 mark for each correct answer and −0.33 (one-third) for each wrong answer, with the same question count and duration as the real CBT stage.'],
+  ['Which railway exams have mock tests here?', 'RRB NTPC Graduate, NTPC UG (12th), ALP (CBT-1, CBT-2 Part A and ITI trades), Group D Level-1 and Technician Grade I & III have dedicated mock-test tracks. RPF and JE aspirants get PYQ-based subject practice sets until dedicated tracks are added.'],
+  ['Do I get solutions and rank after a mock test?', 'Yes. After submitting you get your score with negative-marking analysis, per-question solutions in Hindi and English, a Mistake Notebook for revision, and a per-test leaderboard rank among students who attempted the same paper.'],
+];
+
+// NTPC admit-card static status (audit-accurate, 17 Dec 2026): city slip out
+// for 23–24 Dec, e-call letter EXPECTED from ~19 Dec phase-wise. Never phrase
+// the e-call letter as live until it actually is.
+export const NTPC_ADMIT_STATIC = {
+  updatedLabel: 'Updated on 17 December 2026',
+  h1: 'RRB NTPC Admit Card 2026 — City Slip Live for 23–24 Dec, E-Call Letter Expected Around 19 Dec',
+  statusEn: [
+    ['Graduate CBT-1 exam (CEN 06/2026)', '23, 24, 28, 29, 30 and 31 December 2026 (tentative schedule)'],
+    ['City intimation slip', 'Live for 23–24 December candidates; opens phase-wise for later exam dates (about 10 days before your exam date)'],
+    ['Admit card (e-call letter)', 'Not live yet — expected about 4 days before your exam date, around 19 December for the 23 December exam, then phase-wise'],
+    ['UG CBT-1 (CEN 07/2026)', '2, 4, 5, 6, 7, 8, 9 and 11 January 2027 (tentative); city slip and e-call letter follow the same phase-wise pattern'],
+    ['At the exam centre', 'Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric verification is done before entry'],
+    ['Sectional time limit', 'There is no sectional time limit in the actual CBT-1'],
+  ],
+  stepsEn: [
+    'Open your zone RRB official website from the 21-zone list below (use only the official .gov.in / .nic.in portal).',
+    'Open the CEN 06/2026 (Graduate) or CEN 07/2026 (UG) city intimation / e-call letter link.',
+    'Log in with your registration number and date of birth / password, as asked on the official portal.',
+    'Download and print the city intimation slip first; the exact exam centre address comes with the e-call letter about 4 days before your exam date.',
+    'SC/ST candidates can download the travel authority from the same official link.',
+  ],
+  faqs: [
+    ['Is the RRB NTPC admit card 2026 out?', 'Not yet as of 17 December 2026. The city intimation slip is live for 23–24 December candidates, and the e-call letter (admit card) is expected about 4 days before each exam date — around 19 December for the 23 December exam, then phase-wise for 28–31 December.'],
+    ['What is the difference between the city intimation slip and the e-call letter?', 'The city intimation slip (about 10 days before your exam) tells you the exam city and date so you can plan travel. The e-call letter is the actual admit card with the exact exam centre address, issued about 4 days before your exam date. You must carry the e-call letter printout to the centre.'],
+    ['Where do I download the NTPC city slip and admit card?', 'Only from your zone RRB official website — all 21 official zone links are listed on this page. Log in with your registration number and date of birth / password on the official portal. RailwayPrep does not host admit cards.'],
+    ['What should I carry to the NTPC exam centre?', 'Your printed e-call letter, original Aadhaar (kept unlocked for biometric verification) and a valid photo ID as mentioned on the e-call letter. Reach the centre at the reporting time printed on it.'],
+  ],
+};
+
+// PYQ topic sample questions: sourced at build time from the real bilingual
+// shift-paper JSON bank already in this repo (same files the PYQ Explorer /
+// mock tests load). A question is used only if (a) the site taxonomy
+// classifier puts it in the topic chapter+subject AND (b) it matches the
+// topic keyword gate below. No invented questions.
+export const PYQ_SAMPLE_SOURCES = [
+  { dir: 'src/data/ntpcgrad', pattern: '\\.json$', cap: 40, label: 'RRB NTPC Graduate' },
+  { dir: 'src/data/ntpcug', pattern: '\\.json$', cap: 40, label: 'RRB NTPC UG' },
+  { dir: 'src/data', pattern: '^alp(2025|2026)Shift\\d+Bilingual\\.json$', cap: 30, label: 'RRB ALP' },
+  { dir: 'src/data/groupd', pattern: '^rrbGroupD2024_shift\\d+\\.json$', cap: 30, label: 'RRB Group D' },
+  { dir: 'src/data/tech3', pattern: '\\.json$', cap: 15, label: 'RRB Technician Grade III' },
+];
+export const PYQ_SAMPLE_PER_TOPIC = 8;
+export const PYQ_SAMPLE_KEYWORDS = {
+  'awards-sports-books': 'award|prize|sport|olymp|medal|champion|trophy|tournament|summit|written by|author of|book titled|novel',
+  'number-system': 'divisib|hcf|lcm|remainder|unit digit|prime number|composite number|smallest.*number|largest.*number|simplif|fraction|decimal|square root|cube root',
+  'science-tech-computers': 'isro|satellite|space mission|missile|defence|computer|internet|software|hardware|technology|vande bharat|artificial intelligence',
+  'analogy-classification': 'analogy|odd one|similar|related to|same (way|pattern)|select the pair|pair which follows',
+  'series-missing-numbers': 'series|missing number|next term|question mark',
+  'indian-polity': 'constitution|article \\d|amendment|parliament|president of india|fundamental|directive principles|lok sabha|rajya sabha|supreme court|governor|panchayat|election commission|schedule of the',
+  'mathematical-operations': 'signs? (are )?(interchanged|changed)|mathematical operation|bodmas|arranged in ascending|digits.*arrang|venn diagram',
+  'trigonometry': '\\bsin\\b|\\bcos\\b|\\btan\\b|\\bsec\\b|cosec|\\bcot\\b|angle of elevation|trigonometr|height of (the )?(pole|tower|building|house)',
+  'blood-relations-direction': 'blood relation|mother|father|sister|brother|daughter|son of|direction sense|\\bnorth\\b|\\bsouth\\b|\\beast\\b|\\bwest\\b|facing (north|south|east|west)|turns? (left|right)|how is .* related',
+  'ratio-proportion-mixture': 'ratio|proportion|mixture|alligation',
+  'economy-banking-schemes': 'bank|\\brbi\\b|budget|scheme|yojana|\\bgdp\\b|economy|inflation|income tax|finance commission|monetary',
+  'coding-decoding': 'code language|coding|decoded|letter-cluster|alphabetical order|written as|code for',
+};
+
+// Zone page CTR title/description pattern (intent-match, only promises what
+// the static zone page actually contains: official link, NTPC admit/city-slip
+// status block, expected cutoff table, result/answer-key links, free mock).
+// Chennai keeps its NTPC-window intent title.
+export function zoneSeoTitle(zone) {
+  if (zone.code === 'MAS') {
+    return 'RRB Chennai NTPC Admit Card & City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock';
+  }
+  const full = `${zone.name} (${zone.code}) 2026: Official Website, Admit Card, Result, Cutoff & Free Mock`;
+  if (full.length <= 72) return full;
+  return `${zone.name} 2026: Official Website, Admit Card, Result, Cutoff & Free Mock`;
+}
+export function zoneSeoDescription(zone) {
+  if (zone.code === 'MAS') {
+    return 'RRB Chennai NTPC CBT-1 23–31 Dec 2026: city slip live for 23–24 Dec, e-call letter expected around 19 Dec, official link, cutoff, result + free mocks.';
+  }
+  const host = String(zone.officialUrl || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '');
+  const full = `${zone.name} official website (${host}), NTPC city slip & admit card status, result & answer-key checker, expected zone cutoff + free bilingual mock tests in Hindi & English.`;
+  if (full.length <= 168) return full;
+  return `${zone.name} official website (${host}), admit card status, result, expected cutoff & free bilingual mock tests.`;
+}
+export function zoneSeoH1(zone) {
+  if (zone.code === 'MAS') {
+    return 'RRB Chennai NTPC Admit Card & City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock';
+  }
+  return `${zone.name} (${zone.code}) — Official Website, Admit Card, Result, Cutoff & Free Mock Test`;
+}

@@ -392,14 +392,14 @@ export default function AiTrickTutorBox({
                 className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shadow"
               >
                 <Crown className="w-3 h-3" />
-                <span>Maha VIP ₹129 (MAHA20)</span>
+                <span>Maha Pack VIP ₹149 (₹129 with MAHA20)</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPassPro('paid', 'pass_pro_annual')}
                 className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer"
               >
-                Pass Pro ₹39
+                Pass Pro — Pay ₹49 (₹99 base)
               </button>
             </div>
           )}

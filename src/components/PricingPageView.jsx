@@ -95,7 +95,7 @@ export default function PricingPageView({
   const faqs = useMemo(() => [
     {
       q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-      a: `Pass Pro base price is ₹${annualPrice} for ${annualValidity} days (1 Year + 6 Months FREE = 18 Months full access). With your ₹40 Study Wallet + ₹10 auto gift, you pay ₹49. Zero hidden charges or auto-recurring mandates.`,
+      a: `Pass Pro offer/base price is ₹${annualPrice} for 18 months (${annualValidity} days = 1 Year + 6 Months FREE, not 1 year). With your ₹40 signup/study wallet + ₹10 auto gift applied to ₹${annualPrice}, the standard payable is ₹49. Zero hidden charges or auto-recurring mandates. Maha Pack VIP is a separate ₹${mahaPrice} / 18-month pack and is not included in Pass Pro.`,
     },
     {
       q: 'How is Pass Pro delivered after payment?',
@@ -109,7 +109,7 @@ export default function PricingPageView({
       q: 'What happens if money is deducted and Pass Pro is not activated?',
       a: 'If a duplicate or failed transaction occurs without account activation within 24 hours of reporting, email support@railwayprep.com with your UTR / Payment ID for a 100% refund processed within 5–7 business days.',
     },
-  ], [annualPrice, annualValidity, hasRazorpayKey, payments.upiId, referral.requiredCount, referral.maxSeats]);
+  ], [annualPrice, annualValidity, mahaPrice, hasRazorpayKey, payments.upiId, referral.requiredCount, referral.maxSeats]);
 
   const handleLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {
@@ -406,7 +406,7 @@ export default function PricingPageView({
                     `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Mini CBTs`,
                     'All 26 NCERT Class 9–10 Animated Pro Science Labs',
                     'Unlimited A4 Bilingual Solved PDF Exports',
-                    '100% Ad-Free experience (coupon RAIL10 accepted)',
+                    '100% Ad-Free experience for 18 months (547 days)',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
@@ -453,7 +453,7 @@ export default function PricingPageView({
                     'Everything unlocked in Pass Pro (18M), plus VIP extras',
                     'Unlimited AI Trick Tutor & Question Doubt Solver',
                     'Priority Shift Crash PDFs & VIP support',
-                    `Use Study Wallet balance (up to ₹240 earned) + RAIL10`,
+                    `Separate pack: ₹${mahaPrice} base for 18 months (${mahaValidity} days); wallet/coupon savings, if any, are shown at checkout`,
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />

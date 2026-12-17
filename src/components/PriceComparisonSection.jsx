@@ -62,11 +62,11 @@ export default function PassProValueSection({
               id="pass-pro-value-heading"
               className="mt-1.5 font-display text-[20px] sm:text-[24px] font-extrabold leading-snug tracking-tight text-[#111827] dark:text-[#F8FAFC]"
             >
-              Everything you need for railway exam preparation — 1 Year + 6 Months FREE for ₹{passProPrice} <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
+              Everything you need for railway exam preparation — 1 Year + 6 Months FREE (18 Months): ₹{passProPrice} base → pay ₹49 <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
             </h2>
             <p className="mt-2 text-[13.5px] leading-6 text-[#475569] dark:text-[#94A3B8]">
               Start free, and upgrade only when you are ready. Pass Pro is a single
-              one-time payment for {validityDays} days (18 Months) of full access — it does not
+              one-time payment for {validityDays} days (18 Months) of full access — ₹40 signup/study wallet + ₹10 auto gift applied to the ₹{passProPrice} base make the standard payable ₹49. It does not
               renew automatically, and nothing is debited when it expires.
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function PassProValueSection({
             <h3 className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">Pass Pro (18 Months)</h3>
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2 tabular-nums">
               <span className="text-[32px] font-black leading-none text-[#111827] dark:text-[#F8FAFC]">
-                ₹{passProPrice}
+                Pay ₹49
               </span>
               <span className="text-base font-bold text-[#94A3B8] line-through">
                 ₹{regularPrice}
@@ -126,7 +126,7 @@ export default function PassProValueSection({
               </span>
             </p>
             <p className="mt-2 text-[13px] leading-5 text-[#475569] dark:text-[#94A3B8]">
-              Full access for {validityDays} days, with zero auto-renewal.
+              Base ₹{passProPrice} − ₹40 signup/study wallet − ₹10 auto gift = pay ₹49. Full access for {validityDays} days (18 months), with zero auto-renewal.
             </p>
             <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#111827] dark:text-[#E2E8F0]">
               {passProPoints.map((point) => (
@@ -145,7 +145,7 @@ export default function PassProValueSection({
             onClick={handle('get_pass_pro', onGetPassPro)}
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer transition-colors"
           >
-            Get Pass Pro — ₹{passProPrice} (1 Yr + 6M Free)
+            Get Pass Pro — Pay ₹49 (₹{passProPrice} base · 1 Yr + 6M Free)
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <button

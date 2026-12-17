@@ -174,10 +174,10 @@ export default function AnswerKeyFunnel({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-2 font-bold text-white">
-                <Crown className="h-4 w-4 text-[#EA580C]" /> Pass Pro — 1 Yr + 6M Free · ₹99 <span className="line-through opacity-70 text-xs">₹350</span>
+                <Crown className="h-4 w-4 text-[#EA580C]" /> Pass Pro — 1 Yr + 6M Free · ₹99 base → Pay ₹49 <span className="line-through opacity-70 text-xs">₹350</span>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                18 Months all mock tests &amp; PYQs unlocked + ₹40 Signup &amp; ₹40/Refer wallet bonus (no auto-debit).
+                18 Months (547 days) all mock tests &amp; PYQs unlocked · ₹40 wallet + ₹10 gift applied to ₹99 base (no auto-debit).
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

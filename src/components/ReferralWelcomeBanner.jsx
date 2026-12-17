@@ -4,7 +4,7 @@ import { ArrowRight, Gift, Sparkles } from 'lucide-react';
 /**
  * High-converting welcome banner shown when a student lands via ?ref=CODE.
  * Matches Paper Light + Cool Midnight Dark Mode and highlights ₹40 Welcome Bonus +
- * 1 Year + 6 Months FREE Pass Pro (₹350 -> ₹99). Zero checkout floor leakage.
+ * 1 Year + 6 Months FREE Pass Pro (₹350 -> ₹99 base -> pay ₹49 after ₹40 wallet + ₹10 gift).
  */
 export default function ReferralWelcomeBanner({ refCode, onClaimSignup }) {
   if (!refCode) return null;
@@ -27,7 +27,7 @@ export default function ReferralWelcomeBanner({ refCode, onClaimSignup }) {
             {' '}+{' '}
             <span className="inline-flex items-center gap-1 font-extrabold text-[#C24E0A] dark:text-[#FF9E5E]">
               <Sparkles className="w-3 h-3" aria-hidden="true" />
-              1 Yr + 6M Free Pass Pro (₹99, was ₹350)
+              1 Yr + 6M Free Pass Pro — Pay ₹49 (₹99 base, was ₹350)
             </span>
           </span>
         </div>

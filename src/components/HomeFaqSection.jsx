@@ -9,7 +9,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Shifts 2 & 3 और बाकी 3,110+ CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
-    a: `मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 3,110+ टेस्ट, 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs (1 Year + 6 Months FREE = 18 Months) आप सीमित ऑफर में ₹${MONETIZATION_CONFIG.payments.passProPrice} (Regular ₹${MONETIZATION_CONFIG.payments.passProRegularPrice || 350}) में ले सकते हैं और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।`,
+    a: `मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 3,110+ टेस्ट, 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs (1 Year + 6 Months FREE = 18 Months) आप सीमित ऑफर में बेस ₹${MONETIZATION_CONFIG.payments.passProPrice} (Regular ₹${MONETIZATION_CONFIG.payments.passProRegularPrice || 350}) पर ले सकते हैं — ₹40 Study Wallet + ₹10 auto gift लगने के बाद देय राशि ₹49 है और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।`,
   },
   {
     q: 'क्या सभी प्रश्न हिंदी और English (Bilingual) दोनों भाषाओं में उपलब्ध हैं?',

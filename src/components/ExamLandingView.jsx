@@ -11,6 +11,7 @@ import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 import { NtpcQuickAnswerBox, NtpcFunnelTiles } from './NtpcExamWindow';
+import LandingFunnelTiles from './LandingFunnelTiles';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
@@ -721,6 +722,27 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             )}
           </div>
         </section>
+
+        {/* Landing funnel for non-NTPC exam pages (NTPC already renders
+            NtpcFunnelTiles below its quick-answer box). */}
+        {baseKey !== 'rrb-ntpc' && (
+          <LandingFunnelTiles
+            className="mt-4"
+            source={`exam_landing_${baseKey}`}
+            lang={lang}
+            mockHref={page.mockLinks[0]?.href || '/mock-tests'}
+            mockLabel={page.mockLinks[0]?.label || null}
+            onNavigate={(route) => {
+              if (!onNavigateTab) {
+                window.location.assign(route === 'mock-tests' ? (page.mockLinks[0]?.href || '/mock-tests') : `/${route}`);
+                return;
+              }
+              if (route === 'mock-tests') onNavigateTab('mock-tests', { year: page.mockLinks[0]?.track });
+              else onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
 
         {baseKey === 'rrb-ntpc' && (
           <>

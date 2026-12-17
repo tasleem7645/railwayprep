@@ -641,7 +641,7 @@ export default function UserDashboardModal({
         p_approve: approve,
       });
       if (error) throw error;
-      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
+      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 18 Months (547 Days)!' : '❌ Payment Marked Rejected.');
       // Non-blocking sync of approved/rejected row to Google Sheets Ledger + Email Receipt
       supabase.functions
         .invoke('sheets-sync', {
@@ -1266,7 +1266,7 @@ export default function UserDashboardModal({
                             : 'bg-[#EA580C]/10 text-[#EA580C]'
                         }`}
                       >
-                        {hasPassPro ? 'PRO ACTIVE' : '₹99 · 18M'}
+                        {hasPassPro ? 'PRO ACTIVE' : 'Pay ₹49 · ₹99 base · 18M'}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-between text-xs">
@@ -1808,9 +1808,9 @@ export default function UserDashboardModal({
                         </>
                       ) : (
                         <span className="flex items-baseline gap-1.5">
-                          <span>₹99</span>
+                          <span>Pay ₹49</span>
                           <span className="text-xs text-[#94A3B8] line-through">₹350</span>
-                          <span className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">/ 18 Months (1 Yr + 6M Free)</span>
+                          <span className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">/ 18 Months (547 days · ₹99 base − ₹40 wallet − ₹10 gift)</span>
                         </span>
                       )}
                     </div>

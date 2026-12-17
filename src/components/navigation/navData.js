@@ -325,7 +325,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
         ]),
         rail('more-plans', 'Plans & Account', 'Pass Pro and pricing', { tab: 'pricing' }, [
           item('All-India Live Contest', '9 PM Results, Mystery Gifts & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
-          item('Pass Pro (1 Yr + 6M Free)', 'Limited offer — ₹99 (was ₹350)', { tab: 'pricing' }),
+          item('Pass Pro (1 Yr + 6M Free)', 'Pay ₹49 (₹99 base · 18M, was ₹350)', { tab: 'pricing' }),
           item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
           item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
         ]),

@@ -1235,7 +1235,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       <input className={inputCls} placeholder="Student registered email *" value={manualPay.email} onChange={(e) => setManualPay((s) => ({ ...s, email: e.target.value }))} />
                       <input type="number" className={inputCls} placeholder="Amount INR (e.g. 99)" value={manualPay.amount} onChange={(e) => setManualPay((s) => ({ ...s, amount: Number(e.target.value) }))} />
                       <select className={inputCls} value={manualPay.planKey} onChange={(e) => setManualPay((s) => ({ ...s, planKey: e.target.value }))}>
-                        <option value="pass_pro_annual">Pass Pro Annual</option>
+                        <option value="pass_pro_annual">Pass Pro (18 Months / 547 Days)</option>
                         <option value="maha_pack_vip">Maha Pack VIP</option>
                       </select>
                       <select className={inputCls} value={manualPay.method} onChange={(e) => setManualPay((s) => ({ ...s, method: e.target.value }))}>

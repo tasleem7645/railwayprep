@@ -78,7 +78,7 @@ export default function AdBanner({
                 </button>
               </h4>
               <p className="text-xs text-[var(--rp-text-muted)]">
-                1 Year + 6 Months FREE: all 3,110+ official shift mocks &amp; analytics — <span className="line-through">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice} + ₹40 Signup Bonus.
+                1 Year + 6 Months FREE: all 3,110+ official shift mocks &amp; analytics — <span className="line-through">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice} base → pay ₹49 (₹40 wallet + ₹10 gift applied).
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function AdBanner({
               className="w-full sm:w-auto px-4 py-2.5 rounded-md bg-[#C24E0A] hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
             >
               <Crown className="w-3.5 h-3.5" />
-              <span>Unlock 18M Offer (₹{payments.passProPrice})</span>
+              <span>Unlock 18M Offer — Pay ₹49 (₹{payments.passProPrice} base)</span>
             </button>
           </div>
         </div>

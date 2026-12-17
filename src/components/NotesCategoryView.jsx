@@ -24,6 +24,7 @@ import {
 import { SEO_PAGE, SEO_CARD, SEO_MUTED } from './SeoTemplateShell';
 import { Chip, LinkTile, MiniBar, SectionHeading } from './VisualBits';
 import ContinueReadingCard from './ContinueReadingCard';
+import LandingFunnelTiles from './LandingFunnelTiles';
 import { loadReadingProgressMap } from '../utils/readingProgress';
 import { chapterTileProgress, chaptersReadingProgress } from '../utils/progressSummary';
 import { MATHS_CHAPTER_CATALOG } from '../data/maths/mathsCatalog';
@@ -140,6 +141,19 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
             </div>
           </div>
         </header>
+
+        {/* Landing funnel: free mock + signup + Pass Pro near the top */}
+        <LandingFunnelTiles
+          source="notes_category"
+          onNavigate={(route) => {
+            if (onNavigateTab) {
+              onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              window.location.assign(`/${route}`);
+            }
+          }}
+        />
 
         <div className="empty:hidden">
           <ContinueReadingCard

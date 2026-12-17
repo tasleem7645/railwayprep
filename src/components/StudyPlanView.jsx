@@ -7,6 +7,7 @@ import {
   injectPageJsonLd,
 } from '../utils/seoConfig';
 import { SEO_PAGE, SEO_CARD, SEO_HERO } from './SeoTemplateShell';
+import LandingFunnelTiles from './LandingFunnelTiles';
 
 // 30-day suggested study plan (/study-plan/rrb-ntpc, /hi/study-plan/rrb-alp…).
 // Checklist progress is saved in localStorage per plan.
@@ -145,6 +146,19 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
             </button>
           </div>
         </header>
+
+        <LandingFunnelTiles
+          source="study_plan"
+          lang={hi ? 'hi' : 'en'}
+          onNavigate={(route) => {
+            if (onNavigateTab) {
+              onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              window.location.assign(`/${route}`);
+            }
+          }}
+        />
 
         {/* Week Jump Pills */}
         <nav aria-label="Study weeks" className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">

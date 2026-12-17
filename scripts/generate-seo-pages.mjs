@@ -95,7 +95,8 @@ import {
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 import { cleanReadableText, escapeHtml, checkerBoardOf, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
-import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
+import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES, PASS_PRO_STATIC, FUNNEL_COPY, MOCK_EXAM_STATIC_LINKS, MOCK_STATIC_FAQS, NTPC_ADMIT_STATIC, PYQ_SAMPLE_SOURCES, PYQ_SAMPLE_PER_TOPIC, PYQ_SAMPLE_KEYWORDS, zoneSeoTitle, zoneSeoDescription, zoneSeoH1 } from './seoStaticData.mjs';
+import { classifyQuestionTaxonomy } from '../src/utils/pyqTaxonomy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -146,7 +147,7 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/rrb-rpf', label: 'RPF SI & Constable' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
-    { href: '/pricing', label: 'Pricing (Pay ₹49)' },
+    { href: '/pricing', label: `Pricing (${PASS_PRO_STATIC.shortEn})` },
     { href: '/tools', label: 'Tools' },
     { href: '/books', label: 'Books' },
   ];
@@ -177,6 +178,170 @@ function buildStaticNavAndFooterHtml(meta) {
       </nav>
     </footer>`,
   };
+}
+
+// Static funnel block (free mock + free signup + Pass Pro canonical price).
+// Crawlable plain links so search/AI crawlers and no-JS visitors see the same
+// conversion path as the SPA. Used on notes/checker/Hindi/PYQ/mock/admit pages.
+function funnelHtml(lang = 'en', { mockHref = '/mock-tests', mockLabel = null } = {}) {
+  const c = FUNNEL_COPY[lang === 'hi' ? 'hi' : 'en'];
+  const btn = 'display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;';
+  return `<section style="margin:18px 0;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
+          <h2 style="color:#102A43;margin-top:0;font-size:18px;">${escapeHtml(c.heading)}</h2>
+          <p style="margin:0;">
+            <a href="${escapeHtml(mockHref)}" style="${btn}background:#C24E0A;color:#ffffff;">${escapeHtml(mockLabel || c.freeMock)}</a>
+            <a href="/signup" style="${btn}background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${escapeHtml(c.signup)}</a>
+            <a href="/pass-pro" style="${btn}background:#102A43;color:#ffffff;">${escapeHtml(c.pass)}</a>
+          </p>
+          <p style="color:#3D4A57;font-size:14px;margin-bottom:0;">${escapeHtml(c.note)}</p>
+        </section>`;
+}
+
+// NTPC admit-card static block: audit-accurate status (city slip live for
+// 23-24 Dec, e-call letter expected ~19 Dec phase-wise), funnel links at top,
+// real official links for all 21 RRB zones, steps and FAQs.
+function ntpcAdmitStaticHtml({ withHeading = true } = {}) {
+  const zoneLinks = OFFICIAL_21_RRB_ZONES_LINKS.map(
+    (z) => `<li style="margin-bottom:8px;"><a href="${escapeHtml(z.url)}" rel="noopener noreferrer" style="color:#1D6FB8;font-weight:600;">${escapeHtml(z.name)} (${escapeHtml(z.code)}) — official website</a> <span style="color:#68707A;">${escapeHtml(z.url.replace(/^https?:\/\//, ''))}</span></li>`
+  ).join('\n');
+  return `${withHeading ? `<h2 style="color:#102A43;">NTPC city slip &amp; admit card status — ${escapeHtml(NTPC_ADMIT_STATIC.updatedLabel)}</h2>` : ''}
+        ${funnelHtml('en', { mockHref: '/mock-tests?exam=ntpc-grad', mockLabel: 'Free NTPC mock test' })}
+        <div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><tbody>
+          ${NTPC_ADMIT_STATIC.statusEn.map(([k, v]) => `<tr><th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;color:#102A43;">${escapeHtml(k)}</th><td style="padding:8px 10px;border:1px solid #DFE3E8;">${escapeHtml(v)}</td></tr>`).join('\n')}
+        </tbody></table></div>
+        <h2 style="color:#102A43;">How to download NTPC city intimation slip &amp; e-call letter</h2>
+        <ol>${NTPC_ADMIT_STATIC.stepsEn.map((st) => `<li>${escapeHtml(st)}</li>`).join('\n')}</ol>
+        <h2 style="color:#102A43;">All 21 RRB zone official websites — NTPC admit card download links</h2>
+        <p>Download your city intimation slip and e-call letter only from your zone's official RRB website below. RailwayPrep is an independent practice portal and does not host admit cards.</p>
+        <ul>${zoneLinks}</ul>
+        <h2 style="color:#102A43;">NTPC admit card FAQs</h2>
+        ${NTPC_ADMIT_STATIC.faqs.map(([q, a]) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;"><summary><strong>${escapeHtml(q)}</strong></summary><p>${escapeHtml(a)}</p></details>`).join('\n')}`;
+}
+
+// --- PYQ topic sample questions (real bank questions, build-time) ----------
+// Scans the same bilingual shift-paper JSON files the PYQ Explorer/mock tests
+// load. A question qualifies only if the site taxonomy classifier places it
+// in the topic's chapter+subject AND it matches the topic keyword gate
+// (seoStaticData). Text-only, 4 options, valid answer, Hindi option order
+// must match English. Substantive solutions preferred; otherwise the bank's
+// official-answer-key line is shown as-is. Nothing is invented.
+let pyqSamplesCache = null;
+function loadPyqTopicSamples() {
+  if (pyqSamplesCache) return pyqSamplesCache;
+  const topics = PYQ_TOPICS.map((t) => ({
+    ...t,
+    keywordRe: PYQ_SAMPLE_KEYWORDS[t.slug] ? new RegExp(PYQ_SAMPLE_KEYWORDS[t.slug], 'i') : null,
+    gated: [],
+    chapterOnly: [],
+  }));
+  const byChapter = new Map(topics.map((t) => [`${t.explorerSubject}|${t.explorerChapter}`, t]));
+  const badRe = /figure|diagram|table below|passage|directions?\s*\(|graph below|chart below|\[image/i;
+  const clean = (v) => String(v ?? '')
+    .replace(/\$([^$]*)\$/g, '$1')
+    .replace(/\\sqrt\{([^}]*)\}/g, '√$1')
+    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2')
+    .replace(/\\(times|cdot|div|pm|leq|geq|neq|approx|degree)\b/g, (m, c) => ({ times: '×', cdot: '·', div: '÷', pm: '±', leq: '≤', geq: '≥', neq: '≠', approx: '≈', degree: '°' }[c]))
+    .replace(/\s+/g, ' ').trim();
+  for (const pool of PYQ_SAMPLE_SOURCES) {
+    const dirPath = path.join(ROOT_DIR, pool.dir);
+    let names = [];
+    try { names = fs.readdirSync(dirPath).filter((f) => new RegExp(pool.pattern).test(f)).sort(); } catch { continue; }
+    const stride = Math.max(1, Math.floor(names.length / pool.cap));
+    const picked = names.filter((_, i) => i % stride === 0).slice(0, pool.cap);
+    for (const file of picked) {
+      let raw;
+      try { raw = JSON.parse(fs.readFileSync(path.join(dirPath, file), 'utf8')); } catch { continue; }
+      const questions = Array.isArray(raw) ? raw : raw?.questions || [];
+      for (const q of questions) {
+        const en = clean(q.question?.en);
+        const optsEn = Array.isArray(q.options?.en) ? q.options.en.map(clean) : [];
+        if (en.length < 25 || en.length > 340 || optsEn.length !== 4) continue;
+        if (optsEn.some((o) => !o || o.length > 100)) continue;
+        if (!(q.correctIndex >= 0 && q.correctIndex <= 3)) continue;
+        if (q.correctIndexHi != null && q.correctIndexHi !== q.correctIndex) continue;
+        if (q.image || q.questionImage || q.diagram || badRe.test(en) || /<[a-z]/i.test(en)) continue;
+        const tax = classifyQuestionTaxonomy(q);
+        const topic = byChapter.get(`${tax.subject}|${tax.chapter}`);
+        if (!topic) continue;
+        const solEn = clean(q.solution?.en);
+        const substantive = solEn.length >= 60 && !/verified correct answer|verified by official|correct answer: option|answer key/i.test(solEn);
+        const optsHi = Array.isArray(q.options?.hi) ? q.options.hi.map(clean) : [];
+        const rawLabel = clean(String(q.topic || '').split('•')[1] || '');
+        const sourceLabel = /RRB|CEN|Shift/i.test(rawLabel) && rawLabel.length >= 10 ? rawLabel : pool.label;
+        const sample = {
+          en,
+          hi: clean(q.question?.hi),
+          optsEn,
+          optsHi: optsHi.length === 4 && optsHi.every(Boolean) ? optsHi : [],
+          correctIndex: q.correctIndex,
+          solution: substantive
+            ? solEn
+            : `Official answer key: Option ${'ABCD'[q.correctIndex]} (${optsEn[q.correctIndex]}) is the verified correct answer.`,
+          substantive,
+          sourceLabel,
+          fileKey: `${pool.dir}/${file}`,
+        };
+        const haystack = en; // question text only: topic labels would false-pass the gate
+        if (!topic.keywordRe || topic.keywordRe.test(haystack)) topic.gated.push(sample);
+        else topic.chapterOnly.push(sample);
+      }
+    }
+  }
+  const result = new Map();
+  for (const topic of topics) {
+    const seen = new Set();
+    const dedup = (list) => list.filter((sm) => {
+      const key = sm.en.toLowerCase().replace(/[^a-z0-9]+/g, ' ').slice(0, 110);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    // Substantive solutions first, then Hindi-available; scan order otherwise.
+    const rank = (list) => [...list].sort((a, b) =>
+      (Number(b.substantive) - Number(a.substantive)) || (Number(Boolean(b.hi)) - Number(Boolean(a.hi))));
+    const gated = dedup(rank(topic.gated));
+    const fallback = dedup(rank(topic.chapterOnly));
+    const pickedSamples = [];
+    const perFile = new Map();
+    for (const sm of [...gated, ...fallback]) {
+      if (pickedSamples.length >= PYQ_SAMPLE_PER_TOPIC) break;
+      if ((perFile.get(sm.fileKey) || 0) >= 2) continue;
+      perFile.set(sm.fileKey, (perFile.get(sm.fileKey) || 0) + 1);
+      pickedSamples.push(sm);
+    }
+    if (pickedSamples.length < 5) {
+      for (const sm of [...gated, ...fallback]) {
+        if (pickedSamples.length >= 5) break;
+        if (!pickedSamples.includes(sm)) pickedSamples.push(sm);
+      }
+    }
+    if (pickedSamples.length < 5) {
+      console.warn(`⚠️ SEO Generator: only ${pickedSamples.length} PYQ samples for topic ${topic.slug}`);
+    }
+    result.set(topic.slug, pickedSamples);
+  }
+  pyqSamplesCache = result;
+  return result;
+}
+
+function pyqSamplesHtml(topic) {
+  const samples = loadPyqTopicSamples().get(topic.slug) || [];
+  if (!samples.length) return '';
+  const letters = ['A', 'B', 'C', 'D'];
+  return `<section style="margin-top:24px;">
+          <h2 style="color:#102A43;">${escapeHtml(topic.name)} — sample previous-year questions with solutions</h2>
+          <p>${samples.length} real questions from official RRB shift papers in the RailwayPrep question bank, with the correct option and solution. Source exam/shift is shown with each question; practise the full set in the <a href="/pyq-explorer?topic=${topic.slug}" style="color:#1D6FB8;">PYQ Explorer</a>.</p>
+          ${samples.map((sm, i) => `<div style="border:1px solid #DFE3E8;border-radius:8px;padding:14px;margin-top:12px;">
+            <p style="margin-top:0;"><strong>Q${i + 1}.</strong> ${escapeHtml(sm.en)}</p>
+            ${sm.hi ? `<p style="color:#3D4A57;">${escapeHtml(sm.hi)}</p>` : ''}
+            <ol style="list-style:none;padding-left:0;margin:8px 0;">
+              ${sm.optsEn.map((o, oi) => `<li style="margin-bottom:4px;">${letters[oi]}. ${escapeHtml(o)}${sm.optsHi[oi] ? ` <span style="color:#68707A;">(${escapeHtml(sm.optsHi[oi])})</span>` : ''}</li>`).join('\n')}
+            </ol>
+            <p style="margin-bottom:4px;"><strong>Answer: ${letters[sm.correctIndex]}. ${escapeHtml(sm.optsEn[sm.correctIndex])}</strong></p>
+            <p style="margin:0 0 4px;"><strong>Solution:</strong> ${escapeHtml(sm.solution)}</p>
+            <p style="color:#68707A;font-size:13px;margin:0;">Source: ${escapeHtml(sm.sourceLabel)}</p>
+          </div>`).join('\n')}
+        </section>`;
 }
 
 function buildFreePageDetailsHtml(baseKey, hi) {
@@ -391,11 +556,13 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2 style="color:#102A43;">ALP CBAT result &amp; scorecard FAQs</h2>
         ${ALP_CBAT_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`
       : '';
+    const isNtpcAdmitKind = exam.key === 'ntpc' && info && ['admit-card', 'city-intimation-slip', 'exam-date'].includes(info.kind);
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
-        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <h1 style="color:#102A43;">${isNtpcAdmitKind && info.kind === 'admit-card' ? escapeHtml(NTPC_ADMIT_STATIC.h1) : escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${isNtpcAdmitKind ? ntpcAdmitStaticHtml() : ''}
         ${alpCbatHtml}
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
         ${syllabusTableHtml}
@@ -501,6 +668,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             .join('')}
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
         </p>
+        ${funnelHtml(landing.lang === 'hi' ? 'hi' : 'en', { mockHref: landing.mockLinks[0]?.href || '/mock-tests' })}
         ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
           <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 17 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)'}</h2>
           <ul>
@@ -782,6 +950,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       <article>
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${funnelHtml('en')}
         ${groups
           .map(
             (grp) => `<section style="margin-top:22px;">
@@ -835,6 +1004,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="/free-pdfs" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free formula PDF sheets</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
         </p>
+        ${funnelHtml('en')}
         <section style="margin-top:24px;">
           <h2 style="color:#102A43;">All ${escapeHtml(cat.name)} notes &amp; guides (${cat.count})</h2>
           <ul>
@@ -931,6 +1101,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ${siblingNotes.map((s) => `<li><a href="${escapeHtml(s.path)}" style="color:#5eead4;">${escapeHtml(s.classLabel)} ${escapeHtml(s.subjectLabel)} Ch ${s.chapterNumber}: ${escapeHtml(s.titleEn)}</a></li>`).join('\n')}
             </ul>
           </section>
+          ${funnelHtml('en')}
         </article>`;
     }
   } else if (route.routeKey === 'rrb') {
@@ -968,7 +1139,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       mainInner = `
         <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
           <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb" style="color:#1D6FB8;">RRB Zones</a> › ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})</p>
-          <h1 style="color:#102A43;">${zone.code === 'MAS' ? 'RRB Chennai NTPC Admit Card &amp; City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock' : `${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff`}</h1>
+          <h1 style="color:#102A43;">${escapeHtml(zoneSeoH1(zone))}</h1>
           <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. Get instant zone notice alerts, verified official portal links, category-wise safe-score benchmarks for ALP, NTPC, Technician and Group D, plus free bilingual CBT mocks and PYQs without login.</p>
           <p>
             <a href="https://t.me/RRB_Alerts_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Get Free ${escapeHtml(zone.code)} Notice Alerts</a>
@@ -976,6 +1147,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Official ${escapeHtml(zone.code)} Portal</a>
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
+          ${funnelHtml('en', { mockHref: '/mock-tests?exam=ntpc-grad', mockLabel: 'Free NTPC mock test' })}
           <section style="margin-top:18px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
             <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)</h2>
             <ul>
@@ -1056,6 +1228,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       <article>
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${funnelHtml('en', { mockHref: '/mock-tests?exam=ntpc-grad', mockLabel: 'Start a free NTPC mock test' })}
+        <section style="margin-top:20px;">
+          <h2>Free mock tests by exam — choose your track</h2>
+          <p>Shift 1 of every series is free without login; Shifts 2–3 are free after <a href="/signup" style="color:#1D6FB8;">creating a free account</a>. All papers are bilingual (Hindi + English) with +1 / −0.33 marking.</p>
+          <ul>
+            ${MOCK_EXAM_STATIC_LINKS.map((l) => `<li style="margin-bottom:10px;"><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;font-weight:700;">${escapeHtml(l.label)}</a> — ${escapeHtml(l.detail)}</li>`).join('\n')}
+          </ul>
+        </section>
         <section style="margin-top:20px;">
           <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} Tests)</h2>
           ${renderHtmlTable(
@@ -1091,6 +1271,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
         </section>
+        <section style="margin-top:20px;">
+          <h2>Mock test FAQs — free access, Hindi medium, marking &amp; Pass Pro price</h2>
+          ${MOCK_STATIC_FAQS.map(([q, a]) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;"><summary><strong>${escapeHtml(q)}</strong></summary><p>${escapeHtml(a)}</p></details>`).join('\n')}
+          ${funnelHtml('en')}
+        </section>
       </article>`;
   } else if (route.routeKey === 'pyq-explorer') {
     mainInner = `
@@ -1124,6 +1309,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><strong>हिंदी</strong> | <a href="/" style="color:#1D6FB8;">English</a></p>
         <h1 style="color:#102A43;">रेलवे परीक्षा की तैयारी हिंदी में — मॉक टेस्ट, PYQ और डेली क्विज़</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${funnelHtml('hi')}
         <section style="margin-top:22px;">
           <h2 style="color:#102A43;">परीक्षा चुनें</h2>
           <ul>
@@ -1161,6 +1347,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><strong>हिंदी</strong> | <a href="/daily-quiz" style="color:#1D6FB8;">English</a></p>
         <h1 style="color:#102A43;">रोज़ का रेलवे डेली क्विज़ — ${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${funnelHtml('hi')}
         <p>
           <a href="/mock-tests" style="color:#1D6FB8;">पूरे CBT मॉक टेस्ट</a> ·
           <a href="/pyq-explorer" style="color:#1D6FB8;">विषयवार PYQ</a> ·
@@ -1196,7 +1383,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     mainInner = `
       <article style="background:#ffffff;color:#111827;border:1px solid #E2E8F0;border-radius:12px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${route.routeKey === 'pass-pro' ? 'Pass Pro Checkout' : isSignup ? 'Sign Up' : 'Sign In'}</p>
-        <h1 style="color:#111827;">${route.routeKey === 'pass-pro' ? 'RailwayPrep Pass Pro — pay ₹49 for 18 months' : isSignup ? 'Create your free RailwayPrep account' : 'Sign in to RailwayPrep'}</h1>
+        <h1 style="color:#111827;">${route.routeKey === 'pass-pro' ? `RailwayPrep Pass Pro — ₹${PASS_PRO_STATIC.basePrice} for ${PASS_PRO_STATIC.months} months, pay ₹${PASS_PRO_STATIC.payablePrice} with wallet` : isSignup ? 'Create your free RailwayPrep account' : 'Sign in to RailwayPrep'}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p><a href="/" style="color:#EA580C;font-weight:700;">Continue to RailwayPrep PRO</a></p>
       </article>`;
@@ -1518,16 +1705,9 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     } else if (subTab === 'admit-links') {
       specificHtml = `
         <section style="margin-top:20px;">
-          <h2>RRB NTPC Graduate City Intimation Slip 2026 Out (CEN 06/2026)</h2>
-          <p>CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city and date link is live on the official RRB website — candidates check their city about 10 days before their own exam date, so 23 December candidates can check now and later dates open phase-wise (around 14, 18, 19, 20 and 21 December respectively). The e-call letter is issued about 4 days before the exam date, around 19 December for the 23 December exam.</p>
-          <p><a href="https://rrb.indianrailways.gov.in/" style="color:#1D6FB8;">Check your exam city on the official RRB website</a> — open the CEN 06/2026 city and date link and log in with your registration number and date of birth / password, as asked on the official portal. SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card; the exact exam centre address comes with the e-call letter.</p>
-        </section>
-        <section style="margin-top:20px;">
-          <h2>All 21 Official RRB Regional Websites Directory</h2>
-          ${renderHtmlTable(
-            ['Code', 'Railway Recruitment Board', 'Official Portal URL'],
-            OFFICIAL_21_RRB_ZONES_LINKS.map((z) => [z.code, z.name, z.url])
-          )}
+          <h2>RRB NTPC Admit Card 2026 — City Slip Live for 23–24 Dec, E-Call Letter Expected Around 19 Dec (CEN 06/2026)</h2>
+          <p>CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The city intimation slip is live for 23–24 December candidates and opens phase-wise for later dates. The e-call letter (admit card) is not live yet — it is expected about 4 days before your exam date, around 19 December for the 23 December exam. Check your city on your zone's official RRB website below and log in with your registration number and date of birth / password.</p>
+          ${ntpcAdmitStaticHtml({ withHeading: false })}
         </section>`;
     } else if (subTab === 'ncert-quiz') {
       specificHtml = `
@@ -1632,6 +1812,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       <article>
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${subTab === 'admit-links' ? '' : funnelHtml(route.lang === 'hi' ? 'hi' : 'en')}
         ${specificHtml}
         ${siblingLinksHtml}
       </article>`;
@@ -1675,6 +1856,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         ${hasToday ? '' : `<p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">${hi
           ? 'आज का नया कैप्सूल अभी जोड़ा नहीं गया है — नीचे हाई-यील्ड रिवीज़न कैप्सूल हैं जो RRB पेपरों में बार-बार आते हैं। रोज़ के अपडेट Telegram चैनल पर मिलते हैं।'
           : "Today's new capsule has not been added yet — below are the high-yield revision capsules that repeat in RRB papers. Daily updates are posted on our Telegram channel."}</p>`}
+        ${funnelHtml(hi ? 'hi' : 'en')}
         <p>
           <a href="/daily-quiz" style="color:#1D6FB8;font-weight:600;">${hi ? 'डेली क्विज़' : 'Daily quiz'}</a> ·
           <a href="/mock-tests" style="color:#1D6FB8;font-weight:600;">${hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a> ·
@@ -1703,6 +1885,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free mock tests</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
         </p>
+        ${funnelHtml('en', { mockHref: '/mock-tests', mockLabel: 'Free full mock test' })}
+        ${pyqSamplesHtml(topic)}
         <section style="margin-top:24px;">
           <h2 style="color:#102A43;">Topic weightage in RRB papers</h2>
           <ul>
@@ -1762,6 +1946,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="${hi ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
           <a href="${hi ? '/hi/rrb' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
         </p>
+        ${funnelHtml(hi ? 'hi' : 'en')}
       </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `
@@ -1918,6 +2103,12 @@ function replaceOrInsertHeadMeta(
   routeModulePreloadHtml = ''
 ) {
   const canonicalUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
+  // Zone CTR pattern: intent-match title/meta for all 21 zones (official
+  // website, admit card, result, cutoff, free mock — all present on page).
+  if (isRrbZoneRoute(route.routeKey)) {
+    const zone = getRrbZoneSeoBySlug(extractRrbZoneSlug(route.routeKey));
+    if (zone) route = { ...route, title: zoneSeoTitle(zone), description: zoneSeoDescription(zone) };
+  }
   let out = html;
 
   if (route.path !== '/') {

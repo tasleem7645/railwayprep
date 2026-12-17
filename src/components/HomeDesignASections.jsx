@@ -185,7 +185,7 @@ export default function HomeDesignASections({
                 ALL RRB EXAMS
               </span>
               <h2 className="mt-3 text-[26px] sm:text-[32px] font-bold leading-tight" style={{ color: '#FFFFFF' }}>
-                Pass Pro 1 Yr + 6M Free · ₹99 (Was ₹350)
+                Pass Pro 1 Yr + 6M Free · ₹99 base → Pay ₹49 (Was ₹350)
               </h2>
               <ul className="mt-3 space-y-2 text-[14.5px] sm:text-[15.5px] text-white/90">
                 <li className="flex items-start gap-2">
@@ -198,7 +198,7 @@ export default function HomeDesignASections({
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  No auto-debit — pay once, prepare all year
+                  No auto-debit — pay once (₹40 wallet + ₹10 gift applied to ₹99), prepare for 18 months
                 </li>
               </ul>
             </div>

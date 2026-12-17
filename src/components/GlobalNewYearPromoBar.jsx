@@ -20,7 +20,7 @@ const EXCLUDED_ROUTES = new Set([
 
 /**
  * Slim New Year Limited-Time Offer Banner displayed across portal pages.
- * Public copy strictly promotes: 1 Year + 6 Months FREE (18M), ₹350 -> ₹99,
+ * Public copy strictly promotes: 1 Year + 6 Months FREE (18M), ₹350 -> ₹99 base -> pay ₹49 (₹40 wallet + ₹10 gift),
  * and ₹40 Signup + ₹40/Refer (up to 5 friends) without leaking checkout floors.
  */
 export default function GlobalNewYearPromoBar({
@@ -91,7 +91,7 @@ export default function GlobalNewYearPromoBar({
 
           <span className="inline-flex items-center gap-1.5 font-extrabold text-white whitespace-nowrap tabular-nums">
             <span className="text-slate-400 line-through font-semibold">₹350</span>
-            <span className="text-[#FF9E5E] text-[13px] font-black">₹99</span>
+            <span className="text-[#FF9E5E] text-[13px] font-black">₹99 base → Pay ₹49</span>
             <span className="hidden md:inline text-slate-400 font-normal">· 18 Months Unlimited</span>
           </span>
 
@@ -124,7 +124,7 @@ export default function GlobalNewYearPromoBar({
             onClick={handlePrimaryClick}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-black cursor-pointer transition-colors"
           >
-            <span>{isPaidPro ? 'Refer +₹40' : 'Claim ₹99'}</span>
+            <span>{isPaidPro ? 'Refer +₹40' : 'Claim ₹49'}</span>
             <ArrowRight className="w-3 h-3" aria-hidden="true" />
           </button>
           <button

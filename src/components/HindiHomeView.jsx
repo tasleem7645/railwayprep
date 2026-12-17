@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, BookOpen, Play, Zap } from 'lucide-react';
+import LandingFunnelTiles from './LandingFunnelTiles';
 
 // Hindi home landing (/hi) — entry point for Hindi Google searches.
 const CARDS = [
@@ -62,7 +63,7 @@ export default function HindiHomeView({ onNavigateTab }) {
           {[
             ['3,110+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
-            ['₹99 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
+            ['₹49 देय (₹99 बेस)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
           ].map(([value, label]) => (
             <div key={label} className="min-w-0 rounded-2xl border border-[#E3EAF2] bg-white p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
@@ -71,6 +72,20 @@ export default function HindiHomeView({ onNavigateTab }) {
             </div>
           ))}
         </div>
+
+        <LandingFunnelTiles
+          className="mt-6"
+          source="hindi_home"
+          lang="hi"
+          onNavigate={(route) => {
+            if (onNavigateTab) {
+              onNavigateTab(route);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              window.location.assign(`/${route}`);
+            }
+          }}
+        />
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {CARDS.map((card) => (
@@ -120,7 +135,7 @@ export default function HindiHomeView({ onNavigateTab }) {
             </li>
             <li>
               <a href="/pricing" onClick={nav('pricing')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Pass Pro (1 Yr + 6M Free) — ₹99 (₹350 की जगह), ₹40 Signup + ₹40/Refer <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Pass Pro (1 Yr + 6M Free · 18 महीने) — ₹99 बेस, ₹40 wallet + ₹10 gift के बाद ₹49 देय (₹350 की जगह), ₹40/Refer <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>

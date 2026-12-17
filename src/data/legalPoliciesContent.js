@@ -59,7 +59,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Accessible & Affordable Learning Model',
           paragraphs: [
-            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 3,110+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
+            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 3,110+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice} offer for 18 months (547 days) — standard payable ₹49 after the ₹40 signup/study wallet + ₹10 auto gift are applied to ₹${meta.passProPrice} — or earn a 90-day trial by inviting verified friends during launch promotions.`,
           ],
         },
         {
@@ -103,7 +103,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Payment Processing & Security',
           paragraphs: [
-            `Online checkout payments for Pass Pro memberships (INR ₹${meta.passProPrice}) are processed securely through Razorpay (an RBI-authorized, PCI-DSS compliant payment aggregator supporting UPI, GPay, PhonePe, Paytm, Debit/Credit Cards & NetBanking) using TLS/HTTPS encryption.`,
+            `Online checkout payments for Pass Pro memberships (offer price INR ₹${meta.passProPrice} for 18 months / 547 days; standard payable ₹49 after the ₹40 signup/study wallet + ₹10 auto gift are applied) are processed securely through Razorpay (an RBI-authorized, PCI-DSS compliant payment aggregator supporting UPI, GPay, PhonePe, Paytm, Debit/Credit Cards & NetBanking) using TLS/HTTPS encryption.`,
             `${meta.brandName} does NOT collect, process, or store your debit/credit card numbers, CVV, net-banking passwords, or UPI PINs on our servers. We only store Razorpay order/payment IDs, transaction status, plan amount, and activation timestamp to unlock your subscription and generate support records.`,
           ],
         },
@@ -148,7 +148,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Account Integrity & Pricing (INR)',
           paragraphs: [
-            `Accounts are licensed for single-student personal usage. Pass Pro pricing is listed clearly in Indian Rupees (INR ₹) at ₹${meta.passProPrice} per ${meta.passProValidityDays}-day term (promotional rate compared against standard ₹${meta.passProRegularPrice} tier). Final payable amounts are displayed transparently prior to Razorpay checkout confirmation.`,
+            `Accounts are licensed for single-student personal usage. Pass Pro pricing is listed clearly in Indian Rupees (INR ₹): offer price ₹${meta.passProPrice} for 18 months (${meta.passProValidityDays} days, i.e. 1 year + 6 months — not 1 year), compared against the regular ₹${meta.passProRegularPrice} tier. The standard payable is ₹49 after the ₹40 signup/study wallet + ₹10 auto gift are applied to ₹${meta.passProPrice}. Final payable amounts are displayed transparently prior to Razorpay checkout confirmation.`,
             'Payments are processed online through Razorpay, and Pass Pro access activates automatically upon cryptographic signature / webhook verification.',
           ],
         },
@@ -184,7 +184,7 @@ export function getLegalPolicySections() {
         {
           heading: '1. Cancellation Policy (Digital Subscriptions)',
           paragraphs: [
-            `${meta.brandName} Pass Pro memberships (₹${meta.passProPrice} / Year) and downloadable/printable PDF libraries are 100% digital educational services unlocked on your account after payment verification and activation. Because digital access to all mock tests, interactive labs, and PDF downloads begins upon activation, standard order cancellations after digital delivery/activation are not applicable.`,
+            `${meta.brandName} Pass Pro memberships (₹${meta.passProPrice} offer for 18 months / 547 days; standard payable ₹49 after the ₹40 signup/study wallet + ₹10 auto gift are applied) and downloadable/printable PDF libraries are 100% digital educational services unlocked on your account after payment verification and activation. Because digital access to all mock tests, interactive labs, and PDF downloads begins upon activation, standard order cancellations after digital delivery/activation are not applicable.`,
           ],
         },
         {

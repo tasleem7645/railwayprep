@@ -517,7 +517,7 @@ export default function PhotoDoubtSolverPanel({
                   className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Crown className="w-3.5 h-3.5" />
-                  <span>Unlock Maha Pack VIP ₹129 (MAHA20)</span>
+                  <span>Unlock Maha Pack VIP ₹149 (₹129 with MAHA20)</span>
                 </button>
               )}
             </div>

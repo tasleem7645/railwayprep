@@ -656,7 +656,7 @@ export default function HomeShowcaseSections({
             />
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
               <span className="px-2 py-0.5 rounded bg-[#102A43] text-white text-[10px] font-semibold uppercase tracking-wider">
-                PASS PRO • 1 YR + 6M FREE • ₹{MONETIZATION_CONFIG.payments.passProPrice}
+                PASS PRO • 1 YR + 6M FREE • PAY ₹49 (₹{MONETIZATION_CONFIG.payments.passProPrice} BASE)
               </span>
             </div>
           </div>
@@ -670,7 +670,7 @@ export default function HomeShowcaseSections({
                 Unlock 3,110+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
-                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
+                Zero auto-renewal. Pass Pro is ₹{MONETIZATION_CONFIG.payments.passProPrice} for 18 months (547 days); ₹40 signup/study wallet + ₹10 auto gift applied make the standard payable ₹49. Or invite 4 friends for a free 90-day unlock.
               </p>
             </div>
 
@@ -686,7 +686,7 @@ export default function HomeShowcaseSections({
                 onClick={onOpenPassPro}
                 className="min-h-[48px] justify-center px-5 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation text-center after:absolute after:inset-0 after:content-['']"
               >
-                <span>Unlock 18M Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
+                <span>Unlock 18M Pass Pro — Pay ₹49 (₹{MONETIZATION_CONFIG.payments.passProPrice} base)</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button

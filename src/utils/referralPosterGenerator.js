@@ -2,7 +2,7 @@
  * Offline Canvas PNG Poster Generator for WhatsApp, Telegram & YouTube promotion.
  * Draws a high-contrast 1080x1080 RailwayPrep PRO New Year Offer poster with
  * personal referral code + scannable QR code (zero external network calls).
- * Public copy strictly highlights: 1 Yr + 6 Months FREE, ₹350 -> ₹99, ₹40 Signup + ₹40/Refer (max 5).
+ * Public copy strictly highlights: 1 Yr + 6 Months FREE (18M), ₹350 -> ₹99 base -> pay ₹49 (₹40 wallet + ₹10 gift), ₹40/Refer (max 5).
  */
 import { drawQrCodeOnCanvas } from './qrCanvas.js';
 
@@ -32,7 +32,7 @@ export function buildReferralShareMessage({
   if (channel === 'youtube') {
     return [
       `RRB ALP / NTPC / Group D / JE — 3,110+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
-      `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — ₹99 only (Regular ₹350)`,
+      `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months / 547 Days) Pass Pro — ₹99 base, pay ₹49 after ₹40 wallet + ₹10 gift (Regular ₹350)`,
       `₹40 Welcome Bonus on Signup + ₹40 per Refer (up to 5 Friends)`,
       cleanCode ? `Use Invite Code: ${cleanCode} -> ${targetUrl}` : `Join Free -> ${targetUrl}`,
     ].join('\n');
@@ -43,7 +43,7 @@ export function buildReferralShareMessage({
       `🚆 RailwayPrep PRO — New Year 18-Month Limited Offer!`,
       ``,
       `✅ 1 Year + 6 Months FREE (547 Days Full Access)`,
-      `🔥 ₹350 cut -> Only ₹99 (3,110+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
+      `🔥 ₹350 cut -> ₹99 base -> Pay ₹49 (3,110+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
       `🎁 ₹40 Welcome Bonus on Free Signup + ₹40 Per Refer (Up to 5 Friends)`,
       ``,
       cleanCode ? `🎟️ Invite Code: ${cleanCode}` : '',
@@ -57,7 +57,7 @@ export function buildReferralShareMessage({
     `*🚆 RailwayPrep PRO — Limited-Time New Year Offer!*`,
     ``,
     `🎁 *₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)*`,
-    `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> ₹99 Only*`,
+    `🔥 *1 Year + 6 Months FREE (18 Months / 547 Days)* Pass Pro: *~₹350~ -> ₹99 base -> Pay ₹49* (₹40 wallet + ₹10 gift)`,
     `✅ 3,110+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF) + 21,483+ Solved PYQs + NCERT Notes`,
     ``,
     cleanCode ? `🎟️ *Invite Code:* ${cleanCode}` : '',
@@ -155,14 +155,14 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   ctx.lineTo(100 + strikeW, 482);
   ctx.stroke();
 
-  // ₹99 Huge
+  // ₹49 payable huge (₹99 base explained below)
   ctx.fillStyle = '#EA580C';
   ctx.font = '900 94px system-ui, -apple-system, sans-serif';
-  ctx.fillText('₹99', 236, 488);
+  ctx.fillText('₹49', 236, 488);
 
   ctx.fillStyle = '#0F172A';
-  ctx.font = '800 28px system-ui, -apple-system, sans-serif';
-  ctx.fillText('18 Months Valid (Limited Slots)', 96, 560);
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Pay ₹49 · ₹99 base − ₹40 wallet − ₹10 gift · 18 Months', 96, 560);
 
   // Discount Ribbon on right inside price card
   drawRoundRect(ctx, SIZE - 368, 412, 272, 148, 22);
@@ -171,7 +171,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   ctx.textAlign = 'center';
   ctx.fillStyle = '#4ADE80';
   ctx.font = '900 32px system-ui, -apple-system, sans-serif';
-  ctx.fillText('72% SAVING', SIZE - 232, 462);
+  ctx.fillText('86% SAVING', SIZE - 232, 462);
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 22px system-ui, -apple-system, sans-serif';
   ctx.fillText('One-Time Payment', SIZE - 232, 504);

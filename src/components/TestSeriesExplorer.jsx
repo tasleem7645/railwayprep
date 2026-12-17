@@ -864,7 +864,7 @@ export default function TestSeriesExplorer({
                 <Sparkles className="w-3 h-3" /> Limited Offer
               </span>
               <p className="text-sm sm:text-[15px] font-extrabold text-white truncate">
-                Unlock All {TEST_COUNT_LABEL} CBT Mocks &amp; 15 ITI Trades — ₹{annualPrice}/Year
+                Unlock All {TEST_COUNT_LABEL} CBT Mocks &amp; 15 ITI Trades — Pay ₹49 (₹{annualPrice} base · 18 Months / 547 Days)
               </p>
             </div>
             <button
@@ -872,7 +872,7 @@ export default function TestSeriesExplorer({
               onClick={() => onOpenPassPro?.()}
               className="shrink-0 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-extrabold cursor-pointer transition-colors"
             >
-              Unlock ₹{annualPrice} Pass Pro →
+              Unlock Pass Pro — Pay ₹49 (₹{annualPrice} base) →
             </button>
           </section>
         )}
