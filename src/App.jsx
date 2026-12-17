@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import GlobalLiveContestBar from './components/GlobalLiveContestBar';
-import GlobalNewYearPromoBar from './components/GlobalNewYearPromoBar';
+import PremiumNoticeBoard from './components/PremiumNoticeBoard';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
@@ -2535,7 +2534,7 @@ export default function App() {
         onOpenMenu={handleOpenMenu}
       />
 
-      <GlobalNewYearPromoBar
+      <PremiumNoticeBoard
         activeTab={activeTab}
         suppressed={Boolean(
           activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
@@ -2543,15 +2542,12 @@ export default function App() {
         isPaidPro={isPaidPro}
         onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
         onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
-      />
-
-      <GlobalLiveContestBar
-        activeTab={activeTab}
-        suppressed={Boolean(
-          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
-        )}
         onOpenLiveTests={() => {
           setActiveTab('live-tests', '');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onNavigateTab={(tab) => {
+          handleNavigateFromFooter(tab);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />

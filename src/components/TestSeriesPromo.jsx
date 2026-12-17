@@ -112,70 +112,39 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
     : ctx.examLabel
       ? `Practise Free ${ctx.examLabel} Mock Tests`
       : 'Start Free Railway Mock Tests';
-  const body = ctx.hindi
-    ? '3,110+ द्विभाषी CBT मॉक टेस्ट और 21,483+ PYQ — Shift-1 मुफ़्त शुरू करें, Google लॉगिन से रैंक व Shifts 2–3 सेव करें।'
-    : '3,110+ bilingual CBT mock tests and 21,483+ solved PYQs with All-India rank. Try Shift-1 free — 1-tap Google login saves your progress & Shifts 2–3.';
-  const cta = ctx.hindi ? 'मुफ़्त टेस्ट सीरीज़ खोलें' : 'View Free Test Series';
 
+  // Compact single-row strip: the global Pass Pro banner + Notice Board
+  // already sit above this on inner pages, so a tall promo card would push
+  // the real page content below the first screen. Keep only the free-test
+  // heading + CTA here.
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 print:hidden">
-      <div className="relative p-4 pr-12 rounded-2xl border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF3EC] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="relative flex items-center gap-3 rounded-2xl border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF3EC] shadow-[0_1px_3px_rgba(16,42,67,0.08)] px-4 py-2.5 pr-11">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C24E0A]">
+            <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            Free Test Series
+          </p>
+          <p className="truncate text-[14.5px] sm:text-[16px] font-extrabold tracking-tight leading-snug text-[#102A43]">
+            {ctx.hindi ? heading : ctx.examLabel ? `Free ${ctx.examLabel} Mock Tests` : 'Free Railway Mock Tests'}
+          </p>
+        </div>
+        <a
+          href={href}
+          onClick={open}
+          className="min-h-[42px] px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13px] sm:text-[14px] font-bold inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap touch-manipulation rp-keep-white"
+        >
+          <Play className="w-4 h-4" aria-hidden="true" />
+          {ctx.hindi ? 'टेस्ट खोलें' : 'View Free'}
+        </a>
         <button
           type="button"
           onClick={dismiss}
           aria-label="Close"
-          className="absolute top-2 right-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full text-[#5B6570] hover:text-[#102A43] hover:bg-white/60 cursor-pointer touch-manipulation"
+          className="absolute top-1/2 -translate-y-1/2 right-1.5 min-w-[32px] min-h-[36px] inline-flex items-center justify-center rounded-full text-[#5B6570] hover:text-[#102A43] hover:bg-white/60 cursor-pointer touch-manipulation"
         >
-          <X className="w-5 h-5" aria-hidden="true" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
-        <div className="space-y-1 min-w-0">
-          <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C24E0A]">
-            <Play className="w-4 h-4" aria-hidden="true" />
-            Free Test Series
-          </p>
-          <p className="text-[17px] sm:text-[19px] font-extrabold tracking-tight leading-snug text-[#102A43]">
-            {heading}
-          </p>
-          <p className="text-[13.5px] leading-relaxed text-[#3D4A57]">{body}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {onNavigateTab && (
-            <a
-              href="/live-tests"
-              onClick={(e) => { e.preventDefault(); onNavigateTab('live-tests'); }}
-              className="min-h-[46px] px-4 rounded-[10px] bg-[#181B22] hover:bg-[#252936] text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 touch-manipulation rp-keep-white border border-[#EA580C]/60"
-            >
-              <span aria-hidden="true">🔥</span>
-              {ctx.hindi ? 'लाइव कॉन्टेस्ट (इनाम व सर्टिफिकेट)' : 'HOT Live Contest & Prizes'}
-            </a>
-          )}
-          <a
-            href={href}
-            onClick={open}
-            className="min-h-[46px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold inline-flex items-center justify-center gap-2 shrink-0 text-center touch-manipulation rp-keep-white"
-          >
-            <Play className="w-4 h-4" aria-hidden="true" />
-            {cta}
-          </a>
-          {onNavigateTab && (
-            <>
-              <a
-                href="/pyq-explorer"
-                onClick={(e) => { e.preventDefault(); onNavigateTab('pyq-explorer'); }}
-                className="min-h-[46px] px-4 rounded-[10px] bg-white border border-[#DFE3E8] hover:border-[#1D6FB8] text-[#102A43] text-[13.5px] font-bold inline-flex items-center justify-center shrink-0 touch-manipulation"
-              >
-                {ctx.hindi ? 'PYQ बैंक' : 'PYQ Bank'}
-              </a>
-              <a
-                href={`/${ctx.akTab}`}
-                onClick={(e) => { e.preventDefault(); onNavigateTab(ctx.akTab); }}
-                className="min-h-[46px] px-4 rounded-[10px] bg-white border border-[#DFE3E8] hover:border-[#C24E0A] text-[#102A43] text-[13.5px] font-bold inline-flex items-center justify-center shrink-0 touch-manipulation"
-              >
-                {ctx.hindi ? 'आंसर की चेकर' : 'Answer Key'}
-              </a>
-            </>
-          )}
-        </div>
       </div>
     </div>
   );
