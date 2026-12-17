@@ -59,4 +59,4 @@
 
 # Help & Support hub is an app-only SPA route (no static SEO page);
 # serve the SPA shell so direct /support links work.
-/support /index.html 200
+/support /contact-us.html 200
