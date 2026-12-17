@@ -1475,8 +1475,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_247fab6b7ca6.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_311a18e908d5.webp) है, तो y का मान ज्ञात कीजिए।"
+      "en": "If $30\\% \\text{ of } 80 - \\frac{4}{7} \\times \\sqrt[3]{729} \\times \\sqrt{49} = y$, then the value of y is:",
+      "hi": "यदि $30\\% \\text{ of } 80 - \\frac{4}{7} \\times \\sqrt[3]{729} \\times \\sqrt{49} = y$ है, तो y का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1543,21 +1543,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_dee680495233.webp)",
+      "en": "AB is the diameter of a circle with centre P. C and D are two points on the circle on either side of AB, such that $\\angle CAB = 48^\\circ$ and $\\angle ABD = 55^\\circ$. What is the difference between the measures of $\\angle CBD$ and $\\angle CAD$?",
       "hi": "AB एक वृत्त का व्यास है जिसका कें द्र P है। C और D वृत्त पर AB के दोनों ओर दो बिंदु इस प्रकार हैं कि ∠ CAB = 48° और ∠ ABD = 55° है। ∠ CBD और ∠ CAD के मापों का अंतर कितना है?"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_57879c01712d.webp)",
-        "![fig](/crops/ntpcgrad/en_c50e303a5008.webp)",
-        "![fig](/crops/ntpcgrad/en_7e6663cf7926.webp)",
-        "![fig](/crops/ntpcgrad/en_761ee5d3ae88.webp)"
+        "8°",
+        "14°",
+        "18°",
+        "11°"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_57879c01712d.webp)",
-        "![fig](/crops/ntpcgrad/hi_c50e303a5008.webp)",
-        "![fig](/crops/ntpcgrad/hi_7e6663cf7926.webp)",
-        "![fig](/crops/ntpcgrad/hi_761ee5d3ae88.webp)"
+        "8°",
+        "14°",
+        "18°",
+        "11°"
       ]
     },
     "correctIndex": 1,
@@ -1651,15 +1651,15 @@
     "options": {
       "en": [
         "11.5 m",
-        "![fig](/crops/ntpcgrad/en_2b9cbfcb1975.webp)",
+        "$\\frac{23\\sqrt{3}}{2}$ m",
         "23 m",
-        "![fig](/crops/ntpcgrad/en_1154d21a128d.webp)"
+        "$23\\sqrt{3}$ cm"
       ],
       "hi": [
         "11.5 m",
-        "![fig](/crops/ntpcgrad/hi_2b9cbfcb1975.webp)",
+        "$\\frac{23\\sqrt{3}}{2}$ m",
         "23 m",
-        "![fig](/crops/ntpcgrad/hi_1154d21a128d.webp)"
+        "$23\\sqrt{3}$ cm"
       ]
     },
     "correctIndex": 2,
@@ -1849,8 +1849,8 @@
     "subject": "Mathematics",
     "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "In the figure given, parallel lines, AB and CD, are intercepted by a transversal t at E and F, respectively. If EG is the angle bisector of ∠ AEF, find ∠ EGF.",
-      "hi": "दी गई आकृ ति में, समांतर रेखाएँ AB और CD, एक तिर्यक रेखा t द्वारा क्रमशः E और F पर अंतःखंडित (intercepted) हैं। यदि EG, ∠ AEF का कोण समद्विभाजक है, तो ∠ EGF ज्ञात कीजिए।"
+      "en": "In the figure given, parallel lines, AB and CD, are intercepted by a transversal t at E and F, respectively. If EG is the angle bisector of ∠ AEF, find ∠ EGF.\n\n![fig](/images/ntpc-recreated/batch3-shift3-id54-parallel-ab-cd.svg)",
+      "hi": "दी गई आकृ ति में, समांतर रेखाएँ AB और CD, एक तिर्यक रेखा t द्वारा क्रमशः E और F पर अंतःखंडित (intercepted) हैं। यदि EG, ∠ AEF का कोण समद्विभाजक है, तो ∠ EGF ज्ञात कीजिए।\n\n![fig](/images/ntpc-recreated/batch3-shift3-id54-parallel-ab-cd.svg)"
     },
     "options": {
       "en": [
@@ -1874,9 +1874,9 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (60o) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (60o) सही उत्तर है।"
     },
-    "image_en": "/crops/ntpcgrad/en_7b8bdc3bab74.webp",
-    "image": "/crops/ntpcgrad/en_7b8bdc3bab74.webp",
-    "image_hi": "/crops/ntpcgrad/hi_7b8bdc3bab74.webp"
+    "image_en": "/images/ntpc-recreated/batch3-shift3-id54-parallel-ab-cd.svg",
+    "image": "/images/ntpc-recreated/batch3-shift3-id54-parallel-ab-cd.svg",
+    "image_hi": "/images/ntpc-recreated/batch3-shift3-id54-parallel-ab-cd.svg"
   },
   {
     "id": 55,
@@ -1886,8 +1886,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_28282aaf8045.webp)",
-      "hi": "यदि a एक इस प्रकार धनात्मक पूर्णांक है कि समीकरण ![fig](/crops/ntpcgrad/hi_4b8676380106.webp) तथा\n![fig](/crops/ntpcgrad/hi_ac4c2ce49abe.webp) दोनों के मूल उभयनिष्ठ हैं, तो ![fig](/crops/ntpcgrad/hi_1bd7ad47aeed.webp) का मान ज्ञात कीजिए।"
+      "en": "If a is a positive integer such that the equations $(a^2 - 7a)x^2 + x + 12 = 0$ and $240x^2 + 8x + (a^2 - 4) = 0$ both have roots common, then the value of $\\frac{(a + 2)(a + 3)}{a - 4}$ is:",
+      "hi": "यदि a एक इस प्रकार धनात्मक पूर्णांक है कि समीकरण $(a^2 - 7a)x^2 + x + 12 = 0$ तथा\n$240x^2 + 8x + (a^2 - 4) = 0$ दोनों के मूल उभयनिष्ठ हैं, तो $\\frac{(a + 2)(a + 3)}{a - 4}$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -1920,8 +1920,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_755b4e04ebcf.webp)",
-      "hi": "निम्नलिखित आँकड़ों से माध्यिका ज्ञात कीजिए।"
+      "en": "Find the median from the following data.\n\n| Age in years | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 | 80-90 |\n|---|---|---|---|---|---|---|---|\n| No. of patients | 11 | 18 | 28 | 15 | 22 | 31 | 13 |",
+      "hi": "निम्नलिखित आँकड़ों से माध्यिका ज्ञात कीजिए।\n\n| आयु (वर्ष में) | 20-30 | 30-40 | 40-50 | 50-60 | 60-70 | 70-80 | 80-90 |\n|---|---|---|---|---|---|---|---|\n| रोगियों की संख्या | 11 | 18 | 28 | 15 | 22 | 31 | 13 |"
     },
     "options": {
       "en": [
@@ -1944,9 +1944,7 @@
       "keyConcept": "Number System, HCF/LCM & Simplification",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (58) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (58) सही उत्तर है।"
-    },
-    "image_hi": "/crops/ntpcgrad/hi_75e102719d63.webp",
-    "image": "/crops/ntpcgrad/hi_75e102719d63.webp"
+    }
   },
   {
     "id": 57,
@@ -1956,8 +1954,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_4c0f78cd58eb.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_d7a28c907f1f.webp) है, तो y का मान ज्ञात कीजिए।"
+      "en": "If $45\\% \\text{ of } 20 - \\frac{4}{6} \\times \\sqrt[3]{729} \\times \\sqrt{36} = y$, then the value of y is:",
+      "hi": "यदि $45\\% \\text{ of } 20 - \\frac{4}{6} \\times \\sqrt[3]{729} \\times \\sqrt{36} = y$ है, तो y का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2194,8 +2192,8 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_b2a7d21b0534.webp)",
-      "hi": "यदि ![fig](/crops/ntpcgrad/hi_e1cc8417d08d.webp) है, तो ![fig](/crops/ntpcgrad/hi_01deb4363c6b.webp) का मान ज्ञात कीजिए।"
+      "en": "If $\\left(a + \\frac{1}{a}\\right) = 4$, then what is the value of $\\left(a^5 + \\frac{1}{a^5}\\right)$?",
+      "hi": "यदि $\\left(a + \\frac{1}{a}\\right) = 4$ है, तो $\\left(a^5 + \\frac{1}{a^5}\\right)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
@@ -2364,21 +2362,21 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_9c7bb6d17179.webp)",
-      "hi": "![fig](/crops/ntpcgrad/hi_63b7bf48f803.webp) का मान ज्ञात कीजिए।"
+      "en": "Simplify: $5\\frac{1}{6} \\div 6.2 \\times 0.75 \\div \\left(\\frac{1}{5} \\times 40\\right)$.",
+      "hi": "$5\\frac{1}{6} \\div 6.2 \\times 0.75 \\div \\left(\\frac{1}{5} \\times 40\\right)$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
-        "![fig](/crops/ntpcgrad/en_80db7fddd90d.webp)",
-        "![fig](/crops/ntpcgrad/en_8211d5889251.webp)",
-        "![fig](/crops/ntpcgrad/en_726560b32bd2.webp)",
-        "![fig](/crops/ntpcgrad/en_4bfd623c7211.webp)"
+        "$\\frac{7}{33}$",
+        "$\\frac{9}{19}$",
+        "$\\frac{5}{64}$",
+        "$\\frac{2}{17}$"
       ],
       "hi": [
-        "![fig](/crops/ntpcgrad/hi_80db7fddd90d.webp)",
-        "![fig](/crops/ntpcgrad/hi_8211d5889251.webp)",
-        "![fig](/crops/ntpcgrad/hi_726560b32bd2.webp)",
-        "![fig](/crops/ntpcgrad/hi_4bfd623c7211.webp)"
+        "$\\frac{7}{33}$",
+        "$\\frac{9}{19}$",
+        "$\\frac{5}{64}$",
+        "$\\frac{2}{17}$"
       ]
     },
     "correctIndex": 2,
@@ -2398,7 +2396,7 @@
     "subject": "Mathematics",
     "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (16 Mar 2026 Shift 3)",
     "question": {
-      "en": "![fig](/crops/ntpcgrad/en_0ee66623a173.webp)",
+      "en": "Six years hence, a father's age will be 3 times the age of his son. Six years ago, the father was 7 times as old as his son. Find the present ages (in years) of the father and son.",
       "hi": "छह वर्ष पश्चात, एक पिता की आयु उसके पुत्र की आयु की तीन गुना होगी। छह वर्ष पूर्व, पिता की आयु उसके पुत्र की आयु की सात गुना थी। पिता और पुत्र की वर्तमान आयु (वर्ष में) ज्ञात कीजिए।"
     },
     "options": {
