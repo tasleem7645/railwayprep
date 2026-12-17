@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays,
-  ChevronRight, ClipboardCheck, ExternalLink, FileText, GraduationCap,
+  ChevronRight, ClipboardCheck, Download, ExternalLink, FileText, GraduationCap,
   IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope,
   Target, Users, Wallet,
 } from 'lucide-react';
@@ -233,15 +233,25 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                 </a>
               </div>
               {z.status === 'out' && (
-                <button
-                  type="button"
-                  onClick={() => toggleZoneList(z.name)}
-                  aria-expanded={expandedZone === z.name}
-                  className="mt-2.5 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[#EA580C]/50 text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C]"
-                >
-                  <ListChecks className="w-4 h-4" aria-hidden="true" />
-                  {expandedZone === z.name ? 'Hide shortlisted list' : 'View shortlisted list'}
-                </button>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <a
+                    href={z.pdf}
+                    download
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white text-[13.5px] font-bold"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    Download PDF{z.pdfSize ? ` (${z.pdfSize})` : ''}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => toggleZoneList(z.name)}
+                    aria-expanded={expandedZone === z.name}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[#EA580C]/50 text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C]"
+                  >
+                    <ListChecks className="w-4 h-4" aria-hidden="true" />
+                    {expandedZone === z.name ? 'Hide shortlisted list' : 'View shortlisted list'}
+                  </button>
+                </div>
               )}
             </div>
           ))}
@@ -254,6 +264,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Status</th>
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC] text-right">Shortlisted</th>
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Official link</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Result PDF</th>
                 <th scope="col" className="px-4 py-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">Shortlisted list</th>
               </tr>
             </thead>
@@ -278,6 +289,20 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
                   </td>
                   <td className="px-4 py-3">
                     {z.status === 'out' ? (
+                      <a
+                        href={z.pdf}
+                        download
+                        className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white text-[13.5px] font-bold whitespace-nowrap"
+                      >
+                        <Download className="w-4 h-4" aria-hidden="true" />
+                        Download PDF{z.pdfSize ? ` (${z.pdfSize})` : ''}
+                      </a>
+                    ) : (
+                      <span className="text-[#94A3B8]">—</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    {z.status === 'out' ? (
                       <button
                         type="button"
                         onClick={() => toggleZoneList(z.name)}
@@ -297,7 +322,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
           </table>
         </div>
         <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers are in ascending order, not merit order, and are taken from each zone's official result PDF — the official PDF is final. Last checked: {ALP_CBAT_LAST_UPDATED}.
+          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers are in ascending order, not merit order, and are taken from each zone's official result PDF — the official PDF is final. PDF copies are hosted on RailwayPrep for fast download; source: official RRB notices dated 16 December 2026. Last checked: {ALP_CBAT_LAST_UPDATED}.
         </p>
         {expandedZone && (
           <AlpCbatZoneListPanel zoneName={expandedZone} onClose={() => setExpandedZone(null)} />
