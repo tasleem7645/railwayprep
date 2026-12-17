@@ -315,7 +315,7 @@ export default function TestResultModal({
       ? `UR Target: ${bench.cutoffs.UR}`
       : evalRes.status === 'safe'
       ? bench.mode === 'qualifying'
-        ? 'Qualified (35%+)'
+        ? `Qualified (${Math.round((catTarget / bench.maxMarks) * 100)}%+)`
         : `Cutoff Cleared (+${evalRes.delta} above ${savedCat} ${catTarget})`
       : evalRes.status === 'borderline'
       ? `${savedCat} Borderline (${evalRes.delta})`

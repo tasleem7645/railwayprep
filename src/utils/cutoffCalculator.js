@@ -63,6 +63,12 @@ const RATIO_SETS = {
     note: 'Part B Trade test strictly requires 35% qualifying marks across all categories & zones.',
     ratios: { UR: 0.35, OBC: 0.35, EWS: 0.35, SC: 0.35, ST: 0.35 },
   },
+  sscGd: {
+    label: 'SSC GD Constable (Official Qualifying Marks)',
+    mode: 'qualifying',
+    note: 'Official SSC GD minimum qualifying percentage: UR 30%, OBC/EWS 25%, all other categories 20%. Final merit cutoff is state-wise and higher.',
+    ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
+  },
   groupD: {
     label: 'RRB Group D Level-1 Expected Benchmark',
     mode: 'merit',
@@ -111,7 +117,9 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   const maxMarks = Number(test?.maxMarks || test?.questions?.length || 75);
   let preset = RATIO_SETS.alpCbt1;
 
-  if (test?.stage === 'CBT-2 Part B' || test?.category === 'cbt2-part-b') {
+  if (test?.examYear === 'ssc-gd-2026' || test?.exam?.includes('SSC GD')) {
+    preset = RATIO_SETS.sscGd;
+  } else if (test?.stage === 'CBT-2 Part B' || test?.category === 'cbt2-part-b') {
     preset = RATIO_SETS.tradeQualifying;
   } else if (test?.examYear === 'paramedical-2026' || test?.exam?.includes('Paramedical')) {
     preset = RATIO_SETS.paramedical;
@@ -137,7 +145,9 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
 
   const cutoffs = {};
   for (const cat of CUTOFF_CATEGORIES) {
-    const adjustedRatio = Math.max(0.28, Math.min(0.92, preset.ratios[cat] + zoneOffset + postOffset));
+    const adjustedRatio = preset.mode === 'qualifying'
+      ? preset.ratios[cat]
+      : Math.max(0.28, Math.min(0.92, preset.ratios[cat] + zoneOffset + postOffset));
     cutoffs[cat] = Number((maxMarks * adjustedRatio).toFixed(2));
   }
 
