@@ -26,6 +26,9 @@ import { NOTES_CATEGORIES } from '../data/notesCategoriesData';
 const ROUTE_ALIASES = [
   [/^hi\//, 'hindi hindi mein hindi me'],
   [/^rrb-/, 'railway bharti exam syllabus pattern mock test'],
+  [/^(hi\/)?ssc-/, 'ssc gd mts constable havaldar exam syllabus pattern mock test'],
+  [/^tools\/ssc-/, 'ssc answer key checker cutoff score'],
+  [/^tools\/(rrb|alp|ntpc)/, 'railway rrb answer key checker cutoff score'],
   [/cutoff$/, 'cutoff katof safe score marks'],
   [/^daily-quiz$/, 'daily quiz roz ka quiz aaj ka quiz'],
   [/^hi\/daily-quiz$/, 'daily quiz hindi roz ka quiz aaj ka quiz hindi'],
@@ -50,6 +53,9 @@ const QUERY_SYNONYMS = {
   katof: 'cutoff',
   nots: 'notes',
   bharti: 'railway exam',
+  ssc: 'ssc gd mts',
+  constable: 'ssc gd',
+  havaldar: 'ssc mts',
   roz: 'daily',
   aaj: 'daily today',
 };
@@ -57,6 +63,7 @@ const QUERY_SYNONYMS = {
 const RECENT_KEY = 'railwayprep_recent_searches';
 const TRENDING_TERMS = [
   'NTPC CBT 1 mock test',
+  'SSC GD mock test',
   'Answer Key Checker',
   'Railway salary calculator',
   'Current affairs today',
@@ -79,6 +86,17 @@ function groupForRoute(routeKey) {
   if (/notes|free-pdf|guide|syllabus|study|super-coaching|books|current-affairs|ncert/.test(k)) return 'Notes';
   return 'Exams';
 }
+
+// Board separation: Exams/Tests/Tools results are sub-headed Railway vs SSC
+// (generic items with no board signal stay unbadged under their group).
+const BOARD_GROUPS = ['Exams', 'Tests', 'Tools'];
+function boardForItem(item) {
+  const hay = `${item.id || ''} ${item.title || ''} ${item.category || ''} ${item.keywords || ''}`.toLowerCase();
+  if (/\bssc\b|ssc-|ssc\//.test(hay)) return 'SSC';
+  if (/\brrb\b|railway|\balp\b|\bntpc\b|group d|technician|rpf|cbat/.test(hay)) return 'Railway';
+  return null;
+}
+const BOARD_RANK = { Railway: 0, SSC: 1 };
 
 export default function QuickSearchModal({
   isOpen,
@@ -251,6 +269,7 @@ export default function QuickSearchModal({
       searchIndex.find((x) => x.id === 'tool:tools/ai-photo-doubt-solver'),
       searchIndex.find((x) => x.id === 'tool:tools/railway-pyq-weightage-repeated'),
       searchIndex.find((x) => x.id === 'tool:tools/alp-cbat-psycho-test'),
+      searchIndex.find((x) => x.id === 'route:ssc-gd'),
       searchIndex.find((x) => x.id === 'route:super-coaching'),
       searchIndex.find((x) => x.id === 'route:pyq-explorer'),
       searchIndex.find((x) => x.id === 'action:mistakes'),
@@ -295,7 +314,15 @@ export default function QuickSearchModal({
   // Group-ordered view of the same results, so keyboard order matches the screen.
   const displayResults = useMemo(
     () =>
-      GROUP_ORDER.flatMap((g) => results.filter((r) => (r.group || 'Exams') === g)),
+      GROUP_ORDER.flatMap((g) => {
+        const inGroup = results.filter((r) => (r.group || 'Exams') === g);
+        if (!BOARD_GROUPS.includes(g)) return inGroup;
+        // Railway rows first, then SSC, then board-neutral — screen order and
+        // keyboard order stay identical because both read displayResults.
+        return [...inGroup].sort(
+          (a, b) => (BOARD_RANK[boardForItem(a)] ?? 2) - (BOARD_RANK[boardForItem(b)] ?? 2)
+        );
+      }),
     [results]
   );
 
@@ -448,7 +475,7 @@ export default function QuickSearchModal({
                 No matches for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-[#5B6B7C] mt-1">
-                Try &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;Answer Key&rdquo;, &ldquo;Percentage notes&rdquo; or &ldquo;CBAT&rdquo;.
+                Try &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;SSC GD&rdquo;, &ldquo;SSC MTS&rdquo;, &ldquo;Answer Key&rdquo; or &ldquo;CBAT&rdquo;.
               </p>
             </div>
           ) : (
@@ -467,10 +494,19 @@ export default function QuickSearchModal({
                       {group}
                     </h3>
                     <div className="divide-y divide-[#EEF3F9]">
-                      {groupItems.map(({ item, idx }) => {
+                      {groupItems.map(({ item, idx }, pos) => {
+                        const board = BOARD_GROUPS.includes(group) ? boardForItem(item) : null;
+                        const prevBoard = pos > 0 ? boardForItem(groupItems[pos - 1].item) : null;
+                        const showBoardHeading = board && board !== prevBoard;
                         const Icon = item.icon || (group === 'Exams' ? TrainFront : Search);
                         const isSelected = idx === selectedIndex;
                         return (
+                          <React.Fragment key={item.id}>
+                          {showBoardHeading && (
+                            <p className="pt-2.5 pb-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#C24E0A]">
+                              {board}
+                            </p>
+                          )}
                           <button
                             key={item.id}
                             id={`quick-search-${item.id}`}
@@ -489,6 +525,11 @@ export default function QuickSearchModal({
                             <span className="flex-1 min-w-0">
                               <span className="flex items-center gap-2 min-w-0">
                                 <span className="text-sm font-bold text-[#102A43] truncate">{item.title}</span>
+                                {board && (
+                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide shrink-0 ${board === 'SSC' ? 'bg-[#E0EAFF] text-[#1D4ED8]' : 'bg-[#FFF3EC] text-[#C24E0A]'}`}>
+                                    {board}
+                                  </span>
+                                )}
                                 {item.free && (
                                   <span className="px-2 py-0.5 rounded-full bg-[#DFF2E4] text-[#1E7A46] text-[10px] font-extrabold tracking-wide shrink-0">
                                     FREE
@@ -499,6 +540,7 @@ export default function QuickSearchModal({
                             </span>
                             <ChevronRight className="w-4 h-4 text-[#8CA0B5] shrink-0" />
                           </button>
+                          </React.Fragment>
                         );
                       })}
                     </div>

@@ -824,6 +824,19 @@ export default function PassProModal({
               <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-1">
                 Pass Pro base price ₹{payments.passProPrice} — pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift, for 18 months (547 days: 1 Year + 6 Months FREE). 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
               </p>
+              <ul className="mt-2 space-y-1 text-[12.5px] font-semibold text-[#111827] dark:text-[#E2E8F0]">
+                <li className="flex items-start gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>Railway: 3,110+ mocks, 15 ITI trades, CBAT</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>SSC: 976 mocks (GD 567 + MTS 409)</span>
+                </li>
+              </ul>
+              <p className="text-[12px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-2">
+                Free before you buy — Railway: Shift 1 papers free (Shifts 2 &amp; 3 free after login); SSC GD: 67 free tests and SSC MTS: 72 free tests (selected shifts + every chapter Part 1).
+              </p>
               {isPaidPro && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

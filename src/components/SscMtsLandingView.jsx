@@ -21,7 +21,8 @@ const COPY = {
       { icon: Play, title: 'Free Full Mocks', desc: '4 Feb Shift 3, 5 Feb Shift 1 and 5 Feb Shift 2 — full 90-question papers with both sessions, free for everyone.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Start Free Mock' },
       { icon: Layers, title: 'Session + Sectional + Chapter-wise', desc: '72 session tests, 144 sectional tests and 157 chapter-wise sets. Every chapter Part 1 is free.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Browse 409 Tests' },
       { icon: FileCheck2, title: 'Answer Key Checker', desc: 'Check your SSC MTS Session-I qualifying status, Session-II merit score and expected cutoff after the exam.', href: '/tools/ssc-mts-answer-key-calculator', tab: 'tools/ssc-mts-answer-key-calculator', cta: 'Open Checker' },
-      { icon: Gauge, title: 'Daily Quiz', desc: '10 bilingual questions every day to keep Maths, Reasoning and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
+      { icon: Gauge, title: 'Railway Daily Quiz', desc: 'Railway-focused daily quiz: 10 bilingual questions every day to keep Maths, Reasoning and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
+      { icon: Layers, title: 'Other SSC Exams — SSC GD Constable', desc: 'Preparing for SSC GD as well? 567 tests from 60 shifts of the 2026 cycle — full mocks, sectional and chapter-wise sets.', href: '/ssc-gd', tab: 'ssc-gd', cta: 'Open SSC GD', wide: true },
     ],
     patternTitle: 'SSC MTS CBT Exam Pattern (Two Sessions)',
     patternNote: 'One computer-based test in two sessions on the same day. Session-I (Maths + Reasoning) is qualifying only with no negative marking. Session-II (General Awareness + English) decides merit with +3 / −1. The English section is in English only; the other sections can be switched between Hindi and English.',
@@ -68,7 +69,8 @@ const COPY = {
       { icon: Play, title: 'मुफ़्त फुल मॉक', desc: '4 फरवरी शिफ्ट 3, 5 फरवरी शिफ्ट 1 और 5 फरवरी शिफ्ट 2 — दोनों सत्रों सहित पूरे 90 प्रश्नों के पेपर, सबके लिए मुफ़्त।', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'मुफ़्त मॉक शुरू करें' },
       { icon: Layers, title: 'सत्र + सेक्शनल + अध्यायवार', desc: '72 सत्र टेस्ट, 144 सेक्शनल टेस्ट और 157 अध्यायवार सेट। हर अध्याय का Part 1 मुफ़्त है।', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: '409 टेस्ट देखें' },
       { icon: FileCheck2, title: 'आंसर की चेकर', desc: 'परीक्षा के बाद अपना SSC MTS Session-I अर्हता स्थिति, Session-II मेरिट स्कोर और संभावित कटऑफ देखें।', href: '/tools/ssc-mts-answer-key-calculator', tab: 'tools/ssc-mts-answer-key-calculator', cta: 'चेकर खोलें' },
-      { icon: Gauge, title: 'डेली क्विज़', desc: 'रोज़ 10 द्विभाषी प्रश्न — गणित, तर्कशक्ति और GK तेज़ रखें।', href: '/hi/daily-quiz', tab: 'hi/daily-quiz', cta: 'आज का क्विज़ खेलें' },
+      { icon: Gauge, title: 'Railway डेली क्विज़', desc: 'Railway-केंद्रित डेली क्विज़: रोज़ 10 द्विभाषी प्रश्न — गणित, तर्कशक्ति और GK तेज़ रखें।', href: '/hi/daily-quiz', tab: 'hi/daily-quiz', cta: 'आज का क्विज़ खेलें' },
+      { icon: Layers, title: 'अन्य SSC परीक्षा — SSC GD कांस्टेबल', desc: 'SSC GD की भी तैयारी कर रहे हैं? 2026 चक्र की 60 शिफ्ट से 567 टेस्ट — फुल मॉक, सेक्शनल और अध्यायवार सेट।', href: '/hi/ssc-gd', tab: 'hi/ssc-gd', cta: 'SSC GD खोलें', wide: true },
     ],
     patternTitle: 'SSC MTS CBT परीक्षा पैटर्न (दो सत्र)',
     patternNote: 'एक कंप्यूटर आधारित परीक्षा, एक ही दिन दो सत्रों में। Session-I (गणित + तर्कशक्ति) केवल अर्हक है, इसमें कोई नेगेटिव मार्किंग नहीं है। Session-II (सामान्य जागरूकता + English) +3 / −1 के साथ मेरिट तय करता है। English अनुभाग केवल English में होता है; अन्य अनुभाग हिंदी और English के बीच बदले जा सकते हैं।',
@@ -172,7 +174,7 @@ export default function SscMtsLandingView({ routeKey = 'ssc-mts', onNavigateTab 
               key={tile.title}
               href={tile.href}
               onClick={nav(tile.tab, tile.opts)}
-              className={`${SEO_CARD} block p-4 sm:p-5 hover:border-[#EA580C] transition-colors group`}
+              className={`${SEO_CARD} block p-4 sm:p-5 hover:border-[#EA580C] transition-colors group ${tile.wide ? 'sm:col-span-2' : ''}`}
             >
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFF3EC] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] mb-2.5">
                 <tile.icon className="w-5 h-5" aria-hidden="true" />

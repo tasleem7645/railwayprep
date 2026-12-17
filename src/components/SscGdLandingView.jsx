@@ -20,7 +20,8 @@ const COPY = {
       { icon: Play, title: 'Free Full Mocks', desc: '28 Apr Shift 1 & 3 and 29 Apr Shift 3 — full 80-question papers, free for everyone.', href: '/mock-tests?exam=ssc-gd', tab: 'mock-tests', opts: { year: 'ssc-gd' }, cta: 'Start Free Mock' },
       { icon: Layers, title: 'Sectional + Chapter-wise', desc: '240 sectional tests and 267 chapter-wise sets. Every chapter Part 1 is free.', href: '/mock-tests?exam=ssc-gd', tab: 'mock-tests', opts: { year: 'ssc-gd' }, cta: 'Browse 567 Tests' },
       { icon: FileCheck2, title: 'Answer Key Checker', desc: 'Check your SSC GD score, shift rank and expected cutoff after the exam.', href: '/tools/ssc-gd-answer-key-calculator', tab: 'tools/ssc-gd-answer-key-calculator', cta: 'Open Checker' },
-      { icon: Gauge, title: 'Daily Quiz', desc: '10 bilingual questions every day to keep Reasoning, Maths and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
+      { icon: Gauge, title: 'Railway Daily Quiz', desc: 'Railway-focused daily quiz: 10 bilingual questions every day to keep Reasoning, Maths and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
+      { icon: Layers, title: 'Other SSC Exams — SSC MTS', desc: 'Preparing for SSC MTS as well? 409 tests from all 36 shifts of the 2025 cycle — full mocks, session, sectional and chapter-wise sets.', href: '/ssc-mts', tab: 'ssc-mts', cta: 'Open SSC MTS', wide: true },
     ],
     patternTitle: 'SSC GD CBT Exam Pattern',
     patternNote: 'One computer-based test, Matriculation (10th) level. Part-D is your choice of English or Hindi — the two are different question sets, and the choice stays locked for the paper, exactly like the real exam.',
@@ -65,7 +66,8 @@ const COPY = {
       { icon: Play, title: 'मुफ़्त फुल मॉक', desc: '28 अप्रैल शिफ्ट 1 व 3 और 29 अप्रैल शिफ्ट 3 — पूरे 80 प्रश्नों के पेपर, सबके लिए मुफ़्त।', href: '/mock-tests?exam=ssc-gd', tab: 'mock-tests', opts: { year: 'ssc-gd' }, cta: 'मुफ़्त मॉक शुरू करें' },
       { icon: Layers, title: 'सेक्शनल + अध्यायवार', desc: '240 सेक्शनल टेस्ट और 267 अध्यायवार सेट। हर अध्याय का Part 1 मुफ़्त है।', href: '/mock-tests?exam=ssc-gd', tab: 'mock-tests', opts: { year: 'ssc-gd' }, cta: '567 टेस्ट देखें' },
       { icon: FileCheck2, title: 'आंसर की चेकर', desc: 'परीक्षा के बाद अपना SSC GD स्कोर, शिफ्ट रैंक और संभावित कटऑफ देखें।', href: '/tools/ssc-gd-answer-key-calculator', tab: 'tools/ssc-gd-answer-key-calculator', cta: 'चेकर खोलें' },
-      { icon: Gauge, title: 'डेली क्विज़', desc: 'रोज़ 10 द्विभाषी प्रश्न — Reasoning, Maths और GK तेज़ रखें।', href: '/hi/daily-quiz', tab: 'hi/daily-quiz', cta: 'आज का क्विज़ खेलें' },
+      { icon: Gauge, title: 'Railway डेली क्विज़', desc: 'Railway-केंद्रित डेली क्विज़: रोज़ 10 द्विभाषी प्रश्न — Reasoning, Maths और GK तेज़ रखें।', href: '/hi/daily-quiz', tab: 'hi/daily-quiz', cta: 'आज का क्विज़ खेलें' },
+      { icon: Layers, title: 'अन्य SSC परीक्षा — SSC MTS', desc: 'SSC MTS की भी तैयारी कर रहे हैं? 2025 चक्र की सभी 36 शिफ्ट से 409 टेस्ट — फुल मॉक, सत्र, सेक्शनल और अध्यायवार सेट।', href: '/hi/ssc-mts', tab: 'hi/ssc-mts', cta: 'SSC MTS खोलें', wide: true },
     ],
     patternTitle: 'SSC GD CBT परीक्षा पैटर्न',
     patternNote: 'एक कंप्यूटर आधारित परीक्षा, मैट्रिक (10वीं) स्तर। Part-D में English या हिंदी आपकी पसंद है — दोनों अलग-अलग प्रश्न सेट हैं और चुनाव पूरे पेपर के लिए लॉक रहता है, बिल्कुल असली परीक्षा की तरह।',
@@ -167,7 +169,7 @@ export default function SscGdLandingView({ routeKey = 'ssc-gd', onNavigateTab })
               key={tile.title}
               href={tile.href}
               onClick={nav(tile.tab, tile.opts)}
-              className={`${SEO_CARD} block p-4 sm:p-5 hover:border-[#EA580C] transition-colors group`}
+              className={`${SEO_CARD} block p-4 sm:p-5 hover:border-[#EA580C] transition-colors group ${tile.wide ? 'sm:col-span-2' : ''}`}
             >
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFF3EC] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] mb-2.5">
                 <tile.icon className="w-5 h-5" aria-hidden="true" />

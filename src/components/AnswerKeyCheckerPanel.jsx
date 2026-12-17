@@ -288,7 +288,7 @@ export default function AnswerKeyCheckerPanel({
   const [activeService, setActiveService] = useState('check');
   const [pendingScroll, setPendingScroll] = useState(null);
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
-  const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks());
+  const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks('rrb'));
   const [busyRecheckId, setBusyRecheckId] = useState(null);
   const currentCheckRef = useRef(null); // { id, link } of the check on screen
   const [currentCheckId, setCurrentCheckId] = useState(null); // state mirror of currentCheckRef.id for rendering
@@ -306,6 +306,7 @@ export default function AnswerKeyCheckerPanel({
     let list = [];
     legacy.slice().reverse().forEach((h) => {
       list = savePreviousCheck({
+        board: 'rrb',
         id: previousCheckId({ candidateName: h.candidateName || '', shiftKey: h.shiftKey || '', examPreset: h.examPreset || '' }),
         candidateName: h.candidateName || '',
         examTitle: h.examTitle || '',
@@ -455,6 +456,7 @@ export default function AnswerKeyCheckerPanel({
       const updatedHist = saveAnswerKeyHistoryEntry(parsed, checkId);
       setSavedHistory(updatedHist);
       setPreviousChecks(savePreviousCheck({
+        board: 'rrb',
         id: checkId,
         candidateName: parsed.candidateName || '',
         examTitle: parsed.examTitle || '',
@@ -769,7 +771,7 @@ export default function AnswerKeyCheckerPanel({
         // Accumulate rank history (deduped + capped in appendRankSnapshot)
         // so RankHistoryGraph can show how the live rank moves over time.
         history: appendRankSnapshot(existing, { rank, rankTotal, normalised }),
-      });
+      }, 'rrb');
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveNormEst?.normalizedScore, rankReport, category, zoneCode, result, isSampleDemo]);
@@ -900,7 +902,7 @@ export default function AnswerKeyCheckerPanel({
           currentCheckRef.current = { id: check.id, link: '' };
           setCurrentCheckId(check.id);
           setResult(fullSheet);
-          setPreviousChecks(savePreviousCheck({ ...check, checkedAt: Date.now() }));
+          setPreviousChecks(savePreviousCheck({ ...check, board: 'rrb', checkedAt: Date.now() }));
         } else {
           setParseError('Saved sheet for this check is no longer on this device. Paste the answer key link once to check again.');
         }
@@ -2061,7 +2063,7 @@ export default function AnswerKeyCheckerPanel({
       {/* Rank-change khabar: in-app only, probed quietly on revisit */}
       {showPrevious && (
       <>
-      <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks())} />
+      <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks('rrb'))} />
 
       {/* Previous checks: multiple students, remembered on this device */}
       {!previousChecks.length && !embeddedInPredictor && (
@@ -2078,12 +2080,13 @@ export default function AnswerKeyCheckerPanel({
       )}
       <div id="previous-checks" className="scroll-mt-20">
       <PreviousChecks
+        boardLabel="RRB"
         checks={previousChecks}
         busyId={busyRecheckId}
         onRecheck={handleRecheckPrevious}
-        onDelete={(id) => setPreviousChecks(deletePreviousCheck(id))}
-        onClearAll={() => setPreviousChecks(clearPreviousChecks())}
-        onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }))}
+        onDelete={(id) => setPreviousChecks(deletePreviousCheck(id, 'rrb'))}
+        onClearAll={() => setPreviousChecks(clearPreviousChecks('rrb'))}
+        onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }, 'rrb'))}
       />
       </div>
       </>

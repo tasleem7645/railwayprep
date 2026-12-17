@@ -50,6 +50,8 @@ const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
 const TOOL_ICONS = {
   'answer-key': ClipboardCheck,
+  'ssc-gd-checker': ClipboardCheck,
+  'ssc-mts-checker': ClipboardCheck,
   'cutoff-predictor': TrendingUp,
   'shift-wise-analysis': BarChart3,
   'toughest-questions': Flame,
@@ -75,14 +77,17 @@ const TOOL_ICONS = {
 };
 
 const TOOL_HUB_GROUPS = [
-  { id: 'rank', label: 'Answer Key & Cutoff', keys: ['answer-key', 'cutoff-predictor', 'shift-wise-analysis', 'toughest-questions', 'cutoff-explorer'] },
+  { id: 'rank', label: 'Railway Answer Key & Cutoff', keys: ['answer-key', 'cutoff-predictor', 'shift-wise-analysis', 'toughest-questions', 'cutoff-explorer'] },
+  { id: 'ssc', label: 'SSC Tools', keys: ['ssc-gd-checker', 'ssc-mts-checker'] },
   { id: 'calc', label: 'Calculators & Eligibility', keys: ['calculator', 'normalization', 'age-salary', 'eligibility'] },
   { id: 'study', label: 'Practice & Study Tools', keys: ['photo-doubt', 'pyq-weightage', 'ncert-quiz', 'flashcards', 'cheatsheets', 'syllabus-tracker', 'psycho'] },
   { id: 'forms', label: 'Medical, Forms & Utilities', keys: ['medical-eye', 'dv-checker', 'admit-links', 'photo-resizer', 'rejection-checker', 'calendar', 'ntpc-preference'] },
 ];
 
 const TOOL_TABS = [
-  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', badge: '⚡ TRENDING', desc: 'Response sheet score, shift rank and cutoff estimate' },
+  { key: 'answer-key', cat: 'rank', label: 'RRB Answer Key Checker', badge: '⚡ TRENDING', desc: 'RRB response sheet score, shift rank and cutoff estimate' },
+  { key: 'ssc-gd-checker', cat: 'ssc', label: 'SSC GD Answer Key Checker', badge: 'FREE', desc: 'SSC GD score, shift rank and expected cutoff estimate', route: 'tools/ssc-gd-answer-key-calculator' },
+  { key: 'ssc-mts-checker', cat: 'ssc', label: 'SSC MTS Answer Key Checker', badge: 'FREE', desc: 'SSC MTS Session-I status, Session-II merit score and cutoff estimate', route: 'tools/ssc-mts-answer-key-calculator' },
   { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', badge: '⚡ TRENDING', desc: 'Estimated cutoff from real student scores, zone & category wise' },
   { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', badge: '⚡ TRENDING', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
   { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', badge: '🔥 HOT', desc: 'Toughest 100/150/200 questions from every shift, PDF and mock' },
@@ -178,7 +183,7 @@ function OptionTiles({ label, options, value, onChange, ariaLabel }) {
 }
 
 /**
- * Flagship Paper Light + Cool Midnight Dark Mode 23-Tool Hub & Workstation (/tools).
+ * Flagship Paper Light + Cool Midnight Dark Mode Tool Hub & Workstation (/tools).
  * Replaces nested hub/back-bar click-walls with Option 1+5 Unified Directory
  * landing and Option 4 Left-Rail Workstation for seamless 1-click tool switching.
  */
@@ -313,12 +318,24 @@ export default function AspirantToolsHub({
   ];
 
   const selectedTool = toolByKey(activeTool);
+  const isSscCheckerRoute = String(initialRouteKey || '').startsWith('tools/ssc-');
+  const displayToolLabel = isSscCheckerRoute && activeTool === 'answer-key'
+    ? 'SSC Answer Key Checker'
+    : selectedTool?.label;
+  const displayToolDesc = isSscCheckerRoute && activeTool === 'answer-key'
+    ? 'SSC score, shift rank and expected cutoff estimate'
+    : selectedTool?.desc;
 
   const selectTool = (toolKey) => {
     const tool = toolByKey(toolKey);
     if (!tool) return;
     if (toolKey === 'shift-wise-analysis' && onNavigateRoute) {
       onNavigateRoute('shift-wise-marks-analysis');
+      trackEvent('tool_use', { tool_name: toolKey });
+      return;
+    }
+    if (tool.route && onNavigateRoute) {
+      onNavigateRoute(tool.route);
       trackEvent('tool_use', { tool_name: toolKey });
       return;
     }
@@ -376,7 +393,7 @@ export default function AspirantToolsHub({
           />
         </Suspense>
       )}
-      {activeTool === 'answer-key' && String(initialRouteKey || '').includes('ssc-') && (
+      {activeTool === 'answer-key' && String(initialRouteKey || '').startsWith('tools/ssc-') && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SscAnswerKeyChecker
             initialExam={({'ssc-stenographer':'ssc-steno','ssc-delhi-police-constable':'ssc-dp-constable','ssc-delhi-police-head-constable':'ssc-dp-head-constable','ssc-delhi-police-driver':'ssc-dp-driver','ssc-scientific-assistant-imd':'ssc-imd','ssc-mts':'ssc-mts','ssc-cgl':'ssc-cgl','ssc-chsl':'ssc-chsl','ssc-je':'ssc-je','ssc-selection-post':'ssc-selection-post','ssc-cpo-si':'ssc-cpo-si','ssc-jht':'ssc-jht'})[Object.keys({'ssc-stenographer':1,'ssc-delhi-police-constable':1,'ssc-delhi-police-head-constable':1,'ssc-delhi-police-driver':1,'ssc-scientific-assistant-imd':1,'ssc-mts':1,'ssc-cgl':1,'ssc-chsl':1,'ssc-je':1,'ssc-selection-post':1,'ssc-cpo-si':1,'ssc-jht':1}).find((k) => String(initialRouteKey).includes(k))] || 'ssc-gd'}
@@ -384,7 +401,7 @@ export default function AspirantToolsHub({
           />
         </Suspense>
       )}
-      {activeTool === 'answer-key' && !String(initialRouteKey || '').includes('ssc-') && !/up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
+      {activeTool === 'answer-key' && !String(initialRouteKey || '').startsWith('tools/ssc-') && !/up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AnswerKeyCheckerPanel
             onStartMock={onStartMock}
@@ -964,15 +981,15 @@ export default function AspirantToolsHub({
                   100% Free
                 </span>
                 <span className="text-slate-300 font-bold">
-                  {showToolPanel && selectedTool ? `Tools / ${selectedTool.label}` : '23 Railway Exam Calculators, Analyzers & Study Utilities'}
+                  {showToolPanel && selectedTool ? `Tools / ${displayToolLabel}` : 'Railway Exam Calculators, Analyzers & Study Utilities — plus a separate SSC Tools section'}
                 </span>
               </div>
               <h1 className="mt-3 font-display text-[24px] sm:text-[34px] font-black tracking-tight text-white leading-[1.15]">
-                {showToolPanel && selectedTool ? selectedTool.label : '23 Free Railway Aspirant Tools & Analytics'}
+                {showToolPanel && selectedTool ? displayToolLabel : 'Free Railway & SSC Aspirant Tools & Analytics'}
               </h1>
               <p className="mt-2 text-[14px] leading-relaxed text-slate-300 max-w-2xl">
                 {showToolPanel && selectedTool
-                  ? selectedTool.desc
+                  ? displayToolDesc
                   : 'Digialm answer key rank, cutoff predictor, negative marking calculator, CBAT psycho simulator, NCERT quizzes & RRB form tools — zero login required.'}
               </p>
             </div>
@@ -984,13 +1001,13 @@ export default function AspirantToolsHub({
                   type="search"
                   value={toolSearch}
                   onChange={(e) => setToolSearch(e.target.value)}
-                  placeholder="Search 23 tools: cutoff, salary, photo resizer, CBAT..."
+                  placeholder={`Search ${TOOL_TABS.length} tools: cutoff, salary, photo resizer, CBAT, SSC checker...`}
                   className="w-full rounded-xl bg-white/10 border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#EA580C]"
                 />
               </div>
               <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
                 {[
-                  { v: '23 Tools', l: 'Always Free' },
+                  { v: `${TOOL_TABS.length} Tools`, l: 'Always Free' },
                   { v: '21 Zones', l: 'RRB Coverage' },
                   { v: '+1 / −1/3', l: 'Official Rules' },
                 ].map((kpi) => (
@@ -1037,7 +1054,7 @@ export default function AspirantToolsHub({
             {categoryFilter === 'all' && !toolSearch.trim() && (
               <section aria-label="Flagship Spotlight" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {[
-                  { key: 'answer-key', icon: ClipboardCheck, badge: '⚡ TRENDING', title: 'Answer Key Checker', desc: 'Instant Digialm URL parser for raw score & shift rank.' },
+                  { key: 'answer-key', icon: ClipboardCheck, badge: '⚡ TRENDING', title: 'RRB Answer Key Checker', desc: 'Instant Digialm URL parser for raw score & shift rank.' },
                   { key: 'cutoff-predictor', icon: TrendingUp, badge: '⚡ TRENDING', title: 'Cutoff Predictor', desc: 'Zone & category-wise CBT-1/CBT-2 qualifying probability.' },
                   { key: 'shift-wise-analysis', icon: BarChart3, badge: '🔥 HOT', title: 'Shift Marks Analysis', desc: 'Compare shift difficulty, average marks & normalisation.' },
                   { key: 'ai-mock-link', icon: Sparkles, badge: '✨ NEW', title: 'AI Personal Mock', desc: 'Generate custom adaptive practice sets from weak topics.' },
@@ -1140,7 +1157,7 @@ export default function AspirantToolsHub({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-5 items-start">
-              {/* Desktop Left-Rail 23-Tool Navigator */}
+              {/* Desktop Left-Rail Tool Navigator */}
               <aside className={`hidden lg:block sticky top-20 ${CARD} p-3.5 space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar`}>
                 <button
                   type="button"

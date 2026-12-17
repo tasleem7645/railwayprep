@@ -14,9 +14,11 @@ import PassTypeBadge from './PassTypeBadge';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
 
 const FEATURE_MATRIX = [
-  { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
-  { name: 'Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly', maha: 'Unlocked Instantly', freeCheck: true },
-  { name: `${TEST_COUNT_LABEL} Full Shifts, Sectionals & 15 ITI Trades`, free: 'Shift 1–3 Only', pro: `All ${TEST_COUNT_LABEL} Unlocked`, maha: `All ${TEST_COUNT_LABEL} Unlocked` },
+  { name: 'Railway: Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
+  { name: 'Railway: Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly', maha: 'Unlocked Instantly', freeCheck: true },
+  { name: 'SSC Free Starter Tests (GD 67 + MTS 72)', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
+  { name: 'Railway: 3,110+ mocks, 15 ITI trades, CBAT', free: 'Shift 1–3 Only', pro: 'All 3,110+ Unlocked', maha: 'All 3,110+ Unlocked' },
+  { name: 'SSC: 976 mocks (GD 567 + MTS 409)', free: '67 GD + 72 MTS Free', pro: 'All 976 Unlocked', maha: 'All 976 Unlocked' },
   { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills', maha: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs', maha: 'All Interactive Labs' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads', maha: 'Unlimited + Crash PDFs' },
@@ -29,7 +31,7 @@ const PRICING_TABS = [
   { key: 'all', label: 'Overview & All' },
   { key: 'plans', label: 'Plans (₹0–₹149)' },
   { key: 'earn', label: 'Earn Free Pro' },
-  { key: 'compare', label: 'Feature Matrix (9)' },
+  { key: 'compare', label: 'Feature Matrix (11)' },
   { key: 'faqs', label: 'Billing, UPI & FAQs' },
 ];
 
@@ -102,7 +104,7 @@ export default function PricingPageView({
     },
     {
       q: 'Can I unlock Pass Pro without paying?',
-      a: `Yes! Shift 1 of every exam and complete NCERT Science chapter text notes are permanently free. Inviting ${referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
+      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 67 SSC GD free tests (28 Apr Shift 1 & 3, 29 Apr Shift 3, plus every chapter Part 1) and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. Inviting ${referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
     },
     {
       q: 'What happens if money is deducted and Pass Pro is not activated?',
@@ -145,14 +147,14 @@ export default function PricingPageView({
                 1 Year + 6 Months FREE — Pay ₹49 <span className="text-slate-400 text-[18px] sm:text-[22px]">(base ₹{annualPrice})</span>
               </h1>
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-300 max-w-2xl">
-                Limited-Time New Year Offer: unlock all {TEST_COUNT_LABEL} bilingual CBT mocks, {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
+                Limited-Time New Year Offer: unlock Railway: 3,110+ mocks, 15 ITI trades, CBAT and SSC: 976 mocks (GD 567 + MTS 409), plus {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
                 <strong className="text-white tabular-nums">18 Months ({annualValidity} Days)</strong> — plus{' '}
                 <strong className="text-[#4ADE80]">₹40 Study Wallet + ₹10 auto gift = pay ₹49</strong> (plus ₹40 per refer, up to 5 friends).
               </p>
 
               <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
                 {[
-                  { value: TEST_COUNT_LABEL, label: 'CBT Mock Shifts' },
+                  { value: TEST_COUNT_LABEL, label: 'Railway + SSC Mocks' },
                   { value: PYQ_COUNT_LABEL, label: 'Solved PYQs' },
                   { value: '26 + 13', label: 'NCERT & Maths Labs' },
                   { value: '₹0 Auto', label: 'No Renewal Trap', green: true },
@@ -348,14 +350,15 @@ export default function PricingPageView({
                   <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">/ Forever</span>
                 </div>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                  Start practising immediately for RRB NTPC, ALP, Technician &amp; Group D without any card.
+                  Start practising immediately for RRB NTPC, ALP, Technician, Group D, SSC GD &amp; SSC MTS without any card.
                 </p>
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#CBD5E1]">
                   {[
-                    'Shift 1 Full Paper of every exam (No Login)',
-                    'Shifts 2 & 3 unlocked free after account login',
+                    'Railway: Shift 1 full paper of every exam (no login); Shifts 2 & 3 free after login',
+                    'SSC GD: 67 free tests — 28 Apr Shift 1 & 3, 29 Apr Shift 3 + every chapter Part 1',
+                    'SSC MTS: 72 free tests — 4 Feb Shift 3, 5 Feb Shift 1 & 2 + every chapter Part 1',
                     'Complete NCERT Science bilingual text notes',
-                    'Daily rapid quiz, answer key rank & calculators',
+                    'Railway Daily Quiz, answer key rank & calculators',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
@@ -401,7 +404,8 @@ export default function PricingPageView({
                 </p>
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#111827] dark:text-[#E2E8F0]">
                   {[
-                    `All ${TEST_COUNT_LABEL} Bilingual CBT Mocks & 15 ITI Trades`,
+                    'Railway: 3,110+ mocks, 15 ITI trades, CBAT',
+                    'SSC: 976 mocks (GD 567 + MTS 409)',
                     `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Mini CBTs`,
                     'All 26 NCERT Class 9–10 Animated Pro Science Labs',
                     'Unlimited A4 Bilingual Solved PDF Exports',

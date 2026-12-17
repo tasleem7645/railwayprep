@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowRight, BookOpen, Play, Zap } from 'lucide-react';
 
 // Hindi home landing (/hi) — entry point for Hindi Google searches.
-const CARDS = [
+// Railway exams and SSC exams stay in separate labeled groups.
+const RAILWAY_CARDS = [
   {
     href: '/hi/rrb-ntpc', route: 'hi/rrb-ntpc', title: 'RRB NTPC',
     desc: 'CBT-1 और CBT-2 पैटर्न, सिलेबस और हिंदी + English मॉक टेस्ट।',
@@ -27,11 +28,23 @@ const CARDS = [
     href: '/hi/rrb-je', route: 'hi/rrb-je', title: 'RRB JE (Junior Engineer)',
     desc: 'CBT-1 और CBT-2 पैटर्न, सिलेबस और पिछले वर्षों के प्रश्नों से प्रैक्टिस सेट।',
   },
+];
+
+const SSC_CARDS = [
   {
-    href: '/hi/daily-quiz', route: 'hi/daily-quiz', title: 'रोज़ का डेली क्विज़',
-    desc: 'रोज़ 10 प्रश्न हिंदी + English में, हल और स्टडी स्ट्रीक के साथ।',
+    href: '/hi/ssc-gd', route: 'hi/ssc-gd', title: 'SSC GD Constable',
+    desc: '2026 की 60 शिफ्ट के 567 टेस्ट — फुल, सेक्शनल और चैप्टर टेस्ट हिंदी + English में, 67 टेस्ट मुफ़्त।',
+  },
+  {
+    href: '/hi/ssc-mts', route: 'hi/ssc-mts', title: 'SSC MTS और Havaldar',
+    desc: '2025 की 36 शिफ्ट के 409 टेस्ट — Session-I और Session-II पैटर्न, हिंदी + English में, 72 टेस्ट मुफ़्त।',
   },
 ];
+
+const DAILY_QUIZ_CARD = {
+  href: '/hi/daily-quiz', route: 'hi/daily-quiz', title: 'रोज़ का डेली क्विज़',
+  desc: 'रोज़ 10 प्रश्न हिंदी + English में, हल और स्टडी स्ट्रीक के साथ।',
+};
 
 export default function HindiHomeView({ onNavigateTab }) {
   const nav = (tab) => (e) => {
@@ -41,6 +54,26 @@ export default function HindiHomeView({ onNavigateTab }) {
     onNavigateTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const renderCard = (card) => (
+    <a
+      key={card.route}
+      href={card.href}
+      onClick={nav(card.route)}
+      className={`block min-w-0 border border-[#E3EAF2] rounded-2xl p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C24E0A] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7F0]' : ''}`}
+    >
+      <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
+        {card.route === 'hi/daily-quiz'
+          ? <Zap className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />
+          : <Play className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />}
+        {card.title}
+      </span>
+      <span className="mt-1.5 block text-[15px] text-[#3D4A57] leading-relaxed">{card.desc}</span>
+      <span className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1D6FB8]">
+        खोलें <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </span>
+    </a>
+  );
 
   return (
     <div className="bg-[#F5F8FC] text-[#1C2733]">
@@ -56,6 +89,7 @@ export default function HindiHomeView({ onNavigateTab }) {
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           RRB NTPC, ALP, Group D, RPF, Technician और JE के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
           मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
+          SSC GD और SSC MTS की तैयारी नीचे अलग SSC परीक्षाएँ अनुभाग में है।
         </p>
 
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
@@ -72,26 +106,18 @@ export default function HindiHomeView({ onNavigateTab }) {
           ))}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {CARDS.map((card) => (
-            <a
-              key={card.route}
-              href={card.href}
-              onClick={nav(card.route)}
-              className={`block min-w-0 border border-[#E3EAF2] rounded-2xl p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C24E0A] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7F0]' : ''}`}
-            >
-              <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
-                {card.route === 'hi/daily-quiz'
-                  ? <Zap className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />
-                  : <Play className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />}
-                {card.title}
-              </span>
-              <span className="mt-1.5 block text-[15px] text-[#3D4A57] leading-relaxed">{card.desc}</span>
-              <span className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1D6FB8]">
-                खोलें <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-            </a>
-          ))}
+        <h2 className="mt-7 text-[20px] font-bold text-[#102A43]">रेलवे परीक्षाएँ</h2>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {RAILWAY_CARDS.map(renderCard)}
+        </div>
+
+        <h2 className="mt-7 text-[20px] font-bold text-[#102A43]">SSC परीक्षाएँ</h2>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {SSC_CARDS.map(renderCard)}
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {renderCard(DAILY_QUIZ_CARD)}
         </div>
 
         <section className="mt-8 border border-[#E3EAF2] rounded-2xl bg-white p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
@@ -125,8 +151,8 @@ export default function HindiHomeView({ onNavigateTab }) {
             </li>
           </ul>
           <p className="mt-4 text-[13px] text-[#5B6570] leading-relaxed">
-            RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है।
-            नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।
+            RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल, रेलवे भर्ती बोर्डों या कर्मचारी चयन आयोग (SSC) से संबद्ध नहीं है।
+            नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा आधिकारिक RRB / SSC वेबसाइट पर ज़रूर जाँचें।
           </p>
         </section>
       </div>

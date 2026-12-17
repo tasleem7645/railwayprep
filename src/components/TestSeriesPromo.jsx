@@ -29,7 +29,7 @@ const EXCLUDED_EXACT = new Set([
 ]);
 
 const INCLUDED_PREFIXES = [
-  'rrb', 'rrb-', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
+  'rrb', 'rrb-', 'ssc-gd', 'ssc-mts', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
   'pyq/', 'current-affairs', 'daily-quiz', 'syllabus', 'books',
   'free-pdfs', 'guides', 'cutoff-predictor', 'shift-wise-marks-analysis',
   'toughest-questions', 'shift-questions', 'study-plan/',
@@ -54,7 +54,14 @@ function promoContext(routeKey = '') {
   if (EXCLUDED_EXACT.has(base) || base.startsWith('embed/')) return null;
   if (!INCLUDED_PREFIXES.some((p) => base === p || base.startsWith(p))) return null;
 
-  const exam = EXAM_CONTEXTS.find((e) => e.match.some((m) => base.includes(m))) || null;
+  // SSC routes (ssc-gd / ssc-mts / tools/ssc-*) get SSC copy, never the
+  // Railway promo. Anchored so bssc/upsssc tool pages do not match.
+  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base.startsWith('tools/ssc-')
+    ? base.includes('ssc-mts')
+      ? { label: 'SSC MTS', search: '?exam=ssc-mts', count: '409' }
+      : { label: 'SSC GD', search: '?exam=ssc-gd', count: '567' }
+    : null;
+  const exam = sscExam || EXAM_CONTEXTS.find((e) => e.match.some((m) => base.includes(m))) || null;
   let pageType = 'content';
   if (base === 'rrb' || base.startsWith('rrb/')) pageType = 'zone';
   else if (base.startsWith('rrb-')) pageType = 'exam';
@@ -64,7 +71,9 @@ function promoContext(routeKey = '') {
   else if (base.includes('current-affairs')) pageType = 'current-affairs';
 
   return {
-    pageType,
+    pageType: sscExam ? 'ssc' : pageType,
+    isSsc: Boolean(sscExam),
+    examCount: sscExam?.count || null,
     examLabel: exam?.label || null,
     search: exam?.search || '',
     akTab: exam?.ak || 'tools/rrb-answer-key-calculator',
@@ -108,10 +117,12 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
   };
 
   const heading = ctx.hindi
-    ? 'मुफ़्त टेस्ट सीरीज़ से अभ्यास शुरू करें'
+    ? ctx.examLabel
+      ? `मुफ़्त ${ctx.examLabel} मॉक टेस्ट${ctx.examCount ? ` — ${ctx.examCount} टेस्ट` : ''}`
+      : 'मुफ़्त टेस्ट सीरीज़ से अभ्यास शुरू करें'
     : ctx.examLabel
-      ? `Practise Free ${ctx.examLabel} Mock Tests`
-      : 'Start Free Railway Mock Tests';
+      ? `Free ${ctx.examLabel} Mock Tests${ctx.examCount ? ` — ${ctx.examCount} Tests` : ''}`
+      : 'Free Railway Mock Tests';
 
   // Compact single-row strip: the global Pass Pro banner + Notice Board
   // already sit above this on inner pages, so a tall promo card would push
@@ -123,10 +134,10 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C24E0A]">
             <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            Free Test Series
+            {ctx.isSsc ? 'SSC Free Test Series' : 'Free Test Series'}
           </p>
           <p className="truncate text-[14.5px] sm:text-[16px] font-extrabold tracking-tight leading-snug text-[#102A43]">
-            {ctx.hindi ? heading : ctx.examLabel ? `Free ${ctx.examLabel} Mock Tests` : 'Free Railway Mock Tests'}
+            {heading}
           </p>
         </div>
         <a

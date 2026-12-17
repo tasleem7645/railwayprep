@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowLeft, BarChart3, Copy, Flag, History, Share2, Trophy, Users,
+  ArrowLeft, BarChart3, Copy, Flag, History, Share2, Users,
 } from 'lucide-react';
 import { MORE_EXAMS, MORE_CATEGORIES, getMoreExam, getMoreStage, scoreManualEntry } from '../utils/moreExamRules';
 import { SSC_STATES } from '../utils/sscExamRules';
-import { loadPreviousChecks, savePreviousCheck, previousCheckId } from '../utils/previousChecks';
+import { loadPreviousChecks, savePreviousCheck, clearPreviousChecks, previousCheckId } from '../utils/previousChecks';
 import { fetchCutoffPredictor } from '../utils/cutoffPredictor';
 import { getOrCreateAnonDeviceHash } from '../utils/shiftRankService';
 import { supabase } from '../lib/supabaseClient';
@@ -12,6 +12,14 @@ import BoardExamStageSelector from './BoardExamStageSelector';
 
 const ls = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+
+const BOARD_SHORT_LABELS = {
+  'up-police': 'UP Police',
+  ctet: 'CTET',
+  banking: 'Banking',
+  upsc: 'UPSC',
+  state: 'State Exams',
+};
 
 const BOARD_TITLES = {
   'up-police': 'UP Police Answer Key Checker',
@@ -45,7 +53,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
   const [result, setResult] = useState(null);
   const [pool, setPool] = useState(null);
   const [publicData, setPublicData] = useState(null);
-  const [previous, setPrevious] = useState(() => loadPreviousChecks());
+  const [previous, setPrevious] = useState(() => loadPreviousChecks(initialBoard));
   const [copied, setCopied] = useState('');
   const [error, setError] = useState('');
 
@@ -113,6 +121,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
     submitPool(r);
     const id = previousCheckId({ candidateName: candidateName || 'Student', shiftKey: `${stage.preset}:${booklet || 'manual'}`, examPreset: stage.preset });
     setPrevious(savePreviousCheck({
+      board: initialBoard,
       id, candidateName: candidateName || 'Student', examPreset: stage.preset,
       examLabel: `${exam.label} · ${stage.label}`,
       shiftKey: `${stage.preset}:${booklet || 'manual'}`,
@@ -129,20 +138,16 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
   const tiles = [
     { group: 'FOR STUDENTS — CHECK YOUR RESULT', items: [
       { key: 'check', icon: BarChart3, title: exam.estimator ? 'Estimate Score & Rank' : 'Check Score & Rank', sub: exam.estimator ? 'Attempts-based estimate — no answer key is published before the result' : 'Enter correct/wrong counts from the official key' },
-      { key: 'previous', icon: History, title: 'Previous Checks', sub: 'Saved on this device with name and exam' },
+      { key: 'previous', icon: History, title: `Previous ${BOARD_SHORT_LABELS[initialBoard] || ''} Checks`, sub: 'Saved on this device with name and exam' },
       { key: 'challenge', icon: Users, title: 'Friend Challenge', sub: 'Check first, then challenge a friend' },
       { key: 'objection', icon: Flag, title: 'Objection Helper', sub: 'Official process, fee and window' },
     ] },
     { group: 'PUBLIC DATA — NO CHECK NEEDED', items: [
       { key: 'public', icon: BarChart3, title: 'Cutoff & Toppers', sub: 'No check, no login — for students, YouTubers and teachers' },
-      { key: 'shift', icon: BarChart3, title: 'Shift-wise Analysis', sub: 'Easy vs tough shift, normalisation' },
-      { key: 'toughest', icon: Trophy, title: 'Toughest Questions', sub: 'Chapter-wise PDF download + mock' },
     ] },
   ];
 
   function openTile(key) {
-    if (key === 'shift') return onNavigateRoute?.(`shift-wise-marks-analysis?exam=${stage?.preset || ''}`);
-    if (key === 'toughest') return onNavigateRoute?.(`toughest-questions?exam=${stage?.preset || ''}`);
     setService(key);
   }
 
@@ -362,8 +367,16 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
 
       {service === 'previous' && (
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
-          <h3 className="font-extrabold text-[#102A43]">Previous Checks</h3>
-          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">No checks are saved yet. Check your score first and it will be remembered here with the name and exam.</p>}
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-extrabold text-[#102A43]">Previous {BOARD_SHORT_LABELS[initialBoard] || ''} Checks</h3>
+            {previous.length > 0 && (
+              <button type="button" onClick={() => setPrevious(clearPreviousChecks(initialBoard))}
+                className="text-[11px] font-bold text-[#BE123C] hover:underline cursor-pointer">
+                Clear all {BOARD_SHORT_LABELS[initialBoard] || ''} checks
+              </button>
+            )}
+          </div>
+          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">No checks are saved yet for this board. Check your score first and it will be remembered here with the name and exam.</p>}
           {previous.map((p) => (
             <div key={p.id} className="flex justify-between py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
               <span><b className="text-[#102A43]">{p.nickname || p.candidateName || 'Student'}</b>
@@ -408,8 +421,6 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('shift')}>Shift-wise Analysis</button>
-            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('toughest')}>Toughest Questions PDF</button>
             <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm inline-flex items-center gap-1"
               onClick={() => { navigator.clipboard?.writeText(`https://railwayprep.com${exam.route}`); setCopied('link'); }}>
               <Share2 className="w-4 h-4" /> {copied === 'link' ? 'Copied' : 'Copy Page Link'}

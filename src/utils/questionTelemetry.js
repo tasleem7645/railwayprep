@@ -14,6 +14,8 @@ export const EXAM_TRACK_OPTIONS = [
   { id: 'technician', label: 'Technician' },
   { id: 'je', label: 'RRB JE' },
   { id: 'rpf', label: 'RPF SI/Const.' },
+  { id: 'ssc-gd', label: 'SSC GD' },
+  { id: 'ssc-mts', label: 'SSC MTS' },
 ];
 
 export const GEAR_LEVEL_OPTIONS = [
@@ -40,10 +42,19 @@ export const GEAR_LEVEL_OPTIONS = [
 export function normalizeExamKey(raw = '') {
   const s = String(raw || '').trim().toLowerCase();
   if (!s || s === 'all') return 'all';
+  // SSC first: SSC JE is not RRB JE, and a plain SSC target is not All RRB Mix.
+  if (s.includes('ssc')) {
+    if (s.includes('gd') || s.includes('constable')) return 'ssc-gd';
+    if (s.includes('mts') || s.includes('havaldar')) return 'ssc-mts';
+    if (/\bje\b/.test(s) || s.includes('junior engineer')) return 'ssc-je';
+    return 'ssc';
+  }
+  if (s.includes('constable') && !s.includes('rpf')) return 'ssc-gd';
+  if (s.includes('havaldar')) return 'ssc-mts';
   if (s.includes('tech')) return 'technician';
   if (s.includes('group') || s.includes('level-1') || s.includes('level 1')) return 'groupd';
   if (s.includes('ntpc')) return 'ntpc';
-  if (s.includes('je') || s.includes('junior engineer')) return 'je';
+  if (/\bje\b/.test(s) || s.includes('junior engineer')) return 'je';
   if (s.includes('rpf')) return 'rpf';
   if (s.includes('alp') || s.includes('loco')) return 'alp';
   return 'all';
@@ -53,6 +64,13 @@ export function testMatchesExamKey(test = {}, examKey = 'all') {
   const k = normalizeExamKey(examKey);
   if (k === 'all') return true;
   const hay = `${test.id || ''} ${test.exam || ''} ${test.title || ''} ${test.examYear || ''}`.toLowerCase();
+  // Board separation: SSC targets only match SSC tests, Railway targets
+  // never match SSC tests (SSC JE must not fall into the RRB JE bucket).
+  if (k === 'ssc-gd') return hay.includes('ssc') && (hay.includes('gd') || hay.includes('constable'));
+  if (k === 'ssc-mts') return hay.includes('ssc') && (hay.includes('mts') || hay.includes('havaldar'));
+  if (k === 'ssc-je') return hay.includes('ssc') && /\bje\b/.test(hay);
+  if (k === 'ssc') return hay.includes('ssc');
+  if (hay.includes('ssc')) return false;
   if (k === 'alp') return hay.includes('alp') || hay.includes('cbt2') || hay.includes('cbt-2');
   if (k === 'technician') return hay.includes('tech') || hay.includes('alp');
   if (k === 'ntpc') return hay.includes('ntpc');
@@ -120,7 +138,10 @@ export function computeExamReadinessScore({
   }
 
   const gearMeta = GEAR_LEVEL_OPTIONS.find((g) => g.id === recommendedGear) || GEAR_LEVEL_OPTIONS[1];
-  const examLabel = EXAM_TRACK_OPTIONS.find((e) => e.id === normalizeExamKey(targetExam))?.label || 'RRB Exam';
+  const examLabel =
+    EXAM_TRACK_OPTIONS.find((e) => e.id === normalizeExamKey(targetExam))?.label ||
+    ({ ssc: 'SSC', 'ssc-je': 'SSC JE' })[normalizeExamKey(targetExam)] ||
+    'RRB Exam';
 
   let diagnosis = '';
   if (recommendedGear === 'foundation') {
@@ -289,7 +310,9 @@ export async function fetchPredictedQuestionsPool({ examKey = 'all', maxLimit = 
       .limit(maxLimit);
 
     if (normExam !== 'all') {
-      query = query.in('exam_key', [normExam, 'all']);
+      // SSC targets get SSC-tagged predicted questions only; the 'all' pool
+      // is Railway-pattern content and must not leak into an SSC mock.
+      query = query.in('exam_key', normExam.startsWith('ssc') ? [normExam] : [normExam, 'all']);
     }
 
     const { data, error } = await query;
@@ -312,7 +335,9 @@ export async function fetchPredictedQuestionsPool({ examKey = 'all', maxLimit = 
 
   if (normExam === 'all') return combined;
   const matched = combined.filter(
-    (q) => Array.isArray(q.examTags) && (q.examTags.includes(normExam) || q.examTags.includes('all'))
+    (q) =>
+      Array.isArray(q.examTags) &&
+      (q.examTags.includes(normExam) || (!normExam.startsWith('ssc') && q.examTags.includes('all')))
   );
   // Put strict exam-tag matches before `'all'` fallbacks
   return [

@@ -5,15 +5,24 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { getDarkRailBadgeClass } from '../utils/promoBadges';
 
 // Stitch Option A light footer (user-approved reference pic):
-// brand column + Exams / Practice / Company / Support, copyright row.
+// brand column + Railway Exams / SSC Exams / Practice / Company / Support,
+// copyright row. Railway and SSC links stay in separate labeled columns.
 const COLUMNS = [
   {
-    title: 'Exams',
+    title: 'Railway Exams',
     links: [
       { label: 'RRB NTPC', tab: 'rrb-ntpc', href: '/rrb-ntpc' },
       { label: 'RRB ALP', tab: 'rrb-alp', href: '/rrb-alp' },
       { label: 'RRB Group D', tab: 'rrb-group-d', href: '/rrb-group-d' },
       { label: 'RPF & JE', tab: 'rrb-rpf', href: '/rrb-rpf' },
+    ],
+  },
+  {
+    title: 'SSC Exams',
+    links: [
+      { label: 'SSC GD Constable', tab: 'ssc-gd', href: '/ssc-gd' },
+      { label: 'SSC MTS & Havaldar', tab: 'ssc-mts', href: '/ssc-mts' },
+      { label: 'SSC Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
     ],
   },
   {
@@ -81,7 +90,7 @@ export default function Footer({ onNavigateTab }) {
   return (
     <footer className="print:hidden bg-[#181B22] border-t border-[#272C39] text-slate-300 rp-keep-dark">
       <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-8 lg:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr] gap-8 lg:gap-10">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <a
               href="/"
@@ -102,7 +111,7 @@ export default function Footer({ onNavigateTab }) {
               </span>
             </a>
             <p className="mt-3.5 text-[13px] leading-relaxed text-slate-300 max-w-[290px]">
-              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics.
+              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics, plus a separate SSC GD &amp; MTS section.
             </p>
             {!isAndroidApp() && (
               <a
@@ -186,8 +195,9 @@ export default function Footer({ onNavigateTab }) {
 
         <p className="mt-3 text-[11.5px] leading-relaxed text-slate-400">
           RailwayPrep is an independent practice platform and is not affiliated
-          with Indian Railways or any Railway Recruitment Board (RRB). Always
-          verify notifications, dates and results on official RRB websites.
+          with Indian Railways, any Railway Recruitment Board (RRB) or the Staff
+          Selection Commission (SSC). Always verify notifications, dates and
+          results on official RRB / SSC websites.
         </p>
       </div>
     </footer>

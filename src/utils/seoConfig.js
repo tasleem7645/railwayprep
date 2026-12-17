@@ -919,7 +919,7 @@ export const SEO_ROUTES = [
     description:
       'Practice 4,090+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD & MTS CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
-      'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway',
+      'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
     priority: '1.0',
     ogType: 'website',
@@ -929,8 +929,8 @@ export const SEO_ROUTES = [
     path: '/mock-tests',
     title: 'Railway & SSC CBT Mock Tests (4,090+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD & MTS',
     description:
-      'Attempt 4,090+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD — shift papers, subject sectionals & 15 ITI Trades. Shift-1 free without login, Shifts 2–3 free after signup.',
-    keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
+      'Attempt 4,090+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD & MTS — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD & MTS free shifts included.',
+    keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
     ogType: 'website',
@@ -1378,10 +1378,10 @@ export const SEO_ROUTES = [
   {
     routeKey: 'tools',
     path: '/tools',
-    title: 'RRB Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
+    title: 'RRB & SSC Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
     description:
-      'Calculate negative-marked raw CBT score, parse RRB Digialm Answer Keys, check normalized zone cutoffs, and practice Stage-3 ALP CBAT psychometric batteries.',
-    keywords: 'RRB ALP score calculator, RRB answer key marks checker, Railway normalized cutoff predictor, ALP CBAT psycho test practice',
+      'Calculate negative-marked raw CBT score and check answer keys board-wise: RRB Digialm sheets with zone cutoffs, SSC GD/MTS/CGL/CHSL response sheets with state/category cutoffs, plus UP Police, CTET, Banking, UPSC and State checkers — and practice Stage-3 ALP CBAT psychometric batteries.',
+    keywords: 'RRB ALP score calculator, RRB answer key marks checker, Railway normalized cutoff predictor, ALP CBAT psycho test practice, SSC GD answer key checker, SSC MTS score calculator, SSC CGL CHSL answer key checker',
     changefreq: 'weekly',
     priority: '0.85',
     ogType: 'website',

@@ -93,6 +93,41 @@ export const NAV_EXAMS = [
   },
 ];
 
+// SSC exams live in their own list, deliberately NOT inside NAV_EXAMS:
+// NAV_EXAMS drives the saved Railway exam goal / site scoping, and SSC
+// must stay a clearly separate section (homepage brand stays Railway).
+export const NAV_SSC_EXAMS = [
+  {
+    id: 'ssc-gd',
+    label: 'SSC GD Constable',
+    labelHi: 'SSC GD कॉन्स्टेबल',
+    sub: '2026 · 60 shifts · 567 tests',
+    subHi: '2026 · 60 शिफ्ट · 567 टेस्ट',
+    landing: 'ssc-gd',
+    testSearch: '?exam=ssc-gd',
+    answerKey: 'tools/ssc-gd-answer-key-calculator',
+  },
+  {
+    id: 'ssc-mts',
+    label: 'SSC MTS & Havaldar',
+    labelHi: 'SSC MTS व हवलदार',
+    sub: '2025 · 36 shifts · 409 tests',
+    subHi: '2025 · 36 शिफ्ट · 409 टेस्ट',
+    landing: 'ssc-mts',
+    testSearch: '?exam=ssc-mts',
+    answerKey: 'tools/ssc-mts-answer-key-calculator',
+  },
+];
+
+// Sub-sections shown for one SSC exam (Exams menu / Explore SSC group).
+export function sscExamSubSections(exam) {
+  return [
+    item('Mock Tests', `${exam.label} full, sectional and chapter tests — free to start`, { tab: exam.landing }, 'FREE'),
+    item('SSC Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey }, 'FREE'),
+    item('Syllabus & Pattern', `${exam.label} stages, subjects and marks`, { tab: exam.landing }),
+  ];
+}
+
 export function examFromGoal(goal = '') {
   const g = String(goal);
   if (g.includes('NTPC')) return NAV_EXAMS[0];
@@ -105,7 +140,10 @@ export function examFromGoal(goal = '') {
 }
 
 const item = (label, sub, action, badge) => ({ label, sub, action, badge });
-const rail = (id, label, sub, action, items, badge) => ({ id, label, sub, action, items, badge });
+// `group` labels the board section a rail belongs to (e.g. 'Railway Test
+// Series' vs 'SSC Test Series') so renderers can show labeled groups and
+// Railway / SSC entries never mix in one unlabeled list.
+const rail = (id, label, sub, action, items, badge, group) => ({ id, label, sub, action, items, badge, group });
 
 // Sub-sections shown for one exam (Exams mega-menu right pane, and the
 // "All Material for <exam>" block in Explore).
@@ -129,7 +167,7 @@ export function examSubSections(exam, { testCountLabel, pyqCountLabel } = {}) {
   links.push(
     item('PYQ Practice', `Topic-wise previous-year questions${pyqCountLabel ? ` · ${pyqCountLabel} questions` : ''}`, { tab: 'pyq-explorer', search: '', examId: exam.id }),
     item('Syllabus & Pattern', `${exam.label} stages, subjects and marks`, { tab: exam.landing, examId: exam.id }),
-    item('Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey, examId: exam.id }, 'FREE'),
+    item('RRB Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey, examId: exam.id }, 'FREE'),
     item('Notes', 'Maths and NCERT Science chapters', { tab: 'super-coaching', hubMode: 'home', examId: exam.id })
   );
   if (exam.cutoff) {
@@ -147,19 +185,33 @@ export function examSubSections(exam, { testCountLabel, pyqCountLabel } = {}) {
 }
 
 // Test-series tracks (exam -> CBT stage / full / sectional / daily).
+// `board` keeps Railway and SSC tracks in separate labeled groups.
 const TEST_TRACKS = [
-  { id: 'ntpc-grad', examId: 'ntpc', label: 'RRB NTPC Graduate', sub: 'CBT-1 · Graduate level', search: '?exam=ntpc-grad' },
-  { id: 'ntpc-ug', examId: 'ntpc', label: 'RRB NTPC Undergraduate', sub: 'CBT-1 · 12th level', search: '?exam=ntpc-ug' },
-  { id: 'alp', examId: 'alp', label: 'RRB ALP', sub: 'CBT-1, CBT-2 & trades', search: '?exam=alp' },
-  { id: 'groupd', examId: 'groupd', label: 'Group D / Level-1', sub: 'Single-stage CBT', search: '?exam=groupd' },
-  { id: 'tech3', examId: 'technician', label: 'Technician Grade III', sub: 'Single CBT', search: '?exam=tech3' },
-  { id: 'tech1', examId: 'technician', label: 'Technician Grade I (Signal)', sub: 'CEN 02/2024 · Held Dec 2024', search: '?exam=tech3&cbt=gr1-cbt&year=2024' },
-  { id: 'ssc-gd', label: 'SSC GD Constable', sub: '2026 · 60 shifts · 567 tests', search: '?exam=ssc-gd' },
-  { id: 'ssc-mts', label: 'SSC MTS & Havaldar', sub: '2025 · 36 shifts · 409 tests', search: '?exam=ssc-mts' },
+  { id: 'ntpc-grad', board: 'railway', examId: 'ntpc', label: 'RRB NTPC Graduate', sub: 'CBT-1 · Graduate level', search: '?exam=ntpc-grad' },
+  { id: 'ntpc-ug', board: 'railway', examId: 'ntpc', label: 'RRB NTPC Undergraduate', sub: 'CBT-1 · 12th level', search: '?exam=ntpc-ug' },
+  { id: 'alp', board: 'railway', examId: 'alp', label: 'RRB ALP', sub: 'CBT-1, CBT-2 & trades', search: '?exam=alp' },
+  { id: 'groupd', board: 'railway', examId: 'groupd', label: 'Group D / Level-1', sub: 'Single-stage CBT', search: '?exam=groupd' },
+  { id: 'tech3', board: 'railway', examId: 'technician', label: 'Technician Grade III', sub: 'Single CBT', search: '?exam=tech3' },
+  { id: 'tech1', board: 'railway', examId: 'technician', label: 'Technician Grade I (Signal)', sub: 'CEN 02/2024 · Held Dec 2024', search: '?exam=tech3&cbt=gr1-cbt&year=2024' },
+  { id: 'ssc-gd', board: 'ssc', label: 'SSC GD Constable', sub: '2026 · 60 shifts · 567 tests', search: '?exam=ssc-gd', landing: 'ssc-gd', answerKey: 'tools/ssc-gd-answer-key-calculator' },
+  { id: 'ssc-mts', board: 'ssc', label: 'SSC MTS & Havaldar', sub: '2025 · 36 shifts · 409 tests', search: '?exam=ssc-mts', landing: 'ssc-mts', answerKey: 'tools/ssc-mts-answer-key-calculator' },
 ];
+
+const RAILWAY_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'railway');
+const SSC_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'ssc');
 
 function testTrackItems(track) {
   const base = track.search;
+  if (track.board === 'ssc') {
+    // SSC tracks link only SSC material — no Railway Daily Quiz / PYQ bank.
+    return [
+      item('Full Length Mock Tests', `${track.label} complete CBT papers`, { tab: 'mock-tests', search: `${base}&mode=full` }, 'FREE'),
+      item('Sectional Tests', 'Subject-wise timed practice', { tab: 'mock-tests', search: `${base}&mode=sectional` }),
+      item('Subject → Chapter → Topic', 'Chapter and topic drills', { tab: 'mock-tests', search: `${base}&mode=subject` }),
+      item('SSC Answer Key Checker', 'Score, rank and cutoff estimate', { tab: track.answerKey }, 'FREE'),
+      item(`${track.label} — Syllabus & Pattern`, 'Stages, subjects and marks', { tab: track.landing }),
+    ];
+  }
   const items = [
     item('Full Length Mock Tests', `${track.label} complete CBT papers`, { tab: 'mock-tests', search: `${base}&mode=full`, examId: track.examId }, 'FREE'),
     item('Sectional Tests', 'Subject-wise timed practice', { tab: 'mock-tests', search: `${base}&mode=sectional`, examId: track.examId }),
@@ -188,40 +240,60 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           e.id, e.label, e.sub,
           { tab: e.landing, examId: e.id },
           examSubSections(e, counts),
-          e.testSearch ? null : 'PRACTICE SETS'
+          e.testSearch ? null : 'PRACTICE SETS',
+          'Railway Exams'
         )),
-        rail('all-exams', 'All Exams & Zones', 'Syllabus, zones and official links', { tab: 'syllabus' }, [
+        rail('all-railway-exams', 'All Railway Exams & Zones', 'Syllabus, zones and official links', { tab: 'syllabus' }, [
           item('Syllabus & Vacancies', 'Pattern, stages & CEN notices', { tab: 'syllabus' }),
           item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
           item('Admit Card & Result Links', 'All 21 RRB official portals', { tab: 'tools/rrb-admit-card-links' }, 'FREE'),
           item('Cutoff Estimates', 'NTPC, ALP, Group D, Technician', { tab: 'rrb-ntpc-cutoff' }),
           item('30-Day Study Plans', 'NTPC & ALP day-by-day plan', { tab: 'study-plan/rrb-ntpc' }),
-        ]),
+        ], null, 'Railway Exams'),
+        ...NAV_SSC_EXAMS.map((e) => rail(
+          e.id, e.label, e.sub,
+          { tab: e.landing },
+          sscExamSubSections(e),
+          '✨ NEW',
+          'SSC Exams'
+        )),
       ],
     },
     {
       id: 'tests',
       label: 'Test Series',
       rail: [
-        rail('all-tests', 'All Mock Tests', `${testCountLabel || ''} tests — free to start`, { tab: 'mock-tests', search: '' }, [
-          item('All-India Live Contest (9 AM–9 PM)', 'Mixed multi-shift CBT · Prizes & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
-          item('Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, '🎯 FREE'),
+        rail('all-railway-tests', 'All Railway Mock Tests', `${testCountLabel || ''} tests — free to start`, { tab: 'mock-tests', search: '' }, [
+          item('Railway All-India Live Contest (9 AM–9 PM)', 'Mixed multi-shift CBT · Prizes & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
+          item('Railway Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, '🎯 FREE'),
           item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, '✨ NEW'),
           item('PYQ Practice', `${pyqCountLabel || ''} previous-year questions`, { tab: 'pyq-explorer', search: '' }),
-          item('Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
-          item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
-          item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
-        ]),
-        ...TEST_TRACKS.map((t) => rail(
+          item('RRB Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
+        ], null, 'Railway Test Series'),
+        ...RAILWAY_TEST_TRACKS.map((t) => rail(
           t.id, t.label, t.sub,
           { tab: 'mock-tests', search: t.search, examId: t.examId },
-          testTrackItems(t)
+          testTrackItems(t),
+          null,
+          'Railway Test Series'
         )),
         rail('je-rpf-practice', 'JE & RPF Practice Sets', 'PYQ sets — no dedicated mock track yet', { tab: 'rrb-je' }, [
           item('RRB JE Practice Sets', 'Maths, Science, Reasoning & GA PYQs', { tab: 'rrb-je', examId: 'je' }, 'FREE'),
           item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
           item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
-        ], 'PRACTICE SETS'),
+        ], 'PRACTICE SETS', 'Railway Test Series'),
+        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD & MTS — free to start', { tab: 'ssc-gd' }, [
+          item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
+          item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
+          item('SSC Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/ssc-gd-answer-key-calculator' }, 'FREE'),
+        ], null, 'SSC Test Series'),
+        ...SSC_TEST_TRACKS.map((t) => rail(
+          t.id, t.label, t.sub,
+          { tab: t.landing },
+          testTrackItems(t),
+          null,
+          'SSC Test Series'
+        )),
       ],
     },
     {
@@ -294,12 +366,18 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
       label: 'Tools',
       rail: [
         rail('tools-score', 'Score & Selection', 'Answer key, marks and cutoff', { tab: 'tools' }, [
-          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
+          item('RRB Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
           item('Paramedical Answer Key', 'Score & rank estimate', { tab: 'tools/rrb-paramedical-answer-key-calculator' }, '⚡ TRENDING'),
           item('Marks Calculator', 'Raw score with negative marking', { tab: 'tools/rrb-score-calculator' }, 'FREE'),
           item('Normalisation Calculator', 'Shift-wise score estimate', { tab: 'tools/rrb-normalization-calculator' }, 'FREE'),
           item('Cutoff Estimates', 'NTPC, ALP, Group D, Technician', { tab: 'rrb-ntpc-cutoff' }),
-        ]),
+        ], null, 'Railway Tools'),
+        rail('tools-ssc', 'SSC Tools', 'SSC answer key and score tools', { tab: 'tools' }, [
+          item('SSC GD Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/ssc-gd-answer-key-calculator' }, 'FREE'),
+          item('SSC MTS Answer Key Checker', 'Session-I status, Session-II merit score & cutoff', { tab: 'tools/ssc-mts-answer-key-calculator' }, 'FREE'),
+          item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
+          item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
+        ], null, 'SSC Tools'),
         rail('tools-apply', 'Application & Exam Day', 'Forms, photos and eligibility', { tab: 'tools' }, [
           item('Age & Eligibility Checker', 'Check if you can apply', { tab: 'tools/rrb-eligibility-age-checker' }, 'FREE'),
           item('Salary Calculator', '7th CPC in-hand estimate', { tab: 'tools/rrb-age-salary-calculator' }, 'FREE'),
@@ -307,14 +385,14 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('Form Rejection Pre-Check', 'Avoid common application errors', { tab: 'tools/rrb-form-rejection-checker' }, 'FREE'),
           item('Admit Card Links', 'All 21 RRB portals', { tab: 'tools/rrb-admit-card-links' }, 'FREE'),
           item('NTPC Post Preference', 'Recommended preference order', { tab: 'tools/rrb-ntpc-post-preference-generator' }, 'FREE'),
-        ]),
+        ], null, 'Railway Tools'),
         rail('tools-study', 'Study Tools', 'Practice and revision helpers', { tab: 'tools' }, [
           item('CBAT Simulator', 'ALP Stage-3 psychometric batteries', { tab: 'tools/alp-cbat-psycho-test' }, 'FREE'),
           item('AI Photo Doubt Solver', 'Photograph a question to get its solution', { tab: 'tools/ai-photo-doubt-solver' }, '✨ NEW'),
           item('Flashcards', 'Quick GK and science revision', { tab: 'tools/railway-flashcards' }, 'FREE'),
           item('Syllabus Tracker', 'Track chapter completion', { tab: 'tools/syllabus-tracker' }, 'FREE'),
           item('All Free Tools', 'Complete tools hub', { tab: 'tools' }, 'FREE'),
-        ]),
+        ], null, 'Railway Tools'),
       ],
     },
     {
@@ -330,7 +408,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
         rail('more-plans', 'Plans & Account', 'Pass Pro and pricing', { tab: 'pricing' }, [
           item('All-India Live Contest', '9 PM Results, Mystery Gifts & Certificates', { tab: 'live-tests' }, '🔥 HOT'),
           item('Pass Pro (1 Yr + 6M Free)', 'Limited offer — ₹99 (was ₹350)', { tab: 'pricing' }),
-          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
+          item('RRB Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, '⚡ TRENDING'),
           item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
         ]),
       ],

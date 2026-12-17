@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, PlayCircle, ShieldCheck } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
+import { PYQ_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 
 /**
@@ -28,14 +28,16 @@ export default function PassProValueSection({
   };
 
   const freePoints = [
-    'Free Shift 1 mock test without login or card',
-    'Daily rapid quiz and current-affairs practice',
+    'Railway: Shift 1 mock tests free without login; Shifts 2 & 3 free after login',
+    'SSC: 67 free GD tests + 72 free MTS tests (selected shifts + chapter Part 1s)',
+    'Railway Daily Quiz and current-affairs practice',
     'Answer-key checking with score and shift rank estimate',
     'Study tools, calculators and NCERT revision notes',
   ];
 
   const passProPoints = [
-    `All ${TEST_COUNT_LABEL} mock tests unlocked for ${validityDays} days`,
+    `Railway: 3,110+ mocks, 15 ITI trades, CBAT — unlocked for ${validityDays} days`,
+    'SSC: 976 mocks (GD 567 + MTS 409)',
     `${PYQ_COUNT_LABEL} previous-year questions with solutions`,
     'Complete smart notes, formula vault & reading progress',
     'Answer-key analysis: marks distribution, top 10 & PDF export',
@@ -58,7 +60,7 @@ export default function PassProValueSection({
               id="pass-pro-value-heading"
               className="mt-1.5 font-display text-[20px] sm:text-[24px] font-extrabold leading-snug tracking-tight text-[#111827] dark:text-[#F8FAFC]"
             >
-              Everything you need for railway exam preparation — 1 Year + 6 Months FREE for ₹{passProPrice} <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
+              Everything you need for railway and SSC exam preparation — 1 Year + 6 Months FREE for ₹{passProPrice} <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
             </h2>
             <p className="mt-2 text-[13.5px] leading-6 text-[#475569] dark:text-[#94A3B8]">
               Start free, and upgrade only when you are ready. Pass Pro is a single
@@ -92,7 +94,7 @@ export default function PassProValueSection({
               <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">/ always free</span>
             </p>
             <p className="mt-2 text-[13px] leading-5 text-[#475569] dark:text-[#94A3B8]">
-              For getting started and practising Shift 1 &amp; daily quizzes every day.
+              For getting started and practising free Railway and SSC starter tests every day.
             </p>
             <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#334155] dark:text-[#CBD5E1]">
               {freePoints.map((point) => (
