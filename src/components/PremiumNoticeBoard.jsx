@@ -200,7 +200,7 @@ export default function PremiumNoticeBoard({
             className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-40 h-40 text-white/[0.08] rotate-[-8deg] pointer-events-none"
             aria-hidden="true"
           />
-          <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-3 sm:flex-nowrap sm:gap-5 px-4 py-4 sm:px-6 sm:py-5">
+          <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-3 md:flex-nowrap md:gap-5 px-4 py-4 sm:px-6 sm:py-5">
             <div className="rp-passpro-price flex-none text-center rounded-2xl bg-white text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
               {isPaidPro ? (
                 <>
@@ -216,18 +216,18 @@ export default function PremiumNoticeBoard({
                 </>
               )}
             </div>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[180px] flex-1">
               <span className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2 py-1 text-[9px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.09em] text-white">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-1 text-[8.5px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.05em] sm:tracking-[0.09em] text-white">
                   {isPaidPro ? (
                     <Users className="w-3 h-3" aria-hidden="true" />
                   ) : (
                     <Crown className="w-3 h-3 text-[#FDE68A]" aria-hidden="true" />
                   )}
-                  {isPaidPro ? 'Refer & Earn' : 'New Year Offer · Pass Pro'}
+                  {isPaidPro ? 'Refer & Earn' : 'New Year · Pass Pro'}
                 </span>
                 {!isPaidPro && (
-                  <span className="rp-expiring-badge inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-2 py-1 text-[9px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.09em] text-white">
+                  <span className="rp-expiring-badge inline-flex shrink-0 items-center gap-1 rounded-full bg-[#DC2626] px-2 py-1 text-[8.5px] sm:text-[10px] whitespace-nowrap font-black uppercase tracking-[0.05em] sm:tracking-[0.09em] text-white">
                     <span className="rp-notice-live-dot" aria-hidden="true" />
                     Expiring Soon
                   </span>
@@ -247,7 +247,7 @@ export default function PremiumNoticeBoard({
             <button
               type="button"
               onClick={handlePassProCta}
-              className="w-full sm:w-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
+              className="w-full basis-full md:w-auto md:basis-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
             >
               {isPaidPro ? 'Refer & Earn' : 'Claim ₹99'}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

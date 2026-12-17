@@ -61,14 +61,14 @@ export default function Navbar({
 
   return (
     <header className="rp-app-header sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 dark:bg-[#12151C]/95 backdrop-blur border-b border-[#E4EAF1] dark:border-[#252B3B]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
-        <div className="flex items-center gap-2 sm:gap-3 h-14 sm:h-16 min-w-0">
+      <div className="max-w-7xl mx-auto px-2 sm:px-5 lg:px-8">
+        <div className="flex items-center gap-1.5 sm:gap-3 h-14 sm:h-16 min-w-0">
           {onOpenMenu && (
             <button
               type="button"
               onClick={onOpenMenu}
               aria-label="Toggle side panel"
-              className="min-w-[40px] min-h-[44px] -ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+              className="min-w-[36px] sm:min-w-[40px] min-h-[44px] -ml-0.5 sm:-ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -79,7 +79,7 @@ export default function Navbar({
             onClick={() => go('home')}
             aria-label="RailwayPrep — Home"
             aria-current={activeTab === 'home' ? 'page' : undefined}
-            className="flex items-center gap-2 cursor-pointer shrink-0 min-h-[44px]"
+            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 min-h-[44px]"
           >
             <img
               src="/logo.webp"
@@ -90,9 +90,9 @@ export default function Navbar({
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              className="w-8 h-8 sm:w-[34px] sm:h-[34px] rounded-[9px] object-cover shadow-sm"
+              className="w-7 h-7 sm:w-[34px] sm:h-[34px] rounded-[9px] object-cover shadow-sm"
             />
-            <span className={`font-display text-[16px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
+            <span className={`font-display text-[15px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
               RailwayPrep
             </span>
           </button>
@@ -222,9 +222,10 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="h-10 px-3 sm:px-3.5 rounded-[10px] bg-[#FFF8F4] hover:bg-[#FFF0E6] border border-[#F0C9A8] text-[13px] sm:text-[13.5px] font-bold text-[#C24E0A] cursor-pointer touch-manipulation whitespace-nowrap"
+                className="h-10 px-2.5 sm:px-3.5 rounded-[10px] bg-[#FFF8F4] hover:bg-[#FFF0E6] border border-[#F0C9A8] text-[13px] sm:text-[13.5px] font-bold text-[#C24E0A] cursor-pointer touch-manipulation whitespace-nowrap"
               >
-                Free Login
+                <span className="min-[430px]:hidden">Login</span>
+                <span className="hidden min-[430px]:inline">Free Login</span>
               </button>
             )}
 
@@ -232,7 +233,7 @@ export default function Navbar({
               type="button"
               onClick={onOpenPassPro}
               aria-label={hasPassPro ? `${resolvePassType(profile).label} active` : 'Get Pass Pro'}
-              className="flex items-center h-10 px-2.5 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
+              className="flex items-center h-10 px-2 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[12.5px] sm:text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
             >
               {hasPassPro ? (
                 <>
