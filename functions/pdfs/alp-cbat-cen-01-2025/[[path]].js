@@ -4,12 +4,13 @@
 // PDFs are stored in the repository as base64 text chunks under
 // public/downloads/alp-cbat-pdf-chunks/<zone>/ (the GitHub connector used
 // for deployments only pushes UTF-8 files, same pattern as the APK).
-// Files are the unaltered official RRB notices dated 16 December 2026;
+// Files are the unaltered official RRB notices dated 16-17 December 2026;
 // the official PDF on rrb.indianrailways.gov.in is final.
 
 const ZONES = [
   'ahmedabad', 'prayagraj', 'chennai', 'gorakhpur', 'guwahati',
   'patna', 'secunderabad', 'siliguri', 'thiruvananthapuram', 'bhubaneswar',
+  'kolkata', 'malda', 'muzaffarpur', 'ranchi',
 ];
 
 export async function onRequest(context) {

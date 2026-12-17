@@ -3,8 +3,9 @@
 // Sources / honesty:
 // - Zone-wise DV shortlist status, counts and official PDF links:
 //   verified 17 Dec 2026 from each zone's official notice on
-//   rrb.indianrailways.gov.in (10 RRB regions out incl. Bhubaneswar,
-//   10 awaited). Shortlisted roll numbers extracted from those PDFs
+//   rrb.indianrailways.gov.in (14 RRB regions out, 6 awaited;
+//   Kolkata, Malda, Muzaffarpur and Ranchi added 17 Dec 2026 from
+//   their official notice PDFs dated 16-17 Dec 2026). Shortlisted roll numbers extracted from those PDFs
 //   live in src/data/alpCbatShortlist.js; every extracted count matched
 //   the total printed in its PDF exactly. No cutoff numbers are
 //   reproduced here; category cutoffs are in each zone's official PDF.
@@ -34,7 +35,7 @@ const zone = (name, shortlisted, status, url, linkLabel) => {
   return { name, shortlisted, status, url, linkLabel, pdf, pdfSize: PDF_SIZES[slug] || null };
 };
 
-// Hosted PDF sizes (official files, unaltered; total ~7.5 MB).
+// Hosted PDF sizes (official files, unaltered; total ~11 MB).
 const PDF_SIZES = {
   ahmedabad: '816 KB',
   prayagraj: '1.24 MB',
@@ -46,6 +47,10 @@ const PDF_SIZES = {
   siliguri: '886 KB',
   thiruvananthapuram: '860 KB',
   bhubaneswar: '514 KB',
+  kolkata: '1.01 MB',
+  malda: '1.00 MB',
+  muzaffarpur: '880 KB',
+  ranchi: '623 KB',
 };
 
 // 20 participating RRBs for CEN 01/2025 (RRB Bengaluru has no ALP posts
@@ -61,16 +66,16 @@ export const ALP_CBAT_ZONES = [
   zone('RRB Siliguri', 95, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797428866748Publishing_Report_RRB_Siliguri_01_2025_DV.pdf/examsDocuments', 'Official PDF'),
   zone('RRB Thiruvananthapuram', 148, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797437322558CEN_01_2025_ALP_CBAT_result_notice.pdf/examsDocuments', 'Official PDF'),
   zone('RRB Bhubaneswar', 1355, 'out', 'https://rrb.indianrailways.gov.in/-/image/1797477665044final_Result_and_Cutoff_Marks__ALP_CEN_No_01-2025.pdf/examsDocuments', 'Official PDF'),
+  zone('RRB Kolkata', 720, 'out', 'https://www.rrbkolkata.gov.in', 'Official website'),
+  zone('RRB Malda', 434, 'out', 'https://www.rrbmalda.gov.in', 'Official website'),
+  zone('RRB Muzaffarpur', 89, 'out', 'https://www.rrbmuzaffarpur.gov.in', 'Official website'),
+  zone('RRB Ranchi', 1213, 'out', 'https://www.rrbranchi.gov.in', 'Official website'),
   zone('RRB Ajmer', null, 'awaited', 'https://www.rrbajmer.gov.in', 'Official website'),
   zone('RRB Bhopal', null, 'awaited', 'https://rrbbhopal.gov.in', 'Official website'),
   zone('RRB Bilaspur', null, 'awaited', 'https://rrbbilaspur.gov.in', 'Official website'),
   zone('RRB Chandigarh', null, 'awaited', 'https://www.rrbcdg.gov.in', 'Official website'),
   zone('RRB Jammu-Srinagar', null, 'awaited', 'https://www.rrbjammu.nic.in', 'Official website'),
-  zone('RRB Kolkata', null, 'awaited', 'https://www.rrbkolkata.gov.in', 'Official website'),
-  zone('RRB Malda', null, 'awaited', 'https://www.rrbmalda.gov.in', 'Official website'),
   zone('RRB Mumbai', null, 'awaited', 'https://www.rrbmumbai.gov.in', 'Official website'),
-  zone('RRB Muzaffarpur', null, 'awaited', 'https://www.rrbmuzaffarpur.gov.in', 'Official website'),
-  zone('RRB Ranchi', null, 'awaited', 'https://www.rrbranchi.gov.in', 'Official website'),
 ];
 
 export const ALP_CBAT_DV_CHECKLIST = [
@@ -90,7 +95,7 @@ export const ALP_CBAT_FAQS = [
   },
   {
     q: 'Is the RRB ALP CBAT final result out?',
-    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Ten RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri, Thiruvananthapuram and Bhubaneswar) have published their lists; the remaining regions are awaited. Use the roll-number check above, or open the official result PDF for your zone from the table.',
+    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Fourteen RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri, Thiruvananthapuram, Bhubaneswar, Kolkata, Malda, Muzaffarpur and Ranchi) have published their lists; Ajmer, Bhopal, Bilaspur, Chandigarh, Jammu-Srinagar and Mumbai are awaited. Use the roll-number check above, or open the official result PDF for your zone from the table.',
   },
   {
     q: 'How do I check if my roll number is shortlisted for DV?',
