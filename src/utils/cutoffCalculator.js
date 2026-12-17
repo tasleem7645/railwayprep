@@ -63,6 +63,12 @@ const RATIO_SETS = {
     note: 'Part B Trade test strictly requires 35% qualifying marks across all categories & zones.',
     ratios: { UR: 0.35, OBC: 0.35, EWS: 0.35, SC: 0.35, ST: 0.35 },
   },
+  sscMts: {
+    label: 'SSC MTS (Official Qualifying Marks)',
+    mode: 'qualifying',
+    note: 'SSC MTS minimum qualifying percentage in BOTH sessions: UR 30%, OBC/EWS 25%, all other categories 20%. Merit is decided on Session-II only and the final cutoff is state-wise.',
+    ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
+  },
   sscGd: {
     label: 'SSC GD Constable (Official Qualifying Marks)',
     mode: 'qualifying',
@@ -117,7 +123,9 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   const maxMarks = Number(test?.maxMarks || test?.questions?.length || 75);
   let preset = RATIO_SETS.alpCbt1;
 
-  if (test?.examYear === 'ssc-gd-2026' || test?.exam?.includes('SSC GD')) {
+  if (test?.examYear === 'ssc-mts-2025' || test?.exam?.includes('SSC MTS')) {
+    preset = RATIO_SETS.sscMts;
+  } else if (test?.examYear === 'ssc-gd-2026' || test?.exam?.includes('SSC GD')) {
     preset = RATIO_SETS.sscGd;
   } else if (test?.stage === 'CBT-2 Part B' || test?.category === 'cbt2-part-b') {
     preset = RATIO_SETS.tradeQualifying;

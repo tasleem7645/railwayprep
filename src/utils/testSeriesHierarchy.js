@@ -26,6 +26,12 @@ export const SECTION_LABELS = {
   'gd-english': { label: 'English Language (Part-D)', short: 'English' },
   'gd-hindi': { label: 'Hindi Language (Part-D)', short: 'Hindi' },
   'gd-partd': { label: 'English / Hindi (Part-D)', short: 'Part-D' },
+  'mts-session1': { label: 'Session-I (Qualifying)', short: 'Session-I' },
+  'mts-session2': { label: 'Session-II (Merit)', short: 'Session-II' },
+  'mts-maths': { label: 'Numerical & Mathematical Ability', short: 'Maths' },
+  'mts-reasoning': { label: 'Reasoning Ability & Problem Solving', short: 'Reasoning' },
+  'mts-ga': { label: 'General Awareness', short: 'General Awareness' },
+  'mts-english': { label: 'English Language & Comprehension', short: 'English' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -330,6 +336,31 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'ssc-mts',
+    title: 'SSC MTS & Havaldar',
+    shortTitle: 'SSC MTS',
+    badge: '200 Tests · 16 Shifts (2025)',
+    sublabel: 'MTS 2025 (Held Feb 2026) · Full, Session, Sectional & Chapter-wise Sets',
+    stages: [
+      {
+        key: 'cbt',
+        label: 'Computer Based Test (CBT)',
+        shortLabel: 'CBT',
+        patternInfo: '90 Qs • 90 Mins • Session-I Maths 20 + Reasoning 20 (qualifying, no negative) • Session-II GA 25 + English 25 (merit, +3/−1)',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      {
+        key: '2025',
+        label: '2025 Exam Cycle (Held Feb 2026)',
+        shortLabel: '2025',
+        subtitle: 'Held Feb 2026 • 16 Shifts • Full + Session + Sectional + Chapter-wise',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -346,6 +377,16 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  if (id.startsWith('ssc-mts-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('session-i')) return 'mts-session1';
+    if (s.includes('session-ii')) return 'mts-session2';
+    if (s.includes('english')) return 'mts-english';
+    if (s.includes('reasoning') || s.includes('problem solving')) return 'mts-reasoning';
+    if (s.includes('numerical') || s.includes('mathematical')) return 'mts-maths';
+    if (s.includes('general awareness')) return 'mts-ga';
+    return 'general';
+  }
   if (id.startsWith('ssc-gd-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('english / hindi')) return 'gd-partd';
@@ -415,6 +456,7 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+  if (ey === 'ssc-mts-2025') return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
@@ -641,6 +683,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-mts' || k === 'ssc-mts-2025' || k === 'sscmts') {
+    return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
     return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
