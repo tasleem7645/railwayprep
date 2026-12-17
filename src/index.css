@@ -2652,3 +2652,47 @@ html.rp-android-app {
 :root.dark button:disabled, :root.dark [aria-disabled="true"] { opacity: 0.75; }
 /* Header icons/avatar on dark chrome */
 :root.dark .rp-app-header svg { color: #e8f0f8; }
+
+/* ===== Premium Notice Board (Option 1) ===== */
+.rp-notice-board::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -35%;
+  width: 32%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+}
+.rp-notice-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4ade80;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-notice-board::after {
+    animation: rp-notice-shine 4.8s ease-in-out infinite;
+  }
+  .rp-notice-live-dot {
+    animation: rp-notice-pulse 1.6s ease-out infinite;
+  }
+  .rp-notice-slide {
+    animation: rp-notice-slide-in 420ms ease both;
+  }
+}
+@keyframes rp-notice-shine {
+  0%, 55% { left: -35%; }
+  82%, 100% { left: 115%; }
+}
+@keyframes rp-notice-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+@keyframes rp-notice-slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

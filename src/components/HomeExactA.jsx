@@ -12,7 +12,6 @@ import {
   Flame,
   Layers,
   Play,
-  Radio,
   Sparkles,
   Target,
   TrendingUp,
@@ -149,24 +148,9 @@ export default function HomeExactA({
     }
   };
 
-  // Offer carousel slides (Admin active banners + default 3 flagship slides)
+  // Rewards carousel slides (offer/live/admin notices moved to top Notice Board)
   const offerSlides = useMemo(
     () => {
-      const adminSlides = (cmsHome.customSlides || []).map((s) => ({
-        pill: s.pill || 'ANNOUNCEMENT',
-        title: s.title,
-        desc: s.desc,
-        cta: s.cta || 'Open Now',
-        icon: Sparkles,
-        onClick: () => {
-          const tgt = s.target || 'mock-tests';
-          if (tgt.startsWith('http://') || tgt.startsWith('https://')) {
-            window.open(tgt, '_blank', 'noopener,noreferrer');
-          } else {
-            openAction(tgt);
-          }
-        },
-      }));
       const rewards = cmsHome.leaderboardRewards || DEFAULT_LEADERBOARD_REWARDS_CONFIG;
       const rewardSlide =
         rewards.active && rewards.highlightOnHome
@@ -181,29 +165,10 @@ export default function HomeExactA({
               },
             ]
           : [];
+      // Notice Board (top) now carries offer/live/admin notices; this
+      // carousel keeps only rewards + answer-key to avoid repeating them.
       return [
-        ...adminSlides,
         ...rewardSlide,
-        {
-          pill: isPaidPro ? 'PASS PRO ACTIVE' : 'NEW YEAR · 1 YR + 6M FREE',
-          title: isPaidPro
-            ? 'Pass Pro Active — Full Unlimited Access'
-            : 'Pass Pro 18 Months — ₹99 Only (Regular ₹350)',
-          desc: isPaidPro
-            ? `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`
-            : `All ${TEST_COUNT_LABEL} Mocks, ${PYQ_COUNT_LABEL} PYQs + ₹40 Signup Bonus & ₹40/Refer (Upto 5 Friends)`,
-          cta: isPaidPro ? 'Explore All Mock Tests' : 'Claim ₹99 Offer',
-          icon: Award,
-          onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
-        },
-        {
-          pill: '🔥 HOT CONTEST · 9 AM–9 PM IST',
-          title: 'Daily All-India Mixed Live Contest (9 PM Results & Gifts)',
-          desc: 'Anti-cheat multi-shift live CBT — top rankers win ₹100 Wallet, Mystery Gift & Official Winner Certificates.',
-          cta: "Join Live Contest 🔥",
-          icon: Radio,
-          onClick: () => openAction('live-tests'),
-        },
         {
           pill: 'DIGIALM ANSWER KEY & CUTOFF',
           title: 'Check Official Response Sheet Rank in 5 Seconds',
@@ -215,7 +180,7 @@ export default function HomeExactA({
       ];
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isPaidPro, cmsHome.customSlides, cmsHome.leaderboardRewards]
+    [cmsHome.leaderboardRewards]
   );
 
   useEffect(() => {
