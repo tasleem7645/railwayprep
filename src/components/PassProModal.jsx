@@ -91,6 +91,8 @@ export default function PassProModal({
     }
     return next;
   }, [rawPlanCatalog, sitePricing]);
+  // Admin-overridable Maha Pack price (planCatalog already applies sitePricing).
+  const mahaPackPrice = planCatalog.maha_pack_vip?.price ?? payments.plans?.maha_pack_vip?.price;
   const isPaidPro = isAdFreeUser(profile, hasPassPro);
   // Buy intent is the default: with no explicit tab, always land on the paid
   // tab. Referral opens only on explicit referral intent (initialTab).
@@ -248,7 +250,7 @@ export default function PassProModal({
   const handleApplyCoupon = async (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
       setAppliedCoupon(null);
-      setCouponMsg(`Coupons apply to the ₹${payments.passProPrice} Pass Pro (18M) and ₹149 Maha Pack plans.`);
+      setCouponMsg(`Coupons apply to the ₹${payments.passProPrice} Pass Pro (18M) and ₹${mahaPackPrice} Maha Pack plans.`);
       return;
     }
     const codeToCheck = typeof rawCode === 'string' ? rawCode : couponInput;
@@ -1150,7 +1152,7 @@ export default function PassProModal({
                           ? 'Loading your wallet balance… your final payable is confirmed at checkout.'
                           : checkoutQuote.walletAllowedOnPlan
                             ? 'Applied automatically toward your 18-Month Pass Pro or Maha VIP checkout'
-                            : `Wallet applies to Pass Pro (₹${payments.passProPrice}) and Maha Pack (₹149)`}
+                            : `Wallet applies to Pass Pro (₹${payments.passProPrice}) and Maha Pack (₹${mahaPackPrice})`}
                       </div>
                     </div>
                     {checkoutQuote.walletAllowedOnPlan && walletBalance > 0 && (

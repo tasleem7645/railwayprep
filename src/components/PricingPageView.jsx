@@ -49,7 +49,6 @@ export default function PricingPageView({
 }) {
   const { payments, referral } = MONETIZATION_CONFIG;
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
-  const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
   const isPaidAdFree = isAdFreeUser(profile, hasPassPro);
 
   const annualPrice = sitePricing?.active && Number(sitePricing.passProPrice) >= 19
@@ -95,7 +94,7 @@ export default function PricingPageView({
   const faqs = useMemo(() => [
     {
       q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-      a: `Pass Pro base price is ₹${annualPrice} for ${annualValidity} days (1 Year + 6 Months FREE = 18 Months full access). With your ₹40 Study Wallet + ₹10 auto gift, you pay ₹49. Zero hidden charges or auto-recurring mandates.`,
+      a: `Pass Pro: Pay ₹49 / 18 Months (base ₹${annualPrice}, ${annualValidity} days = 1 Year + 6 Months FREE full access) with your ₹40 Study Wallet + ₹10 auto gift applied. Zero hidden charges or auto-recurring mandates.`,
     },
     {
       q: 'How is Pass Pro delivered after payment?',
@@ -107,7 +106,7 @@ export default function PricingPageView({
     },
     {
       q: 'What happens if money is deducted and Pass Pro is not activated?',
-      a: 'If a duplicate or failed transaction occurs without account activation within 24 hours of reporting, email support@railwayprep.com with your UTR / Payment ID for a 100% refund processed within 5–7 business days.',
+      a: 'If a duplicate or failed transaction occurs without account activation within 24 hours of reporting, email support@railwayprep.com with your Payment ID (pay_…) for a 100% refund processed within 5–7 business days.',
     },
   ], [annualPrice, annualValidity, hasRazorpayKey, payments.upiId, referral.requiredCount, referral.maxSeats]);
 

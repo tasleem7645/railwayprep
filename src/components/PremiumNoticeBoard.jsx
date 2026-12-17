@@ -20,6 +20,14 @@ import { trackEvent } from '../analytics';
 // modal / auth modal).
 const EXCLUDED_ROUTES = new Set(['admin', 'login', 'signup', 'support']);
 
+// Single source of truth for whether the notice board will render, so App
+// can enforce the one-promo rule (TestSeriesPromo stays hidden while the
+// notice board is visible on a landing page).
+export function isPremiumNoticeBoardVisible(activeTab = 'home', suppressed = false) {
+  const baseRoute = String(activeTab || 'home').toLowerCase().replace(/^hi\//, '');
+  return !suppressed && !EXCLUDED_ROUTES.has(baseRoute) && !baseRoute.startsWith('embed/');
+}
+
 /**
  * Two separate permanent banners below the navbar (no close buttons):
  *  1. Pass Pro Focus Banner — always visible, never rotates, visually
@@ -157,7 +165,7 @@ export default function PremiumNoticeBoard({
     return () => window.clearInterval(id);
   }, [paused, notices.length]);
 
-  if (suppressed || EXCLUDED_ROUTES.has(baseRoute) || baseRoute.startsWith('embed/')) {
+  if (!isPremiumNoticeBoardVisible(activeTab, suppressed)) {
     return null;
   }
 

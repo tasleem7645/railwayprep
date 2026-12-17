@@ -2,9 +2,10 @@
 //
 // These are floor ("+") claims, deliberately at or below the real catalog
 // size so every surface can show the same number without overstating:
-// - Mock-test catalog currently holds 2,477 tests (verified 2026-12-14:
-//   ALP 459, NTPC 854, Group D 775, Technician 115, JE 274;
-//   src/data/featuredHomeTests.js HOME_CATALOG_COUNTS.total).
+// - Mock-test catalog currently holds 3,684 tests (verified 2026-12-17:
+//   3,117 RRB — ALP 459, NTPC 1,079, Group D 775, Technician 164, JE 274,
+//   RPF 366 — plus 567 SSC GD; src/data/featuredHomeTests.js
+//   HOME_CATALOG_COUNTS.total). The 3,680+ label is RRB + SSC combined.
 // - PYQ weightage corpus currently holds 21,525 questions across 220 shifts
 //   (src/data/pyqWeightageStatsData.js summary.totalUniqueQuestions).
 // Exact per-exam / per-chapter figures inside analytics views still come

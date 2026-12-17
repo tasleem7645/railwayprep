@@ -193,7 +193,8 @@ function PointsPanel({lang,onOpenAuth}) {
     setBusy('redeem'); setMsg(''); setErr('');
     const {data,error}=await supabase.rpc('redeem_points');
     if (error) {
-      setErr(error.message || (hi?'रिडीम नहीं हो सका। कृपया पुनः प्रयास करें।':'Redemption could not be completed. Please try again.'));
+      console.error('Points redemption failed:', error);
+      setErr(hi?'रिडीम नहीं हो सका। कृपया पुनः प्रयास करें।':'Redemption could not be completed. Please try again.');
     } else {
       const until=data?.pass_pro_expires_at?new Date(data.pass_pro_expires_at).toLocaleDateString(hi?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
       setMsg(hi?`सफल रहा। 7 दिन का PRO सक्रिय कर दिया गया है${until?`, ${until} तक वैध`:''}।`:`Success. 7 days of PRO has been activated${until?`, valid until ${until}`:''}.`);

@@ -374,7 +374,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
             <input
               value={support.subject}
               onChange={(e) => setSupport((s) => ({ ...s, subject: e.target.value }))}
-              placeholder="Subject (e.g. Pass not activated, UTR …)"
+              placeholder="Subject (e.g. Pass not activated, Payment ID …)"
               className="w-full px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#DCE6F0] text-[13px] text-[#102A43] focus:outline-none focus:border-[#C24E0A]"
             />
             <textarea

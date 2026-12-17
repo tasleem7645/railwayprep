@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import PremiumNoticeBoard from './components/PremiumNoticeBoard';
+import PremiumNoticeBoard, { isPremiumNoticeBoardVisible } from './components/PremiumNoticeBoard';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
@@ -1935,7 +1935,10 @@ export default function App() {
           answers, subjectStats, questionStatus,
         }))
         .then(() => showAppToast('Group result submitted. Open Friends Group Test to see the group leaderboard.'))
-        .catch((e) => showAppToast(`Group submission notice: ${e.message}`));
+        .catch((e) => {
+          console.error('Group result submission failed:', e);
+          showAppToast('Group result could not be submitted right now. Please try again.');
+        });
     }
     trackEvent('submit_mock_test', { test_id: test.id, raw_score: rawScore, accuracy });
 
@@ -2471,6 +2474,14 @@ export default function App() {
 
   const displayStreak = mergeServerStreak(studyStreak, session?.user ? serverStreak : null);
 
+  // One-promo rule: the PremiumNoticeBoard has priority on landing pages;
+  // the free TestSeriesPromo must not stack below it before the content.
+  const promoSuppressed = Boolean(
+    activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
+  );
+  const noticeBoardVisible = isPremiumNoticeBoardVisible(activeTab, promoSuppressed);
+  const cookieBaseRoute = String(activeTab || '').toLowerCase().replace(/^hi\//, '');
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733] dark:bg-[#0B0E14] dark:text-[#F8FAFC]">
@@ -2537,9 +2548,7 @@ export default function App() {
 
       <PremiumNoticeBoard
         activeTab={activeTab}
-        suppressed={Boolean(
-          activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
-        )}
+        suppressed={promoSuppressed}
         isPaidPro={isPaidPro}
         onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
         onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
@@ -2561,9 +2570,7 @@ export default function App() {
         {activeTab !== 'home' && activeTab !== 'hi' && (
           <TestSeriesPromo
             activeTab={activeTab}
-            suppressed={Boolean(
-              activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
-            )}
+            suppressed={promoSuppressed || noticeBoardVisible}
             onNavigateTab={handleNavigateFromFooter}
             onOpenFreeTests={(search) => {
               const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
@@ -3263,7 +3270,8 @@ export default function App() {
         <Suspense fallback={null}>
           <CookieConsentBanner
             suppressed={Boolean(
-              activeTest || isPassProOpen || isAuthModalOpen || activeTab === 'pricing'
+              activeTest || isPassProOpen || isAuthModalOpen || activeTab === 'pricing' ||
+              cookieBaseRoute === 'support' || cookieBaseRoute === 'admin' || cookieBaseRoute === 'login'
             )}
             onOpenPrivacy={() => {
               setActiveTab('privacy-policy');

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, PlayCircle, ShieldCheck } from 'lucide-react';
-import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
+import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 
@@ -21,10 +21,6 @@ export default function PassProValueSection({
   const passProPrice = Number(annualPriceOverride) >= 19 ? Number(annualPriceOverride) : payments.passProPrice;
   const regularPrice = payments.passProRegularPrice || 350;
   const validityDays = payments.passProValidityDays || 547;
-  const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
-  const hasManualUpi = Boolean(
-    payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId),
-  );
 
   const handle = (action, callback) => () => {
     trackEvent('pass_pro_value_click', { placement, action });

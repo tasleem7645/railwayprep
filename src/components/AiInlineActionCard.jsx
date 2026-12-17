@@ -11,6 +11,14 @@ import {
 import { invokeAiMentor, speakAiText, stopAiSpeech } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
+import { MONETIZATION_CONFIG, resolvePassProCoupon } from '../config/monetizationConfig';
+
+// Maha Pack offer price from the single pricing config (base price minus the
+// MAHA20 coupon), so this label can never drift from the configured price.
+const MAHA_OFFER_PRICE = resolvePassProCoupon(
+  'MAHA20',
+  MONETIZATION_CONFIG.payments.plans.maha_pack_vip.price,
+).finalPrice;
 
 export default function AiInlineActionCard({
   title,
@@ -154,7 +162,7 @@ export default function AiInlineActionCard({
               className="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] inline-flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <Crown className="w-3 h-3" />
-              <span>Premium Pack ₹129 (MAHA20)</span>
+              <span>Premium Pack ₹{MAHA_OFFER_PRICE} (MAHA20)</span>
             </button>
           )}
         </div>

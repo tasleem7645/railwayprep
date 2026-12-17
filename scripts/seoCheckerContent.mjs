@@ -283,11 +283,11 @@ export function buildStructuredData(route, meta, extra = {}) {
       operatingSystem: 'Web, Android, iOS',
       url: SITE_ORIGIN,
       description:
-        'Unlimited access to 3,680+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 21,483+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
+        'Unlimited access to 3,680+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD CBT mock tests, 21,483+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
-        price: String(meta.passProPrice),
+        price: '49',
         url: `${SITE_ORIGIN}/pricing`,
       },
     });
@@ -311,7 +311,7 @@ export function buildStructuredData(route, meta, extra = {}) {
           name: 'How are Shifts 2 and 3 and all 3,680+ mock tests unlocked?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 3,680+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (₹${meta.passProPrice}/year) or by inviting 4 verified friends for 90 days free.`,
+            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 3,680+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
           },
         },
         {
@@ -370,7 +370,7 @@ export function buildStructuredData(route, meta, extra = {}) {
           name: 'What is the price and validity of RailwayPrep Pass Pro?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Pass Pro costs ₹${meta.passProPrice} INR one-time for ${meta.passProValidityDays} days (1 full year) with zero auto-recurring charges.`,
+            text: `Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice} INR, ${meta.passProValidityDays} days) one-time, with your ₹40 Study Wallet + ₹10 auto gift applied and zero auto-recurring charges.`,
           },
         },
         {

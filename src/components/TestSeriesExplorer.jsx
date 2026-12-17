@@ -864,7 +864,7 @@ export default function TestSeriesExplorer({
                 <Sparkles className="w-3 h-3" /> Limited Offer
               </span>
               <p className="text-sm sm:text-[15px] font-extrabold text-white truncate">
-                Unlock All {TEST_COUNT_LABEL} CBT Mocks &amp; 15 ITI Trades — ₹{annualPrice}/Year
+                Unlock All {TEST_COUNT_LABEL} CBT Mocks &amp; 15 ITI Trades — Pay ₹49 / 18 Months (base ₹{annualPrice})
               </p>
             </div>
             <button

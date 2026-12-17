@@ -196,7 +196,8 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
       setAiRank(ai || []);
       setError('');
     } catch (e) {
-      setError(e.message);
+      console.error('Group room load failed:', e);
+      setError('Group room could not be loaded right now. Please try again.');
     }
   }, [membership, isDemo]);
 
@@ -246,7 +247,8 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
       const r = await fn();
       if (after) await after(r);
     } catch (e) {
-      setError(e.message);
+      console.error('Group test action failed:', e);
+      setError('Something went wrong. Please try again.');
     } finally {
       setBusy('');
     }

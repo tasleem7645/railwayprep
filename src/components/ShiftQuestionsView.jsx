@@ -125,7 +125,8 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
     });
     setBusy(false);
     if (error) {
-      setMsg(error.message);
+      console.error('Shift question submission failed:', error);
+      setMsg('Your question could not be submitted right now. Please try again.');
       return;
     }
     setMsg(
@@ -185,7 +186,8 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
     });
     setBusy(false);
     if (error) {
-      setMsg(error.message);
+      console.error('Expected test attempt submission failed:', error);
+      setMsg('Your attempt could not be submitted right now. Please try again.');
       return;
     }
     setResult(data);

@@ -11,26 +11,6 @@ export function generateOrderCode(user, fallbackSeed = '') {
   return `RP${tail}`;
 }
 
-export function buildUpiPaymentUri({
-  upiId,
-  payeeName = 'RailwayPrep PRO',
-  amount = 99,
-  orderNote = 'RailwayPrepVIP',
-  appScheme = 'upi', // 'upi' | 'gpay' | 'phonepe' | 'paytm'
-}) {
-  // Keep literal '@' in VPA per NPCI UPI deep-linking spec
-  const cleanId = String(upiId || '').trim().replace(/[^a-zA-Z0-9._@-]/g, '');
-  const cleanPn = encodeURIComponent(String(payeeName || 'RailwayPrep PRO').trim());
-  const cleanAm = encodeURIComponent(String(Number(amount) || 99));
-  const cleanTn = encodeURIComponent(String(orderNote || 'RailwayPrepVIP').trim());
-  const query = `pa=${cleanId}&pn=${cleanPn}&am=${cleanAm}&cu=INR&tn=${cleanTn}`;
-
-  if (appScheme === 'gpay') return `tez://upi/pay?${query}`;
-  if (appScheme === 'phonepe') return `phonepe://pay?${query}`;
-  if (appScheme === 'paytm') return `paytmmp://pay?${query}`;
-  return `upi://pay?${query}`;
-}
-
 function esc(val = '') {
   return String(val ?? '')
     .replace(/&/g, '&amp;')
