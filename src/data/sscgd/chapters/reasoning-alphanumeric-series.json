@@ -1,1 +1,2740 @@
-[{"id": 1, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the missing term in the series. AAB1, BCE2, CEH3, ?, EIN5", "hi": "श्रृंखला में लुप्त पद ज्ञात कीजिए। AAB1, BCE2, CEH3, ?, EIN5"}, "options": {"en": ["DGL4", "DGK4", "DHK3", "EGK3"], "hi": ["DGL4", "DGK4", "DHK3", "EGK3"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each position.", "keyConcept": "Position-wise shifts +1,+2,+3", "en": "First letters +1, second +2, third +3, number +1: after CEH3 comes DGK4, then EIN5.", "hi": "पहला अक्षर +1, दूसरा +2, तीसरा +3, संख्या +1: CEH3 के बाद DGK4, फिर EIN5।"}, "sourceShift": "27 Apr 2026 Shift 2"}, {"id": 2, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the missing term in the series. B2, E6, J12, Q20, ?", "hi": "निम्नलिखित श्रृंखला में लुप्त पद ज्ञात करें। B2, E6, J12, Q20, ?"}, "options": {"en": ["Z30", "Y30", "Y28", "X30"], "hi": ["Z30", "Y30", "Y28", "X30"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Treat letters and numbers separately.", "keyConcept": "Two interleaved patterns", "en": "Letters jump +3, +5, +7, +9 (Q to Z) and numbers rise +4, +6, +8, +10 (20 to 30).", "hi": "अक्षर +3, +5, +7, +9 बढ़ते हैं (Q से Z) और संख्याएँ +4, +6, +8, +10 बढ़ती हैं (20 से 30)।"}, "sourceShift": "28 Apr 2026 Shift 1"}, {"id": 3, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "hard", "question": {"en": "Find the missing term in the series. AB11, CD14, FG19, KL26, ?", "hi": "निम्नलिखित श्रृंखला में लुप्त पद ज्ञात करें। AB11, CD14, FG19, KL26, ?"}, "options": {"en": ["QR35", "RS35", "MN34", "PQ36"], "hi": ["QR35", "RS35", "MN34", "PQ36"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Check prime-number gaps.", "keyConcept": "Prime gaps", "en": "Both letter positions jump +2, +3, +5, +7 (prime gaps), giving RS; numbers rise +3, +5, +7, +9 to 35.", "hi": "दोनों अक्षर स्थान +2, +3, +5, +7 (अभाज्य अंतर) बढ़ते हैं, जिससे RS मिलता है; संख्याएँ +3, +5, +7, +9 बढ़कर 35 होती हैं।"}, "sourceShift": "28 Apr 2026 Shift 1"}, {"id": 4, "shiftQuestionNo": 11, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Select the term that will come next in the series: AZ10, BY15, CX22, DW31, ?", "hi": "श्रृंखला में अगला पद चुनिए: AZ10, BY15, CX22, DW31, ?"}, "options": {"en": ["EU40", "EX44", "ET43", "EV42"], "hi": ["EU40", "EX44", "ET43", "EV42"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Letters +1/-1, numbers +5,+7,+9,+11.", "keyConcept": "Alphanumeric series", "en": "First letter +1 gives E, second -1 gives V, number 31+11 = 42: EV42.", "hi": "पहला अक्षर +1 से E, दूसरा -1 से V, संख्या 31+11 = 42: EV42।"}, "sourceShift": "28 Apr 2026 Shift 2"}, {"id": 5, "shiftQuestionNo": 10, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 1A, 2C, 6F, 24J, ?", "hi": "अनुक्रम में अगला पद ज्ञात कीजिए। 1A, 2C, 6F, 24J, ?"}, "options": {"en": ["120O", "120P", "960", "120N"], "hi": ["120O", "120P", "960", "120N"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track number and letter patterns separately.", "keyConcept": "Factorial numbers; letter gaps +2,+3,+4,+5", "en": "Numbers multiply by 2, 3, 4, then 5: 24×5=120. Letters advance +2, +3, +4, then +5: J+5=O. Next term is 120O.", "hi": "संख्याएँ 2, 3, 4, फिर 5 से गुणा होती हैं: 24×5=120। अक्षर +2, +3, +4, फिर +5 बढ़ते हैं: J+5=O। अगला पद 120O है।"}, "sourceShift": "29 Apr 2026 Shift 1"}, {"id": 6, "shiftQuestionNo": 11, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "Find the missing term. AZ12, BY23, CX34, DW45, ?", "hi": "लुप्त पद ज्ञात कीजिए। AZ12, BY23, CX34, DW45, ?"}, "options": {"en": ["EV56", "EU56", "EV57", "EW56"], "hi": ["EV56", "EU56", "EV57", "EW56"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each column separately.", "keyConcept": "First letter +1, second -1, number +11", "en": "First letters go A, B, C, D, E; second letters go Z, Y, X, W, V; numbers rise by 11 to 56. The missing term is EV56.", "hi": "पहले अक्षर A, B, C, D, E; दूसरे अक्षर Z, Y, X, W, V; संख्याएँ 11 बढ़कर 56 होती हैं। लुप्त पद EV56 है।"}, "sourceShift": "29 Apr 2026 Shift 1"}, {"id": 7, "shiftQuestionNo": 19, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZD82, ?, XB328, WA451, VZ574", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। ZD82, ?, XB328, WA451, VZ574"}, "options": {"en": ["YC205", "XD206", "ZX205", "YD204"], "hi": ["YC205", "XD206", "ZX205", "YD204"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -1 each; number +123", "en": "First letters go Z, Y, X, W, V and second letters D, C, B, A, Z; numbers rise by 123 (82, 205, 328, 451, 574). Missing term is YC205.", "hi": "पहले अक्षर Z, Y, X, W, V और दूसरे अक्षर D, C, B, A, Z हैं; संख्याएँ 123 बढ़ती हैं (82, 205, 328, 451, 574)। लुप्त पद YC205 है।"}, "sourceShift": "29 Apr 2026 Shift 2"}, {"id": 8, "shiftQuestionNo": 10, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 1A, 3C, 6F, 10J, 15O, ?", "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 1A, 3C, 6F, 10J, 15O, ?"}, "options": {"en": ["21T", "21U", "22T", "22U"], "hi": ["21T", "21U", "22T", "22U"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Letter-Number Series", "keyConcept": "Series", "en": "Numbers add 2, 3, 4, 5, 6 and letters move the same steps: 15 + 6 = 21 and O + 6 = U, giving 21U.", "hi": "संख्याओं में 2, 3, 4, 5, 6 जुड़ता है और अक्षर भी उतने ही स्थान बढ़ते हैं: 15 + 6 = 21 और O + 6 = U, अर्थात 21U।"}, "sourceShift": "29 Apr 2026 Shift 3"}, {"id": 9, "shiftQuestionNo": 11, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 3B, 6D, 18G, 72K, ?", "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 3B, 6D, 18G, 72K, ?"}, "options": {"en": ["360P", "360Q", "288P", "288Q"], "hi": ["360P", "360Q", "288P", "288Q"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Letter-Number Series", "keyConcept": "Series", "en": "Numbers multiply by 2, 3, 4, 5 (72 × 5 = 360) and letters move +2, +3, +4, +5 (K → P), giving 360P.", "hi": "संख्याएँ 2, 3, 4, 5 से गुणा होती हैं (72 × 5 = 360) और अक्षर +2, +3, +4, +5 बढ़ते हैं (K → P), अर्थात 360P।"}, "sourceShift": "29 Apr 2026 Shift 3"}, {"id": 10, "shiftQuestionNo": 19, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CD24, DE200, EF376, FG552, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। CD24, DE200, EF376, FG552, ?"}, "options": {"en": ["GH728", "HI728", "IH727", "HG729"], "hi": ["GH728", "HI728", "IH727", "HG729"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and numbers separately.", "keyConcept": "Consecutive letters, +176", "en": "The letter pairs advance by one (CD, DE, EF, FG, so GH) and the numbers rise by 176 each time (24, 200, 376, 552, so 728). The next term is GH728.", "hi": "अक्षर-युग्म एक-एक आगे बढ़ते हैं (CD, DE, EF, FG, अतः GH) और संख्याएँ हर बार 176 बढ़ती हैं (24, 200, 376, 552, अतः 728)। अगला पद GH728 है।"}, "sourceShift": "30 Apr 2026 Shift 1"}, {"id": 11, "shiftQuestionNo": 10, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 2A, 4C, 12F, 48J, ?", "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 2A, 4C, 12F, 48J, ?"}, "options": {"en": ["240O", "192O", "192P", "240P"], "hi": ["240O", "192O", "192P", "240P"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track numbers and letters separately.", "keyConcept": "×2,×3,×4,×5 and +2,+3,+4,+5", "en": "Numbers multiply by 2, 3, 4, then 5: 48×5=240. Letters move +2, +3, +4, then +5: J+5=O. The next term is 240O.", "hi": "संख्याएँ 2, 3, 4, फिर 5 से गुणा होती हैं: 48×5=240। अक्षर +2, +3, +4, फिर +5 आगे जाते हैं: J+5=O। अगला पद 240O है।"}, "sourceShift": "30 Apr 2026 Shift 2"}, {"id": 12, "shiftQuestionNo": 11, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 1A, 8B, 27D, 64G, 125K, ?", "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 1A, 8B, 27D, 64G, 125K, ?"}, "options": {"en": ["216Q", "216O", "216R", "216P"], "hi": ["216Q", "216O", "216R", "216P"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track numbers and letters separately.", "keyConcept": "Cubes and growing letter gaps", "en": "Numbers are cubes 1³,2³,3³,4³,5³, so next 6³=216. Letters move +1,+2,+3,+4, then +5: K+5=P. The next term is 216P.", "hi": "संख्याएँ घन हैं 1³,2³,3³,4³,5³, अतः अगली 6³=216। अक्षर +1,+2,+3,+4, फिर +5 आगे जाते हैं: K+5=P। अगला पद 216P है।"}, "sourceShift": "30 Apr 2026 Shift 2"}, {"id": 13, "shiftQuestionNo": 10, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 7F, 18K, 37P, 66U, 107Z, ?", "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 7F, 18K, 37P, 66U, 107Z, ?"}, "options": {"en": ["161D", "162E", "164F", "155C"], "hi": ["161D", "162E", "164F", "155C"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Separate numbers and letters.", "keyConcept": "Differences +11,+19,+29,+41,+55; letters +5", "en": "Number differences 11,19,29,41 increase by 8,10,12, so next +55 gives 162. Letters move +5: Z→E. Term is 162E.", "hi": "संख्या-अंतर 11,19,29,41 हैं, अगला +55 से 162। अक्षर +5: Z→E। पद 162E है।"}, "sourceShift": "04 May 2026 Shift 1"}, {"id": 14, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PJQ408, RMU639, ?, VSC1101, XVG1332", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PJQ408, RMU639, ?, VSC1101, XVG1332"}, "options": {"en": ["YTP807", "TPY870", "PYT780", "TYP708"], "hi": ["YTP807", "TPY870", "PYT780", "TYP708"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each letter and number.", "keyConcept": "Letters +2,+3,+4; number +231", "en": "Letters shift +2, +3, +4 each step (R→T, M→P, U→Y) and number increases by 231 (639→870). So TPY870.", "hi": "अक्षर प्रत्येक चरण में +2, +3, +4 बढ़ते हैं (R→T, M→P, U→Y) और संख्या 231 बढ़ती है (639→870)। अतः TPY870।"}, "sourceShift": "04 May 2026 Shift 2"}, {"id": 15, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "Find the next term in the sequence. 2B, 9D, 28G, 65K, 126P, ?", "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 2B, 9D, 28G, 65K, 126P, ?"}, "options": {"en": ["215U", "217V", "219W", "218T"], "hi": ["215U", "217V", "219W", "218T"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Split number and letter", "keyConcept": "Cubes +1; letter jumps grow", "en": "Numbers are cubes +1: 1³+1, 2³+1, 3³+1 … so next is 6³+1=217. Letters jump +2,+3,+4,+5, so P+6=V.", "hi": "संख्याएँ घन +1 हैं: 1³+1, 2³+1, 3³+1 … इसलिए अगली 6³+1=217 है। अक्षरों में +2,+3,+4,+5 की छलांग है, इसलिए P+6=V।"}, "sourceShift": "05 May 2026 Shift 1"}, {"id": 16, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KM126, ?, GG378, ED504, CA630", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KM126, ?, GG378, ED504, CA630"}, "options": {"en": ["HI250", "JI251", "IJ252", "JK253"], "hi": ["HI250", "JI251", "IJ252", "JK253"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number.", "keyConcept": "−2, −3, +126", "en": "First letter −2 (K,I,G,E,C), second −3 (M,J,G,D,A), number +126 (126,252,378,504,630). Missing term IJ252.", "hi": "पहला अक्षर −2 (K,I,G,E,C), दूसरा −3 (M,J,G,D,A), संख्या +126 (126,252,378,504,630)। लुप्त पद IJ252।"}, "sourceShift": "06 May 2026 Shift 1"}, {"id": 17, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MAN32, OET48, RHY70, SMF108, UQL162, WUR243", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। MAN32, OET48, RHY70, SMF108, UQL162, WUR243"}, "options": {"en": ["RHY70", "UQL162", "OET48", "MAN32"], "hi": ["RHY70", "UQL162", "OET48", "MAN32"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Check number pattern.", "keyConcept": "×1.5 each step", "en": "Numbers multiply by 1.5 each step: 32, 48, 72, 108, 162, 243. The term RHY70 should be RHY72, so it is wrong.", "hi": "संख्याएँ हर चरण में 1.5 गुना होती हैं: 32, 48, 72, 108, 162, 243। RHY70 के स्थान पर RHY72 होना चाहिए, अतः यही गलत है।"}, "sourceShift": "06 May 2026 Shift 1"}, {"id": 18, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZ1, GW4, MT9, SQ16, YN25, FJ49", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। AZ1, GW4, MT9, SQ16, YN25, FJ49"}, "options": {"en": ["FJ49", "MT9", "AZ1", "YN25"], "hi": ["FJ49", "MT9", "AZ1", "YN25"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and numbers separately.", "keyConcept": "First +6, second -3, squares", "en": "First letters +6 and second -3 give EK as last term, and numbers are squares 1,4,9,16,25,36. So FJ49 is wrong.", "hi": "पहले अक्षर +6 और दूसरे -3 से अंतिम पद EK होना चाहिए, और संख्याएँ वर्ग 1,4,9,16,25,36 हैं। अतः FJ49 गलत है।"}, "sourceShift": "07 May 2026 Shift 2"}, {"id": 19, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. GUX797, AOR716, UIL635, OCF554, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। GUX797, AOR716, UIL635, OCF554, ?"}, "options": {"en": ["IWZ473", "HVX474", "JXY472", "KYZ471"], "hi": ["IWZ473", "HVX474", "JXY472", "KYZ471"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each letter and number.", "keyConcept": "Letters -6 each, number -81", "en": "Each letter moves back 6 (O→I, C→W, F→Z) and number decreases by 81: 554-81=473. So IWZ473.", "hi": "प्रत्येक अक्षर 6 पीछे जाता है (O→I, C→W, F→Z) और संख्या 81 घटती है: 554-81=473। अतः IWZ473।"}, "sourceShift": "07 May 2026 Shift 2"}, {"id": 20, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZ586, HY500, OX414, VW328, CV242, KT150", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। AZ586, HY500, OX414, VW328, CV242, KT150"}, "options": {"en": ["CV242", "OX414", "HY500", "KT150"], "hi": ["CV242", "OX414", "HY500", "KT150"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Check letters and number separately.", "keyConcept": "First letter +7, second -1, number -86", "en": "First letters rise by 7 (A, H, O, V, C, J), second letters fall by 1 (Z, Y, X, W, V, U) and numbers fall by 86 (586 ... 156). The last term should be JU156, so KT150 is wrong.", "hi": "पहले अक्षर 7 बढ़ते हैं (A, H, O, V, C, J), दूसरे अक्षर 1 घटते हैं (Z, Y, X, W, V, U) और संख्याएँ 86 घटती हैं (586 ... 156)। अंतिम पद JU156 होना चाहिए, अतः KT150 गलत है।"}, "sourceShift": "08 May 2026 Shift 1"}, {"id": 21, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ERA20, IVE30, MZI45, QDM67.5, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। ERA20, IVE30, MZI45, QDM67.5, ?"}, "options": {"en": ["QHU100.25", "UHQ101.25", "HQU101.75", "QUH101.75"], "hi": ["QHU100.25", "UHQ101.25", "HQU101.75", "QUH101.75"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each letter column and the number.", "keyConcept": "Letters +4 each; number × 1.5", "en": "Every letter moves 4 steps forward (E→I→M→Q→U, R→V→Z→D→H, A→E→I→M→Q) and the number is multiplied by 1.5 each time (67.5 × 1.5 = 101.25). The term is UHQ101.25.", "hi": "प्रत्येक अक्षर 4 स्थान आगे बढ़ता है (E→I→M→Q→U, R→V→Z→D→H, A→E→I→M→Q) और संख्या हर बार 1.5 से गुणा होती है (67.5 × 1.5 = 101.25)। पद UHQ101.25 है।"}, "sourceShift": "08 May 2026 Shift 1"}, {"id": 22, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. HN108, ?, LH276, NE360, PB444", "hi": "एक श्रृंखला दी गई है, जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो श्रृंखला को पूरा करेगा। HN108, ?, LH276, NE360, PB444"}, "options": {"en": ["KL194", "JK192", "IJ193", "KJ191"], "hi": ["KL194", "JK192", "IJ193", "KJ191"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and numbers separately", "keyConcept": "Letter-number series", "en": "First letters rise by 2 (H, J, L, N, P), second letters fall by 3 (N, K, H, E, B), and numbers rise by 84. The term is JK192.", "hi": "पहले अक्षर 2 बढ़ते हैं (H, J, L, N, P), दूसरे अक्षर 3 घटते हैं (N, K, H, E, B), और संख्याएँ 84 बढ़ती हैं। पद JK192 है।"}, "sourceShift": "08 May 2026 Shift 3"}, {"id": 23, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZBU500, AAV708, BZW916, CYX1124, ?", "hi": "एक श्रृंखला दी गई है, जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो श्रृंखला को पूरा करेगा। ZBU500, AAV708, BZW916, CYX1124, ?"}, "options": {"en": ["YDX1323", "DXY1332", "XYD1232", "DYX1233"], "hi": ["YDX1323", "DXY1332", "XYD1232", "DYX1233"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each position separately", "keyConcept": "Letter-number series", "en": "First letters rise by 1, second fall by 1, third rise by 1, and numbers rise by 208. The next term is DXY1332.", "hi": "पहले अक्षर 1 बढ़ते हैं, दूसरे 1 घटते हैं, तीसरे 1 बढ़ते हैं, और संख्याएँ 208 बढ़ती हैं। अगला पद DXY1332 है।"}, "sourceShift": "08 May 2026 Shift 3"}, {"id": 24, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MZ504, KW630, IT756, GQ882, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। MZ504, KW630, IT756, GQ882, ?"}, "options": {"en": ["DM1007", "EN1008", "FO1009", "EN1018"], "hi": ["DM1007", "EN1008", "FO1009", "EN1018"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -2 and -3; number +126", "en": "First letters M, K, I, G, E fall by 2; second letters Z, W, T, Q, N fall by 3; numbers rise by 126 each time (504, 630, 756, 882, 1008). The missing term is EN1008.", "hi": "पहले अक्षर M, K, I, G, E 2-2 घटते हैं; दूसरे अक्षर Z, W, T, Q, N 3-3 घटते हैं; संख्याएँ हर बार 126 बढ़ती हैं (504, 630, 756, 882, 1008)। लुप्त पद EN1008 है।"}, "sourceShift": "09 May 2026 Shift 2"}, {"id": 25, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "hard", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. QRS1500, PNM1445, OJE1394, NFX1341, MBQ1288, LXJ1235", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। QRS1500, PNM1445, OJE1394, NFX1341, MBQ1288, LXJ1235"}, "options": {"en": ["NFX1341", "QRS1500", "LXJ1235", "PNM1445"], "hi": ["NFX1341", "QRS1500", "LXJ1235", "PNM1445"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter column and the number.", "keyConcept": "Letters -1, -4, -7; number -53", "en": "First letters fall by 1, second by 4, third by 7, and numbers fall by 53. The second term should be PNL1447, so PNM1445 is the wrong term.", "hi": "पहले अक्षर 1, दूसरे 4, तीसरे 7 घटते हैं और संख्याएँ 53 घटती हैं। दूसरा पद PNL1447 होना चाहिए, अतः PNM1445 गलत पद है।"}, "sourceShift": "09 May 2026 Shift 2"}, {"id": 26, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MX1331, PR1728, SL2197, VF2744, YZ3375, CS4913", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। MX1331, PR1728, SL2197, VF2744, YZ3375, CS4913"}, "options": {"en": ["MX1331", "SL2197", "CS4913", "VF2744"], "hi": ["MX1331", "SL2197", "CS4913", "VF2744"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Check letter steps and the numbers as cubes.", "keyConcept": "First +3, second -6; cubes 11³ to 16³", "en": "First letters rise by 3 (M, P, S, V, Y, B) and second letters fall by 6 (X, R, L, F, Z, T); numbers are 11³, 12³, 13³, 14³, 15³, so the last should be BT4096. CS4913 is the wrong term.", "hi": "पहले अक्षर 3-3 बढ़ते हैं (M, P, S, V, Y, B) और दूसरे अक्षर 6-6 घटते हैं (X, R, L, F, Z, T); संख्याएँ 11³, 12³, 13³, 14³, 15³ हैं, अतः अंतिम पद BT4096 होना चाहिए। CS4913 गलत पद है।"}, "sourceShift": "18 May 2026 Shift 1"}, {"id": 27, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KMY80, ?, GGQ180, EDM270, CAI405", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। KMY80, ?, GGQ180, EDM270, CAI405"}, "options": {"en": ["IJU120", "ITV100", "JJW120", "IKU100"], "hi": ["IJU120", "ITV100", "JJW120", "IKU100"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each letter column and the number.", "keyConcept": "Letters -2, -3, -4; number ×1.5", "en": "Letters fall by 2, 3 and 4 in the three columns (K→I→G→E→C, M→J→G→D→A, Y→U→Q→M→I) and the number multiplies by 1.5 each step (80, 120, 180, 270, 405). Missing term is IJU120.", "hi": "तीनों स्तंभों में अक्षर क्रमशः 2, 3 और 4 घटते हैं (K→I→G→E→C, M→J→G→D→A, Y→U→Q→M→I) और संख्या हर चरण में 1.5 से गुणा होती है (80, 120, 180, 270, 405)। लुप्त पद IJU120 है।"}, "sourceShift": "18 May 2026 Shift 1"}, {"id": 28, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB2000, NX1760, JT1520, FP1280, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। RB2000, NX1760, JT1520, FP1280, ?"}, "options": {"en": ["BL1040", "CM1050", "BK1030", "AL1040"], "hi": ["BL1040", "CM1050", "BK1030", "AL1040"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -4/-4, number -240", "en": "Both letters fall by 4 each step (R,N,J,F,B and B,X,T,P,L) and the number falls by 240 each step, giving BL1040.", "hi": "दोनों अक्षर प्रत्येक चरण में 4 घटते हैं (R,N,J,F,B और B,X,T,P,L) और संख्या 240 घटती है, अतः BL1040 मिलता है।"}, "sourceShift": "18 May 2026 Shift 3"}, {"id": 29, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAL500, KCN602, ?, GGR806, EIT908", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MAL500, KCN602, ?, GGR806, EIT908"}, "options": {"en": ["HDP704", "JFP705", "IEP704", "KGP703"], "hi": ["HDP704", "JFP705", "IEP704", "KGP703"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter and the number.", "keyConcept": "First -2, others +2, number +102", "en": "First letters fall by 2 (M,K,I,G,E), second and third letters rise by 2 (A,C,E,G,I and L,N,P,R,T), and the number rises by 102 each step. Missing term is IEP704.", "hi": "पहले अक्षर 2 घटते हैं (M,K,I,G,E), दूसरे और तीसरे अक्षर 2 बढ़ते हैं (A,C,E,G,I और L,N,P,R,T), और संख्या प्रत्येक चरण में 102 बढ़ती है। लुप्त पद IEP704 है।"}, "sourceShift": "18 May 2026 Shift 3"}, {"id": 30, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PO76, NQ152, ?, JU608, HW1216", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PO76, NQ152, ?, JU608, HW1216"}, "options": {"en": ["LS304", "MR305", "KS303", "LT302"], "hi": ["LS304", "MR305", "KS303", "LT302"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "First -2, second +2, number x2", "en": "First letters fall by 2 (P,N,L,J,H), second letters rise by 2 (O,Q,S,U,W) and the number doubles each step. Missing term is LS304.", "hi": "पहले अक्षर 2 घटते हैं (P,N,L,J,H), दूसरे अक्षर 2 बढ़ते हैं (O,Q,S,U,W) और संख्या प्रत्येक चरण में दोगुनी होती है। लुप्त पद LS304 है।"}, "sourceShift": "19 May 2026 Shift 1"}, {"id": 31, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. URK670, ?, YVO984, AXQ1141, CZS1298", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। URK670, ?, YVO984, AXQ1141, CZS1298"}, "options": {"en": ["TWM827", "MWT826", "TMW828", "WTM827"], "hi": ["TWM827", "MWT826", "TMW828", "WTM827"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter and the number.", "keyConcept": "Letters +2 each, number +157", "en": "Each letter rises by 2 each step (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) and the number rises by 157. Missing term is WTM827.", "hi": "प्रत्येक अक्षर प्रत्येक चरण में 2 बढ़ता है (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) और संख्या 157 बढ़ती है। लुप्त पद WTM827 है।"}, "sourceShift": "19 May 2026 Shift 1"}, {"id": 32, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. SN816, VJ682, YF548, ?, EX280", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। SN816, VJ682, YF548, ?, EX280"}, "options": {"en": ["BB414", "AC404", "BC414", "CA404"], "hi": ["BB414", "AC404", "BC414", "CA404"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "+3, -4, number -134", "en": "First letters rise by 3 (S,V,Y,B,E), second fall by 4 (N,J,F,B,X) and the number falls by 134 each time (816,682,548,414,280). Hence BB414.", "hi": "पहले अक्षर 3-3 बढ़ते हैं (S,V,Y,B,E), दूसरे 4-4 घटते हैं (N,J,F,B,X) और संख्या हर बार 134 घटती है (816,682,548,414,280)। अतः BB414।"}, "sourceShift": "19 May 2026 Shift 2"}, {"id": 33, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BDC22, EHH44, ?, KPR176, NTW352", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BDC22, EHH44, ?, KPR176, NTW352"}, "options": {"en": ["HMM78", "MHM88", "HML78", "HLM88"], "hi": ["HMM78", "MHM88", "HML78", "HLM88"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter column and the number.", "keyConcept": "+3,+4,+5; number x2", "en": "The three letter columns rise by 3, 4 and 5 respectively (B,E,H,K,N; D,H,L,P,T; C,H,M,R,W) and the number doubles each time (22,44,88,176,352). Hence HLM88.", "hi": "तीनों अक्षर-स्तंभ क्रमशः 3, 4 और 5 बढ़ते हैं (B,E,H,K,N; D,H,L,P,T; C,H,M,R,W) और संख्या हर बार दोगुनी होती है (22,44,88,176,352)। अतः HLM88।"}, "sourceShift": "19 May 2026 Shift 2"}, {"id": 34, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PK27, ?, JG125, GE216, DC343", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो शृंखला को पूरा करेगा। PK27, ?, JG125, GE216, DC343"}, "options": {"en": ["IH81", "LI36", "MI64", "NJ64"], "hi": ["IH81", "LI36", "MI64", "NJ64"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "-3, -2, cubes", "en": "First letters fall by 3 (P,M,J,G,D), second by 2 (K,I,G,E,C) and numbers are cubes 27,64,125,216,343. Hence MI64.", "hi": "पहले अक्षर 3-3 घटते हैं (P,M,J,G,D), दूसरे 2-2 (K,I,G,E,C) और संख्याएँ घन 27,64,125,216,343 हैं। अतः MI64।"}, "sourceShift": "19 May 2026 Shift 3"}, {"id": 35, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "hard", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. YCB1000, ZBA1113, AAZ1226, BAY1340, CYX1452, DXW1565", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। YCB1000, ZBA1113, AAZ1226, BAY1340, CYX1452, DXW1565"}, "options": {"en": ["BAY1340", "DXW1565", "ZBA1113", "YCB1000"], "hi": ["BAY1340", "DXW1565", "ZBA1113", "YCB1000"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each column and the number.", "keyConcept": "+1,-1,-1; number +113", "en": "Columns follow +1, -1, -1 and the number rises by 113, so the fourth term should be BZY1339, not BAY1340.", "hi": "स्तंभ +1, -1, -1 क्रम में हैं और संख्या 113 बढ़ती है, अतः चौथा पद BZY1339 होना चाहिए, BAY1340 नहीं।"}, "sourceShift": "19 May 2026 Shift 3"}, {"id": 36, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "hard", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MPA1, PTV3, SXQ9, VCL27, YFG81, BJB243", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से गलत पद का चयन करें। MPA1, PTV3, SXQ9, VCL27, YFG81, BJB243"}, "options": {"en": ["SXQ9", "PTV3", "BJB243", "VCL27"], "hi": ["SXQ9", "PTV3", "BJB243", "VCL27"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each column and the number.", "keyConcept": "+3,+4,-5; number x3", "en": "Columns follow +3, +4, -5 and the number triples, so the fourth term should be VBL27, not VCL27.", "hi": "स्तंभ +3, +4, -5 क्रम में हैं और संख्या तिगुनी होती है, अतः चौथा पद VBL27 होना चाहिए, VCL27 नहीं।"}, "sourceShift": "19 May 2026 Shift 3"}, {"id": 37, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AMZ2200, BLA2027, CKB1854, DJC1681, ?", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। AMZ2200, BLA2027, CKB1854, DJC1681, ?"}, "options": {"en": ["EID1508", "DIE1528", "IED1516", "DEI1504"], "hi": ["EID1508", "DIE1528", "IED1516", "DEI1504"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each position separately.", "keyConcept": "Letter shifts, -173", "en": "Letters move +1, -1, +1 giving EID, and numbers fall by 173 each time: 1681 - 173 = 1508.", "hi": "अक्षर +1, -1, +1 चलते हैं जिससे EID बनता है, और संख्याएँ हर बार 173 घटती हैं: 1681 - 173 = 1508।"}, "sourceShift": "20 May 2026 Shift 1"}, {"id": 38, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BZ200, ZB400, XD800, ?, TH3200", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। BZ200, ZB400, XD800, ?, TH3200"}, "options": {"en": ["WE1600", "UG1500", "VF1600", "WE1500"], "hi": ["WE1600", "UG1500", "VF1600", "WE1500"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each position separately.", "keyConcept": "-2 / +2 / x2", "en": "First letters fall by 2, second rise by 2, numbers double: after XD800 comes VF1600, then TH3200.", "hi": "पहले अक्षर 2 घटते हैं, दूसरे 2 बढ़ते हैं, संख्याएँ दोगुनी होती हैं: XD800 के बाद VF1600, फिर TH3200।"}, "sourceShift": "20 May 2026 Shift 2"}, {"id": 39, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. ZD144, BJ160, DP176, FV192, HB208, KI240", "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। ZD144, BJ160, DP176, FV192, HB208, KI240"}, "options": {"en": ["HB208", "FV192", "BJ160", "KI240"], "hi": ["HB208", "FV192", "BJ160", "KI240"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter and the number separately.", "keyConcept": "First +2, second +6, number +16", "en": "First letters rise by 2: Z, B, D, F, H, J. Second letters rise by 6: D, J, P, V, B, H. Numbers rise by 16 up to 224. The last term should be JH224, so KI240 is wrong.", "hi": "पहले अक्षर 2 बढ़ते हैं: Z, B, D, F, H, J। दूसरे अक्षर 6 बढ़ते हैं: D, J, P, V, B, H। संख्याएँ 16 बढ़कर 224 तक जाती हैं। अंतिम पद JH224 होना चाहिए, अतः KI240 गलत है।"}, "sourceShift": "20 May 2026 Shift 3"}, {"id": 40, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. NMT200, QKY400, TGB800, WDF1600, ZAJ3200, CXN6400", "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। NMT200, QKY400, TGB800, WDF1600, ZAJ3200, CXN6400"}, "options": {"en": ["ZAJ3200", "WDF1600", "CXN6400", "QKY400"], "hi": ["ZAJ3200", "WDF1600", "CXN6400", "QKY400"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter position separately.", "keyConcept": "First +3, second -3, third +4, number x2", "en": "First letters rise by 3 (N, Q, T, W, Z, C), second letters should fall by 3 (M, J, G, D, A, X) and third letters rise by 4 (T, X, B, F, J, N), while numbers double. The second term should be QJX400, so QKY400 is wrong.", "hi": "पहले अक्षर 3 बढ़ते हैं (N, Q, T, W, Z, C), दूसरे अक्षर 3 घटने चाहिए (M, J, G, D, A, X) और तीसरे अक्षर 4 बढ़ते हैं (T, X, B, F, J, N), संख्याएँ दोगुनी होती हैं। दूसरा पद QJX400 होना चाहिए, अतः QKY400 गलत है।"}, "sourceShift": "20 May 2026 Shift 3"}, {"id": 41, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB504, PZ476, NX448, LV420, ?", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। RB504, PZ476, NX448, LV420, ?"}, "options": {"en": ["KU392", "JU390", "JT392", "JT390"], "hi": ["KU392", "JU390", "JT392", "JT390"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter and the number separately.", "keyConcept": "Letters -2/-2, number -28", "en": "First letters fall by 2 (R, P, N, L, J), second letters fall by 2 (B, Z, X, V, T) and numbers fall by 28 (504, 476, 448, 420, 392). Missing term is JT392.", "hi": "पहले अक्षर 2 घटते हैं (R, P, N, L, J), दूसरे अक्षर 2 घटते हैं (B, Z, X, V, T) और संख्याएँ 28 घटती हैं (504, 476, 448, 420, 392)। लुप्त पद JT392 है।"}, "sourceShift": "21 May 2026 Shift 1"}, {"id": 42, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZA10, BYB15, CXC22.5, DWD33.75, EWE50.60, FUF75.9375", "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। AZA10, BYB15, CXC22.5, DWD33.75, EWE50.60, FUF75.9375"}, "options": {"en": ["AZA10", "EWE50.60", "CXC22.5", "BYB15"], "hi": ["AZA10", "EWE50.60", "CXC22.5", "BYB15"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each letter and the number separately.", "keyConcept": "First/third +1, middle -1, number x1.5", "en": "First and third letters rise by 1, middle letters fall by 1 (Z, Y, X, W, V, U) and numbers multiply by 1.5. The fifth term should be EVE50.625, so EWE50.60 is wrong.", "hi": "पहले और तीसरे अक्षर 1 बढ़ते हैं, बीच के अक्षर 1 घटते हैं (Z, Y, X, W, V, U) और संख्याएँ 1.5 गुना होती हैं। पाँचवाँ पद EVE50.625 होना चाहिए, अतः EWE50.60 गलत है।"}, "sourceShift": "21 May 2026 Shift 1"}, {"id": 43, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. DWF20, GTI40, JQL80, MNO160, PLS330, SHU640", "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। DWF20, GTI40, JQL80, MNO160, PLS330, SHU640"}, "options": {"en": ["SHU640", "PLS330", "JQL80", "DWF20"], "hi": ["SHU640", "PLS330", "JQL80", "DWF20"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each letter and the number separately.", "keyConcept": "First +3, second -3, third +3, number x2", "en": "First letters rise by 3, second fall by 3 (W, T, Q, N, K, H), third rise by 3 (F, I, L, O, R, U) and numbers double. The fifth term should be PKR320, so PLS330 is wrong.", "hi": "पहले अक्षर 3 बढ़ते हैं, दूसरे 3 घटते हैं (W, T, Q, N, K, H), तीसरे 3 बढ़ते हैं (F, I, L, O, R, U) और संख्याएँ दोगुनी होती हैं। पाँचवाँ पद PKR320 होना चाहिए, अतः PLS330 गलत है।"}, "sourceShift": "21 May 2026 Shift 1"}, {"id": 44, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZA590, ?, TI802, QM908, NQ1014", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। ZA590, ?, TI802, QM908, NQ1014"}, "options": {"en": ["VE697", "WE696", "XF695", "WD696"], "hi": ["VE697", "WE696", "XF695", "WD696"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "First -3, second +4, number +106", "en": "First letters fall by 3 (Z, W, T, Q, N), second letters rise by 4 (A, E, I, M, Q) and numbers rise by 106 (590, 696, 802...). The missing term is WE696.", "hi": "पहले अक्षर 3 घटते हैं (Z, W, T, Q, N), दूसरे अक्षर 4 बढ़ते हैं (A, E, I, M, Q) और संख्याएँ 106 बढ़ती हैं (590, 696, 802...)। लुप्त पद WE696 है।"}, "sourceShift": "21 May 2026 Shift 2"}, {"id": 45, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MQ96, ?, UG384, YB768, CW1536", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। MQ96, ?, UG384, YB768, CW1536"}, "options": {"en": ["RL192", "QM193", "PK191", "QL192"], "hi": ["RL192", "QM193", "PK191", "QL192"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track letters and number.", "keyConcept": "First +4, second -5, number x2", "en": "First letters rise by 4 (M, Q, U, Y, C), second fall by 5 (Q, L, G, B, W) and numbers double. Missing term is QL192.", "hi": "पहले अक्षर 4 बढ़ते हैं (M, Q, U, Y, C), दूसरे 5 घटते हैं (Q, L, G, B, W) और संख्याएँ दोगुनी होती हैं। लुप्त पद QL192 है।"}, "sourceShift": "21 May 2026 Shift 3"}, {"id": 46, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KP94, HT200, EX306, BB412, ?", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। KP94, HT200, EX306, BB412, ?"}, "options": {"en": ["YF518", "ZG518", "XF518", "YE518"], "hi": ["YF518", "ZG518", "XF518", "YE518"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each component.", "keyConcept": "-3 / +4 / +106", "en": "First letters fall by 3 (K, H, E, B, Y), second letters rise by 4 (P, T, X, B, F) and numbers rise by 106, giving YF518.", "hi": "पहले अक्षर 3 घटते हैं (K, H, E, B, Y), दूसरे अक्षर 4 बढ़ते हैं (P, T, X, B, F) और संख्याएँ 106 बढ़ती हैं, अतः YF518।"}, "sourceShift": "22 May 2026 Shift 1"}, {"id": 47, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KPT225, ?, OTP433, QVN537, SXL641", "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। KPT225, ?, OTP433, QVN537, SXL641"}, "options": {"en": ["MQR328", "NSR330", "MRR329", "LQR332"], "hi": ["MQR328", "NSR330", "MRR329", "LQR332"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each component.", "keyConcept": "+2 / -2 / -2 / +104", "en": "First letters rise by 2, second and third letters fall by 2, and numbers rise by 104. So the missing term is MRR329.", "hi": "पहले अक्षर 2 बढ़ते हैं, दूसरे और तीसरे अक्षर 2 घटते हैं, और संख्याएँ 104 बढ़ती हैं। अतः लुप्त पद MRR329 है।"}, "sourceShift": "22 May 2026 Shift 1"}, {"id": 48, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB30, OY190, LV350, IS510, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। RB30, OY190, LV350, IS510, ?"}, "options": {"en": ["FP670", "EO671", "GP669", "FQ670"], "hi": ["FP670", "EO671", "GP669", "FQ670"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -3 each, number +160", "en": "Both letters fall by 3 each step and the number rises by 160, so after IS510 comes FP670.", "hi": "दोनों अक्षर हर चरण में 3 घटते हैं और संख्या 160 बढ़ती है, अतः IS510 के बाद FP670 आएगा।"}, "sourceShift": "22 May 2026 Shift 3"}, {"id": 49, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. TR60, SQ183, RP306, QO429, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। TR60, SQ183, RP306, QO429, ?"}, "options": {"en": ["OM552", "PN552", "OO553", "PL551"], "hi": ["OM552", "PN552", "OO553", "PL551"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -1 each, number +123", "en": "Both letters fall by 1 and number rises by 123, so next term is PN552.", "hi": "दोनों अक्षर 1 घटते हैं और संख्या 123 बढ़ती है, अतः अगला पद PN552 है।"}, "sourceShift": "25 May 2026 Shift 1"}, {"id": 50, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AC100, EG280, ?, MO640, QS820", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। AC100, EG280, ?, MO640, QS820"}, "options": {"en": ["HK460", "IJ470", "JL450", "IK460"], "hi": ["HK460", "IJ470", "JL450", "IK460"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters +4, number +180", "en": "Both letters rise by 4 (AC, EG, IK, MO, QS) and the number rises by 180 each time, giving IK460.", "hi": "दोनों अक्षर 4 बढ़ते हैं (AC, EG, IK, MO, QS) और संख्या हर बार 180 बढ़ती है, अतः IK460 मिलेगा।"}, "sourceShift": "25 May 2026 Shift 2"}, {"id": 51, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KQ121, ?, QY81, TC64, WG49", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KQ121, ?, QY81, TC64, WG49"}, "options": {"en": ["MU100", "MV100", "NU100", "NV100"], "hi": ["MU100", "MV100", "NU100", "NV100"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "First +3, second +4, squares descending", "en": "First letters rise by 3 (K, N, Q, T, W), second by 4 (Q, U, Y, C, G), and numbers are 11², 10², 9², 8², 7². Missing term is NU100.", "hi": "पहले अक्षर 3 बढ़ते हैं (K, N, Q, T, W), दूसरे 4 (Q, U, Y, C, G), और संख्याएँ 11², 10², 9², 8², 7² हैं। लुप्त पद NU100 है।"}, "sourceShift": "25 May 2026 Shift 3"}, {"id": 52, "shiftQuestionNo": 12, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BF120, ?, JN480, NR660, RV840", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BF120, ?, JN480, NR660, RV840"}, "options": {"en": ["FI310", "EK320", "FJ300", "GI300"], "hi": ["FI310", "EK320", "FJ300", "GI300"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "+4, +4, +180", "en": "First and second letters each move +4 (B→F→J, F→J→N) and the number rises by 180, giving FJ300.", "hi": "पहला और दूसरा अक्षर प्रत्येक +4 बढ़ता है (B→F→J, F→J→N) और संख्या 180 बढ़ती है, अतः FJ300।"}, "sourceShift": "26 May 2026 Shift 1"}, {"id": 53, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. PKS200, QPR500, NMQ800, MNP1600, LOO3200, KPN6400", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। PKS200, QPR500, NMQ800, MNP1600, LOO3200, KPN6400"}, "options": {"en": ["KPN6400", "MNP1600", "LOO3200", "QPR500"], "hi": ["KPN6400", "MNP1600", "LOO3200", "QPR500"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Check each component's pattern.", "keyConcept": "-1, +1, -1, ×2", "en": "The pattern should give PKS200, OLR400, NMQ800, MNP1600, LOO3200, KPN6400 (first -1, second +1, third -1, number ×2), so QPR500 is wrong.", "hi": "पैटर्न से PKS200, OLR400, NMQ800, MNP1600, LOO3200, KPN6400 बनना चाहिए (पहला -1, दूसरा +1, तीसरा -1, संख्या ×2), अतः QPR500 गलत है।"}, "sourceShift": "26 May 2026 Shift 1"}, {"id": 54, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WZA400, ?, ADW288, CFU232, EHS176", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। WZA400, ?, ADW288, CFU232, EHS176"}, "options": {"en": ["ZAZ333", "XCX334", "YBY344", "ZBY343"], "hi": ["ZAZ333", "XCX334", "YBY344", "ZBY343"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter and the number.", "keyConcept": "+2, +2, -2, -56", "en": "First letter +2, second +2 (Z→B), third -2 (A→Y) and number -56 give YBY344.", "hi": "पहला अक्षर +2, दूसरा +2 (Z→B), तीसरा -2 (A→Y) और संख्या -56 से YBY344 मिलता है।"}, "sourceShift": "26 May 2026 Shift 1"}, {"id": 55, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MOU75, ?, GIO168.75, DFL253.125, ACI379.6875", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MOU75, ?, GIO168.75, DFL253.125, ACI379.6875"}, "options": {"en": ["JRL111.5", "LRJ111.05", "JLR112.5", "RJL112.05"], "hi": ["JRL111.5", "LRJ111.05", "JLR112.5", "RJL112.05"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -3, number ×1.5", "en": "Each letter moves back 3 (MOU→JLR→GIO) and the number multiplies by 1.5 (75→112.5→168.75), giving JLR112.5.", "hi": "प्रत्येक अक्षर 3 पीछे जाता है (MOU→JLR→GIO) और संख्या 1.5 से गुणा होती है (75→112.5→168.75), अतः JLR112.5।"}, "sourceShift": "26 May 2026 Shift 2"}, {"id": 56, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FLC103, ?, HJE519, IIF727, JHG935", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। FLC103, ?, HJE519, IIF727, JHG935"}, "options": {"en": ["DJK312", "DGK309", "KJD310", "GKD311"], "hi": ["DJK312", "DGK309", "KJD310", "GKD311"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track each letter and the number.", "keyConcept": "+1, -1, +1, +208", "en": "First letter +1, second -1, third +1 and number +208 give GKD311 (103+208=311, then 519).", "hi": "पहला अक्षर +1, दूसरा -1, तीसरा +1 और संख्या +208 से GKD311 मिलता है (103+208=311, फिर 519)।"}, "sourceShift": "26 May 2026 Shift 2"}, {"id": 57, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAL5, LYI7.5, KWF11.25, ?, ISZ25.3125", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MAL5, LYI7.5, KWF11.25, ?, ISZ25.3125"}, "options": {"en": ["CDV16.885", "JUC16.875", "JBI16.785", "UTK16.795"], "hi": ["CDV16.885", "JUC16.875", "JBI16.785", "UTK16.795"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -1,-2,-3; number x1.5", "en": "Letters fall by 1, 2, 3 giving JUC, and 11.25 x 1.5 = 16.875.", "hi": "अक्षर 1, 2, 3 घटकर JUC देते हैं, और 11.25 x 1.5 = 16.875 है।"}, "sourceShift": "26 May 2026 Shift 3"}, {"id": 58, "shiftQuestionNo": 12, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PC868, SZ736, VW604, ?, BQ340", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PC868, SZ736, VW604, ?, BQ340"}, "options": {"en": ["YT472", "ZU442", "TT427", "XS447"], "hi": ["YT472", "ZU442", "TT427", "XS447"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Solve step by step and match the option.", "keyConcept": "Letter-Number Series", "en": "First letters +3, second -3, numbers -132 each step, giving YT472.", "hi": "पहले अक्षर +3, दूसरे -3, संख्याएँ हर चरण में -132, अतः YT472।"}, "sourceShift": "27 May 2026 Shift 2"}, {"id": 59, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WCD100, YEB204, AGZ308, ?, EKV516", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। WCD100, YEB204, AGZ308, ?, EKV516"}, "options": {"en": ["EHW420", "CIX412", "BJY421", "DIX402"], "hi": ["EHW420", "CIX412", "BJY421", "DIX402"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Solve step by step and match the option.", "keyConcept": "Letter-Number Series", "en": "First +2, second +2, third -2, numbers +104, giving CIX412.", "hi": "पहले +2, दूसरे +2, तीसरे -2, संख्याएँ +104, अतः CIX412।"}, "sourceShift": "27 May 2026 Shift 3"}, {"id": 60, "shiftQuestionNo": 12, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FV200, CY319, ZB438, ?, TH676", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। FV200, CY319, ZB438, ?, TH676"}, "options": {"en": ["DX585", "EV558", "XV575", "WE557"], "hi": ["DX585", "EV558", "XV575", "WE557"]}, "correctIndex": 3, "correctIndexHi": 3, "solution": {"approach": "Track letters and number separately.", "keyConcept": "-3 / +3 / +119", "en": "First letters fall by 3 (F, C, Z, W, T), second letters rise by 3 (V, Y, B, E, H) and numbers rise by 119 (200, 319, 438, 557, 676), giving WE557.", "hi": "पहले अक्षर 3 घटते हैं (F, C, Z, W, T), दूसरे अक्षर 3 बढ़ते हैं (V, Y, B, E, H) और संख्याएँ 119 बढ़ती हैं (200, 319, 438, 557, 676), अतः WE557 मिलता है।"}, "sourceShift": "29 May 2026 Shift 1"}, {"id": 61, "shiftQuestionNo": 13, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. TOW1000, SKP947, RHJ894, QCB841, PYU788, OUN735", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। TOW1000, SKP947, RHJ894, QCB841, PYU788, OUN735"}, "options": {"en": ["PYU788", "OUN735", "RHJ894", "SKP947"], "hi": ["PYU788", "OUN735", "RHJ894", "SKP947"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter and number.", "keyConcept": "-1 / -4 / -7 / -53", "en": "First letters fall by 1, second by 4, third by 7 and numbers by 53. The third term should be RGI894, not RHJ894, so RHJ894 is the wrong term.", "hi": "पहले अक्षर 1, दूसरे 4, तीसरे 7 और संख्याएँ 53 घटती हैं। तीसरा पद RGI894 होना चाहिए, RHJ894 नहीं, अतः RHJ894 गलत पद है।"}, "sourceShift": "29 May 2026 Shift 1"}, {"id": 62, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MUC750, KSA614, IQY478, ?, EMU206", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MUC750, KSA614, IQY478, ?, EMU206"}, "options": {"en": ["GWO423", "OWG433", "GOW342", "WOG341"], "hi": ["GWO423", "OWG433", "GOW342", "WOG341"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "-2 letters, -136 number", "en": "Each letter falls by 2 and the number falls by 136 each time, giving GOW342 between IQY478 and EMU206.", "hi": "प्रत्येक अक्षर 2 घटता है और संख्या हर बार 136 घटती है, अतः IQY478 और EMU206 के बीच GOW342 आता है।"}, "sourceShift": "29 May 2026 Shift 1"}, {"id": 63, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "easy", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MZ200, KX172, ?, GT116, ER88", "hi": "एक अनुक्रम दिया गया है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो अनुक्रम को पूरा करेगा। MZ200, KX172, ?, GT116, ER88"}, "options": {"en": ["KS143", "IV144", "JT143", "JS144"], "hi": ["KS143", "IV144", "JT143", "JS144"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number.", "keyConcept": "-2 letters, -28 number", "en": "Each letter falls by 2 and the number falls by 28, giving IV144 between KX172 and GT116.", "hi": "प्रत्येक अक्षर 2 घटता है और संख्या 28 घटती है, अतः KX172 और GT116 के बीच IV144 आता है।"}, "sourceShift": "29 May 2026 Shift 2"}, {"id": 64, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. DOG16, HRE25, LUC36, PXA49, TAY64, YDV80", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। DOG16, HRE25, LUC36, PXA49, TAY64, YDV80"}, "options": {"en": ["HRE25", "YDV80", "LUC36", "DOG16"], "hi": ["HRE25", "YDV80", "LUC36", "DOG16"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track each track.", "keyConcept": "+4/+3/-2, squares", "en": "First letters rise by 4, second by 3, third fall by 2 and numbers are squares 16, 25, 36, 49, 64, 81. The last term should be XDV81, so YDV80 is wrong.", "hi": "पहले अक्षर 4, दूसरे 3 बढ़ते हैं, तीसरे 2 घटते हैं और संख्याएँ वर्ग 16, 25, 36, 49, 64, 81 हैं। अंतिम पद XDV81 होना चाहिए, अतः YDV80 गलत है।"}, "sourceShift": "29 May 2026 Shift 2"}, {"id": 65, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAN5, ?, ESF11.25, AOB16.875, WKX25.3125", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। MAN5, ?, ESF11.25, AOB16.875, WKX25.3125"}, "options": {"en": ["KVI6", "JYK6.5", "IWJ7.5", "HYL7"], "hi": ["KVI6", "JYK6.5", "IWJ7.5", "HYL7"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track letters and number separately.", "keyConcept": "-4 letters, number x1.5", "en": "Each letter falls by 4 and the number is multiplied by 1.5, so MAN5 gives IWJ7.5.", "hi": "प्रत्येक अक्षर 4 घटता है और संख्या 1.5 से गुणा होती है, अतः MAN5 से IWJ7.5 मिलता है।"}, "sourceShift": "29 May 2026 Shift 3"}, {"id": 66, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ICE137, OIK274, UOQ411, AUW548, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ICE137, OIK274, UOQ411, AUW548, ?"}, "options": {"en": ["AGC683", "GAC685", "ACG684", "CAG686"], "hi": ["AGC683", "GAC685", "ACG684", "CAG686"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "+6 letters, +137 number", "en": "Each letter rises by 6 and the number rises by 137, so AUW548 gives GAC685.", "hi": "प्रत्येक अक्षर 6 बढ़ता है और संख्या 137 बढ़ती है, अतः AUW548 से GAC685 मिलता है।"}, "sourceShift": "29 May 2026 Shift 3"}, {"id": 67, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "hard", "question": {"en": "A series is given with one term wrong. Select that wrong term from the given alternatives. CYE899, ABI756, YEM613, XHR470, UKU327, SNY184", "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। CYE899, ABI756, YEM613, XHR470, UKU327, SNY184"}, "options": {"en": ["XHR470", "YEM613", "SNY184", "CYE942"], "hi": ["XHR470", "YEM613", "SNY184", "CYE942"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track each letter and number.", "keyConcept": "-2,+3,+4 letters, -143 number", "en": "Letters should shift -2, +3, +4 and numbers fall by 143, giving WHQ470 at the fourth place; XHR470 is wrong.", "hi": "अक्षर -2, +3, +4 बदलने चाहिए और संख्या 143 घटती है, जिससे चौथे स्थान पर WHQ470 आता है; XHR470 गलत है।"}, "sourceShift": "30 May 2026 Shift 1"}, {"id": 68, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Alphanumeric Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. COM15, FRP22.5, IUS33.75, ?, OAY75.9375", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। COM15, FRP22.5, IUS33.75, ?, OAY75.9375"}, "options": {"en": ["LXV50.625", "XVL50.605", "VXL50.585", "LUX50.625"], "hi": ["LXV50.625", "XVL50.605", "VXL50.585", "LUX50.625"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "+3 letters, number x1.5", "en": "Each letter rises by 3 and the number is multiplied by 1.5, so IUS33.75 gives LXV50.625.", "hi": "प्रत्येक अक्षर 3 बढ़ता है और संख्या 1.5 से गुणा होती है, अतः IUS33.75 से LXV50.625 मिलता है।"}, "sourceShift": "30 May 2026 Shift 1"}, {"id": 69, "shiftQuestionNo": 14, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PC356, ?, LY300, JW272, HU244", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। PC356, ?, LY300, JW272, HU244"}, "options": {"en": ["NA328", "OF327", "NF329", "OE328"], "hi": ["NA328", "OF327", "NF329", "OE328"]}, "correctIndex": 0, "correctIndexHi": 0, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters -2, number -28", "en": "Both letters move back 2 each step and the number falls by 28. After PC356 comes NA328, then LY300.", "hi": "दोनों अक्षर हर चरण में 2 पीछे जाते हैं और संख्या 28 घटती है। PC356 के बाद NA328, फिर LY300 आता है।"}, "sourceShift": "30 May 2026 Shift 2"}, {"id": 70, "shiftQuestionNo": 15, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DAS106, ?, FCU288, GDV379, HEW470", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। DAS106, ?, FCU288, GDV379, HEW470"}, "options": {"en": ["TEB199", "BET198", "EBT197", "BTE196"], "hi": ["TEB199", "BET198", "EBT197", "BTE196"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter column.", "keyConcept": "Letters +1, number +91", "en": "Each letter moves forward 1 (D-E-F-G-H, A-B-C-D-E, S-T-U-V-W) and the number rises by 91. The missing term is EBT197.", "hi": "प्रत्येक अक्षर 1 आगे बढ़ता है (D-E-F-G-H, A-B-C-D-E, S-T-U-V-W) और संख्या 91 बढ़ती है। लुप्त पद EBT197 है।"}, "sourceShift": "30 May 2026 Shift 2"}, {"id": 71, "shiftQuestionNo": 17, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RSU46, STV137, TUW228, UVX319, ?", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। RSU46, STV137, TUW228, UVX319, ?"}, "options": {"en": ["WYVV411", "VWY410", "WVY409", "YVW410"], "hi": ["WYVV411", "VWY410", "WVY409", "YVW410"]}, "correctIndex": 1, "correctIndexHi": 1, "solution": {"approach": "Track letters and number separately.", "keyConcept": "Letters +1, number +91", "en": "Each letter moves +1 and the number rises by 91. After UVX319 comes VWY410.", "hi": "प्रत्येक अक्षर +1 बढ़ता है और संख्या 91 बढ़ती है। UVX319 के बाद VWY410 आता है।"}, "sourceShift": "30 May 2026 Shift 3"}, {"id": 72, "shiftQuestionNo": 18, "part": "A", "partDVariant": null, "section": "General Intelligence & Reasoning", "subject": "General Intelligence & Reasoning", "topic": "Letter-Number Series", "chapter": "Alphanumeric Series", "difficulty": "medium", "question": {"en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RNY823, SMZ650, ?, UKB304, VJC131", "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। RNY823, SMZ650, ?, UKB304, VJC131"}, "options": {"en": ["LAT446", "ALT476", "TLA477", "LTA447"], "hi": ["LAT446", "ALT476", "TLA477", "LTA447"]}, "correctIndex": 2, "correctIndexHi": 2, "solution": {"approach": "Track each letter column.", "keyConcept": "+1,-1,+1, number -173", "en": "The first and third letters move +1, the second moves -1, and the number falls by 173. The missing term is TLA477.", "hi": "पहला और तीसरा अक्षर +1, दूसरा -1 जाता है और संख्या 173 घटती है। लुप्त पद TLA477 है।"}, "sourceShift": "30 May 2026 Shift 3"}]
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the missing term in the series. AAB1, BCE2, CEH3, ?, EIN5",
+   "hi": "श्रृंखला में लुप्त पद ज्ञात कीजिए। AAB1, BCE2, CEH3, ?, EIN5"
+  },
+  "options": {
+   "en": [
+    "DGL4",
+    "DGK4",
+    "DHK3",
+    "EGK3"
+   ],
+   "hi": [
+    "DGL4",
+    "DGK4",
+    "DHK3",
+    "EGK3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each position.",
+   "keyConcept": "Position-wise shifts +1,+2,+3",
+   "en": "First letters +1, second +2, third +3, number +1: after CEH3 comes DGK4, then EIN5.",
+   "hi": "पहला अक्षर +1, दूसरा +2, तीसरा +3, संख्या +1: CEH3 के बाद DGK4, फिर EIN5।"
+  },
+  "sourceShift": "27 Apr 2026 Shift 2"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the missing term in the series. B2, E6, J12, Q20, ?",
+   "hi": "निम्नलिखित श्रृंखला में लुप्त पद ज्ञात करें। B2, E6, J12, Q20, ?"
+  },
+  "options": {
+   "en": [
+    "Z30",
+    "Y30",
+    "Y28",
+    "X30"
+   ],
+   "hi": [
+    "Z30",
+    "Y30",
+    "Y28",
+    "X30"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Treat letters and numbers separately.",
+   "keyConcept": "Two interleaved patterns",
+   "en": "Letters jump +3, +5, +7, +9 (Q to Z) and numbers rise +4, +6, +8, +10 (20 to 30).",
+   "hi": "अक्षर +3, +5, +7, +9 बढ़ते हैं (Q से Z) और संख्याएँ +4, +6, +8, +10 बढ़ती हैं (20 से 30)।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "Find the missing term in the series. AB11, CD14, FG19, KL26, ?",
+   "hi": "निम्नलिखित श्रृंखला में लुप्त पद ज्ञात करें। AB11, CD14, FG19, KL26, ?"
+  },
+  "options": {
+   "en": [
+    "QR35",
+    "RS35",
+    "MN34",
+    "PQ36"
+   ],
+   "hi": [
+    "QR35",
+    "RS35",
+    "MN34",
+    "PQ36"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Check prime-number gaps.",
+   "keyConcept": "Prime gaps",
+   "en": "Both letter positions jump +2, +3, +5, +7 (prime gaps), giving RS; numbers rise +3, +5, +7, +9 to 35.",
+   "hi": "दोनों अक्षर स्थान +2, +3, +5, +7 (अभाज्य अंतर) बढ़ते हैं, जिससे RS मिलता है; संख्याएँ +3, +5, +7, +9 बढ़कर 35 होती हैं।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 1"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Select the term that will come next in the series: AZ10, BY15, CX22, DW31, ?",
+   "hi": "श्रृंखला में अगला पद चुनिए: AZ10, BY15, CX22, DW31, ?"
+  },
+  "options": {
+   "en": [
+    "EU40",
+    "EX44",
+    "ET43",
+    "EV42"
+   ],
+   "hi": [
+    "EU40",
+    "EX44",
+    "ET43",
+    "EV42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Letters +1/-1, numbers +5,+7,+9,+11.",
+   "keyConcept": "Alphanumeric series",
+   "en": "First letter +1 gives E, second -1 gives V, number 31+11 = 42: EV42.",
+   "hi": "पहला अक्षर +1 से E, दूसरा -1 से V, संख्या 31+11 = 42: EV42।"
+  },
+  "sourceShift": "28 Apr 2026 Shift 2"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 1A, 2C, 6F, 24J, ?",
+   "hi": "अनुक्रम में अगला पद ज्ञात कीजिए। 1A, 2C, 6F, 24J, ?"
+  },
+  "options": {
+   "en": [
+    "120O",
+    "120P",
+    "960Q",
+    "120N"
+   ],
+   "hi": [
+    "120O",
+    "120P",
+    "960Q",
+    "120N"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track number and letter patterns separately.",
+   "keyConcept": "Factorial numbers; letter gaps +2,+3,+4,+5",
+   "en": "Numbers multiply by 2, 3, 4, then 5: 24×5 = 120. Letters advance +2, +3, +4, then +5: J+5 = O. Next term: 120O.",
+   "hi": "संख्याएँ 2, 3, 4, फिर 5 से गुणा होती हैं: 24×5 = 120। अक्षर +2, +3, +4, फिर +5 बढ़ते हैं: J+5 = O। अगला पद: 120O।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 1",
+  "sourceNote": "Option C had no letter part; completed as distractor 960Q. Original defect note: Option C printed as '960' without a letter part on source page (defect kept as printed)."
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "Find the missing term. AZ12, BY23, CX34, DW45, ?",
+   "hi": "लुप्त पद ज्ञात कीजिए। AZ12, BY23, CX34, DW45, ?"
+  },
+  "options": {
+   "en": [
+    "EV56",
+    "EU56",
+    "EV57",
+    "EW56"
+   ],
+   "hi": [
+    "EV56",
+    "EU56",
+    "EV57",
+    "EW56"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each column separately.",
+   "keyConcept": "First letter +1, second -1, number +11",
+   "en": "First letters go A, B, C, D, E; second letters go Z, Y, X, W, V; numbers rise by 11 to 56. The missing term is EV56.",
+   "hi": "पहले अक्षर A, B, C, D, E; दूसरे अक्षर Z, Y, X, W, V; संख्याएँ 11 बढ़कर 56 होती हैं। लुप्त पद EV56 है।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 1"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZD82, ?, XB328, WA451, VZ574",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। ZD82, ?, XB328, WA451, VZ574"
+  },
+  "options": {
+   "en": [
+    "YC205",
+    "XD206",
+    "ZX205",
+    "YD204"
+   ],
+   "hi": [
+    "YC205",
+    "XD206",
+    "ZX205",
+    "YD204"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -1 each; number +123",
+   "en": "First letters go Z, Y, X, W, V and second letters D, C, B, A, Z; numbers rise by 123 (82, 205, 328, 451, 574). Missing term is YC205.",
+   "hi": "पहले अक्षर Z, Y, X, W, V और दूसरे अक्षर D, C, B, A, Z हैं; संख्याएँ 123 बढ़ती हैं (82, 205, 328, 451, 574)। लुप्त पद YC205 है।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 2"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 1A, 3C, 6F, 10J, 15O, ?",
+   "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 1A, 3C, 6F, 10J, 15O, ?"
+  },
+  "options": {
+   "en": [
+    "21T",
+    "21U",
+    "22T",
+    "22U"
+   ],
+   "hi": [
+    "21T",
+    "21U",
+    "22T",
+    "22U"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Letter-Number Series",
+   "keyConcept": "Series",
+   "en": "Numbers add 2, 3, 4, 5, 6 and letters move the same steps: 15 + 6 = 21 and O + 6 = U, giving 21U.",
+   "hi": "संख्याओं में 2, 3, 4, 5, 6 जुड़ता है और अक्षर भी उतने ही स्थान बढ़ते हैं: 15 + 6 = 21 और O + 6 = U, अर्थात 21U।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 3"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 3B, 6D, 18G, 72K, ?",
+   "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 3B, 6D, 18G, 72K, ?"
+  },
+  "options": {
+   "en": [
+    "360P",
+    "360Q",
+    "288P",
+    "288Q"
+   ],
+   "hi": [
+    "360P",
+    "360Q",
+    "288P",
+    "288Q"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Letter-Number Series",
+   "keyConcept": "Series",
+   "en": "Numbers multiply by 2, 3, 4, 5 (72 × 5 = 360) and letters move +2, +3, +4, +5 (K → P), giving 360P.",
+   "hi": "संख्याएँ 2, 3, 4, 5 से गुणा होती हैं (72 × 5 = 360) और अक्षर +2, +3, +4, +5 बढ़ते हैं (K → P), अर्थात 360P।"
+  },
+  "sourceShift": "29 Apr 2026 Shift 3"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 19,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. CD24, DE200, EF376, FG552, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। CD24, DE200, EF376, FG552, ?"
+  },
+  "options": {
+   "en": [
+    "GH728",
+    "HI728",
+    "IH727",
+    "HG729"
+   ],
+   "hi": [
+    "GH728",
+    "HI728",
+    "IH727",
+    "HG729"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and numbers separately.",
+   "keyConcept": "Consecutive letters, +176",
+   "en": "The letter pairs advance by one (CD, DE, EF, FG, so GH) and the numbers rise by 176 each time (24, 200, 376, 552, so 728). The next term is GH728.",
+   "hi": "अक्षर-युग्म एक-एक आगे बढ़ते हैं (CD, DE, EF, FG, अतः GH) और संख्याएँ हर बार 176 बढ़ती हैं (24, 200, 376, 552, अतः 728)। अगला पद GH728 है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 1"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 2A, 4C, 12F, 48J, ?",
+   "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 2A, 4C, 12F, 48J, ?"
+  },
+  "options": {
+   "en": [
+    "240O",
+    "192O",
+    "192P",
+    "240P"
+   ],
+   "hi": [
+    "240O",
+    "192O",
+    "192P",
+    "240P"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track numbers and letters separately.",
+   "keyConcept": "×2,×3,×4,×5 and +2,+3,+4,+5",
+   "en": "Numbers multiply by 2, 3, 4, then 5: 48×5=240. Letters move +2, +3, +4, then +5: J+5=O. The next term is 240O.",
+   "hi": "संख्याएँ 2, 3, 4, फिर 5 से गुणा होती हैं: 48×5=240। अक्षर +2, +3, +4, फिर +5 आगे जाते हैं: J+5=O। अगला पद 240O है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 2"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 11,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 1A, 8B, 27D, 64G, 125K, ?",
+   "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 1A, 8B, 27D, 64G, 125K, ?"
+  },
+  "options": {
+   "en": [
+    "216Q",
+    "216O",
+    "216R",
+    "216P"
+   ],
+   "hi": [
+    "216Q",
+    "216O",
+    "216R",
+    "216P"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track numbers and letters separately.",
+   "keyConcept": "Cubes and growing letter gaps",
+   "en": "Numbers are cubes 1³,2³,3³,4³,5³, so next 6³=216. Letters move +1,+2,+3,+4, then +5: K+5=P. The next term is 216P.",
+   "hi": "संख्याएँ घन हैं 1³,2³,3³,4³,5³, अतः अगली 6³=216। अक्षर +1,+2,+3,+4, फिर +5 आगे जाते हैं: K+5=P। अगला पद 216P है।"
+  },
+  "sourceShift": "30 Apr 2026 Shift 2"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 10,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 7F, 18K, 37P, 66U, 107Z, ?",
+   "hi": "श्रृंखला में अगला पद ज्ञात कीजिए। 7F, 18K, 37P, 66U, 107Z, ?"
+  },
+  "options": {
+   "en": [
+    "161D",
+    "162E",
+    "164F",
+    "155C"
+   ],
+   "hi": [
+    "161D",
+    "162E",
+    "164F",
+    "155C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Separate numbers and letters.",
+   "keyConcept": "Differences +11,+19,+29,+41,+55; letters +5",
+   "en": "Number differences 11,19,29,41 increase by 8,10,12, so next +55 gives 162. Letters move +5: Z→E. Term is 162E.",
+   "hi": "संख्या-अंतर 11,19,29,41 हैं, अगला +55 से 162। अक्षर +5: Z→E। पद 162E है।"
+  },
+  "sourceShift": "04 May 2026 Shift 1"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PJQ408, RMU639, ?, VSC1101, XVG1332",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PJQ408, RMU639, ?, VSC1101, XVG1332"
+  },
+  "options": {
+   "en": [
+    "YTP807",
+    "TPY870",
+    "PYT780",
+    "TYP708"
+   ],
+   "hi": [
+    "YTP807",
+    "TPY870",
+    "PYT780",
+    "TYP708"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter and number.",
+   "keyConcept": "Letters +2,+3,+4; number +231",
+   "en": "Letters shift +2, +3, +4 each step (R→T, M→P, U→Y) and number increases by 231 (639→870). So TPY870.",
+   "hi": "अक्षर प्रत्येक चरण में +2, +3, +4 बढ़ते हैं (R→T, M→P, U→Y) और संख्या 231 बढ़ती है (639→870)। अतः TPY870।"
+  },
+  "sourceShift": "04 May 2026 Shift 2"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "Find the next term in the sequence. 2B, 9D, 28G, 65K, 126P, ?",
+   "hi": "निम्नलिखित श्रृंखला में अगला पद ज्ञात करें। 2B, 9D, 28G, 65K, 126P, ?"
+  },
+  "options": {
+   "en": [
+    "215U",
+    "217V",
+    "219W",
+    "218T"
+   ],
+   "hi": [
+    "215U",
+    "217V",
+    "219W",
+    "218T"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Split number and letter",
+   "keyConcept": "Cubes +1; letter jumps grow",
+   "en": "Numbers are cubes +1: 1³+1, 2³+1, 3³+1 … so next is 6³+1=217. Letters jump +2,+3,+4,+5, so P+6=V.",
+   "hi": "संख्याएँ घन +1 हैं: 1³+1, 2³+1, 3³+1 … इसलिए अगली 6³+1=217 है। अक्षरों में +2,+3,+4,+5 की छलांग है, इसलिए P+6=V।"
+  },
+  "sourceShift": "05 May 2026 Shift 1"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KM126, ?, GG378, ED504, CA630",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KM126, ?, GG378, ED504, CA630"
+  },
+  "options": {
+   "en": [
+    "HI250",
+    "JI251",
+    "IJ252",
+    "JK253"
+   ],
+   "hi": [
+    "HI250",
+    "JI251",
+    "IJ252",
+    "JK253"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number.",
+   "keyConcept": "−2, −3, +126",
+   "en": "First letter −2 (K,I,G,E,C), second −3 (M,J,G,D,A), number +126 (126,252,378,504,630). Missing term IJ252.",
+   "hi": "पहला अक्षर −2 (K,I,G,E,C), दूसरा −3 (M,J,G,D,A), संख्या +126 (126,252,378,504,630)। लुप्त पद IJ252।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MAN32, OET48, RHY70, SMF108, UQL162, WUR243",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। MAN32, OET48, RHY70, SMF108, UQL162, WUR243"
+  },
+  "options": {
+   "en": [
+    "RHY70",
+    "UQL162",
+    "OET48",
+    "MAN32"
+   ],
+   "hi": [
+    "RHY70",
+    "UQL162",
+    "OET48",
+    "MAN32"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Check number pattern.",
+   "keyConcept": "×1.5 each step",
+   "en": "Numbers multiply by 1.5 each step: 32, 48, 72, 108, 162, 243. The term RHY70 should be RHY72, so it is wrong.",
+   "hi": "संख्याएँ हर चरण में 1.5 गुना होती हैं: 32, 48, 72, 108, 162, 243। RHY70 के स्थान पर RHY72 होना चाहिए, अतः यही गलत है।"
+  },
+  "sourceShift": "06 May 2026 Shift 1"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZ1, GW4, MT9, SQ16, YN25, FJ49",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। AZ1, GW4, MT9, SQ16, YN25, FJ49"
+  },
+  "options": {
+   "en": [
+    "FJ49",
+    "MT9",
+    "AZ1",
+    "YN25"
+   ],
+   "hi": [
+    "FJ49",
+    "MT9",
+    "AZ1",
+    "YN25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and numbers separately.",
+   "keyConcept": "First +6, second -3, squares",
+   "en": "First letters +6 and second -3 give EK as last term, and numbers are squares 1,4,9,16,25,36. So FJ49 is wrong.",
+   "hi": "पहले अक्षर +6 और दूसरे -3 से अंतिम पद EK होना चाहिए, और संख्याएँ वर्ग 1,4,9,16,25,36 हैं। अतः FJ49 गलत है।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. GUX797, AOR716, UIL635, OCF554, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। GUX797, AOR716, UIL635, OCF554, ?"
+  },
+  "options": {
+   "en": [
+    "IWZ473",
+    "HVX474",
+    "JXY472",
+    "KYZ471"
+   ],
+   "hi": [
+    "IWZ473",
+    "HVX474",
+    "JXY472",
+    "KYZ471"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter and number.",
+   "keyConcept": "Letters -6 each, number -81",
+   "en": "Each letter moves back 6 (O→I, C→W, F→Z) and number decreases by 81: 554-81=473. So IWZ473.",
+   "hi": "प्रत्येक अक्षर 6 पीछे जाता है (O→I, C→W, F→Z) और संख्या 81 घटती है: 554-81=473। अतः IWZ473।"
+  },
+  "sourceShift": "07 May 2026 Shift 2"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZ586, HY500, OX414, VW328, CV242, KT150",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। AZ586, HY500, OX414, VW328, CV242, KT150"
+  },
+  "options": {
+   "en": [
+    "CV242",
+    "OX414",
+    "HY500",
+    "KT150"
+   ],
+   "hi": [
+    "CV242",
+    "OX414",
+    "HY500",
+    "KT150"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check letters and number separately.",
+   "keyConcept": "First letter +7, second -1, number -86",
+   "en": "First letters rise by 7 (A, H, O, V, C, J), second letters fall by 1 (Z, Y, X, W, V, U) and numbers fall by 86 (586 ... 156). The last term should be JU156, so KT150 is wrong.",
+   "hi": "पहले अक्षर 7 बढ़ते हैं (A, H, O, V, C, J), दूसरे अक्षर 1 घटते हैं (Z, Y, X, W, V, U) और संख्याएँ 86 घटती हैं (586 ... 156)। अंतिम पद JU156 होना चाहिए, अतः KT150 गलत है।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ERA20, IVE30, MZI45, QDM67.5, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। ERA20, IVE30, MZI45, QDM67.5, ?"
+  },
+  "options": {
+   "en": [
+    "QHU100.25",
+    "UHQ101.25",
+    "HQU101.75",
+    "QUH101.75"
+   ],
+   "hi": [
+    "QHU100.25",
+    "UHQ101.25",
+    "HQU101.75",
+    "QUH101.75"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter column and the number.",
+   "keyConcept": "Letters +4 each; number × 1.5",
+   "en": "Every letter moves 4 steps forward (E→I→M→Q→U, R→V→Z→D→H, A→E→I→M→Q) and the number is multiplied by 1.5 each time (67.5 × 1.5 = 101.25). The term is UHQ101.25.",
+   "hi": "प्रत्येक अक्षर 4 स्थान आगे बढ़ता है (E→I→M→Q→U, R→V→Z→D→H, A→E→I→M→Q) और संख्या हर बार 1.5 से गुणा होती है (67.5 × 1.5 = 101.25)। पद UHQ101.25 है।"
+  },
+  "sourceShift": "08 May 2026 Shift 1"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. HN108, ?, LH276, NE360, PB444",
+   "hi": "एक श्रृंखला दी गई है, जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो श्रृंखला को पूरा करेगा। HN108, ?, LH276, NE360, PB444"
+  },
+  "options": {
+   "en": [
+    "KL194",
+    "JK192",
+    "IJ193",
+    "KJ191"
+   ],
+   "hi": [
+    "KL194",
+    "JK192",
+    "IJ193",
+    "KJ191"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and numbers separately",
+   "keyConcept": "Letter-number series",
+   "en": "First letters rise by 2 (H, J, L, N, P), second letters fall by 3 (N, K, H, E, B), and numbers rise by 84. The term is JK192.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं (H, J, L, N, P), दूसरे अक्षर 3 घटते हैं (N, K, H, E, B), और संख्याएँ 84 बढ़ती हैं। पद JK192 है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZBU500, AAV708, BZW916, CYX1124, ?",
+   "hi": "एक श्रृंखला दी गई है, जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो श्रृंखला को पूरा करेगा। ZBU500, AAV708, BZW916, CYX1124, ?"
+  },
+  "options": {
+   "en": [
+    "YDX1323",
+    "DXY1332",
+    "XYD1232",
+    "DYX1233"
+   ],
+   "hi": [
+    "YDX1323",
+    "DXY1332",
+    "XYD1232",
+    "DYX1233"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each position separately",
+   "keyConcept": "Letter-number series",
+   "en": "First letters rise by 1, second fall by 1, third rise by 1, and numbers rise by 208. The next term is DXY1332.",
+   "hi": "पहले अक्षर 1 बढ़ते हैं, दूसरे 1 घटते हैं, तीसरे 1 बढ़ते हैं, और संख्याएँ 208 बढ़ती हैं। अगला पद DXY1332 है।"
+  },
+  "sourceShift": "08 May 2026 Shift 3"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MZ504, KW630, IT756, GQ882, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। MZ504, KW630, IT756, GQ882, ?"
+  },
+  "options": {
+   "en": [
+    "DM1007",
+    "EN1008",
+    "FO1009",
+    "EN1018"
+   ],
+   "hi": [
+    "DM1007",
+    "EN1008",
+    "FO1009",
+    "EN1018"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -2 and -3; number +126",
+   "en": "First letters M, K, I, G, E fall by 2; second letters Z, W, T, Q, N fall by 3; numbers rise by 126 each time (504, 630, 756, 882, 1008). The missing term is EN1008.",
+   "hi": "पहले अक्षर M, K, I, G, E 2-2 घटते हैं; दूसरे अक्षर Z, W, T, Q, N 3-3 घटते हैं; संख्याएँ हर बार 126 बढ़ती हैं (504, 630, 756, 882, 1008)। लुप्त पद EN1008 है।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. QRS1500, PNM1445, OJE1394, NFX1341, MBQ1288, LXJ1235",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। QRS1500, PNM1445, OJE1394, NFX1341, MBQ1288, LXJ1235"
+  },
+  "options": {
+   "en": [
+    "NFX1341",
+    "QRS1500",
+    "LXJ1235",
+    "PNM1445"
+   ],
+   "hi": [
+    "NFX1341",
+    "QRS1500",
+    "LXJ1235",
+    "PNM1445"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter column and the number.",
+   "keyConcept": "Letters -1, -4, -7; number -53",
+   "en": "First letters fall by 1, second by 4, third by 7, and numbers fall by 53. The second term should be PNL1447, so PNM1445 is the wrong term.",
+   "hi": "पहले अक्षर 1, दूसरे 4, तीसरे 7 घटते हैं और संख्याएँ 53 घटती हैं। दूसरा पद PNL1447 होना चाहिए, अतः PNM1445 गलत पद है।"
+  },
+  "sourceShift": "09 May 2026 Shift 2"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MX1331, PR1728, SL2197, VF2744, YZ3375, CS4913",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। MX1331, PR1728, SL2197, VF2744, YZ3375, CS4913"
+  },
+  "options": {
+   "en": [
+    "MX1331",
+    "SL2197",
+    "CS4913",
+    "VF2744"
+   ],
+   "hi": [
+    "MX1331",
+    "SL2197",
+    "CS4913",
+    "VF2744"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check letter steps and the numbers as cubes.",
+   "keyConcept": "First +3, second -6; cubes 11³ to 16³",
+   "en": "First letters rise by 3 (M, P, S, V, Y, B) and second letters fall by 6 (X, R, L, F, Z, T); numbers are 11³, 12³, 13³, 14³, 15³, so the last should be BT4096. CS4913 is the wrong term.",
+   "hi": "पहले अक्षर 3-3 बढ़ते हैं (M, P, S, V, Y, B) और दूसरे अक्षर 6-6 घटते हैं (X, R, L, F, Z, T); संख्याएँ 11³, 12³, 13³, 14³, 15³ हैं, अतः अंतिम पद BT4096 होना चाहिए। CS4913 गलत पद है।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KMY80, ?, GGQ180, EDM270, CAI405",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। KMY80, ?, GGQ180, EDM270, CAI405"
+  },
+  "options": {
+   "en": [
+    "IJU120",
+    "ITV100",
+    "JJW120",
+    "IKU100"
+   ],
+   "hi": [
+    "IJU120",
+    "ITV100",
+    "JJW120",
+    "IKU100"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter column and the number.",
+   "keyConcept": "Letters -2, -3, -4; number ×1.5",
+   "en": "Letters fall by 2, 3 and 4 in the three columns (K→I→G→E→C, M→J→G→D→A, Y→U→Q→M→I) and the number multiplies by 1.5 each step (80, 120, 180, 270, 405). Missing term is IJU120.",
+   "hi": "तीनों स्तंभों में अक्षर क्रमशः 2, 3 और 4 घटते हैं (K→I→G→E→C, M→J→G→D→A, Y→U→Q→M→I) और संख्या हर चरण में 1.5 से गुणा होती है (80, 120, 180, 270, 405)। लुप्त पद IJU120 है।"
+  },
+  "sourceShift": "18 May 2026 Shift 1"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB2000, NX1760, JT1520, FP1280, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। RB2000, NX1760, JT1520, FP1280, ?"
+  },
+  "options": {
+   "en": [
+    "BL1040",
+    "CM1050",
+    "BK1030",
+    "AL1040"
+   ],
+   "hi": [
+    "BL1040",
+    "CM1050",
+    "BK1030",
+    "AL1040"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -4/-4, number -240",
+   "en": "Both letters fall by 4 each step (R,N,J,F,B and B,X,T,P,L) and the number falls by 240 each step, giving BL1040.",
+   "hi": "दोनों अक्षर प्रत्येक चरण में 4 घटते हैं (R,N,J,F,B और B,X,T,P,L) और संख्या 240 घटती है, अतः BL1040 मिलता है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAL500, KCN602, ?, GGR806, EIT908",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MAL500, KCN602, ?, GGR806, EIT908"
+  },
+  "options": {
+   "en": [
+    "HDP704",
+    "JFP705",
+    "IEP704",
+    "KGP703"
+   ],
+   "hi": [
+    "HDP704",
+    "JFP705",
+    "IEP704",
+    "KGP703"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter and the number.",
+   "keyConcept": "First -2, others +2, number +102",
+   "en": "First letters fall by 2 (M,K,I,G,E), second and third letters rise by 2 (A,C,E,G,I and L,N,P,R,T), and the number rises by 102 each step. Missing term is IEP704.",
+   "hi": "पहले अक्षर 2 घटते हैं (M,K,I,G,E), दूसरे और तीसरे अक्षर 2 बढ़ते हैं (A,C,E,G,I और L,N,P,R,T), और संख्या प्रत्येक चरण में 102 बढ़ती है। लुप्त पद IEP704 है।"
+  },
+  "sourceShift": "18 May 2026 Shift 3"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PO76, NQ152, ?, JU608, HW1216",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PO76, NQ152, ?, JU608, HW1216"
+  },
+  "options": {
+   "en": [
+    "LS304",
+    "MR305",
+    "KS303",
+    "LT302"
+   ],
+   "hi": [
+    "LS304",
+    "MR305",
+    "KS303",
+    "LT302"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "First -2, second +2, number x2",
+   "en": "First letters fall by 2 (P,N,L,J,H), second letters rise by 2 (O,Q,S,U,W) and the number doubles each step. Missing term is LS304.",
+   "hi": "पहले अक्षर 2 घटते हैं (P,N,L,J,H), दूसरे अक्षर 2 बढ़ते हैं (O,Q,S,U,W) और संख्या प्रत्येक चरण में दोगुनी होती है। लुप्त पद LS304 है।"
+  },
+  "sourceShift": "19 May 2026 Shift 1"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. URK670, ?, YVO984, AXQ1141, CZS1298",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। URK670, ?, YVO984, AXQ1141, CZS1298"
+  },
+  "options": {
+   "en": [
+    "TWM827",
+    "MWT826",
+    "TMW828",
+    "WTM827"
+   ],
+   "hi": [
+    "TWM827",
+    "MWT826",
+    "TMW828",
+    "WTM827"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter and the number.",
+   "keyConcept": "Letters +2 each, number +157",
+   "en": "Each letter rises by 2 each step (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) and the number rises by 157. Missing term is WTM827.",
+   "hi": "प्रत्येक अक्षर प्रत्येक चरण में 2 बढ़ता है (U,W,Y,A,C; R,T,V,X,Z; K,M,O,Q,S) और संख्या 157 बढ़ती है। लुप्त पद WTM827 है।"
+  },
+  "sourceShift": "19 May 2026 Shift 1"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. SN816, VJ682, YF548, ?, EX280",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। SN816, VJ682, YF548, ?, EX280"
+  },
+  "options": {
+   "en": [
+    "BB414",
+    "AC404",
+    "BC414",
+    "CA404"
+   ],
+   "hi": [
+    "BB414",
+    "AC404",
+    "BC414",
+    "CA404"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "+3, -4, number -134",
+   "en": "First letters rise by 3 (S,V,Y,B,E), second fall by 4 (N,J,F,B,X) and the number falls by 134 each time (816,682,548,414,280). Hence BB414.",
+   "hi": "पहले अक्षर 3-3 बढ़ते हैं (S,V,Y,B,E), दूसरे 4-4 घटते हैं (N,J,F,B,X) और संख्या हर बार 134 घटती है (816,682,548,414,280)। अतः BB414।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BDC22, EHH44, ?, KPR176, NTW352",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BDC22, EHH44, ?, KPR176, NTW352"
+  },
+  "options": {
+   "en": [
+    "HMM78",
+    "MHM88",
+    "HML78",
+    "HLM88"
+   ],
+   "hi": [
+    "HMM78",
+    "MHM88",
+    "HML78",
+    "HLM88"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter column and the number.",
+   "keyConcept": "+3,+4,+5; number x2",
+   "en": "The three letter columns rise by 3, 4 and 5 respectively (B,E,H,K,N; D,H,L,P,T; C,H,M,R,W) and the number doubles each time (22,44,88,176,352). Hence HLM88.",
+   "hi": "तीनों अक्षर-स्तंभ क्रमशः 3, 4 और 5 बढ़ते हैं (B,E,H,K,N; D,H,L,P,T; C,H,M,R,W) और संख्या हर बार दोगुनी होती है (22,44,88,176,352)। अतः HLM88।"
+  },
+  "sourceShift": "19 May 2026 Shift 2"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PK27, ?, JG125, GE216, DC343",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो शृंखला को पूरा करेगा। PK27, ?, JG125, GE216, DC343"
+  },
+  "options": {
+   "en": [
+    "IH81",
+    "LI36",
+    "MI64",
+    "NJ64"
+   ],
+   "hi": [
+    "IH81",
+    "LI36",
+    "MI64",
+    "NJ64"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "-3, -2, cubes",
+   "en": "First letters fall by 3 (P,M,J,G,D), second by 2 (K,I,G,E,C) and numbers are cubes 27,64,125,216,343. Hence MI64.",
+   "hi": "पहले अक्षर 3-3 घटते हैं (P,M,J,G,D), दूसरे 2-2 (K,I,G,E,C) और संख्याएँ घन 27,64,125,216,343 हैं। अतः MI64।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. YCB1000, ZBA1113, AAZ1226, BAY1340, CYX1452, DXW1565",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। YCB1000, ZBA1113, AAZ1226, BAY1340, CYX1452, DXW1565"
+  },
+  "options": {
+   "en": [
+    "BAY1340",
+    "DXW1565",
+    "ZBA1113",
+    "YCB1000"
+   ],
+   "hi": [
+    "BAY1340",
+    "DXW1565",
+    "ZBA1113",
+    "YCB1000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each column and the number.",
+   "keyConcept": "+1,-1,-1; number +113",
+   "en": "Columns follow +1, -1, -1 and the number rises by 113, so the fourth term should be BZY1339, not BAY1340.",
+   "hi": "स्तंभ +1, -1, -1 क्रम में हैं और संख्या 113 बढ़ती है, अतः चौथा पद BZY1339 होना चाहिए, BAY1340 नहीं।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. MPA1, PTV3, SXQ9, VCL27, YFG81, BJB243",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से गलत पद का चयन करें। MPA1, PTV3, SXQ9, VCL27, YFG81, BJB243"
+  },
+  "options": {
+   "en": [
+    "SXQ9",
+    "PTV3",
+    "BJB243",
+    "VCL27"
+   ],
+   "hi": [
+    "SXQ9",
+    "PTV3",
+    "BJB243",
+    "VCL27"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each column and the number.",
+   "keyConcept": "+3,+4,-5; number x3",
+   "en": "Columns follow +3, +4, -5 and the number triples, so the fourth term should be VBL27, not VCL27.",
+   "hi": "स्तंभ +3, +4, -5 क्रम में हैं और संख्या तिगुनी होती है, अतः चौथा पद VBL27 होना चाहिए, VCL27 नहीं।"
+  },
+  "sourceShift": "19 May 2026 Shift 3"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AMZ2200, BLA2027, CKB1854, DJC1681, ?",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। AMZ2200, BLA2027, CKB1854, DJC1681, ?"
+  },
+  "options": {
+   "en": [
+    "EID1508",
+    "DIE1528",
+    "IED1516",
+    "DEI1504"
+   ],
+   "hi": [
+    "EID1508",
+    "DIE1528",
+    "IED1516",
+    "DEI1504"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each position separately.",
+   "keyConcept": "Letter shifts, -173",
+   "en": "Letters move +1, -1, +1 giving EID, and numbers fall by 173 each time: 1681 - 173 = 1508.",
+   "hi": "अक्षर +1, -1, +1 चलते हैं जिससे EID बनता है, और संख्याएँ हर बार 173 घटती हैं: 1681 - 173 = 1508।"
+  },
+  "sourceShift": "20 May 2026 Shift 1"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BZ200, ZB400, XD800, ?, TH3200",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। BZ200, ZB400, XD800, ?, TH3200"
+  },
+  "options": {
+   "en": [
+    "WE1600",
+    "UG1500",
+    "VF1600",
+    "WE1500"
+   ],
+   "hi": [
+    "WE1600",
+    "UG1500",
+    "VF1600",
+    "WE1500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each position separately.",
+   "keyConcept": "-2 / +2 / x2",
+   "en": "First letters fall by 2, second rise by 2, numbers double: after XD800 comes VF1600, then TH3200.",
+   "hi": "पहले अक्षर 2 घटते हैं, दूसरे 2 बढ़ते हैं, संख्याएँ दोगुनी होती हैं: XD800 के बाद VF1600, फिर TH3200।"
+  },
+  "sourceShift": "20 May 2026 Shift 2"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. ZD144, BJ160, DP176, FV192, HB208, KI240",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। ZD144, BJ160, DP176, FV192, HB208, KI240"
+  },
+  "options": {
+   "en": [
+    "HB208",
+    "FV192",
+    "BJ160",
+    "KI240"
+   ],
+   "hi": [
+    "HB208",
+    "FV192",
+    "BJ160",
+    "KI240"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter and the number separately.",
+   "keyConcept": "First +2, second +6, number +16",
+   "en": "First letters rise by 2: Z, B, D, F, H, J. Second letters rise by 6: D, J, P, V, B, H. Numbers rise by 16 up to 224. The last term should be JH224, so KI240 is wrong.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं: Z, B, D, F, H, J। दूसरे अक्षर 6 बढ़ते हैं: D, J, P, V, B, H। संख्याएँ 16 बढ़कर 224 तक जाती हैं। अंतिम पद JH224 होना चाहिए, अतः KI240 गलत है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. NMT200, QKY400, TGB800, WDF1600, ZAJ3200, CXN6400",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। NMT200, QKY400, TGB800, WDF1600, ZAJ3200, CXN6400"
+  },
+  "options": {
+   "en": [
+    "ZAJ3200",
+    "WDF1600",
+    "CXN6400",
+    "QKY400"
+   ],
+   "hi": [
+    "ZAJ3200",
+    "WDF1600",
+    "CXN6400",
+    "QKY400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter position separately.",
+   "keyConcept": "First +3, second -3, third +4, number x2",
+   "en": "First letters rise by 3 (N, Q, T, W, Z, C), second letters should fall by 3 (M, J, G, D, A, X) and third letters rise by 4 (T, X, B, F, J, N), while numbers double. The second term should be QJX400, so QKY400 is wrong.",
+   "hi": "पहले अक्षर 3 बढ़ते हैं (N, Q, T, W, Z, C), दूसरे अक्षर 3 घटने चाहिए (M, J, G, D, A, X) और तीसरे अक्षर 4 बढ़ते हैं (T, X, B, F, J, N), संख्याएँ दोगुनी होती हैं। दूसरा पद QJX400 होना चाहिए, अतः QKY400 गलत है।"
+  },
+  "sourceShift": "20 May 2026 Shift 3"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB504, PZ476, NX448, LV420, ?",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। RB504, PZ476, NX448, LV420, ?"
+  },
+  "options": {
+   "en": [
+    "KU392",
+    "JU390",
+    "JT392",
+    "JT390"
+   ],
+   "hi": [
+    "KU392",
+    "JU390",
+    "JT392",
+    "JT390"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter and the number separately.",
+   "keyConcept": "Letters -2/-2, number -28",
+   "en": "First letters fall by 2 (R, P, N, L, J), second letters fall by 2 (B, Z, X, V, T) and numbers fall by 28 (504, 476, 448, 420, 392). Missing term is JT392.",
+   "hi": "पहले अक्षर 2 घटते हैं (R, P, N, L, J), दूसरे अक्षर 2 घटते हैं (B, Z, X, V, T) और संख्याएँ 28 घटती हैं (504, 476, 448, 420, 392)। लुप्त पद JT392 है।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. AZA10, BYB15, CXC22.5, DWD33.75, EWE50.60, FUF75.9375",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। AZA10, BYB15, CXC22.5, DWD33.75, EWE50.60, FUF75.9375"
+  },
+  "options": {
+   "en": [
+    "AZA10",
+    "EWE50.60",
+    "CXC22.5",
+    "BYB15"
+   ],
+   "hi": [
+    "AZA10",
+    "EWE50.60",
+    "CXC22.5",
+    "BYB15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter and the number separately.",
+   "keyConcept": "First/third +1, middle -1, number x1.5",
+   "en": "First and third letters rise by 1, middle letters fall by 1 (Z, Y, X, W, V, U) and numbers multiply by 1.5. The fifth term should be EVE50.625, so EWE50.60 is wrong.",
+   "hi": "पहले और तीसरे अक्षर 1 बढ़ते हैं, बीच के अक्षर 1 घटते हैं (Z, Y, X, W, V, U) और संख्याएँ 1.5 गुना होती हैं। पाँचवाँ पद EVE50.625 होना चाहिए, अतः EWE50.60 गलत है।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. DWF20, GTI40, JQL80, MNO160, PLS330, SHU640",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। DWF20, GTI40, JQL80, MNO160, PLS330, SHU640"
+  },
+  "options": {
+   "en": [
+    "SHU640",
+    "PLS330",
+    "JQL80",
+    "DWF20"
+   ],
+   "hi": [
+    "SHU640",
+    "PLS330",
+    "JQL80",
+    "DWF20"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each letter and the number separately.",
+   "keyConcept": "First +3, second -3, third +3, number x2",
+   "en": "First letters rise by 3, second fall by 3 (W, T, Q, N, K, H), third rise by 3 (F, I, L, O, R, U) and numbers double. The fifth term should be PKR320, so PLS330 is wrong.",
+   "hi": "पहले अक्षर 3 बढ़ते हैं, दूसरे 3 घटते हैं (W, T, Q, N, K, H), तीसरे 3 बढ़ते हैं (F, I, L, O, R, U) और संख्याएँ दोगुनी होती हैं। पाँचवाँ पद PKR320 होना चाहिए, अतः PLS330 गलत है।"
+  },
+  "sourceShift": "21 May 2026 Shift 1"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ZA590, ?, TI802, QM908, NQ1014",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। ZA590, ?, TI802, QM908, NQ1014"
+  },
+  "options": {
+   "en": [
+    "VE697",
+    "WE696",
+    "XF695",
+    "WD696"
+   ],
+   "hi": [
+    "VE697",
+    "WE696",
+    "XF695",
+    "WD696"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "First -3, second +4, number +106",
+   "en": "First letters fall by 3 (Z, W, T, Q, N), second letters rise by 4 (A, E, I, M, Q) and numbers rise by 106 (590, 696, 802...). The missing term is WE696.",
+   "hi": "पहले अक्षर 3 घटते हैं (Z, W, T, Q, N), दूसरे अक्षर 4 बढ़ते हैं (A, E, I, M, Q) और संख्याएँ 106 बढ़ती हैं (590, 696, 802...)। लुप्त पद WE696 है।"
+  },
+  "sourceShift": "21 May 2026 Shift 2"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MQ96, ?, UG384, YB768, CW1536",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। MQ96, ?, UG384, YB768, CW1536"
+  },
+  "options": {
+   "en": [
+    "RL192",
+    "QM193",
+    "PK191",
+    "QL192"
+   ],
+   "hi": [
+    "RL192",
+    "QM193",
+    "PK191",
+    "QL192"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track letters and number.",
+   "keyConcept": "First +4, second -5, number x2",
+   "en": "First letters rise by 4 (M, Q, U, Y, C), second fall by 5 (Q, L, G, B, W) and numbers double. Missing term is QL192.",
+   "hi": "पहले अक्षर 4 बढ़ते हैं (M, Q, U, Y, C), दूसरे 5 घटते हैं (Q, L, G, B, W) और संख्याएँ दोगुनी होती हैं। लुप्त पद QL192 है।"
+  },
+  "sourceShift": "21 May 2026 Shift 3"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KP94, HT200, EX306, BB412, ?",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। KP94, HT200, EX306, BB412, ?"
+  },
+  "options": {
+   "en": [
+    "YF518",
+    "ZG518",
+    "XF518",
+    "YE518"
+   ],
+   "hi": [
+    "YF518",
+    "ZG518",
+    "XF518",
+    "YE518"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each component.",
+   "keyConcept": "-3 / +4 / +106",
+   "en": "First letters fall by 3 (K, H, E, B, Y), second letters rise by 4 (P, T, X, B, F) and numbers rise by 106, giving YF518.",
+   "hi": "पहले अक्षर 3 घटते हैं (K, H, E, B, Y), दूसरे अक्षर 4 बढ़ते हैं (P, T, X, B, F) और संख्याएँ 106 बढ़ती हैं, अतः YF518।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KPT225, ?, OTP433, QVN537, SXL641",
+   "hi": "एक शृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो शृंखला को पूरा करेगा। KPT225, ?, OTP433, QVN537, SXL641"
+  },
+  "options": {
+   "en": [
+    "MQR328",
+    "NSR330",
+    "MRR329",
+    "LQR332"
+   ],
+   "hi": [
+    "MQR328",
+    "NSR330",
+    "MRR329",
+    "LQR332"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each component.",
+   "keyConcept": "+2 / -2 / -2 / +104",
+   "en": "First letters rise by 2, second and third letters fall by 2, and numbers rise by 104. So the missing term is MRR329.",
+   "hi": "पहले अक्षर 2 बढ़ते हैं, दूसरे और तीसरे अक्षर 2 घटते हैं, और संख्याएँ 104 बढ़ती हैं। अतः लुप्त पद MRR329 है।"
+  },
+  "sourceShift": "22 May 2026 Shift 1"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RB30, OY190, LV350, IS510, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। RB30, OY190, LV350, IS510, ?"
+  },
+  "options": {
+   "en": [
+    "FP670",
+    "EO671",
+    "GP669",
+    "FQ670"
+   ],
+   "hi": [
+    "FP670",
+    "EO671",
+    "GP669",
+    "FQ670"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -3 each, number +160",
+   "en": "Both letters fall by 3 each step and the number rises by 160, so after IS510 comes FP670.",
+   "hi": "दोनों अक्षर हर चरण में 3 घटते हैं और संख्या 160 बढ़ती है, अतः IS510 के बाद FP670 आएगा।"
+  },
+  "sourceShift": "22 May 2026 Shift 3"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. TR60, SQ183, RP306, QO429, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से उस सही विकल्प का चयन कीजिए जो श्रृंखला को पूरा करेगा। TR60, SQ183, RP306, QO429, ?"
+  },
+  "options": {
+   "en": [
+    "OM552",
+    "PN552",
+    "OO553",
+    "PL551"
+   ],
+   "hi": [
+    "OM552",
+    "PN552",
+    "OO553",
+    "PL551"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -1 each, number +123",
+   "en": "Both letters fall by 1 and number rises by 123, so next term is PN552.",
+   "hi": "दोनों अक्षर 1 घटते हैं और संख्या 123 बढ़ती है, अतः अगला पद PN552 है।"
+  },
+  "sourceShift": "25 May 2026 Shift 1"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. AC100, EG280, ?, MO640, QS820",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। AC100, EG280, ?, MO640, QS820"
+  },
+  "options": {
+   "en": [
+    "HK460",
+    "IJ470",
+    "JL450",
+    "IK460"
+   ],
+   "hi": [
+    "HK460",
+    "IJ470",
+    "JL450",
+    "IK460"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters +4, number +180",
+   "en": "Both letters rise by 4 (AC, EG, IK, MO, QS) and the number rises by 180 each time, giving IK460.",
+   "hi": "दोनों अक्षर 4 बढ़ते हैं (AC, EG, IK, MO, QS) और संख्या हर बार 180 बढ़ती है, अतः IK460 मिलेगा।"
+  },
+  "sourceShift": "25 May 2026 Shift 2"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. KQ121, ?, QY81, TC64, WG49",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। KQ121, ?, QY81, TC64, WG49"
+  },
+  "options": {
+   "en": [
+    "MU100",
+    "MV100",
+    "NU100",
+    "NV100"
+   ],
+   "hi": [
+    "MU100",
+    "MV100",
+    "NU100",
+    "NV100"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "First +3, second +4, squares descending",
+   "en": "First letters rise by 3 (K, N, Q, T, W), second by 4 (Q, U, Y, C, G), and numbers are 11², 10², 9², 8², 7². Missing term is NU100.",
+   "hi": "पहले अक्षर 3 बढ़ते हैं (K, N, Q, T, W), दूसरे 4 (Q, U, Y, C, G), और संख्याएँ 11², 10², 9², 8², 7² हैं। लुप्त पद NU100 है।"
+  },
+  "sourceShift": "25 May 2026 Shift 3"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. BF120, ?, JN480, NR660, RV840",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। BF120, ?, JN480, NR660, RV840"
+  },
+  "options": {
+   "en": [
+    "FI310",
+    "EK320",
+    "FJ300",
+    "GI300"
+   ],
+   "hi": [
+    "FI310",
+    "EK320",
+    "FJ300",
+    "GI300"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "+4, +4, +180",
+   "en": "First and second letters each move +4 (B→F→J, F→J→N) and the number rises by 180, giving FJ300.",
+   "hi": "पहला और दूसरा अक्षर प्रत्येक +4 बढ़ता है (B→F→J, F→J→N) और संख्या 180 बढ़ती है, अतः FJ300।"
+  },
+  "sourceShift": "26 May 2026 Shift 1"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. PKS200, QPR500, NMQ800, MNP1600, LOO3200, KPN6400",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए। PKS200, QPR500, NMQ800, MNP1600, LOO3200, KPN6400"
+  },
+  "options": {
+   "en": [
+    "KPN6400",
+    "MNP1600",
+    "LOO3200",
+    "QPR500"
+   ],
+   "hi": [
+    "KPN6400",
+    "MNP1600",
+    "LOO3200",
+    "QPR500"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Check each component's pattern.",
+   "keyConcept": "-1, +1, -1, ×2",
+   "en": "The pattern should give PKS200, OLR400, NMQ800, MNP1600, LOO3200, KPN6400 (first -1, second +1, third -1, number ×2), so QPR500 is wrong.",
+   "hi": "पैटर्न से PKS200, OLR400, NMQ800, MNP1600, LOO3200, KPN6400 बनना चाहिए (पहला -1, दूसरा +1, तीसरा -1, संख्या ×2), अतः QPR500 गलत है।"
+  },
+  "sourceShift": "26 May 2026 Shift 1"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WZA400, ?, ADW288, CFU232, EHS176",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। WZA400, ?, ADW288, CFU232, EHS176"
+  },
+  "options": {
+   "en": [
+    "ZAZ333",
+    "XCX334",
+    "YBY344",
+    "ZBY343"
+   ],
+   "hi": [
+    "ZAZ333",
+    "XCX334",
+    "YBY344",
+    "ZBY343"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter and the number.",
+   "keyConcept": "+2, +2, -2, -56",
+   "en": "First letter +2, second +2 (Z→B), third -2 (A→Y) and number -56 give YBY344.",
+   "hi": "पहला अक्षर +2, दूसरा +2 (Z→B), तीसरा -2 (A→Y) और संख्या -56 से YBY344 मिलता है।"
+  },
+  "sourceShift": "26 May 2026 Shift 1"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MOU75, ?, GIO168.75, DFL253.125, ACI379.6875",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MOU75, ?, GIO168.75, DFL253.125, ACI379.6875"
+  },
+  "options": {
+   "en": [
+    "JRL111.5",
+    "LRJ111.05",
+    "JLR112.5",
+    "RJL112.05"
+   ],
+   "hi": [
+    "JRL111.5",
+    "LRJ111.05",
+    "JLR112.5",
+    "RJL112.05"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -3, number ×1.5",
+   "en": "Each letter moves back 3 (MOU→JLR→GIO) and the number multiplies by 1.5 (75→112.5→168.75), giving JLR112.5.",
+   "hi": "प्रत्येक अक्षर 3 पीछे जाता है (MOU→JLR→GIO) और संख्या 1.5 से गुणा होती है (75→112.5→168.75), अतः JLR112.5।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FLC103, ?, HJE519, IIF727, JHG935",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। FLC103, ?, HJE519, IIF727, JHG935"
+  },
+  "options": {
+   "en": [
+    "DJK312",
+    "DGK309",
+    "KJD310",
+    "GKD311"
+   ],
+   "hi": [
+    "DJK312",
+    "DGK309",
+    "KJD310",
+    "GKD311"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track each letter and the number.",
+   "keyConcept": "+1, -1, +1, +208",
+   "en": "First letter +1, second -1, third +1 and number +208 give GKD311 (103+208=311, then 519).",
+   "hi": "पहला अक्षर +1, दूसरा -1, तीसरा +1 और संख्या +208 से GKD311 मिलता है (103+208=311, फिर 519)।"
+  },
+  "sourceShift": "26 May 2026 Shift 2"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAL5, LYI7.5, KWF11.25, ?, ISZ25.3125",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MAL5, LYI7.5, KWF11.25, ?, ISZ25.3125"
+  },
+  "options": {
+   "en": [
+    "CDV16.885",
+    "JUC16.875",
+    "JBI16.785",
+    "UTK16.795"
+   ],
+   "hi": [
+    "CDV16.885",
+    "JUC16.875",
+    "JBI16.785",
+    "UTK16.795"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -1,-2,-3; number x1.5",
+   "en": "Letters fall by 1, 2, 3 giving JUC, and 11.25 x 1.5 = 16.875.",
+   "hi": "अक्षर 1, 2, 3 घटकर JUC देते हैं, और 11.25 x 1.5 = 16.875 है।"
+  },
+  "sourceShift": "26 May 2026 Shift 3"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PC868, SZ736, VW604, ?, BQ340",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। PC868, SZ736, VW604, ?, BQ340"
+  },
+  "options": {
+   "en": [
+    "YT472",
+    "ZU442",
+    "TT427",
+    "XS447"
+   ],
+   "hi": [
+    "YT472",
+    "ZU442",
+    "TT427",
+    "XS447"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter-Number Series",
+   "en": "First letters +3, second -3, numbers -132 each step, giving YT472.",
+   "hi": "पहले अक्षर +3, दूसरे -3, संख्याएँ हर चरण में -132, अतः YT472।"
+  },
+  "sourceShift": "27 May 2026 Shift 2"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. WCD100, YEB204, AGZ308, ?, EKV516",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। WCD100, YEB204, AGZ308, ?, EKV516"
+  },
+  "options": {
+   "en": [
+    "EHW420",
+    "CIX412",
+    "BJY421",
+    "DIX402"
+   ],
+   "hi": [
+    "EHW420",
+    "CIX412",
+    "BJY421",
+    "DIX402"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solve step by step and match the option.",
+   "keyConcept": "Letter-Number Series",
+   "en": "First +2, second +2, third -2, numbers +104, giving CIX412.",
+   "hi": "पहले +2, दूसरे +2, तीसरे -2, संख्याएँ +104, अतः CIX412।"
+  },
+  "sourceShift": "27 May 2026 Shift 3"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 12,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. FV200, CY319, ZB438, ?, TH676",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। FV200, CY319, ZB438, ?, TH676"
+  },
+  "options": {
+   "en": [
+    "DX585",
+    "EV558",
+    "XV575",
+    "WE557"
+   ],
+   "hi": [
+    "DX585",
+    "EV558",
+    "XV575",
+    "WE557"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "-3 / +3 / +119",
+   "en": "First letters fall by 3 (F, C, Z, W, T), second letters rise by 3 (V, Y, B, E, H) and numbers rise by 119 (200, 319, 438, 557, 676), giving WE557.",
+   "hi": "पहले अक्षर 3 घटते हैं (F, C, Z, W, T), दूसरे अक्षर 3 बढ़ते हैं (V, Y, B, E, H) और संख्याएँ 119 बढ़ती हैं (200, 319, 438, 557, 676), अतः WE557 मिलता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 13,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. TOW1000, SKP947, RHJ894, QCB841, PYU788, OUN735",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। TOW1000, SKP947, RHJ894, QCB841, PYU788, OUN735"
+  },
+  "options": {
+   "en": [
+    "PYU788",
+    "OUN735",
+    "RHJ894",
+    "SKP947"
+   ],
+   "hi": [
+    "PYU788",
+    "OUN735",
+    "RHJ894",
+    "SKP947"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter and number.",
+   "keyConcept": "-1 / -4 / -7 / -53",
+   "en": "First letters fall by 1, second by 4, third by 7 and numbers by 53. The third term should be RGI894, not RHJ894, so RHJ894 is the wrong term.",
+   "hi": "पहले अक्षर 1, दूसरे 4, तीसरे 7 और संख्याएँ 53 घटती हैं। तीसरा पद RGI894 होना चाहिए, RHJ894 नहीं, अतः RHJ894 गलत पद है।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MUC750, KSA614, IQY478, ?, EMU206",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। MUC750, KSA614, IQY478, ?, EMU206"
+  },
+  "options": {
+   "en": [
+    "GWO423",
+    "OWG433",
+    "GOW342",
+    "WOG341"
+   ],
+   "hi": [
+    "GWO423",
+    "OWG433",
+    "GOW342",
+    "WOG341"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "-2 letters, -136 number",
+   "en": "Each letter falls by 2 and the number falls by 136 each time, giving GOW342 between IQY478 and EMU206.",
+   "hi": "प्रत्येक अक्षर 2 घटता है और संख्या हर बार 136 घटती है, अतः IQY478 और EMU206 के बीच GOW342 आता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 1"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "easy",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MZ200, KX172, ?, GT116, ER88",
+   "hi": "एक अनुक्रम दिया गया है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो अनुक्रम को पूरा करेगा। MZ200, KX172, ?, GT116, ER88"
+  },
+  "options": {
+   "en": [
+    "KS143",
+    "IV144",
+    "JT143",
+    "JS144"
+   ],
+   "hi": [
+    "KS143",
+    "IV144",
+    "JT143",
+    "JS144"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number.",
+   "keyConcept": "-2 letters, -28 number",
+   "en": "Each letter falls by 2 and the number falls by 28, giving IV144 between KX172 and GT116.",
+   "hi": "प्रत्येक अक्षर 2 घटता है और संख्या 28 घटती है, अतः KX172 और GT116 के बीच IV144 आता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. DOG16, HRE25, LUC36, PXA49, TAY64, YDV80",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। DOG16, HRE25, LUC36, PXA49, TAY64, YDV80"
+  },
+  "options": {
+   "en": [
+    "HRE25",
+    "YDV80",
+    "LUC36",
+    "DOG16"
+   ],
+   "hi": [
+    "HRE25",
+    "YDV80",
+    "LUC36",
+    "DOG16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track each track.",
+   "keyConcept": "+4/+3/-2, squares",
+   "en": "First letters rise by 4, second by 3, third fall by 2 and numbers are squares 16, 25, 36, 49, 64, 81. The last term should be XDV81, so YDV80 is wrong.",
+   "hi": "पहले अक्षर 4, दूसरे 3 बढ़ते हैं, तीसरे 2 घटते हैं और संख्याएँ वर्ग 16, 25, 36, 49, 64, 81 हैं। अंतिम पद XDV81 होना चाहिए, अतः YDV80 गलत है।"
+  },
+  "sourceShift": "29 May 2026 Shift 2"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. MAN5, ?, ESF11.25, AOB16.875, WKX25.3125",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। MAN5, ?, ESF11.25, AOB16.875, WKX25.3125"
+  },
+  "options": {
+   "en": [
+    "KVI6",
+    "JYK6.5",
+    "IWJ7.5",
+    "HYL7"
+   ],
+   "hi": [
+    "KVI6",
+    "JYK6.5",
+    "IWJ7.5",
+    "HYL7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "-4 letters, number x1.5",
+   "en": "Each letter falls by 4 and the number is multiplied by 1.5, so MAN5 gives IWJ7.5.",
+   "hi": "प्रत्येक अक्षर 4 घटता है और संख्या 1.5 से गुणा होती है, अतः MAN5 से IWJ7.5 मिलता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. ICE137, OIK274, UOQ411, AUW548, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। ICE137, OIK274, UOQ411, AUW548, ?"
+  },
+  "options": {
+   "en": [
+    "AGC683",
+    "GAC685",
+    "ACG684",
+    "CAG686"
+   ],
+   "hi": [
+    "AGC683",
+    "GAC685",
+    "ACG684",
+    "CAG686"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "+6 letters, +137 number",
+   "en": "Each letter rises by 6 and the number rises by 137, so AUW548 gives GAC685.",
+   "hi": "प्रत्येक अक्षर 6 बढ़ता है और संख्या 137 बढ़ती है, अतः AUW548 से GAC685 मिलता है।"
+  },
+  "sourceShift": "29 May 2026 Shift 3"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "hard",
+  "question": {
+   "en": "A series is given with one term wrong. Select that wrong term from the given alternatives. CYE899, ABI756, YEM613, XHR470, UKU327, SNY184",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन करें। CYE899, ABI756, YEM613, XHR470, UKU327, SNY184"
+  },
+  "options": {
+   "en": [
+    "XHR470",
+    "YEM613",
+    "SNY184",
+    "CYE942"
+   ],
+   "hi": [
+    "XHR470",
+    "YEM613",
+    "SNY184",
+    "CYE942"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track each letter and number.",
+   "keyConcept": "-2,+3,+4 letters, -143 number",
+   "en": "Letters should shift -2, +3, +4 and numbers fall by 143, giving WHQ470 at the fourth place; XHR470 is wrong.",
+   "hi": "अक्षर -2, +3, +4 बदलने चाहिए और संख्या 143 घटती है, जिससे चौथे स्थान पर WHQ470 आता है; XHR470 गलत है।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphanumeric Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. COM15, FRP22.5, IUS33.75, ?, OAY75.9375",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। COM15, FRP22.5, IUS33.75, ?, OAY75.9375"
+  },
+  "options": {
+   "en": [
+    "LXV50.625",
+    "XVL50.605",
+    "VXL50.585",
+    "LUX50.625"
+   ],
+   "hi": [
+    "LXV50.625",
+    "XVL50.605",
+    "VXL50.585",
+    "LUX50.625"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "+3 letters, number x1.5",
+   "en": "Each letter rises by 3 and the number is multiplied by 1.5, so IUS33.75 gives LXV50.625.",
+   "hi": "प्रत्येक अक्षर 3 बढ़ता है और संख्या 1.5 से गुणा होती है, अतः IUS33.75 से LXV50.625 मिलता है।"
+  },
+  "sourceShift": "30 May 2026 Shift 1"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 14,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. PC356, ?, LY300, JW272, HU244",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। PC356, ?, LY300, JW272, HU244"
+  },
+  "options": {
+   "en": [
+    "NA328",
+    "OF327",
+    "NF329",
+    "OE328"
+   ],
+   "hi": [
+    "NA328",
+    "OF327",
+    "NF329",
+    "OE328"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters -2, number -28",
+   "en": "Both letters move back 2 each step and the number falls by 28. After PC356 comes NA328, then LY300.",
+   "hi": "दोनों अक्षर हर चरण में 2 पीछे जाते हैं और संख्या 28 घटती है। PC356 के बाद NA328, फिर LY300 आता है।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 15,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. DAS106, ?, FCU288, GDV379, HEW470",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। DAS106, ?, FCU288, GDV379, HEW470"
+  },
+  "options": {
+   "en": [
+    "TEB199",
+    "BET198",
+    "EBT197",
+    "BTE196"
+   ],
+   "hi": [
+    "TEB199",
+    "BET198",
+    "EBT197",
+    "BTE196"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter column.",
+   "keyConcept": "Letters +1, number +91",
+   "en": "Each letter moves forward 1 (D-E-F-G-H, A-B-C-D-E, S-T-U-V-W) and the number rises by 91. The missing term is EBT197.",
+   "hi": "प्रत्येक अक्षर 1 आगे बढ़ता है (D-E-F-G-H, A-B-C-D-E, S-T-U-V-W) और संख्या 91 बढ़ती है। लुप्त पद EBT197 है।"
+  },
+  "sourceShift": "30 May 2026 Shift 2"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 17,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RSU46, STV137, TUW228, UVX319, ?",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए जो श्रृंखला को पूरा करेगा। RSU46, STV137, TUW228, UVX319, ?"
+  },
+  "options": {
+   "en": [
+    "VWY411",
+    "VWY410",
+    "WVY409",
+    "YVW410"
+   ],
+   "hi": [
+    "VWY411",
+    "VWY410",
+    "WVY409",
+    "YVW410"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Track letters and number separately.",
+   "keyConcept": "Letters +1, number +91",
+   "en": "Each letter moves +1 and the number rises by 91: UVX319 → VWY410.",
+   "hi": "प्रत्येक अक्षर +1 होता है और संख्या 91 बढ़ती है: UVX319 → VWY410।"
+  },
+  "sourceShift": "30 May 2026 Shift 3",
+  "sourceNote": "Four-letter option A replaced with a proper distractor. Original defect note: DEFECT: option A shown as 'WYVV411' (four letters) on the source page; kept as shown, answer unaffected. Verify against official paper before publishing."
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 18,
+  "part": "A",
+  "partDVariant": null,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Letter-Number Series",
+  "chapter": "Alphanumeric Series",
+  "difficulty": "medium",
+  "question": {
+   "en": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series. RNY823, SMZ650, ?, UKB304, VJC131",
+   "hi": "एक श्रृंखला दी गई है जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनें जो श्रृंखला को पूरा करेगा। RNY823, SMZ650, ?, UKB304, VJC131"
+  },
+  "options": {
+   "en": [
+    "LAT446",
+    "ALT476",
+    "TLA477",
+    "LTA447"
+   ],
+   "hi": [
+    "LAT446",
+    "ALT476",
+    "TLA477",
+    "LTA447"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Track each letter column.",
+   "keyConcept": "+1,-1,+1, number -173",
+   "en": "The first and third letters move +1, the second moves -1, and the number falls by 173. The missing term is TLA477.",
+   "hi": "पहला और तीसरा अक्षर +1, दूसरा -1 जाता है और संख्या 173 घटती है। लुप्त पद TLA477 है।"
+  },
+  "sourceShift": "30 May 2026 Shift 3"
+ }
+]
