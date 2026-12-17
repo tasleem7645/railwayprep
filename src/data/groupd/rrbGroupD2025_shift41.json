@@ -880,8 +880,8 @@
       "approach": "Official Answer: Option C (**655%**).",
       "keyConcept": "2-Year Compound Growth Rate: R = (√K − 1) × 100%",
       "optionTrick": {
-        "en": "Formula is simply **$(\\sqrt{57} - 1) \\times 100$**! Estimate $\\sqrt{57}$ near $7^2=49$ (≈ 7.550) \\Rightarrow \\mathbf{655%}!",
-        "hi": "सीधा सूत्र **$(\\sqrt{57} - 1) \\times 100$** लगाएँ! $\\sqrt{57} \\approx 7.550$ से (\\sqrt{57} - 1) \\times 100 \\approx \\mathbf{655%} तुरंत मिलता है!"
+        "en": "Formula is simply **$(\\sqrt{57} - 1) \\times 100$**! Estimate $\\sqrt{57}$ near $7^2=49$ (≈ 7.550) $\\Rightarrow \\mathbf{655%}$!",
+        "hi": "सीधा सूत्र **$(\\sqrt{57} - 1) \\times 100$** लगाएँ! $\\sqrt{57} \\approx 7.550$ से ($\\sqrt{57} - 1) \\times 100 \\approx \\mathbf{655%}$ तुरंत मिलता है!"
       },
       "methods": [
         {
@@ -898,8 +898,8 @@
           "tone": "teal",
           "formula": "$P\\left(1 + \\frac{R}{100}\\right)^2 = 57P \\implies R = (\\sqrt{57} - 1) \\times 100$",
           "steps": {
-            "en": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$.\n2) R = (7.5498 - 1) \\times 100 \\approx \\mathbf{655%}.",
-            "hi": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$।\n2) R = (7.5498 - 1) \\times 100 \\approx \\mathbf{655%}।"
+            "en": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$.\n2) R = (7.5498 - 1) $\\times 100 \\approx \\mathbf{655%}$.",
+            "hi": "1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$।\n2) R = (7.5498 - 1) $\\times 100 \\approx \\mathbf{655%}$।"
           }
         },
         {
@@ -916,12 +916,12 @@
           "tone": "emerald",
           "steps": {
             "en": "Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **655%** (Option C).",
-            "hi": "निकटतम पूर्ण वर्ग के उपयोग से \\sqrt{57} \\approx 7.550 \\Rightarrow R \\approx \\mathbf{655%} (विकल्प C)।"
+            "hi": "निकटतम पूर्ण वर्ग के उपयोग से $\\sqrt{57} \\approx 7.550 \\Rightarrow R \\approx \\mathbf{655%} ($विकल्प C)।"
           }
         }
       ],
-      "en": "Method 1: Compound Amount Equation (1 + r)^2 = K: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$.\n2) R = (7.5498 - 1) \\times 100 \\approx \\mathbf{655%}.\n\nMethod 2: Fast Square-Root Approximation: Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **655%** (Option C).",
-      "hi": "विधि 1: चक्रवृद्धि मिश्रधन समीकरण: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$।\n2) R = (7.5498 - 1) \\times 100 \\approx \\mathbf{655%}।\n\nविधि 2: वर्गमूल सन्निकटन ट्रिक: निकटतम पूर्ण वर्ग के उपयोग से \\sqrt{57} \\approx 7.550 \\Rightarrow R \\approx \\mathbf{655%} (विकल्प C)।"
+      "en": "Method 1: Compound Amount Equation (1 + r)^2 = K: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$.\n2) R = (7.5498 - 1) $\\times 100 \\approx \\mathbf{655%}$.\n\nMethod 2: Fast Square-Root Approximation: Using $\\sqrt{a^2 + b} \\approx a + \\frac{b}{2a}$: subtract 1 and multiply by 100 gives **655%** (Option C).",
+      "hi": "विधि 1: चक्रवृद्धि मिश्रधन समीकरण: 1) $\\left(1 + \\frac{R}{100}\\right)^2 = 57 \\Rightarrow 1 + \\frac{R}{100} = \\sqrt{57} \\approx 7.5498$।\n2) R = (7.5498 - 1) $\\times 100 \\approx \\mathbf{655%}$।\n\nविधि 2: वर्गमूल सन्निकटन ट्रिक: निकटतम पूर्ण वर्ग के उपयोग से $\\sqrt{57} \\approx 7.550 \\Rightarrow R \\approx \\mathbf{655%} ($विकल्प C)।"
     }
   },
   {
@@ -1923,7 +1923,7 @@
     "topic": "Pythagorean Identities • RRB Group D Level-1 (20 Aug 2026 Shift 41)",
     "question": {
       "en": "If $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$, then find the value of $\\cos \\theta - \\sin \\theta$:",
-      "hi": "यदि है , तो का मान ज्ञात कीजिए।"
+      "hi": "यदि $\\sin \\theta + \\cos \\theta = \\sqrt{2} \\cos \\theta$ है, तो $\\cos \\theta - \\sin \\theta$ का मान ज्ञात कीजिए।"
     },
     "options": {
       "en": [
