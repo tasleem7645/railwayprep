@@ -412,6 +412,15 @@ export default function HomeExactA({
       meta: '409 Tests  •  36 Shifts  •  72 Free',
       action: () => openAction('ssc-mts'),
     },
+    {
+      id: 'ssc-cgl',
+      title: 'SSC CGL Tier-II',
+      sub: 'Paper-I + JSO + AAO + DEST',
+      pill: 'Merit 390 / 590',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '160 Tests  •  13 Papers  •  86 Free',
+      action: () => openAction('ssc-cgl-tier-2'),
+    },
   ];
 
   const trendingItems = [
@@ -992,7 +1001,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 4,090+ →
+              Browse All 4,250+ →
             </button>
           </div>
 

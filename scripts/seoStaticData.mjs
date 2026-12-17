@@ -496,6 +496,71 @@ EXAM_LANDING_STATIC['hi/ssc-mts'] = {
   ],
 };
 
+
+// SSC CGL Tier-II landing static mirror. Paper-I merit 390, Computer + DEST
+// qualifying, JSO/AAO combined merit 590. Previous-year questions compiled
+// for practice with held-on dates; not an official SSC publication. The
+// 2025-cycle JSO Statistics paper is not available from any free source.
+EXAM_LANDING_STATIC['ssc-cgl-tier-2'] = {
+  board: 'ssc',
+  crumb: 'SSC CGL Tier-II',
+  heading: 'SSC CGL Tier-II — Paper-I, JSO, AAO & DEST Mock Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-cgl', label: 'SSC CGL Tier-II free Paper-I mock (2025 cycle, held 19 Jan 2026)' },
+    { href: '/mock-tests?exam=ssc-cgl', label: 'SSC CGL Tier-II sectional & chapter-wise tests' },
+    { href: '/tools/ssc-cgl-dest-typing-test', label: 'SSC CGL DEST typing practice (free)' },
+  ],
+  guide: { href: '/ssc-cgl-tier-2', label: 'SSC CGL Tier-II pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL answer key score checker' },
+  otherExam: { href: '/ssc-gd', label: 'SSC GD Constable' },
+  patternTitle: 'SSC CGL Tier-II Paper-I Exam Pattern',
+  patternNote: 'Paper-I: 150 questions, sectional timer Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes; +3 / −1. Merit is Section-I (180) + Section-II (210) = 390. Computer Knowledge (Section-III) and DEST (Section-IV, about 2,000 key depressions in 15 minutes) are qualifying only; every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). English section is English only. JSO Paper-II Statistics and AAO Paper-III (100 questions, +2 / −0.50) take combined merit to 590. 13 previous-year papers (Paper-I 8, JSO 3, AAO 2; 2022–2025 cycles, held-on dates shown) are available here as 160 tests (86 free). Previous-year questions compiled for practice, not an official SSC publication; the 2025-cycle JSO Statistics paper is not available from any free source and is not included.',
+  patternRows: [
+    ['Section-I (30 + 30 min)', 'Mathematical Abilities + Reasoning & General Intelligence', '30 + 30', '180'],
+    ['Section-II (40 + 20 min)', 'English Language & Comprehension (English only) + General Awareness', '45 + 25', '210'],
+    ['Section-III (15 min, Qualifying)', 'Computer Knowledge', '20', '60 (qualifying)'],
+    ['Section-IV (15 min, Qualifying)', 'DEST — about 2,000 key depressions typing task', '1 task', 'Qualifying'],
+    ['Paper-II JSO / Paper-III AAO (120 min)', 'Statistics / Finance & Economics — combined merit with Paper-I', '100', '200 (merit 590)'],
+  ],
+  faqs: [
+    ['What is the SSC CGL Tier-II Paper-I pattern?', '150 questions: Mathematical Abilities 30, Reasoning 30, English 45, General Awareness 25 and Computer Knowledge 20, with sectional time limits of 30, 30, 40, 20 and 15 minutes. Marking is +3 for correct and −1 for wrong. Merit is Section-I (180) + Section-II (210) = 390; Computer Knowledge is qualifying only.'],
+    ['How do JSO and AAO merit work?', 'JSO candidates also take Paper-II Statistics and AAO candidates take Paper-III Finance & Economics — 100 questions each, +2 / −0.50. Combined merit with Paper-I is out of 590; a standalone JSO or AAO paper is scored out of 200.'],
+    ['What is DEST and what are the error limits?', 'DEST is a qualifying typing task of about 2,000 key depressions in 15 minutes, mandatory for all posts. Maximum errors: UR 20%, OBC/EWS 25%, all other categories 30%. DEST-prescribed and computer-proficiency posts have a higher standard fixed separately by SSC.'],
+    ['Which papers and how many tests are available here?', '13 full papers: Paper-I 2025 cycle (held 19 Jan 2026), 2024 cycle (held 18 and 20 Jan 2025), 2023 cycle (held 26 Oct 2023), 2022 cycle (held 2, 3, 6 and 7 Mar 2023); JSO 2024, 2023 and 2022; AAO 2023 and 2022 — 160 tests with sectionals and chapter-wise sets. The 2025-cycle JSO Statistics paper is not available from any free source, so it is not included.'],
+    ['Which SSC CGL Tier-II tests are free?', '86 tests are free: the 2025-cycle Paper-I full paper and its 5 sectional tests, the JSO 2024 full paper, the AAO 2023 full paper, Part 1 of every chapter-wise set, and DEST typing practice.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-cgl-tier-2'] = {
+  ...EXAM_LANDING_STATIC['ssc-cgl-tier-2'], lang: 'hi',
+  crumb: 'SSC CGL Tier-II',
+  heading: 'SSC CGL Tier-II — Paper-I, JSO, AAO और DEST मॉक टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-cgl', label: 'SSC CGL Tier-II मुफ़्त Paper-I मॉक (2025 चक्र, 19 जनवरी 2026 को आयोजित)' },
+    { href: '/mock-tests?exam=ssc-cgl', label: 'SSC CGL Tier-II सेक्शनल व अध्यायवार टेस्ट' },
+    { href: '/tools/ssc-cgl-dest-typing-test', label: 'SSC CGL DEST टाइपिंग अभ्यास (मुफ़्त)' },
+  ],
+  guide: { href: '/hi/ssc-cgl-tier-2', label: 'SSC CGL Tier-II पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+  patternTitle: 'SSC CGL Tier-II Paper-I परीक्षा पैटर्न',
+  patternNote: 'Paper-I: 150 प्रश्न, सेक्शनल टाइमर गणित 30, तर्कशक्ति 30, English 40, सामान्य जागरूकता 20, Computer 15 मिनट; +3 / −1। मेरिट Section-I (180) + Section-II (210) = 390 है। Computer Knowledge (Section-III) और DEST (Section-IV, 15 मिनट में लगभग 2,000 की-डिप्रेशन) केवल अर्हक हैं; हर अनुभाग में अलग-अलग अर्हता ज़रूरी है (UR 30%, OBC/EWS 25%, अन्य 20%)। English अनुभाग केवल English में होता है। JSO Paper-II Statistics और AAO Paper-III (100 प्रश्न, +2 / −0.50) से संयुक्त मेरिट 590 होती है। यहाँ 13 पिछले वर्ष के पेपर (Paper-I 8, JSO 3, AAO 2; 2022–2025 चक्र, आयोजित तिथि सहित) 160 टेस्ट के रूप में उपलब्ध हैं (86 मुफ़्त)। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं; 2025 चक्र का JSO Statistics पेपर किसी मुफ़्त स्रोत से उपलब्ध नहीं है और शामिल नहीं है।',
+  patternRows: [
+    ['Section-I (30 + 30 मिनट)', 'गणितीय योग्यता + तर्कशक्ति व सामान्य बुद्धिमत्ता', '30 + 30', '180'],
+    ['Section-II (40 + 20 मिनट)', 'English Language & Comprehension (केवल English) + सामान्य जागरूकता', '45 + 25', '210'],
+    ['Section-III (15 मिनट, अर्हक)', 'Computer Knowledge', '20', '60 (अर्हक)'],
+    ['Section-IV (15 मिनट, अर्हक)', 'DEST — लगभग 2,000 की-डिप्रेशन टाइपिंग कार्य', '1 कार्य', 'अर्हक'],
+    ['Paper-II JSO / Paper-III AAO (120 मिनट)', 'Statistics / Finance व Economics — Paper-I के साथ संयुक्त मेरिट', '100', '200 (मेरिट 590)'],
+  ],
+  faqs: [
+    ['SSC CGL Tier-II Paper-I का पैटर्न क्या है?', '150 प्रश्न: गणितीय योग्यता 30, तर्कशक्ति 30, English 45, सामान्य जागरूकता 25 और Computer Knowledge 20, अनुभागवार समय-सीमा 30, 30, 40, 20 और 15 मिनट। सही पर +3 और गलत पर −1 है। मेरिट Section-I (180) + Section-II (210) = 390 है; Computer Knowledge केवल अर्हक है।'],
+    ['JSO और AAO की मेरिट कैसे काम करती है?', 'JSO अभ्यर्थी Paper-II Statistics और AAO अभ्यर्थी Paper-III Finance व Economics भी देते हैं — प्रत्येक 100 प्रश्न, +2 / −0.50। Paper-I के साथ संयुक्त मेरिट 590 में से होती है; अकेला JSO या AAO पेपर 200 में से स्कोर होता है।'],
+    ['DEST क्या है और त्रुटि सीमाएँ क्या हैं?', 'DEST 15 मिनट में लगभग 2,000 की-डिप्रेशन का अर्हक टाइपिंग कार्य है, सभी पदों के लिए अनिवार्य। अधिकतम त्रुटि: UR 20%, OBC/EWS 25%, अन्य सभी श्रेणियाँ 30%। DEST-निर्धारित और कंप्यूटर-दक्षता पदों के लिए SSC अलग से उच्च मानक तय करता है।'],
+    ['यहाँ कौन-से पेपर और कितने टेस्ट उपलब्ध हैं?', '13 फुल पेपर: Paper-I 2025 चक्र (19 जनवरी 2026 को आयोजित), 2024 चक्र (18 व 20 जनवरी 2025), 2023 चक्र (26 अक्टूबर 2023), 2022 चक्र (2, 3, 6 व 7 मार्च 2023); JSO 2024, 2023 व 2022; AAO 2023 व 2022 — सेक्शनल और अध्यायवार सेट सहित 160 टेस्ट। 2025 चक्र का JSO Statistics पेपर किसी मुफ़्त स्रोत से उपलब्ध नहीं है, इसलिए शामिल नहीं है।'],
+    ['कौन-से SSC CGL Tier-II टेस्ट मुफ़्त हैं?', '86 टेस्ट मुफ़्त हैं: 2025 चक्र का Paper-I फुल पेपर और उसके 5 सेक्शनल टेस्ट, JSO 2024 फुल पेपर, AAO 2023 फुल पेपर, हर अध्यायवार सेट का Part 1 और DEST टाइपिंग अभ्यास।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {

@@ -1125,7 +1125,7 @@ export default function TestResultModal({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
-                        {scored.sessionI && scored.sessionII ? 'Session-II Merit Score' : 'Total Score'}
+                        {scored.isGroupScored ? 'Paper-I Merit Score (Section-I + Section-II)' : scored.sessionI && scored.sessionII ? 'Session-II Merit Score' : 'Total Score'}
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
                         <span className="font-display text-4xl sm:text-[42px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums leading-none">
@@ -1470,6 +1470,36 @@ export default function TestResultModal({
                     Merit is decided on Session-II only. Session-I is qualifying, and the minimum qualifying percentage applies to both sessions. The final cutoff is state-wise — check it with the{' '}
                     <a href="/tools/ssc-mts-answer-key-calculator" className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">SSC MTS Answer Key Checker</a>.
                     {' '}Combined total: {scored.totalScore}/{scored.totalMaxMarks}.
+                  </p>
+                </section>
+              )}
+
+              {scored.isGroupScored && (
+                <section className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs" aria-label="SSC CGL Tier-II section scores">
+                  <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">SSC CGL Tier-II Paper-I — Merit /390 + Computer Qualifying</h2>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {scored.scoringGroups.map((grp) => {
+                      const pct = mtsQualifyingPct(savedCutoffContext.savedCat);
+                      const need = Math.ceil((grp.maxMarks * pct) / 100);
+                      const qualified = grp.score >= need;
+                      return (
+                        <div key={grp.key} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">{grp.label}{grp.merit ? '' : ' — not in merit'}</div>
+                          <div className="mt-1 text-2xl font-extrabold tabular-nums text-[#102A43] dark:text-[#F8FAFC]">{grp.score}<span className="text-sm text-[#68707A]">/{grp.maxMarks}</span></div>
+                          <div className="mt-1 text-xs text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
+                            Correct {grp.correct} · Wrong {grp.wrong} · Skipped {grp.unattempted} · Negative deducted {grp.negativeDeducted}
+                          </div>
+                          <div className={`mt-2 inline-flex px-2.5 py-1 rounded-full text-[11px] font-extrabold ${qualified ? 'bg-[#DCFCE7] text-[#15803D] dark:bg-[#16A34A]/20 dark:text-[#4ADE80]' : 'bg-[#FEE2E2] text-[#B91C1C] dark:bg-[#DC2626]/20 dark:text-[#F87171]'}`}>
+                            {qualified ? `Qualifying ${pct}% cleared (${savedCutoffContext.savedCat} needs ${need})` : `Below qualifying ${pct}% (${savedCutoffContext.savedCat} needs ${need})`}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[#5B6570] dark:text-[#94A3B8]">
+                    Merit is Section-I (180) + Section-II (210) = 390. Computer Knowledge (Section-III) and DEST are qualifying only, and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). JSO/AAO combined merit is /590. Check cutoffs with the{' '}
+                    <a href="/tools/ssc-cgl-answer-key-calculator" className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">SSC CGL Answer Key Checker</a>.
+                    {' '}Paper total including Computer: {scored.totalScore}/{scored.totalMaxMarks}.
                   </p>
                 </section>
               )}

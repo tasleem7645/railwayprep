@@ -138,7 +138,7 @@ export default function TestSeriesExplorer({
   const stageOptions = useMemo(() => {
     if (!effectiveExam) return [];
     return effectiveExam.stages.map((st) => {
-      const items = st.isCbatSimulator
+      const items = (st.isCbatSimulator || st.isDestTool)
         ? []
         : dedupeItems(
             annotatedCatalog.filter(
@@ -199,7 +199,7 @@ export default function TestSeriesExplorer({
   }, [effectiveExam, effectiveStage, examStageItems]);
 
   const effectiveYearKey = useMemo(() => {
-    if (effectiveStage?.isCbatSimulator) return null;
+    if (effectiveStage?.isCbatSimulator || effectiveStage?.isDestTool) return null;
     if (currentSel.yearKey) {
       if (currentSel.yearKey === 'all' && !effectiveStage?.isTradeStage) return 'all';
       if (yearOptions.some((y) => y.key === currentSel.yearKey)) return currentSel.yearKey;
@@ -224,7 +224,7 @@ export default function TestSeriesExplorer({
   const isChapterMastery = chapterMasterySlugs.size > 0;
 
   const availableModes = useMemo(() => {
-    if (effectiveStage?.isCbatSimulator) return [];
+    if (effectiveStage?.isCbatSimulator || effectiveStage?.isDestTool) return [];
     const allowed = effectiveStage?.modes || ['full', 'sectional', 'subject'];
     const isCatalogWarming = railwayTests.length <= 20;
     return allowed.filter((m) => {
@@ -237,6 +237,7 @@ export default function TestSeriesExplorer({
   }, [effectiveStage, railwayTests.length, fullItems.length, sectionalItems.length, chapterItems.length]);
 
   const effectiveModeKey = useMemo(() => {
+    if (effectiveStage?.isDestTool) return 'dest';
     if (effectiveStage?.isCbatSimulator) return 'cbat';
     if (currentSel.modeKey && (currentSel.modeKey === 'all' || availableModes.includes(currentSel.modeKey))) {
       return currentSel.modeKey;
@@ -302,7 +303,7 @@ export default function TestSeriesExplorer({
   }, [effectiveExam?.key, effectiveCbtKey, effectiveYearKey, effectiveModeKey, effectiveSectionKey, effectiveTradeKey]);
 
   const baseContentItems = useMemo(() => {
-    if (effectiveStage?.isCbatSimulator || effectiveModeKey === 'subject') return [];
+    if (effectiveStage?.isCbatSimulator || effectiveStage?.isDestTool || effectiveModeKey === 'subject') return [];
     if (effectiveStage?.branchStage) {
       const branchItems = effectiveTradeKey === 'all'
         ? tradeModeItems
@@ -548,7 +549,7 @@ export default function TestSeriesExplorer({
                               examKey: effectiveExam.key,
                               cbtKey: st.key,
                               yearKey: null,
-                              modeKey: st.isCbatSimulator ? 'cbat' : null,
+                              modeKey: st.isDestTool ? 'dest' : st.isCbatSimulator ? 'cbat' : null,
                               sectionKey: null,
                               tradeKey: null,
                             })}
@@ -575,7 +576,7 @@ export default function TestSeriesExplorer({
               )}
 
               {/* ROW 3: YEAR */}
-              {!effectiveStage?.isCbatSimulator && yearOptions.length > 0 && (
+              {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && yearOptions.length > 0 && (
                 <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
                   <span className="w-16 shrink-0 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Year
@@ -892,7 +893,26 @@ export default function TestSeriesExplorer({
         )}
 
         {/* MAIN TEST GRID OR SPECIAL STAGE CONTENT (CBAT / Subject Practice) */}
-        {effectiveStage?.isCbatSimulator ? (
+        {effectiveStage?.isDestTool ? (
+          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">
+              FREE · QUALIFYING · 15 MINUTES
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+              SSC CGL Tier-II DEST Typing Practice
+            </h2>
+            <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
+              Data Entry Speed Test (Section-IV): about 2,000 key depressions in 15 minutes, qualifying for all posts. Maximum errors allowed: UR 20%, OBC/EWS 25%, all other categories 30%. DEST-prescribed and computer-proficiency posts have a higher standard fixed separately by SSC. Practice with the free DEST tool — passage, 15-minute timer, key-depression count and error percentage.
+            </p>
+            <a
+              href="/tools/ssc-cgl-dest-typing-test"
+              className="min-h-[46px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              Start Free DEST Typing Practice
+            </a>
+          </div>
+        ) : effectiveStage?.isCbatSimulator ? (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">
               FREE STAGE-3 SIMULATOR · 5 BATTERIES

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "RailwayPrep PRO — Railway CBT Mock Simulator & Notes",
   "short_name": "RailwayPrep",
-  "description": "4,090+ bilingual RRB + SSC GD & MTS CBT mock tests (Railway and SSC in separate sections), 21,483+ solved PYQs & NCERT Class 9-10 visual science labs.",
+  "description": "4,250+ bilingual RRB + SSC GD, MTS & CGL CBT mock tests (Railway and SSC in separate sections), 21,483+ solved PYQs & NCERT Class 9-10 visual science labs.",
   "start_url": "/?utm_source=pwa&utm_medium=app&utm_campaign=homescreen",
   "scope": "/",
   "display": "standalone",
@@ -38,7 +38,7 @@
     {
       "name": "CBT Mock Tests",
       "short_name": "Mocks",
-      "description": "Open 4,090+ RRB + SSC GD & MTS CBT Shift Papers",
+      "description": "Open 4,250+ RRB + SSC GD, MTS & CGL CBT Shift Papers",
       "url": "/mock-tests"
     },
     {

@@ -29,7 +29,7 @@ const EXCLUDED_EXACT = new Set([
 ]);
 
 const INCLUDED_PREFIXES = [
-  'rrb', 'rrb-', 'ssc-gd', 'ssc-mts', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
+  'rrb', 'rrb-', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-2', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
   'pyq/', 'current-affairs', 'daily-quiz', 'syllabus', 'books',
   'free-pdfs', 'guides', 'cutoff-predictor', 'shift-wise-marks-analysis',
   'toughest-questions', 'shift-questions', 'study-plan/',
@@ -56,10 +56,12 @@ function promoContext(routeKey = '') {
 
   // SSC routes (ssc-gd / ssc-mts / tools/ssc-*) get SSC copy, never the
   // Railway promo. Anchored so bssc/upsssc tool pages do not match.
-  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base.startsWith('tools/ssc-')
-    ? base.includes('ssc-mts')
-      ? { label: 'SSC MTS', search: '?exam=ssc-mts', count: '409' }
-      : { label: 'SSC GD', search: '?exam=ssc-gd', count: '567' }
+  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-2' || base.startsWith('tools/ssc-')
+    ? base.includes('ssc-cgl')
+      ? { label: 'SSC CGL Tier-II', search: '?exam=ssc-cgl', count: '160' }
+      : base.includes('ssc-mts')
+        ? { label: 'SSC MTS', search: '?exam=ssc-mts', count: '409' }
+        : { label: 'SSC GD', search: '?exam=ssc-gd', count: '567' }
     : null;
   const exam = sscExam || EXAM_CONTEXTS.find((e) => e.match.some((m) => base.includes(m))) || null;
   let pageType = 'content';
