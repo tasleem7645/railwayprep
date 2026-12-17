@@ -12,10 +12,13 @@ import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import { trackEvent } from '../analytics';
 
 // Global on every page (traffic can land anywhere). Exceptions only where
-// a sales/notice banner would distract or harm conversion: admin panel and
-// login/signup screens. Active test + payment/checkout are suppressed via
-// the `suppressed` prop from App (activeTest / Pass Pro modal / auth modal).
-const EXCLUDED_ROUTES = new Set(['admin', 'login', 'signup']);
+// a sales/notice banner would distract or harm conversion: admin panel,
+// login/signup screens, and the Help & Support hub (a student with a
+// payment problem must see the support category tiles on the first phone
+// screen, not a sales banner). Active test + payment/checkout are
+// suppressed via the `suppressed` prop from App (activeTest / Pass Pro
+// modal / auth modal).
+const EXCLUDED_ROUTES = new Set(['admin', 'login', 'signup', 'support']);
 
 /**
  * Two separate permanent banners below the navbar (no close buttons):
