@@ -32,6 +32,14 @@ export const SECTION_LABELS = {
   'mts-reasoning': { label: 'Reasoning Ability & Problem Solving', short: 'Reasoning' },
   'mts-ga': { label: 'General Awareness', short: 'General Awareness' },
   'mts-english': { label: 'English Language & Comprehension', short: 'English' },
+  'cgl-maths': { label: 'Mathematical Abilities', short: 'Maths' },
+  'cgl-reasoning': { label: 'Reasoning & General Intelligence', short: 'Reasoning' },
+  'cgl-english': { label: 'English Language & Comprehension', short: 'English' },
+  'cgl-ga': { label: 'General Awareness', short: 'General Awareness' },
+  'cgl-computer': { label: 'Computer Knowledge (Qualifying)', short: 'Computer' },
+  'cgl-statistics': { label: 'Statistics (JSO Paper-II)', short: 'Statistics' },
+  'cgl-finance': { label: 'Finance & Accounts (AAO Paper-III)', short: 'Finance' },
+  'cgl-economics': { label: 'Economics & Governance (AAO Paper-III)', short: 'Economics' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -361,6 +369,56 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'ssc-cgl',
+    title: 'SSC CGL Tier-II',
+    shortTitle: 'SSC CGL',
+    badge: '160 Tests · Paper-I + JSO + AAO + DEST',
+    sublabel: 'Tier-II Paper-I (8 papers), JSO Statistics, AAO Paper-III & DEST typing practice',
+    forceStageStep: true,
+    stages: [
+      {
+        key: 'paper1',
+        label: 'Tier-II Paper-I (All Posts)',
+        shortLabel: 'Paper-I',
+        patternInfo: '150 Qs • Merit 390 • Maths 30 + Reasoning 30 + English 45 + GA 25 (+3/−1) • Computer 20 qualifying • Sectional timer 30/30/40/20/15',
+        years: ['2025', '2024', '2023', '2022', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'jso',
+        label: 'Tier-II Paper-II — JSO / Statistical Investigator (Statistics)',
+        shortLabel: 'JSO Paper-II',
+        patternInfo: '100 Qs • 120 Mins • Statistics • +2/−0.50 • Combined merit with Paper-I /590',
+        years: ['2024', '2023', '2022', 'pooled'],
+        modes: ['full', 'chapter'],
+      },
+      {
+        key: 'aao',
+        label: 'Tier-II Paper-III — AAO / Assistant Accounts Officer',
+        shortLabel: 'AAO Paper-III',
+        patternInfo: '100 Qs • 120 Mins • Finance & Accounts 40 + Economics & Governance 60 • +2/−0.50 • Combined merit with Paper-I /590',
+        years: ['2023', '2022', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'dest',
+        label: 'Section-IV DEST — Data Entry Speed Test (Typing Practice)',
+        shortLabel: 'DEST Typing',
+        patternInfo: '~2,000 key depressions • 15 Mins • Qualifying • Error caps UR 20% / OBC-EWS 25% / others 30%',
+        years: [],
+        isDestTool: true,
+        modes: ['dest'],
+      },
+    ],
+    years: [
+      { key: '2025', label: '2025 Exam Cycle', shortLabel: '2025', subtitle: 'Paper-I held on 19 Jan 2026 • 2025 JSO Statistics paper is not available from any free source, so it is not included' },
+      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Paper-I held on 18 & 20 Jan 2025 • JSO held on 19 Jan 2025' },
+      { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Paper-I held on 26 Oct 2023 • JSO & AAO held on 27 Oct 2023' },
+      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: 'Paper-I held on 2, 3, 6 & 7 Mar 2023 • JSO & AAO held on 4 Mar 2023' },
+      { key: 'pooled', label: 'Chapter-wise (All Cycles 2022–2025)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across all cycles — pick Chapter-wise mode' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -377,6 +435,18 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  if (id.startsWith('ssc-cgl-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('computer')) return 'cgl-computer';
+    if (s.includes('statistics')) return 'cgl-statistics';
+    if (s.includes('finance')) return 'cgl-finance';
+    if (s.includes('economics')) return 'cgl-economics';
+    if (s.includes('english')) return 'cgl-english';
+    if (s.includes('reasoning')) return 'cgl-reasoning';
+    if (s.includes('mathematical')) return 'cgl-maths';
+    if (s.includes('general awareness')) return 'cgl-ga';
+    return 'general';
+  }
   if (id.startsWith('ssc-mts-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('session-i')) return 'mts-session1';
@@ -456,6 +526,11 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+  if (ey === 'ssc-cgl-tier2') {
+    const st = stage.toLowerCase();
+    const cbtKey = st.includes('paper-iii') ? 'aao' : st.includes('paper-ii') ? 'jso' : 'paper1';
+    return { examKey: 'ssc-cgl', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey, modeKey, sectionKey };
+  }
   if (ey === 'ssc-mts-2025') return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
@@ -684,6 +759,12 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'ssc-cgl' || k === 'ssc-cgl-tier2' || k === 'ssccgl' || k === 'cgl') {
+    return { examKey: 'ssc-cgl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-cgl-dest' || k === 'cgl-dest') {
+    return { examKey: 'ssc-cgl', yearKey: null, cbtKey: 'dest', modeKey: 'dest', sectionKey: null, tradeKey: null };
+  }
   if (k === 'ssc-mts' || k === 'ssc-mts-2025' || k === 'sscmts') {
     return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -762,7 +843,9 @@ export function normalizeSelection(raw) {
 
   // Mode
   let modeKey = raw.modeKey || null;
-  if (stageObj?.isCbatSimulator) {
+  if (stageObj?.isDestTool) {
+    modeKey = 'dest';
+  } else if (stageObj?.isCbatSimulator) {
     modeKey = 'cbat';
   } else if (modeKey && !['all', 'full', 'sectional', 'chapter', 'subject', 'cbat'].includes(modeKey)) {
     modeKey = null;

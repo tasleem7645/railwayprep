@@ -23,7 +23,7 @@ export const EXAM_CATALOG = [
   // SSC
   { id: 'ssc-gd', board: 'SSC', label: 'SSC GD', sub: 'GD Constable', mockSearch: '?exam=ssc-gd', checker: 'tools/ssc-gd-answer-key-calculator', landing: 'ssc-gd' },
   { id: 'ssc-mts', board: 'SSC', label: 'SSC MTS', sub: 'MTS & Havaldar', mockSearch: '?exam=ssc-mts', checker: 'tools/ssc-mts-answer-key-calculator', landing: 'ssc-mts' },
-  { id: 'ssc-cgl', board: 'SSC', label: 'SSC CGL', sub: 'Graduate level', mockSearch: null, checker: 'tools/ssc-cgl-answer-key-calculator', landing: 'tools/ssc-cgl-answer-key-calculator' },
+  { id: 'ssc-cgl', board: 'SSC', label: 'SSC CGL', sub: 'Tier-II Paper-I + JSO + AAO + DEST', mockSearch: '?exam=ssc-cgl', checker: 'tools/ssc-cgl-answer-key-calculator', landing: 'ssc-cgl-tier-2' },
   { id: 'ssc-chsl', board: 'SSC', label: 'SSC CHSL', sub: '12th level', mockSearch: null, checker: 'tools/ssc-chsl-answer-key-calculator', landing: 'tools/ssc-chsl-answer-key-calculator' },
   { id: 'ssc-stenographer', board: 'SSC', label: 'SSC Stenographer', sub: 'Grade C & D', mockSearch: null, checker: 'tools/ssc-stenographer-answer-key-calculator', landing: 'tools/ssc-stenographer-answer-key-calculator' },
   { id: 'ssc-je', board: 'SSC', label: 'SSC JE', sub: 'Junior Engineer', mockSearch: null, checker: 'tools/ssc-je-answer-key-calculator', landing: 'tools/ssc-je-answer-key-calculator' },

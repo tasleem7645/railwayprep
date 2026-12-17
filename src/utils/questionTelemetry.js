@@ -16,6 +16,7 @@ export const EXAM_TRACK_OPTIONS = [
   { id: 'rpf', label: 'RPF SI/Const.' },
   { id: 'ssc-gd', label: 'SSC GD' },
   { id: 'ssc-mts', label: 'SSC MTS' },
+  { id: 'ssc-cgl', label: 'SSC CGL' },
 ];
 
 export const GEAR_LEVEL_OPTIONS = [
@@ -46,6 +47,7 @@ export function normalizeExamKey(raw = '') {
   if (s.includes('ssc')) {
     if (s.includes('gd') || s.includes('constable')) return 'ssc-gd';
     if (s.includes('mts') || s.includes('havaldar')) return 'ssc-mts';
+    if (s.includes('cgl')) return 'ssc-cgl';
     if (/\bje\b/.test(s) || s.includes('junior engineer')) return 'ssc-je';
     return 'ssc';
   }
@@ -68,6 +70,7 @@ export function testMatchesExamKey(test = {}, examKey = 'all') {
   // never match SSC tests (SSC JE must not fall into the RRB JE bucket).
   if (k === 'ssc-gd') return hay.includes('ssc') && (hay.includes('gd') || hay.includes('constable'));
   if (k === 'ssc-mts') return hay.includes('ssc') && (hay.includes('mts') || hay.includes('havaldar'));
+  if (k === 'ssc-cgl') return hay.includes('ssc') && hay.includes('cgl');
   if (k === 'ssc-je') return hay.includes('ssc') && /\bje\b/.test(hay);
   if (k === 'ssc') return hay.includes('ssc');
   if (hay.includes('ssc')) return false;

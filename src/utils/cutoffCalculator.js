@@ -69,6 +69,12 @@ const RATIO_SETS = {
     note: 'SSC MTS minimum qualifying percentage in BOTH sessions: UR 30%, OBC/EWS 25%, all other categories 20%. Merit is decided on Session-II only and the final cutoff is state-wise.',
     ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
   },
+  sscCgl: {
+    label: 'SSC CGL Tier-II (Official Qualifying Marks)',
+    mode: 'qualifying',
+    note: 'SSC CGL Tier-II: every section must be qualified separately — UR 30%, OBC/EWS 25%, all other categories 20%. Merit is Paper-I Section-I + Section-II out of 390 (590 with JSO Paper-II / AAO Paper-III). Computer Knowledge and DEST are qualifying only. Final cutoff is category × post, All-India.',
+    ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
+  },
   sscGd: {
     label: 'SSC GD Constable (Official Qualifying Marks)',
     mode: 'qualifying',
@@ -123,7 +129,9 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   const maxMarks = Number(test?.maxMarks || test?.questions?.length || 75);
   let preset = RATIO_SETS.alpCbt1;
 
-  if (test?.examYear === 'ssc-mts-2025' || test?.exam?.includes('SSC MTS')) {
+  if (test?.examYear === 'ssc-cgl-tier2' || test?.exam?.includes('SSC CGL')) {
+    preset = RATIO_SETS.sscCgl;
+  } else if (test?.examYear === 'ssc-mts-2025' || test?.exam?.includes('SSC MTS')) {
     preset = RATIO_SETS.sscMts;
   } else if (test?.examYear === 'ssc-gd-2026' || test?.exam?.includes('SSC GD')) {
     preset = RATIO_SETS.sscGd;

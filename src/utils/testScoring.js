@@ -6,6 +6,34 @@
 export function computeTestScore(test, answers = {}) {
   const questions = test?.questions || [];
   const pos = test?.positiveMarks ?? 1;
+  // SSC CGL Tier-II Paper-I: scoringGroups (Section-I 180 + Section-II 210
+  // merit = 390; Computer 60 qualifying, not in merit).
+  const groups = Array.isArray(test?.scoringGroups) ? test.scoringGroups : null;
+  if (groups) {
+    const byGroup = {};
+    groups.forEach((g) => { byGroup[g.key] = { ...g, correct: 0, wrong: 0, unattempted: 0, score: 0, negativeDeducted: 0 }; });
+    let correct = 0; let wrong = 0; let unattempted = 0; let negativeDeducted = 0;
+    questions.forEach((q) => {
+      const bucket = byGroup[q.scoringGroup] || null;
+      const neg = bucket ? (bucket.negativeMarks ?? test?.negativeMarks ?? 1) : (test?.negativeMarks ?? 1);
+      const userAns = answers[q.id];
+      if (userAns === undefined) { unattempted += 1; if (bucket) bucket.unattempted += 1; }
+      else if (userAns === q.correctIndex) { correct += 1; if (bucket) { bucket.correct += 1; bucket.score += pos; } }
+      else { wrong += 1; negativeDeducted += neg; if (bucket) { bucket.wrong += 1; bucket.score -= neg; bucket.negativeDeducted += neg; } }
+    });
+    Object.values(byGroup).forEach((b) => { b.score = Math.max(0, parseFloat(b.score.toFixed(2))); b.negativeDeducted = parseFloat(b.negativeDeducted.toFixed(2)); });
+    const meritScore = parseFloat(Object.values(byGroup).filter((b) => b.merit).reduce((a, b) => a + b.score, 0).toFixed(2));
+    const meritMax = Object.values(byGroup).filter((b) => b.merit).reduce((a, b) => a + b.maxMarks, 0);
+    const totalScore = parseFloat(Object.values(byGroup).reduce((a, b) => a + b.score, 0).toFixed(2));
+    return {
+      correct, wrong, unattempted,
+      score: meritScore, maxMarks: meritMax,
+      totalScore, totalMaxMarks: test?.maxMarks || questions.length * pos,
+      negativeDeducted: parseFloat(negativeDeducted.toFixed(2)),
+      sessionI: null, sessionII: null, isSessionScored: false,
+      scoringGroups: Object.values(byGroup), isGroupScored: true,
+    };
+  }
   const sessions = Array.isArray(test?.scoringSessions) ? test.scoringSessions : null;
   let correct = 0;
   let wrong = 0;
