@@ -185,23 +185,23 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
           New vs Returning by period
         </h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-[13px] sm:text-sm">
+          <table className="w-full text-[11px] sm:text-sm">
             <thead>
               <tr className="text-left text-[11px] uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-                <th className="py-2 pr-3 font-black">Period</th>
-                <th className="py-2 pr-3 font-black">Guest new</th>
-                <th className="py-2 pr-3 font-black">Guest returning</th>
-                <th className="py-2 pr-3 font-black">Reg. new</th>
-                <th className="py-2 font-black">Reg. returning</th>
+                <th className="py-2 pr-2 sm:pr-3 font-black">Period</th>
+                <th className="py-2 pr-2 sm:pr-3 font-black">Guest new</th>
+                <th className="py-2 pr-2 sm:pr-3 font-black">Guest return</th>
+                <th className="py-2 pr-2 sm:pr-3 font-black">Reg. new</th>
+                <th className="py-2 font-black">Reg. return</th>
               </tr>
             </thead>
             <tbody className="text-[#111827] dark:text-[#E2E8F0]">
               {WINDOWS.map((w) => (
                 <tr key={w.key} className="border-t border-[#DFE3E8] dark:border-[#252B3B]">
-                  <td className="py-2.5 pr-3 font-bold">{w.label}</td>
-                  <td className="py-2.5 pr-3 tabular-nums">{guest ? (guest[w.key]?.new ?? 0) : '—'}</td>
-                  <td className="py-2.5 pr-3 tabular-nums">{guest ? (guest[w.key]?.returning ?? 0) : '—'}</td>
-                  <td className="py-2.5 pr-3 tabular-nums font-bold">{loading ? '…' : (registered[w.key]?.new ?? 0)}</td>
+                  <td className="py-2.5 pr-2 sm:pr-3 font-bold">{w.label}</td>
+                  <td className="py-2.5 pr-2 sm:pr-3 tabular-nums">{guest ? (guest[w.key]?.new ?? 0) : '—'}</td>
+                  <td className="py-2.5 pr-2 sm:pr-3 tabular-nums">{guest ? (guest[w.key]?.returning ?? 0) : '—'}</td>
+                  <td className="py-2.5 pr-2 sm:pr-3 tabular-nums font-bold">{loading ? '…' : (registered[w.key]?.new ?? 0)}</td>
                   <td className="py-2.5 tabular-nums font-bold">{loading ? '…' : (registered[w.key]?.returning ?? 0)}</td>
                 </tr>
               ))}
