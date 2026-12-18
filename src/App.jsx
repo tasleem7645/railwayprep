@@ -205,6 +205,7 @@ const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
 const LatestRailwayUpdatesView = lazyWithRetry(() => import('./components/LatestRailwayUpdatesView'), lazy);
+const SscUpdatesView = lazyWithRetry(() => import('./components/SscUpdatesView'), lazy);
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
@@ -2670,6 +2671,19 @@ export default function App() {
           {(activeTab === 'railway-updates' || activeTab === 'hi/railway-updates') && (
             <>
               <LatestRailwayUpdatesView
+                routeKey={activeTab}
+                onNavigateTab={handleNavigateFromFooter}
+                user={session?.user || null}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+              />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
+              </div>
+            </>
+          )}
+          {['ssc-updates', 'hi/ssc-updates', 'ssc-mts-result', 'hi/ssc-mts-result', 'ssc-delhi-police-constable-result', 'hi/ssc-delhi-police-constable-result', 'ssc-jht-result', 'hi/ssc-jht-result'].includes(activeTab) && (
+            <>
+              <SscUpdatesView
                 routeKey={activeTab}
                 onNavigateTab={handleNavigateFromFooter}
                 user={session?.user || null}

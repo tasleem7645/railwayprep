@@ -63,6 +63,12 @@ import {
   ALP_CBAT_ZONES,
 } from '../src/data/alpCbatResultData.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
+import {
+  LATEST_SSC_UPDATES,
+  SSC_UPDATES_VERIFIED_ON,
+  getSscUpdate,
+  sscUpdatesLlmsLines,
+} from '../src/data/sscUpdates.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import {
@@ -398,11 +404,13 @@ function officialUpdateStaticHtml(update, hi = false) {
           <h2 style="color:#102A43;margin-top:0;">${hi ? 'त्वरित उत्तर' : 'Quick answer'} — ${escapeHtml(update.statusLabel)} (CEN ${escapeHtml(update.cen)}${update.vacancy ? `, ${escapeHtml(update.vacancy)}` : ''})</h2>
           <p>${escapeHtml(hi ? update.quickAnswerHi : update.quickAnswerEn)}</p>
           ${hi ? '' : `<p lang="hi">${escapeHtml(update.quickAnswerHi)}</p>`}
-          <p><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong></p>
+          <p><strong>${update.status === 'circulating' ? (hi ? 'अंतिम जाँच' : 'Last checked') : (hi ? 'अंतिम सत्यापन' : 'Last verified')}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong></p>
           ${renderHtmlTable([hi ? 'विवरण' : 'Detail', hi ? 'स्थिति / तिथि' : 'Status / Date'], rows)}
+          ${update.detailTable ? `<h3 style="color:#102A43;">${escapeHtml(update.detailTable.title)}</h3>${renderHtmlTable(update.detailTable.columns, update.detailTable.rows)}${update.detailTable.note ? `<p style="color:#68707A;font-size:13px;">${escapeHtml(update.detailTable.note)}</p>` : ''}` : ''}
           <p>
             <a href="${escapeHtml(update.officialUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'आधिकारिक RRB वेबसाइट' : 'Official RRB website'}</a>
             ${update.officialPdfUrl ? `<a href="${escapeHtml(update.officialPdfUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF'}</a>` : ''}
+            ${update.circulatingNoticeUrl ? `<a href="${escapeHtml(update.circulatingNoticeUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#FFFBEB;color:#92400E;border:1px solid #F59E0B;font-weight:600;text-decoration:none;">${escapeHtml(update.circulatingNoticeLabel || 'Circulating notice (official confirmation awaited)')}</a>` : ''}
             <a href="/railway-updates" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी नवीनतम रेलवे अपडेट' : 'Latest Railway Updates'}</a>
           </p>
           <p style="color:#68707A;font-size:13px;">${escapeHtml(update.sourceNote)}</p>
@@ -440,7 +448,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › ${hi ? 'नवीनतम रेलवे अपडेट' : 'Latest Railway Updates'}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
-        <p><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong> · ${hi ? 'केवल आधिकारिक RRB/RRC स्रोत' : 'Official RRB/RRC sources only'}</p>
+        <p><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong> · ${hi ? 'आधिकारिक RRB/RRC स्रोत; circulating जानकारी पर साफ़ label' : 'Official RRB/RRC sources; circulating items clearly labelled'}</p>
         ${OFFICIAL_UPDATE_GROUPS.map((group) => {
           const items = LATEST_OFFICIAL_UPDATES.filter((u) => u.group === group);
           if (!items.length) return '';
@@ -448,6 +456,34 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         }).join('')}
         <p><a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a><a href="/tools/rrb-answer-key-calculator" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Answer Key Checker</a></p>
         <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.</p>
+      </article>`;
+  } else if (route.routeKey === 'ssc-updates' || route.routeKey === 'hi/ssc-updates' || getSscUpdate(route.routeKey)) {
+    const hi = route.routeKey.startsWith('hi/');
+    const detail = getSscUpdate(route.routeKey);
+    const items = detail ? [detail] : LATEST_SSC_UPDATES;
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › <a href="/ssc-updates" style="color:#1D6FB8;">${hi ? 'नवीनतम SSC अपडेट' : 'Latest SSC Updates'}</a></p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p><strong>${hi ? 'अंतिम जाँच' : 'Last checked'}: ${escapeHtml(SSC_UPDATES_VERIFIED_ON)}</strong> · ${hi ? 'आधिकारिक SSC / Delhi Police स्रोत' : 'Official SSC / Delhi Police sources'}</p>
+        ${items.map((u) => `
+        <section style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;margin-top:18px;">
+          <h2 style="color:#102A43;margin-top:0;">${escapeHtml(u.headline)} — ${escapeHtml(u.statusLabel)}${u.vacancy ? ` (${escapeHtml(u.vacancy)})` : ''}</h2>
+          <p>${escapeHtml(hi ? u.quickAnswerHi : u.quickAnswerEn)}</p>
+          ${hi ? '' : `<p lang="hi">${escapeHtml(u.quickAnswerHi)}</p>`}
+          ${renderHtmlTable([hi ? 'विवरण' : 'Detail', hi ? 'स्थिति / तिथि' : 'Status / Date'], u.keyDates.map((r) => [r.label, `${r.value}${r.status === 'closed' ? ' [Closed]' : r.status === 'expected' ? ' [Awaited]' : ''}`]))}
+          ${u.detailTable ? `<h3 style="color:#102A43;">${escapeHtml(u.detailTable.title)}</h3>${renderHtmlTable(u.detailTable.columns, u.detailTable.rows)}${u.detailTable.note ? `<p style="color:#68707A;font-size:13px;">${escapeHtml(u.detailTable.note)}</p>` : ''}` : ''}
+          <p>
+            <a href="${escapeHtml(u.officialUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'आधिकारिक वेबसाइट' : 'Official website'}</a>
+            ${u.officialPdfUrl ? `<a href="${escapeHtml(u.officialPdfUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${escapeHtml(u.officialPdfLabel || 'Official notice PDF')}</a>` : ''}
+            ${(u.extraLinks || []).map((l) => `<a href="${escapeHtml(l.url)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}
+            <a href="/ssc-updates" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी नवीनतम SSC अपडेट' : 'Latest SSC Updates'}</a>
+          </p>
+          <p style="color:#68707A;font-size:13px;">${escapeHtml(u.sourceNote)}</p>
+          ${(u.faqs || []).length ? `<h2 style="color:#102A43;">${hi ? 'आम प्रश्न (FAQs)' : 'Frequently asked questions'}</h2>${u.faqs.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}` : ''}
+        </section>`).join('')}
+        <p>RailwayPrep is an independent practice portal and is not affiliated with the Staff Selection Commission or Delhi Police.</p>
       </article>`;
   } else if (getExamInfoPage(route.routeKey) || getPyqPaper(route.routeKey)) {
     const info = getExamInfoPage(route.routeKey);
@@ -2273,7 +2309,7 @@ async function main() {
   // generated from src/data/officialUpdates.js (single source of truth).
   try {
     const llmsSrc = fs.readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
-    const section = officialUpdatesLlmsLines().join('\n');
+    const section = [...officialUpdatesLlmsLines(), '', ...sscUpdatesLlmsLines()].join('\n');
     const marked = /<!-- OFFICIAL-UPDATES-START -->[\s\S]*?<!-- OFFICIAL-UPDATES-END -->/;
     const llmsOut = marked.test(llmsSrc)
       ? llmsSrc.replace(marked, `<!-- OFFICIAL-UPDATES-START -->\n${section}\n<!-- OFFICIAL-UPDATES-END -->`)

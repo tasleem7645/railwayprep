@@ -48,6 +48,7 @@ import {
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
 import { getOfficialUpdate, LATEST_OFFICIAL_UPDATES } from '../src/data/officialUpdates.js';
+import { getSscUpdate, LATEST_SSC_UPDATES } from '../src/data/sscUpdates.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
@@ -472,6 +473,47 @@ export function buildStructuredData(route, meta, extra = {}) {
     });
     const webPage = schemas.find((x) => x['@type'] === 'WebPage');
     if (webPage && route.lastmod) webPage.dateModified = route.lastmod;
+  }
+
+  if (route.routeKey === 'ssc-updates' || route.routeKey === 'hi/ssc-updates') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: route.title,
+      itemListElement: LATEST_SSC_UPDATES.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: u.headline,
+        url: `${SITE_ORIGIN}/${u.detail ? u.route : 'ssc-updates'}`,
+      })),
+    });
+    const webPage = schemas.find((x) => x['@type'] === 'WebPage');
+    if (webPage && route.lastmod) webPage.dateModified = route.lastmod;
+  }
+
+  const sscUpdate = getSscUpdate(route.routeKey);
+  if (sscUpdate) {
+    if (sscUpdate.faqs?.length) schemas.push(buildFaqPageSchema(sscUpdate.faqs));
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: sscUpdate.headline,
+      description: route.description,
+      inLanguage: route.lang === 'hi' ? 'hi-IN' : 'en-IN',
+      datePublished: sscUpdate.noticeDate,
+      dateModified: sscUpdate.updatedAt,
+      author: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+      publisher: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+      mainEntityOfPage: fullUrl,
+      citation: sscUpdate.officialPdfUrl || sscUpdate.officialUrl,
+    });
+    const webPage = schemas.find((x) => x['@type'] === 'WebPage');
+    if (webPage) webPage.dateModified = sscUpdate.updatedAt;
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'SSC Updates', path: '/ssc-updates' },
+      { name: sscUpdate.statusLabel, path: route.path },
+    ]));
   }
 
   const pyqPaper = getPyqPaper(route.routeKey);
