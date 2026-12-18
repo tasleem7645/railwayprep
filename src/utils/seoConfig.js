@@ -919,7 +919,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 5,280+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL & CHSL CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 5,660+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL & Delhi Police Constable CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -929,9 +929,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (5,280+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL & CHSL',
+    title: 'Railway & SSC CBT Mock Tests (5,660+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL & Delhi Police Constable',
     description:
-      'Attempt 5,280+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL & CHSL — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL & CHSL free shifts included.',
+      'Attempt 5,660+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL & Delhi Police Constable — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL & Delhi Police Constable free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1078,6 +1078,16 @@ export const SEO_ROUTES = [
       'SSC CHSL (10+2) mock tests: Tier-I 50 shifts of the 2025 cycle (held 12–30 Nov 2025) as 469 tests plus Tier-II previous-year papers 2024, 2023 and 2022 as 63 full, sectional and chapter-wise tests — 532 tests, 81 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
     keywords:
       'SSC CHSL mock test, SSC CHSL Tier 1 previous year paper, SSC CHSL Tier 2 previous year paper, SSC CHSL test series, SSC CHSL typing test, SSC CHSL exam pattern, SSC CHSL 10+2',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-delhi-police-constable',
+    path: '/ssc-delhi-police-constable',
+    title: 'SSC Delhi Police Constable Mock Tests 2025: 39 Shifts, Pattern & Syllabus | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Constable (Executive) previous-year papers: 39 shifts of the 2025 cycle (held 18 Dec 2025–6 Jan 2026; some shifts not available) as 383 full, sectional and chapter-wise tests (60 free). Pattern 100 questions, 100 marks, 90 minutes, GK & Current Affairs 50 + Reasoning 25 + Numerical 15 + Computer 10, +1 / −0.25, no sectional timer, no language lock. 7,201 vacancies in 2025; next notice not announced.',
+    keywords:
+      'SSC Delhi Police Constable mock test, Delhi Police Constable previous year paper, SSC Delhi Police test series, Delhi Police Constable shift wise paper 2025, SSC Delhi Police exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1368,6 +1378,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-delhi-police-constable',
+    path: '/hi/ssc-delhi-police-constable',
+    lang: 'hi',
+    title: 'SSC Delhi Police Constable मॉक टेस्ट 2025: 39 शिफ्ट, पैटर्न और सिलेबस हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Constable (Executive) पिछले वर्ष के पेपर: 2025 चक्र (18 दिसंबर 2025–6 जनवरी 2026 में आयोजित) की 39 शिफ्ट (कुछ शिफ्ट उपलब्ध नहीं), 383 फुल, सेक्शनल और अध्यायवार टेस्ट (60 मुफ़्त)। पैटर्न 100 प्रश्न, 100 अंक, 90 मिनट, GK व समसामयिक 50 + तर्कशक्ति 25 + संख्यात्मक 15 + कंप्यूटर 10, +1 / −0.25, कोई सेक्शनल टाइमर नहीं, कोई भाषा लॉक नहीं। 2025 में 7,201 रिक्तियाँ; अगला नोटिस घोषित नहीं।',
+    keywords: 'SSC Delhi Police Constable मॉक टेस्ट हिंदी, Delhi Police पिछले वर्ष पेपर, SSC Delhi Police टेस्ट सीरीज़, Delhi Police परीक्षा पैटर्न हिंदी',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1442,7 +1462,7 @@ export const SEO_ROUTES = [
     path: '/tools',
     title: 'RRB & SSC Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
     description:
-      'Calculate negative-marked raw CBT score and check answer keys board-wise: RRB Digialm sheets with zone cutoffs, SSC GD/MTS/CGL/CHSL/CHSL response sheets with state/category cutoffs, plus UP Police, CTET, Banking, UPSC and State checkers — and practice Stage-3 ALP CBAT psychometric batteries.',
+      'Calculate negative-marked raw CBT score and check answer keys board-wise: RRB Digialm sheets with zone cutoffs, SSC GD/MTS/CGL/CHSL/Delhi Police response sheets with state/category cutoffs, plus UP Police, CTET, Banking, UPSC and State checkers — and practice Stage-3 ALP CBAT psychometric batteries.',
     keywords: 'RRB ALP score calculator, RRB answer key marks checker, Railway normalized cutoff predictor, ALP CBAT psycho test practice, SSC GD answer key checker, SSC MTS score calculator, SSC CGL CHSL answer key checker',
     changefreq: 'weekly',
     priority: '0.85',
@@ -1487,7 +1507,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 5,280+ RRB + SSC GD, MTS, CGL & CHSL CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 5,660+ RRB + SSC GD, MTS, CGL, CHSL & Delhi Police Constable CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1757,8 +1777,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -1787,6 +1807,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-cgl-tier-2': { en: '/ssc-cgl-tier-2', hi: '/hi/ssc-cgl-tier-2' },
   'ssc-chsl': { en: '/ssc-chsl', hi: '/hi/ssc-chsl' },
   'hi/ssc-chsl': { en: '/ssc-chsl', hi: '/hi/ssc-chsl' },
+  'ssc-delhi-police-constable': { en: '/ssc-delhi-police-constable', hi: '/hi/ssc-delhi-police-constable' },
+  'hi/ssc-delhi-police-constable': { en: '/ssc-delhi-police-constable', hi: '/hi/ssc-delhi-police-constable' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },

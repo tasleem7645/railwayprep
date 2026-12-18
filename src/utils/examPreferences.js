@@ -28,7 +28,7 @@ export const EXAM_CATALOG = [
   { id: 'ssc-stenographer', board: 'SSC', label: 'SSC Stenographer', sub: 'Grade C & D', mockSearch: null, checker: 'tools/ssc-stenographer-answer-key-calculator', landing: 'tools/ssc-stenographer-answer-key-calculator' },
   { id: 'ssc-je', board: 'SSC', label: 'SSC JE', sub: 'Junior Engineer', mockSearch: null, checker: 'tools/ssc-je-answer-key-calculator', landing: 'tools/ssc-je-answer-key-calculator' },
   { id: 'ssc-selection-post', board: 'SSC', label: 'Selection Post', sub: 'Phase examinations', mockSearch: null, checker: 'tools/ssc-selection-post-answer-key-calculator', landing: 'tools/ssc-selection-post-answer-key-calculator' },
-  { id: 'ssc-delhi-police', board: 'SSC', label: 'Delhi Police', sub: 'Constable, HC, Driver & SI', mockSearch: null, checker: 'tools/ssc-delhi-police-constable-answer-key-calculator', landing: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
+  { id: 'ssc-delhi-police', board: 'SSC', label: 'SSC Delhi Police Constable', sub: 'Constable 2025 · 39 shifts · 383 tests (HC, Driver & SI checker too)', mockSearch: '?exam=ssc-dp-constable', checker: 'tools/ssc-delhi-police-constable-answer-key-calculator', landing: 'ssc-delhi-police-constable' },
   // Other government exams
   { id: 'up-police', board: 'Other Exams', label: 'UP Police', sub: 'Constable & SI', mockSearch: null, checker: 'tools/up-police-constable-answer-key-checker', landing: 'tools/up-police-constable-answer-key-checker' },
   { id: 'ctet', board: 'Other Exams', label: 'CTET', sub: 'Paper I & II', mockSearch: null, checker: 'tools/ctet-answer-key-checker', landing: 'tools/ctet-answer-key-checker' },
@@ -69,6 +69,7 @@ function migrateLegacyGoal() {
     if (/SSC CGL/i.test(text)) return ['ssc-cgl'];
     if (/SSC CHSL/i.test(text)) return ['ssc-chsl'];
     if (/SSC MTS/i.test(text)) return ['ssc-mts'];
+    if (/Delhi Police/i.test(text)) return ['ssc-delhi-police'];
     if (/UP Police/i.test(text)) return ['up-police'];
     if (/CTET/i.test(text)) return ['ctet'];
     if (/Banking/i.test(text)) return ['banking'];

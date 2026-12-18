@@ -49,6 +49,10 @@ export const SECTION_LABELS = {
   'chsl2-english': { label: 'English Language & Comprehension', short: 'English' },
   'chsl2-ga': { label: 'General Awareness', short: 'General Awareness' },
   'chsl2-computer': { label: 'Computer Knowledge (Qualifying)', short: 'Computer' },
+  'dp-gk': { label: 'General Knowledge & Current Affairs (Part-A)', short: 'GK & CA' },
+  'dp-reasoning': { label: 'Reasoning (Part-B)', short: 'Reasoning' },
+  'dp-numerical': { label: 'Numerical Ability (Part-C)', short: 'Numerical' },
+  'dp-computer': { label: 'Computer Fundamentals (Part-D)', short: 'Computer' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -484,6 +488,31 @@ export const EXAM_CATALOG_DEFS = [
       { key: 'pooled', label: 'Chapter-wise (Tier-II Cycles 2022–2024)', shortLabel: 'Chapter-wise Pool', subtitle: 'Tier-II chapter pools combined across 2022–2024 cycles — pick Chapter-wise mode' },
     ],
   },
+  {
+    key: 'ssc-dp-constable',
+    title: 'SSC Delhi Police Constable',
+    shortTitle: 'SSC DP Constable',
+    badge: '383 Tests · 39 Shifts (2025)',
+    sublabel: 'Constable (Executive) 2025 · Full, Sectional & Chapter-wise Sets',
+    stages: [
+      {
+        key: 'cbe',
+        label: 'Computer Based Exam (CBE)',
+        shortLabel: 'CBE',
+        patternInfo: '100 Qs • 100 Marks • 90 Mins • GK & Current Affairs 50 • Reasoning 25 • Numerical 15 • Computer 10 • +1 / −0.25 • No sectional timer',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      {
+        key: '2025',
+        label: '2025 Exam Cycle',
+        shortLabel: '2025',
+        subtitle: '39 Shifts (some shifts not available) • Full + Sectional + Chapter-wise',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -537,6 +566,14 @@ export function resolveSectionKey(test) {
     if (s.includes('reasoning') || s.includes('problem solving')) return 'mts-reasoning';
     if (s.includes('numerical') || s.includes('mathematical')) return 'mts-maths';
     if (s.includes('general awareness')) return 'mts-ga';
+    return 'general';
+  }
+  if (id.startsWith('ssc-dp-constable-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('computer')) return 'dp-computer';
+    if (s.includes('numerical') || s.includes('math')) return 'dp-numerical';
+    if (s.includes('reason') || s.includes('intelligence')) return 'dp-reasoning';
+    if (s.includes('general knowledge') || s.includes('current affairs') || s.includes('general awareness') || s.includes('gk')) return 'dp-gk';
     return 'general';
   }
   if (id.startsWith('ssc-gd-')) {
@@ -618,6 +655,7 @@ export function classifyCatalogTest(test) {
   }
   if (ey === 'ssc-mts-2025') return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
+  if (ey === 'ssc-dp-constable-2025') return { examKey: 'ssc-dp-constable', yearKey: '2025', cbtKey: 'cbe', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
@@ -864,6 +902,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-mts' || k === 'ssc-mts-2025' || k === 'sscmts') {
     return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-dp-constable' || k === 'ssc-dp-constable-2025' || k === 'ssc-delhi-police-constable' || k === 'delhi-police-constable' || k === 'sscdp') {
+    return { examKey: 'ssc-dp-constable', yearKey: '2025', cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
     return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
