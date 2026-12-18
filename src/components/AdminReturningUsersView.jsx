@@ -162,9 +162,9 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
         )}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <StatBox label="Registered DAU" value={loading ? '…' : dau} sub="Active today (IST)" />
-          <StatBox label="Registered WAU" value={loading ? '…' : wau} sub="Active in 7 days" />
-          <StatBox label="Registered MAU" value={loading ? '…' : mau} sub="Active in 28 days" />
+          <StatBox label="Daily Active Users (DAU)" value={loading ? '…' : dau} sub="Registered, active today (IST)" />
+          <StatBox label="Weekly Active Users (WAU)" value={loading ? '…' : wau} sub="Registered, active in 7 days" />
+          <StatBox label="Monthly Active Users (MAU)" value={loading ? '…' : mau} sub="Registered, active in 28 days" />
           <StatBox
             label="Returning rate (28d)"
             value={loading ? '…' : returningRate28 === null ? '—' : `${returningRate28}%`}

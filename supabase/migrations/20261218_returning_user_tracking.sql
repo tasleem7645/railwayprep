@@ -1,8 +1,7 @@
 -- Returning-user tracking (2026-12-18): additive only.
--- STATUS: PREPARED IN PREVIEW BRANCH — NOT APPLIED. Applying this to the
--- production Supabase project needs explicit owner approval. After applying,
--- set VITE_VISITOR_BACKEND=1 in the frontend build so visitor pings and the
--- exact admin metrics turn on.
+-- STATUS: APPLIED to production Supabase on 2026-12-18 after explicit
+-- owner approval ("migration apply karke live kar do"). Frontend guest
+-- backend is on by default; VITE_VISITOR_BACKEND=0 is the rollback switch.
 --
 -- Identity model: IP address is never identity (it changes with network and
 -- is shared). Guests are recognised by a random first-party visitor UUID

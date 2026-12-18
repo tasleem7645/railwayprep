@@ -23,13 +23,13 @@ export const SESSION_STORAGE_KEY = 'rp_session_id_v1';
 const SESSION_COUNTED_KEY = 'rp_visitor_session_counted_v1';
 const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 
-// Backend visitor tables/RPCs ship as an additive migration that needs owner
-// approval before it is applied to production Supabase. Until then this flag
-// stays off: identity works locally + in GA4, and no request is sent to a
-// missing RPC. Enable with VITE_VISITOR_BACKEND=1 at live time, after the
-// migration is applied.
+// Backend visitor tables/RPCs were applied to production Supabase on
+// 2026-12-18 after explicit owner approval, so the guest backend is ON by
+// default in the live build. Rollback switch: set VITE_VISITOR_BACKEND=0
+// in the build environment and redeploy to stop visitor pings instantly
+// without a code change.
 export const VISITOR_BACKEND_ENABLED =
-  String(import.meta.env?.VITE_VISITOR_BACKEND || '').trim() === '1';
+  String(import.meta.env?.VITE_VISITOR_BACKEND ?? '1').trim() !== '0';
 
 function randomUuid() {
   try {
@@ -148,8 +148,8 @@ let backendPingSentForSession = '';
 /**
  * Fire-and-forget visitor ping to the additive backend (first_seen /
  * last_seen / visit_count / daily activity). No-op until the migration is
- * applied and VITE_VISITOR_BACKEND=1 is set, so preview builds never call a
- * missing RPC. Sends only random UUIDs + route path; no IP, no PII.
+ * applied (2026-12-18, owner approved). Set VITE_VISITOR_BACKEND=0 to
+ * disable instantly as a rollback switch. Sends only random UUIDs + route path; no IP, no PII.
  * accessToken links the visitor to the signed-in account server-side via
  * auth.uid(), which avoids counting the same person as guest + registered.
  */
