@@ -186,11 +186,13 @@ function buildStaticNavAndFooterHtml(meta) {
         { href: '/ssc-cgl-tier-1', label: 'SSC CGL Tier-I' },
         { href: '/ssc-cgl-tier-2', label: 'SSC CGL Tier-II' },
         { href: '/ssc-chsl', label: 'SSC CHSL (Tier-I + Tier-II)' },
+        { href: '/ssc-delhi-police-constable', label: 'SSC Delhi Police Constable' },
         { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD Answer Key Checker' },
         { href: '/tools/ssc-mts-answer-key-calculator', label: 'SSC MTS Answer Key Checker' },
         { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL Answer Key Checker' },
         { href: '/tools/ssc-cgl-dest-typing-test', label: 'SSC CGL DEST Typing Practice' },
         { href: '/tools/ssc-chsl-answer-key-calculator', label: 'SSC CHSL Answer Key Checker' },
+        { href: '/tools/ssc-delhi-police-constable-answer-key-calculator', label: 'SSC Delhi Police Constable Answer Key Checker' },
       ],
     },
   ];
@@ -332,7 +334,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
         <ul>
           <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC GD आंसर की स्कोर चेकर (+2 / -0.25)' : 'SSC GD Answer Key Checker (+2 / -0.25)'}</a></li>
           <li><a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC MTS आंसर की स्कोर चेकर (Session-II +3 / -1)' : 'SSC MTS Answer Key Checker (Session-II +3 / -1)'}</a></li>
-          <li><a href="/ssc-gd" style="color:#1D6FB8;">${hi ? 'SSC GD कांस्टेबल मॉक टेस्ट' : 'SSC GD Constable Mock Tests'}</a> · <a href="/ssc-mts" style="color:#1D6FB8;">${hi ? 'SSC MTS मॉक टेस्ट' : 'SSC MTS Mock Tests'}</a> · <a href="/ssc-cgl-tier-1" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-I मॉक टेस्ट' : 'SSC CGL Tier-I Mock Tests'}</a> · <a href="/ssc-cgl-tier-2" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</a> · <a href="/ssc-chsl" style="color:#1D6FB8;">${hi ? 'SSC CHSL (Tier-I + Tier-II) मॉक टेस्ट' : 'SSC CHSL (Tier-I + Tier-II) Mock Tests'}</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">${hi ? 'SSC CGL DEST टाइपिंग अभ्यास' : 'SSC CGL DEST Typing Practice'}</a></li>
+          <li><a href="/ssc-gd" style="color:#1D6FB8;">${hi ? 'SSC GD कांस्टेबल मॉक टेस्ट' : 'SSC GD Constable Mock Tests'}</a> · <a href="/ssc-mts" style="color:#1D6FB8;">${hi ? 'SSC MTS मॉक टेस्ट' : 'SSC MTS Mock Tests'}</a> · <a href="/ssc-cgl-tier-1" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-I मॉक टेस्ट' : 'SSC CGL Tier-I Mock Tests'}</a> · <a href="/ssc-cgl-tier-2" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</a> · <a href="/ssc-chsl" style="color:#1D6FB8;">${hi ? 'SSC CHSL (Tier-I + Tier-II) मॉक टेस्ट' : 'SSC CHSL (Tier-I + Tier-II) Mock Tests'}</a> · <a href="/ssc-delhi-police-constable" style="color:#1D6FB8;">${hi ? 'SSC Delhi Police Constable मॉक टेस्ट' : 'SSC Delhi Police Constable Mock Tests'}</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">${hi ? 'SSC CGL DEST टाइपिंग अभ्यास' : 'SSC CGL DEST Typing Practice'}</a></li>
         </ul>
       </section>`;
   }
@@ -341,7 +343,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
     return `
       <section style="margin-top:20px;">
         <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
-        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL & CHSL CBT mock tests and 21,483+ PYQs error-free.`}</p>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL & Delhi Police Constable CBT mock tests and 21,483+ PYQs error-free.`}</p>
         <ul>
           <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
           <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
@@ -766,7 +768,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
-        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
+        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -775,7 +777,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL &amp; CHSL mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
+            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
@@ -1172,7 +1174,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL &amp; CHSL Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable Tests)</h2>
           ${renderGroupedHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
@@ -1196,15 +1198,16 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
                   ['SSC CGL Tier-I 2026', '53 Shifts (100 Qs / 200 Marks) + 212 Sectionals + 233 Chapter-wise = 498 Tests', '77 Free Tests (8 Shifts Full + Sectional, Chapter Part 1)', '+2 Correct, -0.50 Negative • 15+15+15+15 Sectional Timer • Shortlisting Only'],
                   ['SSC CGL Tier-II (2022–2025 Cycles)', '13 Papers: Paper-I 8 (150 Qs) + JSO 3 + AAO 2 (100 Qs) + 44 Sectionals + 103 Chapter-wise', 'Paper-I 2025 + JSO 2024 + AAO 2023 + Chapter Part 1 + DEST Free', 'Paper-I +3 / -1 Merit 390 • JSO/AAO +2 / -0.50 Merit 590 • Computer + DEST Qualifying'],
                   ['SSC CHSL Tier-I + Tier-II', 'Tier-I 50 Shifts (469 Tests) + Tier-II PYQ Papers 2024/2023/2022 (63 Tests) + Typing Practice', '81 Free Tests + Free Typing Tool', 'Tier-I +2 / -0.50 Shortlisting • Tier-II Merit 360, +3 / -1, Computer + Typing Qualifying'],
+                  ['SSC Delhi Police Constable 2025', '39 Shifts (100 Qs / 100 Marks / 90 Mins) + 165 Sectionals + 179 Chapter-wise = 383 Tests', '60 Free Tests', '+1 Correct, -0.25 Negative • GK 50 + Reasoning 25 + Numerical 15 + Computer 10 • No Sectional Timer'],
                 ],
               },
             ]
           )}
-          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; Tier-II uses +3 / -1 with merit 360 and Computer + Typing qualifying.</p>
+          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; Tier-II uses +3 / -1 with merit 360 and Computer + Typing qualifying; SSC Delhi Police Constable uses +1 / -0.25 with no sectional timer (GK &amp; Current Affairs 50, Reasoning 25, Numerical Ability 15, Computer Fundamentals 10).</p>
         </section>
         <section style="margin-top:20px;">
           <h2>Official Railway Recruitment Exam Stages &amp; Passing Rules</h2>
-          <p>SSC exams follow their own stages, separately from Railway: SSC GD Constable — CBT (80 questions, 160 marks), then PET/PST, medical examination and document verification. SSC MTS &amp; Havaldar — two-session CBT (Session-I qualifying, Session-II merit out of 150), then document verification; Havaldar posts also have a Physical Efficiency Test. SSC CGL — Tier-I qualifying, then Tier-II Paper-I (merit 390, Computer + DEST qualifying) and JSO Paper-II / AAO Paper-III for those posts (combined merit 590). SSC CHSL — Tier-I shortlisting (100 questions, 200 marks), then Tier-II merit out of 360 with Computer Knowledge and Typing/Skill qualifying.</p>
+          <p>SSC exams follow their own stages, separately from Railway: SSC GD Constable — CBT (80 questions, 160 marks), then PET/PST, medical examination and document verification. SSC MTS &amp; Havaldar — two-session CBT (Session-I qualifying, Session-II merit out of 150), then document verification; Havaldar posts also have a Physical Efficiency Test. SSC CGL — Tier-I qualifying, then Tier-II Paper-I (merit 390, Computer + DEST qualifying) and JSO Paper-II / AAO Paper-III for those posts (combined merit 590). SSC CHSL — Tier-I shortlisting (100 questions, 200 marks), then Tier-II merit out of 360 with Computer Knowledge and Typing/Skill qualifying. SSC Delhi Police Constable — one CBE (100 questions, 100 marks, 90 minutes; merit is the normalised CBE score), then PE&amp;MT and medical qualifying.</p>
           ${renderHtmlTable(
             ['Exam Track', 'Official Notification', 'Total Vacancies', 'Selection Stages'],
             RAILWAY_SYLLABUS.slice(0, 6).map((ex) => [
@@ -1218,7 +1221,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:18px;">
           <h2>Post-Test Analytics, Mistake Notebook &amp; Offline PDFs</h2>
           <ul>
-            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50, Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50, Tier-II +3 / -1), accuracy percentage, and per-question speed radar.</li>
+            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50, Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50, Tier-II +3 / -1, SSC Delhi Police Constable +1 / -0.25), accuracy percentage, and per-question speed radar.</li>
             <li>Mistake Notebook automatic capture with SM-2 Spaced Repetition (Day 1 → Day 3 → Day 7 → Day 21) CBT re-tests.</li>
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
@@ -1274,13 +1277,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/hi/ssc-cgl-tier-1" style="color:#1D6FB8;">SSC CGL Tier-I — 53 शिफ्ट मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-cgl-tier-2" style="color:#1D6FB8;">SSC CGL Tier-II — Paper-I, JSO, AAO और DEST मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-chsl" style="color:#1D6FB8;">SSC CHSL (Tier-I + Tier-II) — 532 मॉक टेस्ट व टाइपिंग अभ्यास</a></li>
-            <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">SSC GD आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">SSC MTS आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#1D6FB8;">SSC CGL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#1D6FB8;">SSC CHSL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">SSC CGL DEST टाइपिंग अभ्यास</a></li>
+            <li><a href="/hi/ssc-delhi-police-constable" style="color:#1D6FB8;">SSC Delhi Police Constable — 39 शिफ्ट, 383 मॉक टेस्ट</a></li>
+            <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">SSC GD आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">SSC MTS आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#1D6FB8;">SSC CGL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#1D6FB8;">SSC CHSL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-delhi-police-constable-answer-key-calculator" style="color:#1D6FB8;">SSC Delhi Police Constable आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">SSC CGL DEST टाइपिंग अभ्यास</a></li>
           </ul>
         </section>
         <section style="margin-top:22px;">
           <h2 style="color:#102A43;">अभ्यास शुरू करें और सरकारी भर्ती विवरण देखें</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी RRB + SSC GD, MTS, CGL व CHSL मॉक टेस्ट</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी ${TEST_COUNT_LABEL} द्विभाषी RRB + SSC GD, MTS, CGL, CHSL व Delhi Police Constable मॉक टेस्ट</a></li>
             <li><a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
             <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
             <li><a href="/hi/tools/free-railway-tools" style="color:#1D6FB8;">मुफ़्त सैलरी, पात्रता, टाइपिंग व नॉर्मलाइज़ेशन टूल्स</a></li>
@@ -1381,7 +1385,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Balanced 50-Q Mini CBT', 'Mixed difficulty matching official RRB CEN ratios', 'Checking before/after accuracy growth across chapters'],
             ]
           )}
-          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL &amp; CHSL CBT Mock Tests</a>.</p>`
+          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable CBT Mock Tests</a>.</p>`
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
@@ -1907,7 +1911,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
             ]
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL &amp; CHSL CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'support') {
@@ -1942,7 +1946,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-I, SSC CGL Tier-II and SSC CHSL (Tier-I + Tier-II), using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50 shortlisting, Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting, Tier-II +3 / -1 merit 360), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-I, SSC CGL Tier-II, SSC CHSL (Tier-I + Tier-II) and SSC Delhi Police Constable, using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50 shortlisting, Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting, Tier-II +3 / -1 merit 360, SSC Delhi Police Constable +1 / -0.25 no sectional timer), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1964,8 +1968,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2>Core Portal Modules</h2>
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
-            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL &amp; CHSL CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL &amp; CHSL free shifts included)</li>
-            <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/ssc-cgl-tier-1" style="color:#5eead4;">SSC CGL Tier-I mocks</a> · <a href="/ssc-cgl-tier-2" style="color:#5eead4;">SSC CGL Tier-II mocks</a> · <a href="/ssc-chsl" style="color:#5eead4;">SSC CHSL (Tier-I + Tier-II) mocks</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#5eead4;">SSC CGL DEST typing practice</a> · <a href="/tools/ssc-chsl-typing-test" style="color:#5eead4;">SSC CHSL typing practice</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#5eead4;">SSC CGL Answer Key Checker</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#5eead4;">SSC CHSL Answer Key Checker</a></li>
+            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable free tests included)</li>
+            <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/ssc-cgl-tier-1" style="color:#5eead4;">SSC CGL Tier-I mocks</a> · <a href="/ssc-cgl-tier-2" style="color:#5eead4;">SSC CGL Tier-II mocks</a> · <a href="/ssc-chsl" style="color:#5eead4;">SSC CHSL (Tier-I + Tier-II) mocks</a> · <a href="/ssc-delhi-police-constable" style="color:#5eead4;">SSC Delhi Police Constable mocks</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#5eead4;">SSC CGL DEST typing practice</a> · <a href="/tools/ssc-chsl-typing-test" style="color:#5eead4;">SSC CHSL typing practice</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#5eead4;">SSC CGL Answer Key Checker</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#5eead4;">SSC CHSL Answer Key Checker</a> · <a href="/tools/ssc-delhi-police-constable-answer-key-calculator" style="color:#5eead4;">SSC Delhi Police Constable Answer Key Checker</a></li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">Free RRB &amp; SSC Answer Key Checkers, Calculators &amp; Tools (grouped board-wise)</a></li>

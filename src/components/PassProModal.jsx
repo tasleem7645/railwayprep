@@ -833,7 +833,7 @@ export default function PassProModal({
                 </li>
                 <li className="flex items-start gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>SSC: 2,166 mocks (GD 567 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 469 + CHSL Tier-II 63)</span>
+                  <span>SSC: 2,549 mocks (GD 567 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 469 + CHSL Tier-II 63 + Delhi Police Constable 383)</span>
                 </li>
               </ul>
               <p className="text-[12px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-2">

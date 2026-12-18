@@ -430,6 +430,15 @@ export default function HomeExactA({
       meta: '532 Tests  •  Tier-I 469 + Tier-II 63  •  81 Free',
       action: () => openAction('ssc-chsl'),
     },
+    {
+      id: 'ssc-dp-constable',
+      title: 'SSC Delhi Police Constable',
+      sub: 'Constable (Executive) · 2025 Shifts',
+      pill: 'GK 50 · No Sectional Timer',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '383 Tests  •  39 Shifts  •  60 Free',
+      action: () => openAction('ssc-delhi-police-constable'),
+    },
   ];
 
   const trendingItems = [
@@ -1010,7 +1019,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 5,280+ →
+              Browse All 5,660+ →
             </button>
           </div>
 

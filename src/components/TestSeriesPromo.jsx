@@ -29,7 +29,7 @@ const EXCLUDED_EXACT = new Set([
 ]);
 
 const INCLUDED_PREFIXES = [
-  'rrb', 'rrb-', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-2', 'ssc-chsl', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
+  'rrb', 'rrb-', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'tools', 'notes', 'super-coaching', 'pyq-explorer',
   'pyq/', 'current-affairs', 'daily-quiz', 'syllabus', 'books',
   'free-pdfs', 'guides', 'cutoff-predictor', 'shift-wise-marks-analysis',
   'toughest-questions', 'shift-questions', 'study-plan/',
@@ -56,11 +56,15 @@ function promoContext(routeKey = '') {
 
   // SSC routes (ssc-gd / ssc-mts / tools/ssc-*) get SSC copy, never the
   // Railway promo. Anchored so bssc/upsssc tool pages do not match.
-  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-2' || base === 'ssc-chsl' || base.startsWith('tools/ssc-')
-    ? base.includes('ssc-chsl')
+  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-1' || base === 'ssc-cgl-tier-2' || base === 'ssc-chsl' || base === 'ssc-delhi-police-constable' || base.startsWith('tools/ssc-')
+    ? base.includes('ssc-delhi-police-constable')
+      ? { label: 'SSC Delhi Police Constable', search: '?exam=ssc-dp-constable', count: '383' }
+      : base.includes('ssc-chsl')
       ? { label: 'SSC CHSL (Tier-I + Tier-II)', search: '?exam=ssc-chsl', count: '532' }
       : base.includes('ssc-cgl')
-      ? { label: 'SSC CGL Tier-II', search: '?exam=ssc-cgl', count: '160' }
+      ? base.includes('tier-1')
+        ? { label: 'SSC CGL Tier-I', search: '?exam=ssc-cgl-tier1', count: '498' }
+        : { label: 'SSC CGL Tier-II', search: '?exam=ssc-cgl', count: '160' }
       : base.includes('ssc-mts')
         ? { label: 'SSC MTS', search: '?exam=ssc-mts', count: '409' }
         : { label: 'SSC GD', search: '?exam=ssc-gd', count: '567' }

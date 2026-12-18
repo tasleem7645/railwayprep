@@ -6,14 +6,14 @@ import { Pause, Play } from 'lucide-react';
 // banners appear once that chunk arrives and rotate every 5 seconds.
 // Every banner is clickable and opens its feature.
 const SLIDES = [
-  { id: 'journey', key: 'BANNER_SELECTION_JOURNEY', label: 'Your Selection Journey Starts Here — RRB and SSC Mock Tests', alt: 'Your Selection Journey Starts Here — RRB + SSC Mock Tests, 5,280+ Tests, 21,483+ PYQs', tab: 'mock-tests' },
+  { id: 'journey', key: 'BANNER_SELECTION_JOURNEY', label: 'Your Selection Journey Starts Here — RRB and SSC Mock Tests', alt: 'Your Selection Journey Starts Here — RRB + SSC Mock Tests, 5,660+ Tests, 21,483+ PYQs', tab: 'mock-tests' },
   { id: 'checker', key: 'BANNER_ANSWER_KEY', label: 'Check Your Answer Key, Know Your Rank — Free Answer Key Checker', alt: 'Check Your Answer Key, Know Your Rank — RRB, SSC, UP Police, Banking, UPSC', tab: 'tools/rrb-answer-key-calculator' },
   { id: 'passpro', key: 'BANNER_PASS_PRO', label: 'Pass Pro New Year offer — 1 Year + 6 Months FREE, ₹99 only (was ₹350)', alt: 'Pass Pro — 1 Year + 6 Months Free, ₹99 (Cut from ₹350). ₹40 Signup + ₹40/Refer', passPro: true },
   { id: 'live', key: 'BANNER_LIVE_TEST', label: 'All India Live Mock — Daily 9 AM to 9 PM', alt: 'All India Live Mock — Daily 9 AM – 9 PM, Real Rank', tab: 'live-tests' },
   { id: 'ai-mock', key: 'BANNER_AI_MOCK', label: 'AI Personal Mock — Made From Your Weak Topics', alt: 'AI Personal Mock — Made From Your Weak Topics', tab: 'ai-personal-mock' },
   { id: 'daily-quiz', key: 'BANNER_DAILY_QUIZ', label: 'Daily Quiz, Daily Streak — New Questions Every Day', alt: 'Daily Quiz, Daily Streak — New Questions Every Day', tab: 'daily-quiz' },
   { id: 'notes', key: 'BANNER_NOTES', label: 'Smart Notes, Easy Revision — Maths, Reasoning, Science', alt: 'Smart Notes, Easy Revision — Maths, Reasoning, Science', tab: 'notes' },
-  { id: 'ssc', key: 'BANNER_SSC', label: 'SSC Exams Are Here — GD, MTS, CGL, CHSL and More', alt: 'SSC Exams Are Here — GD, MTS, CGL, CHSL + More', tab: 'tools/ssc-gd-answer-key-calculator' },
+  { id: 'ssc', key: 'BANNER_SSC', label: 'SSC Exams Are Here — GD, MTS, CGL, CHSL, Delhi Police and More', alt: 'SSC Exams Are Here — GD, MTS, CGL, CHSL, Delhi Police + More', tab: 'tools/ssc-gd-answer-key-calculator' },
   { id: 'toughest', key: 'BANNER_TOUGHEST', label: 'Toughest Questions — Chapter-wise PDF Download', alt: 'Toughest Questions — Chapter-wise, PDF Download', tab: 'toughest-questions' },
   { id: 'friend', key: 'BANNER_FRIEND_CHALLENGE', label: 'Challenge Your Friend — Beat My Score and Rank', alt: 'Challenge Your Friend — Beat My Score & Rank', tab: 'tools/rrb-answer-key-calculator' },
 ];
