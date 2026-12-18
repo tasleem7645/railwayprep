@@ -414,12 +414,12 @@ export default function HomeExactA({
     },
     {
       id: 'ssc-cgl',
-      title: 'SSC CGL Tier-II',
-      sub: 'Paper-I + JSO + AAO + DEST',
-      pill: 'Merit 390 / 590',
+      title: 'SSC CGL (Tier-I + Tier-II)',
+      sub: 'Tier-I 53 Shifts + Tier-II Paper-I/JSO/AAO/DEST',
+      pill: 'Tier-I 200 · Merit 390 / 590',
       pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-      meta: '160 Tests  •  13 Papers  •  86 Free',
-      action: () => openAction('ssc-cgl-tier-2'),
+      meta: '658 Tests  •  Tier-I 498 + Tier-II 160  •  163 Free',
+      action: () => openAction('ssc-cgl-tier-1'),
     },
     {
       id: 'ssc-chsl',
@@ -1010,7 +1010,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 4,780+ →
+              Browse All 5,280+ →
             </button>
           </div>
 

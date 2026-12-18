@@ -380,12 +380,20 @@ export const EXAM_CATALOG_DEFS = [
   },
   {
     key: 'ssc-cgl',
-    title: 'SSC CGL Tier-II',
+    title: 'SSC CGL (Tier-I + Tier-II)',
     shortTitle: 'SSC CGL',
-    badge: '160 Tests · Paper-I + JSO + AAO + DEST',
-    sublabel: 'Tier-II Paper-I (8 papers), JSO Statistics, AAO Paper-III & DEST typing practice',
+    badge: '658 Tests · Tier-I 53 Shifts + Tier-II Paper-I/JSO/AAO/DEST',
+    sublabel: 'Tier-I 2026 (53 shifts) · Tier-II Paper-I (8 papers), JSO Statistics, AAO Paper-III & DEST typing practice',
     forceStageStep: true,
     stages: [
+      {
+        key: 'tier1',
+        label: 'Tier-I (Shortlisting)',
+        shortLabel: 'Tier-I',
+        patternInfo: '100 Qs • 200 Marks • Reasoning 25 + General Awareness 25 + Quantitative Aptitude 25 + English 25 • +2 / −0.50 • 15+15+15+15 sectional timer • English section English only',
+        years: ['2026', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
       {
         key: 'paper1',
         label: 'Tier-II Paper-I (All Posts)',
@@ -421,6 +429,7 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
     years: [
+      { key: '2026', label: '2026 Exam Cycle — Tier-I (Held Sep–Oct 2026)', shortLabel: '2026 Tier-I', subtitle: 'Held 30 Sep–28 Oct 2026 • 53 Shifts (30 Sep Shift 1 not included) • Full + Sectional + Chapter-wise' },
       { key: '2025', label: '2025 Exam Cycle', shortLabel: '2025', subtitle: 'Paper-I held on 19 Jan 2026 • 2025 JSO Statistics paper is not available from any free source, so it is not included' },
       { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Paper-I held on 18 & 20 Jan 2025 • JSO held on 19 Jan 2025' },
       { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Paper-I held on 26 Oct 2023 • JSO & AAO held on 27 Oct 2023' },
@@ -516,7 +525,7 @@ export function resolveSectionKey(test) {
     if (s.includes('economics')) return 'cgl-economics';
     if (s.includes('english')) return 'cgl-english';
     if (s.includes('reasoning')) return 'cgl-reasoning';
-    if (s.includes('mathematical')) return 'cgl-maths';
+    if (s.includes('mathematical') || s.includes('quantitative')) return 'cgl-maths';
     if (s.includes('general awareness')) return 'cgl-ga';
     return 'general';
   }
@@ -601,6 +610,7 @@ export function classifyCatalogTest(test) {
   const sectionKey = resolveSectionKey(test);
   if (ey === 'ssc-chsl-2025') return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey, sectionKey };
   if (ey === 'ssc-chsl-tier2') return { examKey: 'ssc-chsl', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'tier2', modeKey, sectionKey };
+  if (ey === 'ssc-cgl-tier1-2026') return { examKey: 'ssc-cgl', yearKey: test.category === 'chapter-wise' ? 'pooled' : '2026', cbtKey: 'tier1', modeKey, sectionKey };
   if (ey === 'ssc-cgl-tier2') {
     const st = stage.toLowerCase();
     const cbtKey = st.includes('paper-iii') ? 'aao' : st.includes('paper-ii') ? 'jso' : 'paper1';
@@ -842,6 +852,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-chsl' || k === 'ssc-chsl-2025' || k === 'sscchsl' || k === 'chsl') {
     return { examKey: 'ssc-chsl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-cgl-tier1' || k === 'ssc-cgl-tier-1' || k === 'cgl-tier1') {
+    return { examKey: 'ssc-cgl', yearKey: '2026', cbtKey: 'tier1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-cgl' || k === 'ssc-cgl-tier2' || k === 'ssccgl' || k === 'cgl') {
     return { examKey: 'ssc-cgl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
