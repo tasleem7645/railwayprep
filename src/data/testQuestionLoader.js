@@ -37,6 +37,9 @@ const questionModules = import.meta.glob([
   // SSC Delhi Police Constable 2025 shift files + pooled chapter files.
   './sscdp/*.json',
   './sscdp/chapters/*.json',
+  // SSC Selection Post Phase-13 paper files + level-wise chapter files.
+  './sscsp/*.json',
+  './sscsp/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

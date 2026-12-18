@@ -53,6 +53,10 @@ export const SECTION_LABELS = {
   'dp-reasoning': { label: 'Reasoning (Part-B)', short: 'Reasoning' },
   'dp-numerical': { label: 'Numerical Ability (Part-C)', short: 'Numerical' },
   'dp-computer': { label: 'Computer Fundamentals (Part-D)', short: 'Computer' },
+  'sp-gi': { label: 'General Intelligence (Part-A)', short: 'Intelligence' },
+  'sp-ga': { label: 'General Awareness (Part-B)', short: 'General Awareness' },
+  'sp-quant': { label: 'Quantitative Aptitude (Part-C)', short: 'Quant' },
+  'sp-english': { label: 'English Language (Part-D, English only)', short: 'English' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -513,6 +517,48 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'ssc-selection-post',
+    title: 'SSC Selection Post (Phase-13)',
+    shortTitle: 'SSC Selection Post',
+    badge: '201 Tests · 20 Papers (Phase-13, 2025)',
+    sublabel: 'Matriculation, Higher Secondary & Graduation levels — kept separate · Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    stages: [
+      {
+        key: 'matric',
+        label: 'Matriculation Level (10th)',
+        shortLabel: 'Matriculation',
+        patternInfo: '100 Qs • 200 Marks • 60 Mins • General Intelligence 25 • General Awareness 25 • Quantitative Aptitude 25 • English Language 25 (English only) • +2 / −0.50 • 15+15+15+15 sectional timer (current pattern)',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'hs',
+        label: 'Higher Secondary Level (10+2)',
+        shortLabel: 'Higher Secondary',
+        patternInfo: '100 Qs • 200 Marks • 60 Mins • General Intelligence 25 • General Awareness 25 • Quantitative Aptitude 25 • English Language 25 (English only) • +2 / −0.50 • 15+15+15+15 sectional timer (current pattern)',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'grad',
+        label: 'Graduation Level (Graduation & Above)',
+        shortLabel: 'Graduation',
+        patternInfo: '100 Qs • 200 Marks • 60 Mins • General Intelligence 25 • General Awareness 25 • Quantitative Aptitude 25 • English Language 25 (English only) • +2 / −0.50 • 15+15+15+15 sectional timer (current pattern)',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      {
+        key: '2025',
+        label: 'Phase-13 (2025)',
+        shortLabel: 'Phase-13',
+        subtitle: '20 Papers held 24–31 Jul 2025 (Matriculation 7, Higher Secondary 7, Graduation 6) • Full + Sectional + Chapter-wise',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -566,6 +612,14 @@ export function resolveSectionKey(test) {
     if (s.includes('reasoning') || s.includes('problem solving')) return 'mts-reasoning';
     if (s.includes('numerical') || s.includes('mathematical')) return 'mts-maths';
     if (s.includes('general awareness')) return 'mts-ga';
+    return 'general';
+  }
+  if (id.startsWith('ssc-selection-post-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english')) return 'sp-english';
+    if (s.includes('quantitative')) return 'sp-quant';
+    if (s.includes('general awareness')) return 'sp-ga';
+    if (s.includes('intelligence')) return 'sp-gi';
     return 'general';
   }
   if (id.startsWith('ssc-dp-constable-')) {
@@ -656,6 +710,9 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-mts-2025') return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-dp-constable-2025') return { examKey: 'ssc-dp-constable', yearKey: '2025', cbtKey: 'cbe', modeKey, sectionKey };
+  if (ey === 'ssc-selection-post-matric') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'matric', modeKey, sectionKey };
+  if (ey === 'ssc-selection-post-hs') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'hs', modeKey, sectionKey };
+  if (ey === 'ssc-selection-post-grad') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'grad', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
@@ -905,6 +962,18 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-dp-constable' || k === 'ssc-dp-constable-2025' || k === 'ssc-delhi-police-constable' || k === 'delhi-police-constable' || k === 'sscdp') {
     return { examKey: 'ssc-dp-constable', yearKey: '2025', cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-selection-post-matric' || k === 'selection-post-matric') {
+    return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'matric', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-selection-post-hs' || k === 'ssc-selection-post-higher-secondary' || k === 'selection-post-hs') {
+    return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'hs', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-selection-post-grad' || k === 'ssc-selection-post-graduation' || k === 'selection-post-grad') {
+    return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'grad', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-selection-post' || k === 'selection-post' || k === 'sscsp') {
+    return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
     return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
