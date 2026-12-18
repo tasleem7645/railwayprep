@@ -16,6 +16,11 @@ import {
   trackEvent as trackEventRaw,
   trackPageView,
 } from './utils/googleServices';
+import {
+  clearVisitorIdentity,
+  ensureVisitorIdentity,
+  pingVisitorIdentity,
+} from './utils/visitorIdentity';
 
 const gaMeasurementId = String(import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-QZ0E3GB70N').trim();
 
@@ -91,10 +96,24 @@ export function initAnalytics() {
 
   maybeLoadGa();
 
-  window.addEventListener('railwayprep:consent-change', (event) => {
+  // Anonymous visitor identity for new-vs-returning measurement. Created
+  // only when analytics consent was already granted; see visitorIdentity.js.
+  ensureVisitorIdentity();
+  pingVisitorIdentity();
+
+  const onConsentChange = () => {
     maybeLoadGa();
-  });
+    if (hasAnalyticsConsent()) {
+      ensureVisitorIdentity();
+      pingVisitorIdentity();
+    } else {
+      // Consent rejected/withdrawn: delete the stored visitor ID so no
+      // cross-visit identity remains on this browser.
+      clearVisitorIdentity();
+    }
+  };
+  window.addEventListener('railwayprep:consent-change', onConsentChange);
   window.addEventListener('storage', (event) => {
-    if (event.key === CONSENT_STORAGE_KEY) maybeLoadGa();
+    if (event.key === CONSENT_STORAGE_KEY) onConsentChange();
   });
 }
