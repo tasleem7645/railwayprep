@@ -781,6 +781,7 @@ export default function CBTMockTestModal({
     const isChsl2 = test.examYear === 'ssc-chsl-tier2';
     const isDpConstable = test.examYear === 'ssc-dp-constable-2025';
     const isSelectionPost = String(test.examYear || '').startsWith('ssc-selection-post-');
+    const isStenographer = test.examYear === 'ssc-stenographer';
 
     return (
       <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col justify-between overflow-y-auto overscroll-contain`}>
@@ -844,6 +845,8 @@ export default function CBTMockTestModal({
                     <>SSC CGL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks}</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> for each wrong answer. Paper-I merit is <strong>390</strong> (Section-I 180 + Section-II 210); Computer Knowledge is <strong>qualifying only</strong> and every section must be qualified separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English. DEST is a separate qualifying typing test.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
                   ) : isSelectionPost ? (
                     <>SSC Selection Post marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+2</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.50</strong> for each wrong answer. Part-A General Intelligence 25, Part-B General Awareness 25, Part-C Quantitative Aptitude 25, Part-D English Language 25 — 100 questions, 200 marks, 60 minutes. Part-D is in English only, like the real exam; other parts can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer (current pattern):</strong> 15 minutes per part — each part locks when its time ends and unused time does not carry forward. Phase-13 itself had a single 60-minute timer; this is the present pattern from Phase-14 onwards.</> : null}</>
+                  ) : isStenographer ? (
+                    <>SSC Stenographer Grade C &amp; D marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+1</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.25</strong> for each wrong answer. Part-A General Intelligence &amp; Reasoning 50, Part-B General Awareness 50, Part-C English Language &amp; Comprehension 100 — 200 questions, 200 marks, 120 minutes. Part-C is in English only, like the real exam; Parts A–B can be switched between Hindi and English. Merit is the CBE score; the dictation skill test (Grade C 100 wpm / Grade D 80 wpm) is qualifying only.{sectionTimers ? <> <strong>Sectional timer:</strong> Part-A 30, Part-B 30, Part-C 60 minutes — each part locks when its time ends and unused time does not carry forward.</> : null}</>
                   ) : isDpConstable ? (
                     <>SSC Delhi Police Constable marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+1</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.25</strong> for each wrong answer. Part-A General Knowledge &amp; Current Affairs 50, Part-B Reasoning 25, Part-C Numerical Ability 15, Part-D Computer Fundamentals 10 — 100 questions, 100 marks, 90 minutes. <strong>No sectional timer</strong> and no language lock: move between parts freely and switch Hindi/English anytime.</>
                   ) : isMts ? (
@@ -1176,7 +1179,7 @@ export default function CBTMockTestModal({
                       aria-label="Question language"
                       value={currentQLang}
                       disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-')) ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
+                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >

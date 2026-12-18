@@ -448,6 +448,15 @@ export default function HomeExactA({
       meta: '201 Tests  •  20 Papers  •  61 Free',
       action: () => openAction('ssc-selection-post'),
     },
+    {
+      id: 'ssc-stenographer',
+      title: 'SSC Stenographer Grade C & D',
+      sub: '2025 + 2024 Papers · Free Dictation Skill Tool',
+      pill: 'English 100 · Part-C English Only',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '187 Tests  •  15 Papers  •  37 Free',
+      action: () => openAction('ssc-stenographer'),
+    },
   ];
 
   const trendingItems = [
@@ -1028,7 +1037,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 5,860+ →
+              Browse All 6,050+ →
             </button>
           </div>
 

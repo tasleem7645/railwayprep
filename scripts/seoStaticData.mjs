@@ -851,6 +851,76 @@ EXAM_LANDING_STATIC['hi/ssc-selection-post'] = {
   ],
 };
 
+// SSC Stenographer Grade C & D landing static mirror. 2025: 9 shifts
+// (6, 7, 8 Aug 2025 x 3; 11 Aug 2025 shifts not available, never claimed
+// as all shifts) + 2024: 6 shifts (10, 11 Dec 2024 x 3) = 15 papers,
+// 200 Qs / 200 marks / 120 mins, +1/-0.25, Reasoning 50, General
+// Awareness 50, English 100 with Part-C English-only lock, 30+30+60
+// sectional timer. Merit is the CBE score grade-wise; dictation skill
+// test qualifying only (Grade C 100 wpm, Grade D 80 wpm). 2026 cycle:
+// CBE held Sep 2026, result and skill-test schedule awaited, next cycle
+// not announced. Previous-year questions compiled for practice; not an
+// official SSC publication.
+EXAM_LANDING_STATIC['ssc-stenographer'] = {
+  board: 'ssc',
+  crumb: 'SSC Stenographer Grade C & D',
+  heading: 'SSC Stenographer Grade C & D Mock Tests — 15 Papers (2025 + 2024), 187 Tests + Free Dictation Skill Tool',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-stenographer', label: 'SSC Stenographer tests (187 tests)' },
+    { href: '/tools/ssc-stenographer-skill-test', label: 'SSC Stenographer dictation skill tool (free)' },
+    { href: '/tools/ssc-stenographer-answer-key-calculator', label: 'SSC Stenographer answer key checker' },
+  ],
+  guide: { href: '/ssc-stenographer', label: 'SSC Stenographer pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-stenographer-answer-key-calculator', label: 'SSC Stenographer answer key score checker' },
+  otherExam: { href: '/ssc-selection-post', label: 'SSC Selection Post' },
+  patternTitle: 'SSC Stenographer Grade C & D CBE Exam Pattern',
+  patternNote: 'One computer-based exam: 200 questions for 200 marks in 120 minutes — Part-A General Intelligence & Reasoning 50, Part-B General Awareness 50, Part-C English Language & Comprehension 100 (English only, half the paper); +1 / -0.25 with a 30+30+60 sectional timer and Submit Section. Merit is the CBE score, grade-wise. The dictation skill test is qualifying only but failing it ends candidature: 10-minute dictation at Grade C 100 wpm or Grade D 80 wpm in English or Hindi, then transcription (Grade C English 40 mins / Hindi 55 mins; Grade D English 50 mins / Hindi 65 mins; Hindi transcription in Mangal font). 15 papers held 6, 7, 8 August 2025 (9 shifts) and 10, 11 December 2024 (6 shifts) are available here as 187 tests (15 full + 45 sectional + 127 chapter-wise; 37 free) plus a free dictation + transcription skill tool. The 11 August 2025 shifts are not available, so this is 15 papers, not all shifts. In the 2026 cycle the CBE was held in September 2026 and the result and skill-test schedule are awaited; the next cycle has not been announced. Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [
+    ['Part-A', 'General Intelligence & Reasoning', '50', '50'],
+    ['Part-B', 'General Awareness', '50', '50'],
+    ['Part-C', 'English Language & Comprehension — English only', '100', '100'],
+    ['Total', '200 questions · 120 minutes · +1 / -0.25 · 30+30+60 sectional timer · Skill test qualifying (Grade C 100 wpm / Grade D 80 wpm)', '200', '200'],
+  ],
+  faqs: [
+    ['What is the SSC Stenographer exam pattern?', '200 questions for 200 marks in 120 minutes: Part-A General Intelligence & Reasoning 50, Part-B General Awareness 50 and Part-C English Language & Comprehension 100. Marking is +1 for correct and -0.25 for wrong, with a 30+30+60 sectional timer.'],
+    ['Is Part-C English only?', 'Yes. Part-C English Language & Comprehension stays in English only, like the real exam, and it alone is half the paper (100 of 200 marks). Parts A-B can be switched between Hindi and English anytime.'],
+    ['Is the skill test part of merit?', 'No. Merit is the CBE score, grade-wise. The dictation skill test is qualifying only — Grade C 100 wpm, Grade D 80 wpm, in English or Hindi — but failing it ends candidature, so practise it with the free dictation skill tool here.'],
+    ['How many papers and tests are available here?', '15 papers — 2025: 9 shifts (6, 7, 8 August) and 2024: 6 shifts (10, 11 December) — as 15 full papers, 45 sectional tests and 127 chapter-wise sets: 187 tests in total, plus the free dictation skill tool. The 11 August 2025 shifts are not available, so this is 15 papers, not all shifts.'],
+    ['Which Stenographer tests are free?', '37 tests are free: the 6 latest 2025 full papers, their 18 sectional tests and chapter Part 1 sets. The dictation skill tool is fully free. The remaining 150 tests unlock with Pass Pro.'],
+    ['What is the 2026 cycle status?', 'The 2026 CBE was held in September 2026; the result and skill-test schedule are awaited and the next cycle has not been announced, so no firm date is claimed here — check ssc.gov.in.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-stenographer'] = {
+  ...EXAM_LANDING_STATIC['ssc-stenographer'], lang: 'hi',
+  crumb: 'SSC Stenographer Grade C व D',
+  heading: 'SSC Stenographer Grade C व D मॉक टेस्ट — 15 पेपर (2025 + 2024), 187 टेस्ट + मुफ़्त डिक्टेशन स्किल टूल',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-stenographer', label: 'SSC Stenographer टेस्ट (187 टेस्ट)' },
+    { href: '/tools/ssc-stenographer-skill-test', label: 'SSC Stenographer डिक्टेशन स्किल टूल (मुफ़्त)' },
+    { href: '/tools/ssc-stenographer-answer-key-calculator', label: 'SSC Stenographer आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-stenographer', label: 'SSC Stenographer पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-stenographer-answer-key-calculator', label: 'SSC Stenographer आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-selection-post', label: 'SSC Selection Post' },
+  patternTitle: 'SSC Stenographer Grade C व D CBE परीक्षा पैटर्न',
+  patternNote: 'एक कंप्यूटर आधारित परीक्षा: 120 मिनट में 200 अंकों के 200 प्रश्न — Part-A सामान्य बुद्धिमत्ता व तर्कशक्ति 50, Part-B सामान्य जागरूकता 50, Part-C English Language & Comprehension 100 (केवल English, आधा पेपर); +1 / -0.25, 30+30+60 सेक्शनल टाइमर और Submit Section के साथ। मेरिट CBE स्कोर से, ग्रेड-वार तय होती है। डिक्टेशन स्किल टेस्ट केवल क्वालिफाइंग है लेकिन उसमें असफल होने पर उम्मीदवारी समाप्त हो जाती है: English या हिंदी में 10 मिनट का डिक्टेशन Grade C 100 wpm या Grade D 80 wpm पर, फिर ट्रांसक्रिप्शन (Grade C English 40 मिनट / हिंदी 55 मिनट; Grade D English 50 मिनट / हिंदी 65 मिनट; हिंदी ट्रांसक्रिप्शन Mangal फ़ॉन्ट में)। यहाँ 6, 7, 8 अगस्त 2025 (9 शिफ्ट) और 10, 11 दिसंबर 2024 (6 शिफ्ट) के 15 पेपर 187 टेस्ट के रूप में उपलब्ध हैं (15 फुल + 45 सेक्शनल + 127 अध्यायवार; 37 मुफ़्त) और मुफ़्त डिक्टेशन + ट्रांसक्रिप्शन स्किल टूल भी है। 11 अगस्त 2025 की शिफ्ट उपलब्ध नहीं हैं, इसलिए यह 15 पेपर हैं, सभी शिफ्ट नहीं। 2026 चक्र में CBE सितंबर 2026 में हुआ और परिणाम व स्किल टेस्ट कार्यक्रम की प्रतीक्षा है; अगला चक्र घोषित नहीं हुआ है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
+  patternRows: [
+    ['Part-A', 'सामान्य बुद्धिमत्ता व तर्कशक्ति', '50', '50'],
+    ['Part-B', 'सामान्य जागरूकता', '50', '50'],
+    ['Part-C', 'English Language & Comprehension — केवल English', '100', '100'],
+    ['कुल', '200 प्रश्न · 120 मिनट · +1 / -0.25 · 30+30+60 सेक्शनल टाइमर · स्किल टेस्ट क्वालिफाइंग (Grade C 100 wpm / Grade D 80 wpm)', '200', '200'],
+  ],
+  faqs: [
+    ['SSC Stenographer का परीक्षा पैटर्न क्या है?', '120 मिनट में 200 अंकों के 200 प्रश्न: Part-A सामान्य बुद्धिमत्ता व तर्कशक्ति 50, Part-B सामान्य जागरूकता 50 और Part-C English Language & Comprehension 100। सही उत्तर पर +1 और गलत पर -0.25 है, 30+30+60 सेक्शनल टाइमर के साथ।'],
+    ['क्या Part-C केवल English में होता है?', 'हाँ। Part-C English Language & Comprehension असली परीक्षा की तरह केवल English में रहता है और यही आधा पेपर है (200 में से 100 अंक)। Part A-B कभी भी हिंदी व English के बीच बदले जा सकते हैं।'],
+    ['क्या स्किल टेस्ट मेरिट में जुड़ता है?', 'नहीं। मेरिट CBE स्कोर से, ग्रेड-वार तय होती है। डिक्टेशन स्किल टेस्ट केवल क्वालिफाइंग है — Grade C 100 wpm, Grade D 80 wpm, English या हिंदी में — लेकिन उसमें असफल होने पर उम्मीदवारी समाप्त हो जाती है, इसलिए यहाँ मुफ़्त डिक्टेशन स्किल टूल से अभ्यास करें।'],
+    ['यहाँ कितने पेपर और कितने टेस्ट उपलब्ध हैं?', '15 पेपर — 2025: 9 शिफ्ट (6, 7, 8 अगस्त) और 2024: 6 शिफ्ट (10, 11 दिसंबर) — 15 फुल पेपर, 45 सेक्शनल टेस्ट और 127 अध्यायवार सेट के रूप में: कुल 187 टेस्ट, मुफ़्त डिक्टेशन स्किल टूल के साथ। 11 अगस्त 2025 की शिफ्ट उपलब्ध नहीं हैं, इसलिए यह 15 पेपर हैं, सभी शिफ्ट नहीं।'],
+    ['कौन-से Stenographer टेस्ट मुफ़्त हैं?', '37 टेस्ट मुफ़्त हैं: 2025 के 6 नवीनतम फुल पेपर, उनके 18 सेक्शनल टेस्ट व अध्याय Part 1 सेट। डिक्टेशन स्किल टूल पूरी तरह मुफ़्त है। शेष 150 टेस्ट Pass Pro से खुलते हैं।'],
+    ['2026 चक्र की स्थिति क्या है?', '2026 का CBE सितंबर 2026 में हुआ; परिणाम व स्किल टेस्ट कार्यक्रम की प्रतीक्षा है और अगला चक्र घोषित नहीं हुआ है, इसलिए यहाँ कोई निश्चित तिथि नहीं बताई गई है — ssc.gov.in देखें।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {
