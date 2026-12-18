@@ -1,6 +1,6 @@
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig.js';
 
-export const POLICY_LAST_UPDATED = 'December 1, 2026';
+export const POLICY_LAST_UPDATED = 'December 18, 2026';
 
 export function getPublicBusinessMeta() {
   const { business, community, payments } = MONETIZATION_CONFIG;
@@ -97,6 +97,7 @@ export function getLegalPolicySections() {
           paragraphs: [
             '• Account Information: When you register or sign in using Google OAuth or email authentication (powered by Supabase Auth), we store your full name, email address, target exam preference, and optional referral code.',
             '• Study & Performance Telemetry: Test scores, answer logs, per-question time profiles, study streaks, and Mistake Notebook items are stored in browser localStorage and synced to your cloud account so you can resume tests and review solutions across devices.',
+            '• Account Activity & Device Information: When you are signed in, we record login and session events, the pages you visit on the platform, and basic device information (device type, operating system, browser, app version, language and screen size) to keep accounts secure, prevent misuse of referrals and rewards, and provide support. For security checks we store only a one-way hashed form of your IP address, never the raw IP address. This activity information is visible only to authorised administrators, is never sold or used for advertising, and is automatically deleted after 90 days.',
             '• Support Communications: Emails sent to our support desk along with transaction reference numbers needed to resolve activation or refund queries.',
           ],
         },
