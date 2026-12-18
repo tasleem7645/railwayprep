@@ -47,6 +47,10 @@ const SSC_CARDS = [
     href: '/hi/ssc-chsl', route: 'hi/ssc-chsl', title: 'SSC CHSL (Tier-I + Tier-II)',
     desc: 'Tier-I 2025 की 50 शिफ्ट के 469 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 63 टेस्ट — कुल 532 टेस्ट हिंदी + English में, 81 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
   },
+  {
+    href: '/hi/ssc-delhi-police-constable', route: 'hi/ssc-delhi-police-constable', title: 'SSC Delhi Police Constable',
+    desc: '2025 की 39 शिफ्ट के 383 टेस्ट — GK 50, Reasoning 25, Numerical 15, Computer 10; हिंदी + English में, 60 टेस्ट मुफ़्त।',
+  },
 ];
 
 const DAILY_QUIZ_CARD = {
@@ -97,12 +101,12 @@ export default function HindiHomeView({ onNavigateTab }) {
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           RRB NTPC, ALP, Group D, RPF, Technician और JE के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
           मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
-          SSC GD, SSC MTS, SSC CGL (Tier-I + Tier-II) और SSC CHSL (Tier-I + Tier-II) की तैयारी नीचे अलग SSC परीक्षाएँ अनुभाग में है।
+          SSC GD, SSC MTS, SSC CGL (Tier-I + Tier-II), SSC CHSL (Tier-I + Tier-II) और SSC Delhi Police Constable की तैयारी नीचे अलग SSC परीक्षाएँ अनुभाग में है।
         </p>
 
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
           {[
-            ['5,280+', 'द्विभाषी CBT मॉक टेस्ट'],
+            ['5,660+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
             ['₹99 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
