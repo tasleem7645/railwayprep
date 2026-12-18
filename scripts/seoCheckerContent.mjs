@@ -47,6 +47,7 @@ import {
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
+import { getOfficialUpdate, LATEST_OFFICIAL_UPDATES } from '../src/data/officialUpdates.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
@@ -419,7 +420,11 @@ export function buildStructuredData(route, meta, extra = {}) {
   const examInfoPage = getExamInfoPage(route.routeKey);
   if (examInfoPage) {
     const { exam, label } = examInfoPage;
-    schemas.push(buildFaqPageSchema([
+    const update = getOfficialUpdate(route.routeKey);
+    // FAQ schema mirrors the FAQs visible on the page exactly: the
+    // official update's own FAQs where an update exists, otherwise the
+    // generic pair rendered by ExamInfoPageView.
+    schemas.push(buildFaqPageSchema(update?.faqs?.length ? update.faqs : [
       {
         q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
         a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
@@ -429,11 +434,44 @@ export function buildStructuredData(route, meta, extra = {}) {
         a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
       },
     ]));
+    if (update) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: update.headline,
+        description: route.description,
+        inLanguage: route.lang === 'hi' ? 'hi-IN' : 'en-IN',
+        datePublished: update.noticeDate,
+        dateModified: update.updatedAt,
+        author: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+        publisher: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+        mainEntityOfPage: fullUrl,
+        citation: update.officialPdfUrl || update.officialUrl,
+      });
+      const webPage = schemas.find((x) => x['@type'] === 'WebPage');
+      if (webPage) webPage.dateModified = update.updatedAt;
+    }
     schemas.push(buildBreadcrumbListSchema([
       { name: 'Home', path: '/' },
       { name: exam.name, path: `/${exam.landingRoute}` },
       { name: label, path: route.path },
     ]));
+  }
+
+  if (route.routeKey === 'railway-updates' || route.routeKey === 'hi/railway-updates') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: route.title,
+      itemListElement: LATEST_OFFICIAL_UPDATES.map((u, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: u.headline,
+        url: `${SITE_ORIGIN}/${u.route}`,
+      })),
+    });
+    const webPage = schemas.find((x) => x['@type'] === 'WebPage');
+    if (webPage && route.lastmod) webPage.dateModified = route.lastmod;
   }
 
   const pyqPaper = getPyqPaper(route.routeKey);

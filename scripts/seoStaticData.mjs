@@ -826,6 +826,24 @@ export const CUTOFF_STATIC_PAGES = {
       ['How should I use these numbers?', 'Treat the benchmark for your category and zone as a minimum target in full mock tests, and aim a few marks above it to allow for shift difficulty and normalization.'],
     ],
   },
+  'rrb-je-cutoff': {
+    crumb: 'RRB JE', examHref: '/rrb-je',
+    tracks: [],
+    note: 'Quick answer: the RRB JE CEN 04/2026 (4,487 posts) cutoff is not out yet because the CBT-1 result is awaited (verified 18 December 2026). CBT-1 was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. Cutoff is decided zone-wise and category-wise by each Railway Recruitment Board and published with the result — there is no single All-India JE cutoff.',
+    faqs: [
+      ['Is the RRB JE cutoff 2026 out?', 'No. For CEN 04/2026 the CBT-1 result is awaited as of 18 December 2026, and the official category-wise cutoff is published by each RRB zone with the result.'],
+      ['Is RRB JE cutoff zone-wise or All India?', 'Zone-wise and category-wise. Each Railway Recruitment Board shortlists candidates for CBT-2 against its own vacancies, so the cutoff differs by RRB zone and category.'],
+    ],
+  },
+  'rrb-rpf-cutoff': {
+    crumb: 'RPF', examHref: '/rrb-rpf',
+    tracks: [],
+    note: 'Quick answer: there is no RPF cutoff for 2026 because no new RPF notification, exam or result exists yet (verified 18 December 2026). The last cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable) with 4,660 posts; cutoff was category-wise and published with the result.',
+    faqs: [
+      ['What is the RPF cutoff for 2026?', 'There is none yet. No new RPF notification has been published for 2026. The last cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable) with 4,660 posts.'],
+      ['How is RPF cutoff decided?', 'Category-wise for Sub-Inspector and Constable separately, based on CBT performance and vacancies, and published with the result. Physical tests are qualifying stages.'],
+    ],
+  },
 };
 
 // Zone FAQs mirror buildZoneFaqs in RrbZonePageView.jsx verbatim.

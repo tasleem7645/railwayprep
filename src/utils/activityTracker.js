@@ -5,6 +5,8 @@
 // Raw IP is never sent or stored (server stores only a SHA-256 hash).
 // Passwords/OTPs are never touched. Retention is 90 days (server-side).
 
+import { pingVisitorIdentity, setGaUserId } from './visitorIdentity';
+
 let started = false;
 let supabaseRef = null;
 let currentUserId = null;
@@ -148,6 +150,11 @@ export async function initActivityTracker() {
     const { data } = await supabase.auth.getSession();
     currentUserId = data?.session?.user?.id || null;
     if (currentUserId) {
+      // GA4 user_id = pseudonymous account UUID only (never email/phone).
+      setGaUserId(currentUserId);
+      // Link this browser's anonymous visitor ID to the account so the
+      // same student is not counted as guest + registered (backend-gated).
+      pingVisitorIdentity(data?.session?.access_token || '');
       const key = `rp_session_logged_${currentUserId}`;
       if (!sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, '1');
@@ -161,6 +168,8 @@ export async function initActivityTracker() {
         if (event === 'SIGNED_IN' && session?.user?.id) {
           const isNewUser = currentUserId !== session.user.id;
           currentUserId = session.user.id;
+          setGaUserId(currentUserId);
+          pingVisitorIdentity(session.access_token || '');
           // SIGNED_IN can repeat on tab focus/session recovery; only record
           // a login if the last one for this user was over 10 minutes ago.
           const key = `rp_last_login_${session.user.id}`;
@@ -177,6 +186,7 @@ export async function initActivityTracker() {
         } else if (event === 'SIGNED_OUT') {
           currentUserId = null;
           lastPage = '';
+          setGaUserId(null);
         }
       } catch { /* ignore */ }
     });

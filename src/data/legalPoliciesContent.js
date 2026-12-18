@@ -113,6 +113,7 @@ export function getLegalPolicySections() {
           paragraphs: [
             'We use essential browser storage (localStorage and session tokens) strictly required for login persistence, saved exam sessions, language preferences, and progress sync.',
             'Free-tier pages may display advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a visitor\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve personalised ads based on visits to this site and/or other sites on the Internet.',
+            'Anonymous Visitor ID (Analytics Consent Only): If you accept analytics cookies, we store a random anonymous visitor ID in your browser (localStorage) together with first-seen and last-seen dates and a visit count. Its only purpose is to measure new versus returning students in aggregate so we can improve RailwayPrep. It is not derived from your IP address, device fingerprint, name, email or phone number, and your IP address is never used to identify you across visits. If you later sign in, this anonymous ID may be linked to your account so you are not counted twice, and Google Analytics receives only a pseudonymous account ID, never your email, phone number or name. Visitor records are deleted after 90 days without a visit. If you reject analytics cookies or withdraw consent later through Cookie Settings, the visitor ID is deleted from your browser and no cross-visit identity is stored; a separate short-lived session ID that disappears when the browser session ends may still be used to count visits within that session.',
             'We honour your privacy choices using Regional Google Consent Mode v2: visitors from the EEA, UK, and Switzerland start with non-essential analytics and personalised ad cookies turned off until explicitly accepted, while visitors in India and other regions can opt out anytime using the Cookie Settings link in the website footer. Selecting "Reject All" or "Essential" disables analytics storage cookies and personalised ad cookies; free-tier pages may then serve only non-personalised / cookieless contextual Limited Ads. You can also opt out of personalised advertising via Google Ads Settings (adssettings.google.com) or www.aboutads.info. Paid Pass Pro members receive a completely ad-free learning environment.',
           ],
         },
@@ -323,6 +324,58 @@ export function getLegalPolicySections() {
           heading: '5. Editorial Corrections & Institutional Feedback',
           paragraphs: [
             `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 5,660+ mock papers and 21,483+ bilingual PYQ explanations.`,
+          ],
+        },
+      ],
+    },
+    dmca: {
+      key: 'dmca',
+      slug: '/dmca-policy',
+      tabLabel: 'DMCA & Copyright',
+      title: 'DMCA & Copyright Policy',
+      subtitle: 'How to report copyright infringement on RailwayPrep PRO and how takedown and counter-notice requests are handled',
+      alertBanner: null,
+      sections: [
+        {
+          heading: '1. Respect for Copyright',
+          paragraphs: [
+            `${meta.brandName} (${meta.websiteUrl}) respects the intellectual property rights of others and expects its users to do the same. Study material, notes, explanations, diagrams and original content published on this portal are created for railway exam preparation. Previous-year questions are reproduced for educational practice with attribution to the respective examination; official notices, results and documents remain the property of Indian Railways and the Railway Recruitment Boards and are linked from their official websites.`,
+            'If you believe that any content on this website infringes your copyright, you may submit a takedown notice as described below. We respond to valid notices in accordance with applicable copyright law, including the Information Technology Act, 2000 and, where applicable, the Digital Millennium Copyright Act (DMCA).',
+          ],
+        },
+        {
+          heading: '2. How to Submit a Takedown Notice',
+          paragraphs: [
+            `Send your notice by email to ${meta.supportEmail} with the subject line "Copyright Takedown Request". To help us act quickly, your notice should include:`,
+            '• Your full name, organisation (if any) and a contact email address. • Identification of the copyrighted work you claim has been infringed (title, publication details and, where available, a link to the original work). • The exact URL(s) on railwayprep.com where the allegedly infringing material appears. • A statement that you have a good-faith belief that the use is not authorised by the copyright owner, its agent or the law. • A statement, under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or are authorised to act on the owner behalf. • Your electronic or physical signature.',
+            'Incomplete notices may delay processing. Submitting a notice with false information may result in liability for damages under applicable law.',
+          ],
+        },
+        {
+          heading: '3. What Happens After a Valid Notice',
+          paragraphs: [
+            'We acknowledge valid takedown notices within 48 business hours. Where a notice is complete and appears valid, we will remove or disable access to the identified material within a reasonable time and, where appropriate, inform the user who provided the content.',
+            'Material that is removed may be restored if we receive a valid counter-notice and no court order is obtained within the period described below.',
+          ],
+        },
+        {
+          heading: '4. Counter-Notice',
+          paragraphs: [
+            `If your content was removed and you believe it was removed by mistake or misidentification, you may send a counter-notice to ${meta.supportEmail} containing: your name and contact details, identification of the removed material and the URL where it appeared, a statement under penalty of perjury that you have a good-faith belief the material was removed by mistake or misidentification, and your consent to the jurisdiction of the competent courts in India.`,
+            'If we receive a valid counter-notice, we may restore the material unless the original complainant informs us within 10–14 business days that they have filed a court action seeking to restrain the allegedly infringing activity.',
+          ],
+        },
+        {
+          heading: '5. Repeat Infringers and User Content',
+          paragraphs: [
+            'Accounts of users who repeatedly infringe copyright, or who repeatedly submit infringing questions, notes or documents, may be suspended or terminated. Students and contributors must upload or submit only content they have the right to share.',
+            'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link back, as described on our Open Question Bank page. Bulk copying of our database, notes or explanations into paid apps, e-books or PDF bundles is not permitted.',
+          ],
+        },
+        {
+          heading: '6. Contact',
+          paragraphs: [
+            `Copyright and DMCA queries: ${meta.supportEmail}. Please include the exact URL(s) concerned so we can locate the material quickly. Support hours: ${meta.supportHours}. Target response time: ${meta.responseSla}.`,
           ],
         },
       ],

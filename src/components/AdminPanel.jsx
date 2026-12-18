@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarClock, CalendarDays,
   CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, History, LayoutDashboard,
-  Megaphone, Plus, Printer, RefreshCw, RotateCcw, Search, Send, Settings,
+  Megaphone, Plus, Printer, RefreshCw, Repeat, RotateCcw, Search, Send, Settings,
   ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
@@ -12,6 +12,7 @@ import AdminDrilldownPanel from './AdminDrilldownPanel';
 import AdminStudent360Modal from './AdminStudent360Modal';
 import AdminBatch1View, { Batch1AttentionStrip } from './AdminBatch1';
 import AdminGrowthFunnelView from './AdminGrowthFunnelView';
+import AdminReturningUsersView from './AdminReturningUsersView';
 import AdminOverridesView from './AdminOverridesView';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
 import { AdminRoleManagementPanel } from './ContributorPanels';
@@ -92,6 +93,7 @@ const ADMIN_DOMAINS = [
     accent: 'text-[#7C3AED] dark:text-violet-300',
     items: [
       { key: 'funnel', icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Signup sources, referral & checkout funnel, coupons, revenue, fraud guard', keywords: 'funnel growth conversion fraud utr speed' },
+      { key: 'returning', icon: Repeat, title: 'New vs Returning Users', desc: 'Guest vs registered new/returning, DAU/WAU/MAU, returning rate', keywords: 'returning new users dau wau mau retention visitor guest' },
       { key: 'telegram', icon: Send, title: 'Telegram Direct Publisher', desc: '1-click live channel post via Bot API + drafts', keywords: 'telegram channel bot broadcast' },
       { key: 'ai', icon: Bot, title: 'AI Tutor & Evolution', desc: 'Cache hits, feedback & verify predicted Qs', keywords: 'ai saarthi tutor predicted cache' },
       { key: 'report', icon: ClipboardList, title: 'Daily Report & Backup', desc: 'Audit log, JSON backup & stats snapshot', keywords: 'daily report backup audit log' },
@@ -1651,6 +1653,15 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 setMsg={setMsg}
                 onInspectUser={jumpToCrmUser}
                 onOpen360={(uid, backLbl = 'Growth Funnel', name = '') => open360(uid, backLbl, name)}
+                cardCls={cardCls}
+                btnCls={btnCls}
+                ghostCls={ghostCls}
+              />
+            )}
+            {!subViewOpen && view === 'returning' && (
+              <AdminReturningUsersView
+                key={`returning-${refreshTick}`}
+                setMsg={setMsg}
                 cardCls={cardCls}
                 btnCls={btnCls}
                 ghostCls={ghostCls}
