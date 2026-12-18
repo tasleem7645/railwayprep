@@ -302,7 +302,7 @@ export default function PaidPdfBundleModal({
               ) : (
                 <div className="space-y-2.5 pt-1">
                   <div className="p-3 rounded-lg bg-[#FFF7F2] border border-[#F0C9A8] text-[11px] leading-relaxed text-[#3D4A57]">
-                    The Shift 1 PDF for every examination is <strong className="text-[#1E7A46]">free</strong>. To unlock this shift&apos;s solved PDF, along with all 5,860+ mock tests and shift PDFs, choose <strong className="text-[#102A43]">Pass Pro (1 Year + 6 Months Free) — ₹99 <del className="opacity-70">₹350</del>, one-time payment, no auto-debit</strong> (+ ₹40 Signup &amp; ₹40/Refer bonus)!
+                    The Shift 1 PDF for every examination is <strong className="text-[#1E7A46]">free</strong>. To unlock this shift&apos;s solved PDF, along with all 6,050+ mock tests and shift PDFs, choose <strong className="text-[#102A43]">Pass Pro (1 Year + 6 Months Free) — ₹99 <del className="opacity-70">₹350</del>, one-time payment, no auto-debit</strong> (+ ₹40 Signup &amp; ₹40/Refer bonus)!
                   </div>
                   <button
                     type="button"

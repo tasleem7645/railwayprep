@@ -56,8 +56,10 @@ function promoContext(routeKey = '') {
 
   // SSC routes (ssc-gd / ssc-mts / tools/ssc-*) get SSC copy, never the
   // Railway promo. Anchored so bssc/upsssc tool pages do not match.
-  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-1' || base === 'ssc-cgl-tier-2' || base === 'ssc-chsl' || base === 'ssc-delhi-police-constable' || base === 'ssc-selection-post' || base.startsWith('tools/ssc-')
-    ? base.includes('ssc-selection-post')
+  const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-1' || base === 'ssc-cgl-tier-2' || base === 'ssc-chsl' || base === 'ssc-delhi-police-constable' || base === 'ssc-selection-post' || base === 'ssc-stenographer' || base.startsWith('tools/ssc-')
+    ? base.includes('ssc-stenographer')
+      ? { label: 'SSC Stenographer Grade C & D', search: '?exam=ssc-stenographer', count: '187' }
+      : base.includes('ssc-selection-post')
       ? { label: 'SSC Selection Post', search: '?exam=ssc-selection-post', count: '201' }
       : base.includes('ssc-delhi-police-constable')
       ? { label: 'SSC Delhi Police Constable', search: '?exam=ssc-dp-constable', count: '383' }
