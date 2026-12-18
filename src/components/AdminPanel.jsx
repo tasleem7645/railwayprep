@@ -91,7 +91,7 @@ const ADMIN_DOMAINS = [
     label: '5. Growth & AI Ops',
     accent: 'text-[#7C3AED] dark:text-violet-300',
     items: [
-      { key: 'funnel', icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Conversion funnel, top referrers & UTR/speed abuse', keywords: 'funnel growth conversion fraud utr speed' },
+      { key: 'funnel', icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Signup sources, referral & checkout funnel, coupons, revenue, fraud guard', keywords: 'funnel growth conversion fraud utr speed' },
       { key: 'telegram', icon: Send, title: 'Telegram Direct Publisher', desc: '1-click live channel post via Bot API + drafts', keywords: 'telegram channel bot broadcast' },
       { key: 'ai', icon: Bot, title: 'AI Tutor & Evolution', desc: 'Cache hits, feedback & verify predicted Qs', keywords: 'ai saarthi tutor predicted cache' },
       { key: 'report', icon: ClipboardList, title: 'Daily Report & Backup', desc: 'Audit log, JSON backup & stats snapshot', keywords: 'daily report backup audit log' },
@@ -1650,6 +1650,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <AdminGrowthFunnelView
                 setMsg={setMsg}
                 onInspectUser={jumpToCrmUser}
+                onOpen360={(uid, backLbl = 'Growth Funnel', name = '') => open360(uid, backLbl, name)}
                 cardCls={cardCls}
                 btnCls={btnCls}
                 ghostCls={ghostCls}

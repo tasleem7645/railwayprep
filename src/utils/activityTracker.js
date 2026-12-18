@@ -116,12 +116,34 @@ function logPageView() {
   } catch { /* ignore */ }
 }
 
+// Anonymous referral-link click counting (Batch 2 growth funnel).
+// Sends only the referral code; the server stores a hashed IP, counts the
+// same visitor once per day per code, and ignores unknown codes.
+async function logReferralClickOnce() {
+  try {
+    const code = new URLSearchParams(window.location.search).get('ref');
+    if (!code || !supabaseRef) return;
+    const clean = code.trim().toUpperCase().slice(0, 40);
+    const key = `rp_ref_click_${clean}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    await supabaseRef.rpc('log_referral_click', { p_code: clean });
+  } catch { /* ignore */ }
+}
+
+// Fire-and-forget checkout-start signal for the growth funnel.
+// Never awaited by the payment flow, so it cannot slow or block checkout.
+export function trackCheckoutStart(meta = {}) {
+  try { logEvent('checkout_start', { meta }); } catch { /* ignore */ }
+}
+
 export async function initActivityTracker() {
   if (started || typeof window === 'undefined') return;
   started = true;
   try {
     const { supabase } = await import('../lib/supabaseClient');
     supabaseRef = supabase;
+    logReferralClickOnce();
 
     const { data } = await supabase.auth.getSession();
     currentUserId = data?.session?.user?.id || null;
