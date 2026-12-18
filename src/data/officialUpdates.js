@@ -1,0 +1,529 @@
+// Single source of truth for OFFICIAL RAILWAY UPDATES (18 Dec 2026).
+//
+// One entry here drives: the status block on the corresponding exam page,
+// SEO title/meta, static crawlable HTML, FAQ + Article schema
+// (dateModified), sitemap lastmod, llms.txt entries, the central
+// /railway-updates page, the homepage Notice Board slide and the
+// Telegram post draft link mapping.
+//
+// Honesty rules (user standing rule, 18 Dec 2026):
+// - Only official RRB / RRC sources. Third-party sites are leads only.
+// - A number/count/date that was not verified from an official notice
+//   is NOT written here. "Expected" stays labelled expected, never "out".
+// - Expired windows are labelled Closed, never shown as live.
+// - officialPdfUrl is set only for PDFs taken from the official RRB
+//   website (rrb.indianrailways.gov.in, via the official notice radar
+//   cache). Where the PDF was not directly verified, officialUrl points
+//   to the official RRB portal instead — never a third-party PDF.
+
+export const OFFICIAL_UPDATES_VERIFIED_ON = '18 December 2026';
+export const OFFICIAL_UPDATES_VERIFIED_ISO = '2026-12-18';
+
+const RRB_HOME = 'https://rrb.indianrailways.gov.in/';
+
+// Cycle label per exam — titles use this instead of a hardcoded year, so
+// January 2027 does not make every title stale. RPF is the 2024 cycle.
+export const EXAM_CYCLE = {
+  ntpc: { cen: '06/2026 & 07/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (Graduate 6 Nov 2026, Undergraduate 13 Nov 2026)' },
+  alp: { cen: '01/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (14 June 2026)' },
+  'group-d': { cen: '09/2025', year: '2025', applyClosed: true, applyClosedLabel: 'Applications closed (2 March 2026)' },
+  rpf: { cen: '01/2024 & 02/2024', year: '2024', applyClosed: true, applyClosedLabel: 'No new RPF notification is open. The last cycle was CEN 01/2024 (SI) & CEN 02/2024 (Constable).' },
+  technician: { cen: '02/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (29 July 2026)' },
+  je: { cen: '04/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (13 September 2026)' },
+  paramedical: { cen: '05/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed for CEN 05/2026' },
+  'station-master': { cen: '08/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (25 November 2026); correction window closed 7 December 2026' },
+  ministerial: { cen: '09/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed (4 December 2026); correction window closed 16 December 2026' },
+  'section-controller': { cen: '03/2026', year: '2026', applyClosed: true, applyClosedLabel: 'Applications closed for CEN 03/2026' },
+};
+
+export const OFFICIAL_UPDATES = [
+  {
+    id: 'ntpc-grad-city-slip-cen-06-2026',
+    examKey: 'ntpc', kind: 'city-intimation-slip', route: 'rrb-ntpc-city-intimation-slip',
+    group: 'City Slip & Admit Card', cen: '06/2026', status: 'live', statusLabel: 'City Slip Live',
+    headline: 'RRB NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
+    title: 'RRB NTPC City Intimation Slip 2026 Live (CEN 06/2026): Check Exam City & Date',
+    description: 'RRB NTPC Graduate CEN 06/2026 exam city intimation link is live since 13 Dec 2026. CBT-1 on 23, 24, 28, 29, 30, 31 Dec 2026 (3,548 posts). Check your city about 10 days before your date; e-call letter expected about 4 days before, around 19 Dec for 23 Dec candidates.',
+    noticeDate: '2026-12-12', updatedAt: '2026-12-18', vacancy: '3,548 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB city intimation notices dated 11–12 December 2026 (rrb.indianrailways.gov.in).',
+    quickAnswerEn: 'The exam city and date intimation link for RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is live on the official RRB website since 13 December 2026. CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. Each candidate sees the city about 10 days before their exam date, and the e-call letter about 4 days before — expected around 19 December for the 23 December exam.',
+    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) की परीक्षा शहर और तिथि सूचना का लिंक आधिकारिक RRB वेबसाइट पर 13 दिसंबर 2026 से लाइव है। CBT-1 परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को है। हर अभ्यर्थी को अपनी परीक्षा तिथि से लगभग 10 दिन पहले शहर दिखता है और ई-कॉल लेटर लगभग 4 दिन पहले आता है — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर अपेक्षित है।',
+    keyDates: [
+      { label: 'CBT-1 exam dates (Graduate)', value: '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)', status: 'live' },
+      { label: 'City intimation link', value: 'Live since 13 December 2026, phase-wise (about 10 days before your date)', status: 'live' },
+      { label: 'E-call letter (admit card)', value: 'Expected about 4 days before your exam date — around 19 December 2026 for 23 December candidates. Not out yet.', status: 'expected' },
+      { label: 'Official mock test link', value: 'Released 12 December 2026 on the official RRB website', status: 'live' },
+    ],
+    faqs: [
+      { q: 'Is the RRB NTPC Graduate city slip out for CEN 06/2026?', a: 'Yes. The exam city and date intimation link is live on the official RRB website since 13 December 2026. It opens phase-wise, about 10 days before each candidate exam date (23, 24, 28, 29, 30 and 31 December 2026), so if your date is later in the schedule, check again closer to your date.' },
+      { q: 'When will the RRB NTPC admit card (e-call letter) come?', a: 'The e-call letter is expected about 4 days before your exam date — around 19 December 2026 for candidates with the 23 December exam. This is the expected timing from the official schedule pattern; the admit card is out only when the official link goes live on your RRB website.' },
+      { q: 'Can I enter the exam centre with the city intimation slip?', a: 'No. City intimation only tells you your exam city and date in advance for travel planning. Entry needs the e-call letter (admit card) printout and a valid original photo ID.' },
+      { q: 'How do I check my NTPC exam city?', a: 'Open your zone RRB website from the official links hub, open the CEN 06/2026 city intimation link and log in with your registration number and date of birth as given in the official notice. RailwayPrep never asks for these details.' },
+    ],
+    related: ['rrb-ntpc-admit-card', 'rrb-ntpc-exam-date', 'rrb-ntpc-answer-key', 'tools/rrb-admit-card-links'],
+  },
+  {
+    id: 'ntpc-grad-admit-card-cen-06-2026',
+    examKey: 'ntpc', kind: 'admit-card', route: 'rrb-ntpc-admit-card',
+    group: 'City Slip & Admit Card', cen: '06/2026', status: 'expected', statusLabel: 'E-Call Expected Around 19 Dec',
+    headline: 'RRB NTPC Admit Card 2026 (CEN 06/2026) — City Slip Live, E-Call Expected Around 19 December',
+    title: 'RRB NTPC Admit Card 2026 (CEN 06/2026): City Slip Live, E-Call Expected Around 19 Dec',
+    description: 'RRB NTPC Graduate CEN 06/2026 CBT-1 is on 23, 24, 28–31 Dec 2026. City intimation is live since 13 Dec; the e-call letter is expected about 4 days before your exam date, around 19 Dec 2026 for 23 Dec candidates. Official RRB download links and steps.',
+    noticeDate: '2026-12-12', updatedAt: '2026-12-18', vacancy: '3,548 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB notices dated 11–12 December 2026 (rrb.indianrailways.gov.in).',
+    quickAnswerEn: 'RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city intimation link is live since 13 December 2026. The e-call letter (admit card) is not out yet; it is expected about 4 days before your exam date — around 19 December 2026 for candidates with the 23 December exam — on the official RRB website.',
+    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को निर्धारित है। परीक्षा शहर सूचना का लिंक 13 दिसंबर 2026 से लाइव है। ई-कॉल लेटर (एडमिट कार्ड) अभी जारी नहीं हुआ है; यह आपकी परीक्षा तिथि से लगभग 4 दिन पहले अपेक्षित है — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर 2026 — आधिकारिक RRB वेबसाइट पर।',
+    keyDates: [
+      { label: 'CBT-1 exam dates (Graduate)', value: '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)', status: 'live' },
+      { label: 'City intimation link', value: 'Live since 13 December 2026, phase-wise', status: 'live' },
+      { label: 'E-call letter (admit card)', value: 'Expected around 19 December 2026 for 23 December candidates (about 4 days before your date). Not out yet.', status: 'expected' },
+      { label: 'NTPC Undergraduate CBT-1 (CEN 07/2026)', value: '2, 4, 5, 6, 7, 8, 9, 11 January 2027; city slip expected from around 23 December 2026', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is the RRB NTPC admit card 2026 out?', a: 'Not yet as of 18 December 2026. The city intimation link for CEN 06/2026 is live since 13 December 2026, and the e-call letter is expected about 4 days before each exam date — around 19 December 2026 for the 23 December exam. It will be out only when the official link goes live.' },
+      { q: 'What is the difference between city slip and admit card?', a: 'The city intimation slip tells you your exam city and date in advance so you can plan travel. The e-call letter (admit card) is the actual entry document with your centre, shift and reporting time. You need the e-call printout plus a valid original photo ID at the centre.' },
+      { q: 'Where do I download the NTPC e-call letter?', a: 'Only from your zone RRB official website, using your registration number and date of birth. All 21 official RRB links are on the RailwayPrep admit card links hub. RailwayPrep does not issue admit cards and never asks for your login details.' },
+    ],
+    related: ['rrb-ntpc-city-intimation-slip', 'rrb-ntpc-exam-date', 'rrb-ntpc-answer-key', 'tools/rrb-admit-card-links'],
+  },
+  {
+    id: 'ntpc-exam-date-cen-06-07-2026',
+    examKey: 'ntpc', kind: 'exam-date', route: 'rrb-ntpc-exam-date',
+    group: 'Exam Dates', cen: '06/2026 & 07/2026', status: 'live', statusLabel: 'Dates Announced',
+    headline: 'RRB NTPC Exam Date 2026–27: Graduate CBT 23–31 Dec, Undergraduate CBT 2–11 Jan (Exact Dates)',
+    title: 'RRB NTPC Exam Date 2026–27 (CEN 06/2026 & 07/2026): Graduate 23–31 Dec, UG 2–11 Jan',
+    description: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 posts) on 23, 24, 28, 29, 30, 31 Dec 2026. NTPC Undergraduate CBT-1 (CEN 07/2026, 1,688 posts) on 2, 4, 5, 6, 7, 8, 9, 11 Jan 2027. City slip and e-call expected timings from official notices.',
+    noticeDate: '2026-12-08', updatedAt: '2026-12-18', vacancy: 'Graduate 3,548 + Undergraduate 1,688 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB exam schedule notices dated 8 December 2026 (CEN 07/2026) and 11–12 December 2026 (CEN 06/2026).',
+    quickAnswerEn: 'RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is tentatively scheduled on 23, 24, 28, 29, 30 and 31 December 2026, with the city intimation link live since 13 December. NTPC Undergraduate CBT-1 under CEN 07/2026 (1,688 posts) is tentatively scheduled on 2, 4, 5, 6, 7, 8, 9 and 11 January 2027, as per the RRB notice dated 8 December 2026; its city slip is expected from around 23 December 2026.',
+    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को संभावित है और शहर सूचना लिंक 13 दिसंबर से लाइव है। NTPC Undergraduate CBT-1 (CEN 07/2026, 1,688 पद) परीक्षा 8 दिसंबर 2026 के RRB नोटिस के अनुसार 2, 4, 5, 6, 7, 8, 9 और 11 जनवरी 2027 को संभावित है; इसकी सिटी स्लिप लगभग 23 दिसंबर 2026 से अपेक्षित है।',
+    keyDates: [
+      { label: 'NTPC Graduate CBT-1 (CEN 06/2026)', value: '23, 24, 28, 29, 30, 31 December 2026', status: 'live' },
+      { label: 'NTPC Undergraduate CBT-1 (CEN 07/2026)', value: '2, 4, 5, 6, 7, 8, 9, 11 January 2027 (no exam on 3 and 10 January)', status: 'live' },
+      { label: 'UG city intimation', value: 'Expected from around 23 December 2026 (about 10 days before each date)', status: 'expected' },
+      { label: 'UG e-call letter', value: 'Expected about 4 days before each exam date', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'What are the exact RRB NTPC Undergraduate exam dates?', a: 'As per the RRB notice dated 8 December 2026, NTPC Undergraduate CBT-1 (CEN 07/2026) is tentatively scheduled on 2, 4, 5, 6, 7, 8, 9 and 11 January 2027. There is no exam on 3 and 10 January 2027 in this schedule.' },
+      { q: 'When will the NTPC UG city slip come?', a: 'The exam city intimation link opens about 10 days before each exam date, so it is expected from around 23 December 2026 for the 2 January exam. This is expected timing; the link is live only when it appears on the official RRB website.' },
+    ],
+    related: ['rrb-ntpc-admit-card', 'rrb-ntpc-city-intimation-slip', 'rrb-ntpc-answer-key'],
+  },
+  {
+    id: 'section-controller-result-cen-03-2026',
+    examKey: 'section-controller', kind: 'result', route: 'rrb-section-controller-result',
+    group: 'Results & Scorecards', cen: '03/2026', status: 'out', statusLabel: 'Result Releasing Zone-Wise',
+    headline: 'RRB Section Controller Result 2026 (CEN 03/2026) — Zone-Wise Release Started, Scorecard & CBAT Date',
+    title: 'RRB Section Controller Result 2026 (CEN 03/2026): Zone-Wise Release, Scorecard & CBAT Date',
+    description: 'RRB Section Controller CBT result for CEN 03/2026 (119 posts) started releasing RRB-wise from 18 Dec 2026, shortlisting candidates for CBAT. Scorecard expected by 19 Dec 2026, 5 PM, available till 3 Jan 2027. CBAT tentatively on 27 Jan 2027. Check your zone official PDF.',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '119 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB websites (rrb.indianrailways.gov.in) — zone-wise result notices for CEN 03/2026. Zone-wise shortlisted counts and cutoffs are in each zone official PDF; RailwayPrep does not publish unverified zone counts.',
+    quickAnswerEn: 'The Railway Recruitment Boards have started releasing the RRB Section Controller CBT result for CEN 03/2026 (119 posts) from 18 December 2026, RRB-wise, shortlisting candidates for the Computer Based Aptitude Test (CBAT). The scorecard link is expected live on or before 19 December 2026 at 5 PM and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027.',
+    quickAnswerHi: 'रेलवे भर्ती बोर्डों ने CEN 03/2026 (119 पद) के लिए RRB Section Controller CBT परिणाम 18 दिसंबर 2026 से RRB-वार जारी करना शुरू कर दिया है, जिसमें अभ्यर्थियों को Computer Based Aptitude Test (CBAT) के लिए शॉर्टलिस्ट किया जा रहा है। स्कोरकार्ड लिंक 19 दिसंबर 2026 शाम 5 बजे तक लाइव होने की अपेक्षा है और 3 जनवरी 2027 तक उपलब्ध रहेगा। CBAT संभावित रूप से 27 जनवरी 2027 को है।',
+    keyDates: [
+      { label: 'CBT result (zone-wise)', value: 'Releasing RRB-wise from 18 December 2026 — check your zone official PDF', status: 'out' },
+      { label: 'Scorecard link', value: 'Expected live on or before 19 December 2026, 5:00 PM; available till 3 January 2027, 11:55 PM', status: 'expected' },
+      { label: 'CBAT (tentative)', value: '27 January 2027', status: 'expected' },
+      { label: 'Final merit', value: '70% CBT + 30% CBAT; minimum T-score 42 in each CBAT battery', status: 'live' },
+    ],
+    faqs: [
+      { q: 'Is the RRB Section Controller result 2026 out?', a: 'The CEN 03/2026 CBT result started releasing RRB-wise from 18 December 2026, shortlisting candidates for CBAT. Zones publish progressively, so check your own RRB official website for your zone result PDF and cutoff — there is no single All-India cutoff list.' },
+      { q: 'When will the Section Controller scorecard link activate?', a: 'The scorecard link is expected live on or before 19 December 2026 at 5:00 PM and remains available till 3 January 2027, 11:55 PM. Log in on the official link with your registration number and date of birth to see percentile and normalised marks.' },
+      { q: 'What is the Section Controller CBAT date?', a: 'The Computer Based Aptitude Test (CBAT) is tentatively scheduled on 27 January 2027. Final merit is 70% CBT plus 30% CBAT, and you need a minimum T-score of 42 in each CBAT battery to qualify.' },
+    ],
+    related: ['rrb-section-controller-vacancy', 'rrb-section-controller-answer-key', 'railway-updates'],
+  },
+  {
+    id: 'station-master-exam-date-cen-08-2026',
+    examKey: 'station-master', kind: 'exam-date', route: 'rrb-station-master-exam-date',
+    group: 'Exam Dates', cen: '08/2026', status: 'live', statusLabel: 'Schedule Announced',
+    headline: 'RRB Station Master Exam Date 2027 (CEN 08/2026) — CBT in First Week of February, 1,265 Posts',
+    title: 'RRB Station Master Exam Date 2027 (CEN 08/2026): CBT in First Week of February, 1,265 Posts',
+    description: 'As per the RRB notice dated 16 Dec 2026, Station Master CBT under CEN 08/2026 (1,265 posts) is tentatively scheduled in the first week of February 2027. Exact date awaited. City slip about 10 days before, e-call about 4 days before the exam.',
+    noticeDate: '2026-12-16', updatedAt: '2026-12-18', vacancy: '1,265 posts',
+    officialUrl: RRB_HOME,
+    officialPdfUrl: 'https://rrb.indianrailways.gov.in/-/image/1797427557397Indicative_Notice_Regarding_Tentative_Schedule_of_CBT_for_the_Post_of_Station_Master.-1-2_organized.pdf/examsDocuments',
+    sourceNote: 'Source: Official RRB notice dated 16 December 2026 (rrb.indianrailways.gov.in).',
+    quickAnswerEn: 'As per the RRB notice dated 16 December 2026, the Computer Based Test for Station Master posts under CEN 08/2026 (1,265 vacancies) is tentatively scheduled in the first week of February 2027. The exact exam date and shift will be notified separately. Candidates will see their exam city about 10 days before the exam and download the e-call letter about 4 days before.',
+    quickAnswerHi: '16 दिसंबर 2026 के RRB नोटिस के अनुसार, CEN 08/2026 (1,265 पद) के अंतर्गत Station Master पदों की Computer Based Test फरवरी 2027 के पहले सप्ताह में संभावित है। सटीक परीक्षा तिथि और शिफ्ट अलग से सूचित की जाएगी। अभ्यर्थियों को परीक्षा से लगभग 10 दिन पहले परीक्षा शहर दिखेगा और ई-कॉल लेटर लगभग 4 दिन पहले मिलेगा।',
+    keyDates: [
+      { label: 'CBT (tentative)', value: 'First week of February 2027 — exact date not announced yet', status: 'expected' },
+      { label: 'Applications', value: 'Closed 25 November 2026; correction window closed 7 December 2026', status: 'closed' },
+      { label: 'City intimation', value: 'About 10 days before the exam (expected)', status: 'expected' },
+      { label: 'E-call letter', value: 'About 4 days before the exam (expected)', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When is the RRB Station Master exam 2027?', a: 'The CBT for Station Master under CEN 08/2026 is tentatively scheduled in the first week of February 2027, as per the RRB notice dated 16 December 2026. The exact date has not been announced yet — any exact February date you see elsewhere is a guess.' },
+      { q: 'How many Station Master vacancies are there in CEN 08/2026?', a: 'There are 1,265 Station Master vacancies (Level 6) under CEN 08/2026. An earlier indicative figure of 1,215 was corrected to 1,265 by corrigendum, so use 1,265.' },
+      { q: 'Is Station Master part of NTPC this year?', a: 'No. In this cycle Station Master is a separate recruitment under CEN 08/2026 with its own CBT and CBAT aptitude test, not part of NTPC Graduate CEN 06/2026.' },
+    ],
+    related: ['rrb-station-master-vacancy', 'rrb-station-master-admit-card', 'rrb-ntpc-station-master'],
+  },
+  {
+    id: 'ministerial-exam-date-cen-09-2026',
+    examKey: 'ministerial', kind: 'exam-date', route: 'rrb-ministerial-exam-date',
+    group: 'Exam Dates', cen: '09/2026', status: 'live', statusLabel: 'Schedule Announced',
+    headline: 'RRB Ministerial & Isolated Categories Exam Date 2027 (CEN 09/2026) — CBT on 11 & 12 January, 191 Posts',
+    title: 'RRB Isolated Categories Exam Date 2027 (CEN 09/2026): CBT on 11 & 12 January, 191 Posts',
+    description: 'RRB Ministerial and Isolated Categories CBT under CEN 09/2026 (191 posts) is tentatively scheduled on 11 and 12 January 2027, per the notice dated 16 Dec 2026. Correction window closed 16 Dec. City slip expected about 10 days before, e-call about 4 days before.',
+    noticeDate: '2026-12-16', updatedAt: '2026-12-18', vacancy: '191 posts',
+    officialUrl: RRB_HOME,
+    officialPdfUrl: 'https://rrb.indianrailways.gov.in/-/image/1797426658044RRB_Guwahati_CEN_09-2026_CBT_Notice_English.pdf/examsDocuments',
+    sourceNote: 'Source: Official RRB notice dated 16 December 2026 (rrb.indianrailways.gov.in).',
+    quickAnswerEn: 'The Railway Recruitment Boards have tentatively scheduled the Computer Based Test for Ministerial and Isolated Categories under CEN 09/2026 (191 posts) on 11 and 12 January 2027, as per the notice dated 16 December 2026. The exam city and date link will go live about 10 days before the exam, and the e-call letter about 4 days before, on the official RRB website.',
+    quickAnswerHi: 'रेलवे भर्ती बोर्डों ने 16 दिसंबर 2026 के नोटिस के अनुसार CEN 09/2026 (191 पद) के अंतर्गत Ministerial और Isolated Categories की Computer Based Test 11 और 12 जनवरी 2027 को संभावित रूप से निर्धारित की है। परीक्षा शहर और तिथि का लिंक परीक्षा से लगभग 10 दिन पहले और ई-कॉल लेटर लगभग 4 दिन पहले आधिकारिक RRB वेबसाइट पर लाइव होगा।',
+    keyDates: [
+      { label: 'CBT (tentative)', value: '11 and 12 January 2027', status: 'live' },
+      { label: 'Applications', value: 'Closed 4 December 2026', status: 'closed' },
+      { label: 'Correction window', value: 'Closed 16 December 2026', status: 'closed' },
+      { label: 'City intimation', value: 'Expected about 10 days before the exam (around 1–2 January 2027)', status: 'expected' },
+      { label: 'E-call letter', value: 'Expected about 4 days before the exam (around 7–8 January 2027)', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'What is the RRB Isolated Categories exam date 2027?', a: 'The CBT for Ministerial and Isolated Categories under CEN 09/2026 is tentatively scheduled on 11 and 12 January 2027, as per the RRB notice dated 16 December 2026.' },
+      { q: 'How many vacancies are there in CEN 09/2026?', a: 'There are 191 posts across 7 categories, including Junior Translator (Hindi) 79, Lab Assistant Grade III 36, Staff and Welfare Inspector 27, Public Prosecutor 21, Chief Law Assistant 17, Senior Publicity Inspector 8 and Scientific Assistant (Training) 3. The earlier indicative figure of about 195 is outdated.' },
+      { q: 'Is the CEN 09/2026 correction window still open?', a: 'No. The correction window closed on 16 December 2026. Applications had closed on 4 December 2026.' },
+    ],
+    related: ['rrb-ministerial-vacancy', 'rrb-ministerial-admit-card', 'railway-updates'],
+  },
+  {
+    id: 'alp-cbat-result-cen-01-2025',
+    examKey: 'alp', kind: 'result', route: 'rrb-alp-result',
+    group: 'Results & Scorecards', cen: '01/2025', status: 'out', statusLabel: 'Result Out Zone-Wise',
+    headline: 'RRB ALP CBAT Result 2026 Out (CEN 01/2025) — DV Shortlist, Scorecard Live, Chandigarh Awaited',
+    title: 'RRB ALP CBAT Result 2026 Out: Scorecard Link, Zone-wise DV List & Cutoff (CEN 01/2025)',
+    description: 'RRB ALP CEN 01/2025 CBAT result and DV shortlist out zone-wise from 16 Dec 2026 (19 of 20 RRB regions published, 10,535 shortlisted in total; Jammu-Srinagar out with 8 shortlisted, only Chandigarh awaited). Scorecard live 17 Dec 2026, 2 PM IST for 15 days on the official Digialm login.',
+    noticeDate: '2026-12-16', updatedAt: '2026-12-18', vacancy: '10,970 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB zone result notices dated 16–18 December 2026 (rrb.indianrailways.gov.in); zone-wise official PDFs are linked in the table on this page.',
+    quickAnswerEn: 'The RRB ALP CBAT result for CEN 01/2025 (10,970 posts) has been released RRB-wise from 16 December 2026, shortlisting candidates for Document Verification and Medical Examination. Nineteen of 20 RRB regions have published their lists, with 10,535 candidates shortlisted in total; Jammu-Srinagar is out with 8 shortlisted and only Chandigarh is awaited. The CBAT scorecard is live from 17 December 2026 (2 PM) for 15 days on the official RRB websites.',
+    quickAnswerHi: 'CEN 01/2025 (10,970 पद) का RRB ALP CBAT परिणाम 16 दिसंबर 2026 से RRB-वार जारी हो गया है, जिसमें अभ्यर्थियों को Document Verification और Medical Examination के लिए शॉर्टलिस्ट किया गया है। 20 में से 19 RRB क्षेत्रों की सूची प्रकाशित हो चुकी है, कुल 10,535 अभ्यर्थी शॉर्टलिस्ट हुए हैं; जम्मू-श्रीनगर का परिणाम 8 शॉर्टलिस्ट अभ्यर्थियों के साथ आ गया है और केवल चंडीगढ़ की प्रतीक्षा है। CBAT स्कोरकार्ड 17 दिसंबर 2026 (दोपहर 2 बजे) से 15 दिनों के लिए आधिकारिक RRB वेबसाइटों पर लाइव है।',
+    keyDates: [
+      { label: 'CBAT result (zone-wise)', value: 'Out from 16 December 2026 — 19 of 20 regions published (10,535 shortlisted; Jammu-Srinagar 8), only Chandigarh awaited', status: 'out' },
+      { label: 'Scorecard', value: 'Live from 17 December 2026, 2:00 PM IST, for 15 days', status: 'live' },
+      { label: 'DV schedule', value: 'Zone-wise DV and medical schedules are being published by RRBs (e.g. Ahmedabad, Mumbai notices dated 17 December 2026) — check your zone notice and e-call letter', status: 'live' },
+    ],
+    faqs: [
+      { q: 'Is the RRB ALP CBAT result out for all zones?', a: 'The CEN 01/2025 CBAT result started coming zone-wise on 16 December 2026. Nineteen of 20 RRB regions have published their DV shortlists so far, with 10,535 candidates shortlisted in total; Jammu-Srinagar published its list of 8 shortlisted candidates on 18 December 2026 and only Chandigarh is awaited. Always confirm on your zone official RRB website.' },
+      { q: 'How long is the ALP CBAT scorecard link open?', a: 'The individual scorecard is live from 17 December 2026, 2:00 PM IST, for 15 days on the official Digialm login (registration number + date of birth). Download it before the link closes.' },
+    ],
+    related: ['rrb-alp-answer-key', 'rrb-alp-cutoff', 'railway-updates'],
+  },
+  {
+    id: 'sports-quota-rrc-nr-er-2026',
+    examKey: 'sports-quota', kind: 'vacancy', route: 'railway-updates',
+    group: 'Vacancies & Apply', cen: 'RRC/NR-04/2026-27 & RRC ER 2026-27', status: 'live', statusLabel: 'Apply Open',
+    headline: 'Railway Sports Quota Vacancy 2026 — RRC Northern Railway 21 Posts (Last Date 30 Dec), RRC Eastern Railway 60 Posts (Last Date 8 Jan 2027)',
+    title: 'Railway Sports Quota Vacancy 2026: RRC NR 21 Posts, RRC ER 60 Posts — Apply Online',
+    description: 'Railway Sports Quota recruitment 2026-27: RRC Northern Railway 21 posts, apply by 30 Dec 2026 on rrcnr.org. RRC Eastern Railway 60 posts, apply by 8 Jan 2027 on rrcer.org. Official links only.',
+    noticeDate: '2026-12-09', updatedAt: '2026-12-18', vacancy: '21 + 60 posts',
+    officialUrl: 'https://rrcnr.org/', officialPdfUrl: null,
+    sourceNote: 'Source: Official RRC Northern Railway (rrcnr.org) and RRC Eastern Railway (rrcer.org) sports quota notices. Confirm eligibility and sports achievements in the official notice before applying.',
+    quickAnswerEn: 'Two Railway Sports Quota recruitments are open. RRC Northern Railway (RRC/NR-04/2026-27) has 21 sports quota posts with applications open till 30 December 2026 on rrcnr.org. RRC Eastern Railway has 60 sports quota posts (Level 4/5: 5, Level 2/3: 16, Level 1: 39) with applications open till 8 January 2027, 6 PM, on rrcer.org. Apply only on the official RRC websites.',
+    quickAnswerHi: 'दो रेलवे स्पोर्ट्स कोटा भर्तियाँ खुली हैं। RRC Northern Railway (RRC/NR-04/2026-27) में 21 स्पोर्ट्स कोटा पद हैं और आवेदन rrcnr.org पर 30 दिसंबर 2026 तक खुले हैं। RRC Eastern Railway में 60 स्पोर्ट्स कोटा पद हैं (Level 4/5: 5, Level 2/3: 16, Level 1: 39) और आवेदन rrcer.org पर 8 जनवरी 2027 शाम 6 बजे तक खुले हैं। आवेदन केवल आधिकारिक RRC वेबसाइटों पर करें।',
+    keyDates: [
+      { label: 'RRC Northern Railway — 21 posts', value: 'Apply 1–30 December 2026 on rrcnr.org', status: 'live' },
+      { label: 'RRC Eastern Railway — 60 posts', value: 'Apply 9 December 2026 – 8 January 2027 (6 PM) on rrcer.org', status: 'live' },
+    ],
+    faqs: [
+      { q: 'What is the last date for Railway Sports Quota 2026?', a: 'RRC Northern Railway sports quota (21 posts) applications close on 30 December 2026. RRC Eastern Railway sports quota (60 posts) applications close on 8 January 2027 at 6 PM. Apply only on the official rrcnr.org and rrcer.org websites.' },
+    ],
+    related: ['railway-updates'],
+  },
+  // ---- Answer-key status entries (per-exam answer-key pages) ----
+  {
+    id: 'ntpc-answer-key-status', examKey: 'ntpc', kind: 'answer-key', route: 'rrb-ntpc-answer-key',
+    group: 'Answer Keys', cen: '06/2026 & 07/2026', status: 'expected', statusLabel: 'Answer Key Awaited (Exam Upcoming)',
+    headline: 'RRB NTPC Answer Key 2026 (CEN 06/2026 & 07/2026) — CBT From 23 Dec, Key After Exam',
+    title: 'RRB NTPC Answer Key 2026 (CEN 06/2026 & 07/2026): CBT From 23 Dec, Objection Link After Exam',
+    description: 'RRB NTPC Graduate CBT-1 (CEN 06/2026) is on 23–31 Dec 2026 and Undergraduate CBT-1 (CEN 07/2026) on 2–11 Jan 2027. The official answer key and objection link come after the exam on the RRB website; check your score free with the Answer Key Checker.',
+    noticeDate: '2026-12-12', updatedAt: '2026-12-18', vacancy: '3,548 + 1,688 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB exam schedule notices (December 2026). Answer key is published only on the official RRB / Digialm login after the CBT.',
+    quickAnswerEn: 'The RRB NTPC answer key for CEN 06/2026 (Graduate) and CEN 07/2026 (Undergraduate) is not out yet because the CBT-1 exams are still upcoming — Graduate on 23, 24, 28, 29, 30 and 31 December 2026 and Undergraduate on 2, 4, 5, 6, 7, 8, 9 and 11 January 2027. The official answer key, response sheet and objection link are published on the RRB website after the exam; then check your score, rank and expected cutoff free here.',
+    quickAnswerHi: 'CEN 06/2026 (Graduate) और CEN 07/2026 (Undergraduate) की RRB NTPC उत्तर कुंजी अभी जारी नहीं हुई है क्योंकि CBT-1 परीक्षाएँ अभी होने वाली हैं — Graduate 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को और Undergraduate 2, 4, 5, 6, 7, 8, 9 और 11 जनवरी 2027 को। आधिकारिक उत्तर कुंजी, रिस्पॉन्स शीट और आपत्ति लिंक परीक्षा के बाद RRB वेबसाइट पर प्रकाशित होते हैं; फिर यहाँ मुफ़्त में अपना स्कोर, रैंक और अपेक्षित कटऑफ जाँचें।',
+    keyDates: [
+      { label: 'Graduate CBT-1', value: '23, 24, 28, 29, 30, 31 December 2026', status: 'live' },
+      { label: 'Undergraduate CBT-1', value: '2, 4, 5, 6, 7, 8, 9, 11 January 2027', status: 'live' },
+      { label: 'Answer key & objection link', value: 'After the CBT, on the official RRB website (date not announced yet)', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When will the RRB NTPC answer key 2026 come?', a: 'After the CBT-1 exams — Graduate CBT-1 runs 23–31 December 2026 and Undergraduate CBT-1 runs 2–11 January 2027. RRB publishes the answer key, response sheet and objection link on the official website after the exam; no official answer-key date has been announced yet.' },
+      { q: 'How do I check my NTPC score from the answer key?', a: 'Download your response sheet from the official RRB login, then use the free RailwayPrep NTPC Answer Key Checker to get your raw score (+1 / −1/3), All-India and zone rank, and expected cutoff range.' },
+    ],
+    related: ['tools/rrb-ntpc-answer-key-calculator', 'rrb-ntpc-result', 'rrb-ntpc-cutoff'],
+  },
+  {
+    id: 'alp-answer-key-status', examKey: 'alp', kind: 'answer-key', route: 'rrb-alp-answer-key',
+    group: 'Answer Keys', cen: '01/2026', status: 'closed', statusLabel: 'Objection Window Closed',
+    headline: 'RRB ALP Answer Key 2026 (CEN 01/2026) — CBT-1 Key Out, Objections Closed, Result Awaited',
+    title: 'RRB ALP Answer Key 2026 (CEN 01/2026): CBT-1 Key, Objection Closed, Result Awaited',
+    description: 'RRB ALP CEN 01/2026 (14,627 posts) CBT-1 was held 3–5 Nov 2026; the answer key came on 12 Nov 2026 and objections closed on 19 Nov 2026. CBT-1 result is awaited — no official date announced. Check your score with the free Answer Key Checker.',
+    noticeDate: '2026-11-12', updatedAt: '2026-12-18', vacancy: '14,627 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB answer key / objection tracker notices (November 2026).',
+    quickAnswerEn: 'RRB ALP CBT-1 under CEN 01/2026 (14,627 posts) was held from 3 to 5 November 2026. The official answer key and response sheet were released on 12 November 2026 and the objection window closed on 19 November 2026. The CBT-1 result is awaited and no official result date has been announced yet. You can still estimate your score and rank with the free Answer Key Checker.',
+    quickAnswerHi: 'CEN 01/2026 (14,627 पद) की RRB ALP CBT-1 परीक्षा 3 से 5 नवंबर 2026 को हुई थी। आधिकारिक उत्तर कुंजी और रिस्पॉन्स शीट 12 नवंबर 2026 को जारी हुई और आपत्ति विंडो 19 नवंबर 2026 को बंद हो गई। CBT-1 परिणाम की प्रतीक्षा है और अभी कोई आधिकारिक परिणाम तिथि घोषित नहीं हुई है। आप मुफ़्त Answer Key Checker से अपना स्कोर और रैंक अनुमानित कर सकते हैं।',
+    keyDates: [
+      { label: 'CBT-1 exam', value: '3–5 November 2026', status: 'closed' },
+      { label: 'Answer key released', value: '12 November 2026', status: 'closed' },
+      { label: 'Objection window', value: 'Closed 19 November 2026', status: 'closed' },
+      { label: 'CBT-1 result', value: 'Awaited — no official date announced', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is the RRB ALP answer key 2026 objection window open?', a: 'No. For CEN 01/2026 the answer key was released on 12 November 2026 and objections closed on 19 November 2026. The CBT-1 result is awaited with no official date announced yet.' },
+    ],
+    related: ['tools/rrb-alp-answer-key-calculator', 'rrb-alp-result', 'rrb-alp-cutoff'],
+  },
+  {
+    id: 'je-answer-key-status', examKey: 'je', kind: 'answer-key', route: 'rrb-je-answer-key',
+    group: 'Answer Keys', cen: '04/2026', status: 'closed', statusLabel: 'Objection Window Closed',
+    headline: 'RRB JE Answer Key 2026 (CEN 04/2026) — CBT-1 Key Out, Objections Closed, Result Awaited',
+    title: 'RRB JE Answer Key 2026 (CEN 04/2026): CBT-1 Key, Objection Closed, Result Awaited',
+    description: 'RRB JE CEN 04/2026 (4,487 posts) CBT-1 was held 27–28 Oct and 2 Nov 2026. Answer key objections closed on 20 Nov 2026. CBT-1 result and CBT-2 date are awaited. Check your score free with the Answer Key Checker.',
+    noticeDate: '2026-11-10', updatedAt: '2026-12-18', vacancy: '4,487 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB answer key / objection tracker notices (November 2026). Vacancies revised to 4,487 by Corrigendum-2 dated 4 November 2026.',
+    quickAnswerEn: 'RRB JE CBT-1 under CEN 04/2026 (4,487 posts) was held on 27–28 October and 2 November 2026. The official answer key was released in November 2026 and the objection window closed on 20 November 2026. The CBT-1 result and CBT-2 schedule are awaited; no official date has been announced yet. Estimate your score and expected cutoff with the free Answer Key Checker.',
+    quickAnswerHi: 'CEN 04/2026 (4,487 पद) की RRB JE CBT-1 परीक्षा 27–28 अक्टूबर और 2 नवंबर 2026 को हुई थी। आधिकारिक उत्तर कुंजी नवंबर 2026 में जारी हुई और आपत्ति विंडो 20 नवंबर 2026 को बंद हो गई। CBT-1 परिणाम और CBT-2 कार्यक्रम की प्रतीक्षा है; अभी कोई आधिकारिक तिथि घोषित नहीं हुई है। मुफ़्त Answer Key Checker से अपना स्कोर और अपेक्षित कटऑफ अनुमानित करें।',
+    keyDates: [
+      { label: 'CBT-1 exam', value: '27–28 October and 2 November 2026', status: 'closed' },
+      { label: 'Objection window', value: 'Closed 20 November 2026', status: 'closed' },
+      { label: 'CBT-1 result & CBT-2 date', value: 'Awaited — no official date announced', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When will the RRB JE CBT-1 result 2026 come?', a: 'The CEN 04/2026 CBT-1 result is awaited. Answer key objections closed on 20 November 2026 and RRB has not announced an official result or CBT-2 date yet. This page is updated from official RRB notices only.' },
+    ],
+    related: ['tools/rrb-technician-je-answer-key-calculator', 'rrb-je-result', 'rrb-je-cutoff'],
+  },
+  {
+    id: 'technician-answer-key-status', examKey: 'technician', kind: 'answer-key', route: 'rrb-technician-answer-key',
+    group: 'Answer Keys', cen: '02/2026', status: 'closed', statusLabel: 'Objection Window Closed',
+    headline: 'RRB Technician Answer Key 2026 (CEN 02/2026) — Key Out, Objections Closed, Result Awaited',
+    title: 'RRB Technician Answer Key 2026 (CEN 02/2026): Key Out, Objection Closed, Result Awaited',
+    description: 'RRB Technician CEN 02/2026 (7,325 posts) CBT was held 6–9 Oct 2026; answer key came on 15 Oct 2026 and objections closed on 22 Oct 2026. Result is awaited — no official date announced.',
+    noticeDate: '2026-10-15', updatedAt: '2026-12-18', vacancy: '7,325 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB answer key / objection tracker notices (October 2026).',
+    quickAnswerEn: 'RRB Technician CBT under CEN 02/2026 (7,325 posts — Grade I Signal 323 and Grade III 7,002) was held from 6 to 9 October 2026. The official answer key was released on 15 October 2026 and the objection window closed on 22 October 2026. The result is awaited and no official result date has been announced yet.',
+    quickAnswerHi: 'CEN 02/2026 (7,325 पद — Grade I Signal 323 और Grade III 7,002) की RRB Technician CBT परीक्षा 6 से 9 अक्टूबर 2026 को हुई थी। आधिकारिक उत्तर कुंजी 15 अक्टूबर 2026 को जारी हुई और आपत्ति विंडो 22 अक्टूबर 2026 को बंद हो गई। परिणाम की प्रतीक्षा है और अभी कोई आधिकारिक परिणाम तिथि घोषित नहीं हुई है।',
+    keyDates: [
+      { label: 'CBT exam', value: '6–9 October 2026', status: 'closed' },
+      { label: 'Answer key released', value: '15 October 2026', status: 'closed' },
+      { label: 'Objection window', value: 'Closed 22 October 2026', status: 'closed' },
+      { label: 'Result', value: 'Awaited — no official date announced', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When will the RRB Technician result 2026 come?', a: 'The CEN 02/2026 result is awaited. The answer key came on 15 October 2026 and objections closed on 22 October 2026; RRB has not announced an official result date yet.' },
+    ],
+    related: ['tools/rrb-technician-je-answer-key-calculator', 'rrb-technician-result', 'rrb-technician-cutoff'],
+  },
+  {
+    id: 'group-d-answer-key-status', examKey: 'group-d', kind: 'answer-key', route: 'rrb-group-d-answer-key',
+    group: 'Answer Keys', cen: '09/2025', status: 'closed', statusLabel: 'Result Out, Scorecard Window Closed',
+    headline: 'RRB Group D Answer Key & Result (CEN 09/2025) — CBT Result Out, PET Schedule Awaited',
+    title: 'RRB Group D Answer Key & Result (CEN 09/2025): CBT Result Out, PET Schedule Awaited',
+    description: 'RRB Group D Level-1 CEN 09/2025 (22,195 posts) CBT result and PET shortlist came RRB-wise from 12 Nov 2026. The scorecard window (16 Nov–1 Dec 2026) is closed. PET schedule is awaited RRC-wise.',
+    noticeDate: '2026-11-12', updatedAt: '2026-12-18', vacancy: '22,195 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB result notices (November 2026).',
+    quickAnswerEn: 'The RRB Group D Level-1 CBT result for CEN 09/2025 (22,195 posts) and the PET shortlist were released RRB-wise from 12 November 2026. The individual scorecard window was open from 16 November to 1 December 2026 and is now closed. The Physical Efficiency Test (PET) schedule is awaited RRC-wise; no official PET date has been announced yet.',
+    quickAnswerHi: 'CEN 09/2025 (22,195 पद) का RRB Group D Level-1 CBT परिणाम और PET शॉर्टलिस्ट 12 नवंबर 2026 से RRB-वार जारी हुआ था। व्यक्तिगत स्कोरकार्ड विंडो 16 नवंबर से 1 दिसंबर 2026 तक खुली थी और अब बंद है। Physical Efficiency Test (PET) कार्यक्रम की RRC-वार प्रतीक्षा है; अभी कोई आधिकारिक PET तिथि घोषित नहीं हुई है।',
+    keyDates: [
+      { label: 'CBT result & PET shortlist', value: 'Out RRB-wise from 12 November 2026', status: 'out' },
+      { label: 'Scorecard window', value: 'Closed (was 16 November – 1 December 2026)', status: 'closed' },
+      { label: 'PET schedule', value: 'Awaited RRC-wise — no official date announced', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is the RRB Group D scorecard link still open?', a: 'No. For CEN 09/2025 the scorecard window was 16 November to 1 December 2026 and is closed. The CBT result and PET shortlist are out RRB-wise; the PET schedule is awaited.' },
+    ],
+    related: ['tools/rrb-group-d-answer-key-calculator', 'rrb-group-d-result', 'rrb-group-d-cutoff'],
+  },
+  {
+    id: 'rpf-answer-key-status', examKey: 'rpf', kind: 'answer-key', route: 'rrb-rpf-answer-key',
+    group: 'Answer Keys', cen: '01/2024 & 02/2024', status: 'awaited', statusLabel: 'No New Notification',
+    headline: 'RPF Answer Key — Last Cycle CEN 01/2024 & 02/2024; No New RPF Notification Yet',
+    title: 'RPF Answer Key (CEN 01/2024 & 02/2024): No New RPF Notification Yet — Official Update',
+    description: 'There is no new RPF SI/Constable notification or answer key for 2026. The last RPF cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable), 4,660 posts. The next RPF recruitment is expected through the SSC CAPF procedure; wait for the official notice.',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '4,660 posts (2024 cycle)',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB websites — no new RPF CEN notification found as of 18 December 2026.',
+    quickAnswerEn: 'There is no new RPF Sub-Inspector or Constable notification, exam or answer key for 2026. The last RPF recruitment cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable) with 4,660 posts. The next RPF recruitment is expected to be conducted through the SSC CAPF procedure under the amended RPF rules, but no official notice has been published yet — do not apply on any unofficial RPF vacancy page.',
+    quickAnswerHi: '2026 के लिए कोई नई RPF Sub-Inspector या Constable अधिसूचना, परीक्षा या उत्तर कुंजी नहीं है। पिछला RPF भर्ती चक्र CEN 01/2024 (SI) और CEN 02/2024 (Constable) था जिसमें 4,660 पद थे। अगली RPF भर्ती संशोधित RPF नियमों के तहत SSC CAPF प्रक्रिया से होने की अपेक्षा है, लेकिन अभी कोई आधिकारिक नोटिस प्रकाशित नहीं हुआ है — किसी अनाधिकारिक RPF रिक्ति पृष्ठ पर आवेदन न करें।',
+    keyDates: [
+      { label: 'Last RPF cycle', value: 'CEN 01/2024 (SI) & CEN 02/2024 (Constable) — 4,660 posts', status: 'closed' },
+      { label: 'New RPF notification', value: 'Not published yet (checked 18 December 2026)', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is there an RPF vacancy or answer key in 2026?', a: 'No. No new RPF notification has been published for 2026. The last cycle was CEN 01/2024 and CEN 02/2024. The next recruitment is expected through the SSC CAPF procedure; wait for the official notice on the RRB / SSC websites.' },
+    ],
+    related: ['rrb-rpf-vacancy', 'rrb-rpf-result', 'rrb-rpf-cutoff'],
+  },
+  {
+    id: 'paramedical-answer-key-status', examKey: 'paramedical', kind: 'answer-key', route: 'rrb-paramedical-answer-key',
+    group: 'Answer Keys', cen: '05/2026', status: 'closed', statusLabel: 'Objection Window Closed',
+    headline: 'RRB Paramedical Answer Key 2026 (CEN 05/2026) — Key Out 8 Dec, Objections Closed, Result Awaited',
+    title: 'RRB Paramedical Answer Key 2026 (CEN 05/2026): Key Out, Objection Closed, Result Awaited',
+    description: 'RRB Paramedical CEN 05/2026 (590 posts) CBT was held 23 and 25 Nov 2026; the answer key came on 8 Dec 2026 and objections closed on 14 Dec 2026. Result is awaited — no official date announced.',
+    noticeDate: '2026-12-08', updatedAt: '2026-12-18', vacancy: '590 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB answer key / objection tracker notice dated 8 December 2026.',
+    quickAnswerEn: 'RRB Paramedical CBT under CEN 05/2026 (590 posts) was held on 23 and 25 November 2026. The official answer key and response sheet were released on 8 December 2026 and the objection window closed on 14 December 2026. The result is awaited and no official result date has been announced yet. Check your score with the free Paramedical Answer Key Checker.',
+    quickAnswerHi: 'CEN 05/2026 (590 पद) की RRB Paramedical CBT परीक्षा 23 और 25 नवंबर 2026 को हुई थी। आधिकारिक उत्तर कुंजी और रिस्पॉन्स शीट 8 दिसंबर 2026 को जारी हुई और आपत्ति विंडो 14 दिसंबर 2026 को बंद हो गई। परिणाम की प्रतीक्षा है और अभी कोई आधिकारिक परिणाम तिथि घोषित नहीं हुई है। मुफ़्त Paramedical Answer Key Checker से अपना स्कोर जाँचें।',
+    keyDates: [
+      { label: 'CBT exam', value: '23 and 25 November 2026', status: 'closed' },
+      { label: 'Answer key released', value: '8 December 2026', status: 'closed' },
+      { label: 'Objection window', value: 'Closed 14 December 2026', status: 'closed' },
+      { label: 'Result', value: 'Awaited — no official date announced', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is the RRB Paramedical objection window still open?', a: 'No. For CEN 05/2026 the answer key came on 8 December 2026 and objections closed on 14 December 2026. The result is awaited with no official date announced yet.' },
+    ],
+    related: ['tools/rrb-paramedical-answer-key-calculator', 'rrb-paramedical-result', 'railway-updates'],
+  },
+  {
+    id: 'station-master-answer-key-status', examKey: 'station-master', kind: 'answer-key', route: 'rrb-station-master-answer-key',
+    group: 'Answer Keys', cen: '08/2026', status: 'expected', statusLabel: 'Answer Key Awaited (Exam Upcoming)',
+    headline: 'RRB Station Master Answer Key 2027 (CEN 08/2026) — CBT in February First Week, Key After Exam',
+    title: 'RRB Station Master Answer Key 2027 (CEN 08/2026): CBT in February, Key After Exam',
+    description: 'RRB Station Master CBT (CEN 08/2026, 1,265 posts) is tentatively in the first week of February 2027. The official answer key and objection link come after the CBT; CBAT follows for shortlisted candidates.',
+    noticeDate: '2026-12-16', updatedAt: '2026-12-18', vacancy: '1,265 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB notice dated 16 December 2026.',
+    quickAnswerEn: 'The RRB Station Master answer key for CEN 08/2026 (1,265 posts) is not out yet because the CBT is tentatively scheduled in the first week of February 2027, as per the RRB notice dated 16 December 2026. The official answer key, response sheet and objection link are published on the RRB website after the CBT, followed by CBAT for shortlisted candidates.',
+    quickAnswerHi: 'CEN 08/2026 (1,265 पद) की RRB Station Master उत्तर कुंजी अभी जारी नहीं हुई है क्योंकि 16 दिसंबर 2026 के RRB नोटिस के अनुसार CBT फरवरी 2027 के पहले सप्ताह में संभावित है। आधिकारिक उत्तर कुंजी, रिस्पॉन्स शीट और आपत्ति लिंक CBT के बाद RRB वेबसाइट पर प्रकाशित होते हैं, इसके बाद शॉर्टलिस्ट अभ्यर्थियों के लिए CBAT होता है।',
+    keyDates: [
+      { label: 'CBT (tentative)', value: 'First week of February 2027', status: 'expected' },
+      { label: 'Answer key & objection link', value: 'After the CBT, on the official RRB website', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When will the RRB Station Master answer key come?', a: 'After the CBT, which is tentatively scheduled in the first week of February 2027 for CEN 08/2026. RRB publishes the answer key and objection link on the official website after the exam.' },
+    ],
+    related: ['rrb-station-master-exam-date', 'tools/rrb-answer-key-calculator', 'railway-updates'],
+  },
+  {
+    id: 'ministerial-answer-key-status', examKey: 'ministerial', kind: 'answer-key', route: 'rrb-ministerial-answer-key',
+    group: 'Answer Keys', cen: '09/2026', status: 'expected', statusLabel: 'Answer Key Awaited (Exam Upcoming)',
+    headline: 'RRB Ministerial & Isolated Categories Answer Key 2027 (CEN 09/2026) — CBT 11–12 Jan, Key After Exam',
+    title: 'RRB Isolated Categories Answer Key 2027 (CEN 09/2026): CBT 11–12 Jan, Key After Exam',
+    description: 'RRB Ministerial and Isolated Categories CBT (CEN 09/2026, 191 posts) is tentatively on 11 and 12 January 2027. The official answer key and objection link come after the CBT on the RRB website.',
+    noticeDate: '2026-12-16', updatedAt: '2026-12-18', vacancy: '191 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB notice dated 16 December 2026.',
+    quickAnswerEn: 'The RRB Ministerial and Isolated Categories answer key for CEN 09/2026 (191 posts) is not out yet because the CBT is tentatively scheduled on 11 and 12 January 2027, as per the RRB notice dated 16 December 2026. The official answer key, response sheet and objection link are published on the RRB website after the CBT.',
+    quickAnswerHi: 'CEN 09/2026 (191 पद) की RRB Ministerial और Isolated Categories उत्तर कुंजी अभी जारी नहीं हुई है क्योंकि 16 दिसंबर 2026 के RRB नोटिस के अनुसार CBT 11 और 12 जनवरी 2027 को संभावित है। आधिकारिक उत्तर कुंजी, रिस्पॉन्स शीट और आपत्ति लिंक CBT के बाद RRB वेबसाइट पर प्रकाशित होते हैं।',
+    keyDates: [
+      { label: 'CBT (tentative)', value: '11 and 12 January 2027', status: 'live' },
+      { label: 'Answer key & objection link', value: 'After the CBT, on the official RRB website', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'When will the RRB Isolated Categories answer key come?', a: 'After the CBT on 11 and 12 January 2027 (tentative) for CEN 09/2026. RRB publishes the answer key and objection link on the official website after the exam.' },
+    ],
+    related: ['rrb-ministerial-exam-date', 'tools/rrb-answer-key-calculator', 'railway-updates'],
+  },
+  {
+    id: 'section-controller-answer-key-status', examKey: 'section-controller', kind: 'answer-key', route: 'rrb-section-controller-answer-key',
+    group: 'Answer Keys', cen: '03/2026', status: 'closed', statusLabel: 'Objection Window Closed, Result Out',
+    headline: 'RRB Section Controller Answer Key 2026 (CEN 03/2026) — Objections Closed, Result Releasing',
+    title: 'RRB Section Controller Answer Key 2026 (CEN 03/2026): Objections Closed, Result Out',
+    description: 'RRB Section Controller CBT (CEN 03/2026, 119 posts) was held 12–13 Oct 2026; answer key objections ran 26 Oct–3 Nov 2026 and are closed. The result started releasing RRB-wise from 18 Dec 2026; CBAT tentatively on 27 Jan 2027.',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '119 posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB websites (CEN 03/2026 notices).',
+    quickAnswerEn: 'RRB Section Controller CBT under CEN 03/2026 (119 posts) was held on 12–13 October 2026. The answer key objection window ran from 26 October to 3 November 2026 and is closed. The CBT result started releasing RRB-wise from 18 December 2026, shortlisting candidates for CBAT, which is tentatively scheduled on 27 January 2027.',
+    quickAnswerHi: 'CEN 03/2026 (119 पद) की RRB Section Controller CBT परीक्षा 12–13 अक्टूबर 2026 को हुई थी। उत्तर कुंजी आपत्ति विंडो 26 अक्टूबर से 3 नवंबर 2026 तक चली और बंद है। CBT परिणाम 18 दिसंबर 2026 से RRB-वार जारी होना शुरू हो गया है, जिसमें अभ्यर्थियों को CBAT के लिए शॉर्टलिस्ट किया जा रहा है, जो संभावित रूप से 27 जनवरी 2027 को है।',
+    keyDates: [
+      { label: 'CBT exam', value: '12–13 October 2026', status: 'closed' },
+      { label: 'Objection window', value: 'Closed (26 October – 3 November 2026)', status: 'closed' },
+      { label: 'Result', value: 'Releasing RRB-wise from 18 December 2026', status: 'out' },
+      { label: 'CBAT (tentative)', value: '27 January 2027', status: 'expected' },
+    ],
+    faqs: [
+      { q: 'Is the RRB Section Controller answer key objection window open?', a: 'No. Objections for CEN 03/2026 ran from 26 October to 3 November 2026 and are closed. The result started releasing RRB-wise from 18 December 2026.' },
+    ],
+    related: ['rrb-section-controller-result', 'tools/rrb-answer-key-calculator', 'railway-updates'],
+  },
+];
+
+const byRoute = new Map(OFFICIAL_UPDATES.map((u) => [u.route, u]));
+
+export function getOfficialUpdate(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase().replace(/^hi\//, '');
+  return byRoute.get(k) || null;
+}
+
+export function getOfficialUpdateForExamKind(examKey, kind) {
+  return OFFICIAL_UPDATES.find((u) => u.examKey === examKey && u.kind === kind) || null;
+}
+
+// Latest first, for the central page / notice board / llms.txt.
+export const LATEST_OFFICIAL_UPDATES = [...OFFICIAL_UPDATES].sort((a, b) =>
+  String(b.noticeDate).localeCompare(String(a.noticeDate)) || String(b.updatedAt).localeCompare(String(a.updatedAt))
+);
+
+export const OFFICIAL_UPDATE_GROUPS = [
+  'Results & Scorecards',
+  'City Slip & Admit Card',
+  'Exam Dates',
+  'Answer Keys',
+  'Vacancies & Apply',
+];
+
+// Homepage Notice Board slide — derived from the newest verified update so
+// the board can never show a stale manual headline. CMS slides still show
+// in the same rotation; this never replaces the Pass Pro banner.
+export function noticeBoardOfficialSlide(isHindi = false) {
+  const u = OFFICIAL_UPDATES.find((x) => x.id === 'ntpc-grad-city-slip-cen-06-2026') || LATEST_OFFICIAL_UPDATES[0];
+  return {
+    id: `official-${u.id}`,
+    category: isHindi ? 'आधिकारिक रेलवे अपडेट' : 'Official Railway Update',
+    live: u.status === 'live' || u.status === 'out',
+    timeLabel: isHindi ? '18 दिसंबर 2026' : '18 Dec 2026',
+    headline: isHindi
+      ? 'NTPC Graduate सिटी स्लिप लाइव (CEN 06/2026) — परीक्षा 23–31 दिसंबर, ई-कॉल लगभग 19 दिसंबर अपेक्षित'
+      : 'NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
+    subline: isHindi
+      ? 'Section Controller परिणाम, Station Master व Isolated Categories परीक्षा तिथियाँ भी अपडेट हैं'
+      : 'Section Controller result, Station Master & Isolated Categories exam dates also updated',
+    cta: isHindi ? 'सभी अपडेट देखें' : 'View All Updates',
+    action: 'cms',
+    target: isHindi ? 'hi/railway-updates' : 'railway-updates',
+  };
+}
+
+// llms.txt lines — generated at build time from this same data.
+export function officialUpdatesLlmsLines() {
+  const lines = [
+    '## Latest official Railway updates (verified 18 December 2026, official RRB/RRC sources only)',
+    '- [Latest Railway Updates](https://railwayprep.com/railway-updates): All current official RRB updates in one place — results, city slips, admit cards, exam dates, answer keys and open vacancies, each with CEN number, status, key dates and official source link. Hindi version: https://railwayprep.com/hi/railway-updates',
+  ];
+  for (const u of LATEST_OFFICIAL_UPDATES) {
+    lines.push(`- [${u.headline}](https://railwayprep.com/${u.route}): ${u.quickAnswerEn} Last verified ${OFFICIAL_UPDATES_VERIFIED_ON}. Official source: ${u.officialUrl}`);
+  }
+  return lines;
+}
+
+// CEN -> corresponding RailwayPrep page, for Telegram radar post drafts.
+// The radar appends this page link to its post draft; nothing posts live
+// from here.
+export const CEN_PAGE_MAP = {
+  '06/2026': 'https://railwayprep.com/rrb-ntpc-admit-card',
+  '07/2026': 'https://railwayprep.com/rrb-ntpc-exam-date',
+  '01/2026': 'https://railwayprep.com/rrb-alp-answer-key',
+  '01/2025': 'https://railwayprep.com/rrb-alp-result',
+  '02/2026': 'https://railwayprep.com/rrb-technician-answer-key',
+  '03/2026': 'https://railwayprep.com/rrb-section-controller-result',
+  '04/2026': 'https://railwayprep.com/rrb-je-answer-key',
+  '05/2026': 'https://railwayprep.com/rrb-paramedical-answer-key',
+  '08/2026': 'https://railwayprep.com/rrb-station-master-exam-date',
+  '09/2026': 'https://railwayprep.com/rrb-ministerial-exam-date',
+  '09/2025': 'https://railwayprep.com/rrb-group-d-result',
+};
+
+export function pageLinkForCen(cen = '') {
+  return CEN_PAGE_MAP[String(cen || '').trim()] || 'https://railwayprep.com/railway-updates';
+}

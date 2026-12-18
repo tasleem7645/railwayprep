@@ -263,9 +263,9 @@ export function getAllStudyGuides() {
       category: 'Exam Blueprint',
       readTime: '7 Min Read',
       updatedAt: 'December 2026',
-      title: 'RRB ALP 2026 Syllabus, 11,127 Vacancies, A-1 Medical & CBAT Psycho Guide',
+      title: 'RRB ALP 2026 Syllabus, 14,627 Vacancies, A-1 Medical & CBAT Psycho Guide',
       description:
-        'Complete official breakdown of RRB ALP CEN 01/2026: 11,127 vacancies, CBT-1 & CBT-2 Part A/B pattern, 35% trade passing rule, A-1 eye medical standards, and 5 CBAT psycho batteries.',
+        'Complete official breakdown of RRB ALP CEN 01/2026: 14,627 vacancies, CBT-1 & CBT-2 Part A/B pattern, 35% trade passing rule, A-1 eye medical standards, and 5 CBAT psycho batteries.',
       keywords:
         'RRB ALP 2026 syllabus, CEN 01/2026 vacancies, ALP A1 medical standard Annexure VIII, ALP CBAT 5 batteries, ALP CBT 2 merit formula',
       ctaAction: { label: 'Start Free ALP Shift-1 CBT Mock', tab: 'mock-tests', search: '?exam=alp' },
@@ -311,7 +311,7 @@ export function getAllStudyGuides() {
       category: 'Exam Blueprint',
       readTime: '6 Min Read',
       updatedAt: 'December 2026',
-      title: 'RRB Technician Grade I/III (6,557 Posts) & RRB JE CEN 04/2026 Complete Guide',
+      title: 'RRB Technician Grade I/III (7,325 Posts) & RRB JE CEN 04/2026 Complete Guide',
       description:
         'Updated exam pattern, CBT marks distribution, Basic Science/Engineering & technical trade syllabus for RRB Technician CEN 02/2026 and Junior Engineer CEN 04/2026.',
       keywords:

@@ -7,6 +7,12 @@ import { PYQ_COUNT_LABEL } from '../constants.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
 import { STUDY_PLANS } from '../data/studyPlansData.js';
+import {
+  EXAM_CYCLE,
+  OFFICIAL_UPDATES,
+  OFFICIAL_UPDATES_VERIFIED_ISO,
+  getOfficialUpdate,
+} from '../data/officialUpdates.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -754,61 +760,109 @@ export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
 // SEO_ROUTES, so they had no static HTML and were absent from the sitemap.
 const EXAM_INFO_KIND_COPY = {
   vacancy: {
-    title: (e) => `${e.name} Vacancy 2026: Posts, Pay & Eligibility`,
-    description: (e) => `${e.fullName} vacancy 2026 details: post-wise seats, eligibility, pay level, official notification & free mock tests.`,
+    title: (e) => `${e.name} Vacancy ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Posts, Pay & Eligibility`,
+    description: (e) => `${e.fullName} vacancy ${EXAM_CYCLE[e.key]?.year || '2026'} details (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): post-wise seats, eligibility, pay level, official notification & free mock tests.`,
   },
   notification: {
-    title: (e) => `${e.name} Notification 2026: CEN, Dates & Apply`,
-    description: (e) => `${e.fullName} notification 2026: CEN number, important dates, eligibility, official website apply link & free mocks.`,
+    title: (e) => `${e.name} Notification ${EXAM_CYCLE[e.key]?.year || '2026'}: CEN ${EXAM_CYCLE[e.key]?.cen || ''}, Dates & Status`,
+    description: (e) => `${e.fullName} notification ${EXAM_CYCLE[e.key]?.year || '2026'}: CEN number, important dates, eligibility, official website apply link & free mocks.`,
   },
   'admit-card': {
-    title: (e) => `${e.name} Admit Card 2026: E-Call Letter & City Slip`,
-    description: (e) => `${e.fullName} admit card 2026 & city intimation updates with all 21 official RRB download links and free revision mocks.`,
+    title: (e) => `${e.name} Admit Card ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): E-Call Letter & City Slip`,
+    description: (e) => `${e.fullName} admit card ${EXAM_CYCLE[e.key]?.year || '2026'} & city intimation updates with all 21 official RRB download links and free revision mocks.`,
   },
   'apply-online': {
-    title: (e) => `${e.name} Apply Online 2026: Direct Link & Dates`,
-    description: (e) => `${e.fullName} apply online process on the official RRB portal: registration, documents, fee & dates, plus free mock tests.`,
+    title: (e) => EXAM_CYCLE[e.key]?.applyClosed ? `${e.name} Apply Online — Closed (CEN ${EXAM_CYCLE[e.key].cen}): Status & Next Stage` : `${e.name} Apply Online ${EXAM_CYCLE[e.key]?.year || '2026'}: Direct Link & Dates`,
+    description: (e) => EXAM_CYCLE[e.key]?.applyClosed ? `${e.fullName} applications are closed (${EXAM_CYCLE[e.key].applyClosedLabel}). Check the current stage — exam date, city slip, admit card, answer key or result — and practise free mock tests.` : `${e.fullName} apply online process on the official RRB portal: registration, documents, fee & dates, plus free mock tests.`,
   },
   'application-status': {
-    title: (e) => `${e.name} Application Status 2026: Direct Check Link`,
+    title: (e) => `${e.name} Application Status ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Direct Check Link`,
     description: (e) => `Check ${e.fullName} application status on the official RRB website, accepted/rejected form rules & exam city updates.`,
   },
   'exam-date': {
-    title: (e) => `${e.name} Exam Date 2026: Schedule & City Slip`,
-    description: (e) => `${e.fullName} exam date 2026, shift schedule, city intimation & e-call letter updates from official RRB notices.`,
+    title: (e) => `${e.name} Exam Date ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Schedule & City Slip`,
+    description: (e) => `${e.fullName} exam date ${EXAM_CYCLE[e.key]?.year || '2026'}, shift schedule, city intimation & e-call letter updates from official RRB notices.`,
   },
   'city-intimation-slip': {
     title: (e) =>
       e.key === 'ntpc'
         ? 'RRB NTPC City Intimation Slip 2026 (UG/Grad): Check City & Date'
-        : `${e.name} City Intimation Slip 2026: Check Exam City Link`,
+        : `${e.name} City Intimation Slip ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Check Exam City Link`,
     description: (e) => `Check ${e.fullName} exam city intimation slip, shift date & 21 RRB official login links directly. Practice free bilingual shift mocks without signup.`,
   },
+  'answer-key': {
+    title: (e) => `${e.name} Answer Key ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Response Sheet & Objection Link`,
+    description: (e) => `${e.fullName} official answer key and response sheet status, objection window dates, and free Answer Key Checker for score, rank and expected cutoff.`,
+  },
   result: {
-    title: (e) => `${e.name} Result 2026: Scorecard, Zone Cutoff & Merit List`,
-    description: (e) => `${e.fullName} result 2026, official scorecard link, zone-wise cutoff marks, Digialm answer key rank checker & free CBT mocks.`,
+    title: (e) => `${e.name} Result ${EXAM_CYCLE[e.key]?.year || '2026'} (CEN ${EXAM_CYCLE[e.key]?.cen || ''}): Scorecard, Zone Cutoff & Merit List`,
+    description: (e) => `${e.fullName} result ${EXAM_CYCLE[e.key]?.year || '2026'}, official scorecard link, zone-wise cutoff marks, Digialm answer key rank checker & free CBT mocks.`,
   },
 };
 
+const HINDI_UPDATE_ROUTES = new Set(OFFICIAL_UPDATES.map((u) => u.route));
+
 export const EXAM_INFO_SEO_ROUTES = EXAM_INFO_EXAMS.flatMap((exam) =>
-  EXAM_INFO_KINDS.map(({ kind }) => ({
-    routeKey: examInfoRouteKey(exam, kind),
-    path: `/${examInfoRouteKey(exam, kind)}`,
-    title:
-      exam.key === 'alp' && kind === 'result'
-        ? 'RRB ALP CBAT Result 2026 Out: Scorecard Link, Zone-wise DV List & Cutoff (CEN 01/2025)'
-        : EXAM_INFO_KIND_COPY[kind].title(exam),
-    description:
-      exam.key === 'alp' && kind === 'result'
-        ? 'RRB ALP CEN 01/2025 CBAT result and DV shortlist out zone-wise from 16 Dec 2026. Individual scorecard live 17 Dec 2026, 2 PM IST for 15 days — official Digialm login link, roll-number check in the zone-wise DV shortlist, final merit formula and DV/medical checklist.'
-        : EXAM_INFO_KIND_COPY[kind].description(exam),
-    keywords: `${exam.name} ${kind.replaceAll('-', ' ')}, ${exam.name} notification, ${exam.name} admit card, ${exam.name} result, ${exam.name} vacancy`,
-    changefreq: 'daily',
-    priority: '0.9',
-    ogType: 'website',
-    ogImage: exam.ogImage,
-  }))
+  EXAM_INFO_KINDS.flatMap(({ kind }) => {
+    const routeKey = examInfoRouteKey(exam, kind);
+    const update = getOfficialUpdate(routeKey);
+    const base = {
+      routeKey,
+      path: `/${routeKey}`,
+      title: update ? update.title : EXAM_INFO_KIND_COPY[kind].title(exam),
+      description: update ? update.description : EXAM_INFO_KIND_COPY[kind].description(exam),
+      keywords: `${exam.name} ${kind.replaceAll('-', ' ')}, ${exam.name} notification, ${exam.name} admit card, ${exam.name} result, ${exam.name} vacancy`,
+      changefreq: 'daily',
+      priority: '0.9',
+      ogType: 'website',
+      ogImage: exam.ogImage,
+      // Real last-modified: pages with a verified official update (or a
+      // closed-apply / cycle correction in this batch) carry the
+      // verification date; sitemap omits lastmod where unknown.
+      lastmod: update ? update.updatedAt : OFFICIAL_UPDATES_VERIFIED_ISO,
+    };
+    if (!HINDI_UPDATE_ROUTES.has(routeKey)) return [base];
+    return [
+      base,
+      {
+        ...base,
+        routeKey: `hi/${routeKey}`,
+        path: `/hi/${routeKey}`,
+        lang: 'hi',
+        title: `${update.headline} | RailwayPrep PRO`,
+        description: update.quickAnswerHi,
+      },
+    ];
+  })
 );
+
+export const OFFICIAL_UPDATES_SEO_ROUTES = [
+  {
+    routeKey: 'railway-updates',
+    path: '/railway-updates',
+    title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
+    description:
+      'All current official RRB updates in one place, verified 18 Dec 2026: NTPC Graduate city slip live (CBT 23–31 Dec), Section Controller result releasing, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+    keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
+    changefreq: 'daily',
+    priority: '0.95',
+    ogType: 'website',
+    lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
+  },
+  {
+    routeKey: 'hi/railway-updates',
+    path: '/hi/railway-updates',
+    lang: 'hi',
+    title: 'नवीनतम रेलवे अपडेट 2026: RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि व उत्तर कुंजी | RailwayPrep PRO',
+    description:
+      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 18 दिसंबर 2026 को सत्यापित: NTPC Graduate सिटी स्लिप लाइव (परीक्षा 23–31 दिसंबर), Section Controller परिणाम जारी हो रहा है, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
+    keywords: 'नवीनतम रेलवे अपडेट, RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि, उत्तर कुंजी',
+    changefreq: 'daily',
+    priority: '0.95',
+    ogType: 'website',
+    lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
+  },
+];
 
 export const PYQ_PAPER_SEO_ROUTES = PYQ_PAPERS.map((paper) => ({
   routeKey: pyqPaperRouteKey(paper),
@@ -1115,6 +1169,24 @@ export const SEO_ROUTES = [
       'Category-wise and zone-wise expected safe-score benchmarks for RRB Technician Grade-III CBT merit. Estimates for preparation targets, not official cutoffs.',
     keywords: 'RRB Technician expected cutoff, Technician Grade 3 safe score, zone wise cutoff benchmark',
     changefreq: 'weekly', priority: '0.86', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-je-cutoff',
+    path: '/rrb-je-cutoff',
+    title: 'RRB JE Cutoff 2026 (CEN 04/2026): Zone & Category Wise Official Cutoff With Result | RailwayPrep PRO',
+    description:
+      'RRB JE CEN 04/2026 (4,487 posts) CBT-1 result is awaited; the official category-wise cutoff is published zone-wise with the result. How JE cutoff is decided, qualifying rules and free score checking — no invented cutoff numbers.',
+    keywords: 'RRB JE cutoff 2026, JE CBT 1 cutoff zone wise, CEN 04/2026 cutoff',
+    changefreq: 'weekly', priority: '0.86', ogType: 'website', lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
+  },
+  {
+    routeKey: 'rrb-rpf-cutoff',
+    path: '/rrb-rpf-cutoff',
+    title: 'RPF Cutoff (CEN 01/2024 & 02/2024): SI & Constable Category Wise Cutoff | RailwayPrep PRO',
+    description:
+      'RPF SI and Constable cutoff for the last cycle CEN 01/2024 and CEN 02/2024 (4,660 posts), published category-wise with the result. No new RPF notification is open yet — official update and next recruitment status.',
+    keywords: 'RPF cutoff, RPF SI cutoff, RPF constable cutoff category wise, CEN 01/2024 cutoff',
+    changefreq: 'weekly', priority: '0.84', ogType: 'website', lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
   },
   {
     routeKey: 'daily-quiz',
@@ -1549,6 +1621,17 @@ export const SEO_ROUTES = [
     ogType: 'article',
   },
   {
+    routeKey: 'dmca-policy',
+    path: '/dmca-policy',
+    title: 'DMCA & Copyright Policy | RailwayPrep PRO',
+    description:
+      'Copyright and DMCA takedown policy for RailwayPrep PRO: how to report infringing content, what a takedown notice must contain, counter-notice process and repeat-infringer policy. Contact support@railwayprep.com.',
+    keywords: 'RailwayPrep DMCA policy, copyright takedown, content removal request',
+    changefreq: 'monthly',
+    priority: '0.5',
+    ogType: 'article',
+  },
+  {
     routeKey: 'shipping-policy',
     path: '/shipping-policy',
     title: 'Shipping & Digital Delivery Policy | RailwayPrep PRO',
@@ -1718,6 +1801,7 @@ export const SEO_ROUTES = [
   ...STUDY_PLAN_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
   ...EXAM_INFO_SEO_ROUTES,
+  ...OFFICIAL_UPDATES_SEO_ROUTES,
   ...PYQ_PAPER_SEO_ROUTES,
   ...FREE_PAGE_SEO_ROUTES,
   {
@@ -1798,7 +1882,12 @@ export const HREFLANG_PAIRS = {
 };
 
 export function getHreflangAlternates(routeKey = '') {
-  const pair = HREFLANG_PAIRS[String(routeKey || '').toLowerCase()];
+  const key = String(routeKey || '').toLowerCase();
+  const baseKey = key.replace(/^hi\//, '');
+  const pair = HREFLANG_PAIRS[key]
+    || (baseKey === 'railway-updates' || HINDI_UPDATE_ROUTES.has(baseKey)
+      ? { en: `/${baseKey}`, hi: `/hi/${baseKey}` }
+      : null);
   if (!pair) return [];
   return [
     { hreflang: 'en', href: `${SITE_ORIGIN}${pair.en === '/' ? '/' : pair.en}` },
@@ -1813,7 +1902,7 @@ export function isHindiRoute(routeKey = '') {
 }
 
 export const CUTOFF_ROUTE_KEYS = [
-  'rrb-ntpc-cutoff', 'rrb-alp-cutoff', 'rrb-group-d-cutoff', 'rrb-technician-cutoff',
+  'rrb-ntpc-cutoff', 'rrb-alp-cutoff', 'rrb-group-d-cutoff', 'rrb-technician-cutoff', 'rrb-je-cutoff', 'rrb-rpf-cutoff',
 ];
 
 export function isCutoffRoute(routeKey = '') {
@@ -1865,6 +1954,10 @@ export const ROUTE_ALIASES = {
   'alp-cutoff': 'rrb-alp-cutoff',
   'group-d-cutoff': 'rrb-group-d-cutoff',
   'technician-cutoff': 'rrb-technician-cutoff',
+  'je-cutoff': 'rrb-je-cutoff',
+  'rpf-cutoff': 'rrb-rpf-cutoff',
+  'latest-railway-updates': 'railway-updates',
+  'railway-updates-hindi': 'hi/railway-updates',
   'hi/ntpc': 'hi/rrb-ntpc',
   'hi/ntpc-cbt-1': 'hi/rrb-ntpc',
   'hi/alp': 'hi/rrb-alp',
@@ -1975,6 +2068,7 @@ export const LEGAL_PAGE_KEYS = [
   'refund-policy',
   'shipping-policy',
   'disclaimer',
+  'dmca-policy',
 ];
 
 export function routeKeyToLegalTab(routeKey) {
@@ -1986,6 +2080,7 @@ export function routeKeyToLegalTab(routeKey) {
     'refund-policy': 'refund',
     'shipping-policy': 'shipping',
     disclaimer: 'disclaimer',
+    'dmca-policy': 'dmca',
   };
   return map[routeKey] || null;
 }
@@ -1999,6 +2094,7 @@ export function legalTabToRouteKey(tabKey) {
     refund: 'refund-policy',
     shipping: 'shipping-policy',
     disclaimer: 'disclaimer',
+    dmca: 'dmca-policy',
   };
   return map[tabKey] || 'privacy-policy';
 }

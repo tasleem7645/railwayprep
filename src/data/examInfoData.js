@@ -9,7 +9,11 @@
 // current-cycle detail is not in repo data, pages say so plainly and link
 // to the official RRB websites.
 
-export const EXAM_INFO_LAST_UPDATED = '11 December 2026';
+// Status of every exam-info page was re-verified against official RRB
+// notices on this date (official updates batch, 18 Dec 2026). Pages with
+// a newer official update show that entry's own date from
+// src/data/officialUpdates.js instead.
+export const EXAM_INFO_LAST_UPDATED = '18 December 2026';
 
 export const OFFICIAL_RRB_HOME = 'https://rrb.indianrailways.gov.in/';
 
@@ -63,7 +67,7 @@ export const EXAM_INFO_EXAMS = [
     mockHref: '/mock-tests',
     mockLabel: 'All railway mock tests',
     ogImage: '/og/rrb-rpf.jpg',
-    cutoffRoute: null,
+    cutoffRoute: 'rrb-rpf-cutoff',
     answerKeyRoute: 'tools/rrb-answer-key-calculator',
   },
   {
@@ -89,8 +93,60 @@ export const EXAM_INFO_EXAMS = [
     mockHref: '/mock-tests',
     mockLabel: 'All railway mock tests',
     ogImage: '/og/rrb-je.jpg',
-    cutoffRoute: null,
+    cutoffRoute: 'rrb-je-cutoff',
     answerKeyRoute: 'tools/rrb-technician-je-answer-key-calculator',
+  },
+  {
+    key: 'paramedical',
+    slugBase: 'rrb-paramedical',
+    name: 'RRB Paramedical',
+    fullName: 'RRB Paramedical Categories',
+    syllabusIds: [],
+    landingRoute: 'railway-updates',
+    mockHref: '/mock-tests',
+    mockLabel: 'All railway mock tests',
+    ogImage: '/og/rrb-ntpc.jpg',
+    cutoffRoute: null,
+    answerKeyRoute: 'tools/rrb-paramedical-answer-key-calculator',
+  },
+  {
+    key: 'station-master',
+    slugBase: 'rrb-station-master',
+    name: 'RRB Station Master',
+    fullName: 'RRB Station Master (Level 6)',
+    syllabusIds: ['rrb-station-master'],
+    landingRoute: 'railway-updates',
+    mockHref: '/mock-tests?exam=ntpc-grad',
+    mockLabel: 'NTPC-pattern mock tests',
+    ogImage: '/og/rrb-ntpc.jpg',
+    cutoffRoute: null,
+    answerKeyRoute: 'tools/rrb-answer-key-calculator',
+  },
+  {
+    key: 'ministerial',
+    slugBase: 'rrb-ministerial',
+    name: 'RRB Ministerial & Isolated',
+    fullName: 'RRB Ministerial & Isolated Categories',
+    syllabusIds: [],
+    landingRoute: 'railway-updates',
+    mockHref: '/mock-tests',
+    mockLabel: 'All railway mock tests',
+    ogImage: '/og/rrb-ntpc.jpg',
+    cutoffRoute: null,
+    answerKeyRoute: 'tools/rrb-answer-key-calculator',
+  },
+  {
+    key: 'section-controller',
+    slugBase: 'rrb-section-controller',
+    name: 'RRB Section Controller',
+    fullName: 'RRB Section Controller (Level 6)',
+    syllabusIds: [],
+    landingRoute: 'railway-updates',
+    mockHref: '/mock-tests',
+    mockLabel: 'All railway mock tests',
+    ogImage: '/og/rrb-ntpc.jpg',
+    cutoffRoute: null,
+    answerKeyRoute: 'tools/rrb-answer-key-calculator',
   },
 ];
 
@@ -103,6 +159,7 @@ export const EXAM_INFO_KINDS = [
   { kind: 'city-intimation-slip', label: 'City Intimation Slip', heading: 'City Intimation Slip — How to Check Exam City' },
   { kind: 'admit-card', label: 'Admit Card', heading: 'Admit Card — E-Call Letter & City Intimation' },
   { kind: 'result', label: 'Result', heading: 'Result — Scorecard, Cutoff & Next Stage' },
+  { kind: 'answer-key', label: 'Answer Key', heading: 'Answer Key — Response Sheet, Objection & Score Check' },
 ];
 
 export function examInfoRouteKey(exam, kind) {
@@ -110,7 +167,7 @@ export function examInfoRouteKey(exam, kind) {
 }
 
 export function getExamInfoPage(routeKey = '') {
-  const k = String(routeKey || '').toLowerCase();
+  const k = String(routeKey || '').toLowerCase().replace(/^hi\//, '');
   for (const exam of EXAM_INFO_EXAMS) {
     for (const { kind, label, heading } of EXAM_INFO_KINDS) {
       if (k === examInfoRouteKey(exam, kind)) return { exam, kind, label, heading };

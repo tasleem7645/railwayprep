@@ -328,5 +328,57 @@ export function getLegalPolicySections() {
         },
       ],
     },
+    dmca: {
+      key: 'dmca',
+      slug: '/dmca-policy',
+      tabLabel: 'DMCA & Copyright',
+      title: 'DMCA & Copyright Policy',
+      subtitle: 'How to report copyright infringement on RailwayPrep PRO and how takedown and counter-notice requests are handled',
+      alertBanner: null,
+      sections: [
+        {
+          heading: '1. Respect for Copyright',
+          paragraphs: [
+            `${meta.brandName} (${meta.websiteUrl}) respects the intellectual property rights of others and expects its users to do the same. Study material, notes, explanations, diagrams and original content published on this portal are created for railway exam preparation. Previous-year questions are reproduced for educational practice with attribution to the respective examination; official notices, results and documents remain the property of Indian Railways and the Railway Recruitment Boards and are linked from their official websites.`,
+            'If you believe that any content on this website infringes your copyright, you may submit a takedown notice as described below. We respond to valid notices in accordance with applicable copyright law, including the Information Technology Act, 2000 and, where applicable, the Digital Millennium Copyright Act (DMCA).',
+          ],
+        },
+        {
+          heading: '2. How to Submit a Takedown Notice',
+          paragraphs: [
+            `Send your notice by email to ${meta.supportEmail} with the subject line "Copyright Takedown Request". To help us act quickly, your notice should include:`,
+            '• Your full name, organisation (if any) and a contact email address. • Identification of the copyrighted work you claim has been infringed (title, publication details and, where available, a link to the original work). • The exact URL(s) on railwayprep.com where the allegedly infringing material appears. • A statement that you have a good-faith belief that the use is not authorised by the copyright owner, its agent or the law. • A statement, under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or are authorised to act on the owner behalf. • Your electronic or physical signature.',
+            'Incomplete notices may delay processing. Submitting a notice with false information may result in liability for damages under applicable law.',
+          ],
+        },
+        {
+          heading: '3. What Happens After a Valid Notice',
+          paragraphs: [
+            'We acknowledge valid takedown notices within 48 business hours. Where a notice is complete and appears valid, we will remove or disable access to the identified material within a reasonable time and, where appropriate, inform the user who provided the content.',
+            'Material that is removed may be restored if we receive a valid counter-notice and no court order is obtained within the period described below.',
+          ],
+        },
+        {
+          heading: '4. Counter-Notice',
+          paragraphs: [
+            `If your content was removed and you believe it was removed by mistake or misidentification, you may send a counter-notice to ${meta.supportEmail} containing: your name and contact details, identification of the removed material and the URL where it appeared, a statement under penalty of perjury that you have a good-faith belief the material was removed by mistake or misidentification, and your consent to the jurisdiction of the competent courts in India.`,
+            'If we receive a valid counter-notice, we may restore the material unless the original complainant informs us within 10–14 business days that they have filed a court action seeking to restrain the allegedly infringing activity.',
+          ],
+        },
+        {
+          heading: '5. Repeat Infringers and User Content',
+          paragraphs: [
+            'Accounts of users who repeatedly infringe copyright, or who repeatedly submit infringing questions, notes or documents, may be suspended or terminated. Students and contributors must upload or submit only content they have the right to share.',
+            'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link back, as described on our Open Question Bank page. Bulk copying of our database, notes or explanations into paid apps, e-books or PDF bundles is not permitted.',
+          ],
+        },
+        {
+          heading: '6. Contact',
+          paragraphs: [
+            `Copyright and DMCA queries: ${meta.supportEmail}. Please include the exact URL(s) concerned so we can locate the material quickly. Support hours: ${meta.supportHours}. Target response time: ${meta.responseSla}.`,
+          ],
+        },
+      ],
+    },
   };
 }

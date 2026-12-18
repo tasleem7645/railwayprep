@@ -28,6 +28,7 @@ const NAV_ITEMS = [
   { key: 'shipping', href: '/shipping-policy', label: 'Digital Delivery', icon: Truck },
   { key: 'contact', href: '/contact-us', label: 'Contact & Grievance', icon: Mail },
   { key: 'disclaimer', href: '/disclaimer', label: 'Disclaimer', icon: AlertTriangle },
+  { key: 'dmca', href: '/dmca-policy', label: 'DMCA & Copyright', icon: ShieldCheck },
 ];
 
 export default function LegalCompliancePage({

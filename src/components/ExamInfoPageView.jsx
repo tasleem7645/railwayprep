@@ -3,7 +3,7 @@ import {
   ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays,
   ChevronRight, ClipboardCheck, Download, ExternalLink, FileText, GraduationCap,
   IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope,
-  Target, Users, Wallet,
+  Share2, Target, Users, Wallet,
 } from 'lucide-react';
 import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid, StepList } from './VisualBits';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
@@ -27,6 +27,11 @@ import {
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 import { AlpCbatRollCheck, AlpCbatZoneListPanel } from './AlpCbatShortlist';
+import {
+  EXAM_CYCLE,
+  OFFICIAL_UPDATES_VERIFIED_ON,
+  getOfficialUpdate,
+} from '../data/officialUpdates';
 
 // Exam info pages: vacancy / notification / admit card / result / apply-online /
 // application-status / exam-date / city-intimation-slip for the 6 exams.
@@ -105,6 +110,17 @@ const KIND_GUIDANCE = {
       'Log in with your registration number and date of birth / password as given in the official notice.',
       'Download and print the e-call letter, and carry a valid original photo ID to the exam centre.',
       'Exam city intimation is usually released before the admit card; check the same official link for your city and date.',
+    ],
+  },
+  'answer-key': {
+    intro: (exam) =>
+      `${exam.fullName} official answer key, response sheet and objection status. The answer key is published only on the official RRB website / Digialm login after the CBT; RailwayPrep never asks for your registration number or date of birth. Once the key is out, check your score, rank and expected cutoff free with the Answer Key Checker linked below.`,
+    stepsTitle: 'How to check your score from the official answer key',
+    steps: [
+      'Open your zone RRB website from the official links hub below when the answer key link for your CEN is active.',
+      'Log in with your registration number and date of birth and download your response sheet.',
+      'Raise objections only inside the official objection window, with the prescribed fee per question if the notice asks for it.',
+      'Use the free Answer Key Checker below for your raw score, All-India and zone rank, and expected cutoff range.',
     ],
   },
   result: {
@@ -356,6 +372,132 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
   );
 }
 
+// Current official status block — rendered from the single source of truth
+// (src/data/officialUpdates.js) so the page, SEO title, static HTML,
+// schema, llms.txt and sitemap can never disagree.
+function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en' }) {
+  const hi = lang === 'hi';
+  const statusTone = {
+    live: 'bg-emerald-600', out: 'bg-emerald-600', expected: 'bg-amber-600',
+    closed: 'bg-slate-500', awaited: 'bg-amber-600',
+  }[update.status] || 'bg-slate-500';
+  const shareText = encodeURIComponent(`${update.headline} — https://railwayprep.com/${update.route}`);
+  return (
+    <>
+      <section className={`mt-5 ${SEO_CARD} p-5 sm:p-6 border-l-4 border-l-[#EA580C]`} aria-label="Official update quick answer">
+        <div className="flex flex-wrap items-center gap-2 mb-2.5">
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${statusTone} text-white rp-keep-white text-[11px] font-black uppercase tracking-wider`}>
+            <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" /> {update.statusLabel}
+          </span>
+          <span className={`${SEO_MUTED} px-3 py-1 text-[11px] font-bold text-[#111827] dark:text-[#F8FAFC]`}>CEN {update.cen}</span>
+          {update.vacancy && (
+            <span className={`${SEO_MUTED} px-3 py-1 text-[11px] font-bold text-[#111827] dark:text-[#F8FAFC]`}>{update.vacancy}</span>
+          )}
+          <span className="text-[12px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
+            {hi ? 'अंतिम सत्यापन' : 'Last verified'}: {OFFICIAL_UPDATES_VERIFIED_ON}
+          </span>
+        </div>
+        <h2 className="text-[19px] sm:text-[21px] font-black text-[#111827] dark:text-[#F8FAFC] leading-snug">
+          {hi ? 'त्वरित उत्तर' : 'Quick answer'}
+        </h2>
+        <p className="mt-2 text-[15px] text-[#334155] dark:text-[#E2E8F0] leading-relaxed">
+          {hi ? update.quickAnswerHi : update.quickAnswerEn}
+        </p>
+        {!hi && (
+          <p lang="hi" className="mt-2.5 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+            {update.quickAnswerHi}
+          </p>
+        )}
+        <div className={`mt-4 ${SEO_TABLE_WRAP}`}>
+          <table className="w-full min-w-[320px] text-[14.5px]">
+            <tbody>
+              {update.keyDates.map((row) => (
+                <tr key={row.label} className="border-b border-[#E5E7EB] dark:border-[#252B3B] last:border-0">
+                  <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top w-44">{row.label}</th>
+                  <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">
+                    {row.value}
+                    {row.status === 'closed' && (
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-black uppercase">Closed</span>
+                    )}
+                    {row.status === 'expected' && (
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-black uppercase">Expected</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a href={update.officialUrl} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[48px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[15px] px-6 py-3 rounded-xl">
+            {hi ? 'आधिकारिक RRB वेबसाइट खोलें' : 'Open official RRB website'}
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+          {update.officialPdfUrl && (
+            <a href={update.officialPdfUrl} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
+              <FileText className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              {hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF'}
+            </a>
+          )}
+          <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
+            <Share2 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> {hi ? 'शेयर करें' : 'Share'}
+          </a>
+        </div>
+        <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">{update.sourceNote}</p>
+      </section>
+
+      <section className="mt-5" aria-label="Free preparation tools">
+        <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#F8FAFC]">
+          {hi ? 'मुफ़्त तैयारी — अभी शुरू करें' : 'Start your preparation now — free'}
+        </h2>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <LinkTile href={exam.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange"
+            title={hi ? 'मुफ़्त मॉक टेस्ट' : `Free ${exam.name} mock tests`} sub={exam.mockLabel} />
+          <LinkTile href={`/${exam.answerKeyRoute}`} onClick={nav(exam.answerKeyRoute)} icon={ClipboardCheck} tone="blue"
+            title="Answer Key Checker" sub={hi ? 'स्कोर, रैंक और अपेक्षित कटऑफ' : 'Score, rank & expected cutoff'} />
+          <LinkTile href="/railway-updates" onClick={nav('railway-updates')} icon={BellRing} tone="green"
+            title={hi ? 'सभी नवीनतम रेलवे अपडेट' : 'Latest Railway Updates'} sub={hi ? 'सभी आधिकारिक अपडेट एक जगह' : 'All official updates in one place'} />
+          <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="navy"
+            title={hi ? 'आज की डेली क्विज़' : "Today's Daily Quiz"} sub={hi ? '10 द्विभाषी प्रश्न, मुफ़्त' : '10 bilingual questions, free'} />
+        </div>
+        {!user && onOpenAuth && (
+          <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5 flex flex-wrap items-center gap-3 justify-between`}>
+            <p className="text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-xl">
+              <strong className="text-[#111827] dark:text-[#F8FAFC]">{hi ? 'मुफ़्त साइनअप लाभ:' : 'Free signup benefits:'}</strong>{' '}
+              {hi
+                ? 'अपनी मॉक-टेस्ट रैंक सेव करें, कमज़ोर विषय ट्रैक करें और अपने एग्ज़ाम के अपडेट पाएँ।'
+                : 'save your mock-test rank, track weak topics, and get result updates for your exam.'}
+            </p>
+            <button type="button" onClick={() => onOpenAuth('signup')}
+              className="inline-flex items-center gap-2 min-h-[44px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[14px] px-5 py-2.5 rounded-xl">
+              {hi ? 'मुफ़्त साइन अप करें' : 'Sign up free'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </section>
+
+      {update.faqs?.length > 0 && (
+        <section className="mt-8">
+          <SectionHeading icon={FileText} eyebrow="FAQs"
+            title={hi ? 'आम प्रश्न' : `${exam.name} ${update.statusLabel} — common questions`} />
+          <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
+            {update.faqs.map((faq) => (
+              <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+
 function formatDateKey(key) {
   return key
     .replace(/([A-Z])/g, ' $1')
@@ -372,6 +514,7 @@ const KIND_ICONS = {
   'city-intimation-slip': Landmark,
   'admit-card': IdCard,
   result: BadgeCheck,
+  'answer-key': ClipboardCheck,
 };
 
 function firstNumber(text) {
@@ -380,6 +523,7 @@ function firstNumber(text) {
 }
 
 export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null, onOpenAuth = null, onStartMock = null }) {
+  const lang = String(routeKey || '').toLowerCase().startsWith('hi/') ? 'hi' : 'en';
   const page = getExamInfoPage(routeKey);
   const [notices, setNotices] = useState([]);
 
@@ -416,6 +560,9 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
   };
 
   const KindIcon = KIND_ICONS[kind] || FileText;
+  const officialUpdate = getOfficialUpdate(routeKey);
+  const cycle = EXAM_CYCLE[exam.key];
+  const applyClosed = kind === 'apply-online' && cycle?.applyClosed;
 
   return (
     <div className={SEO_PAGE}>
@@ -441,16 +588,26 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
               </span>
             ))}
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[#7DD3FC] text-[11px] font-bold">
-              <CalendarDays className="w-3 h-3" aria-hidden="true" /> Last updated: {exam.key === 'alp' && kind === 'result' ? ALP_CBAT_LAST_UPDATED : EXAM_INFO_LAST_UPDATED}
+              <CalendarDays className="w-3 h-3" aria-hidden="true" /> Last verified: {officialUpdate ? OFFICIAL_UPDATES_VERIFIED_ON : EXAM_INFO_LAST_UPDATED}
             </span>
           </div>
 
           <h1 className="font-display text-[26px] sm:text-[35px] font-black tracking-tight text-white leading-tight max-w-4xl">
-            {exam.name} {heading}
+            {officialUpdate ? officialUpdate.headline : applyClosed ? `${exam.name} Apply Online — Closed (CEN ${cycle.cen})` : `${exam.name} ${heading}`}
           </h1>
+          {applyClosed && (
+            <p className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-400/40 text-[#FCA5A5] text-[13.5px] font-bold">
+              Applications Closed — {cycle.applyClosedLabel}. Do not pay any website for this form.
+            </p>
+          )}
+          {exam.key === 'rpf' && kind !== 'answer-key' && (
+            <p className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[#FCD34D] text-[13.5px] font-bold">
+              Last cycle: CEN 01/2024 (SI) &amp; CEN 02/2024 (Constable). No new RPF notification is open yet.
+            </p>
+          )}
           <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-slate-300 leading-relaxed max-w-3xl">
-            {exam.key === 'alp' && kind === 'result'
-              ? 'RRB ALP CEN 01/2025 CBAT result and DV shortlist are out zone-wise from 16 December 2026. Your individual CBAT scorecard is live from 17 December 2026, 2:00 PM IST for 15 days — official login link, zone-wise result status and DV checklist below.'
+            {officialUpdate
+              ? (lang === 'hi' ? officialUpdate.quickAnswerHi : officialUpdate.quickAnswerEn)
               : guidance.intro(exam)}
           </p>
 
@@ -473,8 +630,14 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           </div>
         </header>
 
+        {officialUpdate && !(exam.key === 'alp' && kind === 'result') && (
+          <OfficialUpdateSection update={officialUpdate} exam={exam} nav={nav} user={user} onOpenAuth={onOpenAuth} lang={lang} />
+        )}
         {exam.key === 'alp' && kind === 'result' && (
-          <AlpCbatResultSection nav={nav} user={user} onOpenAuth={onOpenAuth} />
+          <>
+            <OfficialUpdateSection update={officialUpdate} exam={exam} nav={nav} user={user} onOpenAuth={onOpenAuth} lang={lang} />
+            <AlpCbatResultSection nav={nav} user={user} onOpenAuth={onOpenAuth} />
+          </>
         )}
 
         <InlineMiniPyqQuiz
@@ -704,6 +867,29 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             ))}
           </div>
         </section>
+
+        {!officialUpdate && (
+          <section className="mt-8">
+            <SectionHeading icon={FileText} eyebrow="FAQs" title={`${exam.name} ${label} — common questions`} />
+            <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
+              {[
+                {
+                  q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
+                  a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
+                },
+                {
+                  q: `Can I practise for ${exam.name} for free?`,
+                  a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
+                },
+              ].map((faq) => (
+                <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+                  <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                  <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {matchedNotices.length > 0 && (
           <section className="mt-8">

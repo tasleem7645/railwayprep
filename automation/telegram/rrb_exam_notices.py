@@ -795,7 +795,36 @@ def _clip_plain(text, limit):
     return s[: max(limit - 1, 1)].rstrip() + '…'
 
 
+# CEN -> corresponding RailwayPrep update page. Mirrors CEN_PAGE_MAP in
+# src/data/officialUpdates.js (single source of truth for official
+# updates); keep both in sync when a new CEN page is added. The radar
+# post draft links the corresponding page, not just a generic hub.
+CEN_PAGE_MAP = {
+    '06/2026': '/rrb-ntpc-admit-card',
+    '07/2026': '/rrb-ntpc-exam-date',
+    '01/2026': '/rrb-alp-answer-key',
+    '01/2025': '/rrb-alp-result',
+    '02/2026': '/rrb-technician-answer-key',
+    '03/2026': '/rrb-section-controller-result',
+    '04/2026': '/rrb-je-answer-key',
+    '05/2026': '/rrb-paramedical-answer-key',
+    '08/2026': '/rrb-station-master-exam-date',
+    '09/2026': '/rrb-ministerial-exam-date',
+    '09/2025': '/rrb-group-d-result',
+}
+
+
+def page_link_for_item(item):
+    cen = str(item.get('cen') or '').strip()
+    path = CEN_PAGE_MAP.get(cen, '/railway-updates')
+    return f"{SITE_URL}{path}?utm_source=tg_radar&utm_medium=telegram"
+
+
 def _pick_contextual_cta(item):
+    # Corresponding update page first — the student lands on the exact
+    # status page for this CEN, with official link + quick answer.
+    if str(item.get('cen') or '').strip() in CEN_PAGE_MAP:
+        return page_link_for_item(item), "पूरी जानकारी / Full Details"
     hay = f"{item.get('headline', '')} {item.get('source', '')} {item.get('cen', '')} {item.get('portal_url', '')}".lower()
     if any(k in hay for k in ('answer key', 'objection', 'response sheet')):
         return f"{SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_radar&utm_medium=telegram", "Answer Key Rank Checker"
