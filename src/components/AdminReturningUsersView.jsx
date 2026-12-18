@@ -190,9 +190,9 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
               <tr className="text-left text-[11px] uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                 <th className="py-2 pr-2 sm:pr-3 font-black">Period</th>
                 <th className="py-2 pr-2 sm:pr-3 font-black">Guest new</th>
-                <th className="py-2 pr-2 sm:pr-3 font-black">Guest returning</th>
+                <th className="py-2 pr-2 sm:pr-3 font-black">Guest return</th>
                 <th className="py-2 pr-2 sm:pr-3 font-black">Reg. new</th>
-                <th className="py-2 font-black">Reg. returning</th>
+                <th className="py-2 font-black">Reg. return</th>
               </tr>
             </thead>
             <tbody className="text-[#111827] dark:text-[#E2E8F0]">
