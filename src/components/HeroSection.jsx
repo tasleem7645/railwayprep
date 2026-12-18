@@ -158,7 +158,7 @@ export default function HeroSection({
                     <ArrowRight className="w-5 h-5" aria-hidden="true" />
                   </button>
                   <p className="mt-3.5 text-[13.5px] sm:text-[14px] text-[#5B6570] tabular-nums">
-                    4,250+ Mock Tests · 21,483+ PYQs · No login needed
+                    4,720+ Mock Tests · 21,483+ PYQs · No login needed
                   </p>
                   <div
                     className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

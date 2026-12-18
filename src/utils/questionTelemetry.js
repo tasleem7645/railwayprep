@@ -17,6 +17,7 @@ export const EXAM_TRACK_OPTIONS = [
   { id: 'ssc-gd', label: 'SSC GD' },
   { id: 'ssc-mts', label: 'SSC MTS' },
   { id: 'ssc-cgl', label: 'SSC CGL' },
+  { id: 'ssc-chsl', label: 'SSC CHSL' },
 ];
 
 export const GEAR_LEVEL_OPTIONS = [
@@ -48,6 +49,7 @@ export function normalizeExamKey(raw = '') {
     if (s.includes('gd') || s.includes('constable')) return 'ssc-gd';
     if (s.includes('mts') || s.includes('havaldar')) return 'ssc-mts';
     if (s.includes('cgl')) return 'ssc-cgl';
+    if (s.includes('chsl')) return 'ssc-chsl';
     if (/\bje\b/.test(s) || s.includes('junior engineer')) return 'ssc-je';
     return 'ssc';
   }
@@ -71,6 +73,7 @@ export function testMatchesExamKey(test = {}, examKey = 'all') {
   if (k === 'ssc-gd') return hay.includes('ssc') && (hay.includes('gd') || hay.includes('constable'));
   if (k === 'ssc-mts') return hay.includes('ssc') && (hay.includes('mts') || hay.includes('havaldar'));
   if (k === 'ssc-cgl') return hay.includes('ssc') && hay.includes('cgl');
+  if (k === 'ssc-chsl') return hay.includes('ssc') && hay.includes('chsl');
   if (k === 'ssc-je') return hay.includes('ssc') && /\bje\b/.test(hay);
   if (k === 'ssc') return hay.includes('ssc');
   if (hay.includes('ssc')) return false;

@@ -67,6 +67,7 @@ const TRENDING_TERMS = [
   'NTPC CBT 1 mock test',
   'SSC GD mock test',
   'SSC CGL Tier-II mock test',
+  'SSC CHSL Tier-I mock test',
   'Answer Key Checker',
   'Railway salary calculator',
   'Current affairs today',
@@ -478,7 +479,7 @@ export default function QuickSearchModal({
                 No matches for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-[#5B6B7C] mt-1">
-                Try &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;SSC GD&rdquo;, &ldquo;SSC MTS&rdquo;, &ldquo;SSC CGL&rdquo;, &ldquo;DEST&rdquo;, &ldquo;Answer Key&rdquo; or &ldquo;CBAT&rdquo;.
+                Try &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;SSC GD&rdquo;, &ldquo;SSC MTS&rdquo;, &ldquo;SSC CGL&rdquo;, &ldquo;SSC CHSL&rdquo;, &ldquo;DEST&rdquo;, &ldquo;Answer Key&rdquo; or &ldquo;CBAT&rdquo;.
               </p>
             </div>
           ) : (
@@ -561,7 +562,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 4,250+ tests and 21,483+ PYQs
+            Search across 4,720+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

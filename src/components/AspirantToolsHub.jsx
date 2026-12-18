@@ -54,6 +54,7 @@ const TOOL_ICONS = {
   'ssc-mts-checker': ClipboardCheck,
   'ssc-cgl-checker': ClipboardCheck,
   'ssc-cgl-dest': ClipboardCheck,
+  'ssc-chsl-checker': ClipboardCheck,
   'cutoff-predictor': TrendingUp,
   'shift-wise-analysis': BarChart3,
   'toughest-questions': Flame,
@@ -80,7 +81,7 @@ const TOOL_ICONS = {
 
 const TOOL_HUB_GROUPS = [
   { id: 'rank', label: 'Railway Answer Key & Cutoff', keys: ['answer-key', 'cutoff-predictor', 'shift-wise-analysis', 'toughest-questions', 'cutoff-explorer'] },
-  { id: 'ssc', label: 'SSC Tools', keys: ['ssc-gd-checker', 'ssc-mts-checker', 'ssc-cgl-checker', 'ssc-cgl-dest'] },
+  { id: 'ssc', label: 'SSC Tools', keys: ['ssc-gd-checker', 'ssc-mts-checker', 'ssc-cgl-checker', 'ssc-cgl-dest', 'ssc-chsl-checker'] },
   { id: 'calc', label: 'Calculators & Eligibility', keys: ['calculator', 'normalization', 'age-salary', 'eligibility'] },
   { id: 'study', label: 'Practice & Study Tools', keys: ['photo-doubt', 'pyq-weightage', 'ncert-quiz', 'flashcards', 'cheatsheets', 'syllabus-tracker', 'psycho'] },
   { id: 'forms', label: 'Medical, Forms & Utilities', keys: ['medical-eye', 'dv-checker', 'admit-links', 'photo-resizer', 'rejection-checker', 'calendar', 'ntpc-preference'] },
@@ -92,6 +93,7 @@ const TOOL_TABS = [
   { key: 'ssc-mts-checker', cat: 'ssc', label: 'SSC MTS Answer Key Checker', badge: 'FREE', desc: 'SSC MTS Session-I status, Session-II merit score and cutoff estimate', route: 'tools/ssc-mts-answer-key-calculator' },
   { key: 'ssc-cgl-checker', cat: 'ssc', label: 'SSC CGL Answer Key Checker', badge: 'FREE', desc: 'SSC CGL Tier-II merit /390, JSO/AAO /590, sectional qualifying and cutoff estimate', route: 'tools/ssc-cgl-answer-key-calculator' },
   { key: 'ssc-cgl-dest', cat: 'ssc', label: 'SSC CGL DEST Typing Practice', badge: 'FREE', desc: 'DEST practice: 2,000 key depressions in 15 minutes with error-percentage caps', route: 'tools/ssc-cgl-dest-typing-test' },
+  { key: 'ssc-chsl-checker', cat: 'ssc', label: 'SSC CHSL Answer Key Checker', badge: 'FREE', desc: 'SSC CHSL Tier-I qualifying status, Tier-II merit /360 and cutoff estimate', route: 'tools/ssc-chsl-answer-key-calculator' },
   { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', badge: '⚡ TRENDING', desc: 'Estimated cutoff from real student scores, zone & category wise' },
   { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', badge: '⚡ TRENDING', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
   { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', badge: '🔥 HOT', desc: 'Toughest 100/150/200 questions from every shift, PDF and mock' },

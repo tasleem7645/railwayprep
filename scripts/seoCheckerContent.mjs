@@ -306,7 +306,7 @@ export function buildStructuredData(route, meta, extra = {}) {
       operatingSystem: 'Web, Android, iOS',
       url: SITE_ORIGIN,
       description:
-        'Unlimited access to 4,250+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS & CGL CBT mock tests, 21,483+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
+        'Unlimited access to 4,720+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL & CHSL CBT mock tests, 21,483+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
@@ -331,10 +331,10 @@ export function buildStructuredData(route, meta, extra = {}) {
         },
         {
           '@type': 'Question',
-          name: 'How are Shifts 2 and 3 and all 4,250+ RRB + SSC GD, MTS & CGL mock tests unlocked?',
+          name: 'How are Shifts 2 and 3 and all 4,720+ RRB + SSC GD, MTS, CGL & CHSL mock tests unlocked?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Signing into a free student account immediately unlocks RRB Shifts 2 and 3. Full access to all 4,250+ RRB + SSC GD, MTS & CGL mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
+            text: `Signing into a free student account immediately unlocks RRB Shifts 2 and 3. Full access to all 4,720+ RRB + SSC GD, MTS, CGL & CHSL mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
           },
         },
         {

@@ -216,7 +216,7 @@ export default function LeaderboardView({
 }) {
   const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
   const [board, setBoard] = useState('railway'); // 'railway' | 'ssc'
-  const [sscExam, setSscExam] = useState('all'); // 'all' | 'ssc-gd' | 'ssc-mts' | 'ssc-cgl'
+  const [sscExam, setSscExam] = useState('all'); // 'all' | 'ssc-gd' | 'ssc-mts' | 'ssc-cgl' | 'ssc-chsl'
   const isSsc = board === 'ssc';
   const [scope, setScope] = useState('all-india'); // 'all-india' | 'zone' | 'category' | 'per-test'
   const [period, setPeriod] = useState('daily');
@@ -325,6 +325,7 @@ export default function LeaderboardView({
               if (sscExam === 'ssc-gd') return t.includes('ssc') && (t.includes('gd') || t.includes('constable'));
               if (sscExam === 'ssc-mts') return t.includes('ssc') && (t.includes('mts') || t.includes('havaldar'));
               if (sscExam === 'ssc-cgl') return t.includes('ssc') && t.includes('cgl');
+              if (sscExam === 'ssc-chsl') return t.includes('ssc') && t.includes('chsl');
               return t.includes('ssc');
             });
             list = list.map((r, i) => ({ ...r, rank: i + 1 }));
@@ -391,6 +392,8 @@ export default function LeaderboardView({
         ? 'SSC MTS'
         : sscExam === 'ssc-cgl'
           ? 'SSC CGL'
+          : sscExam === 'ssc-chsl'
+            ? 'SSC CHSL'
         : scope === 'category' && categoryFilter !== 'all'
           ? `${categoryFilter} Category`
           : 'All-India SSC'
@@ -680,6 +683,7 @@ export default function LeaderboardView({
               { id: 'ssc-gd', label: 'SSC GD' },
               { id: 'ssc-mts', label: 'SSC MTS' },
               { id: 'ssc-cgl', label: 'SSC CGL' },
+              { id: 'ssc-chsl', label: 'SSC CHSL' },
             ].map((item) => {
               const active = sscExam === item.id;
               return (
@@ -768,7 +772,7 @@ export default function LeaderboardView({
               onClick={() => onNavigateTab?.('mock-tests')}
               className="min-h-[42px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer transition"
             >
-              Browse 4,250+ CBT Mocks →
+              Browse 4,720+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -982,7 +986,7 @@ export default function LeaderboardView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                4,250+ CBT Mock Tests
+                4,720+ CBT Mock Tests
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
@@ -1023,7 +1027,9 @@ export default function LeaderboardView({
                     ? 'SSC MTS'
                     : sscExam === 'ssc-cgl'
                       ? 'SSC CGL'
-                      : 'SSC GD / MTS / CGL'
+                      : sscExam === 'ssc-chsl'
+                        ? 'SSC CHSL'
+                        : 'SSC GD / MTS / CGL / CHSL'
               : profile?.target_exam || 'Railway CBT'
           }
           rrbZone={!isSsc && profile?.rrb_zone && profile.rrb_zone !== 'prefer_not_to_say' ? profile.rrb_zone : ''}

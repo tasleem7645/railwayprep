@@ -127,6 +127,16 @@ export const NAV_SSC_EXAMS = [
     testSearch: '?exam=ssc-cgl',
     answerKey: 'tools/ssc-cgl-answer-key-calculator',
   },
+  {
+    id: 'ssc-chsl',
+    label: 'SSC CHSL Tier-I',
+    labelHi: 'SSC CHSL Tier-I',
+    sub: '2025 · 50 shifts · 469 tests',
+    subHi: '2025 · 50 शिफ्ट · 469 टेस्ट',
+    landing: 'ssc-chsl',
+    testSearch: '?exam=ssc-chsl',
+    answerKey: 'tools/ssc-chsl-answer-key-calculator',
+  },
 ];
 
 // Sub-sections shown for one SSC exam (Exams menu / Explore SSC group).
@@ -206,6 +216,7 @@ const TEST_TRACKS = [
   { id: 'ssc-gd', board: 'ssc', label: 'SSC GD Constable', sub: '2026 · 60 shifts · 567 tests', search: '?exam=ssc-gd', landing: 'ssc-gd', answerKey: 'tools/ssc-gd-answer-key-calculator' },
   { id: 'ssc-mts', board: 'ssc', label: 'SSC MTS & Havaldar', sub: '2025 · 36 shifts · 409 tests', search: '?exam=ssc-mts', landing: 'ssc-mts', answerKey: 'tools/ssc-mts-answer-key-calculator' },
   { id: 'ssc-cgl', board: 'ssc', label: 'SSC CGL Tier-II', sub: 'Paper-I + JSO + AAO + DEST · 160 tests', search: '?exam=ssc-cgl', landing: 'ssc-cgl-tier-2', answerKey: 'tools/ssc-cgl-answer-key-calculator' },
+  { id: 'ssc-chsl', board: 'ssc', label: 'SSC CHSL Tier-I', sub: '2025 · 50 shifts · 469 tests', search: '?exam=ssc-chsl', landing: 'ssc-chsl', answerKey: 'tools/ssc-chsl-answer-key-calculator' },
 ];
 
 const RAILWAY_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'railway');
@@ -293,10 +304,11 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
           item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
         ], 'PRACTICE SETS', 'Railway Test Series'),
-        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS & CGL Tier-II — free to start', { tab: 'ssc-gd' }, [
+        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-II & CHSL Tier-I — free to start', { tab: 'ssc-gd' }, [
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
           item('SSC CGL Tier-II Mock Tests', 'Paper-I + JSO + AAO + DEST · 160 tests · 86 free', { tab: 'ssc-cgl-tier-2' }, '✨ NEW'),
+          item('SSC CHSL Tier-I Mock Tests', '50 shifts (2025) · 469 tests · 67 free', { tab: 'ssc-chsl' }, '✨ NEW'),
           item('SSC Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/ssc-gd-answer-key-calculator' }, 'FREE'),
         ], null, 'SSC Test Series'),
         ...SSC_TEST_TRACKS.map((t) => rail(
@@ -389,9 +401,11 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('SSC MTS Answer Key Checker', 'Session-I status, Session-II merit score & cutoff', { tab: 'tools/ssc-mts-answer-key-calculator' }, 'FREE'),
           item('SSC CGL Answer Key Checker', 'Tier-II merit /390, JSO/AAO /590 & cutoff', { tab: 'tools/ssc-cgl-answer-key-calculator' }, 'FREE'),
           item('SSC CGL DEST Typing Practice', '2,000 key depressions · 15 mins · error caps', { tab: 'tools/ssc-cgl-dest-typing-test' }, 'FREE'),
+          item('SSC CHSL Answer Key Checker', 'Tier-I qualifying, Tier-II merit /360 & cutoff', { tab: 'tools/ssc-chsl-answer-key-calculator' }, 'FREE'),
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
           item('SSC CGL Tier-II Mock Tests', 'Paper-I + JSO + AAO + DEST · 160 tests · 86 free', { tab: 'ssc-cgl-tier-2' }, '✨ NEW'),
+          item('SSC CHSL Tier-I Mock Tests', '50 shifts (2025) · 469 tests · 67 free', { tab: 'ssc-chsl' }, '✨ NEW'),
         ], null, 'SSC Tools'),
         rail('tools-apply', 'Application & Exam Day', 'Forms, photos and eligibility', { tab: 'tools' }, [
           item('Age & Eligibility Checker', 'Check if you can apply', { tab: 'tools/rrb-eligibility-age-checker' }, 'FREE'),

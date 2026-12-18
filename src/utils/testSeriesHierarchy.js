@@ -40,6 +40,10 @@ export const SECTION_LABELS = {
   'cgl-statistics': { label: 'Statistics (JSO Paper-II)', short: 'Statistics' },
   'cgl-finance': { label: 'Finance & Accounts (AAO Paper-III)', short: 'Finance' },
   'cgl-economics': { label: 'Economics & Governance (AAO Paper-III)', short: 'Economics' },
+  'chsl-english': { label: 'English Language', short: 'English' },
+  'chsl-reasoning': { label: 'General Intelligence', short: 'Reasoning' },
+  'chsl-maths': { label: 'Quantitative Aptitude', short: 'Maths' },
+  'chsl-ga': { label: 'General Awareness', short: 'General Awareness' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -419,6 +423,41 @@ export const EXAM_CATALOG_DEFS = [
       { key: 'pooled', label: 'Chapter-wise (All Cycles 2022–2025)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across all cycles — pick Chapter-wise mode' },
     ],
   },
+  {
+    key: 'ssc-chsl',
+    title: 'SSC CHSL (10+2)',
+    shortTitle: 'SSC CHSL',
+    badge: '469 Tests · 50 Shifts Tier-I (2025)',
+    sublabel: 'Tier-I 2025 (Held Nov 2025) · Full, Sectional & Chapter-wise Sets · Tier-II coming in Phase-2',
+    forceStageStep: true,
+    stages: [
+      {
+        key: 'tier1',
+        label: 'Tier-I (Shortlisting)',
+        shortLabel: 'Tier-I',
+        patternInfo: '100 Qs • 200 Marks • English 25 + General Intelligence 25 + Quantitative Aptitude 25 + General Awareness 25 • +2 / −0.50 • 15+15+15+15 sectional timer',
+        years: ['2025'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'tier2',
+        label: 'Tier-II (Merit 360) — Coming in Phase-2',
+        shortLabel: 'Tier-II (Coming)',
+        patternInfo: 'Maths 30 + Reasoning 30 + English 40 + GA 20 • Merit 360 • Computer 15 + Typing/Skill qualifying • Tests coming in Phase-2, not available yet',
+        years: [],
+        isComingSoon: true,
+        modes: [],
+      },
+    ],
+    years: [
+      {
+        key: '2025',
+        label: '2025 Exam Cycle (Held Nov 2025)',
+        shortLabel: '2025',
+        subtitle: 'Held 12–30 Nov 2025 • 50 Shifts (12 Nov Shift 1 not included) • Full + Sectional + Chapter-wise',
+      },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -435,6 +474,14 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  if (id.startsWith('ssc-chsl-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english')) return 'chsl-english';
+    if (s.includes('intelligence')) return 'chsl-reasoning';
+    if (s.includes('quantitative')) return 'chsl-maths';
+    if (s.includes('general awareness')) return 'chsl-ga';
+    return 'general';
+  }
   if (id.startsWith('ssc-cgl-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('computer')) return 'cgl-computer';
@@ -526,6 +573,7 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+  if (ey === 'ssc-chsl-2025') return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey, sectionKey };
   if (ey === 'ssc-cgl-tier2') {
     const st = stage.toLowerCase();
     const cbtKey = st.includes('paper-iii') ? 'aao' : st.includes('paper-ii') ? 'jso' : 'paper1';
@@ -758,6 +806,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-chsl' || k === 'ssc-chsl-2025' || k === 'sscchsl' || k === 'chsl') {
+    return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-cgl' || k === 'ssc-cgl-tier2' || k === 'ssccgl' || k === 'cgl') {
     return { examKey: 'ssc-cgl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };

@@ -26,6 +26,9 @@ const questionModules = import.meta.glob([
   // SSC CGL Tier-II paper files + pooled chapter files.
   './ssccgl/*.json',
   './ssccgl/chapters/*.json',
+  // SSC CHSL Tier-I 2025 shift files + pooled chapter files.
+  './sscchsl/*.json',
+  './sscchsl/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

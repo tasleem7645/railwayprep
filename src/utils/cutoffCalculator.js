@@ -75,6 +75,12 @@ const RATIO_SETS = {
     note: 'SSC CGL Tier-II: every section must be qualified separately — UR 30%, OBC/EWS 25%, all other categories 20%. Merit is Paper-I Section-I + Section-II out of 390 (590 with JSO Paper-II / AAO Paper-III). Computer Knowledge and DEST are qualifying only. Final cutoff is category × post, All-India.',
     ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
   },
+  sscChsl: {
+    label: 'SSC CHSL Tier-I (Official Qualifying Marks)',
+    mode: 'qualifying',
+    note: 'SSC CHSL Tier-I is shortlisting only — its marks do not count in final merit. Minimum qualifying percentage: UR 30%, OBC/EWS 25%, all other categories 20%. Final merit is decided in Tier-II out of 360, with Computer Knowledge and Typing/Skill qualifying separately.',
+    ratios: { UR: 0.30, OBC: 0.25, EWS: 0.25, SC: 0.20, ST: 0.20 },
+  },
   sscGd: {
     label: 'SSC GD Constable (Official Qualifying Marks)',
     mode: 'qualifying',
@@ -129,7 +135,9 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   const maxMarks = Number(test?.maxMarks || test?.questions?.length || 75);
   let preset = RATIO_SETS.alpCbt1;
 
-  if (test?.examYear === 'ssc-cgl-tier2' || test?.exam?.includes('SSC CGL')) {
+  if (test?.examYear === 'ssc-chsl-2025' || test?.exam?.includes('SSC CHSL')) {
+    preset = RATIO_SETS.sscChsl;
+  } else if (test?.examYear === 'ssc-cgl-tier2' || test?.exam?.includes('SSC CGL')) {
     preset = RATIO_SETS.sscCgl;
   } else if (test?.examYear === 'ssc-mts-2025' || test?.exam?.includes('SSC MTS')) {
     preset = RATIO_SETS.sscMts;

@@ -561,6 +561,69 @@ EXAM_LANDING_STATIC['hi/ssc-cgl-tier-2'] = {
   ],
 };
 
+
+// SSC CHSL Tier-I landing static mirror. 50 shifts of the 2025 cycle
+// (12 Nov Shift 1 not included, never claimed as all shifts), 100 Qs /
+// 200 marks, +2/-0.50, 15+15+15+15 sectional timer. Tier-I shortlisting
+// only; Tier-II merit 360 with Computer + Typing/Skill qualifying
+// (Phase-2). Previous-year questions compiled for practice with held-on
+// dates; not an official SSC publication.
+EXAM_LANDING_STATIC['ssc-chsl'] = {
+  board: 'ssc',
+  crumb: 'SSC CHSL Tier-I',
+  heading: 'SSC CHSL Tier-I Mock Tests — 50 Shifts of the 2025 Cycle',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I free full mocks (29 & 30 Nov 2025 shifts)' },
+    { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I sectional & chapter-wise tests' },
+  ],
+  guide: { href: '/ssc-chsl', label: 'SSC CHSL Tier-I pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-chsl-answer-key-calculator', label: 'SSC CHSL answer key score checker' },
+  otherExam: { href: '/ssc-gd', label: 'SSC GD Constable' },
+  patternTitle: 'SSC CHSL Tier-I Exam Pattern',
+  patternNote: 'Tier-I: 100 questions in four sections of 25 — English Language, General Intelligence, Quantitative Aptitude and General Awareness — each with a 15-minute hard sectional timer (15+15+15+15 = 60 minutes) under the current pattern; +2 / −0.50, total 200 marks. Tier-I is shortlisting only; final merit is Tier-II out of 360 (Maths 30 + Reasoning 30 + English 40 + GA 20), with Computer Knowledge (15 questions) and Typing/Skill qualifying separately. Minimum qualifying marks: UR 30%, OBC/EWS 25%, others 20%. English section is English only. 50 shifts of the 2025 cycle (held 12–30 Nov 2025) are available here as 469 tests (67 free); the 12 Nov 2025 Shift 1 paper is not available from free sources and is not included. Previous-year questions compiled for practice, not an official SSC publication. Tier-II tests come in Phase-2.',
+  patternRows: [
+    ['Section 1 (15 min)', 'English Language (English only)', '25', '50'],
+    ['Section 2 (15 min)', 'General Intelligence (Reasoning)', '25', '50'],
+    ['Section 3 (15 min)', 'Quantitative Aptitude (Maths)', '25', '50'],
+    ['Section 4 (15 min)', 'General Awareness', '25', '50'],
+    ['Total (Tier-I)', '100 questions · 60 minutes sectional timer · +2 / −0.50 · Shortlisting only', '100', '200'],
+  ],
+  faqs: [
+    ['What is the SSC CHSL Tier-I pattern?', '100 questions in four sections of 25: English Language, General Intelligence, Quantitative Aptitude and General Awareness, each with a 15-minute hard sectional timer (60 minutes total). Marking is +2 for correct and −0.50 for wrong, total 200 marks.'],
+    ['Do Tier-I marks count in final merit?', 'No. Tier-I is shortlisting only. Final merit is Tier-II out of 360, with Computer Knowledge and Typing/Skill qualifying separately.'],
+    ['Which shifts and how many tests are available here?', '50 shifts of the 2025 cycle held 12–30 Nov 2025 as 469 full, sectional and chapter-wise tests. The 12 Nov 2025 Shift 1 paper is not available from free sources, so it is not included — this is 50 shifts, not all shifts.'],
+    ['Which SSC CHSL Tier-I tests are free?', '67 tests are free: the 6 latest full papers (29 and 30 Nov 2025 shifts), their 24 sectional tests, and Part 1 of every chapter-wise set.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-chsl'] = {
+  ...EXAM_LANDING_STATIC['ssc-chsl'], lang: 'hi',
+  crumb: 'SSC CHSL Tier-I',
+  heading: 'SSC CHSL Tier-I मॉक टेस्ट — 2025 चक्र की 50 शिफ्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I मुफ़्त फुल मॉक (29 व 30 नवंबर 2025 शिफ्ट)' },
+    { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I सेक्शनल व अध्यायवार टेस्ट' },
+  ],
+  guide: { href: '/hi/ssc-chsl', label: 'SSC CHSL Tier-I पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-chsl-answer-key-calculator', label: 'SSC CHSL आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+  patternTitle: 'SSC CHSL Tier-I परीक्षा पैटर्न',
+  patternNote: 'Tier-I: 25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न — English Language, सामान्य बुद्धिमत्ता, मात्रात्मक योग्यता और सामान्य जागरूकता — वर्तमान पैटर्न में हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (15+15+15+15 = 60 मिनट); +2 / −0.50, कुल 200 अंक। Tier-I केवल शॉर्टलिस्टिंग है; अंतिम मेरिट Tier-II में 360 में से तय होती है (गणित 30 + तर्कशक्ति 30 + English 40 + GA 20), Computer Knowledge (15 प्रश्न) और Typing/Skill अलग से अर्हक हैं। न्यूनतम अर्हक अंक: UR 30%, OBC/EWS 25%, अन्य 20%। English अनुभाग केवल English में होता है। यहाँ 2025 चक्र (12–30 नवंबर 2025 में आयोजित) की 50 शिफ्ट 469 टेस्ट के रूप में उपलब्ध हैं (67 मुफ़्त); 12 नवंबर 2025 Shift 1 का पेपर मुफ़्त स्रोतों से उपलब्ध नहीं है और शामिल नहीं है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं। Tier-II टेस्ट Phase-2 में आएँगे।',
+  patternRows: [
+    ['अनुभाग 1 (15 मिनट)', 'English Language (केवल English)', '25', '50'],
+    ['अनुभाग 2 (15 मिनट)', 'सामान्य बुद्धिमत्ता (तर्कशक्ति)', '25', '50'],
+    ['अनुभाग 3 (15 मिनट)', 'मात्रात्मक योग्यता (गणित)', '25', '50'],
+    ['अनुभाग 4 (15 मिनट)', 'सामान्य जागरूकता', '25', '50'],
+    ['कुल (Tier-I)', '100 प्रश्न · 60 मिनट सेक्शनल टाइमर · +2 / −0.50 · केवल शॉर्टलिस्टिंग', '100', '200'],
+  ],
+  faqs: [
+    ['SSC CHSL Tier-I का पैटर्न क्या है?', '25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न: English Language, सामान्य बुद्धिमत्ता, मात्रात्मक योग्यता और सामान्य जागरूकता, हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (कुल 60 मिनट)। सही पर +2 और गलत पर −0.50 है, कुल 200 अंक।'],
+    ['क्या Tier-I के अंक अंतिम मेरिट में जुड़ते हैं?', 'नहीं। Tier-I केवल शॉर्टलिस्टिंग है। अंतिम मेरिट Tier-II में 360 में से तय होती है, Computer Knowledge और Typing/Skill अलग से अर्हक हैं।'],
+    ['यहाँ कौन-सी शिफ्ट और कितने टेस्ट उपलब्ध हैं?', '12–30 नवंबर 2025 के बीच आयोजित 2025 चक्र की 50 शिफ्ट, 469 फुल, सेक्शनल और अध्यायवार टेस्ट के रूप में। 12 नवंबर 2025 Shift 1 का पेपर मुफ़्त स्रोतों से उपलब्ध नहीं है, इसलिए शामिल नहीं है — यह 50 शिफ्ट हैं, सभी शिफ्ट नहीं।'],
+    ['कौन-से SSC CHSL Tier-I टेस्ट मुफ़्त हैं?', '67 टेस्ट मुफ़्त हैं: 6 नवीनतम फुल पेपर (29 और 30 नवंबर 2025 की शिफ्ट), उनके 24 सेक्शनल टेस्ट और हर अध्यायवार सेट का Part 1।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {
