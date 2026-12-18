@@ -228,7 +228,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
               </div>
             )}
 
-            <div className="flex gap-1.5 overflow-x-auto pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B] -mx-1 px-1">
+            <div className="flex gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-x-visible pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B] -mx-1 px-1">
               {tabs.map(([k, lbl]) => (
                 <button
                   key={k}
