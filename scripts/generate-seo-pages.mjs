@@ -177,7 +177,7 @@ function buildStaticNavAndFooterHtml(meta) {
         { href: '/ssc-mts', label: 'SSC MTS & Havaldar' },
         { href: '/ssc-cgl-tier-1', label: 'SSC CGL Tier-I' },
         { href: '/ssc-cgl-tier-2', label: 'SSC CGL Tier-II' },
-        { href: '/ssc-chsl', label: 'SSC CHSL Tier-I' },
+        { href: '/ssc-chsl', label: 'SSC CHSL (Tier-I + Tier-II)' },
         { href: '/tools/ssc-gd-answer-key-calculator', label: 'SSC GD Answer Key Checker' },
         { href: '/tools/ssc-mts-answer-key-calculator', label: 'SSC MTS Answer Key Checker' },
         { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL Answer Key Checker' },
@@ -1141,13 +1141,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
                 rows: [
                   ['SSC GD Constable 2026', '60 Shifts (80 Qs / 60 Mins) + 240 Sectionals + 267 Chapter-wise', '3 Shifts + Chapter Part 1 Free', '+2 Correct, -0.25 Negative'],
                   ['SSC MTS 2025 (Held Feb 2026)', '36 Shifts (90 Qs / 90 Mins) + 72 Session + 144 Sectionals + 157 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
+                  ['SSC CGL Tier-I 2026', '53 Shifts (100 Qs / 200 Marks) + 212 Sectionals + 233 Chapter-wise = 498 Tests', '77 Free Tests (8 Shifts Full + Sectional, Chapter Part 1)', '+2 Correct, -0.50 Negative • 15+15+15+15 Sectional Timer • Shortlisting Only'],
                   ['SSC CGL Tier-II (2022–2025 Cycles)', '13 Papers: Paper-I 8 (150 Qs) + JSO 3 + AAO 2 (100 Qs) + 44 Sectionals + 103 Chapter-wise', 'Paper-I 2025 + JSO 2024 + AAO 2023 + Chapter Part 1 + DEST Free', 'Paper-I +3 / -1 Merit 390 • JSO/AAO +2 / -0.50 Merit 590 • Computer + DEST Qualifying'],
                   ['SSC CHSL Tier-I + Tier-II', 'Tier-I 50 Shifts (469 Tests) + Tier-II PYQ Papers 2024/2023/2022 (63 Tests) + Typing Practice', '81 Free Tests + Free Typing Tool', 'Tier-I +2 / -0.50 Shortlisting • Tier-II Merit 360, +3 / -1, Computer + Typing Qualifying'],
                 ],
               },
             ]
           )}
-          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; Tier-II uses +3 / -1 with merit 360 and Computer + Typing qualifying.</p>
+          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; Tier-II uses +3 / -1 with merit 360 and Computer + Typing qualifying.</p>
         </section>
         <section style="margin-top:20px;">
           <h2>Official Railway Recruitment Exam Stages &amp; Passing Rules</h2>
@@ -1165,7 +1166,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:18px;">
           <h2>Post-Test Analytics, Mistake Notebook &amp; Offline PDFs</h2>
           <ul>
-            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50, Tier-II +3 / -1), accuracy percentage, and per-question speed radar.</li>
+            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50, Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50, Tier-II +3 / -1), accuracy percentage, and per-question speed radar.</li>
             <li>Mistake Notebook automatic capture with SM-2 Spaced Repetition (Day 1 → Day 3 → Day 7 → Day 21) CBT re-tests.</li>
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
@@ -1889,7 +1890,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-II and SSC CHSL (Tier-I + Tier-II), using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting, Tier-II +3 / -1 merit 360), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-I, SSC CGL Tier-II and SSC CHSL (Tier-I + Tier-II), using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-I +2 / -0.50 shortlisting, Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting, Tier-II +3 / -1 merit 360), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
