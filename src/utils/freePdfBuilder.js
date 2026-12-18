@@ -140,7 +140,7 @@ export function buildFreePdfSheetHtml(packId) {
   </div>
   ${sectionsHtml}
   <div class="footer">
-    <span>Downloaded Free from RailwayPrep PRO (5,280+ Bilingual RRB + SSC GD, MTS, CGL & CHSL CBT Mocks)</span>
+    <span>Downloaded Free from RailwayPrep PRO (5,660+ Bilingual RRB + SSC GD, MTS, CGL, CHSL & Delhi Police Constable CBT Mocks)</span>
     <span>Share with Friends: https://railwayprep.com/free-pdfs</span>
   </div>
 </body>
