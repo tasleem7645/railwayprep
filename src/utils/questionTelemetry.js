@@ -19,6 +19,7 @@ export const EXAM_TRACK_OPTIONS = [
   { id: 'ssc-cgl', label: 'SSC CGL' },
   { id: 'ssc-chsl', label: 'SSC CHSL' },
   { id: 'ssc-dp-constable', label: 'SSC Delhi Police Constable' },
+  { id: 'ssc-selection-post', label: 'SSC Selection Post' },
 ];
 
 export const GEAR_LEVEL_OPTIONS = [
@@ -47,6 +48,7 @@ export function normalizeExamKey(raw = '') {
   if (!s || s === 'all') return 'all';
   // SSC first: SSC JE is not RRB JE, and a plain SSC target is not All RRB Mix.
   if (s.includes('ssc')) {
+    if (s.includes('selection post')) return 'ssc-selection-post';
     if (s.includes('delhi police') || s.includes('dp-constable')) return 'ssc-dp-constable';
     if (s.includes('gd') || s.includes('constable')) return 'ssc-gd';
     if (s.includes('mts') || s.includes('havaldar')) return 'ssc-mts';
@@ -72,6 +74,7 @@ export function testMatchesExamKey(test = {}, examKey = 'all') {
   const hay = `${test.id || ''} ${test.exam || ''} ${test.title || ''} ${test.examYear || ''}`.toLowerCase();
   // Board separation: SSC targets only match SSC tests, Railway targets
   // never match SSC tests (SSC JE must not fall into the RRB JE bucket).
+  if (k === 'ssc-selection-post') return hay.includes('selection post') || hay.includes('ssc-selection-post');
   if (k === 'ssc-dp-constable') return hay.includes('delhi police') || hay.includes('ssc-dp-constable');
   if (k === 'ssc-gd') return hay.includes('ssc') && (hay.includes('gd') || (hay.includes('constable') && !hay.includes('delhi')));
   if (k === 'ssc-mts') return hay.includes('ssc') && (hay.includes('mts') || hay.includes('havaldar'));

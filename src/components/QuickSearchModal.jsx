@@ -26,7 +26,7 @@ import { NOTES_CATEGORIES } from '../data/notesCategoriesData';
 const ROUTE_ALIASES = [
   [/^hi\//, 'hindi hindi mein hindi me'],
   [/^rrb-/, 'railway bharti exam syllabus pattern mock test'],
-  [/^(hi\/)?ssc-/, 'ssc gd mts cgl chsl delhi police constable havaldar exam syllabus pattern mock test'],
+  [/^(hi\/)?ssc-/, 'ssc gd mts cgl chsl delhi police constable selection post phase matriculation higher secondary graduation havaldar exam syllabus pattern mock test'],
   [/^tools\/ssc-/, 'ssc answer key checker cutoff score'],
   [/^tools\/(rrb|alp|ntpc)/, 'railway rrb answer key checker cutoff score'],
   [/cutoff$/, 'cutoff katof safe score marks'],
@@ -53,7 +53,9 @@ const QUERY_SYNONYMS = {
   katof: 'cutoff',
   nots: 'notes',
   bharti: 'railway exam',
-  ssc: 'ssc gd mts cgl chsl delhi police',
+  ssc: 'ssc gd mts cgl chsl delhi police selection post',
+  selection: 'ssc selection post phase',
+  phase: 'ssc selection post phase',
   delhi: 'ssc delhi police constable',
   police: 'ssc delhi police constable',
   cgl: 'ssc cgl tier-2 dest jso aao',
@@ -73,6 +75,7 @@ const TRENDING_TERMS = [
   'SSC CHSL Tier-II mock test',
   'SSC CHSL typing test',
   'SSC Delhi Police Constable mock test',
+  'SSC Selection Post mock test',
   'Answer Key Checker',
   'Railway salary calculator',
   'Current affairs today',
@@ -567,7 +570,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 5,660+ tests and 21,483+ PYQs
+            Search across 5,860+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

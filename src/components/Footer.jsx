@@ -26,6 +26,7 @@ const COLUMNS = [
       { label: 'SSC CGL Tier-II', tab: 'ssc-cgl-tier-2', href: '/ssc-cgl-tier-2' },
       { label: 'SSC CHSL (Tier-I + Tier-II)', tab: 'ssc-chsl', href: '/ssc-chsl' },
       { label: 'SSC Delhi Police Constable', tab: 'ssc-delhi-police-constable', href: '/ssc-delhi-police-constable' },
+      { label: 'SSC Selection Post', tab: 'ssc-selection-post', href: '/ssc-selection-post' },
       { label: 'SSC CGL DEST Typing Practice', tab: 'tools/ssc-cgl-dest-typing-test', href: '/tools/ssc-cgl-dest-typing-test' },
       { label: 'SSC CHSL Typing / Skill Practice', tab: 'tools/ssc-chsl-typing-test', href: '/tools/ssc-chsl-typing-test' },
       { label: 'SSC Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
