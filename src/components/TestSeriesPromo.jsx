@@ -58,7 +58,7 @@ function promoContext(routeKey = '') {
   // Railway promo. Anchored so bssc/upsssc tool pages do not match.
   const sscExam = base === 'ssc-gd' || base === 'ssc-mts' || base === 'ssc-cgl-tier-2' || base === 'ssc-chsl' || base.startsWith('tools/ssc-')
     ? base.includes('ssc-chsl')
-      ? { label: 'SSC CHSL Tier-I', search: '?exam=ssc-chsl', count: '469' }
+      ? { label: 'SSC CHSL (Tier-I + Tier-II)', search: '?exam=ssc-chsl', count: '532' }
       : base.includes('ssc-cgl')
       ? { label: 'SSC CGL Tier-II', search: '?exam=ssc-cgl', count: '160' }
       : base.includes('ssc-mts')

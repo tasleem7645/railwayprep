@@ -44,6 +44,11 @@ export const SECTION_LABELS = {
   'chsl-reasoning': { label: 'General Intelligence', short: 'Reasoning' },
   'chsl-maths': { label: 'Quantitative Aptitude', short: 'Maths' },
   'chsl-ga': { label: 'General Awareness', short: 'General Awareness' },
+  'chsl2-maths': { label: 'Mathematical Abilities', short: 'Maths' },
+  'chsl2-reasoning': { label: 'Reasoning & General Intelligence', short: 'Reasoning' },
+  'chsl2-english': { label: 'English Language & Comprehension', short: 'English' },
+  'chsl2-ga': { label: 'General Awareness', short: 'General Awareness' },
+  'chsl2-computer': { label: 'Computer Knowledge (Qualifying)', short: 'Computer' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -427,8 +432,8 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ssc-chsl',
     title: 'SSC CHSL (10+2)',
     shortTitle: 'SSC CHSL',
-    badge: '469 Tests · 50 Shifts Tier-I (2025)',
-    sublabel: 'Tier-I 2025 (Held Nov 2025) · Full, Sectional & Chapter-wise Sets · Tier-II coming in Phase-2',
+    badge: '532 Tests · Tier-I 469 + Tier-II 63 + Typing',
+    sublabel: 'Tier-I 2025 (50 shifts) · Tier-II PYQ papers 2024/2023/2022 (merit 360) · Typing/Skill practice',
     forceStageStep: true,
     stages: [
       {
@@ -441,21 +446,33 @@ export const EXAM_CATALOG_DEFS = [
       },
       {
         key: 'tier2',
-        label: 'Tier-II (Merit 360) — Coming in Phase-2',
-        shortLabel: 'Tier-II (Coming)',
-        patternInfo: 'Maths 30 + Reasoning 30 + English 40 + GA 20 • Merit 360 • Computer 15 + Typing/Skill qualifying • Tests coming in Phase-2, not available yet',
+        label: 'Tier-II (Merit 360)',
+        shortLabel: 'Tier-II',
+        patternInfo: '135 Qs • Maths 30 + Reasoning 30 + English 40 + GA 20 (+3/−1) • Merit 360 • Computer 15 qualifying • Sectional timer 30/30/40/20/15',
+        years: ['2024', '2023', '2022', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'typing',
+        label: 'Tier-II Typing / Skill Test (Qualifying Practice)',
+        shortLabel: 'Typing Practice',
+        patternInfo: 'LDC/JSA English 35 wpm / Hindi 30 wpm (10 mins) • DEO 8,000 / 15,000 key depressions per hour (15 mins) • Qualifying',
         years: [],
-        isComingSoon: true,
-        modes: [],
+        isDestTool: true,
+        modes: ['dest'],
       },
     ],
     years: [
       {
         key: '2025',
-        label: '2025 Exam Cycle (Held Nov 2025)',
-        shortLabel: '2025',
+        label: '2025 Exam Cycle — Tier-I (Held Nov 2025)',
+        shortLabel: '2025 Tier-I',
         subtitle: 'Held 12–30 Nov 2025 • 50 Shifts (12 Nov Shift 1 not included) • Full + Sectional + Chapter-wise',
       },
+      { key: '2024', label: '2024 Exam Cycle — Tier-II', shortLabel: '2024', subtitle: 'Tier-II PYQ held on 18 Nov 2024 • Full + Sectional (all free)' },
+      { key: '2023', label: '2023 Exam Cycle — Tier-II', shortLabel: '2023', subtitle: 'Tier-II PYQ held on 2 Nov 2023 & 10 Jan 2024 • Full + Sectional' },
+      { key: '2022', label: '2022 Exam Cycle — Tier-II', shortLabel: '2022', subtitle: 'Tier-II PYQ held on 26 Jun 2023 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (Tier-II Cycles 2022–2024)', shortLabel: 'Chapter-wise Pool', subtitle: 'Tier-II chapter pools combined across 2022–2024 cycles — pick Chapter-wise mode' },
     ],
   },
 ];
@@ -474,6 +491,15 @@ export function resolveSectionKey(test) {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
+  if (id.startsWith('ssc-chsl-tier2-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('computer')) return 'chsl2-computer';
+    if (s.includes('english')) return 'chsl2-english';
+    if (s.includes('reasoning') || s.includes('intelligence')) return 'chsl2-reasoning';
+    if (s.includes('mathematical')) return 'chsl2-maths';
+    if (s.includes('general awareness')) return 'chsl2-ga';
+    return 'general';
+  }
   if (id.startsWith('ssc-chsl-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('english')) return 'chsl-english';
@@ -574,6 +600,7 @@ export function classifyCatalogTest(test) {
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
   if (ey === 'ssc-chsl-2025') return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey, sectionKey };
+  if (ey === 'ssc-chsl-tier2') return { examKey: 'ssc-chsl', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'tier2', modeKey, sectionKey };
   if (ey === 'ssc-cgl-tier2') {
     const st = stage.toLowerCase();
     const cbtKey = st.includes('paper-iii') ? 'aao' : st.includes('paper-ii') ? 'jso' : 'paper1';
@@ -807,8 +834,14 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'ssc-chsl-tier2' || k === 'chsl-tier2' || k === 'ssc-chsl-tier-2') {
+    return { examKey: 'ssc-chsl', yearKey: '2024', cbtKey: 'tier2', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-chsl-typing' || k === 'chsl-typing') {
+    return { examKey: 'ssc-chsl', yearKey: null, cbtKey: 'typing', modeKey: 'dest', sectionKey: null, tradeKey: null };
+  }
   if (k === 'ssc-chsl' || k === 'ssc-chsl-2025' || k === 'sscchsl' || k === 'chsl') {
-    return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey: null, sectionKey: null, tradeKey: null };
+    return { examKey: 'ssc-chsl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-cgl' || k === 'ssc-cgl-tier2' || k === 'ssccgl' || k === 'cgl') {
     return { examKey: 'ssc-cgl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
@@ -853,7 +886,23 @@ export function normalizeSelection(raw) {
   if (raw.examKey === 'tech1' || raw.examKey === 'tech1-2024') {
     raw = { ...raw, examKey: 'tech3', cbtKey: raw.cbtKey || 'gr1-cbt', yearKey: raw.yearKey || '2024' };
   }
-  const def = EXAM_CATALOG_DEFS.find((e) => e.key === raw.examKey);
+  let def = EXAM_CATALOG_DEFS.find((e) => e.key === raw.examKey);
+  if (!def) {
+    // Deep-link aliases (e.g. ?exam=ssc-chsl-tier2) bypass
+    // mapTrackKeyToNestedState when they arrive as a raw examKey.
+    const mapped = mapTrackKeyToNestedState(raw.examKey);
+    if (mapped.examKey) {
+      raw = {
+        ...mapped,
+        yearKey: raw.yearKey || mapped.yearKey,
+        cbtKey: raw.cbtKey || mapped.cbtKey,
+        modeKey: raw.modeKey || mapped.modeKey,
+        sectionKey: raw.sectionKey || mapped.sectionKey,
+        tradeKey: raw.tradeKey || mapped.tradeKey,
+      };
+      def = EXAM_CATALOG_DEFS.find((e) => e.key === raw.examKey);
+    }
+  }
   if (!def) {
     return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }

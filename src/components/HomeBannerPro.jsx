@@ -24,7 +24,7 @@ const SLIDES = [
     id: 'journey',
     eyebrow: 'RRB & SSC Exam Prep',
     title: 'Your Selection Journey Starts Here',
-    desc: '4,720+ Mock Tests & 21,483+ PYQs',
+    desc: '4,780+ Mock Tests & 21,483+ PYQs',
     cta: 'Start Free Test',
     icon: TrainFront,
     tab: 'mock-tests',

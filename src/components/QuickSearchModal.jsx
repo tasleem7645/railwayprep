@@ -68,6 +68,8 @@ const TRENDING_TERMS = [
   'SSC GD mock test',
   'SSC CGL Tier-II mock test',
   'SSC CHSL Tier-I mock test',
+  'SSC CHSL Tier-II mock test',
+  'SSC CHSL typing test',
   'Answer Key Checker',
   'Railway salary calculator',
   'Current affairs today',
@@ -562,7 +564,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 4,720+ tests and 21,483+ PYQs
+            Search across 4,780+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

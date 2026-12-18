@@ -376,7 +376,7 @@ export default function SidePanel({
           />
           <NavItem
             icon={ShieldCheck}
-            label="SSC CHSL Tier-I Mock Tests"
+            label="SSC CHSL (Tier-I + Tier-II) Mock Tests"
             tab="ssc-chsl"
             badge="✨ NEW"
             onClick={() => go({ tab: 'ssc-chsl', search: '' })}

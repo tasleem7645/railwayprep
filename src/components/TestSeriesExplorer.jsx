@@ -914,6 +914,26 @@ export default function TestSeriesExplorer({
             </button>
           </div>
         ) : effectiveStage?.isDestTool ? (
+          effectiveExam?.key === 'ssc-chsl' ? (
+          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">
+              FREE · QUALIFYING · LDC/JSA + DEO
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+              SSC CHSL Tier-II Typing / Skill Practice
+            </h2>
+            <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
+              Typing/Skill is qualifying only and never adds to the Tier-II merit /360. LDC/JSA: English typing 35 wpm or Hindi typing 30 wpm in Mangal font, 10 minutes. DEO: 8,000 key depressions per hour, and 15,000 per hour for the specified departments, 15 minutes. Practice free with passages, timer, speed and error percentage — SSC fixes the final qualifying standard.
+            </p>
+            <a
+              href="/tools/ssc-chsl-typing-test"
+              className="min-h-[46px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              Start Free CHSL Typing Practice
+            </a>
+          </div>
+          ) : (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">
               FREE · QUALIFYING · 15 MINUTES
@@ -932,6 +952,7 @@ export default function TestSeriesExplorer({
               Start Free DEST Typing Practice
             </a>
           </div>
+          )
         ) : effectiveStage?.isCbatSimulator ? (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">

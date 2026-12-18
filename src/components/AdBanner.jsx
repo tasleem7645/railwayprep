@@ -78,7 +78,7 @@ export default function AdBanner({
                 </button>
               </h4>
               <p className="text-xs text-[var(--rp-text-muted)]">
-                1 Year + 6 Months FREE: all 4,720+ official shift mocks &amp; analytics — <span className="line-through">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice} + ₹40 Signup Bonus.
+                1 Year + 6 Months FREE: all 4,780+ official shift mocks &amp; analytics — <span className="line-through">₹{payments.passProRegularPrice || 350}</span> ₹{payments.passProPrice} + ₹40 Signup Bonus.
               </p>
             </div>
           </div>

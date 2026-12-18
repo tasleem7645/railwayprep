@@ -279,6 +279,7 @@ export default function TestResultModal({
   const posMarks = test.positiveMarks ?? 1;
   const negMarks = test.negativeMarks ?? 0.33;
   const scored = computeTestScore(test, answers);
+  const isChslTier2 = String(test?.id || '').startsWith('ssc-chsl-tier2');
   const finalScore = scored.score;
   const displayMaxMarks = scored.maxMarks;
   const negativeDeducted = scored.negativeDeducted;
@@ -1125,7 +1126,7 @@ export default function TestResultModal({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
-                        {scored.isGroupScored ? 'Paper-I Merit Score (Section-I + Section-II)' : scored.sessionI && scored.sessionII ? 'Session-II Merit Score' : 'Total Score'}
+                        {scored.isGroupScored ? (isChslTier2 ? 'Tier-II Merit Score (Section-I + Section-II)' : 'Paper-I Merit Score (Section-I + Section-II)') : scored.sessionI && scored.sessionII ? 'Session-II Merit Score' : 'Total Score'}
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
                         <span className="font-display text-4xl sm:text-[42px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums leading-none">
@@ -1475,8 +1476,8 @@ export default function TestResultModal({
               )}
 
               {scored.isGroupScored && (
-                <section className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs" aria-label="SSC CGL Tier-II section scores">
-                  <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">SSC CGL Tier-II Paper-I — Merit /390 + Computer Qualifying</h2>
+                <section className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs" aria-label={isChslTier2 ? 'SSC CHSL Tier-II section scores' : 'SSC CGL Tier-II section scores'}>
+                  <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">{isChslTier2 ? 'SSC CHSL Tier-II — Merit /360 + Computer Qualifying' : 'SSC CGL Tier-II Paper-I — Merit /390 + Computer Qualifying'}</h2>
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {scored.scoringGroups.map((grp) => {
                       const pct = mtsQualifyingPct(savedCutoffContext.savedCat);
@@ -1497,8 +1498,10 @@ export default function TestResultModal({
                     })}
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-[#5B6570] dark:text-[#94A3B8]">
-                    Merit is Section-I (180) + Section-II (210) = 390. Computer Knowledge (Section-III) and DEST are qualifying only, and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). JSO/AAO combined merit is /590. Check cutoffs with the{' '}
-                    <a href="/tools/ssc-cgl-answer-key-calculator" className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">SSC CGL Answer Key Checker</a>.
+                    {isChslTier2
+                      ? 'Merit is Section-I Maths + Reasoning (180) + Section-II English + General Awareness (180) = 360. Computer Knowledge and the Typing / Skill Test are qualifying only, and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). Check cutoffs with the '
+                      : 'Merit is Section-I (180) + Section-II (210) = 390. Computer Knowledge (Section-III) and DEST are qualifying only, and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). JSO/AAO combined merit is /590. Check cutoffs with the '}
+                    <a href={isChslTier2 ? '/tools/ssc-chsl-answer-key-calculator' : '/tools/ssc-cgl-answer-key-calculator'} className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline">{isChslTier2 ? 'SSC CHSL Answer Key Checker' : 'SSC CGL Answer Key Checker'}</a>.
                     {' '}Paper total including Computer: {scored.totalScore}/{scored.totalMaxMarks}.
                   </p>
                 </section>
