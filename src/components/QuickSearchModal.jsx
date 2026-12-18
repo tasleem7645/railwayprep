@@ -564,7 +564,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 4,780+ tests and 21,483+ PYQs
+            Search across 5,280+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

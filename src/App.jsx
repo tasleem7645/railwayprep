@@ -335,7 +335,7 @@ function RouteLoadingFallback({ route }) {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#111827] dark:text-[#E2E8F0] tabular-nums">
-                  4,780+ CBT Mocks
+                  5,280+ CBT Mocks
                 </span>
               </div>
               <div className="space-y-2.5">
@@ -617,6 +617,18 @@ export default function App() {
   }, []);
   useEffect(() => () => {
     if (appToastTimerRef.current) clearTimeout(appToastTimerRef.current);
+  }, []);
+
+  // Admin User 360 activity tracking (login/device/page journey).
+  // Dynamic import + idle start so it never slows first paint or a test.
+  useEffect(() => {
+    const start = () => { import('./utils/activityTracker').then((m) => m.initActivityTracker()).catch(() => {}); };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 4000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(start, 2500);
+    return () => clearTimeout(t);
   }, []);
 
   const setActiveTab = (tab, customSearch = undefined) => {

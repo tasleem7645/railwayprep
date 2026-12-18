@@ -15,6 +15,7 @@ import SscGdLandingView from './SscGdLandingView';
 import SscMtsLandingView from './SscMtsLandingView';
 import SscCglLandingView from './SscCglLandingView';
 import SscChslLandingView from './SscChslLandingView';
+import SscCglTier1LandingView from './SscCglTier1LandingView';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
@@ -601,6 +602,9 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   }
   if (routeKey === 'ssc-mts' || routeKey === 'hi/ssc-mts') {
     return <SscMtsLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
+  }
+  if (routeKey === 'ssc-cgl-tier-1' || routeKey === 'hi/ssc-cgl-tier-1') {
+    return <SscCglTier1LandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
   }
   if (routeKey === 'ssc-cgl-tier-2' || routeKey === 'hi/ssc-cgl-tier-2') {
     return <SscCglLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;

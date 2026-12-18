@@ -562,6 +562,78 @@ EXAM_LANDING_STATIC['hi/ssc-cgl-tier-2'] = {
 };
 
 
+// SSC CGL Tier-I landing static mirror. 53 shifts of the 2026 cycle
+// (30 Sep Shift 1 not included, never claimed as all shifts), 100 Qs /
+// 200 marks, +2/-0.50, 15+15+15+15 sectional timer. Tier-I shortlisting
+// only; Tier-II merit 390 / 590 with Computer + DEST qualifying.
+// Previous-year questions compiled for practice with held-on dates;
+// not an official SSC publication.
+EXAM_LANDING_STATIC['ssc-cgl-tier-1'] = {
+  board: 'ssc',
+  crumb: 'SSC CGL Tier-I',
+  heading: 'SSC CGL Tier-I Mock Tests — 53 Shifts of the 2026 Cycle',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-cgl-tier1', label: 'SSC CGL Tier-I free full mocks (latest 2026 shifts)' },
+    { href: '/mock-tests?exam=ssc-cgl-tier1', label: 'SSC CGL Tier-I sectional & chapter-wise tests' },
+    { href: '/ssc-cgl-tier-2', label: 'SSC CGL Tier-II Paper-I, JSO, AAO & DEST mock tests' },
+    { href: '/tools/ssc-cgl-dest-typing-test', label: 'SSC CGL DEST typing practice (free)' },
+  ],
+  guide: { href: '/ssc-cgl-tier-1', label: 'SSC CGL Tier-I pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL answer key score checker' },
+  otherExam: { href: '/ssc-gd', label: 'SSC GD Constable' },
+  patternTitle: 'SSC CGL Tier-I + Tier-II Exam Pattern',
+  patternNote: 'Tier-I: 100 questions in four sections of 25 — General Intelligence and Reasoning, General Awareness, Quantitative Aptitude and English Comprehension — each with a 15-minute hard sectional timer (15+15+15+15 = 60 minutes) under the current pattern; +2 / −0.50, total 200 marks. Tier-I is shortlisting only; final merit is Tier-II — Paper-I out of 390, JSO/AAO combined merit out of 590 — with Computer Knowledge and DEST qualifying separately and every section qualified separately (UR 30%, OBC/EWS 25%, others 20%). English section is English only. 53 shifts of the 2026 cycle (held 30 Sep–28 Oct 2026) are available here as 498 Tier-I tests (77 free), and Tier-II adds 160 tests (86 free) — 658 SSC CGL tests in total, 163 free, plus free DEST typing practice. The 30 Sep 2026 Shift 1 paper is not included because a free source could not be verified. Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [
+    ['Section 1 (15 min)', 'General Intelligence and Reasoning', '25', '50'],
+    ['Section 2 (15 min)', 'General Awareness', '25', '50'],
+    ['Section 3 (15 min)', 'Quantitative Aptitude (Maths)', '25', '50'],
+    ['Section 4 (15 min)', 'English Comprehension (English only)', '25', '50'],
+    ['Total (Tier-I)', '100 questions · 60 minutes sectional timer · +2 / −0.50 · Shortlisting only', '100', '200'],
+    ['Tier-II Paper-I', 'Maths 30 + Reasoning 30 + English 45 + GA 25 · Computer 20 qualifying', '150', '390 merit'],
+    ['Tier-II JSO / AAO', 'Paper-II Statistics / Paper-III Finance & Economics — combined merit', '100', '590 combined'],
+    ['Tier-II DEST', 'About 2,000 key depressions in 15 minutes — qualifying only', '1 task', 'Qualifying'],
+  ],
+  faqs: [
+    ['What is the SSC CGL Tier-I pattern?', '100 questions in four sections of 25: General Intelligence and Reasoning, General Awareness, Quantitative Aptitude and English Comprehension, each with a 15-minute hard sectional timer (60 minutes total). Marking is +2 for correct and −0.50 for wrong, total 200 marks.'],
+    ['Do Tier-I marks count in final merit?', 'No. Tier-I is shortlisting only. Final merit is Tier-II: Paper-I out of 390, JSO/AAO combined merit out of 590, with Computer Knowledge and DEST qualifying separately.'],
+    ['Which shifts and how many tests are available here?', '53 shifts of the 2026 cycle held 30 Sep–28 Oct 2026 as 498 tests (30 Sep Shift 1 not included — 53 shifts, not all shifts). Tier-II adds 160 tests, taking SSC CGL to 658 tests in total.'],
+    ['Which SSC CGL Tier-I tests are free?', '77 Tier-I tests are free: the 8 latest full papers, their 32 sectional tests and chapter Part 1 sets. Tier-II has 86 more free tests including DEST practice.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-cgl-tier-1'] = {
+  ...EXAM_LANDING_STATIC['ssc-cgl-tier-1'], lang: 'hi',
+  crumb: 'SSC CGL Tier-I',
+  heading: 'SSC CGL Tier-I मॉक टेस्ट — 2026 चक्र की 53 शिफ्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-cgl-tier1', label: 'SSC CGL Tier-I मुफ़्त फुल मॉक (नवीनतम 2026 शिफ्ट)' },
+    { href: '/mock-tests?exam=ssc-cgl-tier1', label: 'SSC CGL Tier-I सेक्शनल व अध्यायवार टेस्ट' },
+    { href: '/hi/ssc-cgl-tier-2', label: 'SSC CGL Tier-II Paper-I, JSO, AAO व DEST मॉक टेस्ट' },
+    { href: '/tools/ssc-cgl-dest-typing-test', label: 'SSC CGL DEST टाइपिंग अभ्यास (मुफ़्त)' },
+  ],
+  guide: { href: '/hi/ssc-cgl-tier-1', label: 'SSC CGL Tier-I पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-cgl-answer-key-calculator', label: 'SSC CGL आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+  patternTitle: 'SSC CGL Tier-I + Tier-II परीक्षा पैटर्न',
+  patternNote: 'Tier-I: 25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न — सामान्य बुद्धिमत्ता व तर्कशक्ति, सामान्य जागरूकता, मात्रात्मक योग्यता और English Comprehension — वर्तमान पैटर्न में हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (15+15+15+15 = 60 मिनट); +2 / −0.50, कुल 200 अंक। Tier-I केवल शॉर्टलिस्टिंग है; अंतिम मेरिट Tier-II में तय होती है — Paper-I 390 में से, JSO/AAO संयुक्त मेरिट 590 में से — Computer Knowledge और DEST अलग से अर्हक और हर अनुभाग में अलग-अलग अर्हता ज़रूरी (UR 30%, OBC/EWS 25%, अन्य 20%)। English अनुभाग केवल English में होता है। यहाँ 2026 चक्र (30 सितंबर–28 अक्टूबर 2026 में आयोजित) की 53 शिफ्ट 498 Tier-I टेस्ट (77 मुफ़्त) के रूप में उपलब्ध हैं, और Tier-II के 160 टेस्ट (86 मुफ़्त) मिलाकर कुल 658 SSC CGL टेस्ट हैं, 163 मुफ़्त, मुफ़्त DEST टाइपिंग अभ्यास सहित। 30 सितंबर 2026 Shift 1 का पेपर शामिल नहीं है क्योंकि मुफ़्त स्रोत सत्यापित नहीं हो सका। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
+  patternRows: [
+    ['अनुभाग 1 (15 मिनट)', 'सामान्य बुद्धिमत्ता व तर्कशक्ति', '25', '50'],
+    ['अनुभाग 2 (15 मिनट)', 'सामान्य जागरूकता', '25', '50'],
+    ['अनुभाग 3 (15 मिनट)', 'मात्रात्मक योग्यता (गणित)', '25', '50'],
+    ['अनुभाग 4 (15 मिनट)', 'English Comprehension (केवल English)', '25', '50'],
+    ['कुल (Tier-I)', '100 प्रश्न · 60 मिनट सेक्शनल टाइमर · +2 / −0.50 · केवल शॉर्टलिस्टिंग', '100', '200'],
+    ['Tier-II Paper-I', 'गणित 30 + तर्कशक्ति 30 + English 45 + GA 25 · Computer 20 अर्हक', '150', '390 मेरिट'],
+    ['Tier-II JSO / AAO', 'Paper-II Statistics / Paper-III Finance व Economics — संयुक्त मेरिट', '100', '590 संयुक्त'],
+    ['Tier-II DEST', '15 मिनट में लगभग 2,000 की-डिप्रेशन — केवल अर्हक', '1 कार्य', 'अर्हक'],
+  ],
+  faqs: [
+    ['SSC CGL Tier-I का पैटर्न क्या है?', '25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न: सामान्य बुद्धिमत्ता व तर्कशक्ति, सामान्य जागरूकता, मात्रात्मक योग्यता और English Comprehension, हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (कुल 60 मिनट)। सही पर +2 और गलत पर −0.50 है, कुल 200 अंक।'],
+    ['क्या Tier-I के अंक अंतिम मेरिट में जुड़ते हैं?', 'नहीं। Tier-I केवल शॉर्टलिस्टिंग है। अंतिम मेरिट Tier-II में तय होती है: Paper-I 390 में से, JSO/AAO संयुक्त मेरिट 590 में से, Computer Knowledge और DEST अलग से अर्हक हैं।'],
+    ['यहाँ कौन-सी शिफ्ट और कितने टेस्ट उपलब्ध हैं?', '30 सितंबर–28 अक्टूबर 2026 के बीच आयोजित 2026 चक्र की 53 शिफ्ट, 498 टेस्ट (30 सितंबर Shift 1 शामिल नहीं — 53 शिफ्ट, सभी शिफ्ट नहीं)। Tier-II के 160 टेस्ट मिलाकर SSC CGL में कुल 658 टेस्ट हैं।'],
+    ['कौन-से SSC CGL Tier-I टेस्ट मुफ़्त हैं?', '77 Tier-I टेस्ट मुफ़्त हैं: 8 नवीनतम फुल पेपर, उनके 32 सेक्शनल टेस्ट व अध्याय Part 1 सेट। Tier-II में DEST अभ्यास सहित 86 और मुफ़्त टेस्ट हैं।'],
+  ],
+};
+
 // SSC CHSL Tier-I landing static mirror. 50 shifts of the 2025 cycle
 // (12 Nov Shift 1 not included, never claimed as all shifts), 100 Qs /
 // 200 marks, +2/-0.50, 15+15+15+15 sectional timer. Tier-I shortlisting

@@ -1,6 +1,6 @@
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig.js';
 
-export const POLICY_LAST_UPDATED = 'December 1, 2026';
+export const POLICY_LAST_UPDATED = 'December 18, 2026';
 
 export function getPublicBusinessMeta() {
   const { business, community, payments } = MONETIZATION_CONFIG;
@@ -59,7 +59,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Accessible & Affordable Learning Model',
           paragraphs: [
-            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 4,780+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
+            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 5,280+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
           ],
         },
         {
@@ -97,6 +97,7 @@ export function getLegalPolicySections() {
           paragraphs: [
             '• Account Information: When you register or sign in using Google OAuth or email authentication (powered by Supabase Auth), we store your full name, email address, target exam preference, and optional referral code.',
             '• Study & Performance Telemetry: Test scores, answer logs, per-question time profiles, study streaks, and Mistake Notebook items are stored in browser localStorage and synced to your cloud account so you can resume tests and review solutions across devices.',
+            '• Account Activity & Device Information: When you are signed in, we record login and session events, the pages you visit on the platform, and basic device information (device type, operating system, browser, app version, language and screen size) to keep accounts secure, prevent misuse of referrals and rewards, and provide support. For security checks we store only a one-way hashed form of your IP address, never the raw IP address. This activity information is visible only to authorised administrators, is never sold or used for advertising, and is automatically deleted after 90 days.',
             '• Support Communications: Emails sent to our support desk along with transaction reference numbers needed to resolve activation or refund queries.',
           ],
         },
@@ -321,7 +322,7 @@ export function getLegalPolicySections() {
         {
           heading: '5. Editorial Corrections & Institutional Feedback',
           paragraphs: [
-            `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 4,780+ mock papers and 21,483+ bilingual PYQ explanations.`,
+            `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 5,280+ mock papers and 21,483+ bilingual PYQ explanations.`,
           ],
         },
       ],
