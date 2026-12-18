@@ -61,6 +61,8 @@ const COLUMNS = [
 
 const LEGAL_LINKS = [
   { label: 'Disclaimer', tab: 'disclaimer', href: '/disclaimer' },
+  { label: 'DMCA & Copyright', tab: 'dmca-policy', href: '/dmca-policy' },
+  { label: 'Latest Railway Updates', tab: 'railway-updates', href: '/railway-updates' },
   { label: 'Refund Policy', tab: 'refund-policy', href: '/refund-policy' },
   { label: 'Shipping Policy', tab: 'shipping-policy', href: '/shipping-policy' },
   { label: 'Free PDFs', tab: 'free-pdfs', href: '/free-pdfs' },

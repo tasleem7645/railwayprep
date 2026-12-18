@@ -106,6 +106,14 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
             <li>Log in with your registration number and date of birth / password, as asked on the official portal.</li>
             <li>Check your exam city and date, and download the slip for travel planning.</li>
           </ol>
+          <p>
+            Full status, dates table and FAQs:{' '}
+            <a href="/rrb-ntpc-admit-card" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb-ntpc-admit-card'); }} className="font-bold text-orange-300 hover:underline">RRB NTPC Admit Card 2026 (primary page)</a>
+            {' · '}
+            <a href="/rrb-ntpc-city-intimation-slip" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb-ntpc-city-intimation-slip'); }} className="font-bold text-orange-300 hover:underline">NTPC City Intimation Slip</a>
+            {' · '}
+            <a href="/railway-updates" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('railway-updates'); }} className="font-bold text-orange-300 hover:underline">Latest Railway Updates</a>
+          </p>
           <p>SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card — the exact exam centre address comes with the e-call letter, which is issued about 4 days before your exam date (around 19 December for the 23 December exam). Dates after 24 December are approximate, based on the official 10-day / 4-day schedule. Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric verification is done before entry, and there is no sectional time limit in the actual CBT-1.</p>
         </div>
       </div>

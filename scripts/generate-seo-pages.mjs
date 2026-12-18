@@ -48,6 +48,14 @@ import {
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
 import {
+  EXAM_CYCLE,
+  LATEST_OFFICIAL_UPDATES,
+  OFFICIAL_UPDATES_VERIFIED_ON,
+  OFFICIAL_UPDATE_GROUPS,
+  getOfficialUpdate,
+  officialUpdatesLlmsLines,
+} from '../src/data/officialUpdates.js';
+import {
   ALP_CBAT_DV_CHECKLIST,
   ALP_CBAT_FAQS,
   ALP_CBAT_LAST_UPDATED,
@@ -374,6 +382,31 @@ function buildFreePageDetailsHtml(baseKey, hi) {
   return '';
 }
 
+
+// Static crawlable official-update block — same single source of truth as
+// the React page (src/data/officialUpdates.js), so Google/AI crawlers see
+// the current status, quick answer and FAQs without JavaScript.
+function officialUpdateStaticHtml(update, hi = false) {
+  if (!update) return '';
+  const rows = update.keyDates.map((r) => [r.label, `${r.value}${r.status === 'closed' ? ' [Closed]' : r.status === 'expected' ? ' [Expected]' : ''}`]);
+  return `
+        <section style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;margin-top:18px;">
+          <h2 style="color:#102A43;margin-top:0;">${hi ? 'त्वरित उत्तर' : 'Quick answer'} — ${escapeHtml(update.statusLabel)} (CEN ${escapeHtml(update.cen)}${update.vacancy ? `, ${escapeHtml(update.vacancy)}` : ''})</h2>
+          <p>${escapeHtml(hi ? update.quickAnswerHi : update.quickAnswerEn)}</p>
+          ${hi ? '' : `<p lang="hi">${escapeHtml(update.quickAnswerHi)}</p>`}
+          <p><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong></p>
+          ${renderHtmlTable([hi ? 'विवरण' : 'Detail', hi ? 'स्थिति / तिथि' : 'Status / Date'], rows)}
+          <p>
+            <a href="${escapeHtml(update.officialUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'आधिकारिक RRB वेबसाइट' : 'Official RRB website'}</a>
+            ${update.officialPdfUrl ? `<a href="${escapeHtml(update.officialPdfUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF'}</a>` : ''}
+            <a href="/railway-updates" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी नवीनतम रेलवे अपडेट' : 'Latest Railway Updates'}</a>
+          </p>
+          <p style="color:#68707A;font-size:13px;">${escapeHtml(update.sourceNote)}</p>
+          <h2 style="color:#102A43;">${hi ? 'आम प्रश्न (FAQs)' : 'Frequently asked questions'}</h2>
+          ${update.faqs.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
+        </section>`;
+}
+
 function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   const { header, footer } = buildStaticNavAndFooterHtml(meta);
   let mainInner = '';
@@ -395,6 +428,22 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </section>`
           )
           .join('\n')}
+      </article>`;
+  } else if (route.routeKey === 'railway-updates' || route.routeKey === 'hi/railway-updates') {
+    const hi = route.routeKey.startsWith('hi/');
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › ${hi ? 'नवीनतम रेलवे अपडेट' : 'Latest Railway Updates'}</p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(OFFICIAL_UPDATES_VERIFIED_ON)}</strong> · ${hi ? 'केवल आधिकारिक RRB/RRC स्रोत' : 'Official RRB/RRC sources only'}</p>
+        ${OFFICIAL_UPDATE_GROUPS.map((group) => {
+          const items = LATEST_OFFICIAL_UPDATES.filter((u) => u.group === group);
+          if (!items.length) return '';
+          return `<h2 style="color:#102A43;">${escapeHtml(group)}</h2><ul>${items.map((u) => `<li><a href="/${u.route}" style="color:#1D6FB8;"><strong>${escapeHtml(u.headline)}</strong></a> — ${escapeHtml(hi ? u.quickAnswerHi : u.quickAnswerEn)} <a href="${escapeHtml(u.officialPdfUrl || u.officialUrl)}" style="color:#1D6FB8;">${u.officialPdfUrl ? 'Official notice PDF' : 'Official website'}</a></li>`).join('')}</ul>`;
+        }).join('')}
+        <p><a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a><a href="/tools/rrb-answer-key-calculator" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Answer Key Checker</a></p>
+        <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.</p>
       </article>`;
   } else if (getExamInfoPage(route.routeKey) || getPyqPaper(route.routeKey)) {
     const info = getExamInfoPage(route.routeKey);
@@ -442,6 +491,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${officialUpdateStaticHtml(getOfficialUpdate(route.routeKey), route.routeKey.startsWith('hi/'))}
+        ${info && info.kind === 'apply-online' && EXAM_CYCLE[exam.key]?.applyClosed ? `<p style="border:1px solid #FECACA;background:#FEF2F2;border-radius:8px;padding:12px 16px;color:#991B1B;"><strong>Applications Closed</strong> — ${escapeHtml(EXAM_CYCLE[exam.key].applyClosedLabel)}. Do not pay any website for this form; check the current stage (exam date, city slip, admit card, answer key or result) on the linked pages.</p>` : ''}
         ${alpCbatHtml}
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
         ${syllabusTableHtml}
@@ -669,6 +720,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="${cp.examHref}" style="color:#1D6FB8;">${escapeHtml(cp.crumb)}</a> › Expected Cutoff</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${cp.note ? `<p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">${escapeHtml(cp.note)}</p>` : ''}
         <p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB notice for the real cutoff.</p>
         ${cp.tracks.map((track) => {
           const trackBench = getCutoffBenchmark(track.test, 'ALL'); // label/note only
@@ -2061,7 +2113,9 @@ function replaceOrInsertHeadMeta(
 }
 
 function generateSitemapXml() {
-  const today = new Date().toISOString().slice(0, 10);
+  // Honest freshness: lastmod only where a real content-update date is
+  // known (route.lastmod from the official-updates data / verified batch).
+  // Stamping every URL with the build date teaches Google to ignore it.
   const items = SEO_ROUTES.filter(
     (r) => !r.excludeFromSitemap && !['404', 'not-found', 'embed/daily-quiz'].includes(r.routeKey)
   ).map((r) => {
@@ -2070,8 +2124,7 @@ function generateSitemapXml() {
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
       .join('');
     return `  <url>
-    <loc>${loc}</loc>${alternates}
-    <lastmod>${today}</lastmod>
+    <loc>${loc}</loc>${alternates}${r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ''}
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`;
@@ -2206,6 +2259,20 @@ async function main() {
       );
     }
     fs.writeFileSync(notFoundPath, notFoundHtml, 'utf8');
+  }
+
+  // llms.txt — replace the marked official-updates section with lines
+  // generated from src/data/officialUpdates.js (single source of truth).
+  try {
+    const llmsSrc = fs.readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+    const section = officialUpdatesLlmsLines().join('\n');
+    const marked = /<!-- OFFICIAL-UPDATES-START -->[\s\S]*?<!-- OFFICIAL-UPDATES-END -->/;
+    const llmsOut = marked.test(llmsSrc)
+      ? llmsSrc.replace(marked, `<!-- OFFICIAL-UPDATES-START -->\n${section}\n<!-- OFFICIAL-UPDATES-END -->`)
+      : `${llmsSrc.trimEnd()}\n\n<!-- OFFICIAL-UPDATES-START -->\n${section}\n<!-- OFFICIAL-UPDATES-END -->\n`;
+    fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsOut, 'utf8');
+  } catch (err) {
+    console.warn('⚠️ SEO Generator: llms.txt update skipped:', err?.message || err);
   }
 
   const sitemapXml = generateSitemapXml();
