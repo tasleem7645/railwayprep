@@ -379,7 +379,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
   const hi = lang === 'hi';
   const statusTone = {
     live: 'bg-emerald-600', out: 'bg-emerald-600', expected: 'bg-amber-600',
-    closed: 'bg-slate-500', awaited: 'bg-amber-600',
+    closed: 'bg-slate-500', awaited: 'bg-amber-600', circulating: 'bg-amber-600',
   }[update.status] || 'bg-slate-500';
   const shareText = encodeURIComponent(`${update.headline} — https://railwayprep.com/${update.route}`);
   return (
@@ -394,7 +394,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
             <span className={`${SEO_MUTED} px-3 py-1 text-[11px] font-bold text-[#111827] dark:text-[#F8FAFC]`}>{update.vacancy}</span>
           )}
           <span className="text-[12px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
-            {hi ? 'अंतिम सत्यापन' : 'Last verified'}: {OFFICIAL_UPDATES_VERIFIED_ON}
+            {update.status === 'circulating' ? (hi ? 'अंतिम जाँच' : 'Last checked') : (hi ? 'अंतिम सत्यापन' : 'Last verified')}: {OFFICIAL_UPDATES_VERIFIED_ON}
           </span>
         </div>
         <h2 className="text-[19px] sm:text-[21px] font-black text-[#111827] dark:text-[#F8FAFC] leading-snug">
@@ -428,6 +428,33 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
             </tbody>
           </table>
         </div>
+        {update.detailTable && (
+          <div className="mt-5">
+            <h3 className="text-[16px] font-bold text-[#111827] dark:text-[#F8FAFC]">{update.detailTable.title}</h3>
+            <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
+              <table className="w-full min-w-[320px] text-[14.5px]">
+                <thead>
+                  <tr className="border-b border-[#E5E7EB] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1A202C] text-left">
+                    {update.detailTable.columns.map((c) => (
+                      <th key={c} scope="col" className="px-4 py-3 font-bold text-[#111827] dark:text-[#F8FAFC]">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {update.detailTable.rows.map((row) => (
+                    <tr key={row[0]} className="border-b border-[#E5E7EB] dark:border-[#252B3B] last:border-0">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top">{row[0]}</th>
+                      <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1] font-semibold">{row[1]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {update.detailTable.note && (
+              <p className="mt-2.5 text-[13px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">{update.detailTable.note}</p>
+            )}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2.5">
           <a href={update.officialUrl} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 min-h-[48px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[15px] px-6 py-3 rounded-xl">
@@ -439,6 +466,13 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
               className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
               <FileText className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
               {hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF'}
+            </a>
+          )}
+          {update.circulatingNoticeUrl && (
+            <a href={update.circulatingNoticeUrl} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[48px] bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 hover:border-amber-500 transition-colors text-[#92400E] dark:text-amber-200 font-bold text-[15px] px-5 py-3 rounded-xl">
+              <FileText className="w-5 h-5" aria-hidden="true" />
+              {update.circulatingNoticeLabel || (hi ? 'Circulating notice (आधिकारिक पुष्टि awaited)' : 'Circulating notice (official confirmation awaited)')}
             </a>
           )}
           <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer"

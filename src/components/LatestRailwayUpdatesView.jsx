@@ -25,7 +25,7 @@ export default function LatestRailwayUpdatesView({ routeKey = 'railway-updates',
   };
   const statusTone = {
     live: 'bg-emerald-600', out: 'bg-emerald-600', expected: 'bg-amber-600',
-    closed: 'bg-slate-500', awaited: 'bg-amber-600',
+    closed: 'bg-slate-500', awaited: 'bg-amber-600', circulating: 'bg-amber-600',
   };
   const groupHi = {
     'Results & Scorecards': 'परिणाम और स्कोरकार्ड',
@@ -78,8 +78,8 @@ export default function LatestRailwayUpdatesView({ routeKey = 'railway-updates',
           </h1>
           <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-slate-300 leading-relaxed max-w-3xl">
             {hi
-              ? 'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह: NTPC Graduate सिटी स्लिप लाइव है (परीक्षा 23–31 दिसंबर 2026), Section Controller परिणाम RRB-वार जारी हो रहा है, Station Master CBT फरवरी 2027 के पहले सप्ताह में और Isolated Categories CBT 11–12 जनवरी 2027 को संभावित है। हर अपडेट आधिकारिक RRB/RRC स्रोत से सत्यापित है; पुरानी या बंद जानकारी “Closed” लिखकर दिखाई जाती है।'
-              : 'All current official RRB updates in one place: NTPC Graduate city slip is live (CBT 23–31 December 2026), the Section Controller result is releasing RRB-wise, Station Master CBT is tentatively in the first week of February 2027 and Isolated Categories CBT on 11–12 January 2027. Every update is verified from official RRB/RRC sources; expired items are labelled Closed, never shown as live.'}
+              ? 'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह: NTPC Graduate सिटी स्लिप लाइव है (परीक्षा 23–31 दिसंबर 2026), Section Controller परिणाम RRB-वार जारी हो रहा है, Station Master CBT फरवरी 2027 के पहले सप्ताह में और Isolated Categories CBT 11–12 जनवरी 2027 को संभावित है। Group D 35,600 रिक्तियों का circulating पत्र (CEN awaited) भी शामिल है। हर अपडेट आधिकारिक RRB/RRC स्रोत से सत्यापित है; circulating जानकारी पर साफ़ label है और पुरानी या बंद जानकारी “Closed” लिखकर दिखाई जाती है।'
+              : 'All current official RRB updates in one place: NTPC Graduate city slip is live (CBT 23–31 December 2026), the Section Controller result is releasing RRB-wise, Station Master CBT is tentatively in the first week of February 2027 and Isolated Categories CBT on 11–12 January 2027. The circulating Group D 35,600 vacancy letter (CEN awaited) is also listed. Every update is verified from official RRB/RRC sources; circulating items carry a clear label and expired items are labelled Closed, never shown as live.'}
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <a href="/mock-tests" onClick={nav('mock-tests')}

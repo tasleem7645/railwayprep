@@ -13,6 +13,7 @@ import {
   OFFICIAL_UPDATES_VERIFIED_ISO,
   getOfficialUpdate,
 } from '../data/officialUpdates.js';
+import { SSC_UPDATES, SSC_UPDATES_VERIFIED_ISO } from '../data/sscUpdates.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -862,6 +863,60 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     ogType: 'website',
     lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
   },
+];
+
+// SSC updates — separate section from Railway updates (never mixed).
+export const SSC_UPDATES_SEO_ROUTES = [
+  {
+    routeKey: 'ssc-updates',
+    path: '/ssc-updates',
+    title: 'Latest SSC Updates 2026: MTS FRTA Result, Delhi Police DV Advisory, JHT Result | RailwayPrep PRO',
+    description:
+      'All current official SSC updates in one place, checked 18 Dec 2026: MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), Delhi Police Constable DV advisory, JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL/GD/MTS results and notifications awaited.',
+    keywords: 'latest SSC updates, SSC MTS result, SSC result today, Delhi Police Constable result, SSC JHT result',
+    changefreq: 'daily',
+    priority: '0.95',
+    ogType: 'website',
+    lastmod: SSC_UPDATES_VERIFIED_ISO,
+  },
+  {
+    routeKey: 'hi/ssc-updates',
+    path: '/hi/ssc-updates',
+    lang: 'hi',
+    title: 'नवीनतम SSC अपडेट 2026: MTS FRTA परिणाम, Delhi Police DV Advisory, JHT परिणाम | RailwayPrep PRO',
+    description:
+      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 18 दिसंबर 2026 को जाँचे गए: MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), Delhi Police Constable DV advisory, JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL/GD/MTS परिणाम व notification awaited।',
+    keywords: 'नवीनतम SSC अपडेट, SSC MTS परिणाम, SSC परिणाम, Delhi Police Constable परिणाम',
+    changefreq: 'daily',
+    priority: '0.95',
+    ogType: 'website',
+    lastmod: SSC_UPDATES_VERIFIED_ISO,
+  },
+  ...SSC_UPDATES.filter((u) => u.detail).flatMap((u) => [
+    {
+      routeKey: u.route,
+      path: `/${u.route}`,
+      title: `${u.title} | RailwayPrep PRO`,
+      description: u.description,
+      keywords: `${u.headline.split(':')[0]}, SSC result, SSC updates`,
+      changefreq: 'daily',
+      priority: '0.92',
+      ogType: 'website',
+      lastmod: u.updatedAt,
+    },
+    {
+      routeKey: `hi/${u.route}`,
+      path: `/hi/${u.route}`,
+      lang: 'hi',
+      title: `${u.headline} | RailwayPrep PRO`,
+      description: u.quickAnswerHi,
+      keywords: 'SSC परिणाम, SSC अपडेट',
+      changefreq: 'daily',
+      priority: '0.92',
+      ogType: 'website',
+      lastmod: u.updatedAt,
+    },
+  ]),
 ];
 
 export const PYQ_PAPER_SEO_ROUTES = PYQ_PAPERS.map((paper) => ({
@@ -1842,6 +1897,7 @@ export const SEO_ROUTES = [
   ...EXPANSION_SEO_ROUTES,
   ...EXAM_INFO_SEO_ROUTES,
   ...OFFICIAL_UPDATES_SEO_ROUTES,
+  ...SSC_UPDATES_SEO_ROUTES,
   ...PYQ_PAPER_SEO_ROUTES,
   ...FREE_PAGE_SEO_ROUTES,
   {
@@ -1929,7 +1985,8 @@ export function getHreflangAlternates(routeKey = '') {
   const key = String(routeKey || '').toLowerCase();
   const baseKey = key.replace(/^hi\//, '');
   const pair = HREFLANG_PAIRS[key]
-    || (baseKey === 'railway-updates' || HINDI_UPDATE_ROUTES.has(baseKey)
+    || (baseKey === 'railway-updates' || baseKey === 'ssc-updates' || HINDI_UPDATE_ROUTES.has(baseKey)
+      || SSC_UPDATES.some((u) => u.detail && u.route === baseKey)
       ? { en: `/${baseKey}`, hi: `/hi/${baseKey}` }
       : null);
   if (!pair) return [];

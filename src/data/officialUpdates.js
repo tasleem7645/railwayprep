@@ -11,6 +11,12 @@
 // - A number/count/date that was not verified from an official notice
 //   is NOT written here. "Expected" stays labelled expected, never "out".
 // - Expired windows are labelled Closed, never shown as live.
+// - Circulating exception (user order, 18 Dec 2026): an item may carry
+//   status 'circulating' ONLY with a clear "circulating notice, official
+//   confirmation awaited" label everywhere it renders. It must never read
+//   as an official notification, and no apply dates/cutoffs are invented.
+//   circulatingNoticeUrl points to the circulating copy/source page and
+//   is labelled as such — it is never called an official PDF.
 // - officialPdfUrl is set only for PDFs taken from the official RRB
 //   website (rrb.indianrailways.gov.in, via the official notice radar
 //   cache). Where the PDF was not directly verified, officialUrl points
@@ -37,6 +43,57 @@ export const EXAM_CYCLE = {
 };
 
 export const OFFICIAL_UPDATES = [
+  {
+    id: 'group-d-level1-35600-circulating-2026',
+    examKey: 'group-d', kind: 'vacancy', route: 'rrb-group-d-vacancy',
+    group: 'Vacancies & Apply', cen: 'Awaited', status: 'circulating', statusLabel: 'Circulating Notice — CEN Awaited',
+    headline: 'RRB Group D 35,600 Vacancies: Circulating Railway Board Letter, Official CEN Awaited',
+    title: 'RRB Group D 35,600 Vacancies 2026: Circulating Notice, CEN & Apply Dates Awaited',
+    description: 'A circulating Railway Board letter (No. E(MPP)/2026/20/8, dated 18 Dec 2026) approves 35,600 Level-1 (Group D) vacancies in 15 categories — Track Maintainer 14,000, Pointsman-B 12,000, Assistant S&T 3,000. This is not the official notification: the CEN and apply dates are awaited on the official RRB website.',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '35,600 posts (circulating)',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    circulatingNoticeUrl: 'https://www.sarkariexam.com/wp-content/uploads/2026/12/Approved-vacancies-of-Level-1-for-2026.pdf',
+    circulatingNoticeLabel: 'Circulating notice PDF (official CEN awaited)',
+    sourceNote: 'Circulating notice: Railway Board letter No. E(MPP)/2026/20/8 dated 18 December 2026, approving 35,600 Level-1 vacancies, is circulating online. This is an internal vacancy-approval letter, NOT the official recruitment notification — no CEN number or apply dates have been published on the official RRB website (rrb.indianrailways.gov.in) yet. RailwayPrep will update this page the moment the official CEN appears. Do not pay any website or person for this form.',
+    quickAnswerEn: 'A Railway Board letter (No. E(MPP)/2026/20/8, dated 18 December 2026) approving 35,600 Level-1 (Group D) vacancies in 15 categories is circulating online — the biggest categories are Track Maintainer Grade-IV (14,000), Pointsman-B (12,000) and Assistant S&T (3,000). This is a circulating vacancy-approval letter, not the official notification: the CEN number, eligibility and apply dates are still awaited on the official RRB website, and applications are not open yet.',
+    quickAnswerHi: '35,600 Level-1 (Group D) रिक्तियों को मंज़ूरी देने वाला Railway Board पत्र (No. E(MPP)/2026/20/8, दिनांक 18 दिसंबर 2026) ऑनलाइन circulate हो रहा है — सबसे बड़ी categories हैं Track Maintainer Grade-IV (14,000), Pointsman-B (12,000) और Assistant S&T (3,000)। यह एक circulating vacancy-approval पत्र है, आधिकारिक notification नहीं: CEN नंबर, eligibility और आवेदन तिथियाँ अभी आधिकारिक RRB वेबसाइट पर awaited हैं और आवेदन अभी शुरू नहीं हुए हैं।',
+    keyDates: [
+      { label: 'Circulating letter', value: 'Railway Board letter No. E(MPP)/2026/20/8, dated 18 December 2026 (circulating copy — official CEN awaited)', status: 'expected' },
+      { label: 'Total vacancies (circulating)', value: '35,600 Level-1 posts in 15 categories', status: 'expected' },
+      { label: 'Official CEN / notification', value: 'Awaited — not published on the official RRB website yet', status: 'expected' },
+      { label: 'Apply online dates', value: 'Not announced. Applications are not open yet — do not pay anyone for this form', status: 'expected' },
+      { label: 'Where it will be official', value: 'rrb.indianrailways.gov.in and your zone RRB website', status: 'live' },
+    ],
+    detailTable: {
+      title: 'Post-wise vacancies as per the circulating letter (official CEN awaited)',
+      columns: ['Post / category', 'Vacancies'],
+      rows: [
+        ['Track Maintainer Grade-IV', '14,000'],
+        ['Pointsman-B', '12,000'],
+        ['Assistant (S&T)', '3,000'],
+        ['Assistant (C&W)', '1,300'],
+        ['Assistant Workshop', '1,300'],
+        ['Assistant Loco Shed (Electrical)', '1,000'],
+        ['Assistant P-Way', '500'],
+        ['Assistant TRD', '500'],
+        ['Assistant TL & AC', '500'],
+        ['Assistant (Bridge)', '400'],
+        ['Assistant Operations (Electrical)', '400'],
+        ['Assistant (Track Machine)', '300'],
+        ['General Assistant', '300'],
+        ['Office Assistant', '100'],
+        ['Total (as per circulating letter)', '35,600'],
+      ],
+      note: 'Category-wise numbers are taken from the circulating letter copies reported on 18 December 2026. The final post-wise and zone-wise breakup will be confirmed only in the official CEN on the RRB website.',
+    },
+    faqs: [
+      { q: 'Is the RRB Group D 35,600 vacancy notification officially out?', a: 'No. What is circulating is a Railway Board vacancy-approval letter (No. E(MPP)/2026/20/8, dated 18 December 2026) for 35,600 Level-1 posts. The official recruitment notification (CEN) with eligibility, fees and apply dates has not been published on the official RRB website yet. Treat any site claiming the apply link is live as unverified.' },
+      { q: 'How many Group D vacancies are there in the circulating letter?', a: 'The circulating letter approves 35,600 Level-1 vacancies in 15 categories. The largest are Track Maintainer Grade-IV (14,000), Pointsman-B (12,000) and Assistant S&T (3,000). The final numbers will be confirmed in the official CEN.' },
+      { q: 'When will RRB Group D apply online start?', a: 'Apply dates have not been announced. Applications open only after the official CEN is published on rrb.indianrailways.gov.in and the zone RRB websites. RailwayPrep will update this page with the exact dates once the official notification is out — do not pay any third-party website for this form.' },
+      { q: 'What should I do now for Group D preparation?', a: 'Start preparing with the previous cycle pattern (CBT: General Science, Mathematics, General Intelligence & Reasoning, General Awareness) using free Group D mock tests and notes on RailwayPrep. Final eligibility and exam pattern will be confirmed in the official CEN.' },
+    ],
+    related: ['rrb-group-d-notification', 'rrb-group-d-result', 'rrb-group-d-cutoff', 'railway-updates'],
+  },
   {
     id: 'ntpc-grad-city-slip-cen-06-2026',
     examKey: 'ntpc', kind: 'city-intimation-slip', route: 'rrb-ntpc-city-intimation-slip',
@@ -115,22 +172,37 @@ export const OFFICIAL_UPDATES = [
   {
     id: 'section-controller-result-cen-03-2026',
     examKey: 'section-controller', kind: 'result', route: 'rrb-section-controller-result',
-    group: 'Results & Scorecards', cen: '03/2026', status: 'out', statusLabel: 'Result Releasing Zone-Wise',
-    headline: 'RRB Section Controller Result 2026 (CEN 03/2026) — Zone-Wise Release Started, Scorecard & CBAT Date',
-    title: 'RRB Section Controller Result 2026 (CEN 03/2026): Zone-Wise Release, Scorecard & CBAT Date',
-    description: 'RRB Section Controller CBT result for CEN 03/2026 (119 posts) started releasing RRB-wise from 18 Dec 2026, shortlisting candidates for CBAT. Scorecard expected by 19 Dec 2026, 5 PM, available till 3 Jan 2027. CBAT tentatively on 27 Jan 2027. Check your zone official PDF.',
+    group: 'Results & Scorecards', cen: '03/2026', status: 'out', statusLabel: 'Result Out Zone-Wise — Counts Circulating',
+    headline: 'RRB Section Controller Result 2026 (CEN 03/2026) — Mumbai 48, Ahmedabad 89, Ranchi 117 Shortlisted for CBAT (Circulating Counts)',
+    title: 'RRB Section Controller Result 2026 (CEN 03/2026): Zone-Wise Shortlisted Counts, Scorecard & CBAT Date',
+    description: 'RRB Section Controller CBT result for CEN 03/2026 (119 posts) is releasing RRB-wise from 18 Dec 2026. Zone counts as per circulating notices — Mumbai 48, Ahmedabad 89, Ranchi 117 shortlisted for CBAT (official PDF confirmation awaited). Scorecard by 19 Dec 2026, 5 PM, till 3 Jan 2027. CBAT tentatively 27 Jan 2027.',
     noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '119 posts',
     officialUrl: RRB_HOME, officialPdfUrl: null,
-    sourceNote: 'Source: Official RRB websites (rrb.indianrailways.gov.in) — zone-wise result notices for CEN 03/2026. Zone-wise shortlisted counts and cutoffs are in each zone official PDF; RailwayPrep does not publish unverified zone counts.',
-    quickAnswerEn: 'The Railway Recruitment Boards have started releasing the RRB Section Controller CBT result for CEN 03/2026 (119 posts) from 18 December 2026, RRB-wise, shortlisting candidates for the Computer Based Aptitude Test (CBAT). The scorecard link is expected live on or before 19 December 2026 at 5 PM and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027.',
-    quickAnswerHi: 'रेलवे भर्ती बोर्डों ने CEN 03/2026 (119 पद) के लिए RRB Section Controller CBT परिणाम 18 दिसंबर 2026 से RRB-वार जारी करना शुरू कर दिया है, जिसमें अभ्यर्थियों को Computer Based Aptitude Test (CBAT) के लिए शॉर्टलिस्ट किया जा रहा है। स्कोरकार्ड लिंक 19 दिसंबर 2026 शाम 5 बजे तक लाइव होने की अपेक्षा है और 3 जनवरी 2027 तक उपलब्ध रहेगा। CBAT संभावित रूप से 27 जनवरी 2027 को है।',
+    circulatingNoticeUrl: 'https://testbook.com/news/rrb-section-controller-result-cen-03-2026/',
+    circulatingNoticeLabel: 'Circulating zone result notices (source page)',
+    sourceNote: 'Zone counts as per circulating notices, official PDF confirmation awaited: Mumbai 48, Ahmedabad 89 and Ranchi 117 candidates shortlisted for CBAT, as reported in circulating result notices on 18 December 2026. Confirm your own status only from your zone official result PDF on rrb.indianrailways.gov.in and the official scorecard link.',
+    quickAnswerEn: 'The Railway Recruitment Boards have started releasing the RRB Section Controller CBT result for CEN 03/2026 (119 posts) from 18 December 2026, RRB-wise, shortlisting candidates for the Computer Based Aptitude Test (CBAT). Zone counts as per circulating notices (official PDF confirmation awaited): Mumbai 48, Ahmedabad 89 and Ranchi 117 candidates shortlisted for CBAT; other zones are awaited. The scorecard link is expected live on or before 19 December 2026 at 5 PM and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027.',
+    quickAnswerHi: 'रेलवे भर्ती बोर्डों ने CEN 03/2026 (119 पद) के लिए RRB Section Controller CBT परिणाम 18 दिसंबर 2026 से RRB-वार जारी करना शुरू कर दिया है, जिसमें अभ्यर्थियों को Computer Based Aptitude Test (CBAT) के लिए शॉर्टलिस्ट किया जा रहा है। Circulating notices के अनुसार zone counts (आधिकारिक PDF पुष्टि awaited): Mumbai 48, Ahmedabad 89 और Ranchi 117 अभ्यर्थी CBAT के लिए शॉर्टलिस्ट; बाकी zones awaited हैं। स्कोरकार्ड लिंक 19 दिसंबर 2026 शाम 5 बजे तक लाइव होने की अपेक्षा है और 3 जनवरी 2027 तक उपलब्ध रहेगा। CBAT संभावित रूप से 27 जनवरी 2027 को है।',
     keyDates: [
       { label: 'CBT result (zone-wise)', value: 'Releasing RRB-wise from 18 December 2026 — check your zone official PDF', status: 'out' },
+      { label: 'Shortlisted for CBAT (circulating counts)', value: 'Mumbai 48 · Ahmedabad 89 · Ranchi 117 — as per circulating notices, official PDF confirmation awaited. Other zones awaited.', status: 'expected' },
       { label: 'Scorecard link', value: 'Expected live on or before 19 December 2026, 5:00 PM; available till 3 January 2027, 11:55 PM', status: 'expected' },
       { label: 'CBAT (tentative)', value: '27 January 2027', status: 'expected' },
       { label: 'Final merit', value: '70% CBT + 30% CBAT; minimum T-score 42 in each CBAT battery', status: 'live' },
     ],
+    detailTable: {
+      title: 'Zone-wise candidates shortlisted for CBAT (circulating notices — official PDF confirmation awaited)',
+      columns: ['RRB zone', 'Shortlisted for CBAT'],
+      rows: [
+        ['RRB Mumbai', '48'],
+        ['RRB Ahmedabad', '89'],
+        ['RRB Ranchi', '117'],
+        ['Other RRB zones', 'Awaited — official confirmation pending'],
+      ],
+      note: 'Counts are as reported in circulating result notices on 18 December 2026 and are labelled circulating until the official zone PDFs are confirmed on rrb.indianrailways.gov.in. Your own qualifying status is confirmed only by your zone result PDF and the official scorecard.',
+    },
     faqs: [
+      { q: 'How many candidates are shortlisted for Section Controller CBAT zone-wise?', a: 'As per circulating result notices (official PDF confirmation awaited), RRB Mumbai has shortlisted 48 candidates, RRB Ahmedabad 89 and RRB Ranchi 117 for the CBAT under CEN 03/2026. Other zones are awaited. Confirm your status from your zone official result PDF and the scorecard link.' },
       { q: 'Is the RRB Section Controller result 2026 out?', a: 'The CEN 03/2026 CBT result started releasing RRB-wise from 18 December 2026, shortlisting candidates for CBAT. Zones publish progressively, so check your own RRB official website for your zone result PDF and cutoff — there is no single All-India cutoff list.' },
       { q: 'When will the Section Controller scorecard link activate?', a: 'The scorecard link is expected live on or before 19 December 2026 at 5:00 PM and remains available till 3 January 2027, 11:55 PM. Log in on the official link with your registration number and date of birth to see percentile and normalised marks.' },
       { q: 'What is the Section Controller CBAT date?', a: 'The Computer Based Aptitude Test (CBAT) is tentatively scheduled on 27 January 2027. Final merit is 70% CBT plus 30% CBAT, and you need a minimum T-score of 42 in each CBAT battery to qualify.' },
@@ -487,8 +559,8 @@ export function noticeBoardOfficialSlide(isHindi = false) {
       ? 'NTPC Graduate सिटी स्लिप लाइव (CEN 06/2026) — परीक्षा 23–31 दिसंबर, ई-कॉल लगभग 19 दिसंबर अपेक्षित'
       : 'NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
     subline: isHindi
-      ? 'Section Controller परिणाम, Station Master व Isolated Categories परीक्षा तिथियाँ भी अपडेट हैं'
-      : 'Section Controller result, Station Master & Isolated Categories exam dates also updated',
+      ? 'Group D 35,600 रिक्तियाँ — circulating पत्र, CEN awaited · Section Controller zone counts भी अपडेट हैं'
+      : 'Group D 35,600 vacancies — circulating letter, CEN awaited · Section Controller zone counts also updated',
     cta: isHindi ? 'सभी अपडेट देखें' : 'View All Updates',
     action: 'cms',
     target: isHindi ? 'hi/railway-updates' : 'railway-updates',
@@ -498,11 +570,14 @@ export function noticeBoardOfficialSlide(isHindi = false) {
 // llms.txt lines — generated at build time from this same data.
 export function officialUpdatesLlmsLines() {
   const lines = [
-    '## Latest official Railway updates (verified 18 December 2026, official RRB/RRC sources only)',
+    '## Latest Railway updates (checked 18 December 2026; official RRB/RRC sources, circulating items clearly labelled with official confirmation awaited)',
     '- [Latest Railway Updates](https://railwayprep.com/railway-updates): All current official RRB updates in one place — results, city slips, admit cards, exam dates, answer keys and open vacancies, each with CEN number, status, key dates and official source link. Hindi version: https://railwayprep.com/hi/railway-updates',
   ];
   for (const u of LATEST_OFFICIAL_UPDATES) {
-    lines.push(`- [${u.headline}](https://railwayprep.com/${u.route}): ${u.quickAnswerEn} Last verified ${OFFICIAL_UPDATES_VERIFIED_ON}. Official source: ${u.officialUrl}`);
+    const src = u.status === 'circulating' || u.circulatingNoticeUrl
+      ? `Circulating notice, official confirmation awaited. Official website to confirm: ${u.officialUrl}`
+      : `Official source: ${u.officialUrl}`;
+    lines.push(`- [${u.headline}](https://railwayprep.com/${u.route}): ${u.quickAnswerEn} Last checked ${OFFICIAL_UPDATES_VERIFIED_ON}. ${src}`);
   }
   return lines;
 }
