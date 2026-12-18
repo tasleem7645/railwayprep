@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity, AlertTriangle, Award, Bell, BookmarkCheck, ChevronRight, Clock, Crown,
-  History, LogIn, MonitorSmartphone, RefreshCw, Route, Send, ShieldAlert,
+  Download, History, LogIn, MonitorSmartphone, Printer, RefreshCw, Route, Send, ShieldAlert,
   TicketCheck, UserCheck, Users, Wallet,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser, resolvePassType } from '../utils/passType';
+import { AdminNotesCard, exportUser360Csv, printUser360 } from './AdminBatch1';
 
 const card = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3.5';
 const rowCls = 'rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs';
@@ -169,9 +170,17 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
               </p>
             </div>
           </div>
-          <button type="button" onClick={load} disabled={loading} className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1.5 shrink-0">
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh
-          </button>
+          <div className="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" disabled={!data} onClick={async () => { try { await exportUser360Csv(data); setActionMsg('User 360 CSV report downloaded.'); } catch (e) { setActionMsg(`Error: ${e.message}`); } }} className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50">
+              <Download className="w-3.5 h-3.5" />Export CSV
+            </button>
+            <button type="button" disabled={!data} onClick={() => { if (!printUser360(data)) setActionMsg('Error: Browser blocked the print popup. Allow popups for this site and try again.'); }} className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50">
+              <Printer className="w-3.5 h-3.5" />Print Report
+            </button>
+            <button type="button" onClick={load} disabled={loading} className="rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white cursor-pointer inline-flex items-center gap-1.5">
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh
+            </button>
+          </div>
         </div>
         <div className="flex flex-wrap gap-1.5 mt-3">
           <PassBadge user={p} />
@@ -243,6 +252,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
 
             {tab === 'overview' && (
               <div className="space-y-4">
+                <AdminNotesCard userId={p.id} />
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <p className={`${label} text-[#EA580C] flex items-center gap-1`}><UserCheck className="w-3.5 h-3.5" />Invited by</p>

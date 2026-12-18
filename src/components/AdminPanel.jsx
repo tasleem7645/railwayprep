@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarDays,
-  CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, LayoutDashboard,
+  AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarClock, CalendarDays,
+  CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, History, LayoutDashboard,
   Megaphone, Plus, Printer, RefreshCw, RotateCcw, Search, Send, Settings,
   ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
@@ -10,6 +10,7 @@ import AdminAddons from './AdminAddons';
 import AdminCmsEditor from './AdminCmsEditor';
 import AdminDrilldownPanel from './AdminDrilldownPanel';
 import AdminStudent360Modal from './AdminStudent360Modal';
+import AdminBatch1View, { Batch1AttentionStrip } from './AdminBatch1';
 import AdminGrowthFunnelView from './AdminGrowthFunnelView';
 import AdminOverridesView from './AdminOverridesView';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
@@ -81,6 +82,8 @@ const ADMIN_DOMAINS = [
       { key: 'support', icon: Flag, title: 'Support Inbox', desc: 'Answer student support tickets', keywords: 'support tickets reply help' },
       { key: 'student', icon: Users, title: 'Student Profiles', desc: 'Deep-dive attempts, points & payments', keywords: 'student lookup profile' },
       { key: 'leaderboard', icon: Crown, title: 'Leaderboard & Wallet Prizes', desc: 'Daily/1-Yr cycles, ₹50/₹100 wallet payouts & exclusions', keywords: 'leaderboard prizes wallet rewards daily yearly' },
+      { key: 'retention', icon: CalendarClock, title: 'Expiry, Checkouts & Follow-ups', desc: 'Pass expiry, inactive PRO, abandoned checkout, online now, top inviters', keywords: 'expiry inactive pro abandoned checkout followup online inviters retention' },
+      { key: 'auditlog', icon: History, title: 'Admin Audit Log', desc: 'Every admin action: when, which student, what changed', keywords: 'audit log admin actions history who changed' },
     ],
   },
   {
@@ -165,6 +168,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [announcement, setAnnouncement] = useState('');
   const [bannerTitle, setBannerTitle] = useState('');
   const [syncingSheets, setSyncingSheets] = useState(false);
+  const [batch1Counts, setBatch1Counts] = useState(null);
   const [connectingBot, setConnectingBot] = useState(false);
 
   // Payments filter state
@@ -230,7 +234,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
   const load = useCallback(async () => {
     if (!admin) return;
-    const [s, pend, p, pay, r, c, set] = await Promise.all([
+    const [s, pend, p, pay, r, c, set, b1] = await Promise.all([
       supabase.rpc('admin_dashboard_stats'),
       supabase.rpc('admin_pending_summary'),
       supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(500),
@@ -238,7 +242,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       supabase.from('question_reports').select('*').order('created_at', { ascending: false }).limit(200),
       supabase.from('cms_content').select('*').order('updated_at', { ascending: false }).limit(200),
       supabase.from('site_settings').select('*'),
+      supabase.rpc('admin_batch1_overview'),
     ]);
+    if (!b1.error) setBatch1Counts(b1.data);
     if (!s.error) setStats(s.data);
     if (!pend.error) setPending(pend.data);
     if (!p.error) setProfiles(p.data || []);
@@ -493,6 +499,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     if (key === 'telegram') return Number(pc.telegram) > 0 ? { text: pc.telegram, urgent: true } : null;
     if (key === 'banners') return Number(pc.banner_expiring) > 0 ? { text: pc.banner_expiring, urgent: true } : null;
     if (key === 'coupons') return Number(pc.coupon_expiring) > 0 ? { text: pc.coupon_expiring, urgent: true } : null;
+    if (key === 'retention') { const n = Number(batch1Counts?.followups_due || 0) + Number(batch1Counts?.paid_not_activated || 0) + Number(batch1Counts?.expiry_7 || 0); return n > 0 ? { text: n, urgent: true } : null; }
     if (key === 'users') return { text: crmTotal || profiles.length, urgent: false };
     if (key === 'cms') return { text: cms.length, urgent: false };
     return null;
@@ -915,6 +922,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   )
                 )}
 
+                <Batch1AttentionStrip counts={batch1Counts} onOpen={() => open('retention')} />
+
                 <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <Stat
                     label="Total Users"
@@ -970,7 +979,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <section aria-label="Control domains" className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-base sm:text-lg font-black text-[#111827] dark:text-[#F8FAFC]">
-                      Control Domains (All 24 Live Tools)
+                      Control Domains (All {ALL_VIEW_ITEMS.length} Live Tools)
                     </h2>
                     <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                       Click any tool directly — zero nested menus
@@ -1646,6 +1655,15 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 ghostCls={ghostCls}
               />
             )}
+            {!subViewOpen && (view === 'retention' || view === 'auditlog') && (
+              <AdminBatch1View
+                key={`${view}-${refreshTick}`}
+                view={view}
+                setMsg={setMsg}
+                onOpen360={(uid, name) => open360(uid, view === 'auditlog' ? 'Back to Audit Log' : 'Back to Expiry & Follow-ups', name)}
+              />
+            )}
+
             {!subViewOpen && ['notify', 'telegram', 'qbank', 'live', 'builder', 'banners', 'coupons', 'student', 'support', 'leaderboard', 'report', 'ai'].includes(view) && (
               <AdminAddons
                 key={`${view}-${refreshTick}`}
