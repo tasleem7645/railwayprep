@@ -34,6 +34,9 @@ const questionModules = import.meta.glob([
   './sscchsl/chapters/*.json',
   // SSC CHSL Tier-II paper files (in sscchsl/) + pooled chapter files.
   './sscchsl/chapters-tier2/*.json',
+  // SSC Delhi Police Constable 2025 shift files + pooled chapter files.
+  './sscdp/*.json',
+  './sscdp/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();
