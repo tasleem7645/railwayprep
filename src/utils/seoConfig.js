@@ -943,6 +943,7 @@ const FREE_PAGE_COPY = [
   ['tools/rrb-zone-finder', 'RRB Zone Finder — Find Your Railway Recruitment Board', 'RRB ज़ोन खोज — अपना रेलवे भर्ती बोर्ड खोजें', 'Select your state to find your nearest RRB zone among all 21 Railway Recruitment Boards and open its official website, vacancy, admit card and result page.', 'अपना राज्य चुनें और सभी 21 रेलवे भर्ती बोर्डों में से निकटतम RRB ज़ोन तथा उसका आधिकारिक वेबसाइट, रिक्ति, एडमिट कार्ड और परिणाम पृष्ठ देखें।'],
   ['tools/ssc-cgl-dest-typing-test', 'SSC CGL DEST Typing Practice — 2,000 Key Depressions in 15 Minutes', 'SSC CGL DEST टाइपिंग अभ्यास — 15 मिनट में 2,000 की-डिप्रेशन', 'Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes, key-depression count and error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. Qualifying test, no login required.', 'मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, की-डिप्रेशन गिनती और UR 20%, OBC/EWS 25% व अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-chsl-typing-test', 'SSC CHSL Typing / Skill Practice — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'SSC CHSL टाइपिंग / स्किल अभ्यास — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm in Mangal font (10 minutes), DEO skill 8,000 and 15,000 key depressions per hour (15 minutes), with speed and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm Mangal फ़ॉन्ट में (10 मिनट), DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा (15 मिनट), गति और त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-stenographer-skill-test', 'SSC Stenographer Dictation Skill Tool — Grade C 100 wpm, Grade D 80 wpm', 'SSC Stenographer डिक्टेशन स्किल टूल — Grade C 100 wpm, Grade D 80 wpm', 'Free SSC Stenographer Grade C & D dictation skill practice: 10-minute dictation at 100 wpm (Grade C) and 80 wpm (Grade D) in English and Hindi, then transcription typing with official time presets (C 40/55 min, D 50/65 min, Hindi Mangal) and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC Stenographer Grade C व D डिक्टेशन स्किल अभ्यास: English व हिंदी में 100 wpm (Grade C) और 80 wpm (Grade D) पर 10 मिनट डिक्टेशन, फिर आधिकारिक समय (C 40/55 मिनट, D 50/65 मिनट, हिंदी Mangal) में ट्रांसक्रिप्शन टाइपिंग, त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test', 'Railway Typing Test', 'रेलवे टाइपिंग टेस्ट', 'Check your 60-second typing speed and accuracy for railway typing tests. No login required.', 'रेलवे टाइपिंग टेस्ट के लिए 60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute', 'Fix Questions, Earn Points — Student Contribution', 'प्रश्न सुधारें, पॉइंट अर्जित करें — छात्र योगदान', 'Correct an error, or submit a new question or notes, and earn points after review. 100 points give 7 days of Pass Pro.', 'कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें। 100 पॉइंट पर 7 दिन का Pass Pro मिलता है।'],
   ['open-question-bank', 'Open Question Bank for Teachers and Blogs', 'शिक्षकों और ब्लॉग के लिए खुला प्रश्न बैंक', 'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link.', 'शिक्षक, ब्लॉग और चैनल RailwayPrep के खुले पिछले वर्ष प्रश्न पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -1028,7 +1029,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 5,860+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,050+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1038,9 +1039,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (5,860+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    title: 'Railway & SSC CBT Mock Tests (6,050+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
     description:
-      'Attempt 5,860+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      'Attempt 6,050+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1207,6 +1208,16 @@ export const SEO_ROUTES = [
       'SSC Selection Post Phase-13 previous-year papers: 20 papers held 24–31 Jul 2025 (Matriculation 7, Higher Secondary 7, Graduation 6; 30 Jul Graduation paper not available) as 201 full, sectional and chapter-wise tests (61 free), levels kept separate. Pattern 100 questions, 200 marks, 60 minutes, General Intelligence 25 + General Awareness 25 + Quantitative Aptitude 25 + English Language 25, +2 / −0.50, Part-D English only, 15+15+15+15 sectional timer (current pattern; Phase-13 had a single timer). 2,423 tentative vacancies in Phase-13; Phase-15 not announced.',
     keywords:
       'SSC Selection Post mock test, SSC Selection Post Phase 13 previous year paper, Selection Post Matriculation paper, Selection Post Higher Secondary paper, Selection Post Graduation paper, SSC Selection Post test series, SSC Selection Post exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-stenographer',
+    path: '/ssc-stenographer',
+    title: 'SSC Stenographer Grade C & D Mock Tests: 15 Papers + Free Dictation Skill Tool | RailwayPrep PRO',
+    description:
+      'SSC Stenographer Grade C & D previous-year papers: 9 shifts of 2025 (6–8 Aug 2025; 11 Aug shifts not available) + 6 shifts of 2024 (10–11 Dec 2024) as 187 full, sectional and chapter-wise tests (37 free) with a free dictation skill tool (Grade C 100 wpm / Grade D 80 wpm). Pattern 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + English 100, +1 / −0.25, Part-C English only, 30+30+60 sectional timer. 1,275 vacancies in 2026; result awaited.',
+    keywords:
+      'SSC Stenographer mock test, SSC Stenographer previous year paper, Stenographer Grade C D test series, SSC Stenographer dictation practice, stenographer skill test, SSC Stenographer exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1535,6 +1546,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-stenographer',
+    path: '/hi/ssc-stenographer',
+    lang: 'hi',
+    title: 'SSC Stenographer Grade C व D मॉक टेस्ट: 15 पेपर + मुफ़्त डिक्टेशन स्किल टूल हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Stenographer Grade C व D पिछले वर्ष के पेपर: 2025 की 9 शिफ्ट (6–8 अगस्त 2025; 11 अगस्त शिफ्ट उपलब्ध नहीं) + 2024 की 6 शिफ्ट (10–11 दिसंबर 2024), 187 फुल, सेक्शनल और अध्यायवार टेस्ट (37 मुफ़्त), मुफ़्त डिक्टेशन स्किल टूल (Grade C 100 wpm / Grade D 80 wpm) के साथ। पैटर्न 200 प्रश्न, 200 अंक, 120 मिनट, तर्कशक्ति 50 + सामान्य जागरूकता 50 + English 100, +1 / −0.25, Part-C केवल English, 30+30+60 सेक्शनल टाइमर। 2026 में 1,275 रिक्तियाँ; परिणाम प्रतीक्षित।',
+    keywords: 'SSC Stenographer मॉक टेस्ट हिंदी, Stenographer पिछले वर्ष पेपर, SSC Stenographer टेस्ट सीरीज़, Stenographer डिक्टेशन अभ्यास, SSC Stenographer परीक्षा पैटर्न हिंदी',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1654,7 +1675,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 5,860+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,050+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1937,8 +1958,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -1971,6 +1992,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-delhi-police-constable': { en: '/ssc-delhi-police-constable', hi: '/hi/ssc-delhi-police-constable' },
   'ssc-selection-post': { en: '/ssc-selection-post', hi: '/hi/ssc-selection-post' },
   'hi/ssc-selection-post': { en: '/ssc-selection-post', hi: '/hi/ssc-selection-post' },
+  'ssc-stenographer': { en: '/ssc-stenographer', hi: '/hi/ssc-stenographer' },
+  'hi/ssc-stenographer': { en: '/ssc-stenographer', hi: '/hi/ssc-stenographer' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
