@@ -3,17 +3,18 @@
 // Sources / honesty:
 // - Zone-wise DV shortlist status, counts and official PDF links:
 //   verified 17 Dec 2026 from each zone's official notice on
-//   rrb.indianrailways.gov.in (18 RRB regions out, 2 awaited;
+//   rrb.indianrailways.gov.in (19 RRB regions out, 1 awaited;
 //   Kolkata, Malda, Muzaffarpur, Ranchi, Ajmer, Bhopal, Bilaspur and
 //   Mumbai added 17 Dec 2026 from their official notice PDFs dated
-//   16-17 Dec 2026; Chandigarh and Jammu-Srinagar still awaited). Shortlisted roll numbers extracted from those PDFs
+//   16-17 Dec 2026; Jammu-Srinagar added 18 Dec 2026 from its official
+//   notice PDF dated 17 Dec 2026 (8 shortlisted); Chandigarh still awaited). Shortlisted roll numbers extracted from those PDFs
 //   live in src/data/alpCbatShortlist.js; every extracted count matched
 //   the total printed in its PDF exactly. No cutoff numbers are
 //   reproduced here; category cutoffs are in each zone's official PDF.
 // - Scorecard login is the official Digialm link shared in the RRB
 //   notice. CBAT has no answer key: the scorecard shows marks only.
 
-export const ALP_CBAT_LAST_UPDATED = '17 December 2026';
+export const ALP_CBAT_LAST_UPDATED = '18 December 2026';
 
 export const ALP_CBAT_SCORECARD = {
   cen: 'CEN 01/2025',
@@ -56,6 +57,7 @@ const PDF_SIZES = {
   bhopal: '1007 KB',
   bilaspur: '916 KB',
   mumbai: '1.24 MB',
+  'jammu-srinagar': '294 KB',
 };
 
 // 20 participating RRBs for CEN 01/2025 (RRB Bengaluru has no ALP posts
@@ -79,8 +81,8 @@ export const ALP_CBAT_ZONES = [
   zone('RRB Bhopal', 664, 'out', 'https://rrbbhopal.gov.in', 'Official website'),
   zone('RRB Bilaspur', 1068, 'out', 'https://rrbbilaspur.gov.in', 'Official website'),
   zone('RRB Mumbai', 740, 'out', 'https://www.rrbmumbai.gov.in', 'Official website'),
+  zone('RRB Jammu-Srinagar', 8, 'out', 'https://rrb.indianrailways.gov.in/jammu', 'Official website'),
   zone('RRB Chandigarh', null, 'awaited', 'https://www.rrbcdg.gov.in', 'Official website'),
-  zone('RRB Jammu-Srinagar', null, 'awaited', 'https://www.rrbjammu.nic.in', 'Official website'),
 ];
 
 export const ALP_CBAT_DV_CHECKLIST = [
@@ -100,7 +102,7 @@ export const ALP_CBAT_FAQS = [
   },
   {
     q: 'Is the RRB ALP CBAT final result out?',
-    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Eighteen RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri, Thiruvananthapuram, Bhubaneswar, Kolkata, Malda, Muzaffarpur, Ranchi, Ajmer, Bhopal, Bilaspur and Mumbai) have published their lists; Chandigarh and Jammu-Srinagar are awaited. Use the roll-number check above, or open the official result PDF for your zone from the table.',
+    a: 'Yes. The CBAT result and Document Verification shortlist for CEN 01/2025 started coming zone-wise on 16 December 2026. Nineteen RRB regions (Ahmedabad, Prayagraj, Chennai, Gorakhpur, Guwahati, Patna, Secunderabad, Siliguri, Thiruvananthapuram, Bhubaneswar, Kolkata, Malda, Muzaffarpur, Ranchi, Ajmer, Bhopal, Bilaspur, Mumbai and Jammu-Srinagar) have published their lists; Chandigarh is awaited. Use the roll-number check above, or open the official result PDF for your zone from the table.',
   },
   {
     q: 'How do I check if my roll number is shortlisted for DV?',
