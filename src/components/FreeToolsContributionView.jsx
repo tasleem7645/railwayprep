@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient';
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
   'tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator',
-  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test',
+  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test',
   'contribute','open-question-bank',
 ];
 export const isFreeToolsRoute = (k='') => FREE_TOOL_KEYS.includes(String(k).replace(/^hi\//,''));
@@ -18,6 +18,7 @@ const TOOLS = [
   ['tools/railway-marks-normalisation-calculator','Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर','Calculate your raw score from correct and incorrect answers, with an honest normalisation estimate.','सही और गलत उत्तरों से अपना रॉ स्कोर निकालें, नॉर्मलाइज़ेशन के ईमानदार अनुमान के साथ।'],
   ['tools/rrb-zone-finder','RRB Zone Finder','अपना RRB ज़ोन खोजें','Select your state to find your nearest RRB zone and view its page.','अपना राज्य चुनें और निकटतम RRB ज़ोन तथा उसका पृष्ठ देखें।'],
   ['tools/ssc-cgl-dest-typing-test','SSC CGL DEST Typing Practice','SSC CGL DEST टाइपिंग अभ्यास','Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes with error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. No login required.','मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, UR 20%, OBC/EWS 25% और अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-chsl-typing-test','SSC CHSL Typing / Skill Practice','SSC CHSL टाइपिंग / स्किल अभ्यास','Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm (Mangal) in 10 minutes, DEO skill 8,000 and 15,000 key depressions per hour in 15 minutes, with speed and error percentage. No login required.','मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm (Mangal) 10 मिनट में, DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा 15 मिनट में, गति और त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test','Typing Test + CBAT','टाइपिंग टेस्ट + CBAT','Check your 60-second typing speed and accuracy. No login required.','60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute','Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें','Correct an error, or submit a new question or notes, and earn points after review.','कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें।'],
   ['open-question-bank','Open Question Bank','खुला प्रश्न बैंक','Teachers, blogs and channels may use our open PYQ pages with credit and a link.','शिक्षक, ब्लॉग और चैनल हमारे खुले PYQ पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -203,6 +204,105 @@ function DestTyping({lang, nav}) {
       <button onClick={() => nav('ssc-cgl-tier-2')} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</button>
     </div>
   </div><Cta nav={nav} lang={lang} path="/tools/ssc-cgl-dest-typing-test" shareText={`My SSC CGL DEST practice: ${depressions} key depressions, ${errorPct.toFixed(1)}% errors. Practise free without logging in:`} /></div>;
+}
+// SSC CHSL Tier-II Typing/Skill practice — separate from the CGL DEST tool.
+// Presets per CHSL notice: LDC/JSA English 35 wpm / Hindi 30 wpm (Mangal),
+// 10 minutes; DEO 8,000 key depressions/hour (~2,000 passage) and Para 8.1
+// DEO 15,000/hour (~3,700-4,000 passage), 15 minutes. The notice states no
+// official error cap, so this tool shows error % and speed-target met/not
+// met only; SSC fixes the final qualifying standard.
+const CHSL_EN_PASSAGE = 'The Staff Selection Commission conducts the Combined Higher Secondary Level Examination to recruit candidates for posts such as Lower Division Clerk, Junior Secretariat Assistant and Data Entry Operator in ministries, departments and organisations of the Government of India. Tier-I is a shortlisting examination, while Tier-II decides the final merit. In Tier-II, mathematical abilities and reasoning together form the first section, and English language with general awareness forms the second section. Computer knowledge and the typing or skill test are qualifying in nature, but a candidate who fails to qualify in any section cannot be considered for final selection. For the typing test, a candidate for the post of Lower Division Clerk must type at a speed of thirty-five words per minute in English or thirty words per minute in Hindi. Data Entry Operators are tested on key depressions per hour instead of words per minute. Regular practice on a standard keyboard with correct finger placement is the surest way to build both speed and accuracy. Short daily sessions are better than one long session in a week. First aim for complete accuracy at a comfortable speed, and then gradually increase the pace while keeping errors low. In the examination hall, remain calm, read the passage quickly before starting, and do not stop to correct every small mistake, because the clock does not wait for anyone. Consistent effort over several months, honest revision of weak areas and careful analysis of every practice session will steadily raise your performance. Candidates should also read the official notification completely, check the eligibility conditions for every post and keep their documents ready well before the document verification stage. A candidate who practises a little every day, measures speed honestly and works on accuracy before chasing higher speed will find the skill test far easier on the day of the examination.';
+const CHSL_HI_PASSAGE = 'कर्मचारी चयन आयोग भारत सरकार के मंत्रालयों, विभागों और संगठनों में अवर श्रेणी लिपिक, कनिष्ठ सचिवालय सहायक और डाटा एंट्री ऑपरेटर जैसे पदों पर भर्ती के लिए संयुक्त उच्चतर माध्यमिक स्तर परीक्षा आयोजित करता है। टियर-एक छँटनी परीक्षा है, जबकि टियर-दो में अंतिम मेरिट तय होती है। टियर-दो में गणितीय योग्यता और तर्कशक्ति मिलकर पहला अनुभाग बनाते हैं तथा अंग्रेजी भाषा और सामान्य जागरूकता दूसरा अनुभाग बनाते हैं। कंप्यूटर ज्ञान और टाइपिंग या कौशल परीक्षण अर्हक प्रकृति के हैं, परंतु किसी भी अनुभाग में अर्हता प्राप्त न करने वाला अभ्यर्थी अंतिम चयन के लिए विचार नहीं किया जा सकता। टाइपिंग परीक्षण में अवर श्रेणी लिपिक पद के अभ्यर्थी को अंग्रेजी में पैंतीस शब्द प्रति मिनट अथवा हिंदी में तीस शब्द प्रति मिनट की गति से टाइप करना होता है। नियमित अभ्यास, सही उँगली स्थिति और धैर्य ही गति और शुद्धता बढ़ाने का सबसे अच्छा मार्ग है। प्रतिदिन छोटे सत्र सप्ताह में एक लंबे सत्र से बेहतर होते हैं। पहले आरामदायक गति पर पूर्ण शुद्धता का लक्ष्य रखें, फिर धीरे-धीरे गति बढ़ाएँ और त्रुटियाँ कम रखें। परीक्षा भवन में शांत रहें, आरंभ करने से पहले गद्यांश को शीघ्र पढ़ें और प्रत्येक छोटी त्रुटि सुधारने के लिए न रुकें, क्योंकि समय किसी की प्रतीक्षा नहीं करता। कई महीनों का निरंतर प्रयास और हर अभ्यास सत्र का सावधानीपूर्वक विश्लेषण आपके प्रदर्शन को निरंतर बढ़ाएगा।';
+const CHSL_DEO_PASSAGE = CHSL_EN_PASSAGE;
+const CHSL_DEO15_PASSAGE = CHSL_EN_PASSAGE + ' ' + CHSL_EN_PASSAGE.replace('Combined Higher Secondary Level Examination', 'CHSL examination');
+const CHSL_PRESETS = [
+  { key: 'ldc-en', minutes: 10, kind: 'wpm', target: 35, passage: CHSL_EN_PASSAGE,
+    label: 'LDC/JSA English — 35 wpm · 10 min', labelHi: 'LDC/JSA English — 35 wpm · 10 मिनट' },
+  { key: 'ldc-hi', minutes: 10, kind: 'wpm', target: 30, passage: CHSL_HI_PASSAGE,
+    label: 'LDC/JSA Hindi — 30 wpm · 10 min (Mangal)', labelHi: 'LDC/JSA हिंदी — 30 wpm · 10 मिनट (Mangal)' },
+  { key: 'deo-8000', minutes: 15, kind: 'kdph', target: 8000, passage: CHSL_DEO_PASSAGE,
+    label: 'DEO Skill — 8,000 key depressions/hour · 15 min', labelHi: 'DEO स्किल — 8,000 की-डिप्रेशन/घंटा · 15 मिनट' },
+  { key: 'deo-15000', minutes: 15, kind: 'kdph', target: 15000, passage: CHSL_DEO15_PASSAGE,
+    label: 'DEO (Para 8.1) — 15,000 key depressions/hour · 15 min', labelHi: 'DEO (Para 8.1) — 15,000 की-डिप्रेशन/घंटा · 15 मिनट' },
+];
+function ChslTyping({lang, nav}) {
+  const hi = lang === 'hi';
+  const [presetKey, setPresetKey] = useState('ldc-en');
+  const preset = CHSL_PRESETS.find((p) => p.key === presetKey) || CHSL_PRESETS[0];
+  const passage = preset.passage;
+  const totalSecs = preset.minutes * 60;
+  const [text, setText] = useState('');
+  const [start, setStart] = useState(null);
+  const [now, setNow] = useState(null);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!start || done) return undefined;
+    const t = setInterval(() => {
+      const n = Date.now(); setNow(n);
+      if (n - start >= totalSecs * 1000) setDone(true);
+    }, 500);
+    return () => clearInterval(t);
+  }, [start, done, totalSecs]);
+  const reset = (key) => { if (key) setPresetKey(key); setText(''); setStart(null); setNow(null); setDone(false); };
+  const elapsed = start ? Math.min(totalSecs, Math.max(1, Math.floor(((done && now ? now : (now || start)) - start) / 1000))) : 0;
+  const remain = totalSecs - elapsed;
+  const mm = String(Math.floor(remain / 60)).padStart(2, '0');
+  const ss = String(remain % 60).padStart(2, '0');
+  const depressions = text.length;
+  const errors = [...text].filter((ch, i) => ch !== passage[i]).length;
+  const errorPct = depressions ? (100 * errors / depressions) : 0;
+  const wpm = elapsed ? Math.round((depressions / 5) / (elapsed / 60)) : 0;
+  const kdph = elapsed ? Math.round(depressions / (elapsed / 3600)) : 0;
+  const speed = preset.kind === 'wpm' ? wpm : kdph;
+  const completed = depressions >= passage.length;
+  const targetMet = done && speed >= preset.target;
+  const finish = () => { if (start) { setNow(Date.now()); setDone(true); } };
+  return <div className="space-y-5"><div className={card}>
+    <p className="text-sm text-[#3D4A57] leading-relaxed">{hi
+      ? 'SSC CHSL Tier-II Typing/Skill केवल अर्हक है और मेरिट /360 में कभी नहीं जुड़ता। LDC/JSA: English टाइपिंग 35 wpm या हिंदी टाइपिंग 30 wpm (Mangal फ़ॉन्ट), 10 मिनट। DEO: 8,000 की-डिप्रेशन प्रति घंटा, और निर्दिष्ट विभागों (Para 8.1) हेतु 15,000 प्रति घंटा, 15 मिनट। नोटिस में कोई आधिकारिक त्रुटि सीमा नहीं दी गई है, इसलिए यहाँ त्रुटि प्रतिशत और गति लक्ष्य पूरा हुआ या नहीं — केवल यही दिखाया गया है; अंतिम अर्हक मानक SSC तय करता है।'
+      : 'SSC CHSL Tier-II Typing/Skill is qualifying only and never adds to the merit /360. LDC/JSA: English typing 35 wpm or Hindi typing 30 wpm (Mangal font), 10 minutes. DEO: 8,000 key depressions per hour, and 15,000 per hour for the specified departments (Para 8.1), 15 minutes. The notice states no official error cap, so this tool shows your error percentage and whether the speed target is met — SSC fixes the final qualifying standard.'}</p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={hi ? 'टाइपिंग प्रीसेट चुनें' : 'Choose typing preset'}>
+      {CHSL_PRESETS.map((p) => (
+        <button key={p.key} onClick={() => reset(p.key)}
+          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43]' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}>
+          {hi ? p.labelHi : p.label}
+        </button>
+      ))}
+    </div>
+    {presetKey === 'ldc-hi' && (
+      <p className="rounded-xl bg-[#FFF7F0] border border-[#F3C9A8] p-4 text-sm text-[#3D4A57] leading-relaxed">
+        {hi
+          ? 'महत्वपूर्ण: असली परीक्षा में हिंदी टाइपिंग Mangal फ़ॉन्ट में InScript कीबोर्ड लेआउट पर होती है। यहाँ अभ्यास के लिए आप अपने डिवाइस का हिंदी कीबोर्ड उपयोग कर सकते हैं, परंतु फोनेटिक (Roman से हिंदी) टाइपिंग असली परीक्षा से अलग होती है — परीक्षा से पहले डेस्कटॉप/लैपटॉप पर InScript लेआउट का अभ्यास अवश्य करें। यह टूल डेस्कटॉप पर सबसे अच्छा चलता है; फोन पर गति वास्तविक परीक्षा जैसी नहीं मापी जा सकती।'
+          : 'Important: in the real exam, Hindi typing is in Mangal font on the InScript keyboard layout. You may practise here with your device Hindi keyboard, but phonetic (Roman-to-Hindi) typing is different from the real exam — practise the InScript layout on a desktop/laptop before the exam. This tool works best on desktop; speed on a phone does not match exam conditions.'}
+      </p>
+    )}
+    <p className="text-[#102A43] font-black text-lg tabular-nums">{hi ? 'शेष समय' : 'Time left'}: {mm}:{ss}</p>
+    <p className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] leading-relaxed select-none" aria-label="Typing passage">{passage}</p>
+    <textarea disabled={done} rows={8} className={inp}
+      placeholder={hi ? 'यहाँ टाइप करना शुरू करें — टाइमर स्वतः प्रारंभ हो जाएगा' : 'Start typing here — the timer will begin automatically'}
+      value={text}
+      onChange={(e) => { if (!start) { setStart(Date.now()); setNow(Date.now()); } const v = e.target.value.slice(0, passage.length); setText(v); if (v.length >= passage.length) { setNow(Date.now()); setDone(true); } }} />
+    <p className="text-[#102A43] font-bold tabular-nums">
+      {preset.kind === 'wpm'
+        ? <>{hi ? 'गति' : 'Speed'}: {wpm} wpm ({hi ? 'लक्ष्य' : 'target'} {preset.target} wpm)</>
+        : <>{hi ? 'की-डिप्रेशन' : 'Key depressions'}: {depressions} / {passage.length} • {kdph.toLocaleString('en-IN')} {hi ? 'प्रति घंटा' : 'per hour'} ({hi ? 'लक्ष्य' : 'target'} {preset.target.toLocaleString('en-IN')})</>}
+      {' '}• {hi ? 'त्रुटियाँ' : 'Errors'}: {errors} • {hi ? 'त्रुटि प्रतिशत' : 'Error %'}: {errorPct.toFixed(1)}%
+    </p>
+    {done && (
+      <p className={`rounded-xl p-4 font-bold ${targetMet ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEE2E2] text-[#B91C1C]'}`}>
+        {targetMet
+          ? (hi ? `गति लक्ष्य पूरा हुआ (अभ्यास): ${preset.kind === 'wpm' ? `${wpm} wpm` : `${kdph.toLocaleString('en-IN')} की-डिप्रेशन/घंटा`}, त्रुटि ${errorPct.toFixed(1)}%। अंतिम अर्हक मानक SSC तय करता है।`
+                : `Speed target met (practice): ${preset.kind === 'wpm' ? `${wpm} wpm` : `${kdph.toLocaleString('en-IN')} key depressions/hour`}, errors ${errorPct.toFixed(1)}%. SSC fixes the final qualifying standard.`)
+          : (hi ? `गति लक्ष्य अभी पूरा नहीं हुआ (अभ्यास): ${preset.kind === 'wpm' ? `${wpm} wpm (लक्ष्य ${preset.target})` : `${kdph.toLocaleString('en-IN')} की-डिप्रेशन/घंटा (लक्ष्य ${preset.target.toLocaleString('en-IN')})`}${completed ? '' : ', गद्यांश अधूरा रहा'}, त्रुटि ${errorPct.toFixed(1)}%। रोज़ अभ्यास करें और फिर प्रयास करें।`
+                : `Speed target not met yet (practice): ${preset.kind === 'wpm' ? `${wpm} wpm (target ${preset.target})` : `${kdph.toLocaleString('en-IN')} key depressions/hour (target ${preset.target.toLocaleString('en-IN')})`}${completed ? '' : ', passage incomplete'}, errors ${errorPct.toFixed(1)}%. Practise daily and try again.`)}
+      </p>
+    )}
+    <div className="flex flex-wrap gap-2">
+      {!done && start && <button onClick={finish} className="px-3 py-2 rounded-lg bg-[#C24E0A] text-white text-sm font-bold">{hi ? 'जमा करें और परिणाम देखें' : 'Submit and see result'}</button>}
+      <button onClick={() => reset()} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'पुनः प्रयास करें' : 'Try again'}</button>
+      <button onClick={() => nav('ssc-chsl')} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'SSC CHSL मॉक टेस्ट' : 'SSC CHSL Mock Tests'}</button>
+    </div>
+  </div><Cta nav={nav} lang={lang} path="/tools/ssc-chsl-typing-test" shareText={`My SSC CHSL typing practice: ${preset.kind === 'wpm' ? `${wpm} wpm` : `${kdph} key depressions/hour`}, ${errorPct.toFixed(1)}% errors. Practise free without logging in:`} /></div>;
 }
 // Contribution type values are submitted to the backend (issue_type), so they
 // are kept unchanged; only the visible labels are professional copy.
@@ -420,7 +520,7 @@ function Hub({lang,nav}) {
 const TITLES={
  'tools/free-railway-tools':['Free Railway Tools','मुफ़्त रेलवे टूल्स'],'tools/railway-eligibility-checker':['Railway Eligibility Checker','रेलवे पात्रता जाँच'],
  'tools/railway-salary-calculator':['Railway Salary Calculator','रेलवे वेतन कैलकुलेटर'],'tools/railway-marks-normalisation-calculator':['Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर'],
- 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],
+ 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],'tools/ssc-chsl-typing-test':['SSC CHSL Tier-II Typing / Skill Practice','SSC CHSL Tier-II टाइपिंग / स्किल अभ्यास'],
  'contribute':['Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें'],'open-question-bank':['Open Question Bank','खुला प्रश्न बैंक']};
 export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpenAuth}) {
   const lang=String(routeKey).startsWith('hi/')?'hi':'en';
@@ -441,6 +541,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/rrb-zone-finder' && <Zone lang={lang} nav={nav} />}
     {key==='tools/railway-typing-test' && <Typing lang={lang} nav={nav} />}
     {key==='tools/ssc-cgl-dest-typing-test' && <DestTyping lang={lang} nav={nav} />}
+    {key==='tools/ssc-chsl-typing-test' && <ChslTyping lang={lang} nav={nav} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;

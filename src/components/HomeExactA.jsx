@@ -423,11 +423,11 @@ export default function HomeExactA({
     },
     {
       id: 'ssc-chsl',
-      title: 'SSC CHSL Tier-I',
-      sub: 'CHSL (10+2) · 2025 Shifts',
-      pill: '15+15+15+15 Timer',
+      title: 'SSC CHSL (Tier-I + Tier-II)',
+      sub: 'CHSL (10+2) · Tier-I Shifts + Tier-II PYQ + Typing',
+      pill: 'Merit 360',
       pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-      meta: '469 Tests  •  50 Shifts  •  67 Free',
+      meta: '532 Tests  •  Tier-I 469 + Tier-II 63  •  81 Free',
       action: () => openAction('ssc-chsl'),
     },
   ];
@@ -1010,7 +1010,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 4,720+ →
+              Browse All 4,780+ →
             </button>
           </div>
 

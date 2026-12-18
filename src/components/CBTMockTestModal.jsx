@@ -778,6 +778,7 @@ export default function CBTMockTestModal({
     const isMts = test.examYear === 'ssc-mts-2025';
     const isCgl = test.examYear === 'ssc-cgl-tier2';
     const isChsl = test.examYear === 'ssc-chsl-2025';
+    const isChsl2 = test.examYear === 'ssc-chsl-tier2';
 
     return (
       <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col justify-between overflow-y-auto overscroll-contain`}>
@@ -833,7 +834,9 @@ export default function CBTMockTestModal({
               <div className="flex items-start gap-2.5">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>
-                  {isChsl ? (
+                  {isChsl2 ? (
+                    <>SSC CHSL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+3</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-1</strong> for each wrong answer. Merit is <strong>360</strong> (Section-I Maths + Reasoning 180 + Section-II English + General Awareness 180); Computer Knowledge and Typing/Skill are <strong>qualifying only</strong> and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). The English section is in English only, like the real exam; other sections can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
+                  ) : isChsl ? (
                     <>SSC CHSL Tier-I marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+2</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.50</strong> for each wrong answer. Tier-I is <strong>shortlisting only</strong> — final merit is decided in Tier-II (360 marks), with Computer Knowledge and Typing/Skill qualifying separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer (2026 pattern):</strong> English 15, General Intelligence 15, Quantitative Aptitude 15, General Awareness 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
                   ) : isCgl ? (
                     <>SSC CGL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks}</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> for each wrong answer. Paper-I merit is <strong>390</strong> (Section-I 180 + Section-II 210); Computer Knowledge is <strong>qualifying only</strong> and every section must be qualified separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English. DEST is a separate qualifying typing test.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
@@ -1167,7 +1170,7 @@ export default function CBTMockTestModal({
                       aria-label="Question language"
                       value={currentQLang}
                       disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
+                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >
@@ -1670,7 +1673,7 @@ export default function CBTMockTestModal({
 
             <div className="text-xs text-[#1C2733] dark:text-[#CBD5E1] space-y-2.5 leading-relaxed">
               <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
-              <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-chsl-2025' ? 'Tier-I shortlisting only, +2 / -0.50, 15+15+15+15 sectional timer. Final merit is Tier-II /360; Computer and Typing/Skill qualifying separately. English section is in English only.' : test.examYear === 'ssc-cgl-tier2' ? 'Paper-I merit 390 (Section-I 180 + Section-II 210), +3 / -1. Computer Knowledge qualifying only; every section must be qualified separately. English section is in English only. JSO/AAO papers: +2 / -0.50, combined merit /590.' : test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
+              <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-chsl-tier2' ? 'Tier-II merit 360 (Section-I 180 + Section-II 180), +3 / -1, sectional timer 30/30/40/20/15. Computer Knowledge and Typing/Skill qualifying only; every section must be qualified separately. English section is in English only.' : test.examYear === 'ssc-chsl-2025' ? 'Tier-I shortlisting only, +2 / -0.50, 15+15+15+15 sectional timer. Final merit is Tier-II /360; Computer and Typing/Skill qualifying separately. English section is in English only.' : test.examYear === 'ssc-cgl-tier2' ? 'Paper-I merit 390 (Section-I 180 + Section-II 210), +3 / -1. Computer Knowledge qualifying only; every section must be qualified separately. English section is in English only. JSO/AAO papers: +2 / -0.50, combined merit /590.' : test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
               <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
               {isSectionalTest && (
                 <p>• <strong>Sectional Timer:</strong> Each section has its own time. You may press <strong>Submit Section</strong> to finish a section early and move to the next — after that you cannot return to it, and its remaining time does not carry forward. The next section always starts with its full time.</p>

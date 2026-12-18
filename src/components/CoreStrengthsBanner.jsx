@@ -26,10 +26,10 @@ function resolveExamContext(routeKey = '') {
     const isGd = k.includes('ssc-gd');
     return {
       isSsc: true,
-      examLabel: isChsl ? 'SSC CHSL Tier-I' : isCgl ? 'SSC CGL Tier-II' : isMts ? 'SSC MTS' : isGd ? 'SSC GD' : 'SSC',
+      examLabel: isChsl ? 'SSC CHSL (Tier-I + Tier-II)' : isCgl ? 'SSC CGL Tier-II' : isMts ? 'SSC MTS' : isGd ? 'SSC GD' : 'SSC',
       mockTab: isChsl ? 'ssc-chsl' : isCgl ? 'ssc-cgl-tier-2' : isMts ? 'ssc-mts' : 'ssc-gd',
       mockHref: isChsl ? '/ssc-chsl' : isCgl ? '/ssc-cgl-tier-2' : isMts ? '/ssc-mts' : '/ssc-gd',
-      mockTag: isChsl ? '469 SSC CHSL TIER-I TESTS' : isCgl ? '160 SSC CGL TIER-II TESTS' : isMts ? '409 SSC MTS TESTS' : '567 SSC GD TESTS',
+      mockTag: isChsl ? '532 SSC CHSL TESTS' : isCgl ? '160 SSC CGL TIER-II TESTS' : isMts ? '409 SSC MTS TESTS' : '567 SSC GD TESTS',
       otherLabel: isChsl || isCgl || isMts ? 'SSC GD' : 'SSC MTS',
       otherTab: isChsl || isCgl || isMts ? 'ssc-gd' : 'ssc-mts',
       otherHref: isChsl || isCgl || isMts ? '/ssc-gd' : '/ssc-mts',
@@ -171,7 +171,7 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
       },
       icon: ClipboardList,
       tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-      tag: '4,720+ CBT MOCKS',
+      tag: '4,780+ CBT MOCKS',
       title: isHi ? `${ctx.examLabel} CBT टेस्ट सीरीज़` : `${ctx.examLabel} CBT Mock Test Series`,
       desc: isHi
         ? 'CBT-1, CBT-2, ट्रेड टेस्ट और साल-वार फुल/सेक्शनल पेपर हिंदी व अंग्रेज़ी में।'
