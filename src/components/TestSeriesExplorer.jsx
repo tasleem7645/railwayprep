@@ -893,27 +893,7 @@ export default function TestSeriesExplorer({
         )}
 
         {/* MAIN TEST GRID OR SPECIAL STAGE CONTENT (CBAT / Subject Practice) */}
-        {effectiveStage?.isComingSoon ? (
-          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-[#92400E] dark:text-[#FBBF24] text-[11px] font-extrabold">
-              COMING IN PHASE-2
-            </span>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-              SSC CHSL Tier-II Tests — Coming in Phase-2
-            </h2>
-            <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] leading-relaxed max-w-2xl">
-              Tier-II decides final merit out of 360 (Maths 30 + Reasoning 30 + English 40 + General Awareness 20, +3/−1), with Computer Knowledge (15 questions) and Typing/Skill qualifying separately. Tier-II previous-year papers and typing practice are being prepared and will be added here in Phase-2. Until then, practise the complete Tier-I series — 50 shifts of the 2025 cycle with full, sectional and chapter-wise tests.
-            </p>
-            <button
-              type="button"
-              onClick={() => updateSel({ examKey: 'ssc-chsl', cbtKey: 'tier1', yearKey: '2025', modeKey: null, sectionKey: null, tradeKey: null })}
-              className="min-h-[46px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
-            >
-              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              Practise Tier-I Tests
-            </button>
-          </div>
-        ) : effectiveStage?.isDestTool ? (
+        {effectiveStage?.isDestTool ? (
           effectiveExam?.key === 'ssc-chsl' ? (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-5 sm:p-7 space-y-4">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-[#14532D] dark:text-[#4ADE80] text-[11px] font-extrabold">

@@ -323,7 +323,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
         <ul>
           <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC GD आंसर की स्कोर चेकर (+2 / -0.25)' : 'SSC GD Answer Key Checker (+2 / -0.25)'}</a></li>
           <li><a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">${hi ? 'SSC MTS आंसर की स्कोर चेकर (Session-II +3 / -1)' : 'SSC MTS Answer Key Checker (Session-II +3 / -1)'}</a></li>
-          <li><a href="/ssc-gd" style="color:#1D6FB8;">${hi ? 'SSC GD कांस्टेबल मॉक टेस्ट' : 'SSC GD Constable Mock Tests'}</a> · <a href="/ssc-mts" style="color:#1D6FB8;">${hi ? 'SSC MTS मॉक टेस्ट' : 'SSC MTS Mock Tests'}</a> · <a href="/ssc-cgl-tier-2" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</a> · <a href="/ssc-chsl" style="color:#1D6FB8;">${hi ? 'SSC CHSL Tier-I मॉक टेस्ट' : 'SSC CHSL Tier-I Mock Tests'}</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">${hi ? 'SSC CGL DEST टाइपिंग अभ्यास' : 'SSC CGL DEST Typing Practice'}</a></li>
+          <li><a href="/ssc-gd" style="color:#1D6FB8;">${hi ? 'SSC GD कांस्टेबल मॉक टेस्ट' : 'SSC GD Constable Mock Tests'}</a> · <a href="/ssc-mts" style="color:#1D6FB8;">${hi ? 'SSC MTS मॉक टेस्ट' : 'SSC MTS Mock Tests'}</a> · <a href="/ssc-cgl-tier-2" style="color:#1D6FB8;">${hi ? 'SSC CGL Tier-II मॉक टेस्ट' : 'SSC CGL Tier-II Mock Tests'}</a> · <a href="/ssc-chsl" style="color:#1D6FB8;">${hi ? 'SSC CHSL (Tier-I + Tier-II) मॉक टेस्ट' : 'SSC CHSL (Tier-I + Tier-II) Mock Tests'}</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">${hi ? 'SSC CGL DEST टाइपिंग अभ्यास' : 'SSC CGL DEST Typing Practice'}</a></li>
         </ul>
       </section>`;
   }
@@ -1141,12 +1141,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
                   ['SSC GD Constable 2026', '60 Shifts (80 Qs / 60 Mins) + 240 Sectionals + 267 Chapter-wise', '3 Shifts + Chapter Part 1 Free', '+2 Correct, -0.25 Negative'],
                   ['SSC MTS 2025 (Held Feb 2026)', '36 Shifts (90 Qs / 90 Mins) + 72 Session + 144 Sectionals + 157 Chapter-wise', '3 Shifts + Chapter Part 1 Free', 'Session-I +3 / No Negative • Session-II +3 / -1'],
                   ['SSC CGL Tier-II (2022–2025 Cycles)', '13 Papers: Paper-I 8 (150 Qs) + JSO 3 + AAO 2 (100 Qs) + 44 Sectionals + 103 Chapter-wise', 'Paper-I 2025 + JSO 2024 + AAO 2023 + Chapter Part 1 + DEST Free', 'Paper-I +3 / -1 Merit 390 • JSO/AAO +2 / -0.50 Merit 590 • Computer + DEST Qualifying'],
-                  ['SSC CHSL Tier-I (2025 Cycle)', '50 Shifts: 50 Full Papers (100 Qs) + 200 Sectionals + 219 Chapter-wise', '6 Latest Shifts + 24 Sectionals + Chapter Part 1 Free', 'Tier-I +2 / -0.50 Shortlisting • 15+15+15+15 Timer • Tier-II Merit 360 (Phase-2)'],
+                  ['SSC CHSL Tier-I + Tier-II', 'Tier-I 50 Shifts (469 Tests) + Tier-II PYQ Papers 2024/2023/2022 (63 Tests) + Typing Practice', '81 Free Tests + Free Typing Tool', 'Tier-I +2 / -0.50 Shortlisting • Tier-II Merit 360, +3 / -1, Computer + Typing Qualifying'],
                 ],
               },
             ]
           )}
-          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only (Tier-II merit 360).</p>
+          <p>Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -0.33; SSC GD uses +2 / -0.25; SSC MTS Session-I is qualifying with no negative marking and Session-II merit uses +3 / -1; SSC CGL Tier-II Paper-I uses +3 / -1 with merit 390 and Computer + DEST qualifying, JSO/AAO use +2 / -0.50 with combined merit 590; SSC CHSL Tier-I uses +2 / -0.50 with a 15+15+15+15 sectional timer and is shortlisting only; Tier-II uses +3 / -1 with merit 360 and Computer + Typing qualifying.</p>
         </section>
         <section style="margin-top:20px;">
           <h2>Official Railway Recruitment Exam Stages &amp; Passing Rules</h2>
@@ -1164,7 +1164,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:18px;">
           <h2>Post-Test Analytics, Mistake Notebook &amp; Offline PDFs</h2>
           <ul>
-            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50), accuracy percentage, and per-question speed radar.</li>
+            <li>Instant raw score with board-wise negative marking deduction analysis (RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1, SSC CHSL Tier-I +2 / -0.50, Tier-II +3 / -1), accuracy percentage, and per-question speed radar.</li>
             <li>Mistake Notebook automatic capture with SM-2 Spaced Repetition (Day 1 → Day 3 → Day 7 → Day 21) CBT re-tests.</li>
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
@@ -1218,7 +1218,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/hi/ssc-gd" style="color:#1D6FB8;">SSC GD कांस्टेबल — पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-mts" style="color:#1D6FB8;">SSC MTS — पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-cgl-tier-2" style="color:#1D6FB8;">SSC CGL Tier-II — Paper-I, JSO, AAO और DEST मॉक टेस्ट</a></li>
-            <li><a href="/hi/ssc-chsl" style="color:#1D6FB8;">SSC CHSL Tier-I — 2025 चक्र की 50 शिफ्ट के मॉक टेस्ट</a></li>
+            <li><a href="/hi/ssc-chsl" style="color:#1D6FB8;">SSC CHSL (Tier-I + Tier-II) — 532 मॉक टेस्ट व टाइपिंग अभ्यास</a></li>
             <li><a href="/tools/ssc-gd-answer-key-calculator" style="color:#1D6FB8;">SSC GD आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#1D6FB8;">SSC MTS आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#1D6FB8;">SSC CGL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#1D6FB8;">SSC CHSL आंसर की स्कोर चेकर</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#1D6FB8;">SSC CGL DEST टाइपिंग अभ्यास</a></li>
           </ul>
         </section>
@@ -1887,7 +1887,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-II and SSC CHSL Tier-I, using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps candidates prepare for RRB ALP, NTPC, Group D, Technician, JE and RPF, and — in a separate SSC section — SSC GD Constable, SSC MTS &amp; Havaldar, SSC CGL Tier-II and SSC CHSL (Tier-I + Tier-II), using ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL &amp; CHSL mock papers (marking is board-wise: RRB +1 / -0.33, SSC GD +2 / -0.25, SSC MTS Session-II +3 / -1, SSC CGL Tier-II Paper-I +3 / -1 merit 390, SSC CHSL Tier-I +2 / -0.50 shortlisting, Tier-II +3 / -1 merit 360), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1910,7 +1910,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
             <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL &amp; CHSL CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL &amp; CHSL free shifts included)</li>
-            <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/ssc-cgl-tier-2" style="color:#5eead4;">SSC CGL Tier-II mocks</a> · <a href="/ssc-chsl" style="color:#5eead4;">SSC CHSL Tier-I mocks</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#5eead4;">SSC CGL DEST typing practice</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#5eead4;">SSC CGL Answer Key Checker</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#5eead4;">SSC CHSL Answer Key Checker</a></li>
+            <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/ssc-cgl-tier-2" style="color:#5eead4;">SSC CGL Tier-II mocks</a> · <a href="/ssc-chsl" style="color:#5eead4;">SSC CHSL (Tier-I + Tier-II) mocks</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#5eead4;">SSC CGL DEST typing practice</a> · <a href="/tools/ssc-chsl-typing-test" style="color:#5eead4;">SSC CHSL typing practice</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#5eead4;">SSC CGL Answer Key Checker</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#5eead4;">SSC CHSL Answer Key Checker</a></li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">Free RRB &amp; SSC Answer Key Checkers, Calculators &amp; Tools (grouped board-wise)</a></li>
