@@ -125,6 +125,14 @@
     <priority>0.92</priority>
   </url>
   <url>
+    <loc>https://railwayprep.com/ssc-selection-post</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-selection-post"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-selection-post"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-selection-post"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://railwayprep.com/rrb-ntpc-cutoff</loc>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
@@ -260,6 +268,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-delhi-police-constable"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-delhi-police-constable"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-delhi-police-constable"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/ssc-selection-post</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-selection-post"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-selection-post"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-selection-post"/>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>

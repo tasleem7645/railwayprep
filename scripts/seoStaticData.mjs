@@ -777,6 +777,80 @@ EXAM_LANDING_STATIC['hi/ssc-delhi-police-constable'] = {
   ],
 };
 
+// SSC Selection Post landing static mirror. Phase-13 (2025): 20 papers
+// (Matriculation 7, Higher Secondary 7, Graduation 6; 30 Jul Graduation
+// paper not available, never claimed as all shifts), 100 Qs / 200 marks /
+// 60 mins, +2/-0.50, General Intelligence 25, General Awareness 25,
+// Quantitative Aptitude 25, English Language 25 with Part-D English-only
+// lock. Phase-13 had a single timer; the 15+15+15+15 sectional timer is
+// the current pattern from Phase-14, applied to these papers and stated
+// plainly. 2,423 tentative vacancies in Phase-13; Phase-15 not
+// announced. Previous-year questions compiled for practice; not an
+// official SSC publication.
+EXAM_LANDING_STATIC['ssc-selection-post'] = {
+  board: 'ssc',
+  crumb: 'SSC Selection Post',
+  heading: 'SSC Selection Post Mock Tests — 20 Phase-13 Papers, Matriculation, Higher Secondary & Graduation',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-selection-post-matric', label: 'SSC Selection Post Matriculation tests (70 tests)' },
+    { href: '/mock-tests?exam=ssc-selection-post-hs', label: 'SSC Selection Post Higher Secondary tests (70 tests)' },
+    { href: '/mock-tests?exam=ssc-selection-post-grad', label: 'SSC Selection Post Graduation tests (61 tests)' },
+    { href: '/tools/ssc-selection-post-answer-key-calculator', label: 'SSC Selection Post answer key checker' },
+  ],
+  guide: { href: '/ssc-selection-post', label: 'SSC Selection Post pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-selection-post-answer-key-calculator', label: 'SSC Selection Post answer key score checker' },
+  otherExam: { href: '/ssc-gd', label: 'SSC GD Constable' },
+  patternTitle: 'SSC Selection Post CBE Exam Pattern',
+  patternNote: 'One computer-based exam: 100 questions for 200 marks in 60 minutes — Part-A General Intelligence 25, Part-B General Awareness 25, Part-C Quantitative Aptitude 25, Part-D English Language 25 (English only); +2 / −0.50. The level depends on the post: Matriculation (10th), Higher Secondary (10+2) or Graduation & above, each with its own paper, kept separate here. Phase-13 (2025) had a single 60-minute timer; from Phase-14 the exam uses a 15+15+15+15 sectional timer, so these Phase-13 papers are practised here with the current sectional timer and Submit Section. Merit is the normalised CBE score, post-wise. 20 Phase-13 papers held 24–31 July 2025 (Matriculation 7, Higher Secondary 7, Graduation 6) are available here as 201 tests (20 full + 80 sectional + 101 chapter-wise across 46 level-wise chapters; 61 free). The 30 July 2025 Graduation paper is not available, so this is 20 papers, not all shifts. Phase-13 had 2,423 tentative vacancies; Phase-15 has not been announced. Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [
+    ['Part-A', 'General Intelligence', '25', '50'],
+    ['Part-B', 'General Awareness', '25', '50'],
+    ['Part-C', 'Quantitative Aptitude (Basic Arithmetic Skill)', '25', '50'],
+    ['Part-D', 'English Language (Basic Knowledge) — English only', '25', '50'],
+    ['Total', '100 questions · 60 minutes · +2 / −0.50 · 15+15+15+15 sectional timer (current pattern)', '100', '200'],
+  ],
+  faqs: [
+    ['What is the SSC Selection Post exam pattern?', '100 questions for 200 marks in 60 minutes: Part-A General Intelligence 25, Part-B General Awareness 25, Part-C Quantitative Aptitude 25 and Part-D English Language 25. Marking is +2 for correct and −0.50 for wrong. The level — Matriculation, Higher Secondary or Graduation — depends on the post.'],
+    ['Is there a sectional timer? Phase-13 had a single timer, right?', 'Phase-13 (2025) had a single 60-minute timer. From Phase-14 the exam uses a 15+15+15+15 sectional timer. These Phase-13 papers are practised here with the current sectional timer and Submit Section so preparation matches the present pattern.'],
+    ['Is Part-D English only?', 'Yes. Part-D English Language stays in English only, like the real exam. Parts A–C can be switched between Hindi and English anytime.'],
+    ['How many papers and tests are available here?', '20 Phase-13 papers — Matriculation 7, Higher Secondary 7 and Graduation 6 — as 20 full papers, 80 sectional tests and 101 chapter-wise sets across 46 level-wise chapters: 201 tests in total. The 30 July 2025 Graduation paper is not available, so this is 20 papers, not all shifts.'],
+    ['Which Selection Post tests are free?', '61 tests are free: the latest (31 July 2025) full paper at each level, their 12 sectional tests and chapter Part 1 sets. The remaining 140 tests unlock with Pass Pro.'],
+    ['How many vacancies were there, and when is Phase-15?', 'Phase-13 carried 2,423 tentative vacancies. Phase-15 has not been announced, so no firm date is claimed here — check ssc.gov.in.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-selection-post'] = {
+  ...EXAM_LANDING_STATIC['ssc-selection-post'], lang: 'hi',
+  crumb: 'SSC Selection Post',
+  heading: 'SSC Selection Post मॉक टेस्ट — Phase-13 के 20 पेपर, मैट्रिकुलेशन, हायर सेकेंडरी व ग्रेजुएशन',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-selection-post-matric', label: 'SSC Selection Post मैट्रिकुलेशन टेस्ट (70 टेस्ट)' },
+    { href: '/mock-tests?exam=ssc-selection-post-hs', label: 'SSC Selection Post हायर सेकेंडरी टेस्ट (70 टेस्ट)' },
+    { href: '/mock-tests?exam=ssc-selection-post-grad', label: 'SSC Selection Post ग्रेजुएशन टेस्ट (61 टेस्ट)' },
+    { href: '/tools/ssc-selection-post-answer-key-calculator', label: 'SSC Selection Post आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-selection-post', label: 'SSC Selection Post पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-selection-post-answer-key-calculator', label: 'SSC Selection Post आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+  patternTitle: 'SSC Selection Post CBE परीक्षा पैटर्न',
+  patternNote: 'एक कंप्यूटर आधारित परीक्षा: 60 मिनट में 200 अंकों के 100 प्रश्न — Part-A सामान्य बुद्धिमत्ता 25, Part-B सामान्य जागरूकता 25, Part-C मात्रात्मक योग्यता 25, Part-D English Language 25 (केवल English); +2 / −0.50। स्तर पद पर निर्भर करता है: मैट्रिकुलेशन (10वीं), हायर सेकेंडरी (10+2) या ग्रेजुएशन व उससे ऊपर, हर स्तर का अपना पेपर, यहाँ अलग-अलग रखा गया है। Phase-13 (2025) में एक ही 60 मिनट का टाइमर था; Phase-14 से परीक्षा में 15+15+15+15 सेक्शनल टाइमर चलता है, इसलिए ये Phase-13 पेपर यहाँ वर्तमान सेक्शनल टाइमर और Submit Section के साथ हल होते हैं। मेरिट सामान्यीकृत CBE स्कोर से, पद-वार तय होती है। यहाँ 24–31 जुलाई 2025 में आयोजित Phase-13 के 20 पेपर (मैट्रिकुलेशन 7, हायर सेकेंडरी 7, ग्रेजुएशन 6) 201 टेस्ट के रूप में उपलब्ध हैं (20 फुल + 80 सेक्शनल + 46 स्तर-वार अध्यायों के 101 अध्यायवार; 61 मुफ़्त)। 30 जुलाई 2025 का ग्रेजुएशन पेपर उपलब्ध नहीं है, इसलिए यह 20 पेपर हैं, सभी शिफ्ट नहीं। Phase-13 में 2,423 संभावित रिक्तियाँ थीं; Phase-15 घोषित नहीं हुआ है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
+  patternRows: [
+    ['Part-A', 'सामान्य बुद्धिमत्ता', '25', '50'],
+    ['Part-B', 'सामान्य जागरूकता', '25', '50'],
+    ['Part-C', 'मात्रात्मक योग्यता (मूल अंकगणित कौशल)', '25', '50'],
+    ['Part-D', 'English Language (मूल ज्ञान) — केवल English', '25', '50'],
+    ['कुल', '100 प्रश्न · 60 मिनट · +2 / −0.50 · 15+15+15+15 सेक्शनल टाइमर (वर्तमान पैटर्न)', '100', '200'],
+  ],
+  faqs: [
+    ['SSC Selection Post का परीक्षा पैटर्न क्या है?', '60 मिनट में 200 अंकों के 100 प्रश्न: Part-A सामान्य बुद्धिमत्ता 25, Part-B सामान्य जागरूकता 25, Part-C मात्रात्मक योग्यता 25 और Part-D English Language 25। सही उत्तर पर +2 और गलत पर −0.50 है। स्तर — मैट्रिकुलेशन, हायर सेकेंडरी या ग्रेजुएशन — पद पर निर्भर करता है।'],
+    ['क्या सेक्शनल टाइमर है? Phase-13 में तो एक ही टाइमर था?', 'Phase-13 (2025) में एक ही 60 मिनट का टाइमर था। Phase-14 से परीक्षा में 15+15+15+15 सेक्शनल टाइमर चलता है। ये Phase-13 पेपर यहाँ वर्तमान सेक्शनल टाइमर और Submit Section के साथ हल होते हैं ताकि तैयारी वर्तमान पैटर्न जैसी हो।'],
+    ['क्या Part-D केवल English में होता है?', 'हाँ। Part-D English Language असली परीक्षा की तरह केवल English में रहता है। Part A–C कभी भी हिंदी व English के बीच बदले जा सकते हैं।'],
+    ['यहाँ कितने पेपर और कितने टेस्ट उपलब्ध हैं?', 'Phase-13 के 20 पेपर — मैट्रिकुलेशन 7, हायर सेकेंडरी 7 और ग्रेजुएशन 6 — 20 फुल पेपर, 80 सेक्शनल टेस्ट और 46 स्तर-वार अध्यायों के 101 अध्यायवार सेट के रूप में: कुल 201 टेस्ट। 30 जुलाई 2025 का ग्रेजुएशन पेपर उपलब्ध नहीं है, इसलिए यह 20 पेपर हैं, सभी शिफ्ट नहीं।'],
+    ['कौन-से Selection Post टेस्ट मुफ़्त हैं?', '61 टेस्ट मुफ़्त हैं: हर स्तर पर नवीनतम (31 जुलाई 2025) फुल पेपर, उनके 12 सेक्शनल टेस्ट व अध्याय Part 1 सेट। शेष 140 टेस्ट Pass Pro से खुलते हैं।'],
+    ['कितनी रिक्तियाँ थीं और Phase-15 कब आएगा?', 'Phase-13 में 2,423 संभावित रिक्तियाँ थीं। Phase-15 अभी घोषित नहीं हुआ है, इसलिए यहाँ कोई निश्चित तिथि नहीं बताई गई है — ssc.gov.in देखें।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {

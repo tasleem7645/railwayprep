@@ -439,6 +439,15 @@ export default function HomeExactA({
       meta: '383 Tests  •  39 Shifts  •  60 Free',
       action: () => openAction('ssc-delhi-police-constable'),
     },
+    {
+      id: 'ssc-selection-post',
+      title: 'SSC Selection Post',
+      sub: 'Phase-13 · Matriculation / Higher Secondary / Graduation',
+      pill: '200 Marks · Part-D English Only',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '201 Tests  •  20 Papers  •  61 Free',
+      action: () => openAction('ssc-selection-post'),
+    },
   ];
 
   const trendingItems = [
@@ -1019,7 +1028,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 5,660+ →
+              Browse All 5,860+ →
             </button>
           </div>
 
