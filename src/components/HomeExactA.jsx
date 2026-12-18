@@ -421,6 +421,15 @@ export default function HomeExactA({
       meta: '160 Tests  •  13 Papers  •  86 Free',
       action: () => openAction('ssc-cgl-tier-2'),
     },
+    {
+      id: 'ssc-chsl',
+      title: 'SSC CHSL Tier-I',
+      sub: 'CHSL (10+2) · 2025 Shifts',
+      pill: '15+15+15+15 Timer',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '469 Tests  •  50 Shifts  •  67 Free',
+      action: () => openAction('ssc-chsl'),
+    },
   ];
 
   const trendingItems = [
@@ -1001,7 +1010,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 4,250+ →
+              Browse All 4,720+ →
             </button>
           </div>
 
