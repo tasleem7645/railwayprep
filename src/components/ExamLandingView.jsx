@@ -16,6 +16,7 @@ import SscMtsLandingView from './SscMtsLandingView';
 import SscCglLandingView from './SscCglLandingView';
 import SscChslLandingView from './SscChslLandingView';
 import SscCglTier1LandingView from './SscCglTier1LandingView';
+import SscDpConstableLandingView from './SscDpConstableLandingView';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
   KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
@@ -611,6 +612,9 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   }
   if (routeKey === 'ssc-chsl' || routeKey === 'hi/ssc-chsl') {
     return <SscChslLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
+  }
+  if (routeKey === 'ssc-delhi-police-constable' || routeKey === 'hi/ssc-delhi-police-constable') {
+    return <SscDpConstableLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
   }
   const lang = String(routeKey).startsWith('hi/') ? 'hi' : 'en';
   const baseKey = lang === 'hi' ? String(routeKey).slice(3) : routeKey;

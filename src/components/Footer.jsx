@@ -25,6 +25,7 @@ const COLUMNS = [
       { label: 'SSC CGL Tier-I', tab: 'ssc-cgl-tier-1', href: '/ssc-cgl-tier-1' },
       { label: 'SSC CGL Tier-II', tab: 'ssc-cgl-tier-2', href: '/ssc-cgl-tier-2' },
       { label: 'SSC CHSL (Tier-I + Tier-II)', tab: 'ssc-chsl', href: '/ssc-chsl' },
+      { label: 'SSC Delhi Police Constable', tab: 'ssc-delhi-police-constable', href: '/ssc-delhi-police-constable' },
       { label: 'SSC CGL DEST Typing Practice', tab: 'tools/ssc-cgl-dest-typing-test', href: '/tools/ssc-cgl-dest-typing-test' },
       { label: 'SSC CHSL Typing / Skill Practice', tab: 'tools/ssc-chsl-typing-test', href: '/tools/ssc-chsl-typing-test' },
       { label: 'SSC Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
@@ -116,7 +117,7 @@ export default function Footer({ onNavigateTab }) {
               </span>
             </a>
             <p className="mt-3.5 text-[13px] leading-relaxed text-slate-300 max-w-[290px]">
-              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics, plus a separate SSC GD, MTS, CGL &amp; CHSL section.
+              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics, plus a separate SSC GD, MTS, CGL, CHSL &amp; Delhi Police Constable section.
             </p>
             {!isAndroidApp() && (
               <a

@@ -709,6 +709,74 @@ EXAM_LANDING_STATIC['hi/ssc-chsl'] = {
   ],
 };
 
+
+// SSC Delhi Police Constable landing static mirror. 39 shifts of the
+// 2025 cycle (some shifts not available, never claimed as all shifts),
+// 100 Qs / 100 marks / 90 mins, +1/-0.25, GK & Current Affairs 50,
+// Reasoning 25, Numerical Ability 15, Computer Fundamentals 10, no
+// sectional timer, no language lock. 7,201 vacancies in 2025; next
+// notice not announced. Previous-year questions compiled for
+// practice; not an official SSC publication.
+EXAM_LANDING_STATIC['ssc-delhi-police-constable'] = {
+  board: 'ssc',
+  crumb: 'SSC Delhi Police Constable',
+  heading: 'SSC Delhi Police Constable Mock Tests — 39 Shifts of the 2025 Cycle',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-constable', label: 'SSC Delhi Police Constable free tests (60 free)' },
+    { href: '/mock-tests?exam=ssc-dp-constable', label: 'SSC Delhi Police Constable sectional & chapter-wise tests' },
+    { href: '/tools/ssc-delhi-police-constable-answer-key-calculator', label: 'SSC Delhi Police Constable answer key checker' },
+  ],
+  guide: { href: '/ssc-delhi-police-constable', label: 'SSC Delhi Police Constable pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-delhi-police-constable-answer-key-calculator', label: 'SSC Delhi Police Constable answer key score checker' },
+  otherExam: { href: '/ssc-gd', label: 'SSC GD Constable' },
+  patternTitle: 'SSC Delhi Police Constable CBE Exam Pattern',
+  patternNote: 'One computer-based exam: 100 questions for 100 marks in 90 minutes — Part-A General Knowledge & Current Affairs 50, Part-B Reasoning 25, Part-C Numerical Ability 15, Part-D Computer Fundamentals 10; +1 / −0.25. No sectional timer and no language lock: move between parts freely and switch Hindi/English anytime. Merit is the normalised CBE score out of 100 (category-wise and gender-wise); PE&MT and medical are qualifying. 39 shifts of the 2025 cycle (held 18 Dec 2025–6 Jan 2026) are available here as 383 tests (39 full + 165 sectional incl. 9 partial-shift + 179 chapter-wise across 30 chapters; 60 free). Some shifts are not available, so this is 39 shifts, not all shifts. The 2025 cycle had 7,201 vacancies; the next notice has not been announced. Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [
+    ['Part-A', 'General Knowledge & Current Affairs', '50', '50'],
+    ['Part-B', 'Reasoning', '25', '25'],
+    ['Part-C', 'Numerical Ability', '15', '15'],
+    ['Part-D', 'Computer Fundamentals', '10', '10'],
+    ['Total', '100 questions · 90 minutes · +1 / −0.25 · No sectional timer', '100', '100'],
+  ],
+  faqs: [
+    ['What is the SSC Delhi Police Constable exam pattern?', '100 questions for 100 marks in 90 minutes: Part-A General Knowledge and Current Affairs 50, Part-B Reasoning 25, Part-C Numerical Ability 15 and Part-D Computer Fundamentals 10. Marking is +1 for correct and −0.25 for wrong. There is no sectional timer.'],
+    ['Is there a sectional timer or a language lock?', 'Neither. You can move between the four parts freely within the 90 minutes and switch the paper between Hindi and English anytime.'],
+    ['How many shifts and tests are available here?', '39 shifts of the 2025 cycle — 39 full papers, 165 sectional tests (including 9 partial-shift sectional tests) and 179 chapter-wise sets across 30 chapters: 383 tests in total. Some shifts are not available, so this is 39 shifts, not all shifts.'],
+    ['Which Delhi Police Constable tests are free?', '60 tests are free: the 6 latest full papers (5–6 Jan 2026 shifts), their 24 sectional tests and chapter Part 1 sets. The remaining 323 tests unlock with Pass Pro.'],
+    ['How many vacancies were there, and when is the next notice?', 'The 2025 cycle carried 7,201 vacancies. The next notice has not been announced, so no firm date is claimed here — check ssc.gov.in.'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/ssc-delhi-police-constable'] = {
+  ...EXAM_LANDING_STATIC['ssc-delhi-police-constable'], lang: 'hi',
+  crumb: 'SSC Delhi Police Constable',
+  heading: 'SSC Delhi Police Constable मॉक टेस्ट — 2025 चक्र की 39 शिफ्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-constable', label: 'SSC Delhi Police Constable मुफ़्त टेस्ट (60 मुफ़्त)' },
+    { href: '/mock-tests?exam=ssc-dp-constable', label: 'SSC Delhi Police Constable सेक्शनल व अध्यायवार टेस्ट' },
+    { href: '/tools/ssc-delhi-police-constable-answer-key-calculator', label: 'SSC Delhi Police Constable आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-delhi-police-constable', label: 'SSC Delhi Police Constable पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-delhi-police-constable-answer-key-calculator', label: 'SSC Delhi Police Constable आंसर की स्कोर चेकर' },
+  otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+  patternTitle: 'SSC Delhi Police Constable CBE परीक्षा पैटर्न',
+  patternNote: 'एक कंप्यूटर आधारित परीक्षा: 90 मिनट में 100 अंकों के 100 प्रश्न — Part-A सामान्य ज्ञान व समसामयिक घटनाएँ 50, Part-B तर्कशक्ति 25, Part-C संख्यात्मक योग्यता 15, Part-D कंप्यूटर मूलभूत 10; +1 / −0.25। कोई सेक्शनल टाइमर नहीं और कोई भाषा लॉक नहीं: भागों के बीच स्वतंत्र रूप से जाएँ और हिंदी/English कभी भी बदलें। मेरिट 100 में से सामान्यीकृत CBE स्कोर से (श्रेणी-वार व लिंग-वार) तय होती है; PE&MT और चिकित्सा परीक्षा केवल अर्हक हैं। यहाँ 2025 चक्र (18 दिसंबर 2025–6 जनवरी 2026 में आयोजित) की 39 शिफ्ट 383 टेस्ट के रूप में उपलब्ध हैं (39 फुल + 165 सेक्शनल, 9 आंशिक-शिफ्ट सहित + 30 अध्यायों के 179 अध्यायवार; 60 मुफ़्त)। कुछ शिफ्ट उपलब्ध नहीं हैं, इसलिए यह 39 शिफ्ट हैं, सभी शिफ्ट नहीं। 2025 चक्र में 7,201 रिक्तियाँ थीं; अगला नोटिस घोषित नहीं हुआ है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
+  patternRows: [
+    ['Part-A', 'सामान्य ज्ञान व समसामयिक घटनाएँ', '50', '50'],
+    ['Part-B', 'तर्कशक्ति', '25', '25'],
+    ['Part-C', 'संख्यात्मक योग्यता', '15', '15'],
+    ['Part-D', 'कंप्यूटर मूलभूत', '10', '10'],
+    ['कुल', '100 प्रश्न · 90 मिनट · +1 / −0.25 · कोई सेक्शनल टाइमर नहीं', '100', '100'],
+  ],
+  faqs: [
+    ['SSC Delhi Police Constable का परीक्षा पैटर्न क्या है?', '90 मिनट में 100 अंकों के 100 प्रश्न: Part-A सामान्य ज्ञान व समसामयिक घटनाएँ 50, Part-B तर्कशक्ति 25, Part-C संख्यात्मक योग्यता 15 और Part-D कंप्यूटर मूलभूत 10। सही उत्तर पर +1 और गलत पर −0.25 है। कोई सेक्शनल टाइमर नहीं है।'],
+    ['क्या सेक्शनल टाइमर या भाषा लॉक है?', 'दोनों नहीं। आप 90 मिनट के भीतर चारों भागों के बीच स्वतंत्र रूप से जा सकते हैं और पेपर कभी भी हिंदी व English के बीच बदल सकते हैं।'],
+    ['यहाँ कितनी शिफ्ट और कितने टेस्ट उपलब्ध हैं?', '2025 चक्र की 39 शिफ्ट — 39 फुल पेपर, 165 सेक्शनल टेस्ट (9 आंशिक-शिफ्ट सेक्शनल टेस्ट सहित) और 30 अध्यायों के 179 अध्यायवार सेट: कुल 383 टेस्ट। कुछ शिफ्ट उपलब्ध नहीं हैं, इसलिए यह 39 शिफ्ट हैं, सभी शिफ्ट नहीं।'],
+    ['कौन-से Delhi Police Constable टेस्ट मुफ़्त हैं?', '60 टेस्ट मुफ़्त हैं: 6 नवीनतम फुल पेपर (5–6 जनवरी 2026 की शिफ्ट), उनके 24 सेक्शनल टेस्ट व अध्याय Part 1 सेट। शेष 323 टेस्ट Pass Pro से खुलते हैं।'],
+    ['कितनी रिक्तियाँ थीं और अगला नोटिस कब आएगा?', '2025 चक्र में 7,201 रिक्तियाँ थीं। अगला नोटिस अभी घोषित नहीं हुआ है, इसलिए यहाँ कोई निश्चित तिथि नहीं बताई गई है — ssc.gov.in देखें।'],
+  ],
+};
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {
