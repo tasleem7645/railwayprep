@@ -619,6 +619,18 @@ export default function App() {
     if (appToastTimerRef.current) clearTimeout(appToastTimerRef.current);
   }, []);
 
+  // Admin User 360 activity tracking (login/device/page journey).
+  // Dynamic import + idle start so it never slows first paint or a test.
+  useEffect(() => {
+    const start = () => { import('./utils/activityTracker').then((m) => m.initActivityTracker()).catch(() => {}); };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 4000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(start, 2500);
+    return () => clearTimeout(t);
+  }, []);
+
   const setActiveTab = (tab, customSearch = undefined) => {
     const cleanTab = tab || 'home';
     try {

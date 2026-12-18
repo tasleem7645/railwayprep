@@ -178,6 +178,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [crmRows, setCrmRows] = useState([]);
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
+  const [crmInvitedFilter, setCrmInvitedFilter] = useState('all');
+  const [crmActivityFilter, setCrmActivityFilter] = useState('all');
+  const [crmSort, setCrmSort] = useState('newest');
 
   // Flexible Membership + 360 Student + Drilldown Sub-View + Bulk CRM + Manual Payment state
   const [membershipModalUser, setMembershipModalUser] = useState(null);
@@ -272,28 +275,36 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     if (!admin || view !== 'users') return;
     setCrmLoading(true);
     try {
-      const from = crmPage * CRM_PAGE_SIZE;
-      const to = from + CRM_PAGE_SIZE - 1;
-      let q = supabase.from('profiles').select('*', { count: 'exact' }).order('created_at', { ascending: false });
-      const clean = crmQuery.trim().replace(/[,%()_\\]/g, '');
-      if (clean) {
-        q = q.or(`full_name.ilike.%${clean}%,email.ilike.%${clean}%,referral_code.ilike.%${clean}%`);
-      }
-      if (crmFilter === 'pro') q = q.eq('is_pass_pro', true).or(`pass_pro_expires_at.is.null,pass_pro_expires_at.gt.${new Date().toISOString()}`);
-      else if (crmFilter === 'paid') q = q.in('pass_pro_plan', ['paid', 'maha_pack_vip']);
-      else if (crmFilter === 'nonpaid_pro') q = q.eq('is_pass_pro', true).not('pass_pro_plan', 'in', '("paid","maha_pack_vip")');
-      else if (crmFilter === 'free') q = q.eq('is_pass_pro', false);
-
-      const { data, count, error } = await q.range(from, to);
-      if (error) setMsg(`CRM Notice: ${error.message}`);
-      else {
-        setCrmRows(data || []);
-        setCrmTotal(count || 0);
+      const { data, error } = await supabase.rpc('admin_users_crm_v2', {
+        p_search: crmQuery.trim(),
+        p_pass_filter: crmFilter,
+        p_invited_filter: crmInvitedFilter,
+        p_activity_filter: crmActivityFilter,
+        p_sort: crmSort,
+        p_limit: CRM_PAGE_SIZE,
+        p_offset: crmPage * CRM_PAGE_SIZE,
+      });
+      if (error) {
+        // Fallback to the plain profiles query if the RPC is unavailable.
+        const from = crmPage * CRM_PAGE_SIZE;
+        const to = from + CRM_PAGE_SIZE - 1;
+        let q = supabase.from('profiles').select('*', { count: 'exact' }).order('created_at', { ascending: false });
+        const clean = crmQuery.trim().replace(/[,%()_\\]/g, '');
+        if (clean) q = q.or(`full_name.ilike.%${clean}%,email.ilike.%${clean}%,phone.ilike.%${clean}%,referral_code.ilike.%${clean}%`);
+        if (crmFilter === 'pro') q = q.eq('is_pass_pro', true);
+        else if (crmFilter === 'paid') q = q.in('pass_pro_plan', ['paid', 'maha_pack_vip']);
+        else if (crmFilter === 'free') q = q.eq('is_pass_pro', false);
+        const fb = await q.range(from, to);
+        if (fb.error) setMsg(`CRM Notice: ${fb.error.message}`);
+        else { setCrmRows(fb.data || []); setCrmTotal(fb.count || 0); }
+      } else {
+        setCrmRows(data?.rows || []);
+        setCrmTotal(data?.total || 0);
       }
     } finally {
       setCrmLoading(false);
     }
-  }, [admin, view, crmPage, crmQuery, crmFilter]);
+  }, [admin, view, crmPage, crmQuery, crmFilter, crmInvitedFilter, crmActivityFilter, crmSort]);
 
   useEffect(() => {
     const t = setTimeout(() => { loadCrmPage(); }, 220);
@@ -391,9 +402,21 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     });
     window.scrollTo({ top: 0 });
   };
-  const open360 = (userId, backLabel = 'Back') => {
+  const open360 = (userId, backLabel = 'Back', name = '') => {
     if (!userId) return;
-    setStudent360State({ userId, backLabel });
+    setStudent360State({ stack: [{ id: userId, name: name || 'User' }], backLabel });
+    window.scrollTo({ top: 0 });
+  };
+  // From inside a 360 profile: open another user's profile on top of the
+  // stack (inviter / invited / chain), or jump back to an earlier trail item.
+  const open360Nested = (userId, name = '', trailIndex = null) => {
+    if (!userId) return;
+    setStudent360State((prev) => {
+      if (!prev) return { stack: [{ id: userId, name: name || 'User' }], backLabel: 'Users CRM' };
+      if (trailIndex != null) return { ...prev, stack: prev.stack.slice(0, trailIndex + 1) };
+      if (prev.stack[prev.stack.length - 1]?.id === userId) return prev;
+      return { ...prev, stack: [...prev.stack, { id: userId, name: name || 'User' }] };
+    });
     window.scrollTo({ top: 0 });
   };
   const jumpToCrmUser = (queryStr = '') => {
@@ -778,7 +801,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <div className="min-w-0">
                   <p className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
                     {student360State
-                      ? 'Student 360° Diagnostic'
+                      ? 'User 360° Profile'
                       : membershipModalUser
                       ? 'Flexible Membership & Ad-Free Override'
                       : drilldownState
@@ -787,7 +810,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   </p>
                   <h2 className="text-base sm:text-lg font-black text-[#111827] dark:text-[#F8FAFC] truncate">
                     {student360State
-                      ? 'Complete Student Attempts, Points & Payments'
+                      ? 'Referrals, Activity, Payments, Login & Device'
                       : membershipModalUser
                       ? `${membershipModalUser.full_name || 'Student'} (${membershipModalUser.email || ''})`
                       : drilldownState
@@ -798,7 +821,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <button
                   type="button"
                   onClick={() => {
-                    if (student360State) setStudent360State(null);
+                    if (student360State && student360State.stack.length > 1) {
+                      setStudent360State((prev) => ({ ...prev, stack: prev.stack.slice(0, -1) }));
+                    } else if (student360State) setStudent360State(null);
                     else if (membershipModalUser) setMembershipModalUser(null);
                     else if (drilldownState) setDrilldownState(null);
                     else setView(null);
@@ -808,7 +833,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   {student360State
-                    ? student360State.backLabel
+                    ? (student360State.stack.length > 1
+                      ? `Back to ${student360State.stack[student360State.stack.length - 2].name}`
+                      : student360State.backLabel)
                     : membershipModalUser
                     ? 'Back to Users CRM'
                     : drilldownState
@@ -1026,6 +1053,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         ['pro', 'Pass Pro Active'],
                         ['paid', 'Paid (Ad-Free)'],
                         ['nonpaid_pro', 'Granted/Promo (With Ads)'],
+                        ['referral_pro', 'Referral PRO'],
                         ['free', 'Free Plan'],
                       ].map(([k, lbl]) => (
                         <button
@@ -1040,8 +1068,28 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   </div>
                   <label className="relative block">
                     <Search className="absolute left-3.5 top-3 w-4 h-4 text-[#64748B]" />
-                    <input className={inputCls + ' pl-10'} placeholder="Server search across all users by name, email or referral code..." value={crmQuery} onChange={(e) => { setCrmQuery(e.target.value); setCrmPage(0); setSelectedUserIds([]); }} />
+                    <input className={inputCls + ' pl-10'} placeholder="Search by name, email, phone or referral code..." value={crmQuery} onChange={(e) => { setCrmQuery(e.target.value); setCrmPage(0); setSelectedUserIds([]); }} />
                   </label>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                    <select aria-label="Invite filter" className={inputCls + ' !py-2 !text-xs'} value={crmInvitedFilter} onChange={(e) => { setCrmInvitedFilter(e.target.value); setCrmPage(0); setSelectedUserIds([]); }}>
+                      <option value="all">Invited: All</option>
+                      <option value="invited">Joined via invite</option>
+                      <option value="organic">Joined directly</option>
+                      <option value="inviter">Has invited others</option>
+                    </select>
+                    <select aria-label="Activity filter" className={inputCls + ' !py-2 !text-xs'} value={crmActivityFilter} onChange={(e) => { setCrmActivityFilter(e.target.value); setCrmPage(0); setSelectedUserIds([]); }}>
+                      <option value="all">Activity: All</option>
+                      <option value="active7">Active in last 7 days</option>
+                      <option value="inactive30">Inactive 30+ days</option>
+                    </select>
+                    <select aria-label="Sort users" className={inputCls + ' !py-2 !text-xs'} value={crmSort} onChange={(e) => { setCrmSort(e.target.value); setCrmPage(0); }}>
+                      <option value="newest">Sort: Newest first</option>
+                      <option value="invites">Sort: Most invites</option>
+                      <option value="tests">Sort: Most tests</option>
+                      <option value="last_active">Sort: Recently active</option>
+                    </select>
+                    <p className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8] self-center">Tap any user card to open the full 360° profile.</p>
+                  </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                     <button type="button" className={ghostCls + ' !min-h-[32px] !py-1 !px-3 !text-xs'} onClick={toggleSelectAllVisible} disabled={!crmRows.length}>
                       {crmRows.length > 0 && crmRows.every((r) => selectedUserIds.includes(r.id)) ? 'Deselect Page' : `Select All Visible (${crmRows.length})`}
@@ -1132,7 +1180,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   const adFree = isAdFreeUser(p);
                   const isSelected = selectedUserIds.includes(p.id);
                   return (
-                    <div key={p.id} className={`${cardCls} space-y-3 ${isSelected ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
+                    <div key={p.id} role="button" tabIndex={0} aria-label={`Open 360 profile of ${p.full_name || p.email}`}
+                      onClick={() => open360(p.id, 'Users CRM', p.full_name || p.email)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') open360(p.id, 'Users CRM', p.full_name || p.email); }}
+                      className={`${cardCls} space-y-3 cursor-pointer hover:border-[#EA580C] transition-colors ${isSelected ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
                       <div className="flex flex-wrap justify-between gap-3">
                         <div className="min-w-0 flex items-start gap-2.5">
                           <input
@@ -1140,6 +1191,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             aria-label={`Select ${p.full_name || p.email}`}
                             className="mt-1 w-4 h-4 accent-[#EA580C] shrink-0 cursor-pointer"
                             checked={isSelected}
+                            onClick={(e) => e.stopPropagation()}
                             onChange={() => toggleSelectUser(p.id)}
                           />
                           <div className="min-w-0">
@@ -1158,10 +1210,13 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                               {p.is_pass_pro && p.pass_pro_expires_at ? ` • Expiry: ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''}
                               {p.paid_until && new Date(p.paid_until) > new Date() ? ` • Ad-Free until ${new Date(p.paid_until).toLocaleDateString('en-IN')}` : ''}
                               {' '}• Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}
+                              {p.attempts_count != null ? ` • ${p.attempts_count} tests` : ''}
+                              {p.last_seen ? ` • Last active: ${formatIstDateTime(p.last_seen)}` : ''}
+                              {p.inviter_name || p.inviter_email ? ` • Invited by: ${p.inviter_name || p.inviter_email}` : ''}
                             </p>
                           </div>
                         </div>
-                        <div className="flex flex-wrap gap-2 items-start">
+                        <div className="flex flex-wrap gap-2 items-start" onClick={(e) => e.stopPropagation()}>
                           <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 30, p_plan: 'admin_grant', p_ad_free: false, p_note: 'quick_30d_ads' }); if (error) throw error; }, 'Granted 30d Admin Pass (With Ads).')}>+30d (Ads)</button>
                           <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 365, p_plan: 'admin_grant', p_ad_free: false, p_note: 'quick_1yr_ads' }); if (error) throw error; }, 'Granted 1Yr Admin Pass (With Ads).')}>+1Yr (Ads)</button>
                           <button
@@ -1187,7 +1242,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => openMembershipCustom(p)}>
                             <SlidersHorizontal className="inline w-3.5 h-3.5 mr-1" />Custom Plan
                           </button>
-                          <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => open360(p.id, 'Users CRM')}>
+                          <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => open360(p.id, 'Users CRM', p.full_name || p.email)}>
                             <Eye className="inline w-3.5 h-3.5 mr-1" />360° View
                           </button>
                           <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_adjust_points', { p_user_id: p.id, p_delta: 100, p_reason: 'admin_bonus' }); if (error) throw error; }, '100 points added.')}>+100 Pts</button>
@@ -1610,7 +1665,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
             {/* Full-Screen Sub-Views (Zero Popups, Preserves All Drilldown / 360 / Flexible Membership Rules) */}
             {student360State && (
-              <AdminStudent360Modal userId={student360State.userId} />
+              <AdminStudent360Modal
+                userId={student360State.stack[student360State.stack.length - 1].id}
+                trail={student360State.stack}
+                onOpenUser={open360Nested}
+              />
             )}
 
             {!student360State && membershipModalUser && (
