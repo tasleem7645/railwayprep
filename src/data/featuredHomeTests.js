@@ -1,14 +1,15 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 5,283-test catalog (3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II) loads lazily on first interaction, idle, or non-home navigation.
+// Full 5,666-test catalog (3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II + 383 SSC Delhi Police Constable) loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 5283,
+  total: 5666,
   'ssc-gd-2026': 567,
   'ssc-mts-2025': 409,
   'ssc-cgl-tier1-2026': 498,
   'ssc-cgl-tier2': 160,
   'ssc-chsl-2025': 469,
   'ssc-chsl-tier2': 63,
+  'ssc-dp-constable-2025': 383,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -31,11 +32,11 @@ export const HOME_CATALOG_COUNTS = {
   'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (5,283 tests = 3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II, recounted 2026-12-18):
+// Real per-exam counts from the full catalog (5,666 tests = 3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II + 383 SSC Delhi Police Constable, recounted 2026-12-18):
 // NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27;
 // so NTPC Grad 459, NTPC UG 620); ALP 459; Group D 775 (2025 52 + 2024 723);
 // Technician 164 (Grade III 115 + Grade I 49); JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129);
-// RPF 366 (SI 113 + Constable 253); SSC GD 567; SSC MTS 409; SSC CGL Tier-I 498 (53 full + 212 sectional + 233 chapter); SSC CGL Tier-II 160 (13 full + 44 sectional + 103 chapter); SSC CHSL Tier-I 469 (50 full + 200 sectional + 219 chapter); SSC CHSL Tier-II 63 (4 full + 20 sectional + 39 chapter).
+// RPF 366 (SI 113 + Constable 253); SSC GD 567; SSC MTS 409; SSC CGL Tier-I 498 (53 full + 212 sectional + 233 chapter); SSC CGL Tier-II 160 (13 full + 44 sectional + 103 chapter); SSC CHSL Tier-I 469 (50 full + 200 sectional + 219 chapter); SSC CHSL Tier-II 63 (4 full + 20 sectional + 39 chapter); SSC Delhi Police Constable 383 (39 full + 165 sectional incl. 9 partial-shift + 179 chapter, 30 chapters; 60 free / 323 PRO). SSC total 2,549.
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
@@ -48,6 +49,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   'ssc-mts': 409,
   'ssc-cgl': 658,
   'ssc-chsl': 532,
+  'ssc-dp-constable': 383,
 };
 
 import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';
@@ -205,8 +207,9 @@ export function loadFullRailwayTests() {
       import('./sscCglTier1TestsData'),
       import('./sscChsl2025TestsData'),
       import('./sscChslTier2TestsData'),
+      import('./sscDpConstableTestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd, sscMts, sscCgl, sscCglTier1, sscChsl, sscChslTier2]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd, sscMts, sscCgl, sscCglTier1, sscChsl, sscChslTier2, sscDpConstable]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -225,6 +228,7 @@ export function loadFullRailwayTests() {
         ...(sscCglTier1.SSC_CGL_TIER1_TESTS || []),
         ...(sscChsl.SSC_CHSL_2025_TESTS || []),
         ...(sscChslTier2.SSC_CHSL_TIER2_TESTS || []),
+        ...(sscDpConstable.SSC_DP_CONSTABLE_TESTS || []),
       ]))
       .catch((err) => {
         catalogPromise = null;

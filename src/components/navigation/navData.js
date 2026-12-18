@@ -137,6 +137,16 @@ export const NAV_SSC_EXAMS = [
     testSearch: '?exam=ssc-chsl',
     answerKey: 'tools/ssc-chsl-answer-key-calculator',
   },
+  {
+    id: 'ssc-dp-constable',
+    label: 'SSC Delhi Police Constable',
+    labelHi: 'SSC Delhi Police कांस्टेबल',
+    sub: '2025 · 39 shifts · 383 tests',
+    subHi: '2025 · 39 शिफ्ट · 383 टेस्ट',
+    landing: 'ssc-delhi-police-constable',
+    testSearch: '?exam=ssc-dp-constable',
+    answerKey: 'tools/ssc-delhi-police-constable-answer-key-calculator',
+  },
 ];
 
 // Sub-sections shown for one SSC exam (Exams menu / Explore SSC group).
@@ -217,6 +227,7 @@ const TEST_TRACKS = [
   { id: 'ssc-mts', board: 'ssc', label: 'SSC MTS & Havaldar', sub: '2025 · 36 shifts · 409 tests', search: '?exam=ssc-mts', landing: 'ssc-mts', answerKey: 'tools/ssc-mts-answer-key-calculator' },
   { id: 'ssc-cgl', board: 'ssc', label: 'SSC CGL (Tier-I + Tier-II)', sub: 'Tier-I 53 shifts + Tier-II PYQ + DEST · 658 tests', search: '?exam=ssc-cgl', landing: 'ssc-cgl-tier-1', answerKey: 'tools/ssc-cgl-answer-key-calculator' },
   { id: 'ssc-chsl', board: 'ssc', label: 'SSC CHSL (Tier-I + Tier-II)', sub: 'Tier-I 50 shifts + Tier-II PYQ + Typing · 532 tests', search: '?exam=ssc-chsl', landing: 'ssc-chsl', answerKey: 'tools/ssc-chsl-answer-key-calculator' },
+  { id: 'ssc-dp-constable', board: 'ssc', label: 'SSC Delhi Police Constable', sub: '2025 · 39 shifts · 383 tests', search: '?exam=ssc-dp-constable', landing: 'ssc-delhi-police-constable', answerKey: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
 ];
 
 const RAILWAY_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'railway');
@@ -304,12 +315,13 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
           item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
         ], 'PRACTICE SETS', 'Railway Test Series'),
-        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II & CHSL Tier-I + Tier-II — free to start', { tab: 'ssc-gd' }, [
+        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II & Delhi Police Constable — free to start', { tab: 'ssc-gd' }, [
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
           item('SSC CGL Tier-I Mock Tests', '53 shifts (2026) · 498 tests · 77 free', { tab: 'ssc-cgl-tier-1' }, '✨ NEW'),
           item('SSC CGL Tier-II Mock Tests', 'Paper-I + JSO + AAO + DEST · 160 tests · 86 free', { tab: 'ssc-cgl-tier-2' }, '✨ NEW'),
           item('SSC CHSL Mock Tests', 'Tier-I 469 + Tier-II 63 tests · 81 free · Typing practice', { tab: 'ssc-chsl' }, '✨ NEW'),
+          item('SSC Delhi Police Constable Mock Tests', '39 shifts (2025) · 383 tests · 60 free', { tab: 'ssc-delhi-police-constable' }, '✨ NEW'),
           item('SSC Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/ssc-gd-answer-key-calculator' }, 'FREE'),
         ], null, 'SSC Test Series'),
         ...SSC_TEST_TRACKS.map((t) => rail(
@@ -409,6 +421,8 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('SSC CGL Tier-I Mock Tests', '53 shifts (2026) · 498 tests · 77 free', { tab: 'ssc-cgl-tier-1' }, '✨ NEW'),
           item('SSC CGL Tier-II Mock Tests', 'Paper-I + JSO + AAO + DEST · 160 tests · 86 free', { tab: 'ssc-cgl-tier-2' }, '✨ NEW'),
           item('SSC CHSL Mock Tests', 'Tier-I 469 + Tier-II 63 tests · 81 free · Typing practice', { tab: 'ssc-chsl' }, '✨ NEW'),
+          item('SSC Delhi Police Constable Answer Key Checker', 'CBE score, rank & cutoff estimate', { tab: 'tools/ssc-delhi-police-constable-answer-key-calculator' }, 'FREE'),
+          item('SSC Delhi Police Constable Mock Tests', '39 shifts (2025) · 383 tests · 60 free', { tab: 'ssc-delhi-police-constable' }, '✨ NEW'),
         ], null, 'SSC Tools'),
         rail('tools-apply', 'Application & Exam Day', 'Forms, photos and eligibility', { tab: 'tools' }, [
           item('Age & Eligibility Checker', 'Check if you can apply', { tab: 'tools/rrb-eligibility-age-checker' }, 'FREE'),
