@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, Ban, Crown, RefreshCw, ShieldAlert, TrendingUp, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
+import AdminBatch2Growth from './AdminBatch2';
 
 export default function AdminGrowthFunnelView({
   setMsg,
   onInspectUser,
+  onOpen360,
   cardCls,
   btnCls,
   ghostCls,
@@ -177,6 +179,8 @@ export default function AdminGrowthFunnelView({
           )}
         </div>
       </div>
+
+      <AdminBatch2Growth setMsg={setMsg} onOpen360={onOpen360} cardCls={cardCls} ghostCls={ghostCls} />
     </section>
   );
 }

@@ -19,6 +19,7 @@ import {
   downloadReferralPosterPng,
 } from '../utils/referralPosterGenerator';
 import { trackEvent } from '../analytics';
+import { trackCheckoutStart } from '../utils/activityTracker';
 import { TEST_COUNT_LABEL } from '../constants';
 import { isAdFreeUser } from '../utils/passType';
 
@@ -393,6 +394,7 @@ export default function PassProModal({
       method: 'razorpay',
       amount: effectivePrice,
     });
+    trackCheckoutStart({ plan: activePlan.key });
     try {
       // Start the SDK download in parallel with order creation instead of
       // serially after it.
