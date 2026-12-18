@@ -19,7 +19,7 @@ const CATEGORIES = [
   {
     key: 'analytics',
     title: 'Analytics',
-    desc: 'Anonymous usage counts that help us improve RailwayPrep.',
+    desc: 'Anonymous usage counts and a random visitor ID that tells new students from returning ones. Never based on your IP address.',
   },
   {
     key: 'ads',
