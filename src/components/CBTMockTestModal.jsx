@@ -3,7 +3,7 @@ import {
   X, Clock, ChevronLeft, ChevronRight, ChevronDown, CheckCircle, AlertCircle, 
   RotateCcw, Bookmark, Send, Globe, HelpCircle, Shield, Award,
   FileText, Info, Layers, Check, AlertTriangle, Menu, Pause, Play, AlertOctagon,
-  Maximize, Minimize, Star, Sun, Moon
+  Maximize, Minimize, Star, Sun, Moon, Lock
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
@@ -89,6 +89,7 @@ export default function CBTMockTestModal({
     setFontScale((prev) => Math.max(-1, Math.min(2, prev + delta)));
   };
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
+  const [showSectionSubmit, setShowSectionSubmit] = useState(false);
   // In-app toast (replaces native alert); fixed-position so it never shifts layout.
   const [reportToast, setReportToast] = useState('');
   const reportToastTimerRef = useRef(null);
@@ -196,21 +197,46 @@ export default function CBTMockTestModal({
     return () => releaseExamWakeLock();
   }, [hasStarted, isPaused, showPauseModal]);
 
+  // Sectional-timer advance, shared by timer expiry and the manual
+  // "Submit Section" flow: the previous section locks permanently and
+  // the next section starts with its own full time — leftover time
+  // from the submitted section is never carried forward.
+  const isSectionalTest = Boolean(sectionRanges && sectionRanges.length > 1);
+  const isLastSection = !isSectionalTest || sectionIdx >= sectionRanges.length - 1;
+  const advanceToNextSection = (reason) => {
+    if (!isSectionalTest || sectionIdx >= sectionRanges.length - 1) return;
+    const next = sectionIdx + 1;
+    setShowSectionSubmit(false);
+    setSectionIdx(next);
+    setTimeLeft(sectionRanges[next].minutes * 60);
+    setCurrentIndex(sectionRanges[next].start);
+    setActiveSectionFilter(sectionRanges[next].sections?.length > 1 ? 'All Sections' : sectionRanges[next].section);
+    setVisitedStatus(prev => ({ ...prev, [questions[sectionRanges[next].start]?.id]: true }));
+    showReportToast(reason === 'manual'
+      ? `Section submitted. Now: ${sectionRanges[next].section} (${sectionRanges[next].minutes} mins). Previous section is locked.`
+      : `Section time over. Now: ${sectionRanges[next].section} (${sectionRanges[next].minutes} mins). Previous section is locked.`);
+  };
+
   useEffect(() => {
     if (!hasStarted || isPaused || timeLeft > 0) return;
-    if (sectionRanges && sectionIdx < sectionRanges.length - 1) {
-      const next = sectionIdx + 1;
-      setSectionIdx(next);
-      setTimeLeft(sectionRanges[next].minutes * 60);
-      setCurrentIndex(sectionRanges[next].start);
-      setActiveSectionFilter(sectionRanges[next].sections?.length > 1 ? 'All Sections' : sectionRanges[next].section);
-      setVisitedStatus(prev => ({ ...prev, [questions[sectionRanges[next].start]?.id]: true }));
-      showReportToast(`Section time over. Now: ${sectionRanges[next].section} (${sectionRanges[next].minutes} mins). Previous section is locked.`);
+    if (isSectionalTest && sectionIdx < sectionRanges.length - 1) {
+      advanceToNextSection('expiry');
     } else {
       handleFinalSubmit();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft, hasStarted, isPaused]);
+
+  // Resume safety: a restored session must land inside its saved
+  // section range, so already-submitted sections stay locked.
+  useEffect(() => {
+    if (!hasStarted || !isSectionalTest) return;
+    const range = sectionRanges[sectionIdx];
+    if (range && (currentIndex < range.start || currentIndex > range.end)) {
+      setCurrentIndex(range.start);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasStarted, sectionIdx]);
 
   // Save instantly when page is hidden/unloaded (desktop-mode toggle
   // reload, tab switch, app switch) so nothing is lost.
@@ -430,7 +456,7 @@ export default function CBTMockTestModal({
   const handleTouchEnd = (e) => {
     const start = touchStartRef.current;
     touchStartRef.current = null;
-    if (!start || showPauseModal || showConfirmSubmit) return;
+    if (!start || showPauseModal || showConfirmSubmit || showSectionSubmit) return;
     const t = e.changedTouches?.[0];
     if (!t) return;
     const dx = t.clientX - start.x;
@@ -445,7 +471,7 @@ export default function CBTMockTestModal({
   useEffect(() => {
     if (!hasStarted) return undefined;
     const onKey = (e) => {
-      if (showPauseModal || showConfirmSubmit || showQuestionPaper || showInstructions) return;
+      if (showPauseModal || showConfirmSubmit || showSectionSubmit || showQuestionPaper || showInstructions) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); handleNext(); }
@@ -532,6 +558,35 @@ export default function CBTMockTestModal({
     });
   };
 
+  // Every Submit entry point routes here: in a sectional-timer test
+  // the student submits the CURRENT section first (with a warning);
+  // only the last section opens the final whole-test submit flow.
+  const handleSubmitClick = () => {
+    triggerNativeHaptic('tap');
+    if (isSectionalTest && !isLastSection) {
+      setShowSectionSubmit(true);
+    } else {
+      setShowConfirmSubmit(true);
+    }
+  };
+
+  const currentSectionStats = (() => {
+    if (!isSectionalTest) return null;
+    const range = sectionRanges[sectionIdx];
+    const rangeQuestions = questions.slice(range.start, range.end + 1);
+    const answered = rangeQuestions.filter((q) => answers[q.id] !== undefined).length;
+    const marked = rangeQuestions.filter((q) => reviewStatus[q.id]).length;
+    return {
+      name: range.section,
+      total: rangeQuestions.length,
+      answered,
+      unanswered: rangeQuestions.length - answered,
+      marked,
+      nextName: sectionRanges[sectionIdx + 1]?.section,
+      nextMinutes: sectionRanges[sectionIdx + 1]?.minutes,
+    };
+  })();
+
   // Distinct Testbook / TCS Palette States
   const answeredCount = Object.keys(answers).length;
   const markedOnlyCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] === undefined).length;
@@ -589,6 +644,12 @@ export default function CBTMockTestModal({
 
     if (isCurrent) {
       base += " ring-2 ring-[#EA580C] ring-offset-2 ring-offset-[#F5F8FC] dark:ring-offset-[#141822] z-10";
+    }
+
+    // Sectional-timer tests: questions outside the current section
+    // (already submitted or not yet unlocked) are visibly locked.
+    if (sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end)) {
+      base += " opacity-45 saturate-50";
     }
 
     return base;
@@ -696,11 +757,11 @@ export default function CBTMockTestModal({
         </div>
 
         <button
-          onClick={() => setShowConfirmSubmit(true)}
+          onClick={handleSubmitClick}
           className="w-full min-h-[46px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <Check className="w-4 h-4 stroke-[3]" />
-          <span>Submit Test</span>
+          <span>{isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}</span>
         </button>
       </div>
     </div>
@@ -900,7 +961,7 @@ export default function CBTMockTestModal({
 
           <div className="flex items-center justify-center gap-1.5 min-w-[78px] h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-[#242936] border border-[#323949] text-white font-mono font-bold text-xs sm:text-sm tabular-nums whitespace-nowrap shrink-0" aria-label="Time remaining">
             <Clock className="w-3.5 h-3.5 text-[#FB923C] shrink-0" />
-            <span>{sectionRanges ? `${{ 'Mathematical Abilities': 'Maths', 'Reasoning and General Intelligence': 'Reasoning', 'English Language and Comprehension': 'English', 'General Awareness': 'GA', 'Computer Knowledge': 'Computer' }[sectionRanges[sectionIdx].section] || sectionRanges[sectionIdx].section} • ` : ''}{formatTimerPill(timeLeft)}</span>
+            <span>{sectionRanges ? <span className="hidden min-[480px]:inline">{({ 'Mathematical Abilities': 'Maths', 'Quantitative Aptitude': 'Maths', 'Reasoning and General Intelligence': 'Reasoning', 'General Intelligence': 'Reasoning', 'English Language and Comprehension': 'English', 'English Language': 'English', 'General Awareness': 'GA', 'Computer Knowledge': 'Computer' }[sectionRanges[sectionIdx].section] || sectionRanges[sectionIdx].section)} • </span> : null}{formatTimerPill(timeLeft)}</span>
             <span className="hidden min-[480px]:inline-flex items-center gap-1 ml-1 pl-1.5 border-l border-[#374054] font-sans text-[10px] font-semibold text-[#4ADE80]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
               <span className="hidden sm:inline">Auto-saved</span>
@@ -978,8 +1039,9 @@ export default function CBTMockTestModal({
           </button>
 
           <button
-            onClick={() => setShowConfirmSubmit(true)}
+            onClick={handleSubmitClick}
             className="h-9 sm:h-10 px-3 sm:px-4 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-bold transition-colors cursor-pointer shrink-0"
+            title={isSectionalTest && !isLastSection ? 'Submit this section and move to the next section' : 'Submit test'}
           >
             Submit
           </button>
@@ -1000,11 +1062,14 @@ export default function CBTMockTestModal({
                 : questions.filter(q => q.section === sec && answers[q.id] !== undefined).length;
               const isSelected = activeSectionFilter === sec;
               const isCurrentActive = currentQ?.section === sec;
+              const isLockedSection = isSectionalTest && sec !== 'All Sections'
+                && !(sectionRanges[sectionIdx].sections || [sectionRanges[sectionIdx].section]).includes(sec);
               return (
                 <button
                   key={sec}
                   onClick={() => handleSectionTabClick(sec)}
-                  className={`min-h-[38px] px-3.5 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer border ${
+                  aria-disabled={isLockedSection || undefined}
+                  className={`min-h-[38px] px-3.5 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer border ${isLockedSection ? 'opacity-55 ' : ''}${
                     isSelected
                       ? 'bg-[#102A43] dark:bg-[#EA580C] text-white border-[#102A43] dark:border-[#EA580C] font-bold'
                       : isCurrentActive
@@ -1013,6 +1078,7 @@ export default function CBTMockTestModal({
                   }`}
                   title={`Click to switch to ${sec}`}
                 >
+                  {isLockedSection && <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />}
                   <span>{sec === 'All Sections' ? 'All' : sec.replace('General ', '')}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
                     isSelected ? 'bg-white/20 text-white' : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0]'
@@ -1027,6 +1093,16 @@ export default function CBTMockTestModal({
 
         {/* Header Links */}
         <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
+          {isSectionalTest && (
+            <button
+              onClick={handleSubmitClick}
+              className="min-h-[38px] px-3 sm:px-4 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+              title={isLastSection ? 'Submit the full test' : 'Finish this section and move to the next section'}
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{isLastSection ? 'Submit Test' : 'Submit Section'}</span>
+            </button>
+          )}
           <button
             onClick={() => setShowQuestionPaper(true)}
             className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#EA580C] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
@@ -1239,7 +1315,7 @@ export default function CBTMockTestModal({
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={handlePrev}
-                  disabled={currentIndex === 0}
+                  disabled={currentIndex === (sectionRanges ? sectionRanges[sectionIdx].start : 0)}
                   className="flex min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] disabled:opacity-40 text-xs sm:text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] items-center gap-0.5 sm:gap-1 whitespace-nowrap cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -1401,6 +1477,66 @@ export default function CBTMockTestModal({
       )}
 
       {/* ------------------------------------------------------------- */}
+      {/* SECTION SUBMIT WARNING MODAL (sectional-timer tests) */}
+      {/* ------------------------------------------------------------- */}
+      {showSectionSubmit && currentSectionStats && (
+        <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="section-submit-title" className="bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 my-auto">
+            <div className="w-12 h-12 rounded-full bg-[#FFF1E6] dark:bg-[#2A1D12] text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center mx-auto mb-3">
+              <AlertTriangle className="w-6 h-6" />
+            </div>
+            <h3 id="section-submit-title" className="text-lg font-bold text-center text-[#102A43] dark:text-[#F8FAFC]">Submit this section?</h3>
+            <p className="text-xs text-center text-[#5B6B7C] dark:text-[#94A3B8] mt-1">
+              You are about to finish <strong className="text-[#102A43] dark:text-[#F8FAFC]">{currentSectionStats.name}</strong> and move to <strong className="text-[#102A43] dark:text-[#F8FAFC]">{currentSectionStats.nextName}</strong>.
+            </p>
+
+            <div className="grid grid-cols-2 gap-2 my-4 p-3.5 rounded-2xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs text-center">
+              <div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Answered in this section</div>
+                <div className="text-[#16A34A] dark:text-[#4ADE80] font-bold mt-0.5 tabular-nums">{currentSectionStats.answered} / {currentSectionStats.total} Qs</div>
+              </div>
+              <div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Unanswered</div>
+                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{currentSectionStats.unanswered} Qs</div>
+              </div>
+              <div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Marked for Review</div>
+                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{currentSectionStats.marked} Qs</div>
+              </div>
+              <div>
+                <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time left in section</div>
+                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono tabular-nums">{formatOverallTime(timeLeft)}</div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#FDBA74] dark:border-[#7C4A1E] bg-[#FFF7ED] dark:bg-[#221709] p-3.5 text-xs leading-relaxed text-[#7C4A1E] dark:text-[#FDBA74] space-y-1.5">
+              <p>• After submitting, you <strong>cannot come back</strong> to this section and answers cannot be changed.</p>
+              <p>• The remaining <strong>{formatOverallTime(timeLeft)}</strong> will end here — it will <strong>not carry forward</strong> to the next section.</p>
+              <p>• {currentSectionStats.nextName} will start with its own full <strong>{currentSectionStats.nextMinutes} minutes</strong>.</p>
+              {globalLang === 'hi' && (
+                <p className="pt-1 border-t border-[#FDBA74]/60 dark:border-[#7C4A1E]">ध्यान दें: सेक्शन सबमिट करने के बाद आप इस सेक्शन में वापस नहीं आ सकेंगे और बचा हुआ समय अगले सेक्शन में नहीं जुड़ेगा।</p>
+              )}
+            </div>
+
+            <div className="flex gap-2 mt-4">
+              <button
+                onClick={() => setShowSectionSubmit(false)}
+                className="flex-1 min-h-[48px] rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm border border-[#D7E2EE] dark:border-[#2A3347] cursor-pointer"
+              >
+                Stay in Section
+              </button>
+              <button
+                onClick={() => advanceToNextSection('manual')}
+                className="flex-1 min-h-[48px] px-2 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer"
+              >
+                Submit &amp; Next Section
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------- */}
       {/* FINAL SUBMIT CONFIRMATION MODAL */}
       {/* ------------------------------------------------------------- */}
       {showConfirmSubmit && (
@@ -1464,7 +1600,7 @@ export default function CBTMockTestModal({
                   <FileText className="w-4 h-4 text-[#EA580C]" />
                   <span>Question Paper View • {test.title}</span>
                 </h3>
-                <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">Total {questions.length} Questions</p>
+                <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">{isSectionalTest ? `Current section only: ${sectionRanges[sectionIdx].section} (${sectionRanges[sectionIdx].end - sectionRanges[sectionIdx].start + 1} Questions). Submitted sections stay locked.` : `Total ${questions.length} Questions`}</p>
               </div>
               <button
                 onClick={() => setShowQuestionPaper(false)}
@@ -1475,7 +1611,9 @@ export default function CBTMockTestModal({
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              {questions.map((q, idx) => (
+              {(isSectionalTest ? questions.slice(sectionRanges[sectionIdx].start, sectionRanges[sectionIdx].end + 1) : questions).map((q, sliceIdx) => {
+                const idx = isSectionalTest ? sectionRanges[sectionIdx].start + sliceIdx : sliceIdx;
+                return (
                 <div key={q.id} className="p-4 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs sm:text-sm">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">Q.{idx + 1} ({q.section})</span>
@@ -1495,7 +1633,8 @@ export default function CBTMockTestModal({
                     ))}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="p-3 border-t border-[#E1E9F1] dark:border-[#252B3B] text-right">
@@ -1533,6 +1672,9 @@ export default function CBTMockTestModal({
               <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
               <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-chsl-2025' ? 'Tier-I shortlisting only, +2 / -0.50, 15+15+15+15 sectional timer. Final merit is Tier-II /360; Computer and Typing/Skill qualifying separately. English section is in English only.' : test.examYear === 'ssc-cgl-tier2' ? 'Paper-I merit 390 (Section-I 180 + Section-II 210), +3 / -1. Computer Knowledge qualifying only; every section must be qualified separately. English section is in English only. JSO/AAO papers: +2 / -0.50, combined merit /590.' : test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
               <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
+              {isSectionalTest && (
+                <p>• <strong>Sectional Timer:</strong> Each section has its own time. You may press <strong>Submit Section</strong> to finish a section early and move to the next — after that you cannot return to it, and its remaining time does not carry forward. The next section always starts with its full time.</p>
+              )}
               <p>• <strong>Save &amp; Exit:</strong> You can pause and exit anytime using the Pause icon; all your answers and remaining time are preserved.</p>
             </div>
 
