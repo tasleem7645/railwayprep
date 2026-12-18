@@ -356,7 +356,7 @@ OG = [
     ("rrb-je.jpg", "RRB JE", "CBT-1 & CBT-2 • Syllabus • Practice",
      "Free Mock, No Login Needed • Hindi + English", ["CBT-1", "CBT-2", "Technical"], ["RRB JE"]),
     ("pro-offer.jpg", "PRO Pass", "₹49 / Full Year • All Exams",
-     "No Auto-Debit", ["2,410+ Mocks", "21,483+ PYQs", "Hindi + English"], ["PRO Pass", "₹49 / Year"]),
+     "No Auto-Debit", ["4,780+ Mocks", "21,483+ PYQs", "Hindi + English"], ["PRO Pass", "₹49 / Year"]),
 ]
 
 
