@@ -918,7 +918,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 4,250+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS & CGL CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 4,720+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL & CHSL CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -928,9 +928,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (4,250+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS & CGL',
+    title: 'Railway & SSC CBT Mock Tests (4,720+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL & CHSL',
     description:
-      'Attempt 4,250+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS & CGL — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS & CGL free shifts included.',
+      'Attempt 4,720+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL & CHSL — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL & CHSL free shifts included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1057,6 +1057,16 @@ export const SEO_ROUTES = [
       'SSC CGL Tier-II previous-year papers: 8 Paper-I papers (2022–2025 cycles), 3 JSO Statistics and 2 AAO Paper-III papers as 160 full, sectional and chapter-wise tests (86 free) plus free DEST typing practice. Paper-I merit 390, sectional timer 30/30/40/20/15, Computer qualifying, English section English only; JSO/AAO merit 590.',
     keywords:
       'SSC CGL Tier 2 mock test, SSC CGL Tier-II previous year paper, SSC CGL Paper-I test series, SSC CGL JSO Statistics paper, SSC CGL AAO Paper-III, SSC CGL DEST typing practice, SSC CGL exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-chsl',
+    path: '/ssc-chsl',
+    title: 'SSC CHSL Tier-I Mock Tests 2025: 50 Shifts, Pattern & Syllabus | RailwayPrep PRO',
+    description:
+      'SSC CHSL (10+2) Tier-I previous-year papers: 50 shifts of the 2025 cycle (held 12–30 Nov 2025) as 469 bilingual full, sectional and chapter-wise tests (67 free). Pattern 100 questions, 200 marks, 15+15+15+15 sectional timer, +2 / −0.50, English section English only. Tier-I shortlisting only; Tier-II merit 360.',
+    keywords:
+      'SSC CHSL mock test, SSC CHSL Tier 1 previous year paper, SSC CHSL test series, SSC CHSL shift wise paper 2025, SSC CHSL exam pattern, SSC CHSL 10+2',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1327,6 +1337,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-chsl',
+    path: '/hi/ssc-chsl',
+    lang: 'hi',
+    title: 'SSC CHSL Tier-I मॉक टेस्ट 2025: 50 शिफ्ट, पैटर्न और सिलेबस हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC CHSL (10+2) Tier-I पिछले वर्ष के पेपर: 2025 चक्र (12–30 नवंबर 2025 में आयोजित) की 50 शिफ्ट, 469 द्विभाषी फुल, सेक्शनल और अध्यायवार टेस्ट (67 मुफ़्त)। पैटर्न 100 प्रश्न, 200 अंक, 15+15+15+15 सेक्शनल टाइमर, +2 / −0.50, English अनुभाग केवल English। Tier-I केवल शॉर्टलिस्टिंग; Tier-II मेरिट 360।',
+    keywords: 'SSC CHSL मॉक टेस्ट हिंदी, SSC CHSL Tier 1 पिछले वर्ष पेपर, SSC CHSL टेस्ट सीरीज़, SSC CHSL परीक्षा पैटर्न हिंदी',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1401,7 +1421,7 @@ export const SEO_ROUTES = [
     path: '/tools',
     title: 'RRB & SSC Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
     description:
-      'Calculate negative-marked raw CBT score and check answer keys board-wise: RRB Digialm sheets with zone cutoffs, SSC GD/MTS/CGL/CHSL response sheets with state/category cutoffs, plus UP Police, CTET, Banking, UPSC and State checkers — and practice Stage-3 ALP CBAT psychometric batteries.',
+      'Calculate negative-marked raw CBT score and check answer keys board-wise: RRB Digialm sheets with zone cutoffs, SSC GD/MTS/CGL/CHSL/CHSL response sheets with state/category cutoffs, plus UP Police, CTET, Banking, UPSC and State checkers — and practice Stage-3 ALP CBAT psychometric batteries.',
     keywords: 'RRB ALP score calculator, RRB answer key marks checker, Railway normalized cutoff predictor, ALP CBAT psycho test practice, SSC GD answer key checker, SSC MTS score calculator, SSC CGL CHSL answer key checker',
     changefreq: 'weekly',
     priority: '0.85',
@@ -1446,7 +1466,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 4,250+ RRB + SSC GD, MTS & CGL CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 4,720+ RRB + SSC GD, MTS, CGL & CHSL CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1716,8 +1736,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-2',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-2',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-2', 'ssc-chsl',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -1742,6 +1762,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-mts': { en: '/ssc-mts', hi: '/hi/ssc-mts' },
   'ssc-cgl-tier-2': { en: '/ssc-cgl-tier-2', hi: '/hi/ssc-cgl-tier-2' },
   'hi/ssc-cgl-tier-2': { en: '/ssc-cgl-tier-2', hi: '/hi/ssc-cgl-tier-2' },
+  'ssc-chsl': { en: '/ssc-chsl', hi: '/hi/ssc-chsl' },
+  'hi/ssc-chsl': { en: '/ssc-chsl', hi: '/hi/ssc-chsl' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
