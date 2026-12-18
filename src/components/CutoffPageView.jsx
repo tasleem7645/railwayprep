@@ -114,6 +114,52 @@ const CUTOFF_PAGES = {
       },
     ],
   },
+  'rrb-je-cutoff': {
+    crumb: 'RRB JE Cutoff',
+    heading: 'RRB JE Cutoff 2026 (CEN 04/2026) — Official Zone & Category Wise Cutoff With Result',
+    intro:
+      'RRB JE CBT-1 under CEN 04/2026 (4,487 posts) was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. The CBT-1 result is awaited; the official category-wise cutoff is published by each RRB zone along with the result and scorecard. RailwayPrep does not publish invented JE cutoff numbers — check your score and rank with the Answer Key Checker and compare when your zone cutoff is out.',
+    examLink: { href: '/rrb-je', route: 'rrb-je', label: 'RRB JE pattern, syllabus & mock tests' },
+    tracks: [],
+    note: 'Quick answer: the RRB JE CEN 04/2026 cutoff is not out yet because the CBT-1 result is awaited (verified 18 December 2026). Cutoff is decided zone-wise and category-wise (UR, OBC, EWS, SC, ST) by each Railway Recruitment Board and published with the result — there is no single All-India JE cutoff. CBT-1 is a screening stage for CBT-2 shortlisting, so prepare for CBT-2 while you wait.',
+    faqs: [
+      {
+        q: 'Is the RRB JE cutoff 2026 out?',
+        a: 'No. For CEN 04/2026 the CBT-1 result is awaited as of 18 December 2026, and the official category-wise cutoff is published by each RRB zone with the result. Any exact JE cutoff number circulating before the result is an estimate, not an official figure.',
+      },
+      {
+        q: 'Is RRB JE cutoff zone-wise or All India?',
+        a: 'Zone-wise and category-wise. Each Railway Recruitment Board shortlists candidates for CBT-2 against its own vacancies, so the cutoff differs by RRB zone and category. All-India rank is only for comparison.',
+      },
+      {
+        q: 'How can I estimate my JE score before the result?',
+        a: 'Use the free RailwayPrep Answer Key Checker with your official response sheet to get your raw score (+1 / −1/3), All-India and zone rank, and an expected cutoff range from real student data. It is an estimate, not the official cutoff.',
+      },
+    ],
+  },
+  'rrb-rpf-cutoff': {
+    crumb: 'RPF Cutoff',
+    heading: 'RPF Cutoff (CEN 01/2024 & 02/2024) — SI & Constable Category Wise Cutoff',
+    intro:
+      'The last RPF recruitment cycle was CEN 01/2024 (Sub-Inspector) and CEN 02/2024 (Constable) with 4,660 posts; its category-wise cutoffs were published with the results by the Railway Recruitment Boards. No new RPF notification is open yet — the next RPF recruitment is expected through the SSC CAPF procedure, but no official notice has been published. RailwayPrep does not publish invented RPF cutoff numbers for a future cycle.',
+    examLink: { href: '/rrb-rpf', route: 'rrb-rpf', label: 'RPF SI & Constable pattern & practice' },
+    tracks: [],
+    note: 'Quick answer: there is no RPF cutoff for 2026 because no new RPF notification, exam or result exists yet (verified 18 December 2026). The last cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable); cutoff was category-wise and published with the result. Wait for the official notice before trusting any RPF vacancy or cutoff claim.',
+    faqs: [
+      {
+        q: 'What is the RPF cutoff for 2026?',
+        a: 'There is none yet. No new RPF notification has been published for 2026, so there is no exam, result or cutoff. The last cycle was CEN 01/2024 (SI) and CEN 02/2024 (Constable) with 4,660 posts.',
+      },
+      {
+        q: 'How is RPF cutoff decided?',
+        a: 'Category-wise (UR, OBC, EWS, SC, ST) for Sub-Inspector and Constable separately, based on CBT performance and the number of vacancies, and published with the result. Physical tests (PET/PMT) are qualifying stages after the CBT shortlist.',
+      },
+      {
+        q: 'When will the next RPF recruitment come?',
+        a: 'The next RPF recruitment is expected through the SSC CAPF procedure under the amended RPF rules, but no official notice has been published yet. This page is updated only from official RRB/SSC notices.',
+      },
+    ],
+  },
 };
 
 const OTHER_CUTOFF_LINKS = [
@@ -121,6 +167,8 @@ const OTHER_CUTOFF_LINKS = [
   { href: '/rrb-alp-cutoff', route: 'rrb-alp-cutoff', shortLabel: 'RRB ALP', label: 'ALP cutoff benchmarks' },
   { href: '/rrb-group-d-cutoff', route: 'rrb-group-d-cutoff', shortLabel: 'Group D', label: 'Group D cutoff benchmarks' },
   { href: '/rrb-technician-cutoff', route: 'rrb-technician-cutoff', shortLabel: 'Technician Gr-III', label: 'Technician cutoff benchmarks' },
+  { href: '/rrb-je-cutoff', route: 'rrb-je-cutoff', shortLabel: 'RRB JE', label: 'JE cutoff status' },
+  { href: '/rrb-rpf-cutoff', route: 'rrb-rpf-cutoff', shortLabel: 'RPF', label: 'RPF cutoff status' },
 ];
 
 export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigateTab }) {
@@ -224,7 +272,16 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           notice for the real cutoff.
         </p>
 
+        {page.note && (
+          <section className={`mt-5 ${SEO_CARD} p-5 sm:p-6 border-l-4 border-l-[#EA580C]`} aria-label="Cutoff quick answer">
+            <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#F8FAFC]">Quick answer</h2>
+            <p className="mt-2 text-[15px] text-[#334155] dark:text-[#E2E8F0] leading-relaxed">{page.note}</p>
+            <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">Last verified: 18 December 2026 · Source: official RRB websites (rrb.indianrailways.gov.in)</p>
+          </section>
+        )}
+
         {/* Interactive Zone Search, Tier & Category Matrix Controls */}
+        {page.tracks.length > 0 && (
         <section className={`mt-5 ${SEO_CARD} p-4 sm:p-5`} aria-label="Filter cutoff benchmarks table">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="relative w-full lg:w-72">
@@ -276,6 +333,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
             </div>
           </div>
         </section>
+        )}
 
         {page.tracks.map((track) => {
           const trackBench = getCutoffBenchmark(track.test, 'ALL');

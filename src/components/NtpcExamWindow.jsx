@@ -25,7 +25,7 @@ import { trackEvent } from '../utils/googleServices';
 // when the e-call letter actually goes live, change the admit wording here
 // and in seoConfig titles together.
 
-export const NTPC_WINDOW_UPDATED = '17 Dec 2026';
+export const NTPC_WINDOW_UPDATED = '18 Dec 2026';
 
 const TILE_BASE =
   'group flex items-start gap-3 rounded-2xl border p-3.5 sm:p-4 text-left transition-colors min-h-[76px] w-full cursor-pointer';

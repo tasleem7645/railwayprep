@@ -10,6 +10,7 @@ import {
 } from '../utils/liveClockConfig';
 import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import { trackEvent } from '../analytics';
+import { noticeBoardOfficialSlide } from '../data/officialUpdates';
 
 // Global on every page (traffic can land anywhere). Exceptions only where
 // a sales/notice banner would distract or harm conversion: admin panel,
@@ -134,12 +135,24 @@ export default function PremiumNoticeBoard({
       });
     }
 
-    // 2) Admin CMS notices (banner scheduler / CMS banner / home banner).
+    // 2) Latest official railway update — derived from the single source
+    // of truth (src/data/officialUpdates.js) so the board can never show a
+    // stale manual headline. It joins the same rotation; the Pass Pro
+    // banner above stays separate (one-promo rule unchanged). Hidden on
+    // SSC pages so Railway updates never mix into the SSC section, and on
+    // the updates page itself.
+    const isSscRoute = /^(ssc-|hi\/ssc-|tools\/ssc-)/.test(String(activeTab || '').toLowerCase());
+    if (!isSscRoute && baseRoute !== 'railway-updates') {
+      list.push(noticeBoardOfficialSlide(isHindi));
+    }
+
+    // 3) Admin CMS notices (banner scheduler / CMS banner / home banner).
     // Skip CMS slides duplicating the Pass Pro offer — selling lives in the
     // separate Pass Pro Focus Banner above, never in this rotation.
     cmsSlides.forEach((s) => {
       if (!s?.title) return;
       if (/pass pro|new year|₹\s?99/i.test(`${s.pill || ''} ${s.title}`)) return;
+      if (/ntpc.*city slip|city intimation.*live/i.test(`${s.title}`)) return; // covered by official slide above
       list.push({
         id: s.id || `cms-${s.title}`,
         category: s.pill || 'Announcement',
