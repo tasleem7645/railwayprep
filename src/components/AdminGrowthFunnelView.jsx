@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Ban, Crown, RefreshCw, ShieldAlert, TrendingUp, Users } from 'lucide-react';
+import { AlertTriangle, Ban, ChevronRight, Crown, RefreshCw, ShieldAlert, TrendingUp, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import AdminBatch2Growth from './AdminBatch2';
@@ -8,6 +8,7 @@ export default function AdminGrowthFunnelView({
   setMsg,
   onInspectUser,
   onOpen360,
+  onOpenDrilldown,
   cardCls,
   btnCls,
   ghostCls,
@@ -48,13 +49,15 @@ export default function AdminGrowthFunnelView({
 
   const f = data?.funnel || {};
   const maxStage = Math.max(Number(f.signups || 1), 1);
+  const drill = (metric, title, days = 0, filter = '') =>
+    onOpenDrilldown?.({ metric, filter, title, days, backLabel: 'Back to Growth Funnel' });
   const stages = [
-    ['1. Total Signed-Up Students', f.signups || 0, '#181B22'],
-    ['2. Saved Target Exam Goal', f.exam_selected || 0, '#1D6FB8'],
-    ['3. Attempted >= 1 CBT Mock', f.attempted_test || 0, '#16A34A'],
-    ['4. Earned Points / Streak', f.earned_points || 0, '#D97706'],
-    ['5. Submitted UPI / Checkout', f.submitted_payment || 0, '#EA580C'],
-    ['6. Approved Paid Pass Pro', f.approved_paid || 0, '#7C3AED'],
+    ['1. Total Signed-Up Students', f.signups || 0, '#181B22', 'growth_signups', 'Total Signed-Up Students'],
+    ['2. Saved Target Exam Goal', f.exam_selected || 0, '#1D6FB8', 'growth_stage_goal', 'Saved Target Exam Goal'],
+    ['3. Attempted >= 1 CBT Mock', f.attempted_test || 0, '#16A34A', 'growth_stage_attempted', 'Attempted 1+ CBT Mock'],
+    ['4. Earned Points / Streak', f.earned_points || 0, '#D97706', 'growth_stage_points', 'Earned Points / Streak'],
+    ['5. Submitted UPI / Checkout', f.submitted_payment || 0, '#EA580C', 'growth_stage_checkout', 'Submitted Checkout'],
+    ['6. Approved Paid Pass Pro', f.approved_paid || 0, '#7C3AED', 'growth_stage_paid', 'Approved Paid Pass Pro'],
   ];
 
   const topRefs = Array.isArray(data?.top_referrers) ? data.top_referrers : [];
@@ -65,29 +68,47 @@ export default function AdminGrowthFunnelView({
   return (
     <section className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className={cardCls}>
-          <p className="text-[11px] font-black uppercase text-[#EA580C]">Signups (24h / 7d)</p>
-          <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.signups_24h ?? 0} <span className="text-sm font-bold text-[#5B6570]">/ {f.signups_7d ?? 0}</span></p>
-        </div>
-        <div className={cardCls}>
-          <p className="text-[11px] font-black uppercase text-[#16A34A]">Activation Rate</p>
-          <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">
-            {f.signups ? `${Math.round(((f.attempted_test || 0) / f.signups) * 100)}%` : '0%'}
-          </p>
-          <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Signups taking 1+ test</p>
-        </div>
-        <div className={cardCls}>
-          <p className="text-[11px] font-black uppercase text-[#1D6FB8]">Paid Conversion</p>
-          <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">
-            {f.signups ? `${((f.approved_paid || 0) / f.signups * 100).toFixed(1)}%` : '0%'}
-          </p>
-          <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">{f.approved_paid ?? 0} paid / {f.signups ?? 0} users</p>
-        </div>
-        <div className={cardCls}>
-          <p className="text-[11px] font-black uppercase text-[#DC2626]">Fraud Signals</p>
-          <p className="mt-1 text-2xl font-black text-[#DC2626]">{dupUtrs.length + anomalies.length + rejectedHeavy.length}</p>
-          <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">UTR duplicates + speed runs</p>
-        </div>
+        {[
+          {
+            label: 'Signups (24h / 7d)', labelCls: 'text-[#EA580C]',
+            value: <>{f.signups_24h ?? 0} <span className="text-sm font-bold text-[#5B6570]">/ {f.signups_7d ?? 0}</span></>,
+            sub: 'Tap to view new students',
+            onClick: () => drill('growth_signups', 'New Signups (Last 7 Days)', 7),
+          },
+          {
+            label: 'Activation Rate', labelCls: 'text-[#16A34A]',
+            value: f.signups ? `${Math.round(((f.attempted_test || 0) / f.signups) * 100)}%` : '0%',
+            sub: 'Signups taking 1+ test',
+            onClick: () => drill('growth_activation', 'Activated Students (1+ Test)'),
+          },
+          {
+            label: 'Paid Conversion', labelCls: 'text-[#1D6FB8]',
+            value: f.signups ? `${((f.approved_paid || 0) / f.signups * 100).toFixed(1)}%` : '0%',
+            sub: `${f.approved_paid ?? 0} paid / ${f.signups ?? 0} users`,
+            onClick: () => drill('growth_paid', 'Paid Pass Pro Students'),
+          },
+          {
+            label: 'Fraud Signals', labelCls: 'text-[#DC2626]',
+            value: <span className="text-[#DC2626]">{dupUtrs.length + anomalies.length + rejectedHeavy.length}</span>,
+            sub: 'UTR duplicates + speed runs',
+            onClick: () => drill('growth_fraud', 'Fraud Signals'),
+          },
+        ].map((c) => (
+          <button
+            key={c.label}
+            type="button"
+            onClick={c.onClick}
+            title={`View ${c.label}`}
+            className={cardCls + ' text-left w-full min-w-0 cursor-pointer hover:border-[#EA580C] hover:shadow-md active:scale-[0.99] transition-all'}
+          >
+            <span className={`flex items-center justify-between gap-1 text-[11px] font-black uppercase ${c.labelCls}`}>
+              <span className="truncate">{c.label}</span>
+              <ChevronRight className="w-4 h-4 shrink-0 opacity-70" aria-hidden="true" />
+            </span>
+            <span className="block mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{c.value}</span>
+            <span className="block text-[11px] text-[#5B6570] dark:text-[#94A3B8]">{c.sub}</span>
+          </button>
+        ))}
       </div>
 
       <div className={cardCls + ' space-y-3'}>
@@ -100,18 +121,24 @@ export default function AdminGrowthFunnelView({
           </button>
         </div>
         <div className="space-y-2.5">
-          {stages.map(([label, val, hex]) => {
+          {stages.map(([label, val, hex, metric, title]) => {
             const pct = Math.round((Number(val) / maxStage) * 100);
             return (
-              <div key={label}>
-                <div className="flex justify-between text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
-                  <span>{label}</span>
-                  <span>{val} ({pct}%)</span>
-                </div>
-                <div className="h-2.5 rounded-full bg-[#EEF2F6] dark:bg-[#1C2230]">
-                  <div className="h-2.5 rounded-full transition-all" style={{ width: `${Math.max(4, pct)}%`, background: hex }} />
-                </div>
-              </div>
+              <button
+                key={label}
+                type="button"
+                onClick={() => drill(metric, title)}
+                title={`View students: ${title}`}
+                className="block w-full text-left rounded-xl px-2 py-1.5 -mx-2 cursor-pointer hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] active:scale-[0.995] transition-all"
+              >
+                <span className="flex justify-between gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
+                  <span className="inline-flex items-center gap-1 min-w-0"><span className="truncate">{label}</span><ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" /></span>
+                  <span className="tabular-nums shrink-0">{val} ({pct}%)</span>
+                </span>
+                <span className="block h-2.5 rounded-full bg-[#EEF2F6] dark:bg-[#1C2230]">
+                  <span className="block h-2.5 rounded-full transition-all" style={{ width: `${Math.max(4, pct)}%`, background: hex }} />
+                </span>
+              </button>
             );
           })}
         </div>
@@ -123,42 +150,67 @@ export default function AdminGrowthFunnelView({
             <Crown className="w-4 h-4 text-[#EA580C]" />Top Referrers Leaderboard
           </h3>
           {topRefs.map((u) => (
-            <div key={u.user_id} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs flex flex-wrap justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-bold text-[#1C2733] dark:text-[#F8FAFC] truncate">{u.full_name || 'Student'} • <span className="text-[#EA580C]">{u.referral_count} invites</span></p>
-                <p className="text-[#5B6570] dark:text-[#94A3B8] truncate">{u.email} • Wallet ₹{u.wallet_balance_inr ?? 0}</p>
-              </div>
-              <div className="flex gap-1.5">
-                {onInspectUser && u.email && (
-                  <button type="button" onClick={() => onInspectUser(u.email)} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 font-bold cursor-pointer">
-                    <Users className="inline w-3 h-3 mr-1" />CRM
-                  </button>
-                )}
-              </div>
-            </div>
+            <button
+              key={u.user_id}
+              type="button"
+              onClick={() => (onOpen360 ? onOpen360(u.user_id, 'Back to Growth Funnel', u.full_name || '') : onInspectUser?.(u.email))}
+              title="Open 360 profile"
+              className="w-full text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs flex flex-wrap justify-between gap-2 cursor-pointer hover:border-[#EA580C] hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] active:scale-[0.995] transition-all"
+            >
+              <span className="min-w-0">
+                <span className="block font-bold text-[#1C2733] dark:text-[#F8FAFC] truncate">{u.full_name || 'Student'} • <span className="text-[#EA580C]">{u.referral_count} invites</span></span>
+                <span className="block text-[#5B6570] dark:text-[#94A3B8] truncate">{u.email} • Wallet ₹{u.wallet_balance_inr ?? 0}</span>
+              </span>
+              <span className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 font-bold inline-flex items-center gap-1 self-start">
+                <Users className="w-3 h-3" aria-hidden="true" />360°<ChevronRight className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+              </span>
+            </button>
           ))}
-          {!topRefs.length && <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">No referral invites recorded yet.</p>}
+          {!topRefs.length && (
+            <button type="button" onClick={() => drill('growth_ref_signups', 'Signed Up Via Invite')}
+              className="block w-full text-left text-xs text-[#5B6570] dark:text-[#94A3B8] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] transition-colors">
+              No referral invites recorded yet.
+              <span className="font-bold text-[#EA580C]"> View invite signups →</span>
+            </button>
+          )}
         </div>
 
         <div className={cardCls + ' space-y-3'}>
-          <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <ShieldAlert className="w-4 h-4 text-[#DC2626]" />Fraud &amp; Abuse Radar
-          </h3>
+          <button
+            type="button"
+            onClick={() => drill('growth_fraud', 'Fraud Signals')}
+            title="View all fraud signals"
+            className="w-full text-left font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center justify-between gap-1.5 rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#FFF5F4] dark:hover:bg-[#221214] transition-colors"
+          >
+            <span className="inline-flex items-center gap-1.5"><ShieldAlert className="w-4 h-4 text-[#DC2626]" />Fraud &amp; Abuse Radar</span>
+            <ChevronRight className="w-4 h-4 text-[#DC2626]" aria-hidden="true" />
+          </button>
 
           {dupUtrs.map((d) => (
-            <div key={d.utr} className="rounded-xl border border-[#FECACA] dark:border-[#7F1D1D] bg-[#FFF5F4] dark:bg-[#221214] p-2.5 text-xs">
-              <p className="font-black text-[#DC2626]"><AlertTriangle className="inline w-3.5 h-3.5 mr-1" />Repeated UTR: {d.utr} ({d.uses}x)</p>
-              <p className="text-[#5B6570] dark:text-[#CBD5E1] mt-0.5 break-all">{(d.emails || []).join(', ')}</p>
-            </div>
+            <button
+              key={d.utr}
+              type="button"
+              onClick={() => drill('growth_fraud_utr', `Payments: ${d.utr}`, 0, d.utr)}
+              title="View payments with this ID"
+              className="block w-full text-left rounded-xl border border-[#FECACA] dark:border-[#7F1D1D] bg-[#FFF5F4] dark:bg-[#221214] p-2.5 text-xs cursor-pointer hover:border-[#DC2626] active:scale-[0.995] transition-all"
+            >
+              <span className="block font-black text-[#DC2626]"><AlertTriangle className="inline w-3.5 h-3.5 mr-1" />Repeated UTR: {d.utr} ({d.uses}x)<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
+              <span className="block text-[#5B6570] dark:text-[#CBD5E1] mt-0.5 break-all">{(d.emails || []).join(', ')}</span>
+            </button>
           ))}
 
           {anomalies.map((a) => (
             <div key={a.id} className="rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-2.5 text-xs flex flex-wrap justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-bold text-[#EA580C]">Speed Anomaly: {a.accuracy}% in {a.time_taken_seconds}s</p>
-                <p className="text-[#1C2733] dark:text-[#F8FAFC] font-semibold">{a.full_name || a.email} • {a.test_title || a.test_id}</p>
-                <p className="text-[#5B6570] dark:text-[#94A3B8]">{formatIstDateTime(a.created_at)}</p>
-              </div>
+              <button
+                type="button"
+                onClick={() => a.user_id && onOpen360?.(a.user_id, 'Back to Growth Funnel', a.full_name || '')}
+                title="Open 360 profile"
+                className="min-w-0 text-left cursor-pointer rounded-lg px-1 -mx-1 hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
+              >
+                <span className="block font-bold text-[#EA580C]">Speed Anomaly: {a.accuracy}% in {a.time_taken_seconds}s<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
+                <span className="block text-[#1C2733] dark:text-[#F8FAFC] font-semibold break-words">{a.full_name || a.email} • {a.test_title || a.test_id}</span>
+                <span className="block text-[#5B6570] dark:text-[#94A3B8]">{formatIstDateTime(a.created_at)}</span>
+              </button>
               {a.user_id && !a.is_excluded && (
                 <button type="button" disabled={busyId === a.user_id} onClick={() => excludeUser(a.user_id, a.email)} className="rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white rp-keep-white px-2.5 py-1 font-bold cursor-pointer self-start">
                   <Ban className="inline w-3 h-3 mr-1" />Exclude LB
@@ -168,19 +220,29 @@ export default function AdminGrowthFunnelView({
           ))}
 
           {rejectedHeavy.map((rj) => (
-            <div key={rj.user_id} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs flex justify-between">
-              <span className="font-bold text-[#1C2733] dark:text-[#F8FAFC]">{rj.user_email}</span>
-              <span className="font-black text-[#DC2626]">{rj.rejected_count} rejected payments</span>
-            </div>
+            <button
+              key={rj.user_id}
+              type="button"
+              onClick={() => rj.user_id && onOpen360?.(rj.user_id, 'Back to Growth Funnel', '')}
+              title="Open 360 profile"
+              className="w-full text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs flex justify-between gap-2 cursor-pointer hover:border-[#DC2626] hover:bg-[#FFF5F4] dark:hover:bg-[#221214] active:scale-[0.995] transition-all"
+            >
+              <span className="font-bold text-[#1C2733] dark:text-[#F8FAFC] break-all">{rj.user_email}</span>
+              <span className="font-black text-[#DC2626] shrink-0 inline-flex items-center gap-1">{rj.rejected_count} rejected payments<ChevronRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+            </button>
           ))}
 
           {!dupUtrs.length && !anomalies.length && !rejectedHeavy.length && (
-            <p className="text-xs font-semibold text-[#16A34A]">All clear — zero duplicate UTRs, payment spam, or suspicious speed-runs detected.</p>
+            <button type="button" onClick={() => drill('growth_fraud', 'Fraud Signals')}
+              className="block w-full text-left text-xs font-semibold text-[#16A34A] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#F0FDF4] dark:hover:bg-[#0F2419] transition-colors">
+              All clear — zero duplicate UTRs, payment spam, or suspicious speed-runs detected.
+              <span className="font-bold"> View fraud list →</span>
+            </button>
           )}
         </div>
       </div>
 
-      <AdminBatch2Growth setMsg={setMsg} onOpen360={onOpen360} cardCls={cardCls} ghostCls={ghostCls} />
+      <AdminBatch2Growth setMsg={setMsg} onOpen360={onOpen360} onOpenDrilldown={onOpenDrilldown} cardCls={cardCls} ghostCls={ghostCls} />
     </section>
   );
 }

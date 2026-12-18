@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Eye, RefreshCw, Search, UserCheck } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Eye, RefreshCw, Search, UserCheck } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
@@ -24,6 +24,40 @@ const METRIC_META = {
   queued_telegram: { title: 'Queued Telegram Posts', empty: 'No queued Telegram posts.' },
   answer_key_entries: { title: 'Answer Key Shift Submissions', empty: 'No answer-key entries match this filter.' },
   exam_preferences: { title: 'Students by Exam Preference', empty: 'No students saved this exam preference yet.' },
+  // Growth Funnel clickable drill-down (2026-12-18)
+  growth_signups: { title: 'New Signups', empty: 'No signups in this period yet.' },
+  growth_activation: { title: 'Activated Students (1+ Test)', empty: 'No student has taken a test in this period yet.' },
+  growth_paid: { title: 'Paid Pass Pro Students', empty: 'No paid students in this period yet.' },
+  growth_fraud: { title: 'Fraud Signals', empty: 'All clear — no fraud signals detected.' },
+  growth_fraud_utr: { title: 'Payments With This ID', empty: 'No payments with this ID.' },
+  growth_stage_goal: { title: 'Saved Target Exam Goal', empty: 'No student has saved a target exam goal in this period yet.' },
+  growth_stage_attempted: { title: 'Attempted 1+ CBT Mock', empty: 'No student has attempted a mock in this period yet.' },
+  growth_stage_points: { title: 'Earned Points / Streak', empty: 'No student earned points in this period yet.' },
+  growth_stage_checkout: { title: 'Submitted Checkout', empty: 'No student submitted a checkout in this period yet.' },
+  growth_stage_paid: { title: 'Approved Paid Pass Pro', empty: 'No approved paid students in this period yet.' },
+  growth_source: { title: 'Signups From Source', empty: 'No signups from this source in this period yet.' },
+  growth_ref_clicks: { title: 'Referral Link Clicks', empty: 'No referral link clicks in this period yet. Clicks are counted once per visitor per day; visitor identity is not stored.' },
+  growth_ref_signups: { title: 'Signed Up Via Invite', empty: 'No invite signups in this period yet.' },
+  growth_ref_test: { title: 'Invited Students Who Took First Test', empty: 'No invited student has taken a test yet.' },
+  growth_ref_pro: { title: 'Invited Students Who Became PRO', empty: 'No invited student has become PRO yet.' },
+  growth_co_pricing: { title: 'Saw Pricing / Pass Pro Page', empty: 'No logged-in student viewed pricing in this period yet.' },
+  growth_co_pay: { title: 'Tapped Pay (Checkout Started)', empty: 'No student tapped Pay in this period yet.' },
+  growth_co_orders: { title: 'Orders Created', empty: 'No orders created in this period yet.' },
+  growth_co_success: { title: 'Successful Payments', empty: 'No successful payments in this period yet.' },
+  growth_co_abandoned: { title: 'Abandoned / Failed Orders', empty: 'No abandoned or failed orders in this period.' },
+  growth_co_pending: { title: 'Pending Orders', empty: 'No pending orders in this period.' },
+  growth_rev_today: { title: 'Revenue Today (IST) — Payments', empty: 'No approved payments today yet.' },
+  growth_rev_7d: { title: 'Revenue Last 7 Days — Payments', empty: 'No approved payments in the last 7 days.' },
+  growth_rev_30d: { title: 'Revenue Last 30 Days — Payments', empty: 'No approved payments in the last 30 days.' },
+  growth_rev_month: { title: 'Revenue This Month (IST) — Payments', empty: 'No approved payments this month yet.' },
+  growth_rev_range: { title: 'Revenue In Selected Period — Payments', empty: 'No approved payments in this period.' },
+  growth_rev_aov: { title: 'Orders Behind Average Order Value', empty: 'No approved orders in this period.' },
+  growth_rev_refunds: { title: 'Refunded Orders', empty: 'No refunds in this period.' },
+  growth_expiring: { title: 'PRO Passes Expiring In Next 30 Days', empty: 'No PRO pass expires in the next 30 days.' },
+  growth_coupons: { title: 'All Coupons', empty: 'No coupons created yet — create one from Coupons & Checkout Offers.' },
+  growth_coupon: { title: 'Coupon Redeemers', empty: 'Nobody redeemed this coupon in this period yet.' },
+  growth_campaigns: { title: 'All Campaigns', empty: 'No campaigns sent in this period yet.' },
+  growth_campaign: { title: 'Campaign Deliveries', empty: 'No deliveries recorded for this campaign yet.' },
 };
 
 function timeAgoLabel(iso) {
@@ -51,21 +85,32 @@ export default function AdminDrilldownPanel({
   showBackInHeader = false,
   onInspectUser = null,
   onOpen360 = null,
+  initialDays = 0,
+  onOpenDrilldown = null,
 }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState('');
   const [search, setSearch] = useState('');
+  const isGrowth = String(metric || '').startsWith('growth_');
+  const [days, setDays] = useState(initialDays || 0);
+  useEffect(() => { setDays(initialDays || 0); }, [metric, filter, initialDays]);
 
   const load = useCallback(async () => {
     if (!metric) return;
     setLoading(true);
     setErr('');
     try {
-      const { data, error } = await supabase.rpc('admin_metric_drilldown', {
-        p_metric: metric,
-        p_filter: filter || null,
-      });
+      const { data, error } = isGrowth
+        ? await supabase.rpc('admin_growth_drilldown', {
+            p_metric: metric,
+            p_filter: filter || null,
+            p_days: days,
+          })
+        : await supabase.rpc('admin_metric_drilldown', {
+            p_metric: metric,
+            p_filter: filter || null,
+          });
       if (error) throw error;
       setRows(Array.isArray(data?.rows) ? data.rows : []);
     } catch (e) {
@@ -74,7 +119,7 @@ export default function AdminDrilldownPanel({
     } finally {
       setLoading(false);
     }
-  }, [metric, filter]);
+  }, [metric, filter, isGrowth, days]);
 
   useEffect(() => {
     setSearch('');
@@ -137,6 +182,26 @@ export default function AdminDrilldownPanel({
             className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
           />
         </label>
+
+        {isGrowth && (
+          <div className="flex flex-wrap items-center gap-1.5" aria-label="Drill-down date filter">
+            {[{ d: 7, l: '7 days' }, { d: 30, l: '30 days' }, { d: 90, l: '90 days' }, { d: 0, l: 'All time' }].map((r) => (
+              <button
+                key={r.d}
+                type="button"
+                onClick={() => setDays(r.d)}
+                className={`rounded-full px-3 py-1.5 text-xs font-extrabold cursor-pointer border transition-colors ${
+                  days === r.d
+                    ? 'bg-[#7C3AED] text-white rp-keep-white border-[#7C3AED]'
+                    : 'bg-white dark:bg-[#1C2230] text-[#1C2733] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#2A3347] hover:border-[#7C3AED]'
+                }`}
+              >
+                {r.l}
+              </button>
+            ))}
+            <span className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Tap a student row to open the full 360° profile.</span>
+          </div>
+        )}
 
         {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
         {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
@@ -318,6 +383,39 @@ export default function AdminDrilldownPanel({
                   </p>
                   <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{r.shift_key} • {formatIstDateTime(r.created_at)}</p>
                 </div>
+              );
+            }
+
+            if (isGrowth) {
+              const clickable = Boolean((r.user_id && onOpen360) || (r.action_metric && onOpenDrilldown));
+              const RowTag = clickable ? 'button' : 'div';
+              return (
+                <RowTag
+                  key={`${r.kind || 'row'}-${r.user_id || r.title || idx}-${idx}`}
+                  type={clickable ? 'button' : undefined}
+                  onClick={clickable ? () => {
+                    if (r.action_metric && onOpenDrilldown) {
+                      onOpenDrilldown({ metric: r.action_metric, filter: r.action_filter || '', title: r.title || '', days });
+                    } else if (r.user_id && onOpen360) {
+                      onOpen360(r.user_id, r.full_name || '');
+                    }
+                  } : undefined}
+                  className={`w-full text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex items-center justify-between gap-2 min-w-0 ${
+                    clickable ? 'cursor-pointer hover:border-[#7C3AED] hover:bg-[#F5F0FF] dark:hover:bg-[#1E1830] active:scale-[0.995] transition-all' : ''
+                  }`}
+                >
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC] break-words">{r.title || r.full_name || 'Record'}</span>
+                      {r.badge ? (
+                        <span className="rounded-full bg-[#181B22] dark:bg-[#252B3B] text-white px-2 py-0.5 text-[10px] font-bold">{r.badge}</span>
+                      ) : null}
+                    </span>
+                    {r.subtitle ? <span className="block text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{r.subtitle}</span> : null}
+                    {r.detail ? <span className="block text-[11px] font-semibold text-[#33506E] dark:text-[#CBD5E1] mt-0.5 break-words">{r.detail}</span> : null}
+                  </span>
+                  {clickable ? <ChevronRight className="w-4 h-4 shrink-0 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" /> : null}
+                </RowTag>
               );
             }
 

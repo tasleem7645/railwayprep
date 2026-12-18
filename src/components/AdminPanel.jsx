@@ -398,13 +398,15 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     }
     window.scrollTo({ top: 0 });
   };
-  const openDrilldown = ({ metric, filter = '', title = '', backLabel = 'Admin Home' }) => {
+  const openDrilldown = ({ metric, filter = '', title = '', backLabel = 'Admin Home', days = 0, prev = null }) => {
     const base = title || DRILL_TITLES[metric] || metric;
     setDrilldownState({
       metric,
       filter,
-      title: filter ? `${base}: ${filter}` : base,
+      title: title ? base : (filter ? `${base}: ${filter}` : base),
       backLabel,
+      days,
+      prev,
     });
     window.scrollTo({ top: 0 });
   };
@@ -546,8 +548,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const approvedRevenueInr = Number(stats?.sales_inr ?? settledPayments.reduce((sum, x) => sum + Number(x.amount || 0), 0));
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] pb-24 transition-colors">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+    <main className="min-h-screen overflow-x-clip bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] pb-24 transition-colors">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
 
         {/* Option 1 + 2 Flagship Charcoal Masthead with Global Quick Command Search */}
         <header className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-5 sm:p-6 text-white shadow-sm space-y-4">
@@ -664,7 +666,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         ) : null}
 
         {/* Mobile Domain + Module Switcher (Zero Click-Wall on Phones) */}
-        <div className="lg:hidden space-y-2.5">
+        <div className="xl:hidden space-y-2.5">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             <button
               type="button"
@@ -733,7 +735,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         <div className="flex flex-col lg:flex-row gap-6 items-start">
 
           {/* Sticky Charcoal Left Sidebar (Desktop) */}
-          <aside className="hidden lg:block w-[268px] shrink-0 sticky top-20" aria-label="Admin domains navigation">
+          <aside className="hidden xl:block w-[268px] shrink-0 sticky top-20" aria-label="Admin domains navigation">
             <nav className="rp-keep-dark rounded-2xl bg-[#181B22] border border-[#2A303E] p-3 text-white shadow-sm space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
               <button
                 type="button"
@@ -832,7 +834,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       setStudent360State((prev) => ({ ...prev, stack: prev.stack.slice(0, -1) }));
                     } else if (student360State) setStudent360State(null);
                     else if (membershipModalUser) setMembershipModalUser(null);
-                    else if (drilldownState) setDrilldownState(null);
+                    else if (drilldownState) setDrilldownState(drilldownState.prev || null);
                     else setView(null);
                     window.scrollTo({ top: 0 });
                   }}
@@ -846,7 +848,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     : membershipModalUser
                     ? 'Back to Users CRM'
                     : drilldownState
-                    ? drilldownState.backLabel
+                    ? (drilldownState.prev ? `Back to ${drilldownState.prev.title}` : drilldownState.backLabel)
                     : 'Admin Overview'}
                 </button>
               </div>
@@ -1651,6 +1653,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 setMsg={setMsg}
                 onInspectUser={jumpToCrmUser}
                 onOpen360={(uid, backLbl = 'Growth Funnel', name = '') => open360(uid, backLbl, name)}
+                onOpenDrilldown={(cfg) => openDrilldown({ ...cfg, backLabel: cfg?.backLabel || 'Back to Growth Funnel' })}
                 cardCls={cardCls}
                 btnCls={btnCls}
                 ghostCls={ghostCls}
@@ -1790,8 +1793,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <AdminDrilldownPanel
                 metric={drilldownState.metric}
                 filter={drilldownState.filter}
-                onClose={() => setDrilldownState(null)}
-                onOpen360={(uid) => open360(uid, drilldownState.title)}
+                initialDays={drilldownState.days || 0}
+                onClose={() => setDrilldownState(drilldownState.prev || null)}
+                onOpenDrilldown={(cfg) => openDrilldown({ ...cfg, backLabel: drilldownState.backLabel, prev: drilldownState })}
+                onOpen360={(uid, name = '') => open360(uid, `Back to ${drilldownState.title}`, name)}
                 onInspectUser={(email) => {
                   setDrilldownState(null);
                   jumpToCrmUser(email);
