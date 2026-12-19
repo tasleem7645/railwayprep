@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Send, Smartphone } from 'lucide-react';
+import { FacebookIcon, YoutubeIcon } from './SocialIcons';
 import { getInstalledAppVersion, isAndroidApp } from '../utils/appUpdateCheck';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { getDarkRailBadgeClass } from '../utils/promoBadges';
@@ -134,17 +135,43 @@ export default function Footer({ onNavigateTab }) {
                 Download Android App
               </a>
             )}
-            {community?.telegramChannelUrl && (
-              <a
-                href={community.telegramChannelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
-              >
-                <Send className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
-                Join Telegram
-              </a>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {community?.telegramChannelUrl && (
+                <a
+                  href={community.telegramChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                >
+                  <Send className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  Join Telegram
+                </a>
+              )}
+              {community?.youtubeChannelUrl && (
+                <a
+                  href={community.youtubeChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="RailwayPrep on YouTube"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                >
+                  <YoutubeIcon className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  YouTube
+                </a>
+              )}
+              {community?.facebookPageUrl && (
+                <a
+                  href={community.facebookPageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="RailwayPrep on Facebook"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                >
+                  <FacebookIcon className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  Facebook
+                </a>
+              )}
+            </div>
           </div>
 
           {COLUMNS.map((col) => (
