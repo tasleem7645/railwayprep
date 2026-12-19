@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540" role="img">
+<rect width="800" height="540" fill="#ffffff"/>
+<circle cx="360" cy="270" r="185" fill="#eff6ff" stroke="#111827" stroke-width="3"/>
+<circle cx="360" cy="270" r="6" fill="#111827" stroke="#111827" stroke-width="1"/>
+<text x="340" y="295" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111827" text-anchor="middle" >O</text>
+<circle cx="343.8761875916832" cy="454.2960191469729" r="6" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="335.8761875916832" y="486.2960191469729" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="middle" >A</text>
+<circle cx="490.8147545195113" cy="139.18524548048873" r="6" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="504.8147545195113" y="129.18524548048873" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="middle" >B</text>
+<circle cx="544.2960191469729" cy="286.1238124083168" r="6" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="568.2960191469729" y="294.1238124083168" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="middle" >C</text>
+<line x1="360" y1="270" x2="343.8761875916832" y2="454.2960191469729" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="360" y1="270" x2="490.8147545195113" y2="139.18524548048873" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="343.8761875916832" y1="454.2960191469729" x2="490.8147545195113" y2="139.18524548048873" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+<line x1="490.8147545195113" y1="139.18524548048873" x2="544.2960191469729" y2="286.1238124083168" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+<line x1="544.2960191469729" y1="286.1238124083168" x2="343.8761875916832" y2="454.2960191469729" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+<text x="400" y="250" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle" >Angle AOB = 140°</text>
+<text x="430" y="420" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle" >Angle OAC = 50°</text>
+</svg>
