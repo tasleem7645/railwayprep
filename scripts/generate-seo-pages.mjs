@@ -357,7 +357,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
     return `
       <section style="margin-top:20px;">
         <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
-        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical CBT mock tests and 21,483+ PYQs error-free.`}</p>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF, JHT CBT mock tests and 21,483+ PYQs error-free.`}</p>
         <ul>
           <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
           <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
@@ -538,6 +538,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${officialUpdateStaticHtml(getOfficialUpdate(route.routeKey), route.routeKey.startsWith('hi/'))}
+        ${route.routeKey.endsWith('rrb-ntpc-city-intimation-slip') ? `<section style="margin-top:18px;border:1px solid #DFE3E8;border-radius:8px;padding:16px;">
+          <h2 style="color:#102A43;margin-top:0;">Keep practising before your exam</h2>
+          <p>
+            <a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Free NTPC Mock Test</a>
+            <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Today's Daily Quiz</a>
+            <a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#181B22;color:#ffffff;font-weight:600;text-decoration:none;">Admit card alerts on Telegram</a>
+          </p>
+        </section>` : ''}
         ${info && info.kind === 'apply-online' && EXAM_CYCLE[exam.key]?.applyClosed ? `<p style="border:1px solid #FECACA;background:#FEF2F2;border-radius:8px;padding:12px 16px;color:#991B1B;"><strong>Applications Closed</strong> — ${escapeHtml(EXAM_CYCLE[exam.key].applyClosedLabel)}. Do not pay any website for this form; check the current stage (exam date, city slip, admit card, answer key or result) on the linked pages.</p>` : ''}
         ${alpCbatHtml}
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
@@ -649,7 +657,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${isSscLanding ? L.railwayPyq : L.pyq}</a>
         </p>
         ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 17 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)'}</h2>
+          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 19 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)'}</h2>
           <ul>
             <li><strong>${landing.lang === 'hi' ? 'Graduate CBT-1 परीक्षा (CEN 06/2026)' : 'Graduate CBT-1 exam (CEN 06/2026)'}:</strong> ${landing.lang === 'hi' ? '23, 24, 28, 29, 30, 31 दिसंबर 2026 (संभावित कार्यक्रम)' : '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)'}</li>
             <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? '23–24 दिसंबर वालों के लिए लाइव; 28 दिसंबर वालों के लिए लगभग 18 दिसंबर, बाकी चरणवार' : 'Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise'}</li>
@@ -812,7 +820,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
-        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
+        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -821,7 +829,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
+            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
@@ -1121,7 +1129,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         ];
       });
       const directNotices = matchNoticesForZone(extra.liveNotices || [], zone);
-      const displayNotices = (directNotices.length > 0 ? directNotices : (extra.liveNotices || [])).slice(0, 8);
+      // Only this zone's own notices — never other zones' (Ranchi bug fix).
+      const displayNotices = directNotices.slice(0, 8);
       const zoneFaqs = buildZoneStaticFaqs(zone, cutoffRows[0]?.[2] ?? zone.expectedCutoff, cutoffRows[5]?.[2] ?? 62);
       const lightTable = (headers, rows) =>
         `<div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><thead><tr style="background:#F7F8FA;color:#102A43;">${headers.map((h) => `<th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px 10px;border:1px solid #DFE3E8;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -1138,7 +1147,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
           <section style="margin-top:18px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)</h2>
+            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)</h2>
             <ul>
               <li><strong>Graduate CBT-1 exam (CEN 06/2026):</strong> 23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)</li>
               <li><strong>City intimation slip:</strong> Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise</li>
@@ -1173,7 +1182,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <p style="color:#68707A;font-size:13px;">ALP CBT-2 Part B (ITI trade test) has a fixed official qualifying rule of 35% for all zones and categories.</p>
           </section>
           ${displayNotices.length ? `<section style="margin-top:22px;">
-            <h2 style="color:#102A43;">${directNotices.length > 0 ? `${escapeHtml(zone.name)} Latest Notices` : 'Latest Railway Recruitment Board Notices'}</h2>
+            <h2 style="color:#102A43;">${escapeHtml(zone.name)} Latest Notices</h2>
             <ul>
               ${displayNotices.map((n) => `<li><strong>[${escapeHtml(n.source || 'RRB')}${n.cen ? ` • CEN ${escapeHtml(n.cen)}` : ''}]</strong> ${escapeHtml(n.headline)} (${escapeHtml(n.published || '')})</li>`).join('\n')}
             </ul>
@@ -1218,7 +1227,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT Tests)</h2>
           ${renderGroupedHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
@@ -1438,7 +1447,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Balanced 50-Q Mini CBT', 'Mixed difficulty matching official RRB CEN ratios', 'Checking before/after accuracy growth across chapters'],
             ]
           )}
-          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT Mock Tests</a>.</p>`
+          <p>Pair your AI Personal Mock scores with <a href="/pyq-explorer" style="color:#1D6FB8;">21,483+ Topic-Wise PYQs</a>, <a href="/notes" style="color:#1D6FB8;">26 NCERT Science Visual Chapters</a>, and full timed <a href="/mock-tests" style="color:#1D6FB8;">${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical CBT Mock Tests</a>.</p>`
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
@@ -1964,7 +1973,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
             ]
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'support') {
@@ -2021,13 +2030,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <h2>Core Portal Modules</h2>
           <ul>
             <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
-            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical free tests included)</li>
+            <li><a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical CBT Mock Tests</a> (RRB Shift 1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical free tests included)</li>
             <li>SSC Exams (separate board): <a href="/ssc-gd" style="color:#5eead4;">SSC GD Constable mocks</a> · <a href="/ssc-mts" style="color:#5eead4;">SSC MTS &amp; Havaldar mocks</a> · <a href="/ssc-cgl-tier-1" style="color:#5eead4;">SSC CGL Tier-I mocks</a> · <a href="/ssc-cgl-tier-2" style="color:#5eead4;">SSC CGL Tier-II mocks</a> · <a href="/ssc-chsl" style="color:#5eead4;">SSC CHSL (Tier-I + Tier-II) mocks</a> · <a href="/ssc-delhi-police-constable" style="color:#5eead4;">SSC Delhi Police Constable mocks</a> · <a href="/ssc-selection-post" style="color:#5eead4;">SSC Selection Post mocks</a> · <a href="/ssc-stenographer" style="color:#5eead4;">SSC Stenographer Grade C &amp; D mocks</a> · <a href="/ssc-je" style="color:#5eead4;">SSC JE Civil, Electrical & Mechanical mocks</a> · <a href="/ssc-si-delhi-police-capf" style="color:#5eead4;">SSC SI Delhi Police &amp; CAPF mocks</a> · <a href="/ssc-jht" style="color:#5eead4;">SSC JHT mocks</a> · <a href="/tools/ssc-jht-descriptive-practice" style="color:#5eead4;">SSC JHT descriptive practice tool</a> · <a href="/tools/ssc-stenographer-skill-test" style="color:#5eead4;">SSC Stenographer dictation skill tool</a> · <a href="/tools/ssc-cgl-dest-typing-test" style="color:#5eead4;">SSC CGL DEST typing practice</a> · <a href="/tools/ssc-chsl-typing-test" style="color:#5eead4;">SSC CHSL typing practice</a> · <a href="/tools/ssc-gd-answer-key-calculator" style="color:#5eead4;">SSC GD Answer Key Checker</a> · <a href="/tools/ssc-mts-answer-key-calculator" style="color:#5eead4;">SSC MTS Answer Key Checker</a> · <a href="/tools/ssc-cgl-answer-key-calculator" style="color:#5eead4;">SSC CGL Answer Key Checker</a> · <a href="/tools/ssc-chsl-answer-key-calculator" style="color:#5eead4;">SSC CHSL Answer Key Checker</a> · <a href="/tools/ssc-delhi-police-constable-answer-key-calculator" style="color:#5eead4;">SSC Delhi Police Constable Answer Key Checker</a> · <a href="/tools/ssc-selection-post-answer-key-calculator" style="color:#5eead4;">SSC Selection Post Answer Key Checker</a> · <a href="/tools/ssc-stenographer-answer-key-calculator" style="color:#5eead4;">SSC Stenographer Answer Key Checker</a></li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">Free RRB &amp; SSC Answer Key Checkers, Calculators &amp; Tools (grouped board-wise)</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
             <li><a href="/pass-pro" style="color:#5eead4;">Pass Pro Plan (Pay ₹49 / 18 Months, base ₹${meta.passProPrice})</a> or Free 4-Referral Unlock</li>
+            <li><a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="color:#5eead4;">Daily quiz, GK capsule &amp; exam alerts on Telegram (@RailwayPrep_Official)</a> · <a href="/daily-quiz" style="color:#5eead4;">Today's Daily Quiz</a></li>
           </ul>
         </section>
       </article>`;

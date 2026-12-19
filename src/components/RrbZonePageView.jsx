@@ -218,13 +218,10 @@ export default function RrbZonePageView({
     ]);
   }, [activeZone, zoneFaqs]);
 
-  const { matchedNotices, showingGeneralFallback } = useMemo(() => {
-    if (!activeZone) return { matchedNotices: [], showingGeneralFallback: false };
-    const direct = matchNoticesForZone(notices, activeZone);
-    if (direct.length > 0) {
-      return { matchedNotices: direct.slice(0, 12), showingGeneralFallback: false };
-    }
-    return { matchedNotices: notices.slice(0, 8), showingGeneralFallback: true };
+  const matchedNotices = useMemo(() => {
+    if (!activeZone) return [];
+    // Only this zone's own notices — never fall back to other zones' notices.
+    return matchNoticesForZone(notices, activeZone).slice(0, 12);
   }, [activeZone, notices]);
 
   const filteredDirectory = useMemo(() => {
@@ -593,9 +590,7 @@ export default function RrbZonePageView({
               <div>
                 <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
                   <BellRing className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
-                  {showingGeneralFallback
-                    ? `Latest RRB Notices (check the ${activeZone.code} portal above)`
-                    : `${activeZone.name} Latest Notices`}
+                  {`${activeZone.name} Latest Notices`}
                 </h2>
                 <p className="mt-1 text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">
                   {updatedAt ? `Auto-synced ${updatedAt.slice(0, 10)}` : 'Live RRB notice feed'}
@@ -662,7 +657,17 @@ export default function RrbZonePageView({
               </div>
             ) : (
               <p className={`mt-3 p-4 ${SEO_CARD} text-[15px] text-[#475569] dark:text-[#CBD5E1]`}>
-                {activeZone.name} के ताज़ा अपडेट्स देखने के लिए ऊपर दिए गए आधिकारिक पोर्टल बटन पर क्लिक करें।
+                No new {activeZone.name} notice is in the live feed right now. For the latest
+                notification, admit card and result updates, check the{' '}
+                <a
+                  href={activeZone.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#C24E0A] dark:text-[#FB923C] hover:underline"
+                >
+                  official {activeZone.name} website
+                </a>
+                .
               </p>
             )}
           </section>
