@@ -475,6 +475,15 @@ export default function HomeExactA({
       meta: '294 Tests  •  22 Papers  •  38 Free',
       action: () => openAction('ssc-si-delhi-police-capf'),
     },
+    {
+      id: 'ssc-jht',
+      title: 'SSC JHT (Combined Hindi Translators)',
+      sub: 'Paper-I 8 Papers · Free Descriptive Practice Tool',
+      pill: 'Hindi 100 + English 100 · 60+60 Timer',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '106 Tests  •  8 Papers  •  44 Free',
+      action: () => openAction('ssc-jht'),
+    },
   ];
 
   const trendingItems = [
@@ -1055,7 +1064,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 6,750+ →
+              Browse All 6,860+ →
             </button>
           </div>
 

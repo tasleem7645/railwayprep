@@ -54,6 +54,8 @@ const questionModules = import.meta.glob([
   './sscjemechanical/chapters/*.json',
   './sscsi/*.json',
   './sscsi/chapters/*.json',
+  './sscjht/*.json',
+  './sscjht/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

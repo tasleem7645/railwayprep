@@ -20,6 +20,7 @@ import SscDpConstableLandingView from './SscDpConstableLandingView';
 import SscSelectionPostLandingView from './SscSelectionPostLandingView';
 import SscStenographerLandingView from './SscStenographerLandingView';
 import SscSiLandingView from './SscSiLandingView';
+import SscJhtLandingView from './SscJhtLandingView';
 import SscJeLandingView from './SscJeLandingView';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 import {
@@ -628,6 +629,9 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   }
   if (routeKey === 'ssc-si-delhi-police-capf' || routeKey === 'hi/ssc-si-delhi-police-capf') {
     return <SscSiLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
+  }
+  if (routeKey === 'ssc-jht' || routeKey === 'hi/ssc-jht') {
+    return <SscJhtLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;
   }
   if (routeKey === 'ssc-je' || routeKey === 'hi/ssc-je') {
     return <SscJeLandingView routeKey={routeKey} onNavigateTab={onNavigateTab} />;

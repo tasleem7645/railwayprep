@@ -1022,6 +1022,51 @@ EXAM_LANDING_STATIC['hi/ssc-si-delhi-police-capf'] = {
 };
 
 
+EXAM_LANDING_STATIC['ssc-jht'] = {
+  board: 'ssc',
+  crumb: 'SSC JHT (Hindi Translators)',
+  heading: 'SSC JHT Mock Tests — Paper-I 8 Papers + Descriptive Tool, 106 Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-jht', label: 'SSC JHT tests (106 tests)' },
+    { href: '/tools/ssc-jht-descriptive-practice', label: 'SSC JHT Paper-II descriptive practice tool (free)' },
+    { href: '/tools/ssc-jht-answer-key-calculator', label: 'SSC JHT answer key checker' },
+  ],
+  guide: { href: '/ssc-jht', label: 'SSC JHT pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-jht-answer-key-calculator', label: 'SSC JHT answer key score checker' },
+  otherExam: { href: '/ssc-stenographer', label: 'SSC Stenographer Grade C & D' },
+  patternTitle: 'SSC JHT Exam Pattern — Paper-I CBT + Paper-II Descriptive',
+  patternNote: 'Paper-I 200 questions for 200 marks with a hard 60+60 sectional timer: Part-I General Hindi 100 (Hindi only), Part-II General English 100 (English only); +1 / -0.25, Submit Section. Coverage: 8 papers (2025, 2024, 2023, 2022, 2020, 2019, 2018 cycle held 13 Jan 2019, 2017) as 106 tests (8 full + 16 sectional + 82 chapter-wise; 44 free). Paper-II descriptive 200 marks in 2 hours: translation both ways + Hindi and English essays; final merit 50% Paper-I + 100% Paper-II. 2026: 303 vacancies, Paper-I result 17 Dec 2026, 2,488 shortlisted for Paper-II, date not announced. Previous-year questions compiled for practice, not an official SSC publication; descriptive sets are original practice, not PYQs.',
+  patternRows: [
+    ['Paper-I Part-I', 'General Hindi (Hindi only) — 60 mins', '100', '100'],
+    ['Paper-I Part-II', 'General English (English only) — 60 mins', '100', '100'],
+    ['Paper-II', 'Translation both ways + Hindi & English essays — 2 hours', 'Descriptive', '200'],
+    ['Merit', '50% of Paper-I + 100% of Paper-II', '—', '300 scale'],
+  ],
+  faqs: [
+    ['What is the SSC JHT Paper-I pattern?', '200 questions, 200 marks, 60+60 sectional timer: General Hindi 100 (Hindi only) + General English 100 (English only), +1 / -0.25.'],
+    ['How many papers and tests are available here?', '8 papers (2025-2017) as 106 tests: 8 full + 16 sectional + 82 chapter-wise, plus the free descriptive practice tool with 10 sets.'],
+    ['Which SSC JHT tests are free?', '44 tests are free: 2025 and 2024 full papers, their sectional tests and chapter Part 1 sets. The descriptive tool is free too.'],
+    ['How is merit decided?', 'Final merit is 50% of Paper-I plus 100% of Paper-II descriptive (200 marks).'],
+  ],
+};
+
+EXAM_LANDING_STATIC['hi/ssc-jht'] = {
+  ...EXAM_LANDING_STATIC['ssc-jht'], lang: 'hi',
+  crumb: 'SSC JHT (Hindi Translators)',
+  heading: 'SSC JHT मॉक टेस्ट — Paper-I 8 पेपर + Descriptive Tool, 106 टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-jht', label: 'SSC JHT टेस्ट (106 टेस्ट)' },
+    { href: '/tools/ssc-jht-descriptive-practice', label: 'SSC JHT Paper-II descriptive अभ्यास टूल (मुफ़्त)' },
+    { href: '/tools/ssc-jht-answer-key-calculator', label: 'SSC JHT आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-jht', label: 'SSC JHT पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-jht-answer-key-calculator', label: 'SSC JHT आंसर की स्कोर चेकर' },
+  patternTitle: 'SSC JHT परीक्षा पैटर्न — Paper-I CBT + Paper-II वर्णनात्मक',
+  patternNote: 'Paper-I 200 अंकों के 200 प्रश्न, कठोर 60+60 सेक्शनल टाइमर: Part-I General Hindi 100 (केवल हिंदी), Part-II General English 100 (केवल English); +1 / -0.25, Submit Section। कवरेज: 8 पेपर (2025, 2024, 2023, 2022, 2020, 2019, 13 जनवरी 2019 को आयोजित 2018 चक्र, 2017), 106 टेस्ट (8 फुल + 16 सेक्शनल + 82 अध्यायवार; 44 मुफ़्त)। Paper-II वर्णनात्मक 2 घंटे में 200 अंक: दोनों ओर अनुवाद + हिंदी व English निबंध; अंतिम मेरिट Paper-I का 50% + Paper-II का 100%। 2026: 303 रिक्तियाँ, Paper-I परिणाम 17 दिसंबर 2026, 2,488 शॉर्टलिस्ट, तिथि घोषित नहीं। पिछले वर्ष के प्रश्न अभ्यास के लिए संकलित हैं, SSC का आधिकारिक प्रकाशन नहीं; descriptive सेट मौलिक अभ्यास हैं, PYQ नहीं।',
+};
+
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {

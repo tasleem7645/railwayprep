@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AGE_RELAXATION_CATEGORIES, RAILWAY_PAY_LEVELS, calculateRailwaySalary, evaluateRailwayAgeEligibility } from '../utils/ageAndSalaryCalculator';
 import { RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
 import { supabase } from '../lib/supabaseClient';
+import SscJhtDescriptiveToolView from './SscJhtDescriptiveToolView';
 
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
   'tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator',
-  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test',
+  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test','tools/ssc-jht-descriptive-practice',
   'contribute','open-question-bank',
 ];
 export const isFreeToolsRoute = (k='') => FREE_TOOL_KEYS.includes(String(k).replace(/^hi\//,''));
@@ -20,6 +21,7 @@ const TOOLS = [
   ['tools/ssc-cgl-dest-typing-test','SSC CGL DEST Typing Practice','SSC CGL DEST टाइपिंग अभ्यास','Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes with error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. No login required.','मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, UR 20%, OBC/EWS 25% और अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-chsl-typing-test','SSC CHSL Typing / Skill Practice','SSC CHSL टाइपिंग / स्किल अभ्यास','Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm (Mangal) in 10 minutes, DEO skill 8,000 and 15,000 key depressions per hour in 15 minutes, with speed and error percentage. No login required.','मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm (Mangal) 10 मिनट में, DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा 15 मिनट में, गति और त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-stenographer-skill-test','SSC Stenographer Dictation Skill Tool','SSC Stenographer डिक्टेशन स्किल टूल','Free SSC Stenographer Grade C & D skill practice: dictation at 100 wpm (Grade C) and 80 wpm (Grade D) in English and Hindi, then transcription typing with official time presets and error percentage. No login required.','मुफ़्त SSC Stenographer Grade C व D स्किल अभ्यास: English व हिंदी में 100 wpm (Grade C) और 80 wpm (Grade D) डिक्टेशन, फिर आधिकारिक समय में ट्रांसक्रिप्शन टाइपिंग, त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-jht-descriptive-practice','SSC JHT Paper-II Descriptive Practice','SSC JHT Paper-II Descriptive अभ्यास','Free SSC JHT Paper-II descriptive practice: translation both ways plus Hindi and English essays, 10 original sets with model answers, rubric and 120-minute timer. Practice sets, not previous-year papers. No login required.','मुफ़्त SSC JHT Paper-II descriptive अभ्यास: दोनों ओर अनुवाद, हिंदी व English निबंध, मॉडल उत्तर, rubric और 120 मिनट टाइमर सहित 10 मौलिक सेट। अभ्यास सेट हैं, पिछले वर्ष के पेपर नहीं। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test','Typing Test + CBAT','टाइपिंग टेस्ट + CBAT','Check your 60-second typing speed and accuracy. No login required.','60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute','Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें','Correct an error, or submit a new question or notes, and earn points after review.','कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें।'],
   ['open-question-bank','Open Question Bank','खुला प्रश्न बैंक','Teachers, blogs and channels may use our open PYQ pages with credit and a link.','शिक्षक, ब्लॉग और चैनल हमारे खुले PYQ पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -658,7 +660,7 @@ function Hub({lang,nav}) {
 const TITLES={
  'tools/free-railway-tools':['Free Railway Tools','मुफ़्त रेलवे टूल्स'],'tools/railway-eligibility-checker':['Railway Eligibility Checker','रेलवे पात्रता जाँच'],
  'tools/railway-salary-calculator':['Railway Salary Calculator','रेलवे वेतन कैलकुलेटर'],'tools/railway-marks-normalisation-calculator':['Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर'],
- 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],'tools/ssc-chsl-typing-test':['SSC CHSL Tier-II Typing / Skill Practice','SSC CHSL Tier-II टाइपिंग / स्किल अभ्यास'],'tools/ssc-stenographer-skill-test':['SSC Stenographer Dictation Skill Tool','SSC Stenographer डिक्टेशन स्किल टूल'],
+ 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],'tools/ssc-chsl-typing-test':['SSC CHSL Tier-II Typing / Skill Practice','SSC CHSL Tier-II टाइपिंग / स्किल अभ्यास'],'tools/ssc-stenographer-skill-test':['SSC Stenographer Dictation Skill Tool','SSC Stenographer डिक्टेशन स्किल टूल'],'tools/ssc-jht-descriptive-practice':['SSC JHT Paper-II Descriptive Practice','SSC JHT Paper-II Descriptive अभ्यास'],
  'contribute':['Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें'],'open-question-bank':['Open Question Bank','खुला प्रश्न बैंक']};
 export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpenAuth}) {
   const lang=String(routeKey).startsWith('hi/')?'hi':'en';
@@ -681,6 +683,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/ssc-cgl-dest-typing-test' && <DestTyping lang={lang} nav={nav} />}
     {key==='tools/ssc-chsl-typing-test' && <ChslTyping lang={lang} nav={nav} />}
     {key==='tools/ssc-stenographer-skill-test' && <StenoSkill lang={lang} nav={nav} />}
+    {key==='tools/ssc-jht-descriptive-practice' && <SscJhtDescriptiveToolView onBack={() => nav('ssc-jht')} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;
