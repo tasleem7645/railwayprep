@@ -513,7 +513,7 @@ export default function LiveTestsView({
         </div>
       )}
 
-      {/* Persistent Cross-Promotion Row: 6,650+ Mock Series & Digialm Answer Key Checker */}
+      {/* Persistent Cross-Promotion Row: 6,750+ Mock Series & Digialm Answer Key Checker */}
       {onNavigateTab && (
         <section aria-label="Promote CBT Mocks and Answer Key Checker" className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
           <button
@@ -524,7 +524,7 @@ export default function LiveTestsView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Core Strength</span>
               <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                Explore 6,650+ CBT Mock Tests &amp; PYQ Shifts
+                Explore 6,750+ CBT Mock Tests &amp; PYQ Shifts
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 RRB ALP, NTPC Grad/UG, Group D, Technician &amp; JE chapter/full series.

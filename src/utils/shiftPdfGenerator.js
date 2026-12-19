@@ -398,7 +398,7 @@ export function buildPrintableShiftHtml(test, options = {}) {
     ${answerKeySection}
 
     <footer class="sheet-footer">
-      Generated on <b>${escapeHtml(origin)}</b> • Practice 6,650+ Official RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post Mock Tests & Chapter PYQs Online.
+      Generated on <b>${escapeHtml(origin)}</b> • Practice 6,750+ Official RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post Mock Tests & Chapter PYQs Online.
     </footer>
   </main>
 </body>

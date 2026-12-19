@@ -49,6 +49,9 @@ const questionModules = import.meta.glob([
   // SSC JE Electrical Paper-I/Paper-II files + pooled chapter files.
   './sscjeelectrical/*.json',
   './sscjeelectrical/chapters/*.json',
+  // SSC JE Mechanical Paper-I/Paper-II files + pooled chapter files.
+  './sscjemechanical/*.json',
+  './sscjemechanical/chapters/*.json',
   './sscsi/*.json',
   './sscsi/chapters/*.json',
 ]);

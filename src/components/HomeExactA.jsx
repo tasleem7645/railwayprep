@@ -459,11 +459,11 @@ export default function HomeExactA({
     },
     {
       id: 'ssc-je',
-      title: 'SSC JE (Junior Engineer) — Civil & Electrical',
-      sub: 'Paper-I Qualifying + Paper-II Merit · Mechanical Coming',
+      title: 'SSC JE (Junior Engineer) — Civil, Electrical & Mechanical',
+      sub: 'Paper-I Qualifying + Paper-II Merit · All 3 Branches',
       pill: 'Paper-II /300 Decides Merit',
       pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-      meta: '303 Tests  •  23 Papers  •  56 Free',
+      meta: '411 Tests  •  31 Papers  •  83 Free',
       action: () => openAction('ssc-je'),
     },
     {
@@ -1055,7 +1055,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 6,650+ →
+              Browse All 6,750+ →
             </button>
           </div>
 

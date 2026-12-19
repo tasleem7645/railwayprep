@@ -411,7 +411,7 @@ export default function SidePanel({
           />
           <NavItem
             icon={ShieldCheck}
-            label="SSC JE Civil & Electrical Mock Tests"
+            label="SSC JE Civil, Electrical & Mechanical Mock Tests"
             tab="ssc-je"
             badge="✨ NEW"
             onClick={() => go({ tab: 'ssc-je', search: '' })}
