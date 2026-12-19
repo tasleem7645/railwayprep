@@ -84,7 +84,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
         </div>
         <div className="space-y-2.5 text-xs">
           {[
-            ['23 December 2026', 'City slip link live — check now', 'E-call letter around 19 December'],
+            ['23 December 2026', 'City slip link live — check now', 'E-call letter out (19 December) — download now'],
             ['24 December 2026', 'City slip link live — check now', 'E-call letter around 20 December'],
             ['28 December 2026', 'City slip around 18 December', 'E-call letter around 24 December'],
             ['29 December 2026', 'City slip around 19 December', 'E-call letter around 25 December'],

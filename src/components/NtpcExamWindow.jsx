@@ -229,7 +229,7 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
         {
           icon: BellRing,
           label: 'Admit card (e-call letter)',
-          value: 'Not live yet; about 4 days before your exam date — around 19 December for the 23 December exam',
+          value: 'Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam',
         },
         {
           icon: Fingerprint,
@@ -325,7 +325,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
             Exam Alert
           </span>
           <p className="min-w-0 text-[13px] sm:text-[13.5px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
-            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip live · Admit card expected around 19 Dec
+            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip live · Admit card out for 23 Dec exam
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
