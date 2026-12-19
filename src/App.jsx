@@ -1672,25 +1672,6 @@ export default function App() {
   // for authResolved before resuming so Shift 2/3 & Pass Pro tests never get rejected.
   const pendingOpenTestRef = useRef(readPendingOpenTest());
   const pendingAuthLaunchRef = useRef(null);
-  // Guest mode: result shown before signup is kept (in memory + a small
-  // localStorage marker so a Google redirect / page reload cannot lose it;
-  // the attempt itself already lives in attempt summaries on the device).
-  // After signup/login it is saved to the account and shown again.
-  const pendingGuestResultRef = useRef(null);
-  const guestResultSyncRef = useRef(false);
-  const handleGuestResultAuth = (msg) => {
-    if (testResult?.test?.id) {
-      pendingGuestResultRef.current = testResult;
-      try {
-        localStorage.setItem(
-          'railwayprep_pending_guest_result_v1',
-          JSON.stringify({ testId: testResult.test.id, at: Date.now() })
-        );
-      } catch {}
-    }
-    setTestResult(null);
-    openAuthPrompt(msg || 'Create your free account to save this result, see your All-India rank & full analysis.', { mode: 'signup' });
-  };
   const testRestoreDoneRef = useRef(false);
   useEffect(() => {
     if (activeTest?.id) {
@@ -1821,9 +1802,7 @@ export default function App() {
     }
   };
 
-  // Access tiers (guest mode, 19 Dec): Shift 1 AND Shifts 2-3 are free
-  // without an account; the result page asks for signup to save the
-  // result / rank. Live Tests still need login, the rest is Pass Pro.
+  // Access tiers: Shift 1 guest-free, Shifts 2-3 login-free, rest Pass Pro.
   // Predicates live in utils/testAccess.js (unit-checked; Group D decided by
   // exact groupDShiftNo only — id substrings like 'shift1' also match
   // shift10-19/100/101 and must never grant free access).
@@ -1834,7 +1813,7 @@ export default function App() {
     }
     if (isGuestDemoTest(test) || hasPassPro) return 'open';
     if (isLoginFreeTest(test)) {
-      return 'open';
+      return session?.user ? 'open' : 'login_required';
     }
     if (MONETIZATION_CONFIG.payments.enablePaywall) {
       return 'pass_pro_required';
@@ -1855,7 +1834,7 @@ export default function App() {
         pendingAuthLaunchRef.current = { test, lang };
         openAuthPrompt('Free Login Required: Sign in in 1 tap to attempt the All-India Live Test, save your rank, 9 PM Mystery Gift & Certificate.');
       } else {
-        openAuthPrompt('Please log in to continue.');
+        openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
       }
       return;
     }
@@ -2265,111 +2244,6 @@ export default function App() {
     handleStartMock(test);
   };
 
-
-  // Guest mode round-trip: once the student signs up / logs in from a
-  // guest result, save that attempt to their account (once) and bring
-  // them straight back to the same result — never dump them on home.
-  useEffect(() => {
-    if (!session?.user?.id || guestResultSyncRef.current) return;
-    let marker = null;
-    try {
-      marker = JSON.parse(localStorage.getItem('railwayprep_pending_guest_result_v1') || 'null');
-    } catch {}
-    const pending = pendingGuestResultRef.current;
-    const testId = pending?.test?.id || marker?.testId;
-    if (!testId) return;
-    if (!pending && marker?.at && Date.now() - marker.at > 24 * 60 * 60 * 1000) {
-      try { localStorage.removeItem('railwayprep_pending_guest_result_v1'); } catch {}
-      return;
-    }
-    guestResultSyncRef.current = true;
-    (async () => {
-      try {
-        const summary = loadAttemptSummaries()[testId] || null;
-        const answers = pending?.answers || summary?.answers || {};
-        let row = null;
-        if (summary) {
-          row = {
-            user_id: session.user.id,
-            test_id: testId,
-            test_title: pending?.test?.title || summary.testTitle || testId,
-            score: summary.score,
-            total_marks: summary.totalMarks,
-            correct_count: summary.correctCount,
-            wrong_count: summary.wrongCount,
-            unattempted_count: Math.max(
-              0,
-              (pending?.test?.questions?.length || summary.correctCount + summary.wrongCount) -
-                summary.correctCount - summary.wrongCount
-            ),
-            accuracy: summary.accuracy,
-            time_taken_seconds: summary.timeTakenSeconds || 0,
-            answers_json: answers,
-          };
-        } else if (pending?.test?.questions?.length) {
-          const scored = computeTestScore(pending.test, answers);
-          let correct = 0; let wrong = 0;
-          pending.test.questions.forEach((q) => {
-            if (answers[q.id] === undefined) return;
-            if (answers[q.id] === q.correctIndex) correct++; else wrong++;
-          });
-          row = {
-            user_id: session.user.id,
-            test_id: testId,
-            test_title: pending.test.title,
-            score: scored.score,
-            total_marks: scored.maxMarks,
-            correct_count: correct,
-            wrong_count: wrong,
-            unattempted_count: pending.test.questions.length - correct - wrong,
-            accuracy: correct + wrong > 0 ? Number(((correct / (correct + wrong)) * 100).toFixed(2)) : 0,
-            time_taken_seconds: pending.timeTakenSeconds || 0,
-            answers_json: answers,
-          };
-        }
-        if (row) {
-          const sb = await getSupabase();
-          const { data: existing } = await sb
-            .from('test_attempts')
-            .select('id, score, answers_json')
-            .eq('user_id', session.user.id)
-            .eq('test_id', testId)
-            .order('created_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-          const alreadySaved =
-            existing &&
-            Number(existing.score) === Number(row.score) &&
-            JSON.stringify(existing.answers_json || {}) === JSON.stringify(row.answers_json || {});
-          if (!alreadySaved) {
-            const { error } = await sb.from('test_attempts').insert(row);
-            if (error) throw error;
-          }
-        }
-        try { localStorage.removeItem('railwayprep_pending_guest_result_v1'); } catch {}
-        pendingGuestResultRef.current = null;
-        if (pending) {
-          setTestResult({ ...pending, attemptSyncedAt: Date.now() });
-        } else if (summary?.answers) {
-          await handleReopenAttempt({
-            id: `guest_${testId}`,
-            test_id: testId,
-            test_title: summary.testTitle || testId,
-            answers_json: summary.answers,
-            confidence: summary.confidence || {},
-            time_taken_seconds: summary.timeTakenSeconds || 0,
-            created_at: Date.now(),
-          });
-        }
-        showAppToast('Your result is saved to your account. Your All-India rank is now unlocked.');
-        refreshServerStreak();
-      } catch (e) {
-        console.warn('Guest result save notice:', e);
-        guestResultSyncRef.current = false;
-      }
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.user?.id]);
 
   const handleLaunchCustomMock = (test) => {
     if (!test?.questions?.length) return;
@@ -3504,7 +3378,7 @@ export default function App() {
             onRetake={handleRetakeTest}
             onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
             onOpenMistakes={() => setIsMistakeModalOpen(true)}
-            onOpenAuth={handleGuestResultAuth}
+            onOpenAuth={(msg) => { setTestResult(null); openAuthPrompt(msg); }}
             onRewardClaimed={() => {
               if (session?.user?.id) {
                 fetchUserProfile(session.user.id);

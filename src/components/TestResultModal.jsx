@@ -425,9 +425,7 @@ export default function TestResultModal({
 
   // Leaderboard RPC
   const isStableTopicQuiz = String(test.id || '').startsWith('pyq_topic_stable_');
-  // Guest mode: score/accuracy/solutions are fully visible, but the
-  // leaderboard & All-India rank need an identity — signup first.
-  const showLeaderboard = Boolean(user) && !test.isPersonalMock && (!test.isCustomTopicQuiz || isStableTopicQuiz);
+  const showLeaderboard = !test.isPersonalMock && (!test.isCustomTopicQuiz || isStableTopicQuiz);
 
   const fetchLeaderboard = async () => {
     setLoadingLeaderboard(true);
@@ -1121,40 +1119,6 @@ export default function TestResultModal({
                 </section>
               )}
 
-              {!user && onOpenAuth && (
-                <section
-                  aria-label="Create free account to save this result"
-                  className="p-4 sm:p-5 rounded-2xl bg-[#FFF3EA] dark:bg-[#141822] border border-l-[6px] border-[#F0C9A8] border-l-[#EA580C] dark:border-[#EA580C]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="w-9 h-9 rounded-xl bg-[#EA580C]/15 text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
-                      <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div className="space-y-0.5">
-                      <div className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                        Create free account to save this result, see your All-India rank &amp; full analysis
-                      </div>
-                      <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">
-                        Your score ({finalScore}/{displayMaxMarks}) is saved on this device. Create a free account and this result, your rank and mistake notebook stay saved on every device.
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenAuth(
-                        'Create your free account to save this result, see your All-India rank & full analysis.'
-                      )
-                    }
-                    className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 rp-keep-white"
-                  >
-                    <span>Create Free Account</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </section>
-              )}
-
-
               {/* ROW 1 (OPTION 1 BENTO TOP): 60% Score & Cutoff Progress | 40% Live Rank & Benchmark */}
               <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 {/* Left 60% Score Card */}
@@ -1382,6 +1346,43 @@ export default function TestResultModal({
                   onOpenAuth={onOpenAuth}
                   onRewardClaimed={onRewardClaimed}
                 />
+              )}
+
+              {!user && onOpenAuth && (
+                <section
+                  aria-label="Save score and unlock free shifts"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#FFF3EA] dark:bg-[#141822] border border-l-[6px] border-[#F0C9A8] border-l-[#EA580C] dark:border-[#EA580C]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="w-9 h-9 rounded-xl bg-[#EA580C]/15 text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
+                      <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <div className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                        {wrongCount > 0
+                          ? `Save ${wrongCount} Mistakes & Score (${finalScore}/${displayMaxMarks}) + Unlock Shifts 2–3 FREE`
+                          : `Save Your Score (${finalScore}/${displayMaxMarks}) & Track All-India Rank FREE`}
+                      </div>
+                      <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">
+                        Sign in free with Google in 1 tap so your Mistake Notebook, study streak &amp; shift rank stay synced across devices.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenAuth(
+                        wrongCount > 0
+                          ? `Save your ${wrongCount} mistakes & score (${finalScore}/${displayMaxMarks}) + unlock Shifts 2 and 3 FREE!`
+                          : `Save your score (${finalScore}/${displayMaxMarks}) & unlock Shifts 2 and 3 FREE!`
+                      )
+                    }
+                    className="min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 rp-keep-white"
+                  >
+                    <span>Save Free with Google</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </section>
               )}
 
               {/* AI Personal Mock Breakdown if applicable */}
