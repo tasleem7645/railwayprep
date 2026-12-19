@@ -357,7 +357,7 @@ function buildFreePageDetailsHtml(baseKey, hi) {
     return `
       <section style="margin-top:20px;">
         <h2>${hi ? 'प्रश्न सुधार व योगदान दिशानिर्देश (Editorial Verification)' : 'Error Reporting & Editorial Verification Guidelines'}</h2>
-        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical CBT mock tests and 21,483+ PYQs error-free.`}</p>
+        <p>${hi ? 'RailwayPrep PRO पर सभी मॉक टेस्ट प्रश्न और NCERT विज्ञान नोट्स आधिकारिक RRB उत्तर कुंजी और NCERT पाठ्यपुस्तकों से मिलाए जाते हैं। यदि आपको किसी प्रश्न में टाइपो, विकल्प त्रुटि या हिंदी-अंग्रेजी अनुवाद सुधार दिखे, तो आप क्वेश्चन रिपोर्ट या योगदान फॉर्म भेज सकते हैं। इससे अन्य लाखों अभ्यर्थियों को सटीक अध्ययन सामग्री मिलती है।' : `Every correction submitted by students on RailwayPrep PRO goes through structured editorial verification against official RRB Digialm candidate response sheets and NCERT Class 9–10 textbooks before updating the live question bank. Accurate student feedback helps keep all ${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF, JHT CBT mock tests and 21,483+ PYQs error-free.`}</p>
         <ul>
           <li><strong>${hi ? 'समीक्षा के लिए क्या भेजें' : 'What to include in a submission'}:</strong> ${hi ? 'सटीक परीक्षा नाम/शिफ्ट, प्रश्न संख्या या UID, सही उत्तर का आधिकारिक संदर्भ (NCERT अध्याय/पृष्ठ संख्या या RRB आधिकारिक प्रश्न ID), और संक्षिप्त स्पष्टीकरण।' : 'Exact exam and shift title, Question ID or number, official reference citation (official RRB objection ID or NCERT chapter/section), and a clear explanation of the correction.'}</li>
           <li><strong>${hi ? 'सत्यापन प्रक्रिया व पॉइंट्स पुरस्कार' : 'Verification workflow & contributor rewards'}:</strong> ${hi ? 'हमारी एडिटोरियल टीम प्राप्त सुधारों की आधिकारिक स्रोतों से पुष्टि करती है। स्वीकृत सुधार पर छात्र को योगदान पॉइंट्स मिलते हैं (100 पॉइंट्स एकत्र होने पर 7 दिन का Pass Pro अनलॉक होता है)। स्पैम या बिना संदर्भ वाले सबमिशन अस्वीकृत कर दिए जाते हैं।' : 'Our editorial review desk checks submitted proofs against published CEN notices and textbooks. Verified fixes award contributor points (100 points unlock 7 days of Pass Pro access); unverified or duplicate submissions are filtered out.'}</li>
@@ -820,7 +820,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
-        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
+        <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <h2>Transparent Plan Comparison</h2>
@@ -829,7 +829,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
             ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
-            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
+            ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
@@ -1227,7 +1227,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT Tests)</h2>
           ${renderGroupedHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
@@ -1973,7 +1973,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['Current Affairs &amp; General Awareness', 'Follow daily capsules on /current-affairs and revise Mistake Notebook questions weekly', 'Avoid -0.33 guesswork'],
             ]
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil &amp; Electrical CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'support') {
