@@ -33,6 +33,7 @@ import { useLiveRegistration } from './useLiveRegistration';
 import { examFromGoal } from './navigation/navData';
 import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import LeaderboardCard from './LeaderboardCard';
+import TelegramCta from './TelegramCta';
 import {
   DEFAULT_LEADERBOARD_REWARDS_CONFIG,
   formatLeaderboardCycleTag,
@@ -803,6 +804,14 @@ export default function HomeExactA({
           </div>
         </div>
       </section>
+
+      {/* Repeat-traffic Telegram card below the hero (SEO/CTR fix
+          2026-12-19): inline + dismissible, never an overlay. */}
+      <TelegramCta
+        placement="home-hero"
+        title="Daily quiz, GK capsule & exam alerts on Telegram"
+        subtitle="Join @RailwayPrep_Official free — a daily practice reminder, no spam."
+      />
 
       {/* 2. Full Desktop-Width Highlight Offer Strip (Deep Slate-Charcoal + Orange Saffron Accent) */}
       <section
