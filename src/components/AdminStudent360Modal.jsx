@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser, resolvePassType } from '../utils/passType';
 import { AdminNotesCard, exportUser360Csv, printUser360 } from './AdminBatch1';
+import AdminVerifiedBadge from './AdminVerifiedBadge';
 
 const card = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3.5';
 const rowCls = 'rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs';
@@ -184,6 +185,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
         </div>
         <div className="flex flex-wrap gap-1.5 mt-3">
           <PassBadge user={p} />
+          {data?.auth && <AdminVerifiedBadge row={data.auth} />}
           <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">{adFree ? 'Ad-Free' : 'Ads Shown'}</span>
           {p.pass_pro_expires_at && (
             <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">

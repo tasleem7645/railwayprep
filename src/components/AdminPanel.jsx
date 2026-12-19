@@ -18,6 +18,7 @@ import ShiftQuestionAdmin from './ShiftQuestionAdmin';
 import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
+import AdminVerifiedBadge from './AdminVerifiedBadge';
 import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
@@ -930,7 +931,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <Stat
                     label="Total Users"
                     value={stats?.users}
-                    sub={`${stats?.pass_pro_users ?? '—'} active Pass Pro`}
+                    sub={`${stats?.pass_pro_users ?? '—'} active Pass Pro${stats?.pending_otp_users != null ? ` • ${stats.pending_otp_users} pending OTP` : ''}`}
                     onClick={() => openDrilldown({ metric: 'total_users', backLabel: 'Admin Home' })}
                   />
                   <Stat
@@ -1214,6 +1215,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                               <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${adFree ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-orange-50 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
                                 {adFree ? 'Ad-Free ✓' : 'Ads Shown'}
                               </span>
+                              <AdminVerifiedBadge row={p} />
                             </div>
                             <p className="text-[13px] text-[#475569] dark:text-[#94A3B8] break-all mt-0.5">{p.email}</p>
                             <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-1">

@@ -50,6 +50,25 @@ const userError = (message) => {
   return err;
 };
 
+// A slow network / email send must never leave the button stuck on a
+// loading label forever (19 Dec signup incident: the account was created
+// on the server but the UI never moved). After 20s we stop waiting: for
+// signup we move to the OTP step (the code email is usually already on
+// its way), for login we show a clear retry message. The underlying
+// request itself is not cancelled.
+const AUTH_TIMEOUT_MS = 20000;
+const withAuthTimeout = (promise) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => {
+        const err = new Error('auth_timeout');
+        err.isAuthTimeout = true;
+        reject(err);
+      }, AUTH_TIMEOUT_MS)
+    ),
+  ]);
+
 const friendlyAuthError = (err, fallback) => {
   if (err?.isUserFacing) return err.message;
   const raw = String(err?.message || '');
@@ -64,7 +83,7 @@ const friendlyAuthError = (err, fallback) => {
     return 'Your email is not verified yet. Please enter the verification code we sent you.';
   }
   if (/password.*(weak|short|at least|characters)|weak password/i.test(raw)) {
-    return 'Please choose a stronger password — at least 8 characters with letters and numbers.';
+    return 'Password must be at least 6 characters long — anything you like.';
   }
   if (/invalid email|email.*invalid|unable to validate email/i.test(raw)) {
     return 'Please enter a valid email address.';
@@ -94,6 +113,21 @@ const isPasswordRecoveryUrl = () => {
     return false;
   }
 };
+
+// Field-level warning shown directly under the field that has the problem
+// (red border on the field + this message), never a generic top banner
+// for a field issue. Clears as soon as the student starts fixing it.
+function FieldError({ id, message }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[12.5px] font-medium leading-snug text-red-600 dark:text-red-400">
+      <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-[1px]" aria-hidden="true" />
+      <span>{message}</span>
+    </p>
+  );
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthModal({
   onClose,
@@ -134,7 +168,11 @@ export default function AuthModal({
   const [showRef, setShowRef] = useState(false);
   const [examPreferences, setExamPreferences] = useState(() => loadExamPreferences());
   const [loading, setLoading] = useState(false);
+  const [loadingLabel, setLoadingLabel] = useState('');
+  const [accountExists, setAccountExists] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [formError, setFormError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileStatus, setTurnstileStatus] = useState({ enabled: false, ready: false, failed: false });
@@ -225,6 +263,70 @@ export default function AuthModal({
     setSuccessMsg(message || `We sent a 6-digit verification code to ${targetEmail}. Enter it below to verify your account.`);
     setMode('otp');
     setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
+  };
+
+  const clearFieldError = (key) =>
+    setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: '' } : prev));
+
+  // Live re-validation while typing: a warning must never outlive the
+  // mistake. As soon as the new value is valid the warning and red border
+  // disappear; while it is still wrong the warning stays accurate.
+  // Server-side errors (already exists, incorrect password) cannot be
+  // re-checked locally, so editing the field clears them.
+  const fieldErrorFor = (key, value, compareTo = password) => {
+    const v = String(value ?? '');
+    if (key === 'name') return v.trim() ? '' : 'Please enter your name.';
+    if (key === 'email') {
+      const id = v.trim();
+      if (mode === 'login') {
+        if (!id) return 'Please enter your email or mobile number.';
+        if (id.includes('@')) return EMAIL_RE.test(id) ? '' : 'Please enter a valid email address.';
+        return normalizeIndianMobileInput(id)
+          ? ''
+          : 'Please enter a valid email address or 10-digit mobile number.';
+      }
+      return EMAIL_RE.test(id) ? '' : 'Please enter a valid email address.';
+    }
+    if (key === 'mobile') {
+      return !v.trim() || normalizeIndianMobileInput(v)
+        ? ''
+        : 'Please enter a valid 10-digit mobile number.';
+    }
+    if (key === 'password') {
+      if (mode === 'login') return v ? '' : 'Please enter your password.';
+      return v.length >= 6 ? '' : 'Password must be at least 6 characters.';
+    }
+    if (key === 'confirm') {
+      return v === compareTo ? '' : 'Passwords do not match. Please re-enter the same password.';
+    }
+    return '';
+  };
+
+  const revalidateField = (key, value, compareTo) => {
+    setFieldErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = fieldErrorFor(key, value, compareTo);
+      return next === prev[key] ? prev : { ...prev, [key]: next };
+    });
+  };
+
+  const focusFirstFieldError = (errors) => {
+    const ids = {
+      name: 'auth-full-name',
+      email: 'auth-email',
+      mobile: 'auth-mobile',
+      password: 'auth-password',
+      confirm: 'auth-confirm-password',
+    };
+    const first = ['name', 'email', 'mobile', 'password', 'confirm'].find((k) => errors[k]);
+    if (!first) return;
+    setTimeout(() => {
+      const el = document.getElementById(ids[first]);
+      if (el) {
+        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        el.focus({ preventScroll: true });
+      }
+    }, 60);
   };
 
   const handleGisCredential = useCallback(async (response) => {
@@ -332,13 +434,9 @@ export default function AuthModal({
     }
   };
 
-  const validatePassword = (pw) => {
-    const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
-    if (!pw || pw.length < 8) return 'Password must be at least 8 characters long.';
-    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must include both letters and numbers.';
-    if (common.includes(pw.toLowerCase())) return 'Please choose a less common password.';
-    return '';
-  };
+  // Password rule (signup/reset): minimum 6 characters, anything the
+  // student likes — only letters, only numbers, no special-character rule.
+  // Enforced as a field-level error in the submit handlers below.
 
   const ensureHumanCheck = async (actionName) => {
     const check = await verifyTurnstileAtEdge({
@@ -356,22 +454,46 @@ export default function AuthModal({
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
+    setFormError('');
+    setAccountExists(false);
+
+    // Field-level validation first: every problem is shown under its own
+    // field, and focus moves to the first wrong field.
+    const errors = {};
+    const identifier = email.trim();
+    if (mode === 'signup') {
+      if (!fullName.trim()) errors.name = 'Please enter your name.';
+      if (!EMAIL_RE.test(identifier)) errors.email = 'Please enter a valid email address.';
+      if (mobileNumber.trim() && !normalizeIndianMobileInput(mobileNumber)) {
+        errors.mobile = 'Please enter a valid 10-digit mobile number.';
+      }
+      if (!password || password.length < 6) errors.password = 'Password must be at least 6 characters.';
+    } else {
+      if (!identifier) {
+        errors.email = 'Please enter your email or mobile number.';
+      } else if (identifier.includes('@') && !EMAIL_RE.test(identifier)) {
+        errors.email = 'Please enter a valid email address.';
+      } else if (!identifier.includes('@') && !normalizeIndianMobileInput(identifier)) {
+        errors.email = 'Please enter a valid email address or 10-digit mobile number.';
+      }
+      if (!password) errors.password = 'Please enter your password.';
+    }
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      focusFirstFieldError(errors);
+      return;
+    }
+
+    setLoadingLabel(mode === 'signup' ? 'Creating your account…' : 'Signing you in…');
     setLoading(true);
 
     try {
       await ensureHumanCheck(`auth_${mode}`);
       if (mode === 'signup') {
-        if (!fullName.trim()) {
-          throw userError('Please enter your full name.');
-        }
-        const pwError = validatePassword(password);
-        if (pwError) throw userError(pwError);
         const cleanedMobile = mobileNumber.trim() ? normalizeIndianMobileInput(mobileNumber) : '';
-        if (mobileNumber.trim() && !cleanedMobile) {
-          throw userError('Please enter a valid 10-digit Indian mobile number (starts with 6–9).');
-        }
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
+        const cleanEmail = email.trim().toLowerCase();
+        const { data, error } = await withAuthTimeout(supabase.auth.signUp({
+          email: cleanEmail,
           password,
           options: {
             data: {
@@ -384,7 +506,7 @@ export default function AuthModal({
             },
             emailRedirectTo: window.location.origin,
           },
-        });
+        }));
         if (error) throw error;
         saveExamPreferences(examPreferences);
         trackEvent('sign_up', { method: cleanedMobile ? 'email_mobile' : 'email' });
@@ -392,24 +514,26 @@ export default function AuthModal({
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose?.();
         } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-          throw userError('An account with this email already exists. Please log in instead.');
+          setAccountExists(true);
+          throw userError('already_exists');
         } else {
-          openOtpStep(email.trim());
+          openOtpStep(cleanEmail);
         }
       } else {
         const rawIdentifier = email.trim();
         if (rawIdentifier.includes('@')) {
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: rawIdentifier,
+          const cleanEmail = rawIdentifier.toLowerCase();
+          const { data, error } = await withAuthTimeout(supabase.auth.signInWithPassword({
+            email: cleanEmail,
             password,
-          });
+          }));
           if (error && /not confirmed|confirm your email|email.*confirm/i.test(error.message || '')) {
             try {
-              await supabase.auth.resend({ type: 'signup', email: rawIdentifier });
+              await supabase.auth.resend({ type: 'signup', email: cleanEmail });
             } catch {}
             openOtpStep(
-              rawIdentifier,
-              `Your email is not verified yet. We sent a new 6-digit verification code to ${rawIdentifier}.`
+              cleanEmail,
+              `Your email is not verified yet. We sent a new 6-digit verification code to ${cleanEmail}.`
             );
             return;
           }
@@ -419,12 +543,9 @@ export default function AuthModal({
           onClose?.();
         } else {
           const normalizedMobile = normalizeIndianMobileInput(rawIdentifier);
-          if (!normalizedMobile) {
-            throw userError('Enter a valid email ID or 10-digit mobile number.');
-          }
-          const { data: fnData, error: fnErr } = await supabase.functions.invoke('mobile-password-auth', {
+          const { data: fnData, error: fnErr } = await withAuthTimeout(supabase.functions.invoke('mobile-password-auth', {
             body: { identifier: normalizedMobile, password },
-          });
+          }));
           if (fnErr || !fnData?.session) {
             let serverMsg = fnData?.error || '';
             if (!serverMsg && fnErr?.context?.json) {
@@ -446,7 +567,48 @@ export default function AuthModal({
         }
       }
     } catch (err) {
-      setErrorMsg(friendlyAuthError(err, 'Authentication failed. Please check your details and password.'));
+      if (err?.isAuthTimeout && mode === 'signup') {
+        // The account is usually already created server-side and the code
+        // email on its way — move forward to the OTP step instead of
+        // leaving the student stuck or making them sign up again.
+        const targetEmail = email.trim().toLowerCase();
+        openOtpStep(
+          targetEmail,
+          `This is taking longer than usual. Your account may already be created and a 6-digit verification code sent to ${targetEmail}. Please check your inbox and spam folder and enter the code below. If it does not arrive in a minute, tap Resend code.`
+        );
+      } else if (err?.isAuthTimeout) {
+        setFormError('This is taking longer than usual. Please check your internet connection and tap Sign In again.');
+      } else {
+        const raw = String(err?.message || '');
+        if (mode === 'signup' && (raw === 'already_exists' || /already registered|already exists|user already/i.test(raw))) {
+          setAccountExists(true);
+          setFieldErrors({ email: 'This email already has an account. Please log in instead.' });
+          focusFirstFieldError({ email: 'x' });
+        } else if (/invalid email|email.*invalid|unable to validate email/i.test(raw)) {
+          setFieldErrors({ email: 'Please enter a valid email address.' });
+          focusFirstFieldError({ email: 'x' });
+        } else if (/password.*(weak|short|at least|characters)|weak password/i.test(raw)) {
+          setFieldErrors({
+            password:
+              password.length >= 6
+                ? 'This password was not accepted. Please choose a different password of at least 6 characters.'
+                : 'Password must be at least 6 characters.',
+          });
+          focusFirstFieldError({ password: 'x' });
+        } else if (/invalid login credentials|invalid email or password/i.test(raw)) {
+          setFieldErrors({ password: 'Incorrect email/mobile or password. Please check and try again, or tap Forgot password.' });
+          focusFirstFieldError({ password: 'x' });
+        } else {
+          setFormError(
+            friendlyAuthError(
+              err,
+              mode === 'signup'
+                ? 'Your account could not be created right now. Please check your internet connection and tap Create Free Account again.'
+                : 'Sign-in could not be completed right now. Please check your internet connection and tap Sign In again.'
+            )
+          );
+        }
+      }
     } finally {
       setLoading(false);
     }
@@ -462,6 +624,7 @@ export default function AuthModal({
   };
 
   const handleOtpChange = (index, raw) => {
+    clearFieldError('otp');
     const incoming = String(raw || '').replace(/\D/g, '');
     if (!incoming) {
       setOtpDigits((prev) => {
@@ -502,6 +665,7 @@ export default function AuthModal({
     if (resendIn > 0 || loading || !otpEmail) return;
     setErrorMsg('');
     setSuccessMsg('');
+    setLoadingLabel('Sending new code…');
     setLoading(true);
     try {
       const { error } = await supabase.auth.resend({ type: 'signup', email: otpEmail });
@@ -512,11 +676,12 @@ export default function AuthModal({
       setSuccessMsg(`A new verification code has been sent to ${otpEmail}.`);
       setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
     } catch (err) {
-      setErrorMsg(
-        /rate|too many|wait/i.test(err?.message || '')
+      setFieldErrors((prev) => ({
+        ...prev,
+        otp: /rate|too many|wait/i.test(err?.message || '')
           ? 'Please wait a minute before requesting a new code.'
-          : 'Could not resend the code. Please check your email address and try again.'
-      );
+          : 'Could not resend the code. Please check your email address and try again.',
+      }));
     } finally {
       setLoading(false);
     }
@@ -528,11 +693,13 @@ export default function AuthModal({
     const token = tokenOverride || otpDigits.join('');
     setErrorMsg('');
     setSuccessMsg('');
+    clearFieldError('otp');
     if (token.length !== 6) {
-      setErrorMsg('Please enter the complete 6-digit verification code.');
+      setFieldErrors((prev) => ({ ...prev, otp: 'Please enter the complete 6-digit verification code.' }));
       return;
     }
     otpVerifyingRef.current = true;
+    setLoadingLabel('Verifying code…');
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.verifyOtp({
@@ -554,11 +721,12 @@ export default function AuthModal({
       if (session && onAuthSuccess) onAuthSuccess(session);
       onClose?.();
     } catch (err) {
-      setErrorMsg(
-        /expired/i.test(err?.message || '')
+      setFieldErrors((prev) => ({
+        ...prev,
+        otp: /expired/i.test(err?.message || '')
           ? 'This code has expired. Please tap Resend code to get a new one.'
-          : 'Invalid verification code. Please check the code in your email and try again.'
-      );
+          : 'Invalid verification code. Please check the code in your email and try again.',
+      }));
       setOtpDigits(['', '', '', '', '', '']);
       setTimeout(() => otpInputRefs.current[0]?.focus(), 80);
     } finally {
@@ -571,14 +739,18 @@ export default function AuthModal({
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
-    if (!email.trim()) {
-      setErrorMsg('Please enter your registered email address first.');
+    setFormError('');
+    if (!EMAIL_RE.test(email.trim())) {
+      setFieldErrors({ email: 'Please enter a valid email address.' });
+      focusFirstFieldError({ email: 'x' });
       return;
     }
+    setFieldErrors({});
+    setLoadingLabel('Sending reset link…');
     setLoading(true);
     try {
       await ensureHumanCheck('auth_forgot');
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
         redirectTo: window.location.origin,
       });
       if (error) throw error;
@@ -586,7 +758,7 @@ export default function AuthModal({
         'Reset link sent. Check your inbox (and spam folder) to set a new password.'
       );
     } catch (err) {
-      setErrorMsg(friendlyAuthError(err, 'Could not send reset link. Please check your email and try again.'));
+      setFormError(friendlyAuthError(err, 'Could not send reset link. Please check your internet connection and try again.'));
     } finally {
       setLoading(false);
     }
@@ -596,15 +768,18 @@ export default function AuthModal({
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
-    const pwError = validatePassword(password);
-    if (pwError) {
-      setErrorMsg(pwError);
-      return;
-    }
+    setFormError('');
+    const resetErrors = {};
+    if (!password || password.length < 6) resetErrors.password = 'Password must be at least 6 characters.';
     if (password !== confirmPassword) {
-      setErrorMsg('New password and confirm password do not match. Please re-enter both passwords.');
+      resetErrors.confirm = 'Passwords do not match. Please re-enter the same password.';
+    }
+    setFieldErrors(resetErrors);
+    if (Object.keys(resetErrors).length > 0) {
+      focusFirstFieldError(resetErrors);
       return;
     }
+    setLoadingLabel('Updating password…');
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.updateUser({ password });
@@ -618,12 +793,22 @@ export default function AuthModal({
         if (sessionData?.session) onAuthSuccess(sessionData.session, { reason: 'password-reset' });
       }
     } catch (err) {
-      setErrorMsg(
-        friendlyAuthError(
-          err,
-          'Could not update password. The reset link may have expired — please request a new one.'
-        )
-      );
+      if (/password.*(weak|short|at least|characters)|weak password/i.test(String(err?.message || ''))) {
+        setFieldErrors({
+            password:
+              password.length >= 6
+                ? 'This password was not accepted. Please choose a different password of at least 6 characters.'
+                : 'Password must be at least 6 characters.',
+          });
+        focusFirstFieldError({ password: 'x' });
+      } else {
+        setFormError(
+          friendlyAuthError(
+            err,
+            'Could not update password. The reset link may have expired — please request a new one.'
+          )
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -631,6 +816,9 @@ export default function AuthModal({
 
   const switchMode = (next) => {
     setMode(next);
+    setAccountExists(false);
+    setFieldErrors({});
+    setFormError('');
     setErrorMsg('');
     setSuccessMsg('');
     setShowPassword(false);
@@ -655,15 +843,16 @@ export default function AuthModal({
 
   const inputClass =
     'w-full h-11 pl-10 pr-3.5 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-[14.5px] text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition';
+  const inputClassFor = (key) =>
+    fieldErrors[key]
+      ? inputClass
+          .replace('border-[#CBD5E1]', 'border-red-500')
+          .replace('focus:border-[#EA580C]', 'focus:border-red-500')
+          .replace('focus:ring-[#EA580C]/20', 'focus:ring-red-500/20')
+      : inputClass;
   const labelClass = 'block text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1';
   const iconClass = 'w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
-  const pwScore = !password
-    ? 0
-    : (password.length >= 8 ? 1 : 0) +
-      (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) +
-      (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
-  const pwLabel = ['', 'Weak', 'Fair', 'Good'][pwScore] || '';
   const selectedExamId = examPreferences[0] || '';
 
   const googleSlot = (mode === 'login' || mode === 'signup') && (
@@ -870,6 +1059,7 @@ export default function AuthModal({
       )}
 
       <form
+        noValidate
         onSubmit={
           mode === 'forgot'
             ? handleForgotPassword
@@ -898,10 +1088,12 @@ export default function AuthModal({
                   value={digit}
                   onChange={(e) => handleOtpChange(i, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                  className="w-full h-12 sm:h-14 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-center text-[20px] font-bold text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition"
+                  aria-invalid={Boolean(fieldErrors.otp)}
+                  className={`w-full h-12 sm:h-14 rounded-xl bg-white dark:bg-[#0B0E14] border text-center text-[20px] font-bold text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 transition ${fieldErrors.otp ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#EA580C] focus:ring-[#EA580C]/20'}`}
                 />
               ))}
             </div>
+            <FieldError id="auth-otp-error" message={fieldErrors.otp} />
             <p className="mt-2 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
               Check your inbox and spam folder. The code is valid for a limited time — please do not share it with anyone.
             </p>
@@ -919,13 +1111,15 @@ export default function AuthModal({
                 id="auth-full-name"
                 type="text"
                 value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                onChange={(e) => { setFullName(e.target.value); revalidateField('name', e.target.value); }}
                 placeholder="Enter your full name"
                 autoComplete="name"
-                required
-                className={inputClass}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? 'auth-name-error' : undefined}
+                className={inputClassFor('name')}
               />
             </div>
+            <FieldError id="auth-name-error" message={fieldErrors.name} />
           </div>
         )}
 
@@ -941,13 +1135,24 @@ export default function AuthModal({
                 type={mode === 'login' ? 'text' : 'email'}
                 inputMode={mode === 'login' ? 'text' : 'email'}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); revalidateField('email', e.target.value); setAccountExists(false); }}
                 placeholder={mode === 'login' ? 'you@example.com or 10-digit mobile' : 'you@example.com'}
                 autoComplete={mode === 'login' ? 'username' : 'email'}
-                required
-                className={inputClass}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
+                className={inputClassFor('email')}
               />
             </div>
+            <FieldError id="auth-email-error" message={fieldErrors.email} />
+            {accountExists && mode === 'signup' && (
+              <button
+                type="button"
+                onClick={() => switchMode('login')}
+                className="mt-2 w-full h-10 rounded-xl bg-white dark:bg-[#1C2230] border border-[#EA580C] text-[#C24E0A] dark:text-[#FB923C] font-bold text-[13.5px] cursor-pointer"
+              >
+                Log in with this email
+              </button>
+            )}
           </div>
         )}
 
@@ -964,12 +1169,15 @@ export default function AuthModal({
                 inputMode="numeric"
                 maxLength={14}
                 value={mobileNumber}
-                onChange={(e) => setMobileNumber(e.target.value)}
+                onChange={(e) => { setMobileNumber(e.target.value); revalidateField('mobile', e.target.value); }}
                 placeholder="10-digit mobile number (e.g. 9876543210)"
                 autoComplete="tel-national"
-                className={inputClass}
+                aria-invalid={Boolean(fieldErrors.mobile)}
+                aria-describedby={fieldErrors.mobile ? 'auth-mobile-error' : undefined}
+                className={inputClassFor('mobile')}
               />
             </div>
+            <FieldError id="auth-mobile-error" message={fieldErrors.mobile} />
           </div>
         )}
 
@@ -995,12 +1203,12 @@ export default function AuthModal({
                 id="auth-password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'login' ? 'Enter your password' : 'At least 8 characters'}
+                onChange={(e) => { setPassword(e.target.value); revalidateField('password', e.target.value); if (mode === 'reset') revalidateField('confirm', confirmPassword, e.target.value); }}
+                placeholder={mode === 'login' ? 'Enter your password' : 'At least 6 characters — anything you like'}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                minLength={6}
-                required
-                className={`${inputClass} pr-11`}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={fieldErrors.password ? 'auth-password-error' : undefined}
+                className={`${inputClassFor('password')} pr-11`}
               />
               <button
                 type="button"
@@ -1012,28 +1220,11 @@ export default function AuthModal({
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            {mode !== 'login' && password.length > 0 && (
-              <div className="mt-1.5 flex items-center gap-2" aria-hidden="true">
-                {[1, 2, 3].map((i) => (
-                  <span
-                    key={i}
-                    className={`h-1 flex-1 rounded-full ${
-                      pwScore >= i
-                        ? pwScore === 1
-                          ? 'bg-red-500'
-                          : pwScore === 2
-                            ? 'bg-amber-500'
-                            : 'bg-slate-700 dark:bg-slate-300'
-                        : 'bg-[#E2E8F0] dark:bg-[#252B3B]'
-                    }`}
-                  />
-                ))}
-                {pwLabel && (
-                  <span className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
-                    {pwLabel}
-                  </span>
-                )}
-              </div>
+            <FieldError id="auth-password-error" message={fieldErrors.password} />
+            {mode !== 'login' && !fieldErrors.password && (
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                At least 6 characters — anything you like. Only letters or only numbers is fine.
+              </p>
             )}
           </div>
         )}
@@ -1051,11 +1242,12 @@ export default function AuthModal({
                 id="auth-confirm-password"
                 type={showConfirmPassword ? 'text' : 'password'}
                 value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
+                onChange={(e) => { setConfirmPassword(e.target.value); revalidateField('confirm', e.target.value); }}
                 placeholder="Re-enter your new password"
                 autoComplete="new-password"
-                required
-                className={`${inputClass} pr-11`}
+                aria-invalid={Boolean(fieldErrors.confirm)}
+                aria-describedby={fieldErrors.confirm ? 'auth-confirm-error' : undefined}
+                className={`${inputClassFor('confirm')} pr-11`}
               />
               <button
                 type="button"
@@ -1067,6 +1259,7 @@ export default function AuthModal({
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+            <FieldError id="auth-confirm-error" message={fieldErrors.confirm} />
           </div>
         )}
 
@@ -1136,13 +1329,30 @@ export default function AuthModal({
           />
         )}
 
+        {formError && (
+          <div
+            className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-[12.5px] leading-relaxed flex items-start gap-2"
+            role="alert"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{formError}</span>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={loading}
           className="w-full h-11 sm:h-12 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-[15px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
         >
           {loading
-            ? 'Please wait…'
+            ? loadingLabel ||
+              (mode === 'signup'
+                ? 'Creating your account…'
+                : mode === 'login'
+                  ? 'Signing you in…'
+                  : mode === 'otp'
+                    ? 'Verifying code…'
+                    : 'Please wait…')
             : mode === 'login'
               ? 'Sign In'
               : mode === 'signup'

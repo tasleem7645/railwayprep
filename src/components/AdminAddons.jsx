@@ -464,7 +464,10 @@ export default function AdminAddons({
       ['revenue_today', 'Revenue Today', live ? `₹${Number(live.revenue_today_inr || 0).toLocaleString('en-IN')}` : null, 'Today approved payments'],
       ['revenue_total', 'Revenue Total', live ? `₹${Number(live.revenue_total_inr || 0).toLocaleString('en-IN')}` : null, 'All approved sales'],
       ['tests_today', 'Tests Today', live?.tests_today, 'See who attempted today'],
-      ['new_users_today', 'New Users Today', live?.new_users_today, 'Today signups'],
+      ['new_users_today', 'New Users Today', live?.new_users_today,
+        live?.new_users_verified_today != null
+          ? `${live.new_users_verified_today} verified • ${live.new_users_pending_otp_today ?? 0} pending OTP`
+          : 'Today signups'],
       ['open_support', 'Open Support', live?.open_support, 'Pending support tickets'],
       ['queued_telegram', 'Queued Telegram', live?.queued_telegram, 'Pending channel posts'],
     ];

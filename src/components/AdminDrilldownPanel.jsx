@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
 import { classifyPayment, paymentReference } from '../utils/paymentState';
+import AdminVerifiedBadge, { emailVerifiedOf } from './AdminVerifiedBadge';
 
 const METRIC_META = {
   live_students_15m: { title: 'Live Students (Last 15 Mins)', empty: 'No signed-in students active in the last 15 minutes.' },
@@ -104,6 +105,13 @@ export default function AdminDrilldownPanel({
           <h3 className="font-black text-base sm:text-lg truncate text-white">
             {heading}
           </h3>
+          {(metric === 'new_users_today' || metric === 'total_users') &&
+            rows.some((r) => emailVerifiedOf(r) !== null) && (
+              <p className="text-[11px] font-bold text-[#FDE68A] mt-0.5">
+                {rows.filter((r) => emailVerifiedOf(r) === true).length} verified •{' '}
+                {rows.filter((r) => emailVerifiedOf(r) === false).length} pending OTP
+              </p>
+            )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {showBackInHeader && onClose && (
@@ -159,6 +167,7 @@ export default function AdminDrilldownPanel({
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
                         {adFree ? 'Ad-Free ✓' : 'Ads On'}
                       </span>
+                      <AdminVerifiedBadge row={r} />
                     </div>
                     <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{r.email || r.user_id}</p>
                     <p className="text-[11px] font-semibold text-[#33506E] dark:text-[#CBD5E1] mt-1">
@@ -255,6 +264,7 @@ export default function AdminDrilldownPanel({
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
                         {adFree ? 'Ad-Free ✓' : 'Ads On'}
                       </span>
+                      <AdminVerifiedBadge row={r} />
                     </div>
                     <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all">{r.email}</p>
                     <p className="text-[11px] text-[#33506E] dark:text-[#CBD5E1] mt-0.5">
