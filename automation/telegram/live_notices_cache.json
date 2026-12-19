@@ -1,28 +1,6 @@
 {
-  "updated_at_ist": "2026-12-19T02:56:11.054393+05:30",
+  "updated_at_ist": "2026-12-19T06:16:30.031863+05:30",
   "notices": [
-    {
-      "uid": "1c90523a34b1a247",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
-      "source": "RRB Ajmer",
-      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
-    {
-      "uid": "1ac05e626285bece",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Selection List",
-      "headline": "CEN 03/2026: List of Candidates Shortlisted for Computer based aptitude test (CBAT) under CEN 03/2026 (Section Controller)",
-      "source": "RRB Ajmer",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797592931035CEN_03_2026_Section_Controler_Result_%26_Cutoff_for_CBAT_18-12-2026.pdf/examsDocuments",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
     {
       "uid": "5d4d8e8ff0d62018",
       "kind": "official_rrb",
@@ -53,39 +31,6 @@
       "headline": "CEN 03/2026: Cutoff Marks (out of 100 marks) of Candidates shortlisted for CBAT",
       "source": "RRB Bengaluru",
       "link": "https://rrb.indianrailways.gov.in/-/image/179760817661103-2026_Sec_Con-Cutoff_18.12.2026.pdf/examsDocuments",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
-    {
-      "uid": "6b33fd42af3b6653",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
-      "source": "RRB Ahmedabad",
-      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
-    {
-      "uid": "fec5deacc3667660",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: Result of Computer Based Test (CBT) and shortlisting of candidates for CBAT on the basis of Computer based test (CBT)",
-      "source": "RRB Ahmedabad",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797589630184Result_CBT_of_03-2026_(2).pdf/examsDocuments",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
-    {
-      "uid": "bdbcfe8ebb474410",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: View cut-off marks for CBT",
-      "source": "RRB Ahmedabad",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797589750866Cut-off_CBT_CEN_03-2026_(2).pdf/examsDocuments",
       "published": "18-12-2026",
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
@@ -123,6 +68,50 @@
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
     {
+      "uid": "6b33fd42af3b6653",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
+      "source": "RRB Ahmedabad",
+      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
+      "uid": "fec5deacc3667660",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: Result of Computer Based Test (CBT) and shortlisting of candidates for CBAT on the basis of Computer based test (CBT)",
+      "source": "RRB Ahmedabad",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797589630184Result_CBT_of_03-2026_(2).pdf/examsDocuments",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
+      "uid": "bdbcfe8ebb474410",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: View cut-off marks for CBT",
+      "source": "RRB Ahmedabad",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797589750866Cut-off_CBT_CEN_03-2026_(2).pdf/examsDocuments",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
+      "uid": "ef3513b0f2d38e59",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
+      "source": "RRB Bhopal",
+      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
       "uid": "e714eb57687f9105",
       "kind": "official_rrb",
       "cen": "01/2025",
@@ -141,6 +130,28 @@
       "headline": "CEN 03/2026: Result of CBT, list and cut-off marks of candidates shortlisted for CBAT for the post of Section Controller.",
       "source": "RRB Bhubaneswar",
       "link": "https://rrb.indianrailways.gov.in/-/image/1797597125665Result_and_Cutoff_Marks_of_CBT_CEN_No._03-2026_Section_Controller.pdf/examsDocuments",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
+      "uid": "1c90523a34b1a247",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Exam Results",
+      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
+      "source": "RRB Ajmer",
+      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
+      "published": "18-12-2026",
+      "dt_iso": "2026-12-18T23:59:00+05:30"
+    },
+    {
+      "uid": "1ac05e626285bece",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Selection List",
+      "headline": "CEN 03/2026: List of Candidates Shortlisted for Computer based aptitude test (CBAT) under CEN 03/2026 (Section Controller)",
+      "source": "RRB Ajmer",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797592931035CEN_03_2026_Section_Controler_Result_%26_Cutoff_for_CBAT_18-12-2026.pdf/examsDocuments",
       "published": "18-12-2026",
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
@@ -178,17 +189,6 @@
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
     {
-      "uid": "ef3513b0f2d38e59",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Exam Results",
-      "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
-      "source": "RRB Bhopal",
-      "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
-      "published": "18-12-2026",
-      "dt_iso": "2026-12-18T23:59:00+05:30"
-    },
-    {
       "uid": "b7f89bab08bf0b15",
       "kind": "official_rrb",
       "cen": "01/2025",
@@ -222,35 +222,35 @@
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
     {
-      "uid": "2ead68987b73d3d4",
+      "uid": "be679e36843ef080",
       "kind": "official_rrb",
       "cen": "01/2025",
       "category": "Exam Results",
       "headline": "CEN 01/2025: Link for Downloading Score Card for CBAT for the post of Assistant Loco Pilot (ALP) against CEN 01/2025.",
-      "source": "RRB Gorakhpur",
+      "source": "RRB Chennai",
       "link": "https://rrb.digialm.com/EForms/configuredHtml/33128/97789/login.html",
       "published": "18-12-2026",
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
     {
-      "uid": "019afd8c1d371d28",
+      "uid": "7f776a48240ca2bf",
       "kind": "official_rrb",
-      "cen": "03/2026",
+      "cen": "06/2025",
       "category": "Exam Results",
-      "headline": "CEN 03/2026: CEN No. 03/2026 (SECTION CONTROLLER) Result of Computer Based Test (CBT)",
-      "source": "RRB Gorakhpur",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797597656169CEN_03_2026_RESULT.pdf/examsDocuments",
+      "headline": "CEN 06/2025: List of candidates shortlisted for DV & Medical Examination for Cat 1, 2, 3, 4, 5 and Cutoff",
+      "source": "RRB Chennai",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797601045207publish_DV.pdf/examsDocuments",
       "published": "18-12-2026",
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
     {
-      "uid": "b41edea456e48df1",
+      "uid": "100512cbae80da58",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
-      "headline": "CEN 03/2026: Cutoff Marks (out of 100 marks) of Candidates shortlisted for CBAT Section Controller under CEN No. 03/2026",
-      "source": "RRB Gorakhpur",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1797597755602CEN___03_2026_CBAT_CUIT_OFF_MARKS.pdf/examsDocuments",
+      "headline": "CEN 03/2026: Shortlisting of candidates for CBAT on the basis of Computer based test (CBT) and Cutoff",
+      "source": "RRB Chennai",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1797603137200Publish_report_03-2026_for_CBAT.pdf/examsDocuments",
       "published": "18-12-2026",
       "dt_iso": "2026-12-18T23:59:00+05:30"
     },
