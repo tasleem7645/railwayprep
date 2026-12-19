@@ -11,7 +11,7 @@
 -- found, instead of silently doing nothing. Idempotent: re-running is a
 -- no-op once email_verified is present.
 --
--- NOT applied to production yet — apply at live time with user approval.
+-- Applied to production at live time with user approval (19 Dec 2026).
 -- Frontend hides the badge when email_verified is absent.
 
 -- 1) Drilldown rows: email_verified on user-bearing metrics.
@@ -239,10 +239,40 @@ end $$;
 
 -- 8) Daily reminder job: 10:00 IST = 04:30 UTC, calls the
 --    pending-otp-reminder edge function via pg_net.
---    Live-time setup (with user approval, values never in repo):
---      vault secrets: 'project_url' = https://<ref>.supabase.co
---                     'pending_otp_cron_secret' = <random secret>
---      edge function secret PENDING_OTP_CRON_SECRET = same random secret
+--    The cron secret is generated inside the database and stored only
+--    in vault; the edge function validates the x-cron-secret header
+--    through pending_otp_cron_secret_ok (service_role only), so the
+--    secret value never leaves the database or appears in any repo,
+--    chat or log. (If PENDING_OTP_CRON_SECRET env is ever set on the
+--    function, it takes precedence.)
+do $$
+begin
+  if not exists (select 1 from vault.secrets where name = 'project_url') then
+    perform vault.create_secret('https://xzzupkexiztaustarwff.supabase.co', 'project_url');
+  end if;
+  if not exists (select 1 from vault.secrets where name = 'pending_otp_cron_secret') then
+    perform vault.create_secret(
+      replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''),
+      'pending_otp_cron_secret'
+    );
+  end if;
+end $$;
+
+create or replace function public.pending_otp_cron_secret_ok(p_secret text)
+returns boolean
+language sql
+security definer
+set search_path = public, vault
+as $$
+  select p_secret is not null and exists (
+    select 1 from vault.decrypted_secrets
+    where name = 'pending_otp_cron_secret'
+      and decrypted_secret = p_secret
+  );
+$$;
+revoke all on function public.pending_otp_cron_secret_ok(text) from public, anon, authenticated;
+grant execute on function public.pending_otp_cron_secret_ok(text) to service_role;
+
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 select cron.unschedule(jobid) from cron.job where jobname = 'railwayprep_pending_otp_reminder';

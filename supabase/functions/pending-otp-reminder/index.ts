@@ -1,10 +1,12 @@
 // Supabase Edge Function: ONE reminder email to students who signed up
 // ~24h ago but never verified the email OTP (Pending OTP).
-// PREVIEW branch — deploy only after user approves going live.
-// Deploy: supabase functions deploy pending-otp-reminder
-// Secrets: RESEND_API_KEY (existing), PENDING_OTP_CRON_SECRET (new, must
-//          match the vault secret 'pending_otp_cron_secret' used by the
-//          pg_cron job in 20261219_admin_pending_otp.sql)
+// Deploy: supabase functions deploy pending-otp-reminder --no-verify-jwt
+// Secrets: RESEND_API_KEY (existing). The cron secret lives only in
+//          vault ('pending_otp_cron_secret', generated in-database by
+//          20261219_admin_pending_otp.sql) and is validated through the
+//          service-role-only RPC pending_otp_cron_secret_ok, so it never
+//          leaves the database. If PENDING_OTP_CRON_SECRET env is set,
+//          it takes precedence.
 // Called daily 10:00 IST by pg_cron (x-cron-secret header). No OTP is
 // sent in the reminder — the old code has expired; the student logs in
 // and requests a fresh code. Each user is reminded at most once
@@ -50,17 +52,27 @@ async function sendReminder(apiKey: string, to: string, fullName: string | null)
 Deno.serve(async (req) => {
   try {
     if (req.method !== 'POST') return jsonRes({ error: 'POST only' }, 405, {});
-    const cronSecret = Deno.env.get('PENDING_OTP_CRON_SECRET');
-    if (!cronSecret || req.headers.get('x-cron-secret') !== cronSecret) {
-      return jsonRes({ error: 'Unauthorized' }, 401, {});
-    }
-    const resendKey = Deno.env.get('RESEND_API_KEY');
-    if (!resendKey) return jsonRes({ error: 'RESEND_API_KEY not configured' }, 500, {});
-
     const admin = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     );
+    const provided = req.headers.get('x-cron-secret');
+    const envSecret = Deno.env.get('PENDING_OTP_CRON_SECRET');
+    let authorized = false;
+    if (envSecret) {
+      authorized = provided === envSecret;
+    } else if (provided) {
+      const { data: ok, error: okErr } = await admin.rpc(
+        'pending_otp_cron_secret_ok',
+        { p_secret: provided },
+      );
+      authorized = !okErr && ok === true;
+    }
+    if (!authorized) {
+      return jsonRes({ error: 'Unauthorized' }, 401, {});
+    }
+    const resendKey = Deno.env.get('RESEND_API_KEY');
+    if (!resendKey) return jsonRes({ error: 'RESEND_API_KEY not configured' }, 500, {});
 
     const { data: candidates, error } = await admin.rpc(
       'pending_otp_reminder_candidates',
