@@ -1334,7 +1334,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/hi/ssc-mts" style="color:#1D6FB8;">SSC MTS — पैटर्न, सिलेबस और पिछले वर्ष के मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-cgl-tier-1" style="color:#1D6FB8;">SSC CGL Tier-I — 53 शिफ्ट मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-cgl-tier-2" style="color:#1D6FB8;">SSC CGL Tier-II — Paper-I, JSO, AAO और DEST मॉक टेस्ट</a></li>
-            <li><a href="/hi/ssc-chsl" style="color:#1D6FB8;">SSC CHSL (Tier-I + Tier-II) — 532 मॉक टेस्ट व टाइपिंग अभ्यास</a></li>
+            <li><a href="/hi/ssc-chsl" style="color:#1D6FB8;">SSC CHSL (Tier-I + Tier-II) — 886 मॉक टेस्ट व टाइपिंग अभ्यास</a></li>
             <li><a href="/hi/ssc-delhi-police-constable" style="color:#1D6FB8;">SSC Delhi Police Constable — 39 शिफ्ट, 383 मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-selection-post" style="color:#1D6FB8;">SSC Selection Post — Phase-13 के 20 पेपर, 201 मॉक टेस्ट</a></li>
             <li><a href="/hi/ssc-stenographer" style="color:#1D6FB8;">SSC Stenographer Grade C व D — 2025 + 2024 के 15 पेपर, 187 मॉक टेस्ट + मुफ़्त डिक्टेशन स्किल टूल</a></li>
