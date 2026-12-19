@@ -1182,7 +1182,7 @@ export default function CBTMockTestModal({
                       aria-label="Question language"
                       value={currentQLang}
                       disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
+                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer' || test.examYear === 'ssc-si-p1' || test.examYear === 'ssc-si-p2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
                       onChange={(e) => toggleQuestionLang(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >

@@ -64,6 +64,10 @@ export const SECTION_LABELS = {
   'sscje-ga': { label: 'General Awareness', short: 'General Awareness' },
   'sscje-civil': { label: 'Civil Engineering (Technical)', short: 'Civil Technical' },
   'sscje-electrical': { label: 'Electrical Engineering (Technical)', short: 'Electrical Technical' },
+  'si-reasoning': { label: 'General Intelligence & Reasoning (Part-A)', short: 'Reasoning' },
+  'si-ga': { label: 'General Knowledge & General Awareness (Part-B)', short: 'General Awareness' },
+  'si-quant': { label: 'Quantitative Aptitude (Part-C)', short: 'Quant' },
+  'si-english': { label: 'English Language & Comprehension (English only)', short: 'English' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -644,6 +648,38 @@ export const EXAM_CATALOG_DEFS = [
       { key: 'pooled', label: 'Chapter-wise (Civil + Electrical Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across Civil and Electrical Paper-I + Paper-II papers — pick Chapter-wise mode' },
     ],
   },
+  {
+    key: 'ssc-si-dp-capf',
+    title: 'SSC SI Delhi Police & CAPF',
+    shortTitle: 'SSC SI Delhi Police',
+    badge: '294 Tests · Paper-I 20 Shifts + Paper-II (2025/2024/2023)',
+    sublabel: 'Paper-I Reasoning/GA/Quant/English + Paper-II English · 2026 new pattern note inside · Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    stages: [
+      {
+        key: 'paper1',
+        label: 'Paper-I (Reasoning + GA + Quant + English)',
+        shortLabel: 'Paper-I',
+        patternInfo: '200 Qs • 200 Marks • 120 Mins • Reasoning 50 • General Awareness 50 • Quantitative Aptitude 50 • English 50 (English only) • +1 / −0.25 • Single timer (papers held on this pattern; 2026 Paper-I is 100 Qs with 15+15+15+15 sectional timer, shortlisting only)',
+        years: ['2025', '2024', '2023', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'paper2',
+        label: 'Paper-II (English Language & Comprehension)',
+        shortLabel: 'Paper-II English',
+        patternInfo: '200 Qs • 200 Marks • 120 Mins • English only • +1 / −0.25 • Single timer (2026 Paper-II is 160 Qs / 320 marks and alone decides merit)',
+        years: ['2024', '2023'],
+        modes: ['full', 'sectional'],
+      },
+    ],
+    years: [
+      { key: '2025', label: '2025 Exam Cycle', shortLabel: '2025', subtitle: 'Paper-I 2 genuine shifts held 9 Dec 2025 (10–12 Dec Similar Papers rejected) • Full + Sectional' },
+      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Paper-I 9 shifts 27–29 Jun 2024 + Paper-II held 8 Mar 2025 • Full + Sectional' },
+      { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Paper-I 9 shifts 3–5 Oct 2023 + Paper-II held 8 Jan 2024 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (Paper-I + Paper-II Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across Paper-I and Paper-II papers — pick Chapter-wise mode' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -726,6 +762,14 @@ export function resolveSectionKey(test) {
     if (s.includes('civil')) return 'sscje-civil';
     if (s.includes('general awareness')) return 'sscje-ga';
     if (s.includes('reasoning') || s.includes('intelligence')) return 'sscje-reasoning';
+    return 'general';
+  }
+  if (id.startsWith('ssc-si-dp-capf-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english')) return 'si-english';
+    if (s.includes('quantitative')) return 'si-quant';
+    if (s.includes('general knowledge') || s.includes('general awareness')) return 'si-ga';
+    if (s.includes('reasoning') || s.includes('intelligence')) return 'si-reasoning';
     return 'general';
   }
   if (id.startsWith('ssc-dp-constable-')) {
@@ -824,6 +868,8 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-je-civil-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'civil-p2', modeKey, sectionKey };
   if (ey === 'ssc-je-electrical-p1') return { examKey: 'ssc-je', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'electrical-p1', modeKey, sectionKey };
   if (ey === 'ssc-je-electrical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'electrical-p2', modeKey, sectionKey };
+  if (ey === 'ssc-si-p1') return { examKey: 'ssc-si-dp-capf', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'paper1', modeKey, sectionKey };
+  if (ey === 'ssc-si-p2') return { examKey: 'ssc-si-dp-capf', yearKey: String(test.examCycle || '2024'), cbtKey: 'paper2', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
@@ -1085,6 +1131,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-stenographer' || k === 'stenographer' || k === 'ssc-steno') {
     return { examKey: 'ssc-stenographer', yearKey: null, cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-si-dp-capf' || k === 'ssc-si' || k === 'ssc-cpo' || k === 'ssc-cpo-si' || k === 'si-delhi-police') {
+    return { examKey: 'ssc-si-dp-capf', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-je' || k === 'ssc-je-civil' || k === 'sscje') {
     return { examKey: 'ssc-je', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };

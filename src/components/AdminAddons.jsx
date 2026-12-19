@@ -34,7 +34,7 @@ const TELEGRAM_TEMPLATES = [
   },
   {
     label: '👑 Pass Pro 18M — Pay ₹49',
-    text: '👑 Pass Pro Limited Offer — 1 Year + 6 Months FREE! Base ₹99, pay just ₹49 with wallet + auto offer.\n\nPlus ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends). Unlock 6,350+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Ad-Free Notes.\n\nClaim Now: https://railwayprep.com/pricing',
+    text: '👑 Pass Pro Limited Offer — 1 Year + 6 Months FREE! Base ₹99, pay just ₹49 with wallet + auto offer.\n\nPlus ₹40 Signup Bonus + ₹40/Refer (Upto 5 Friends). Unlock 6,650+ CBT Mocks, 21,483+ PYQs, 15 ITI Trades & Ad-Free Notes.\n\nClaim Now: https://railwayprep.com/pricing',
   },
 ];
 

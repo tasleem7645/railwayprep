@@ -1029,7 +1029,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 6,350+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,650+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1039,9 +1039,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (6,350+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    title: 'Railway & SSC CBT Mock Tests (6,650+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
     description:
-      'Attempt 6,350+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      'Attempt 6,650+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1228,6 +1228,16 @@ export const SEO_ROUTES = [
       'SSC JE (Junior Engineer) Civil and Electrical previous-year papers: Civil Paper-I 12 shifts + Electrical Paper-I 7 shifts (2024, 2023, 2022) + Paper-II 2024 and 2023 for both branches as 303 full, sectional and chapter-wise tests (56 free), bilingual Hindi + English. Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Branch Technical 100, +1 / −0.25, qualifying only; Paper-II 100 branch technical questions, 300 marks, +3 / −1, alone decides merit. Mechanical branch coming next; separate from RRB JE.',
     keywords:
       'SSC JE mock test, SSC JE Civil previous year paper, SSC JE Electrical previous year paper, SSC JE Paper 1, SSC JE Paper 2, Junior Engineer Civil Electrical test series, SSC JE exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-si-delhi-police-capf',
+    path: '/ssc-si-delhi-police-capf',
+    title: 'SSC SI Delhi Police & CAPF Mock Tests: Paper-I 20 Shifts + Paper-II | RailwayPrep PRO',
+    description:
+      'SSC Sub-Inspector (Delhi Police & CAPF) previous-year papers: Paper-I 20 shifts (2025: 2 genuine 9 Dec shifts, 2024: 9, 2023: 9; 2025 Similar Papers rejected) + Paper-II English 2023 and 2024 cycle papers as 294 full, sectional and chapter-wise tests (38 free), bilingual Hindi + English. Papers held on Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Quantitative Aptitude 50 + English 50 (English only), +1 / −0.25; Paper-II English 200 questions. 2026 pattern changed: Paper-I 100 questions with 15+15+15+15 sectional timer (shortlisting), Paper-II 160 questions / 320 marks decides merit. 1,871 vacancies in 2026; Paper-I held 23–28 Nov 2026, result awaited.',
+    keywords:
+      'SSC SI Delhi Police mock test, SSC CPO previous year paper, SSC CAPF SI test series, Delhi Police Sub Inspector paper, SSC SI Paper 1, SSC SI Paper 2 English, SSC CPO exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1575,6 +1585,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-si-delhi-police-capf',
+    path: '/hi/ssc-si-delhi-police-capf',
+    lang: 'hi',
+    title: 'SSC SI Delhi Police व CAPF मॉक टेस्ट: Paper-I 20 शिफ्ट + Paper-II हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Sub-Inspector (Delhi Police व CAPF) पिछले वर्ष के पेपर: Paper-I 20 शिफ्ट (2025: 9 दिसंबर की 2 असली शिफ्ट, 2024: 9, 2023: 9; 2025 Similar Paper अस्वीकार) + Paper-II English 2023 व 2024 चक्र पेपर, कुल 294 फुल, सेक्शनल और अध्यायवार टेस्ट (38 मुफ़्त), हिंदी + English द्विभाषी। पेपर आयोजित पैटर्न पर: Paper-I 200 प्रश्न, 200 अंक, 120 मिनट, तर्कशक्ति 50 + सामान्य जागरूकता 50 + मात्रात्मक योग्यता 50 + English 50 (केवल English), +1 / −0.25; Paper-II English 200 प्रश्न। 2026 पैटर्न बदला: Paper-I 100 प्रश्न 15+15+15+15 सेक्शनल टाइमर (शॉर्टलिस्टिंग), Paper-II 160 प्रश्न / 320 अंक मेरिट तय करता है। 2026 में 1,871 रिक्तियाँ; Paper-I 23–28 नवंबर 2026 को हुआ, परिणाम प्रतीक्षित।',
+    keywords: 'SSC SI Delhi Police मॉक टेस्ट हिंदी, SSC CPO पिछले वर्ष पेपर, SSC CAPF SI टेस्ट सीरीज़, Delhi Police Sub Inspector पेपर हिंदी, SSC SI Paper 1 हिंदी, SSC CPO परीक्षा पैटर्न हिंदी',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1694,7 +1714,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,350+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,650+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1977,8 +1997,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -2015,6 +2035,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-stenographer': { en: '/ssc-stenographer', hi: '/hi/ssc-stenographer' },
   'ssc-je': { en: '/ssc-je', hi: '/hi/ssc-je' },
   'hi/ssc-je': { en: '/ssc-je', hi: '/hi/ssc-je' },
+  'ssc-si-delhi-police-capf': { en: '/ssc-si-delhi-police-capf', hi: '/hi/ssc-si-delhi-police-capf' },
+  'hi/ssc-si-delhi-police-capf': { en: '/ssc-si-delhi-police-capf', hi: '/hi/ssc-si-delhi-police-capf' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
