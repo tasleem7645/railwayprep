@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540" role="img">
+<rect width="800" height="540" fill="#ffffff"/>
+<circle cx="400" cy="260" r="185" fill="#eff6ff" stroke="#111827" stroke-width="3"/>
+<circle cx="400" cy="260" r="6" fill="#111827" stroke="#111827" stroke-width="1"/>
+<text x="420" y="255" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#111827" text-anchor="middle" >O</text>
+<line x1="262" y1="140" x2="538" y2="140" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="278" y1="395" x2="522" y2="395" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+<text x="250" y="132" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#2563eb" text-anchor="middle" >A</text>
+<text x="552" y="132" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#2563eb" text-anchor="middle" >B</text>
+<text x="262" y="420" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#dc2626" text-anchor="middle" >C</text>
+<text x="538" y="420" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#dc2626" text-anchor="middle" >D</text>
+<text x="400" y="125" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2563eb" text-anchor="middle" >AB = 36 cm</text>
+<text x="400" y="380" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#dc2626" text-anchor="middle" >CD = 48 cm</text>
+<line x1="610" y1="140" x2="610" y2="395" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="610" y1="395" x2="603.3915724219416" y2="382.657849257704" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="610" y1="395" x2="616.6084275780584" y2="382.657849257704" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="610" y1="395" x2="610" y2="140" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="610" y1="140" x2="616.6084275780584" y2="152.342150742296" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="610" y1="140" x2="603.3915724219416" y2="152.342150742296" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<text x="640" y="275" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#111827" text-anchor="start" >42 cm</text>
+<text x="400" y="510" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#111827" text-anchor="middle" >AB is parallel to CD</text>
+</svg>
