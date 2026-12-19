@@ -788,7 +788,7 @@ export default function LeaderboardView({
               onClick={() => onNavigateTab?.('mock-tests')}
               className="min-h-[42px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer transition"
             >
-              Browse 6,220+ CBT Mocks →
+              Browse 6,350+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -1002,7 +1002,7 @@ export default function LeaderboardView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                6,220+ CBT Mock Tests
+                6,350+ CBT Mock Tests
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
