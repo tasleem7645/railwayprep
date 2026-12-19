@@ -63,6 +63,7 @@ export const SECTION_LABELS = {
   'sscje-reasoning': { label: 'General Intelligence & Reasoning', short: 'Reasoning' },
   'sscje-ga': { label: 'General Awareness', short: 'General Awareness' },
   'sscje-civil': { label: 'Civil Engineering (Technical)', short: 'Civil Technical' },
+  'sscje-electrical': { label: 'Electrical Engineering (Technical)', short: 'Electrical Technical' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -591,8 +592,8 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ssc-je',
     title: 'SSC JE (Junior Engineer)',
     shortTitle: 'SSC JE',
-    badge: '174 Tests · Civil Paper-I + Paper-II (Electrical & Mechanical coming)',
-    sublabel: 'Civil branch live — Paper-I qualifying, Paper-II merit · Electrical & Mechanical branches coming next · Separate from RRB JE',
+    badge: '303 Tests · Civil + Electrical Paper-I + Paper-II (Mechanical coming)',
+    sublabel: 'Civil + Electrical branches live — Paper-I qualifying, Paper-II merit · Mechanical branch coming next · Separate from RRB JE',
     forceStageStep: true,
     stages: [
       {
@@ -612,27 +613,35 @@ export const EXAM_CATALOG_DEFS = [
         modes: ['full'],
       },
       {
-        key: 'electrical',
-        label: 'Electrical Engineering — Coming Next',
-        shortLabel: 'Electrical (Coming)',
-        patternInfo: 'Electrical branch Paper-I + Paper-II is being prepared next — Civil is live now. No Electrical tests are claimed yet.',
-        years: [],
-        modes: [],
+        key: 'electrical-p1',
+        label: 'Electrical Engineering — Paper-I (Qualifying)',
+        shortLabel: 'Electrical Paper-I',
+        patternInfo: '200 Qs • 200 Marks • 120 Mins • Reasoning 50 • General Awareness 50 • Electrical Technical 100 • +1 / −0.25 • Single timer, no sectional split • Qualifying only',
+        years: ['2024', '2023', '2022', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+      {
+        key: 'electrical-p2',
+        label: 'Electrical Engineering — Paper-II (Merit /300)',
+        shortLabel: 'Electrical Paper-II',
+        patternInfo: '100 Qs • 300 Marks • 120 Mins • Electrical Technical only • +3 / −1 • Paper-II alone decides final merit',
+        years: ['2024', '2023'],
+        modes: ['full'],
       },
       {
         key: 'mechanical',
         label: 'Mechanical Engineering — Coming Next',
         shortLabel: 'Mechanical (Coming)',
-        patternInfo: 'Mechanical branch Paper-I + Paper-II follows Electrical — Civil is live now. No Mechanical tests are claimed yet.',
+        patternInfo: 'Mechanical branch Paper-I + Paper-II follows next — Civil and Electrical are live now. No Mechanical tests are claimed yet.',
         years: [],
         modes: [],
       },
     ],
     years: [
-      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Paper-I 4 shifts held 5–7 Jun 2024 + Paper-II held 6 Nov 2024 • Full + Sectional' },
-      { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Paper-I 4 shifts held 9–11 Oct 2023 + Paper-II held 4 Dec 2023 • Full + Sectional' },
-      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: 'Paper-I 4 shifts held 14–16 Nov 2022 • Full + Sectional' },
-      { key: 'pooled', label: 'Chapter-wise (Civil Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across Civil Paper-I + Paper-II papers — pick Chapter-wise mode' },
+      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Civil Paper-I 4 shifts 5–7 Jun + Electrical Paper-I 5 Jun Shift 3 + Paper-II 6 Nov 2024 • Full + Sectional' },
+      { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Civil Paper-I 4 shifts + Electrical Paper-I 3 shifts 9–11 Oct + Paper-II 4 Dec 2023 • Full + Sectional' },
+      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: 'Civil Paper-I 4 shifts + Electrical Paper-I 3 shifts 14–16 Nov 2022 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (Civil + Electrical Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across Civil and Electrical Paper-I + Paper-II papers — pick Chapter-wise mode' },
     ],
   },
 ];
@@ -703,6 +712,13 @@ export function resolveSectionKey(test) {
     if (s.includes('english')) return 'steno-english';
     if (s.includes('general awareness')) return 'steno-ga';
     if (s.includes('reasoning') || s.includes('intelligence')) return 'steno-reasoning';
+    return 'general';
+  }
+  if (id.startsWith('ssc-je-electrical-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('electrical')) return 'sscje-electrical';
+    if (s.includes('general awareness')) return 'sscje-ga';
+    if (s.includes('reasoning') || s.includes('intelligence')) return 'sscje-reasoning';
     return 'general';
   }
   if (id.startsWith('ssc-je-civil-')) {
@@ -806,6 +822,8 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-stenographer') return { examKey: 'ssc-stenographer', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'cbe', modeKey, sectionKey };
   if (ey === 'ssc-je-civil-p1') return { examKey: 'ssc-je', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'civil-p1', modeKey, sectionKey };
   if (ey === 'ssc-je-civil-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'civil-p2', modeKey, sectionKey };
+  if (ey === 'ssc-je-electrical-p1') return { examKey: 'ssc-je', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'electrical-p1', modeKey, sectionKey };
+  if (ey === 'ssc-je-electrical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'electrical-p2', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
