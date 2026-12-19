@@ -3,7 +3,7 @@ import {
   ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays,
   ChevronRight, ClipboardCheck, Download, ExternalLink, FileText, GraduationCap,
   IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope,
-  Share2, Target, Users, Wallet,
+  Send, Share2, Target, Users, Wallet,
 } from 'lucide-react';
 import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid, StepList } from './VisualBits';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
@@ -666,6 +666,47 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
 
         {officialUpdate && !(exam.key === 'alp' && kind === 'result') && (
           <OfficialUpdateSection update={officialUpdate} exam={exam} nav={nav} user={user} onOpenAuth={onOpenAuth} lang={lang} />
+        )}
+
+        {/* Repeat-traffic strip on the NTPC city-slip page (SEO/CTR fix
+            2026-12-19): inline only, no popup/overlay. */}
+        {exam.key === 'ntpc' && kind === 'city-intimation-slip' && (
+          <section
+            aria-label={lang === 'hi' ? 'NTPC अभ्यास विकल्प' : 'NTPC practice options'}
+            className={`mt-5 ${SEO_CARD} p-4 sm:p-5`}
+          >
+            <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+              {lang === 'hi' ? 'परीक्षा से पहले अभ्यास जारी रखें' : 'Keep practising before your exam'}
+            </h2>
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <a
+                href="/mock-tests?exam=ntpc-grad"
+                onClick={nav('mock-tests')}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[14px] px-4 py-2.5 rounded-xl text-center"
+              >
+                <Play className="w-4 h-4 fill-white" aria-hidden="true" />
+                {lang === 'hi' ? 'मुफ़्त NTPC मॉक टेस्ट' : 'Free NTPC Mock Test'}
+              </a>
+              <a
+                href="/daily-quiz"
+                onClick={nav('daily-quiz')}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[14px] px-4 py-2.5 rounded-xl text-center"
+              >
+                <CalendarDays className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                {lang === 'hi' ? 'आज की डेली क्विज़' : "Today's Daily Quiz"}
+              </a>
+              <a
+                href="https://t.me/RailwayPrep_Official"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-telegram-placement="ntpc-city-slip"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-[#181B22] hover:bg-[#252936] transition-colors text-white rp-keep-white font-bold text-[14px] px-4 py-2.5 rounded-xl text-center"
+              >
+                <Send className="w-4 h-4" aria-hidden="true" />
+                {lang === 'hi' ? 'Telegram पर एडमिट कार्ड अलर्ट' : 'Admit card alerts on Telegram'}
+              </a>
+            </div>
+          </section>
         )}
         {exam.key === 'alp' && kind === 'result' && (
           <>

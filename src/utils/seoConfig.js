@@ -1028,8 +1028,10 @@ export const SEO_ROUTES = [
     routeKey: 'home',
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
+    // Meta uses the rounded 6,500+ milestone (see SEO_TEST_COUNT_MILESTONE in
+    // src/constants.js) so it stays stable while new series are added.
     description:
-      'Practice 6,750+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,500+ bilingual RRB and SSC CBT mock tests with negative marking analytics, 21,483+ solved PYQs, topic drills and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1039,9 +1041,11 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (6,750+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    // Count-free stable title (SEO/CTR fix 2026-12-19): the exact count
+    // lives in the page body/H1; meta carries the rounded 6,500+ milestone.
+    title: 'Railway & SSC Mock Tests 2026 — Shift 1 Free | RailwayPrep',
     description:
-      'Attempt 6,750+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      '6,500+ bilingual CBT mock tests for RRB NTPC, ALP, Group D and SSC GD, MTS, CGL, CHSL. Shift 1 free without login, Hindi + English, instant result.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',

@@ -103,14 +103,15 @@ const RRB_ZONE_REGION_META = {
 
 function buildRrbZoneSeoTitle(linkItem) {
   // NTPC exam window (Dec 2026): Chennai search intent is NTPC admit/result.
+  // EXPIRY: after the NTPC Graduate CBT-1 window ends (31 Dec 2026), remove
+  // this special case so Chennai returns to the standard zone template.
   if (linkItem.code === 'MAS') {
     return 'RRB Chennai NTPC Admit Card & City Slip 2026 — Exam Dates, Result, Cutoff, Free Mock';
   }
-  const candidates = [
-    `${linkItem.name} (${linkItem.code}) 2026: Official Portal, Notice & Cutoff`,
-    `${linkItem.name} 2026: Official Portal, Notice & Cutoff`,
-  ];
-  return candidates.find((t) => t.length <= 66) || candidates[candidates.length - 1];
+  // Intent-matched template (SEO/CTR fix 2026-12-19): students search the
+  // bare zone name looking for notice/admit card/result/cutoff. Never imply
+  // RailwayPrep is the official portal.
+  return `${linkItem.name} 2026: Notice, Admit Card, Result, Cutoff`;
 }
 
 function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
@@ -120,9 +121,9 @@ function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
   const host = String(linkItem.url || '')
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');
-  const full = `Direct ${linkItem.name} official website (${host}) login, today's notice, NTPC/ALP/Group D admit card, result & zone cutoff (${expectedCutoff}+) + free mocks.`;
-  if (full.length <= 156) return full;
-  return `Direct ${linkItem.name} official website (${host}) login, notice, admit card, result & cutoff (${expectedCutoff}+) + free mocks.`;
+  const full = `${linkItem.name} official website link (${host}), today's notice, NTPC/ALP/Group D admit card, result, expected cutoff (${expectedCutoff}+) and free bilingual mock tests.`;
+  if (full.length <= 160) return full;
+  return `${linkItem.name} official website link (${host}), notice, admit card, result, expected cutoff and free bilingual mock tests.`;
 }
 
 export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) => {

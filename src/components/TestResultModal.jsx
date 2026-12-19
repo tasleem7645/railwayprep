@@ -1975,6 +1975,12 @@ export default function TestResultModal({
                     title="Keep the practice going on Telegram"
                     subtitle={`Join ${MONETIZATION_CONFIG.community.telegramChannelName} free for daily quizzes & updates.`}
                   />
+                  <a
+                    href="/daily-quiz"
+                    className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-2.5 text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] hover:border-[#EA580C]/60 transition-colors"
+                  >
+                    Play Today's Daily Quiz — 10 questions, free
+                  </a>
                 </div>
 
                 <div className="lg:col-span-6 space-y-4">

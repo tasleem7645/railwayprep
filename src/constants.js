@@ -14,4 +14,11 @@
 // Exact per-exam / per-chapter figures inside analytics views still come
 // from their data files; headline marketing counts must use these labels.
 export const TEST_COUNT_LABEL = '6,750+';
+// SEO milestone label for <title>/meta/OG only (seoConfig.js, index.html,
+// llms.txt): rounded down to the nearest 500 so search titles stay stable
+// while series are added. Update ONLY when the catalog crosses the next
+// 500 step (7,000+). Count-update global replaces must EXCLUDE
+// src/utils/seoConfig.js, index.html and public/llms.txt title/meta lines;
+// page body/H1 keep showing the exact TEST_COUNT_LABEL above.
+export const SEO_TEST_COUNT_MILESTONE = '6,500+';
 export const PYQ_COUNT_LABEL = '21,483+';
