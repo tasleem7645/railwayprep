@@ -18710,5 +18710,13529 @@ export const SSC_CHSL_2025_TESTS = [
    ],
    "reindex": true
   }
+ },
+{
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 01 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "01 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 01 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 01 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 01 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 01 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 01 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "01 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 01 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 01 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 01 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 01 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 01 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "01 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 01 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 01 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 01 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 01 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 01 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "01 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 01 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 01 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 01 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-01-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 01 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "01 Jul 2024",
+  "shiftName": "01 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-01-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 02 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "02 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 02 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 02 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 02 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 02 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 02 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "02 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 02 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 02 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 02 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 02 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 02 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "02 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 02 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 02 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 02 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 02 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 02 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "02 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 02 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 02 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 02 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-02-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 02 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "02 Jul 2024",
+  "shiftName": "02 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-02-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 03 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "03 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 03 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 03 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 03 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 03 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 03 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "03 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 03 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 03 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 03 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 03 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 03 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "03 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 03 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 03 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 03 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 03 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 03 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "03 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 03 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 03 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 03 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-03-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 03 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "03 Jul 2024",
+  "shiftName": "03 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-03-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 04 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "04 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 04 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 04 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 04 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 04 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 04 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "04 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 04 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 04 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 04 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 04 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 04 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "04 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 04 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 04 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 04 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 04 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 04 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "04 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 04 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 04 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 04 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-04-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 04 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Jul 2024",
+  "shiftName": "04 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-04-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 05 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "05 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 05 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 05 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 05 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 05 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 05 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "05 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 05 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 05 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 05 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 05 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 05 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "05 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 05 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 05 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 05 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 05 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 05 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "05 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 05 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 05 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 05 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-05-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 05 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Jul 2024",
+  "shiftName": "05 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-05-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 08 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "08 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 08 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 08 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 08 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 08 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 08 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "08 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 08 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 08 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 08 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 08 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 08 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "08 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 08 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 08 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 08 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 08 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 08 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "08 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 08 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 08 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 08 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-08-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 08 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "08 Jul 2024",
+  "shiftName": "08 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-08-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 09 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "09 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 09 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 09 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 09 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 09 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 09 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "09 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 09 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 09 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 09 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 09 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 09 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "09 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 09 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 09 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 09 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 09 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 09 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "09 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 09 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 09 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 09 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-09-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 09 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "09 Jul 2024",
+  "shiftName": "09 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-09-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 10 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "10 Jul 2024 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 10 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 10 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 10 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 10 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 10 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "10 Jul 2024 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 10 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 10 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 10 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 10 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 10 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "10 Jul 2024 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 10 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 10 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 10 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 10 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 10 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "10 Jul 2024 Shift 4 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 10 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 10 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 10 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-10-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 10 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Jul 2024",
+  "shiftName": "10 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-10-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift1",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 11 Jul 2024 Shift 1 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "11 Jul 2024 Shift 1 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift1.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift1-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 11 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift1.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 11 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift1.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift1-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 11 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift1.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift1-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 11 Jul 2024 Shift 1",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift1.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift2",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 11 Jul 2024 Shift 2 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "11 Jul 2024 Shift 2 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift2.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift2-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 11 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift2.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 11 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift2.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift2-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 11 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift2.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift2-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 11 Jul 2024 Shift 2",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift2.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift3",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 11 Jul 2024 Shift 3 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "11 Jul 2024 Shift 3 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift3.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift3-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 11 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift3.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 11 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift3.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift3-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 11 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift3.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift3-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 11 Jul 2024 Shift 3",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift3.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift4",
+  "category": "full-mock",
+  "sectionTimers": [
+   {
+    "section": "English Language",
+    "sections": [
+     "English Language"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Intelligence",
+    "sections": [
+     "General Intelligence"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "Quantitative Aptitude",
+    "sections": [
+     "Quantitative Aptitude"
+    ],
+    "minutes": 15
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2024 Tier-I: 11 Jul 2024 Shift 4 (Full Paper)",
+  "subTitle": "100 Qs • 200 Marks • 60 Mins (15+15+15+15 sectional timer, current pattern) • English 25 + Reasoning 25 + Quant 25 + GA 25 • +2/−0.50 • English section English only",
+  "badge": "11 Jul 2024 Shift 4 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 4",
+  "durationMinutes": 60,
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "sections": [
+   "English Language",
+   "General Intelligence",
+   "Quantitative Aptitude",
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "English Language": 25,
+   "General Intelligence": 25,
+   "Quantitative Aptitude": 25,
+   "General Awareness": 25
+  },
+  "sectionSummary": "English 25 | General Intelligence 25 | Quantitative Aptitude 25 | General Awareness 25",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift4.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift4-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: English Language Sectional — 11 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • English Language • +2/−0.50 • English only",
+  "badge": "Sectional • English (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "English Language"
+  ],
+  "sectionDistribution": {
+   "English Language": 25
+  },
+  "sectionSummary": "Pure English Language (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift4.json",
+   "sectionFilter": "English Language",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift4-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Intelligence Sectional — 11 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Intelligence • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Intelligence"
+  ],
+  "sectionDistribution": {
+   "General Intelligence": 25
+  },
+  "sectionSummary": "Pure General Intelligence (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift4.json",
+   "sectionFilter": "General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift4-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: Quantitative Aptitude Sectional — 11 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • +2/−0.50",
+  "badge": "Sectional • Quantitative (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "Quantitative Aptitude"
+  ],
+  "sectionDistribution": {
+   "Quantitative Aptitude": 25
+  },
+  "sectionSummary": "Pure Quantitative Aptitude (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift4.json",
+   "sectionFilter": "Quantitative Aptitude",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-2024",
+  "examCycle": "2024",
+  "exam": "SSC CHSL 2024",
+  "stage": "Tier-I",
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "id": "ssc-chsl-2024-tier1-2024-07-11-shift4-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2024 Tier-I: General Awareness Sectional — 11 Jul 2024 Shift 4",
+  "subTitle": "25 Qs • 15 Mins • General Awareness • +2/−0.50",
+  "badge": "Sectional • General (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "11 Jul 2024",
+  "shiftName": "11 Jul 2024 Shift 4",
+  "durationMinutes": 15,
+  "totalQuestions": 25,
+  "maxMarks": 50,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 25
+  },
+  "sectionSummary": "Pure General Awareness (25 Previous Year Questions)",
+  "questionSource": {
+   "file": "./sscchsl/sscChsl2024Tier1-2024-07-11-shift4.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 1,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 1 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 1/8 • Comprehension & Cloze (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
  }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 2,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 2 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 2/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 3,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 3 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 3/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 4,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 4 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 4/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 5,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 5 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 5/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 6,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 6 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 6/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 7,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 7 of 8",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 7/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 8 (25 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-comprehension-cloze-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-comprehension-cloze",
+ "chapterPartNo": 8,
+ "chapterPartCount": 8,
+ "chapterTotalQuestions": 180,
+ "title": "SSC CHSL 2024 Tier-I: Comprehension & Cloze — Part 8 of 8",
+ "subTitle": "5 Qs • 5 Mins • English Language • Chapter pool 180 Qs",
+ "badge": "Chapter Part 8/8 • Comprehension & Cloze (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 10,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 5
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 8 (5 of 180 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-comprehension-cloze.json",
+  "slice": [
+   175,
+   180
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 1 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 1/9 • Grammar & Sentence Correction (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 2 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 2/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 3 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 3/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 4 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 4/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 5 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 5/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 6 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 6/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 7 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 7/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 8 of 9",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 8/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-grammar-sentence-correction-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-grammar-sentence-correction",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 213,
+ "title": "SSC CHSL 2024 Tier-I: Grammar & Sentence Correction — Part 9 of 9",
+ "subTitle": "13 Qs • 8 Mins • English Language • Chapter pool 213 Qs",
+ "badge": "Chapter Part 9/9 • Grammar & Sentence Correction (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 8,
+ "totalQuestions": 13,
+ "maxMarks": 26,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 13
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (13 of 213 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-grammar-sentence-correction.json",
+  "slice": [
+   200,
+   213
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-idioms-phrases-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 109,
+ "title": "SSC CHSL 2024 Tier-I: Idioms & Phrases — Part 1 of 5",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 109 Qs",
+ "badge": "Chapter Part 1/5 • Idioms & Phrases (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 109 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-idioms-phrases.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-idioms-phrases-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 109,
+ "title": "SSC CHSL 2024 Tier-I: Idioms & Phrases — Part 2 of 5",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 109 Qs",
+ "badge": "Chapter Part 2/5 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 109 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-idioms-phrases.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-idioms-phrases-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 109,
+ "title": "SSC CHSL 2024 Tier-I: Idioms & Phrases — Part 3 of 5",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 109 Qs",
+ "badge": "Chapter Part 3/5 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 109 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-idioms-phrases.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-idioms-phrases-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 109,
+ "title": "SSC CHSL 2024 Tier-I: Idioms & Phrases — Part 4 of 5",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 109 Qs",
+ "badge": "Chapter Part 4/5 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 109 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-idioms-phrases.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-idioms-phrases-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 109,
+ "title": "SSC CHSL 2024 Tier-I: Idioms & Phrases — Part 5 of 5",
+ "subTitle": "9 Qs • 5 Mins • English Language • Chapter pool 109 Qs",
+ "badge": "Chapter Part 5/5 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 5,
+ "totalQuestions": 9,
+ "maxMarks": 18,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 9
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (9 of 109 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-idioms-phrases.json",
+  "slice": [
+   100,
+   109
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-one-word-substitution-homonyms-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-one-word-substitution-homonyms",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 33,
+ "title": "SSC CHSL 2024 Tier-I: One Word Substitution & Homonyms — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 33 Qs",
+ "badge": "Chapter Part 1/2 • One Word Substitution & Homonyms (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "One Word Substitution & Homonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 33 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-one-word-substitution-homonyms.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-one-word-substitution-homonyms-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-one-word-substitution-homonyms",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 33,
+ "title": "SSC CHSL 2024 Tier-I: One Word Substitution & Homonyms — Part 2 of 2",
+ "subTitle": "8 Qs • 5 Mins • English Language • Chapter pool 33 Qs",
+ "badge": "Chapter Part 2/2 • One Word Substitution & Homonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "One Word Substitution & Homonyms",
+ "durationMinutes": 5,
+ "totalQuestions": 8,
+ "maxMarks": 16,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 8
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (8 of 33 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-one-word-substitution-homonyms.json",
+  "slice": [
+   25,
+   33
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-spelling-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 72,
+ "title": "SSC CHSL 2024 Tier-I: Spelling — Part 1 of 3",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 72 Qs",
+ "badge": "Chapter Part 1/3 • Spelling (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Spelling",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 72 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-spelling.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-spelling-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 72,
+ "title": "SSC CHSL 2024 Tier-I: Spelling — Part 2 of 3",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 72 Qs",
+ "badge": "Chapter Part 2/3 • Spelling (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Spelling",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 72 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-spelling.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-spelling-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 72,
+ "title": "SSC CHSL 2024 Tier-I: Spelling — Part 3 of 3",
+ "subTitle": "22 Qs • 13 Mins • English Language • Chapter pool 72 Qs",
+ "badge": "Chapter Part 3/3 • Spelling (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Spelling",
+ "durationMinutes": 13,
+ "totalQuestions": 22,
+ "maxMarks": 44,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 22
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (22 of 72 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-spelling.json",
+  "slice": [
+   50,
+   72
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 1,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 1 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 1/12 • Synonyms & Antonyms (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 2,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 2 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 2/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 3,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 3 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 3/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 4,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 4 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 4/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 5,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 5 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 5/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 6,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 6 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 6/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 7,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 7 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 7/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 8,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 8 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 8/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 9,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 9 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 9/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   200,
+   225
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part10",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 10,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 10 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 10/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 10 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   225,
+   250
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part11",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 11,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 11 of 12",
+ "subTitle": "25 Qs • 15 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 11/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 11 of 12 (25 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   250,
+   275
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-synonyms-antonyms-part12",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms-antonyms",
+ "chapterPartNo": 12,
+ "chapterPartCount": 12,
+ "chapterTotalQuestions": 288,
+ "title": "SSC CHSL 2024 Tier-I: Synonyms & Antonyms — Part 12 of 12",
+ "subTitle": "13 Qs • 8 Mins • English Language • Chapter pool 288 Qs",
+ "badge": "Chapter Part 12/12 • Synonyms & Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Synonyms & Antonyms",
+ "durationMinutes": 8,
+ "totalQuestions": 13,
+ "maxMarks": 26,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 13
+ },
+ "sectionSummary": "Chapter-wise Part 12 of 12 (13 of 288 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-synonyms-antonyms.json",
+  "slice": [
+   275,
+   288
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-english-language-voice-narration-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-voice-narration",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 5,
+ "title": "SSC CHSL 2024 Tier-I: Voice & Narration — Part 1 of 1",
+ "subTitle": "5 Qs • 5 Mins • English Language • Chapter pool 5 Qs",
+ "badge": "Chapter Part 1/1 • Voice & Narration (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Voice & Narration",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 10,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 5
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (5 of 5 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/english-language-voice-narration.json",
+  "slice": [
+   0,
+   5
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-current-affairs-government-schemes-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-current-affairs-government-schemes",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 41,
+ "title": "SSC CHSL 2024 Tier-I: Current Affairs & Government Schemes — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 41 Qs",
+ "badge": "Chapter Part 1/2 • Current Affairs & Government Schemes (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Current Affairs & Government Schemes",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 41 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-current-affairs-government-schemes.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-current-affairs-government-schemes-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-current-affairs-government-schemes",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 41,
+ "title": "SSC CHSL 2024 Tier-I: Current Affairs & Government Schemes — Part 2 of 2",
+ "subTitle": "16 Qs • 10 Mins • General Awareness • Chapter pool 41 Qs",
+ "badge": "Chapter Part 2/2 • Current Affairs & Government Schemes (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Current Affairs & Government Schemes",
+ "durationMinutes": 10,
+ "totalQuestions": 16,
+ "maxMarks": 32,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 16
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (16 of 41 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-current-affairs-government-schemes.json",
+  "slice": [
+   25,
+   41
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-economics-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-economics",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC CHSL 2024 Tier-I: Economics — Part 1 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 79 Qs",
+ "badge": "Chapter Part 1/4 • Economics (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Economics",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-economics.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-economics-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-economics",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC CHSL 2024 Tier-I: Economics — Part 2 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 79 Qs",
+ "badge": "Chapter Part 2/4 • Economics (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Economics",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-economics.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-economics-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-economics",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC CHSL 2024 Tier-I: Economics — Part 3 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 79 Qs",
+ "badge": "Chapter Part 3/4 • Economics (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Economics",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-economics.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-economics-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-economics",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC CHSL 2024 Tier-I: Economics — Part 4 of 4",
+ "subTitle": "4 Qs • 5 Mins • General Awareness • Chapter pool 79 Qs",
+ "badge": "Chapter Part 4/4 • Economics (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Economics",
+ "durationMinutes": 5,
+ "totalQuestions": 4,
+ "maxMarks": 8,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 4
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (4 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-economics.json",
+  "slice": [
+   75,
+   79
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 1,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 1 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 1/7 • General Science & Technology (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 2,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 2 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 2/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 3,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 3 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 3/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 4,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 4 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 4/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 5,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 5 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 5/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 6,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 6 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 6/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-general-science-technology-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-general-science-technology",
+ "chapterPartNo": 7,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: General Science & Technology — Part 7 of 7",
+ "subTitle": "23 Qs • 14 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 7/7 • General Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "General Science & Technology",
+ "durationMinutes": 14,
+ "totalQuestions": 23,
+ "maxMarks": 46,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 23
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 7 (23 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-general-science-technology.json",
+  "slice": [
+   150,
+   173
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 1 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 1/9 • Geography (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 2 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 2/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 3 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 3/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 4 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 4/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 5 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 5/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 6 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 6/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 7 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 7/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 8 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 8/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-geography-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-geography",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC CHSL 2024 Tier-I: Geography — Part 9 of 9",
+ "subTitle": "15 Qs • 9 Mins • General Awareness • Chapter pool 215 Qs",
+ "badge": "Chapter Part 9/9 • Geography (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geography",
+ "durationMinutes": 9,
+ "totalQuestions": 15,
+ "maxMarks": 30,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 15
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (15 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-geography.json",
+  "slice": [
+   200,
+   215
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-history-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-history",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 76,
+ "title": "SSC CHSL 2024 Tier-I: History — Part 1 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 76 Qs",
+ "badge": "Chapter Part 1/4 • History (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "History",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 76 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-history.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-history-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-history",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 76,
+ "title": "SSC CHSL 2024 Tier-I: History — Part 2 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 76 Qs",
+ "badge": "Chapter Part 2/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "History",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 76 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-history.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-history-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-history",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 76,
+ "title": "SSC CHSL 2024 Tier-I: History — Part 3 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 76 Qs",
+ "badge": "Chapter Part 3/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "History",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 76 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-history.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-history-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-history",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 76,
+ "title": "SSC CHSL 2024 Tier-I: History — Part 4 of 4",
+ "subTitle": "1 Qs • 5 Mins • General Awareness • Chapter pool 76 Qs",
+ "badge": "Chapter Part 4/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "History",
+ "durationMinutes": 5,
+ "totalQuestions": 1,
+ "maxMarks": 2,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 1
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (1 of 76 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-history.json",
+  "slice": [
+   75,
+   76
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 1/6 • Indian Polity (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 2/6 • Indian Polity (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 3/6 • Indian Polity (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 4/6 • Indian Polity (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 5/6 • Indian Polity (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-indian-polity-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-indian-polity",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Indian Polity — Part 6 of 6",
+ "subTitle": "18 Qs • 11 Mins • General Awareness • Chapter pool 143 Qs",
+ "badge": "Chapter Part 6/6 • Indian Polity (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Indian Polity",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 18
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (18 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-indian-polity.json",
+  "slice": [
+   125,
+   143
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 1,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 1 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 1/7 • Static GK, Art & Culture (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 2,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 2 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 2/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 3,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 3 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 3/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 4,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 4 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 4/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 5,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 5 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 5/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 6,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 6 of 7",
+ "subTitle": "25 Qs • 15 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 6/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 7 (25 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-awareness-static-gk-art-culture-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 7,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 173,
+ "title": "SSC CHSL 2024 Tier-I: Static GK, Art & Culture — Part 7 of 7",
+ "subTitle": "23 Qs • 14 Mins • General Awareness • Chapter pool 173 Qs",
+ "badge": "Chapter Part 7/7 • Static GK, Art & Culture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 14,
+ "totalQuestions": 23,
+ "maxMarks": 46,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 23
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 7 (23 of 173 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   150,
+   173
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 1/6 • Analogy (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 2/6 • Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 3/6 • Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 4/6 • Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 5/6 • Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-analogy-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-analogy",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Analogy — Part 6 of 6",
+ "subTitle": "18 Qs • 11 Mins • General Intelligence • Chapter pool 143 Qs",
+ "badge": "Chapter Part 6/6 • Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Analogy",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 18
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (18 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-analogy.json",
+  "slice": [
+   125,
+   143
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-blood-relations-syllogism-logic-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-blood-relations-syllogism-logic",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC CHSL 2024 Tier-I: Blood Relations, Syllogism & Logic — Part 1 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 77 Qs",
+ "badge": "Chapter Part 1/4 • Blood Relations, Syllogism & Logic (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-blood-relations-syllogism-logic.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-blood-relations-syllogism-logic-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-blood-relations-syllogism-logic",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC CHSL 2024 Tier-I: Blood Relations, Syllogism & Logic — Part 2 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 77 Qs",
+ "badge": "Chapter Part 2/4 • Blood Relations, Syllogism & Logic (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-blood-relations-syllogism-logic.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-blood-relations-syllogism-logic-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-blood-relations-syllogism-logic",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC CHSL 2024 Tier-I: Blood Relations, Syllogism & Logic — Part 3 of 4",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 77 Qs",
+ "badge": "Chapter Part 3/4 • Blood Relations, Syllogism & Logic (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-blood-relations-syllogism-logic.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-blood-relations-syllogism-logic-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-blood-relations-syllogism-logic",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC CHSL 2024 Tier-I: Blood Relations, Syllogism & Logic — Part 4 of 4",
+ "subTitle": "2 Qs • 5 Mins • General Intelligence • Chapter pool 77 Qs",
+ "badge": "Chapter Part 4/4 • Blood Relations, Syllogism & Logic (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 5,
+ "totalQuestions": 2,
+ "maxMarks": 4,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 2
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (2 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-blood-relations-syllogism-logic.json",
+  "slice": [
+   75,
+   77
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-calendar-clock-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-calendar-clock",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC CHSL 2024 Tier-I: Calendar & Clock — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 43 Qs",
+ "badge": "Chapter Part 1/2 • Calendar & Clock (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Calendar & Clock",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-calendar-clock.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-calendar-clock-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-calendar-clock",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC CHSL 2024 Tier-I: Calendar & Clock — Part 2 of 2",
+ "subTitle": "18 Qs • 11 Mins • General Intelligence • Chapter pool 43 Qs",
+ "badge": "Chapter Part 2/2 • Calendar & Clock (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Calendar & Clock",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 18
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (18 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-calendar-clock.json",
+  "slice": [
+   25,
+   43
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-coding-decoding-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-coding-decoding",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 70,
+ "title": "SSC CHSL 2024 Tier-I: Coding-Decoding — Part 1 of 3",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 70 Qs",
+ "badge": "Chapter Part 1/3 • Coding-Decoding (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 70 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-coding-decoding.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-coding-decoding-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-coding-decoding",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 70,
+ "title": "SSC CHSL 2024 Tier-I: Coding-Decoding — Part 2 of 3",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 70 Qs",
+ "badge": "Chapter Part 2/3 • Coding-Decoding (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 70 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-coding-decoding.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-coding-decoding-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-coding-decoding",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 70,
+ "title": "SSC CHSL 2024 Tier-I: Coding-Decoding — Part 3 of 3",
+ "subTitle": "20 Qs • 12 Mins • General Intelligence • Chapter pool 70 Qs",
+ "badge": "Chapter Part 3/3 • Coding-Decoding (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 12,
+ "totalQuestions": 20,
+ "maxMarks": 40,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 20
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (20 of 70 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-coding-decoding.json",
+  "slice": [
+   50,
+   70
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 1/6 • Mathematical Operations & Puzzles (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 2/6 • Mathematical Operations & Puzzles (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 3/6 • Mathematical Operations & Puzzles (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 4/6 • Mathematical Operations & Puzzles (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 5/6 • Mathematical Operations & Puzzles (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-mathematical-operations-puzzles-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-mathematical-operations-puzzles",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 142,
+ "title": "SSC CHSL 2024 Tier-I: Mathematical Operations & Puzzles — Part 6 of 6",
+ "subTitle": "17 Qs • 10 Mins • General Intelligence • Chapter pool 142 Qs",
+ "badge": "Chapter Part 6/6 • Mathematical Operations & Puzzles (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 10,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 17
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (17 of 142 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-mathematical-operations-puzzles.json",
+  "slice": [
+   125,
+   142
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 1 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 1/9 • Non-Verbal Reasoning (Figures) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 2 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 2/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 3 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 3/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 4 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 4/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 5 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 5/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 6 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 6/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 7 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 7/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 8 of 9",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 8/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-non-verbal-reasoning-figures-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-non-verbal-reasoning-figures",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 223,
+ "title": "SSC CHSL 2024 Tier-I: Non-Verbal Reasoning (Figures) — Part 9 of 9",
+ "subTitle": "23 Qs • 14 Mins • General Intelligence • Chapter pool 223 Qs",
+ "badge": "Chapter Part 9/9 • Non-Verbal Reasoning (Figures) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 14,
+ "totalQuestions": 23,
+ "maxMarks": 46,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 23
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (23 of 223 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-non-verbal-reasoning-figures.json",
+  "slice": [
+   200,
+   223
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-odd-one-out-classification-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-odd-one-out-classification",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 31,
+ "title": "SSC CHSL 2024 Tier-I: Odd One Out & Classification — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 31 Qs",
+ "badge": "Chapter Part 1/2 • Odd One Out & Classification (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Odd One Out & Classification",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 31 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-odd-one-out-classification.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-odd-one-out-classification-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-odd-one-out-classification",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 31,
+ "title": "SSC CHSL 2024 Tier-I: Odd One Out & Classification — Part 2 of 2",
+ "subTitle": "6 Qs • 5 Mins • General Intelligence • Chapter pool 31 Qs",
+ "badge": "Chapter Part 2/2 • Odd One Out & Classification (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Odd One Out & Classification",
+ "durationMinutes": 5,
+ "totalQuestions": 6,
+ "maxMarks": 12,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 6
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (6 of 31 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-odd-one-out-classification.json",
+  "slice": [
+   25,
+   31
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-seating-ranking-puzzles-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-seating-ranking-puzzles",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 25,
+ "title": "SSC CHSL 2024 Tier-I: Seating, Ranking & Puzzles — Part 1 of 1",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 25 Qs",
+ "badge": "Chapter Part 1/1 • Seating, Ranking & Puzzles (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Seating, Ranking & Puzzles",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (25 of 25 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-seating-ranking-puzzles.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 1/6 • Series (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 2/6 • Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 3/6 • Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 4/6 • Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 5/6 • Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-general-intelligence-series-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-series",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Series — Part 6 of 6",
+ "subTitle": "21 Qs • 13 Mins • General Intelligence • Chapter pool 146 Qs",
+ "badge": "Chapter Part 6/6 • Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Series",
+ "durationMinutes": 13,
+ "totalQuestions": 21,
+ "maxMarks": 42,
+ "sections": [
+  "General Intelligence"
+ ],
+ "sectionDistribution": {
+  "General Intelligence": 21
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (21 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/general-intelligence-series.json",
+  "slice": [
+   125,
+   146
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-algebra-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-algebra",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 24,
+ "title": "SSC CHSL 2024 Tier-I: Algebra — Part 1 of 1",
+ "subTitle": "24 Qs • 14 Mins • Quantitative Aptitude • Chapter pool 24 Qs",
+ "badge": "Chapter Part 1/1 • Algebra (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Algebra",
+ "durationMinutes": 14,
+ "totalQuestions": 24,
+ "maxMarks": 48,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 24
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (24 of 24 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-algebra.json",
+  "slice": [
+   0,
+   24
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-average-mixture-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-average-mixture",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 30,
+ "title": "SSC CHSL 2024 Tier-I: Average & Mixture — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 30 Qs",
+ "badge": "Chapter Part 1/2 • Average & Mixture (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Average & Mixture",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 30 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-average-mixture.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-average-mixture-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-average-mixture",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 30,
+ "title": "SSC CHSL 2024 Tier-I: Average & Mixture — Part 2 of 2",
+ "subTitle": "5 Qs • 5 Mins • Quantitative Aptitude • Chapter pool 30 Qs",
+ "badge": "Chapter Part 2/2 • Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Average & Mixture",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 10,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 5
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (5 of 30 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-average-mixture.json",
+  "slice": [
+   25,
+   30
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 1/6 • Data Interpretation (Charts & Tables) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 2/6 • Data Interpretation (Charts & Tables) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 3/6 • Data Interpretation (Charts & Tables) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 4/6 • Data Interpretation (Charts & Tables) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 5/6 • Data Interpretation (Charts & Tables) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-data-interpretation-charts-tables-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-data-interpretation-charts-tables",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 143,
+ "title": "SSC CHSL 2024 Tier-I: Data Interpretation (Charts & Tables) — Part 6 of 6",
+ "subTitle": "18 Qs • 11 Mins • Quantitative Aptitude • Chapter pool 143 Qs",
+ "badge": "Chapter Part 6/6 • Data Interpretation (Charts & Tables) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Data Interpretation (Charts & Tables)",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 18
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (18 of 143 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-data-interpretation-charts-tables.json",
+  "slice": [
+   125,
+   143
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 1/6 • Geometry & Mensuration (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 2/6 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 3/6 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 4/6 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 5/6 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-geometry-mensuration-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-geometry-mensuration",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 146,
+ "title": "SSC CHSL 2024 Tier-I: Geometry & Mensuration — Part 6 of 6",
+ "subTitle": "21 Qs • 13 Mins • Quantitative Aptitude • Chapter pool 146 Qs",
+ "badge": "Chapter Part 6/6 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 13,
+ "totalQuestions": 21,
+ "maxMarks": 42,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 21
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (21 of 146 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-geometry-mensuration.json",
+  "slice": [
+   125,
+   146
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-number-system-simplification-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-number-system-simplification",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 78,
+ "title": "SSC CHSL 2024 Tier-I: Number System & Simplification — Part 1 of 4",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 78 Qs",
+ "badge": "Chapter Part 1/4 • Number System & Simplification (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Number System & Simplification",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 78 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-number-system-simplification.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-number-system-simplification-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-number-system-simplification",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 78,
+ "title": "SSC CHSL 2024 Tier-I: Number System & Simplification — Part 2 of 4",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 78 Qs",
+ "badge": "Chapter Part 2/4 • Number System & Simplification (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Number System & Simplification",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 78 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-number-system-simplification.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-number-system-simplification-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-number-system-simplification",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 78,
+ "title": "SSC CHSL 2024 Tier-I: Number System & Simplification — Part 3 of 4",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 78 Qs",
+ "badge": "Chapter Part 3/4 • Number System & Simplification (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Number System & Simplification",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 78 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-number-system-simplification.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-number-system-simplification-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-number-system-simplification",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 78,
+ "title": "SSC CHSL 2024 Tier-I: Number System & Simplification — Part 4 of 4",
+ "subTitle": "3 Qs • 5 Mins • Quantitative Aptitude • Chapter pool 78 Qs",
+ "badge": "Chapter Part 4/4 • Number System & Simplification (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Number System & Simplification",
+ "durationMinutes": 5,
+ "totalQuestions": 3,
+ "maxMarks": 6,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 3
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (3 of 78 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-number-system-simplification.json",
+  "slice": [
+   75,
+   78
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-percentage-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-percentage",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 118,
+ "title": "SSC CHSL 2024 Tier-I: Percentage — Part 1 of 5",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 118 Qs",
+ "badge": "Chapter Part 1/5 • Percentage (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Percentage",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 118 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-percentage.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-percentage-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-percentage",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 118,
+ "title": "SSC CHSL 2024 Tier-I: Percentage — Part 2 of 5",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 118 Qs",
+ "badge": "Chapter Part 2/5 • Percentage (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Percentage",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 118 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-percentage.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-percentage-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-percentage",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 118,
+ "title": "SSC CHSL 2024 Tier-I: Percentage — Part 3 of 5",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 118 Qs",
+ "badge": "Chapter Part 3/5 • Percentage (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Percentage",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 118 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-percentage.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-percentage-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-percentage",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 118,
+ "title": "SSC CHSL 2024 Tier-I: Percentage — Part 4 of 5",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 118 Qs",
+ "badge": "Chapter Part 4/5 • Percentage (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Percentage",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 118 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-percentage.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-percentage-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-percentage",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 118,
+ "title": "SSC CHSL 2024 Tier-I: Percentage — Part 5 of 5",
+ "subTitle": "18 Qs • 11 Mins • Quantitative Aptitude • Chapter pool 118 Qs",
+ "badge": "Chapter Part 5/5 • Percentage (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Percentage",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 18
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (18 of 118 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-percentage.json",
+  "slice": [
+   100,
+   118
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-profit-loss-discount-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-profit-loss-discount",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 58,
+ "title": "SSC CHSL 2024 Tier-I: Profit, Loss & Discount — Part 1 of 3",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 58 Qs",
+ "badge": "Chapter Part 1/3 • Profit, Loss & Discount (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Profit, Loss & Discount",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 58 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-profit-loss-discount.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-profit-loss-discount-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-profit-loss-discount",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 58,
+ "title": "SSC CHSL 2024 Tier-I: Profit, Loss & Discount — Part 2 of 3",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 58 Qs",
+ "badge": "Chapter Part 2/3 • Profit, Loss & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Profit, Loss & Discount",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 58 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-profit-loss-discount.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-profit-loss-discount-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-profit-loss-discount",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 58,
+ "title": "SSC CHSL 2024 Tier-I: Profit, Loss & Discount — Part 3 of 3",
+ "subTitle": "8 Qs • 5 Mins • Quantitative Aptitude • Chapter pool 58 Qs",
+ "badge": "Chapter Part 3/3 • Profit, Loss & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Profit, Loss & Discount",
+ "durationMinutes": 5,
+ "totalQuestions": 8,
+ "maxMarks": 16,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 8
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (8 of 58 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-profit-loss-discount.json",
+  "slice": [
+   50,
+   58
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 1 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 1/6 • Ratio, Proportion & Partnership (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 2 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 2/6 • Ratio, Proportion & Partnership (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 3 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 3/6 • Ratio, Proportion & Partnership (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 4 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 4/6 • Ratio, Proportion & Partnership (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 5 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 5/6 • Ratio, Proportion & Partnership (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-ratio-proportion-partnership-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-ratio-proportion-partnership",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 150,
+ "title": "SSC CHSL 2024 Tier-I: Ratio, Proportion & Partnership — Part 6 of 6",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 150 Qs",
+ "badge": "Chapter Part 6/6 • Ratio, Proportion & Partnership (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Ratio, Proportion & Partnership",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (25 of 150 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-ratio-proportion-partnership.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-simple-compound-interest-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-simple-compound-interest",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC CHSL 2024 Tier-I: Simple & Compound Interest — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 36 Qs",
+ "badge": "Chapter Part 1/2 • Simple & Compound Interest (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-simple-compound-interest.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-simple-compound-interest-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-simple-compound-interest",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC CHSL 2024 Tier-I: Simple & Compound Interest — Part 2 of 2",
+ "subTitle": "11 Qs • 7 Mins • Quantitative Aptitude • Chapter pool 36 Qs",
+ "badge": "Chapter Part 2/2 • Simple & Compound Interest (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 7,
+ "totalQuestions": 11,
+ "maxMarks": 22,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 11
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (11 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-simple-compound-interest.json",
+  "slice": [
+   25,
+   36
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-speed-time-distance-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-speed-time-distance",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC CHSL 2024 Tier-I: Speed, Time & Distance — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 43 Qs",
+ "badge": "Chapter Part 1/2 • Speed, Time & Distance (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-speed-time-distance.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-speed-time-distance-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-speed-time-distance",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC CHSL 2024 Tier-I: Speed, Time & Distance — Part 2 of 2",
+ "subTitle": "18 Qs • 11 Mins • Quantitative Aptitude • Chapter pool 43 Qs",
+ "badge": "Chapter Part 2/2 • Speed, Time & Distance (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 11,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 18
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (18 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-speed-time-distance.json",
+  "slice": [
+   25,
+   43
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-time-and-work-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-time-and-work",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 38,
+ "title": "SSC CHSL 2024 Tier-I: Time and Work — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 38 Qs",
+ "badge": "Chapter Part 1/2 • Time and Work (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Time and Work",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 38 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-time-and-work.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-time-and-work-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-time-and-work",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 38,
+ "title": "SSC CHSL 2024 Tier-I: Time and Work — Part 2 of 2",
+ "subTitle": "13 Qs • 8 Mins • Quantitative Aptitude • Chapter pool 38 Qs",
+ "badge": "Chapter Part 2/2 • Time and Work (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Time and Work",
+ "durationMinutes": 8,
+ "totalQuestions": 13,
+ "maxMarks": 26,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 13
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (13 of 38 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-time-and-work.json",
+  "slice": [
+   25,
+   38
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-trigonometry-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-trigonometry",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC CHSL 2024 Tier-I: Trigonometry — Part 1 of 2",
+ "subTitle": "25 Qs • 15 Mins • Quantitative Aptitude • Chapter pool 36 Qs",
+ "badge": "Chapter Part 1/2 • Trigonometry (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Trigonometry",
+ "durationMinutes": 15,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-trigonometry.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-2024",
+ "examCycle": "2024",
+ "exam": "SSC CHSL 2024",
+ "stage": "Tier-I",
+ "positiveMarks": 2,
+ "negativeMarks": 0.5,
+ "id": "ssc-chsl-2024-tier1-chapter-quantitative-aptitude-trigonometry-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "quantitative-aptitude-trigonometry",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC CHSL 2024 Tier-I: Trigonometry — Part 2 of 2",
+ "subTitle": "11 Qs • 7 Mins • Quantitative Aptitude • Chapter pool 36 Qs",
+ "badge": "Chapter Part 2/2 • Trigonometry (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "36 Shifts (Jul 2024)",
+ "chapter": "Trigonometry",
+ "durationMinutes": 7,
+ "totalQuestions": 11,
+ "maxMarks": 22,
+ "sections": [
+  "Quantitative Aptitude"
+ ],
+ "sectionDistribution": {
+  "Quantitative Aptitude": 11
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (11 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-2024/quantitative-aptitude-trigonometry.json",
+  "slice": [
+   25,
+   36
+  ],
+  "reindex": true
+ }
+}
 ];

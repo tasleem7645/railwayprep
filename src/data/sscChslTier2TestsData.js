@@ -2628,5 +2628,632 @@ export const SSC_CHSL_TIER2_TESTS = [
    ],
    "reindex": true
   }
+ },
+{
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025",
+  "category": "full-mock",
+  "scoringGroups": [
+   {
+    "key": "sec1",
+    "label": "Section-I (Maths + Reasoning)",
+    "maxMarks": 180,
+    "negativeMarks": 1,
+    "merit": true,
+    "qualifying": true
+   },
+   {
+    "key": "sec2",
+    "label": "Section-II (English + General Awareness)",
+    "maxMarks": 180,
+    "negativeMarks": 1,
+    "merit": true,
+    "qualifying": true
+   },
+   {
+    "key": "computer",
+    "label": "Computer Knowledge (Qualifying)",
+    "maxMarks": 45,
+    "negativeMarks": 1,
+    "merit": false,
+    "qualifying": true
+   }
+  ],
+  "sectionTimers": [
+   {
+    "section": "Mathematical Abilities",
+    "sections": [
+     "Mathematical Abilities"
+    ],
+    "minutes": 30
+   },
+   {
+    "section": "Reasoning and General Intelligence",
+    "sections": [
+     "Reasoning and General Intelligence"
+    ],
+    "minutes": 30
+   },
+   {
+    "section": "English Language and Comprehension",
+    "sections": [
+     "English Language and Comprehension"
+    ],
+    "minutes": 40
+   },
+   {
+    "section": "General Awareness",
+    "sections": [
+     "General Awareness"
+    ],
+    "minutes": 20
+   },
+   {
+    "section": "Computer Knowledge",
+    "sections": [
+     "Computer Knowledge"
+    ],
+    "minutes": 15
+   }
+  ],
+  "title": "SSC CHSL 2025 Tier-II: PYQ (Held on 10 Apr 2026) — Full Paper",
+  "subTitle": "135 Qs • 135 Mins sectional timer 30/30/40/20/15 • Merit 360 (Section-I 180 + Section-II 180) • Computer 15 Qs qualifying • +3/−1 • English section English only",
+  "badge": "PYQ (Held on 10 Apr 2026) • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 135,
+  "totalQuestions": 135,
+  "maxMarks": 405,
+  "sections": [
+   "Mathematical Abilities",
+   "Reasoning and General Intelligence",
+   "English Language and Comprehension",
+   "General Awareness",
+   "Computer Knowledge"
+  ],
+  "sectionDistribution": {
+   "Mathematical Abilities": 30,
+   "Reasoning and General Intelligence": 30,
+   "English Language and Comprehension": 40,
+   "General Awareness": 20,
+   "Computer Knowledge": 15
+  },
+  "sectionSummary": "Maths 30 | Reasoning 30 | English 40 | GA 20 | Computer 15 (qualifying)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json"
+  }
+ },
+ {
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025-sec-maths",
+  "category": "sectional",
+  "title": "SSC CHSL 2025 Tier-II: Mathematical Abilities Sectional — PYQ (Held on 10 Apr 2026)",
+  "subTitle": "30 Qs • 30 Mins • Mathematical Abilities • +3/−1",
+  "badge": "Mathematical Abilities Sectional (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 30,
+  "totalQuestions": 30,
+  "maxMarks": 90,
+  "sections": [
+   "Mathematical Abilities"
+  ],
+  "sectionDistribution": {
+   "Mathematical Abilities": 30
+  },
+  "sectionSummary": "Mathematical Abilities sectional (30 Qs)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json",
+   "sectionFilter": "Mathematical Abilities",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025-sec-reasoning",
+  "category": "sectional",
+  "title": "SSC CHSL 2025 Tier-II: Reasoning and General Intelligence Sectional — PYQ (Held on 10 Apr 2026)",
+  "subTitle": "30 Qs • 30 Mins • Reasoning and General Intelligence • +3/−1",
+  "badge": "Reasoning and General Intelligence Sectional (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 30,
+  "totalQuestions": 30,
+  "maxMarks": 90,
+  "sections": [
+   "Reasoning and General Intelligence"
+  ],
+  "sectionDistribution": {
+   "Reasoning and General Intelligence": 30
+  },
+  "sectionSummary": "Reasoning and General Intelligence sectional (30 Qs)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json",
+   "sectionFilter": "Reasoning and General Intelligence",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025-sec-english",
+  "category": "sectional",
+  "title": "SSC CHSL 2025 Tier-II: English Language and Comprehension Sectional — PYQ (Held on 10 Apr 2026)",
+  "subTitle": "40 Qs • 40 Mins • English Language and Comprehension • +3/−1 • English only",
+  "badge": "English Language and Comprehension Sectional (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 40,
+  "totalQuestions": 40,
+  "maxMarks": 120,
+  "sections": [
+   "English Language and Comprehension"
+  ],
+  "sectionDistribution": {
+   "English Language and Comprehension": 40
+  },
+  "sectionSummary": "English Language and Comprehension sectional (40 Qs)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json",
+   "sectionFilter": "English Language and Comprehension",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025-sec-ga",
+  "category": "sectional",
+  "title": "SSC CHSL 2025 Tier-II: General Awareness Sectional — PYQ (Held on 10 Apr 2026)",
+  "subTitle": "20 Qs • 20 Mins • General Awareness • +3/−1",
+  "badge": "General Awareness Sectional (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 20,
+  "totalQuestions": 20,
+  "maxMarks": 60,
+  "sections": [
+   "General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Awareness": 20
+  },
+  "sectionSummary": "General Awareness sectional (20 Qs)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json",
+   "sectionFilter": "General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-chsl-tier2",
+  "examCycle": "2025",
+  "exam": "SSC CHSL 2025 Tier-II",
+  "stage": "Tier-II",
+  "positiveMarks": 3,
+  "negativeMarks": 1,
+  "id": "ssc-chsl-tier2-2025-sec-computer",
+  "category": "sectional",
+  "title": "SSC CHSL 2025 Tier-II: Computer Knowledge Sectional — PYQ (Held on 10 Apr 2026)",
+  "subTitle": "15 Qs • 15 Mins • Computer Knowledge • +3/−1 • Qualifying section (marks not in merit)",
+  "badge": "Computer Knowledge Sectional (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "10 Apr 2026",
+  "shiftName": "Held on 10 Apr 2026",
+  "durationMinutes": 15,
+  "totalQuestions": 15,
+  "maxMarks": 45,
+  "sections": [
+   "Computer Knowledge"
+  ],
+  "sectionDistribution": {
+   "Computer Knowledge": 15
+  },
+  "sectionSummary": "Computer Knowledge sectional (15 Qs)",
+  "questionSource": {
+   "file": "./sscchsl/sscChslTier2-2025.json",
+   "sectionFilter": "Computer Knowledge",
+   "reindex": true
+  }
+ },
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-computer-knowledge-internet-e-mail-security-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "computer-knowledge-internet-e-mail-security",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 6,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Internet, E-mail & Security — Part 1 of 1",
+ "subTitle": "6 Qs • 5 Mins • Computer Knowledge • Chapter pool 6 Qs",
+ "badge": "Chapter Part 1/1 • Internet, E-mail & Security (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Internet, E-mail & Security",
+ "durationMinutes": 5,
+ "totalQuestions": 6,
+ "maxMarks": 18,
+ "sections": [
+  "Computer Knowledge"
+ ],
+ "sectionDistribution": {
+  "Computer Knowledge": 6
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (6 of 6 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/computer-knowledge-internet-e-mail-security.json",
+  "slice": [
+   0,
+   6
+  ],
+  "reindex": true
  }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-computer-knowledge-ms-office-productivity-tools-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "computer-knowledge-ms-office-productivity-tools",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 5,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: MS Office & Productivity Tools — Part 1 of 1",
+ "subTitle": "5 Qs • 5 Mins • Computer Knowledge • Chapter pool 5 Qs",
+ "badge": "Chapter Part 1/1 • MS Office & Productivity Tools (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "MS Office & Productivity Tools",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 15,
+ "sections": [
+  "Computer Knowledge"
+ ],
+ "sectionDistribution": {
+  "Computer Knowledge": 5
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (5 of 5 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/computer-knowledge-ms-office-productivity-tools.json",
+  "slice": [
+   0,
+   5
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-english-language-and-comprehension-comprehension-cloze-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-and-comprehension-comprehension-cloze",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 18,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Comprehension & Cloze — Part 1 of 1",
+ "subTitle": "18 Qs • 16 Mins • English Language and Comprehension • Chapter pool 18 Qs",
+ "badge": "Chapter Part 1/1 • Comprehension & Cloze (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Comprehension & Cloze",
+ "durationMinutes": 16,
+ "totalQuestions": 18,
+ "maxMarks": 54,
+ "sections": [
+  "English Language and Comprehension"
+ ],
+ "sectionDistribution": {
+  "English Language and Comprehension": 18
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (18 of 18 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/english-language-and-comprehension-comprehension-cloze.json",
+  "slice": [
+   0,
+   18
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-english-language-and-comprehension-grammar-sentence-correcti-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-and-comprehension-grammar-sentence-correcti",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 5,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Grammar & Sentence Correction — Part 1 of 1",
+ "subTitle": "5 Qs • 5 Mins • English Language and Comprehension • Chapter pool 5 Qs",
+ "badge": "Chapter Part 1/1 • Grammar & Sentence Correction (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Grammar & Sentence Correction",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 15,
+ "sections": [
+  "English Language and Comprehension"
+ ],
+ "sectionDistribution": {
+  "English Language and Comprehension": 5
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (5 of 5 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/english-language-and-comprehension-grammar-sentence-correcti.json",
+  "slice": [
+   0,
+   5
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-english-language-and-comprehension-voice-narration-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-and-comprehension-voice-narration",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 6,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Voice & Narration — Part 1 of 1",
+ "subTitle": "6 Qs • 5 Mins • English Language and Comprehension • Chapter pool 6 Qs",
+ "badge": "Chapter Part 1/1 • Voice & Narration (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Voice & Narration",
+ "durationMinutes": 5,
+ "totalQuestions": 6,
+ "maxMarks": 18,
+ "sections": [
+  "English Language and Comprehension"
+ ],
+ "sectionDistribution": {
+  "English Language and Comprehension": 6
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (6 of 6 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/english-language-and-comprehension-voice-narration.json",
+  "slice": [
+   0,
+   6
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-general-awareness-static-gk-art-culture-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-awareness-static-gk-art-culture",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 10,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Static GK, Art & Culture — Part 1 of 1",
+ "subTitle": "10 Qs • 9 Mins • General Awareness • Chapter pool 10 Qs",
+ "badge": "Chapter Part 1/1 • Static GK, Art & Culture (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Static GK, Art & Culture",
+ "durationMinutes": 9,
+ "totalQuestions": 10,
+ "maxMarks": 30,
+ "sections": [
+  "General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Awareness": 10
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (10 of 10 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/general-awareness-static-gk-art-culture.json",
+  "slice": [
+   0,
+   10
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-mathematical-abilities-geometry-mensuration-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "mathematical-abilities-geometry-mensuration",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 9,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Geometry & Mensuration — Part 1 of 1",
+ "subTitle": "9 Qs • 8 Mins • Mathematical Abilities • Chapter pool 9 Qs",
+ "badge": "Chapter Part 1/1 • Geometry & Mensuration (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 8,
+ "totalQuestions": 9,
+ "maxMarks": 27,
+ "sections": [
+  "Mathematical Abilities"
+ ],
+ "sectionDistribution": {
+  "Mathematical Abilities": 9
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (9 of 9 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/mathematical-abilities-geometry-mensuration.json",
+  "slice": [
+   0,
+   9
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-reasoning-and-general-intelligence-mathematical-operations-p-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "reasoning-and-general-intelligence-mathematical-operations-p",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 10,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Mathematical Operations & Puzzles — Part 1 of 1",
+ "subTitle": "10 Qs • 9 Mins • Reasoning and General Intelligence • Chapter pool 10 Qs",
+ "badge": "Chapter Part 1/1 • Mathematical Operations & Puzzles (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Mathematical Operations & Puzzles",
+ "durationMinutes": 9,
+ "totalQuestions": 10,
+ "maxMarks": 30,
+ "sections": [
+  "Reasoning and General Intelligence"
+ ],
+ "sectionDistribution": {
+  "Reasoning and General Intelligence": 10
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (10 of 10 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/reasoning-and-general-intelligence-mathematical-operations-p.json",
+  "slice": [
+   0,
+   10
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-chsl-tier2",
+ "examCycle": "2025",
+ "exam": "SSC CHSL 2025 Tier-II",
+ "stage": "Tier-II",
+ "positiveMarks": 3,
+ "negativeMarks": 1,
+ "id": "ssc-chsl-tier2-2025-chapter-reasoning-and-general-intelligence-non-verbal-reasoning-figu-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "reasoning-and-general-intelligence-non-verbal-reasoning-figu",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 6,
+ "title": "SSC CHSL 2025 Tier-II Tier-II: Non-Verbal Reasoning (Figures) — Part 1 of 1",
+ "subTitle": "6 Qs • 5 Mins • Reasoning and General Intelligence • Chapter pool 6 Qs",
+ "badge": "Chapter Part 1/1 • Non-Verbal Reasoning (Figures) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "10 Apr 2026",
+ "chapter": "Non-Verbal Reasoning (Figures)",
+ "durationMinutes": 5,
+ "totalQuestions": 6,
+ "maxMarks": 18,
+ "sections": [
+  "Reasoning and General Intelligence"
+ ],
+ "sectionDistribution": {
+  "Reasoning and General Intelligence": 6
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (6 of 6 chapter questions)",
+ "questionSource": {
+  "file": "./sscchsl/chapters-tier2-2025/reasoning-and-general-intelligence-non-verbal-reasoning-figu.json",
+  "slice": [
+   0,
+   6
+  ],
+  "reindex": true
+ }
+}
 ];
