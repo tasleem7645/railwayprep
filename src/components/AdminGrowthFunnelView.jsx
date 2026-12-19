@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Ban, Crown, RefreshCw, ShieldAlert, TrendingUp, Users } from 'lucide-react';
+import { AlertTriangle, Ban, Crown, RefreshCw, ShieldAlert, TrendingUp, UserCheck, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { formatIstDateTime } from '../utils/incomeLedgerExport';
 import AdminBatch2Growth from './AdminBatch2';
@@ -89,6 +89,36 @@ export default function AdminGrowthFunnelView({
           <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">UTR duplicates + speed runs</p>
         </div>
       </div>
+
+      {f.otp_verified_7d != null && (
+        <div className={cardCls + ' space-y-2'}>
+          <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
+            <UserCheck className="w-4 h-4 text-[#EA580C]" />Signup → OTP Verify
+          </h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center">
+            <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Last 24 hours</p>
+              <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_verified_24h ?? 0} verified</p>
+              <p className="text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]">⏳ {f.otp_pending_24h ?? 0} pending OTP</p>
+            </div>
+            <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Last 7 days</p>
+              <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_verified_7d ?? 0} verified</p>
+              <p className="text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]">⏳ {f.otp_pending_7d ?? 0} pending OTP</p>
+            </div>
+            <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Pending OTP (total)</p>
+              <p className="mt-1 text-lg font-black text-[#B45309] dark:text-[#FBBF24]">{f.otp_pending_total ?? 0}</p>
+              <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Stopped at OTP step</p>
+            </div>
+            <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Reminders sent</p>
+              <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_reminders_sent ?? 0}</p>
+              <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">One email after ~24h</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className={cardCls + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">

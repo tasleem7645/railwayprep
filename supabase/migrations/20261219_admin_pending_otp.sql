@@ -147,3 +147,117 @@ begin
   end if;
   execute new_def;
 end $$;
+
+-- 6) One-time reminder email bookkeeping. A row here means the single
+--    ~24h reminder was claimed/sent for that user — never sent again.
+--    (No auto-delete of pending accounts in this batch, by user decision.)
+create table if not exists public.pending_otp_reminders (
+  user_id uuid primary key,
+  reminder_sent_at timestamptz not null default now()
+);
+alter table public.pending_otp_reminders enable row level security;
+-- No policies: only service_role (edge function) can read/write.
+
+create or replace function public.pending_otp_reminder_candidates(p_limit integer default 100)
+returns table (user_id uuid, email text, full_name text)
+language sql
+security definer
+set search_path = public
+as $$
+  select u.id, u.email, p.full_name
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where u.email_confirmed_at is null
+    and u.last_sign_in_at is null
+    and u.created_at <= now() - interval '24 hours'
+    and coalesce(u.raw_app_meta_data ->> 'provider', 'email') = 'email'
+    and u.email is not null
+    and not exists (
+      select 1 from public.pending_otp_reminders r where r.user_id = u.id
+    )
+  order by u.created_at asc
+  limit least(greatest(p_limit, 1), 200);
+$$;
+revoke all on function public.pending_otp_reminder_candidates(integer) from public, anon, authenticated;
+grant execute on function public.pending_otp_reminder_candidates(integer) to service_role;
+
+-- Claim before sending so two runs can never double-send; the edge
+-- function unclaims only if the send itself fails (retry next day).
+create or replace function public.pending_otp_claim_reminder(p_user_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare v_inserted boolean;
+begin
+  insert into public.pending_otp_reminders (user_id)
+  values (p_user_id)
+  on conflict (user_id) do nothing
+  returning true into v_inserted;
+  return coalesce(v_inserted, false);
+end $$;
+revoke all on function public.pending_otp_claim_reminder(uuid) from public, anon, authenticated;
+grant execute on function public.pending_otp_claim_reminder(uuid) to service_role;
+
+create or replace function public.pending_otp_unclaim_reminder(p_user_id uuid)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  delete from public.pending_otp_reminders where user_id = p_user_id;
+$$;
+revoke all on function public.pending_otp_unclaim_reminder(uuid) from public, anon, authenticated;
+grant execute on function public.pending_otp_unclaim_reminder(uuid) to service_role;
+
+-- 7) Admin funnel: signup started -> OTP verified (24h / 7d / total).
+do $$
+declare def text; new_def text;
+begin
+  select pg_get_functiondef(p.oid) into def
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.proname = 'admin_growth_funnel';
+  if def is null then raise exception 'admin_growth_funnel not found'; end if;
+  if def like '%otp_verified_7d%' then return; end if;
+
+  new_def := replace(def,
+    '''signups_7d'', (select count(*) from public.profiles where created_at >= now() - interval ''7 days''),',
+    '''signups_7d'', (select count(*) from public.profiles where created_at >= now() - interval ''7 days''),
+    ''otp_verified_24h'', (select count(*) from public.profiles p join auth.users au on au.id = p.id where p.created_at >= now() - interval ''24 hours'' and au.email_confirmed_at is not null),
+    ''otp_pending_24h'', (select count(*) from public.profiles p left join auth.users au on au.id = p.id where p.created_at >= now() - interval ''24 hours'' and au.email_confirmed_at is null),
+    ''otp_verified_7d'', (select count(*) from public.profiles p join auth.users au on au.id = p.id where p.created_at >= now() - interval ''7 days'' and au.email_confirmed_at is not null),
+    ''otp_pending_7d'', (select count(*) from public.profiles p left join auth.users au on au.id = p.id where p.created_at >= now() - interval ''7 days'' and au.email_confirmed_at is null),
+    ''otp_pending_total'', (select count(*) from public.profiles p left join auth.users au on au.id = p.id where au.email_confirmed_at is null),
+    ''otp_reminders_sent'', (select count(*) from public.pending_otp_reminders),');
+
+  if new_def = def then
+    raise exception 'admin_growth_funnel patch anchor not found — check live definition';
+  end if;
+  execute new_def;
+end $$;
+
+-- 8) Daily reminder job: 10:00 IST = 04:30 UTC, calls the
+--    pending-otp-reminder edge function via pg_net.
+--    Live-time setup (with user approval, values never in repo):
+--      vault secrets: 'project_url' = https://<ref>.supabase.co
+--                     'pending_otp_cron_secret' = <random secret>
+--      edge function secret PENDING_OTP_CRON_SECRET = same random secret
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+select cron.unschedule(jobid) from cron.job where jobname = 'railwayprep_pending_otp_reminder';
+select cron.schedule(
+  'railwayprep_pending_otp_reminder',
+  '30 4 * * *',
+  $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url')
+           || '/functions/v1/pending-otp-reminder',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'pending_otp_cron_secret')
+    ),
+    body := '{}'::jsonb
+  );
+  $$
+);
