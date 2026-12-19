@@ -3,31 +3,31 @@ import { ArrowRight, BookOpen, ChevronRight, FileCheck2, Gauge, Layers, Play, Sp
 import { buildBreadcrumbListSchema, buildFaqPageSchema, injectPageJsonLd } from '../utils/seoConfig';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
 
-// SSC JE landing (/ssc-je, /hi/ssc-je). Civil + Electrical live: Civil
-// Paper-I 12 shifts + Electrical Paper-I 7 shifts (2024/2023/2022) +
-// Paper-II 2024+2023 both branches = 23 papers, 303 tests (23 full + 57
-// sectional + 223 chapter parts), 56 free. Paper-I qualifying
-// 200Q/200/120min +1/-0.25 single timer; Paper-II merit 100Q/300/120min
-// +3/-1. Paper-II 2025 free PDF not available — honestly excluded.
-// Mechanical coming next.
+// SSC JE landing (/ssc-je, /hi/ssc-je). All three branches live: Civil
+// Paper-I 12 shifts + Electrical Paper-I 7 shifts + Mechanical Paper-I
+// 6 shifts (2024/2023/2022) + Paper-II 2024+2023 all branches = 31
+// papers, 411 tests (31 full + 75 sectional + 305 chapter parts), 83
+// free. Paper-I qualifying 200Q/200/120min +1/-0.25 single timer;
+// Paper-II merit 100Q/300/120min +3/-1. Paper-II 2025 free PDF not
+// available — honestly excluded.
 // SSC JE is separate from RRB JE everywhere. PYQ compilation, not official.
 const COPY = {
   en: {
-    crumb: 'SSC JE (Civil & Electrical)',
+    crumb: 'SSC JE (Civil, Electrical & Mechanical)',
     home: 'Home',
-    badge: 'Civil + Electrical Live · 23 Papers · 303 Tests · 56 Free',
-    heading: 'SSC JE Civil & Electrical Mock Tests — Paper-I + Paper-II Previous-Year Papers',
+    badge: 'All 3 Branches Live · 31 Papers · 411 Tests · 83 Free',
+    heading: 'SSC JE Civil, Electrical & Mechanical Mock Tests — Paper-I + Paper-II Previous-Year Papers',
     intro:
-      'Practise SSC JE (Junior Engineer) Civil and Electrical previous-year papers shift by shift: Civil Paper-I 12 shifts and Electrical Paper-I 7 shifts (2024, 2023 and 2022 cycles) plus Paper-II 2024 (6 November 2024) and 2023 (4 December 2023) for both branches — 23 papers as 23 full papers, 57 sectional tests and 223 chapter-wise sets, 303 tests with bilingual solutions and leaderboard, 56 of them free. Paper-I is 200 questions for 200 marks in 120 minutes — Reasoning 50, General Awareness 50 and Branch Technical 100, +1 / −0.25, one single timer with no sectional split — and it is qualifying only. Paper-II is 100 branch technical questions for 300 marks, +3 / −1, and it alone decides your final merit, so give it the most practice time. The Mechanical branch is coming next; SSC JE here is completely separate from RRB JE.',
-    chips: ['Paper-I 200 Qs · 200 Marks · Qualifying', 'Paper-II 100 Qs · 300 Marks · Merit', '+1/−0.25 Paper-I · +3/−1 Paper-II', '120 + 120 Minutes', 'Hindi + English', 'Civil + Electrical Live · Mechanical Coming'],
+      'Practise SSC JE (Junior Engineer) Civil, Electrical and Mechanical previous-year papers shift by shift: Civil Paper-I 12 shifts, Electrical Paper-I 7 shifts and Mechanical Paper-I 6 shifts (2024, 2023 and 2022 cycles) plus Paper-II 2024 (6 November 2024) and 2023 (4 December 2023) for all three branches — 31 papers as 31 full papers, 75 sectional tests and 305 chapter-wise sets, 411 tests with bilingual solutions and leaderboard, 83 of them free. Paper-I is 200 questions for 200 marks in 120 minutes — Reasoning 50, General Awareness 50 and Branch Technical 100, +1 / −0.25, one single timer with no sectional split — and it is qualifying only. Paper-II is 100 branch technical questions for 300 marks, +3 / −1, and it alone decides your final merit, so give it the most practice time. All three branches — Civil, Electrical and Mechanical — are live; SSC JE here is completely separate from RRB JE.',
+    chips: ['Paper-I 200 Qs · 200 Marks · Qualifying', 'Paper-II 100 Qs · 300 Marks · Merit', '+1/−0.25 Paper-I · +3/−1 Paper-II', '120 + 120 Minutes', 'Hindi + English', 'Civil + Electrical + Mechanical Live'],
     tiles: [
       { icon: Play, title: 'Civil Paper-I — 12 Shifts', desc: '2024, 2023 and 2022 cycles, 4 shifts each — full papers and Reasoning / GA / Civil Technical sectional tests. All 2024 Paper-I tests are free.', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Open SSC JE Tests' },
       { icon: Layers, title: 'Electrical Paper-I — 7 Shifts + Paper-II', desc: 'Electrical Paper-I 2024 (1 shift), 2023 (3 shifts) and 2022 (3 shifts) plus Paper-II 2024 and 2023: full, sectional and chapter-wise tests. The 2024 papers are free.', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Open Paper-II' },
-      { icon: BookOpen, title: 'Chapter-wise Civil + Electrical Practice', desc: '223 chapter sets — Civil (Surveying, RCC, Soil, Hydraulics) and Electrical (Machines, Transformers, Power Systems, Measurements), pooled from all 23 papers. Technical chapter Part 1s are free.', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Open Chapter Tests' },
+      { icon: BookOpen, title: 'Chapter-wise Branch Practice', desc: '305 chapter sets — Civil (Surveying, RCC, Soil, Hydraulics), Electrical (Machines, Transformers, Power Systems) and Mechanical (Thermodynamics, Refrigeration, Fluid Mechanics, IC Engines), pooled from all 31 papers. Technical chapter Part 1s are free.', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Open Chapter Tests' },
       { icon: UserPlus, title: 'Create Free Account', desc: 'Sign up free to save your scores, leaderboard rank, streak and mistake notebook across full, sectional and chapter-wise SSC JE tests.', href: '/signup', tab: 'signup', cta: 'Sign Up Free' },
       { icon: FileCheck2, title: 'Answer Key Checker', desc: 'Check your SSC JE Paper-I qualifying score and Paper-II merit marks out of 300 with branch and category-wise cutoff guidance.', href: '/tools/ssc-je-answer-key-calculator', tab: 'tools/ssc-je-answer-key-calculator', cta: 'Open Checker' },
       { icon: Trophy, title: 'SSC Leaderboard — JE Board', desc: 'Every test you submit joins the leaderboard automatically. See your All-India rank on the separate SSC JE board.', href: '/leaderboard', tab: 'leaderboard', cta: 'See Leaderboard' },
-      { icon: Gauge, title: 'Mechanical — Coming Next', desc: 'Civil and Electrical branches are live now; Mechanical Paper-I + Paper-II follows next and is not claimed yet. Other SSC exams — GD, MTS, CGL, CHSL, Delhi Police, Selection Post and Stenographer — are in the separate SSC section.', href: '/ssc-gd', tab: 'ssc-gd', cta: 'Open SSC GD', wide: true },
+      { icon: Gauge, title: 'Mechanical Paper-I — 6 Shifts + Paper-II', desc: 'Mechanical Paper-I 2024, 2023 and 2022 cycles, 2 shifts each, plus Paper-II 2024 and 2023: full, sectional and chapter-wise tests. The 2024 papers are free. Other SSC exams are in the separate SSC section.', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Open Mechanical Tests', wide: true },
     ],
     patternTitle: 'SSC JE Exam Pattern — Paper-I Qualifying, Paper-II Merit',
     patternNote: 'From the 2026 cycle, SSC JE Paper-I is qualifying/shortlisting only and Paper-II alone decides final merit. Paper-I: 200 questions for 200 marks in 2 hours — General Intelligence & Reasoning 50, General Awareness 50 and branch Technical 100 — +1 for correct and −0.25 for wrong, one single timer with no sectional split. Paper-II: 100 branch technical questions for 300 marks in 2 hours, +3 for correct and −1 for wrong; the normalised Paper-II score out of 300 is the merit. Both papers are bilingual (Hindi + English). The 2026 cycle also carries JE (Telecom) and Scientific Assistant (IMD) posts through the same JE examination, with a separate IMD merit list. Check ssc.gov.in for the official notice and dates — no firm next-cycle date is claimed here.',
@@ -35,26 +35,26 @@ const COPY = {
     rows: [
       ['Paper-I', 'General Intelligence & Reasoning', '50', '50'],
       ['Paper-I', 'General Awareness', '50', '50'],
-      ['Paper-I', 'Civil / Electrical Engineering (Technical) — qualifying paper total 200 Qs / 120 mins / +1, −0.25', '100', '100'],
-      ['Paper-II', 'Civil / Electrical Engineering (Technical) only — merit paper, 120 mins, +3 / −1', '100', '300'],
+      ['Paper-I', 'Civil / Electrical / Mechanical Engineering (Technical) — qualifying paper total 200 Qs / 120 mins / +1, −0.25', '100', '100'],
+      ['Paper-II', 'Civil / Electrical / Mechanical Engineering (Technical) only — merit paper, 120 mins, +3 / −1', '100', '300'],
       ['Total', 'Paper-I qualifying + Paper-II merit (/300)', '300', '200 + 300'],
     ],
     syllabusTitle: 'What to Study, Paper by Paper',
     syllabus: [
-      ['Paper-I · Reasoning (50)', 'Analogy, series, coding-decoding, syllogism, seating, mirror/water images and figure questions — chapter sets pool all Paper-I shifts of both branches.'],
+      ['Paper-I · Reasoning (50)', 'Analogy, series, coding-decoding, syllogism, seating, mirror/water images and figure questions — chapter sets pool all Paper-I shifts of all three branches.'],
       ['Paper-I · General Awareness (50)', 'General science, geography, Indian polity and history, economy, current affairs and static GK.'],
-      ['Paper-I + II · Branch Technical (100 + 100)', 'Civil: surveying, building materials, RCC and steel design, soil, hydraulics, transportation, estimating. Electrical: circuit laws, machines, transformers, generation/transmission/distribution, measurements, basic electronics — the merit subject, so practise it chapter-wise.'],
+      ['Paper-I + II · Branch Technical (100 + 100)', 'Civil: surveying, building materials, RCC and steel design, soil, hydraulics, transportation, estimating. Electrical: circuit laws, machines, transformers, generation/transmission/distribution, measurements, basic electronics. Mechanical: thermodynamics, refrigeration & air conditioning, fluid mechanics, IC engines, steam and power plant engineering — the merit subject, so practise it chapter-wise.'],
       ['Strategy · Qualifying vs Merit', 'Clear Paper-I safely, then put maximum time into Paper-II technical accuracy: every Paper-II question carries 3 marks with −1 negative, so guessing is costly.'],
     ],
     honestyTitle: 'How These Papers Are Prepared',
     honesty:
-      'These are previous-year questions (PYQs) compiled for practice from previous-year paper collections, with the date and shift shown on every paper; answers are verified question by question and solutions are written by RailwayPrep in Hindi and English. This is a practice compilation by RailwayPrep, not an official SSC publication, and no paper here is claimed as an official paper. 23 papers are included — Civil Paper-I 12 shifts, Electrical Paper-I 7 shifts (2024, 2023, 2022) and Paper-II 2024 + 2023 for both branches. The Paper-II 2025 paper is not available as a free PDF from checked sources, so it is not included yet. Every full paper is complete and fully scored; defective questions are replaced with labelled same-concept questions and figures are recreated so the pattern stays intact. The Mechanical branch is coming next and is not claimed as live. SSC JE is separate from RRB JE — Railway JE tests are in the Railway section.',
+      'These are previous-year questions (PYQs) compiled for practice from previous-year paper collections, with the date and shift shown on every paper; answers are verified question by question and solutions are written by RailwayPrep in Hindi and English. This is a practice compilation by RailwayPrep, not an official SSC publication, and no paper here is claimed as an official paper. 31 papers are included — Civil Paper-I 12 shifts, Electrical Paper-I 7 shifts, Mechanical Paper-I 6 shifts (2024, 2023, 2022) and Paper-II 2024 + 2023 for all three branches. The Paper-II 2025 paper is not available as a free PDF from checked sources, so it is not included yet. Every full paper is complete and fully scored; defective questions are replaced with labelled same-concept questions and figures are recreated so the pattern stays intact. SSC JE is separate from RRB JE — Railway JE tests are in the Railway section.',
     faqs: [
       { q: 'What is the SSC JE exam pattern?', a: 'Paper-I: 200 questions, 200 marks, 120 minutes — Reasoning 50, General Awareness 50, Technical 100, +1 / −0.25, single timer, qualifying only. Paper-II: 100 technical questions, 300 marks, 120 minutes, +3 / −1 — Paper-II alone decides final merit.' },
       { q: 'Is SSC JE Paper-I qualifying only?', a: 'Yes, from the 2026 cycle Paper-I is qualifying/shortlisting only. Final merit is the normalised Paper-II score out of 300.' },
-      { q: 'How many Civil and Electrical papers and tests are available here?', a: '23 papers — Civil Paper-I 12 shifts, Electrical Paper-I 7 shifts (2024, 2023 and 2022) and Paper-II 2024 + 2023 for both branches — as 23 full papers, 57 sectional tests and 223 chapter-wise sets: 303 tests in total. Paper-II 2025 is not included yet because no free PDF was found.' },
-      { q: 'Which SSC JE tests are free?', a: '56 tests are free: 2024 Paper-I full and sectional tests and the 2024 Paper-II full paper for both branches, plus Part 1 of every Civil and Electrical Technical chapter set. The remaining 247 tests unlock with Pass Pro.' },
-      { q: 'Is the Mechanical branch available?', a: 'Not yet — Civil and Electrical are live now and Mechanical follows next. No Mechanical tests are claimed until they are ready.' },
+      { q: 'How many Civil, Electrical and Mechanical papers and tests are available here?', a: '31 papers — Civil Paper-I 12 shifts, Electrical Paper-I 7 shifts, Mechanical Paper-I 6 shifts (2024, 2023 and 2022) and Paper-II 2024 + 2023 for all three branches — as 31 full papers, 75 sectional tests and 305 chapter-wise sets: 411 tests in total. Paper-II 2025 is not included yet because no free PDF was found.' },
+      { q: 'Which SSC JE tests are free?', a: '83 tests are free: 2024 Paper-I full and sectional tests and the 2024 Paper-II full paper for all three branches, plus Part 1 of every Civil, Electrical and Mechanical Technical chapter set. The remaining 328 tests unlock with Pass Pro.' },
+      { q: 'Is the Mechanical branch available?', a: 'Yes — Mechanical Paper-I 6 shifts (2024, 2023 and 2022, 2 shifts each) plus Paper-II 2024 and 2023 are live, as full, sectional and chapter-wise tests.' },
       { q: 'Is SSC JE the same as RRB JE?', a: 'No. SSC JE is conducted by the Staff Selection Commission for central government departments; RRB JE is a Railway examination. Both are kept completely separate on RailwayPrep.' },
     ],
     faqTitle: 'Frequently Asked Questions',
@@ -62,21 +62,21 @@ const COPY = {
     langLabel: 'English',
   },
   hi: {
-    crumb: 'SSC JE (Civil व Electrical)',
+    crumb: 'SSC JE (Civil, Electrical व Mechanical)',
     home: 'होम',
-    badge: 'Civil + Electrical लाइव · 23 पेपर · 303 टेस्ट · 56 मुफ़्त',
-    heading: 'SSC JE Civil व Electrical मॉक टेस्ट — Paper-I + Paper-II पिछले वर्ष के पेपर',
+    badge: 'तीनों शाखाएँ लाइव · 31 पेपर · 411 टेस्ट · 83 मुफ़्त',
+    heading: 'SSC JE Civil, Electrical व Mechanical मॉक टेस्ट — Paper-I + Paper-II पिछले वर्ष के पेपर',
     intro:
-      'SSC JE (Junior Engineer) Civil व Electrical के पिछले वर्ष के पेपर शिफ्ट-दर-शिफ्ट हल करें: Civil Paper-I 12 शिफ्ट और Electrical Paper-I 7 शिफ्ट (2024, 2023 व 2022 चक्र) तथा दोनों शाखाओं के Paper-II 2024 (6 नवंबर 2024) व 2023 (4 दिसंबर 2023) — 23 पेपर, 23 फुल पेपर, 57 सेक्शनल टेस्ट और 223 अध्यायवार सेट के रूप में, द्विभाषी समाधान और लीडरबोर्ड के साथ कुल 303 टेस्ट, जिनमें 56 मुफ़्त हैं। Paper-I 120 मिनट में 200 अंकों के 200 प्रश्न का है — तर्कशक्ति 50, सामान्य जागरूकता 50 और शाखा Technical 100, +1 / −0.25, एक ही टाइमर, कोई सेक्शनल विभाजन नहीं — और यह केवल अर्हक है। Paper-II 300 अंकों के 100 शाखा तकनीकी प्रश्न का है, +3 / −1, और यही आपकी अंतिम मेरिट तय करता है, इसलिए सबसे अधिक अभ्यास समय इसी को दें। Mechanical शाखा आगे आ रही है; यहाँ SSC JE, RRB JE से पूरी तरह अलग है।',
-    chips: ['Paper-I 200 प्रश्न · 200 अंक · अर्हक', 'Paper-II 100 प्रश्न · 300 अंक · मेरिट', '+1/−0.25 Paper-I · +3/−1 Paper-II', '120 + 120 मिनट', 'हिंदी + English', 'Civil + Electrical लाइव · Mechanical आगे'],
+      'SSC JE (Junior Engineer) Civil, Electrical व Mechanical के पिछले वर्ष के पेपर शिफ्ट-दर-शिफ्ट हल करें: Civil Paper-I 12 शिफ्ट, Electrical Paper-I 7 शिफ्ट और Mechanical Paper-I 6 शिफ्ट (2024, 2023 व 2022 चक्र) तथा तीनों शाखाओं के Paper-II 2024 (6 नवंबर 2024) व 2023 (4 दिसंबर 2023) — 31 पेपर, 31 फुल पेपर, 75 सेक्शनल टेस्ट और 305 अध्यायवार सेट के रूप में, द्विभाषी समाधान और लीडरबोर्ड के साथ कुल 411 टेस्ट, जिनमें 83 मुफ़्त हैं। Paper-I 120 मिनट में 200 अंकों के 200 प्रश्न का है — तर्कशक्ति 50, सामान्य जागरूकता 50 और शाखा Technical 100, +1 / −0.25, एक ही टाइमर, कोई सेक्शनल विभाजन नहीं — और यह केवल अर्हक है। Paper-II 300 अंकों के 100 शाखा तकनीकी प्रश्न का है, +3 / −1, और यही आपकी अंतिम मेरिट तय करता है, इसलिए सबसे अधिक अभ्यास समय इसी को दें। तीनों शाखाएँ — Civil, Electrical व Mechanical — लाइव हैं; यहाँ SSC JE, RRB JE से पूरी तरह अलग है।',
+    chips: ['Paper-I 200 प्रश्न · 200 अंक · अर्हक', 'Paper-II 100 प्रश्न · 300 अंक · मेरिट', '+1/−0.25 Paper-I · +3/−1 Paper-II', '120 + 120 मिनट', 'हिंदी + English', 'Civil + Electrical + Mechanical लाइव'],
     tiles: [
       { icon: Play, title: 'Civil Paper-I — 12 शिफ्ट', desc: '2024, 2023 और 2022 चक्र, हर एक की 4 शिफ्ट — फुल पेपर और Reasoning / GA / Civil Technical सेक्शनल टेस्ट। 2024 Paper-I के सभी टेस्ट मुफ़्त हैं।', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'SSC JE टेस्ट खोलें' },
       { icon: Layers, title: 'Electrical Paper-I — 7 शिफ्ट + Paper-II', desc: 'Electrical Paper-I 2024 (1 शिफ्ट), 2023 (3 शिफ्ट) व 2022 (3 शिफ्ट) तथा Paper-II 2024 व 2023: फुल, सेक्शनल व अध्यायवार टेस्ट। 2024 पेपर मुफ़्त हैं।', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Paper-II खोलें' },
-      { icon: BookOpen, title: 'अध्यायवार Civil + Electrical अभ्यास', desc: '223 अध्याय सेट — Civil (Surveying, RCC, Soil, Hydraulics) व Electrical (Machines, Transformers, Power Systems, Measurements), सभी 23 पेपरों से जुड़े। Technical अध्याय Part 1 मुफ़्त हैं।', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'अध्याय टेस्ट खोलें' },
+      { icon: BookOpen, title: 'अध्यायवार शाखा अभ्यास', desc: '305 अध्याय सेट — Civil (Surveying, RCC, Soil, Hydraulics), Electrical (Machines, Transformers, Power Systems) व Mechanical (Thermodynamics, Refrigeration, Fluid Mechanics, IC Engines), सभी 31 पेपरों से जुड़े। Technical अध्याय Part 1 मुफ़्त हैं।', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'अध्याय टेस्ट खोलें' },
       { icon: UserPlus, title: 'मुफ़्त खाता बनाएँ', desc: 'मुफ़्त साइन अप करें और फुल, सेक्शनल व अध्यायवार SSC JE टेस्ट में अपने स्कोर, लीडरबोर्ड रैंक, स्ट्रीक और गलती नोटबुक सहेजें।', href: '/signup', tab: 'signup', cta: 'मुफ़्त साइन अप करें' },
       { icon: FileCheck2, title: 'आंसर की चेकर', desc: 'अपना SSC JE Paper-I अर्हक स्कोर और 300 में से Paper-II मेरिट अंक देखें, शाखा व श्रेणी-वार कटऑफ मार्गदर्शन के साथ।', href: '/tools/ssc-je-answer-key-calculator', tab: 'tools/ssc-je-answer-key-calculator', cta: 'चेकर खोलें' },
       { icon: Trophy, title: 'SSC लीडरबोर्ड — JE बोर्ड', desc: 'आपका हर सबमिट किया टेस्ट अपने आप लीडरबोर्ड में जुड़ता है। अलग SSC JE बोर्ड पर अपनी अखिल भारतीय रैंक देखें।', href: '/leaderboard', tab: 'leaderboard', cta: 'लीडरबोर्ड देखें' },
-      { icon: Gauge, title: 'Mechanical — आगे आ रही है', desc: 'Civil व Electrical शाखाएँ अभी लाइव हैं; Mechanical Paper-I + Paper-II आगे आएगी और अभी उसका कोई दावा नहीं है। अन्य SSC परीक्षा — GD, MTS, CGL, CHSL, Delhi Police, Selection Post व Stenographer — अलग SSC अनुभाग में हैं।', href: '/hi/ssc-gd', tab: 'hi/ssc-gd', cta: 'SSC GD खोलें', wide: true },
+      { icon: Gauge, title: 'Mechanical Paper-I — 6 शिफ्ट + Paper-II', desc: 'Mechanical Paper-I 2024, 2023 व 2022 चक्र, हर एक की 2 शिफ्ट, तथा Paper-II 2024 व 2023: फुल, सेक्शनल व अध्यायवार टेस्ट। 2024 पेपर मुफ़्त हैं। अन्य SSC परीक्षा अलग SSC अनुभाग में हैं।', href: '/mock-tests?exam=ssc-je', tab: 'mock-tests', opts: { year: 'ssc-je' }, cta: 'Mechanical टेस्ट खोलें', wide: true },
     ],
     patternTitle: 'SSC JE परीक्षा पैटर्न — Paper-I अर्हक, Paper-II मेरिट',
     patternNote: '2026 चक्र से SSC JE Paper-I केवल अर्हक/शॉर्टलिस्टिंग है और Paper-II अकेला अंतिम मेरिट तय करता है। Paper-I: 2 घंटे में 200 अंकों के 200 प्रश्न — सामान्य बुद्धिमत्ता व तर्कशक्ति 50, सामान्य जागरूकता 50 और शाखा Technical 100 — सही पर +1, गलत पर −0.25, एक ही टाइमर, कोई सेक्शनल विभाजन नहीं। Paper-II: 2 घंटे में 300 अंकों के 100 शाखा तकनीकी प्रश्न, सही पर +3, गलत पर −1; 300 में से सामान्यीकृत Paper-II स्कोर ही मेरिट है। दोनों पेपर द्विभाषी (हिंदी + English) होते हैं। 2026 चक्र में JE (Telecom) और Scientific Assistant (IMD) पद भी इसी JE परीक्षा से हैं, IMD की अलग मेरिट सूची के साथ। आधिकारिक नोटिस व तिथियों के लिए ssc.gov.in देखें — यहाँ अगले चक्र की कोई निश्चित तिथि नहीं बताई गई है।',
@@ -84,26 +84,26 @@ const COPY = {
     rows: [
       ['Paper-I', 'सामान्य बुद्धिमत्ता व तर्कशक्ति', '50', '50'],
       ['Paper-I', 'सामान्य जागरूकता', '50', '50'],
-      ['Paper-I', 'Civil / Electrical Engineering (Technical) — अर्हक पेपर कुल 200 प्रश्न / 120 मिनट / +1, −0.25', '100', '100'],
-      ['Paper-II', 'केवल Civil / Electrical Engineering (Technical) — मेरिट पेपर, 120 मिनट, +3 / −1', '100', '300'],
+      ['Paper-I', 'Civil / Electrical / Mechanical Engineering (Technical) — अर्हक पेपर कुल 200 प्रश्न / 120 मिनट / +1, −0.25', '100', '100'],
+      ['Paper-II', 'केवल Civil / Electrical / Mechanical Engineering (Technical) — मेरिट पेपर, 120 मिनट, +3 / −1', '100', '300'],
       ['कुल', 'Paper-I अर्हक + Paper-II मेरिट (/300)', '300', '200 + 300'],
     ],
     syllabusTitle: 'पेपर-दर-पेपर क्या पढ़ें',
     syllabus: [
       ['Paper-I · तर्कशक्ति (50)', 'सादृश्यता, श्रृंखला, कोडिंग-डिकोडिंग, न्यायवाक्य, बैठक व्यवस्था, दर्पण/जल प्रतिबिंब और आकृति प्रश्न — अध्याय सेट दोनों शाखाओं की सभी Paper-I शिफ्ट जोड़ते हैं।'],
       ['Paper-I · सामान्य जागरूकता (50)', 'सामान्य विज्ञान, भूगोल, भारतीय राजव्यवस्था व इतिहास, अर्थव्यवस्था, समसामयिक घटनाएँ व स्थैतिक GK।'],
-      ['Paper-I + II · शाखा Technical (100 + 100)', 'Civil: surveying, building materials, RCC व steel design, soil, hydraulics, transportation, estimating। Electrical: circuit laws, machines, transformers, generation/transmission/distribution, measurements, basic electronics — मेरिट विषय, इसलिए अध्यायवार अभ्यास करें।'],
+      ['Paper-I + II · शाखा Technical (100 + 100)', 'Civil: surveying, building materials, RCC व steel design, soil, hydraulics, transportation, estimating। Electrical: circuit laws, machines, transformers, generation/transmission/distribution, measurements, basic electronics। Mechanical: thermodynamics, refrigeration व air conditioning, fluid mechanics, IC engines, steam व power plant engineering — मेरिट विषय, इसलिए अध्यायवार अभ्यास करें।'],
       ['रणनीति · अर्हक बनाम मेरिट', 'Paper-I सुरक्षित रूप से पार करें, फिर अधिकतम समय Paper-II तकनीकी सटीकता पर लगाएँ: Paper-II का हर प्रश्न 3 अंक का है और −1 ऋणात्मक है, इसलिए अनुमान महँगा पड़ता है।'],
     ],
     honestyTitle: 'ये पेपर कैसे तैयार किए गए हैं',
     honesty:
-      'ये पिछले वर्ष के प्रश्न (PYQ) हैं, जो अभ्यास के लिए पिछले वर्ष के पेपर संग्रहों से संकलित हैं और हर पेपर पर तिथि व शिफ्ट दी गई है; हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है और समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। यह RailwayPrep का अभ्यास संकलन है, SSC का आधिकारिक प्रकाशन नहीं, और यहाँ किसी पेपर को आधिकारिक पेपर नहीं बताया गया है। 23 पेपर शामिल हैं — Civil Paper-I 12 शिफ्ट, Electrical Paper-I 7 शिफ्ट (2024, 2023, 2022) और दोनों शाखाओं के Paper-II 2024 + 2023। Paper-II 2025 पेपर जाँचे गए स्रोतों से मुफ़्त PDF के रूप में उपलब्ध नहीं है, इसलिए अभी शामिल नहीं है। हर फुल पेपर पूरा है और पूरी तरह स्कोर होता है; त्रुटिपूर्ण प्रश्नों को चिह्नित समान-अवधारणा प्रश्नों से बदला गया है और आकृतियाँ फिर से बनाई गई हैं ताकि पैटर्न बना रहे। Mechanical शाखा आगे आ रही है और लाइव नहीं बताई गई है। SSC JE, RRB JE से अलग है — Railway JE टेस्ट Railway अनुभाग में हैं।',
+      'ये पिछले वर्ष के प्रश्न (PYQ) हैं, जो अभ्यास के लिए पिछले वर्ष के पेपर संग्रहों से संकलित हैं और हर पेपर पर तिथि व शिफ्ट दी गई है; हर उत्तर प्रश्न-दर-प्रश्न सत्यापित है और समाधान RailwayPrep द्वारा हिंदी और English में लिखे गए हैं। यह RailwayPrep का अभ्यास संकलन है, SSC का आधिकारिक प्रकाशन नहीं, और यहाँ किसी पेपर को आधिकारिक पेपर नहीं बताया गया है। 31 पेपर शामिल हैं — Civil Paper-I 12 शिफ्ट, Electrical Paper-I 7 शिफ्ट, Mechanical Paper-I 6 शिफ्ट (2024, 2023, 2022) और तीनों शाखाओं के Paper-II 2024 + 2023। Paper-II 2025 पेपर जाँचे गए स्रोतों से मुफ़्त PDF के रूप में उपलब्ध नहीं है, इसलिए अभी शामिल नहीं है। हर फुल पेपर पूरा है और पूरी तरह स्कोर होता है; त्रुटिपूर्ण प्रश्नों को चिह्नित समान-अवधारणा प्रश्नों से बदला गया है और आकृतियाँ फिर से बनाई गई हैं ताकि पैटर्न बना रहे। SSC JE, RRB JE से अलग है — Railway JE टेस्ट Railway अनुभाग में हैं।',
     faqs: [
       { q: 'SSC JE का परीक्षा पैटर्न क्या है?', a: 'Paper-I: 200 प्रश्न, 200 अंक, 120 मिनट — तर्कशक्ति 50, सामान्य जागरूकता 50, Technical 100, +1 / −0.25, एक टाइमर, केवल अर्हक। Paper-II: 100 तकनीकी प्रश्न, 300 अंक, 120 मिनट, +3 / −1 — Paper-II अकेला अंतिम मेरिट तय करता है।' },
       { q: 'क्या SSC JE Paper-I केवल अर्हक है?', a: 'हाँ, 2026 चक्र से Paper-I केवल अर्हक/शॉर्टलिस्टिंग है। अंतिम मेरिट 300 में से सामान्यीकृत Paper-II स्कोर है।' },
-      { q: 'यहाँ कितने Civil व Electrical पेपर और टेस्ट उपलब्ध हैं?', a: '23 पेपर — Civil Paper-I 12 शिफ्ट, Electrical Paper-I 7 शिफ्ट (2024, 2023 व 2022) और दोनों शाखाओं के Paper-II 2024 + 2023 — 23 फुल पेपर, 57 सेक्शनल टेस्ट और 223 अध्यायवार सेट के रूप में: कुल 303 टेस्ट। Paper-II 2025 अभी शामिल नहीं है क्योंकि कोई मुफ़्त PDF नहीं मिला।' },
-      { q: 'कौन-से SSC JE टेस्ट मुफ़्त हैं?', a: '56 टेस्ट मुफ़्त हैं: दोनों शाखाओं के 2024 Paper-I फुल व सेक्शनल टेस्ट, 2024 Paper-II फुल पेपर और हर Civil व Electrical Technical अध्याय सेट का Part 1। शेष 247 टेस्ट Pass Pro से खुलते हैं।' },
-      { q: 'क्या Mechanical शाखा उपलब्ध है?', a: 'अभी नहीं — Civil व Electrical अभी लाइव हैं और Mechanical आगे आएगी। तैयार होने तक Mechanical टेस्ट का कोई दावा नहीं है।' },
+      { q: 'यहाँ कितने Civil, Electrical व Mechanical पेपर और टेस्ट उपलब्ध हैं?', a: '31 पेपर — Civil Paper-I 12 शिफ्ट, Electrical Paper-I 7 शिफ्ट, Mechanical Paper-I 6 शिफ्ट (2024, 2023 व 2022) और तीनों शाखाओं के Paper-II 2024 + 2023 — 31 फुल पेपर, 75 सेक्शनल टेस्ट और 305 अध्यायवार सेट के रूप में: कुल 411 टेस्ट। Paper-II 2025 अभी शामिल नहीं है क्योंकि कोई मुफ़्त PDF नहीं मिला।' },
+      { q: 'कौन-से SSC JE टेस्ट मुफ़्त हैं?', a: '83 टेस्ट मुफ़्त हैं: तीनों शाखाओं के 2024 Paper-I फुल व सेक्शनल टेस्ट, 2024 Paper-II फुल पेपर और हर Civil, Electrical व Mechanical Technical अध्याय सेट का Part 1। शेष 328 टेस्ट Pass Pro से खुलते हैं।' },
+      { q: 'क्या Mechanical शाखा उपलब्ध है?', a: 'हाँ — Mechanical Paper-I 6 शिफ्ट (2024, 2023 व 2022, हर एक की 2 शिफ्ट) तथा Paper-II 2024 व 2023 लाइव हैं, फुल, सेक्शनल व अध्यायवार टेस्ट के रूप में।' },
       { q: 'क्या SSC JE और RRB JE एक ही हैं?', a: 'नहीं। SSC JE कर्मचारी चयन आयोग द्वारा केंद्र सरकार विभागों के लिए है; RRB JE Railway परीक्षा है। RailwayPrep पर दोनों पूरी तरह अलग रखे गए हैं।' },
     ],
     faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
@@ -160,7 +160,7 @@ export default function SscJeLandingView({ routeKey = 'ssc-je', onNavigateTab })
               {L.badge}
             </span>
             <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold">
-              {lang === 'hi' ? 'द्विभाषी (हिंदी + English) CBT · Civil + Electrical लाइव' : 'Bilingual (Hindi + English) CBT · Civil + Electrical Live'}
+              {lang === 'hi' ? 'द्विभाषी (हिंदी + English) CBT · Civil + Electrical + Mechanical लाइव' : 'Bilingual (Hindi + English) CBT · Civil + Electrical + Mechanical Live'}
             </span>
           </div>
           <h1 className="font-display text-[27px] sm:text-[36px] font-black tracking-tight text-white leading-tight">{L.heading}</h1>

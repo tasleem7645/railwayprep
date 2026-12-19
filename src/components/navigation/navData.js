@@ -171,8 +171,8 @@ export const NAV_SSC_EXAMS = [
     id: 'ssc-je',
     label: 'SSC JE (Junior Engineer)',
     labelHi: 'SSC JE (Junior Engineer)',
-    sub: 'Civil + Electrical Paper-I + Paper-II · 23 papers · 303 tests',
-    subHi: 'Civil + Electrical Paper-I + Paper-II · 23 पेपर · 303 टेस्ट',
+    sub: 'Civil + Electrical + Mechanical Paper-I + Paper-II · 31 papers · 411 tests',
+    subHi: 'Civil + Electrical + Mechanical Paper-I + Paper-II · 31 पेपर · 411 टेस्ट',
     landing: 'ssc-je',
     testSearch: '?exam=ssc-je',
     answerKey: 'tools/ssc-je-answer-key-calculator',
@@ -270,7 +270,7 @@ const TEST_TRACKS = [
   { id: 'ssc-dp-constable', board: 'ssc', label: 'SSC Delhi Police Constable', sub: '2025 · 39 shifts · 383 tests', search: '?exam=ssc-dp-constable', landing: 'ssc-delhi-police-constable', answerKey: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
   { id: 'ssc-selection-post', board: 'ssc', label: 'SSC Selection Post', sub: 'Phase-13 · 20 papers · 201 tests', search: '?exam=ssc-selection-post', landing: 'ssc-selection-post', answerKey: 'tools/ssc-selection-post-answer-key-calculator' },
   { id: 'ssc-stenographer', board: 'ssc', label: 'SSC Stenographer Grade C & D', sub: '2025 + 2024 · 15 papers · 187 tests', search: '?exam=ssc-stenographer', landing: 'ssc-stenographer', answerKey: 'tools/ssc-stenographer-answer-key-calculator' },
-  { id: 'ssc-je', board: 'ssc', label: 'SSC JE (Junior Engineer)', sub: 'Civil + Electrical Paper-I + Paper-II · 23 papers · 303 tests', search: '?exam=ssc-je', landing: 'ssc-je', answerKey: 'tools/ssc-je-answer-key-calculator' },
+  { id: 'ssc-je', board: 'ssc', label: 'SSC JE (Junior Engineer)', sub: 'Civil + Electrical + Mechanical Paper-I + Paper-II · 31 papers · 411 tests', search: '?exam=ssc-je', landing: 'ssc-je', answerKey: 'tools/ssc-je-answer-key-calculator' },
   { id: 'ssc-si-dp-capf', board: 'ssc', label: 'SSC SI Delhi Police & CAPF', sub: 'Paper-I 20 shifts + Paper-II · 294 tests', search: '?exam=ssc-si-dp-capf', landing: 'ssc-si-delhi-police-capf', answerKey: 'tools/ssc-cpo-si-answer-key-calculator' },
 ];
 
@@ -359,7 +359,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
           item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
         ], 'PRACTICE SETS', 'Railway Test Series'),
-        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical, SI Delhi Police & CAPF — free to start', { tab: 'ssc-gd' }, [
+        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF — free to start', { tab: 'ssc-gd' }, [
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
           item('SSC CGL Tier-I Mock Tests', '53 shifts (2026) · 498 tests · 77 free', { tab: 'ssc-cgl-tier-1' }, '✨ NEW'),
