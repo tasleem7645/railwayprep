@@ -1,5 +1,5 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 7,617-test catalog (3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil + 129 SSC JE Electrical + 108 SSC JE Mechanical + 294 SSC SI Delhi Police & CAPF) loads lazily on first interaction, idle, or non-home navigation.
+// Full 7,949-test catalog (3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil + 129 SSC JE Electrical + 108 SSC JE Mechanical + 294 SSC SI Delhi Police & CAPF) loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
   total: 5867,
@@ -37,7 +37,7 @@ export const HOME_CATALOG_COUNTS = {
   'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (7,617 tests = 3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil, recounted 2026-12-18):
+// Real per-exam counts from the full catalog (7,949 tests = 3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil, recounted 2026-12-18):
 // NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27;
 // so NTPC Grad 459, NTPC UG 620); ALP 459; Group D 775 (2025 52 + 2024 723);
 // Technician 164 (Grade III 115 + Grade I 49); JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129);
@@ -224,8 +224,9 @@ export function loadFullRailwayTests() {
       import('./sscJeMechanicalTestsData'),
       import('./sscSiTestsData'),
       import('./sscJhtTestsData'),
+      import('./sscDpHcDriverTestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd, sscMts, sscCgl, sscCglTier1, sscChsl, sscChslTier2, sscDpConstable, sscSelectionPost, sscStenographer, sscJeCivil, sscJeElectrical, sscJeMechanical, sscSi, sscJht]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, ug25, g25, g24, ntpcCbt2, tech3, tech1, sscGd, sscMts, sscCgl, sscCglTier1, sscChsl, sscChslTier2, sscDpConstable, sscSelectionPost, sscStenographer, sscJeCivil, sscJeElectrical, sscJeMechanical, sscSi, sscJht, sscDpHcDriver]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -252,6 +253,9 @@ export function loadFullRailwayTests() {
         ...(sscJeMechanical.SSC_JE_MECHANICAL_TESTS || []),
         ...(sscSi.SSC_SI_TESTS || []),
         ...(sscJht.SSC_JHT_TESTS || []),
+        ...(sscDpHcDriver.SSC_DP_HC_MINISTERIAL_TESTS || []),
+        ...(sscDpHcDriver.SSC_DP_HC_AWO_TESTS || []),
+        ...(sscDpHcDriver.SSC_DP_DRIVER_TESTS || []),
       ]))
       .catch((err) => {
         catalogPromise = null;

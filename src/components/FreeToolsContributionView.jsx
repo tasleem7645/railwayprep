@@ -3,11 +3,12 @@ import { AGE_RELAXATION_CATEGORIES, RAILWAY_PAY_LEVELS, calculateRailwaySalary, 
 import { RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
 import { supabase } from '../lib/supabaseClient';
 import SscJhtDescriptiveToolView from './SscJhtDescriptiveToolView';
+import SscDpHcSkillToolView from './SscDpHcSkillToolView';
 
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
   'tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator',
-  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test','tools/ssc-jht-descriptive-practice',
+  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test','tools/ssc-jht-descriptive-practice','tools/ssc-dp-head-constable-skill-test',
   'contribute','open-question-bank',
 ];
 export const isFreeToolsRoute = (k='') => FREE_TOOL_KEYS.includes(String(k).replace(/^hi\//,''));
@@ -684,6 +685,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/ssc-chsl-typing-test' && <ChslTyping lang={lang} nav={nav} />}
     {key==='tools/ssc-stenographer-skill-test' && <StenoSkill lang={lang} nav={nav} />}
     {key==='tools/ssc-jht-descriptive-practice' && <SscJhtDescriptiveToolView onBack={() => nav('ssc-jht')} />}
+    {key==='tools/ssc-dp-head-constable-skill-test' && <SscDpHcSkillToolView onBack={() => nav('ssc-delhi-police-head-constable')} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;

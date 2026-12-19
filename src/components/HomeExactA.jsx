@@ -485,6 +485,24 @@ export default function HomeExactA({
       meta: '106 Tests  •  8 Papers  •  44 Free',
       action: () => openAction('ssc-jht'),
     },
+    {
+      id: 'ssc-dp-head-constable',
+      title: 'SSC Delhi Police Head Constable — Ministerial + AWO/TPO',
+      sub: '23 + 6 Shifts · Free Typing & Dictation Tool',
+      pill: '100 Qs · 90 Mins · +1 / −0.25',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '303 Tests  •  29 Papers  •  70 Free',
+      action: () => openAction('ssc-delhi-police-head-constable'),
+    },
+    {
+      id: 'ssc-dp-driver',
+      title: 'SSC Delhi Police Constable (Driver)',
+      sub: 'Road Sense & Traffic 50 Marks · 3 Shifts',
+      pill: 'Traffic Signs Decide Rank',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '29 Tests  •  3 Papers  •  9 Free',
+      action: () => openAction('ssc-delhi-police-driver'),
+    },
   ];
 
   const trendingItems = [
@@ -1073,7 +1091,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 7,600+ →
+              Browse All 7,940+ →
             </button>
           </div>
 

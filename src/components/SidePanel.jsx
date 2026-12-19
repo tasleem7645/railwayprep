@@ -434,6 +434,20 @@ export default function SidePanel({
             onClick={() => go({ tab: 'ssc-jht', search: '' })}
           />
           <NavItem
+            icon={ShieldCheck}
+            label="SSC Delhi Police Head Constable Mock Tests"
+            tab="ssc-delhi-police-head-constable"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-delhi-police-head-constable', search: '' })}
+          />
+          <NavItem
+            icon={ShieldCheck}
+            label="SSC Delhi Police Driver Mock Tests"
+            tab="ssc-delhi-police-driver"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-delhi-police-driver', search: '' })}
+          />
+          <NavItem
             icon={Radio}
             label="Live Contest"
             tab="live-tests"
