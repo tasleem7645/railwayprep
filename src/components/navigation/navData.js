@@ -197,6 +197,26 @@ export const NAV_SSC_EXAMS = [
     testSearch: '?exam=ssc-jht',
     answerKey: 'tools/ssc-jht-answer-key-calculator',
   },
+  {
+    id: 'ssc-dp-head-constable',
+    label: 'SSC Delhi Police Head Constable',
+    labelHi: 'SSC Delhi Police Head Constable',
+    sub: 'Ministerial 23 + AWO/TPO 6 shifts · 303 tests',
+    subHi: 'Ministerial 23 + AWO/TPO 6 शिफ्ट · 303 टेस्ट',
+    landing: 'ssc-delhi-police-head-constable',
+    testSearch: '?exam=ssc-dp-head-constable',
+    answerKey: 'tools/ssc-delhi-police-head-constable-answer-key-calculator',
+  },
+  {
+    id: 'ssc-dp-driver',
+    label: 'SSC Delhi Police Driver',
+    labelHi: 'SSC Delhi Police Driver',
+    sub: '3 shifts · 29 tests',
+    subHi: '3 शिफ्ट · 29 टेस्ट',
+    landing: 'ssc-delhi-police-driver',
+    testSearch: '?exam=ssc-dp-driver',
+    answerKey: 'tools/ssc-delhi-police-driver-answer-key-calculator',
+  },
 ];
 
 // Sub-sections shown for one SSC exam (Exams menu / Explore SSC group).
@@ -283,6 +303,8 @@ const TEST_TRACKS = [
   { id: 'ssc-je', board: 'ssc', label: 'SSC JE (Junior Engineer)', sub: 'Civil + Electrical + Mechanical Paper-I + Paper-II · 31 papers · 411 tests', search: '?exam=ssc-je', landing: 'ssc-je', answerKey: 'tools/ssc-je-answer-key-calculator' },
   { id: 'ssc-si-dp-capf', board: 'ssc', label: 'SSC SI Delhi Police & CAPF', sub: 'Paper-I 20 shifts + Paper-II · 294 tests', search: '?exam=ssc-si-dp-capf', landing: 'ssc-si-delhi-police-capf', answerKey: 'tools/ssc-cpo-si-answer-key-calculator' },
   { id: 'ssc-jht', board: 'ssc', label: 'SSC JHT (Hindi Translators)', sub: 'Paper-I 8 papers + Descriptive tool · 106 tests', search: '?exam=ssc-jht', landing: 'ssc-jht', answerKey: 'tools/ssc-jht-answer-key-calculator' },
+  { id: 'ssc-dp-head-constable', board: 'ssc', label: 'SSC Delhi Police Head Constable', sub: 'Ministerial 23 + AWO/TPO 6 shifts · 303 tests', search: '?exam=ssc-dp-head-constable', landing: 'ssc-delhi-police-head-constable', answerKey: 'tools/ssc-delhi-police-head-constable-answer-key-calculator' },
+  { id: 'ssc-dp-driver', board: 'ssc', label: 'SSC Delhi Police Driver', sub: '3 shifts · 29 tests', search: '?exam=ssc-dp-driver', landing: 'ssc-delhi-police-driver', answerKey: 'tools/ssc-delhi-police-driver-answer-key-calculator' },
 ];
 
 const RAILWAY_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'railway');

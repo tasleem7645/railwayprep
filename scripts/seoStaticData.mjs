@@ -1067,6 +1067,64 @@ EXAM_LANDING_STATIC['hi/ssc-jht'] = {
 };
 
 
+EXAM_LANDING_STATIC['ssc-delhi-police-head-constable'] = {
+  board: 'ssc', crumb: 'SSC Delhi Police Head Constable',
+  heading: 'SSC Delhi Police Head Constable Mock Tests — Ministerial + AWO/TPO, 303 Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-head-constable', label: 'SSC DP Head Constable tests (303 tests)' },
+    { href: '/tools/ssc-dp-head-constable-skill-test', label: 'Typing + dictation practice tool (free)' },
+    { href: '/tools/ssc-delhi-police-head-constable-answer-key-calculator', label: 'SSC DP Head Constable answer key checker' },
+  ],
+  guide: { href: '/ssc-delhi-police-head-constable', label: 'SSC DP Head Constable pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-delhi-police-head-constable-answer-key-calculator', label: 'SSC DP Head Constable answer key score checker' },
+  otherExam: { href: '/ssc-delhi-police-driver', label: 'SSC Delhi Police Driver' },
+  patternTitle: 'SSC Delhi Police Head Constable Exam Pattern — Ministerial & AWO/TPO CBT',
+  patternNote: 'Both CBTs: 100 questions, 100 marks, 90 minutes, +1 / -0.25, bilingual except Ministerial English (English only). Ministerial: GA 20 + Quant 20 + GI 25 + English 25 + Computer 10, typing follows. AWO/TPO: GA 20 + Science 25 + Maths 25 + Reasoning 20 + Computer 10, dictation/trade follows. Coverage: Ministerial 23 shifts + AWO/TPO 6 shifts (2022) as 303 tests (29 full + 145 sectional + 129 chapter-wise; 70 free). Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [['Ministerial','GA 20 + Quant 20 + GI 25 + English 25 + Computer 10','100','100'],['AWO/TPO','GA 20 + Science 25 + Maths 25 + Reasoning 20 + Computer 10','100','100']],
+  faqs: [['How many shifts and tests?','Ministerial 23 + AWO/TPO 6 shifts (2022): 303 tests, 70 free, plus free typing/dictation tool.'],['Marking scheme?','+1 correct, -0.25 wrong, 100 questions, 100 marks, 90 minutes.']],
+};
+EXAM_LANDING_STATIC['hi/ssc-delhi-police-head-constable'] = {
+  ...EXAM_LANDING_STATIC['ssc-delhi-police-head-constable'], lang: 'hi',
+  heading: 'SSC Delhi Police Head Constable मॉक टेस्ट — Ministerial + AWO/TPO, 303 टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-head-constable', label: 'SSC DP Head Constable टेस्ट (303 टेस्ट)' },
+    { href: '/tools/ssc-dp-head-constable-skill-test', label: 'टाइपिंग + डिक्टेशन अभ्यास टूल (मुफ़्त)' },
+    { href: '/tools/ssc-delhi-police-head-constable-answer-key-calculator', label: 'SSC DP Head Constable आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-delhi-police-head-constable', label: 'SSC DP Head Constable पैटर्न व सिलेबस' },
+  patternTitle: 'SSC Delhi Police Head Constable परीक्षा पैटर्न — Ministerial व AWO/TPO CBT',
+  patternNote: 'दोनों CBT: 100 प्रश्न, 100 अंक, 90 मिनट, +1 / -0.25, Ministerial English (केवल English) को छोड़कर द्विभाषी। Ministerial: GA 20 + Quant 20 + GI 25 + English 25 + Computer 10, फिर टाइपिंग। AWO/TPO: GA 20 + Science 25 + Maths 25 + Reasoning 20 + Computer 10, फिर डिक्टेशन/ट्रेड। कवरेज: Ministerial 23 + AWO/TPO 6 शिफ्ट (2022), 303 टेस्ट (29 फुल + 145 सेक्शनल + 129 अध्यायवार; 70 मुफ़्त)। पिछले वर्ष के प्रश्न अभ्यास के लिए संकलित हैं, SSC का आधिकारिक प्रकाशन नहीं।',
+};
+EXAM_LANDING_STATIC['ssc-delhi-police-driver'] = {
+  board: 'ssc', crumb: 'SSC Delhi Police Constable (Driver)',
+  heading: 'SSC Delhi Police Driver Mock Tests — 3 Shifts, 29 Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-driver', label: 'SSC DP Driver tests (29 tests)' },
+    { href: '/tools/ssc-delhi-police-driver-answer-key-calculator', label: 'SSC DP Driver answer key checker' },
+  ],
+  guide: { href: '/ssc-delhi-police-driver', label: 'SSC DP Driver pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-delhi-police-driver-answer-key-calculator', label: 'SSC DP Driver answer key score checker' },
+  otherExam: { href: '/ssc-delhi-police-head-constable', label: 'SSC Delhi Police Head Constable' },
+  patternTitle: 'SSC Delhi Police Driver Exam Pattern — CBE',
+  patternNote: '100 questions, 100 marks, 90 minutes, +1 / -0.25, bilingual: GA 20 + GI 20 + Numerical 10 + Road Sense, Vehicle Maintenance, Traffic Rules/Signals and Pollution 50. Coverage: 3 shifts (21 Oct 2022) as 29 tests (3 full + 12 sectional + 14 chapter-wise; 9 free). Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [['Part-A','General Awareness','20','20'],['Part-B','General Intelligence','20','20'],['Part-C','Numerical Ability','10','10'],['Part-D','Road Sense, Vehicle, Traffic Rules/Signals, Pollution','50','50']],
+  faqs: [['How many shifts and tests?','3 shifts (21 Oct 2022): 29 tests, 9 free.'],['Biggest part?','Road Sense & Traffic: 50 of 100 marks.']],
+};
+EXAM_LANDING_STATIC['hi/ssc-delhi-police-driver'] = {
+  ...EXAM_LANDING_STATIC['ssc-delhi-police-driver'], lang: 'hi',
+  heading: 'SSC Delhi Police Driver मॉक टेस्ट — 3 शिफ्ट, 29 टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-dp-driver', label: 'SSC DP Driver टेस्ट (29 टेस्ट)' },
+    { href: '/tools/ssc-delhi-police-driver-answer-key-calculator', label: 'SSC DP Driver आंसर की चेकर' },
+  ],
+  guide: { href: '/hi/ssc-delhi-police-driver', label: 'SSC DP Driver पैटर्न व सिलेबस' },
+  patternTitle: 'SSC Delhi Police Driver परीक्षा पैटर्न — CBE',
+  patternNote: '100 प्रश्न, 100 अंक, 90 मिनट, +1 / -0.25, द्विभाषी: GA 20 + GI 20 + Numerical 10 + Road Sense, Vehicle Maintenance, Traffic Rules/Signals व Pollution 50। कवरेज: 3 शिफ्ट (21 अक्टूबर 2022), 29 टेस्ट (3 फुल + 12 सेक्शनल + 14 अध्यायवार; 9 मुफ़्त)। पिछले वर्ष के प्रश्न अभ्यास के लिए संकलित हैं, SSC का आधिकारिक प्रकाशन नहीं।',
+};
+
+
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
 export const CUTOFF_STATIC_PAGES = {

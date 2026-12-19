@@ -720,6 +720,37 @@ export const EXAM_CATALOG_DEFS = [
       { key: 'pooled', label: 'Chapter-wise (All 8 Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Hindi 21 + English 17 chapter pools across all 8 papers — pick Chapter-wise mode' },
     ],
   },
+  {
+    key: 'ssc-dp-head-constable',
+    title: 'SSC Delhi Police Head Constable (Ministerial + AWO/TPO)',
+    shortTitle: 'SSC DP Head Constable',
+    badge: '303 Tests · Ministerial 23 Shifts + AWO/TPO 6 Shifts (2022)',
+    sublabel: 'Ministerial GA/Quant/GI/English/Computer + AWO/TPO GA/Science/Maths/Reasoning/Computer · Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    stages: [
+      { key: 'ministerial', label: 'Head Constable (Ministerial)', shortLabel: 'Ministerial', patternInfo: '100 Qs • 100 Marks • 90 Mins • GA 20 • Quant 20 • GI 25 • English 25 (English only) • Computer 10 • +1 / −0.25 • Typing stage follows', years: ['2022','pooled'], modes: ['full','sectional','chapter'] },
+      { key: 'awo', label: 'Head Constable (AWO/TPO)', shortLabel: 'AWO/TPO', patternInfo: '100 Qs • 100 Marks • 90 Mins • GA 20 • Science 25 • Maths 25 • Reasoning 20 • Computer 10 • +1 / −0.25 • Dictation/trade stage follows', years: ['2022','pooled'], modes: ['full','sectional','chapter'] },
+    ],
+    years: [
+      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: 'Ministerial 23 shifts 10–20 Oct + AWO/TPO 6 shifts 27–28 Oct 2022 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (Ministerial + AWO/TPO Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools across Ministerial and AWO/TPO papers — pick Chapter-wise mode' },
+    ],
+  },
+  {
+    key: 'ssc-dp-driver',
+    title: 'SSC Delhi Police Constable (Driver)',
+    shortTitle: 'SSC DP Driver',
+    badge: '29 Tests · 3 Shifts (2022)',
+    sublabel: 'GA 20 + GI 20 + Numerical 10 + Road Sense & Traffic 50 · Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    stages: [
+      { key: 'cbe', label: 'Constable (Driver) CBE', shortLabel: 'Driver CBE', patternInfo: '100 Qs • 100 Marks • 90 Mins • GA 20 • GI 20 • Numerical 10 • Road Sense/Traffic 50 • +1 / −0.25 • Driving/trade test follows', years: ['2022','pooled'], modes: ['full','sectional','chapter'] },
+    ],
+    years: [
+      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: '3 shifts held 21 Oct 2022 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (All 3 Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools across all 3 Driver papers — pick Chapter-wise mode' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -809,6 +840,17 @@ export function resolveSectionKey(test) {
     if (s.includes('civil')) return 'sscje-civil';
     if (s.includes('general awareness')) return 'sscje-ga';
     if (s.includes('reasoning') || s.includes('intelligence')) return 'sscje-reasoning';
+    return 'general';
+  }
+  if (id.startsWith('ssc-dp-hc-') || id.startsWith('ssc-dp-driver-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('road') || s.includes('traffic')) return 'dp-driver-road';
+    if (s.includes('science')) return 'dp-hc-science';
+    if (s.includes('computer')) return 'dp-hc-computer';
+    if (s.includes('english')) return 'dp-hc-english';
+    if (s.includes('quantitative') || s.includes('mathematics') || s.includes('numerical')) return 'dp-hc-maths';
+    if (s.includes('intelligence') || s.includes('reasoning')) return 'dp-hc-reasoning';
+    if (s.includes('awareness')) return 'dp-hc-ga';
     return 'general';
   }
   if (id.startsWith('ssc-jht-')) {
@@ -923,6 +965,9 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-je-electrical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'electrical-p2', modeKey, sectionKey };
   if (ey === 'ssc-je-mechanical-p1') return { examKey: 'ssc-je', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'mechanical-p1', modeKey, sectionKey };
   if (ey === 'ssc-je-mechanical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'mechanical-p2', modeKey, sectionKey };
+  if (ey === 'ssc-dp-hc-ministerial') return { examKey: 'ssc-dp-head-constable', yearKey: test.category === 'chapter-wise' ? 'pooled' : '2022', cbtKey: 'ministerial', modeKey, sectionKey };
+  if (ey === 'ssc-dp-hc-awo') return { examKey: 'ssc-dp-head-constable', yearKey: test.category === 'chapter-wise' ? 'pooled' : '2022', cbtKey: 'awo', modeKey, sectionKey };
+  if (ey === 'ssc-dp-driver') return { examKey: 'ssc-dp-driver', yearKey: test.category === 'chapter-wise' ? 'pooled' : '2022', cbtKey: 'cbe', modeKey, sectionKey };
   if (ey === 'ssc-jht-p1') return { examKey: 'ssc-jht', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'paper1', modeKey, sectionKey };
   if (ey === 'ssc-si-p1') return { examKey: 'ssc-si-dp-capf', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'paper1', modeKey, sectionKey };
   if (ey === 'ssc-si-p2') return { examKey: 'ssc-si-dp-capf', yearKey: String(test.examCycle || '2024'), cbtKey: 'paper2', modeKey, sectionKey };
@@ -1187,6 +1232,12 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-stenographer' || k === 'stenographer' || k === 'ssc-steno') {
     return { examKey: 'ssc-stenographer', yearKey: null, cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-dp-head-constable' || k === 'ssc-delhi-police-head-constable' || k === 'dp-head-constable' || k === 'ssc-dp-hc') {
+    return { examKey: 'ssc-dp-head-constable', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-dp-driver' || k === 'ssc-delhi-police-driver' || k === 'dp-driver') {
+    return { examKey: 'ssc-dp-driver', yearKey: null, cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-jht' || k === 'jht' || k === 'ssc-hindi-translator') {
     return { examKey: 'ssc-jht', yearKey: null, cbtKey: 'paper1', modeKey: null, sectionKey: null, tradeKey: null };

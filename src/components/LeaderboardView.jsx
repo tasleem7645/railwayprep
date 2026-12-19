@@ -332,6 +332,8 @@ export default function LeaderboardView({
               if (sscExam === 'ssc-je') return t.includes('ssc') && (t.includes(' je') || t.includes('junior engineer'));
               if (sscExam === 'ssc-si-dp-capf') return t.includes('sub') || t.includes('capf') || t.includes('cpo');
               if (sscExam === 'ssc-jht') return t.includes('jht') || t.includes('translator');
+              if (sscExam === 'ssc-dp-head-constable') return t.includes('head constable');
+              if (sscExam === 'ssc-dp-driver') return t.includes('driver');
               return t.includes('ssc');
             });
             list = list.map((r, i) => ({ ...r, rank: i + 1 }));
@@ -412,6 +414,10 @@ export default function LeaderboardView({
                 ? 'SSC SI Delhi Police & CAPF'
                 : sscExam === 'ssc-jht'
                 ? 'SSC JHT (Hindi Translators)'
+                : sscExam === 'ssc-dp-head-constable'
+                ? 'SSC Delhi Police Head Constable'
+                : sscExam === 'ssc-dp-driver'
+                ? 'SSC Delhi Police Driver'
               : scope === 'category' && categoryFilter !== 'all'
           ? `${categoryFilter} Category`
           : 'All-India SSC'
@@ -708,6 +714,8 @@ export default function LeaderboardView({
               { id: 'ssc-je', label: 'SSC JE' },
               { id: 'ssc-si-dp-capf', label: 'SSC SI Delhi Police' },
               { id: 'ssc-jht', label: 'SSC JHT' },
+              { id: 'ssc-dp-head-constable', label: 'SSC DP Head Constable' },
+              { id: 'ssc-dp-driver', label: 'SSC DP Driver' },
             ].map((item) => {
               const active = sscExam === item.id;
               return (
@@ -796,7 +804,7 @@ export default function LeaderboardView({
               onClick={() => onNavigateTab?.('mock-tests')}
               className="min-h-[42px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer transition"
             >
-              Browse 7,600+ CBT Mocks →
+              Browse 7,940+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -1010,7 +1018,7 @@ export default function LeaderboardView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                7,600+ CBT Mock Tests
+                7,940+ CBT Mock Tests
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
