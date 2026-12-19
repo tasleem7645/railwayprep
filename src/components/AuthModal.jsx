@@ -50,6 +50,25 @@ const userError = (message) => {
   return err;
 };
 
+// A slow network / email send must never leave the button stuck on a
+// loading label forever (19 Dec signup incident: the account was created
+// on the server but the UI never moved). After 20s we stop waiting: for
+// signup we move to the OTP step (the code email is usually already on
+// its way), for login we show a clear retry message. The underlying
+// request itself is not cancelled.
+const AUTH_TIMEOUT_MS = 20000;
+const withAuthTimeout = (promise) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => {
+        const err = new Error('auth_timeout');
+        err.isAuthTimeout = true;
+        reject(err);
+      }, AUTH_TIMEOUT_MS)
+    ),
+  ]);
+
 const friendlyAuthError = (err, fallback) => {
   if (err?.isUserFacing) return err.message;
   const raw = String(err?.message || '');
@@ -64,7 +83,7 @@ const friendlyAuthError = (err, fallback) => {
     return 'Your email is not verified yet. Please enter the verification code we sent you.';
   }
   if (/password.*(weak|short|at least|characters)|weak password/i.test(raw)) {
-    return 'Please choose a stronger password — at least 8 characters with letters and numbers.';
+    return 'Password must be at least 6 characters long — anything you like.';
   }
   if (/invalid email|email.*invalid|unable to validate email/i.test(raw)) {
     return 'Please enter a valid email address.';
@@ -134,6 +153,8 @@ export default function AuthModal({
   const [showRef, setShowRef] = useState(false);
   const [examPreferences, setExamPreferences] = useState(() => loadExamPreferences());
   const [loading, setLoading] = useState(false);
+  const [loadingLabel, setLoadingLabel] = useState('');
+  const [accountExists, setAccountExists] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
@@ -332,11 +353,10 @@ export default function AuthModal({
     }
   };
 
+  // Keep signup as easy as possible: minimum 6 characters, anything the
+  // student likes — only letters, only numbers, no special-character rule.
   const validatePassword = (pw) => {
-    const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
-    if (!pw || pw.length < 8) return 'Password must be at least 8 characters long.';
-    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must include both letters and numbers.';
-    if (common.includes(pw.toLowerCase())) return 'Please choose a less common password.';
+    if (!pw || pw.length < 6) return 'Password must be at least 6 characters long — anything you like.';
     return '';
   };
 
@@ -356,6 +376,8 @@ export default function AuthModal({
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
+    setAccountExists(false);
+    setLoadingLabel(mode === 'signup' ? 'Creating your account…' : 'Signing you in…');
     setLoading(true);
 
     try {
@@ -370,8 +392,9 @@ export default function AuthModal({
         if (mobileNumber.trim() && !cleanedMobile) {
           throw userError('Please enter a valid 10-digit Indian mobile number (starts with 6–9).');
         }
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
+        const cleanEmail = email.trim().toLowerCase();
+        const { data, error } = await withAuthTimeout(supabase.auth.signUp({
+          email: cleanEmail,
           password,
           options: {
             data: {
@@ -384,7 +407,7 @@ export default function AuthModal({
             },
             emailRedirectTo: window.location.origin,
           },
-        });
+        }));
         if (error) throw error;
         saveExamPreferences(examPreferences);
         trackEvent('sign_up', { method: cleanedMobile ? 'email_mobile' : 'email' });
@@ -392,24 +415,26 @@ export default function AuthModal({
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose?.();
         } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-          throw userError('An account with this email already exists. Please log in instead.');
+          setAccountExists(true);
+          throw userError('An account with this email already exists. Please log in instead — your email and password above will work there.');
         } else {
-          openOtpStep(email.trim());
+          openOtpStep(cleanEmail);
         }
       } else {
         const rawIdentifier = email.trim();
         if (rawIdentifier.includes('@')) {
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: rawIdentifier,
+          const cleanEmail = rawIdentifier.toLowerCase();
+          const { data, error } = await withAuthTimeout(supabase.auth.signInWithPassword({
+            email: cleanEmail,
             password,
-          });
+          }));
           if (error && /not confirmed|confirm your email|email.*confirm/i.test(error.message || '')) {
             try {
-              await supabase.auth.resend({ type: 'signup', email: rawIdentifier });
+              await supabase.auth.resend({ type: 'signup', email: cleanEmail });
             } catch {}
             openOtpStep(
-              rawIdentifier,
-              `Your email is not verified yet. We sent a new 6-digit verification code to ${rawIdentifier}.`
+              cleanEmail,
+              `Your email is not verified yet. We sent a new 6-digit verification code to ${cleanEmail}.`
             );
             return;
           }
@@ -422,9 +447,9 @@ export default function AuthModal({
           if (!normalizedMobile) {
             throw userError('Enter a valid email ID or 10-digit mobile number.');
           }
-          const { data: fnData, error: fnErr } = await supabase.functions.invoke('mobile-password-auth', {
+          const { data: fnData, error: fnErr } = await withAuthTimeout(supabase.functions.invoke('mobile-password-auth', {
             body: { identifier: normalizedMobile, password },
-          });
+          }));
           if (fnErr || !fnData?.session) {
             let serverMsg = fnData?.error || '';
             if (!serverMsg && fnErr?.context?.json) {
@@ -446,7 +471,23 @@ export default function AuthModal({
         }
       }
     } catch (err) {
-      setErrorMsg(friendlyAuthError(err, 'Authentication failed. Please check your details and password.'));
+      if (err?.isAuthTimeout && mode === 'signup') {
+        // The account is usually already created server-side and the code
+        // email on its way — move forward to the OTP step instead of
+        // leaving the student stuck or making them sign up again.
+        const targetEmail = email.trim().toLowerCase();
+        openOtpStep(
+          targetEmail,
+          `This is taking longer than usual. Your account may already be created and a 6-digit verification code sent to ${targetEmail}. Please check your inbox and spam folder and enter the code below. If it does not arrive in a minute, tap Resend code.`
+        );
+      } else if (err?.isAuthTimeout) {
+        setErrorMsg('This is taking longer than usual. Please check your internet connection and tap Sign In again.');
+      } else {
+        if (mode === 'signup' && /already registered|already exists|user already/i.test(String(err?.message || ''))) {
+          setAccountExists(true);
+        }
+        setErrorMsg(friendlyAuthError(err, 'Authentication failed. Please check your details and password.'));
+      }
     } finally {
       setLoading(false);
     }
@@ -502,6 +543,7 @@ export default function AuthModal({
     if (resendIn > 0 || loading || !otpEmail) return;
     setErrorMsg('');
     setSuccessMsg('');
+    setLoadingLabel('Sending new code…');
     setLoading(true);
     try {
       const { error } = await supabase.auth.resend({ type: 'signup', email: otpEmail });
@@ -533,6 +575,7 @@ export default function AuthModal({
       return;
     }
     otpVerifyingRef.current = true;
+    setLoadingLabel('Verifying code…');
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.verifyOtp({
@@ -575,10 +618,11 @@ export default function AuthModal({
       setErrorMsg('Please enter your registered email address first.');
       return;
     }
+    setLoadingLabel('Sending reset link…');
     setLoading(true);
     try {
       await ensureHumanCheck('auth_forgot');
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
         redirectTo: window.location.origin,
       });
       if (error) throw error;
@@ -605,6 +649,7 @@ export default function AuthModal({
       setErrorMsg('New password and confirm password do not match. Please re-enter both passwords.');
       return;
     }
+    setLoadingLabel('Updating password…');
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.updateUser({ password });
@@ -631,6 +676,7 @@ export default function AuthModal({
 
   const switchMode = (next) => {
     setMode(next);
+    setAccountExists(false);
     setErrorMsg('');
     setSuccessMsg('');
     setShowPassword(false);
@@ -658,12 +704,6 @@ export default function AuthModal({
   const labelClass = 'block text-[13px] font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1';
   const iconClass = 'w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
-  const pwScore = !password
-    ? 0
-    : (password.length >= 8 ? 1 : 0) +
-      (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) +
-      (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
-  const pwLabel = ['', 'Weak', 'Fair', 'Good'][pwScore] || '';
   const selectedExamId = examPreferences[0] || '';
 
   const googleSlot = (mode === 'login' || mode === 'signup') && (
@@ -859,6 +899,15 @@ export default function AuthModal({
           <span>{errorMsg}</span>
         </div>
       )}
+      {accountExists && mode === 'signup' && (
+        <button
+          type="button"
+          onClick={() => switchMode('login')}
+          className="mb-3.5 w-full h-11 rounded-xl bg-white dark:bg-[#1C2230] border border-[#EA580C] text-[#C24E0A] dark:text-[#FB923C] font-bold text-[14px] cursor-pointer"
+        >
+          Log in with this email
+        </button>
+      )}
       {successMsg && (
         <div
           className="mb-3.5 p-3 rounded-xl bg-slate-50 dark:bg-[#1C2230] border border-slate-200 dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] text-[12.5px] leading-relaxed flex items-start gap-2"
@@ -996,9 +1045,9 @@ export default function AuthModal({
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'login' ? 'Enter your password' : 'At least 8 characters'}
+                placeholder={mode === 'login' ? 'Enter your password' : 'At least 6 characters — anything you like'}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                minLength={6}
+                minLength={mode === 'login' ? undefined : 6}
                 required
                 className={`${inputClass} pr-11`}
               />
@@ -1012,28 +1061,10 @@ export default function AuthModal({
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            {mode !== 'login' && password.length > 0 && (
-              <div className="mt-1.5 flex items-center gap-2" aria-hidden="true">
-                {[1, 2, 3].map((i) => (
-                  <span
-                    key={i}
-                    className={`h-1 flex-1 rounded-full ${
-                      pwScore >= i
-                        ? pwScore === 1
-                          ? 'bg-red-500'
-                          : pwScore === 2
-                            ? 'bg-amber-500'
-                            : 'bg-slate-700 dark:bg-slate-300'
-                        : 'bg-[#E2E8F0] dark:bg-[#252B3B]'
-                    }`}
-                  />
-                ))}
-                {pwLabel && (
-                  <span className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
-                    {pwLabel}
-                  </span>
-                )}
-              </div>
+            {mode !== 'login' && (
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                At least 6 characters — anything you like. Only letters or only numbers is fine.
+              </p>
             )}
           </div>
         )}
@@ -1142,7 +1173,14 @@ export default function AuthModal({
           className="w-full h-11 sm:h-12 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-[15px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
         >
           {loading
-            ? 'Please wait…'
+            ? loadingLabel ||
+              (mode === 'signup'
+                ? 'Creating your account…'
+                : mode === 'login'
+                  ? 'Signing you in…'
+                  : mode === 'otp'
+                    ? 'Verifying code…'
+                    : 'Please wait…')
             : mode === 'login'
               ? 'Sign In'
               : mode === 'signup'

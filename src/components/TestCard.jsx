@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play, Lock, BarChart3, RotateCcw } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { isLoginFreeTest } from '../utils/testAccess';
 
 export default function TestCard({
   test,
@@ -48,8 +49,8 @@ export default function TestCard({
             </span>
             {accessStatus === 'open' ? (
               <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
-                {isGuestDemo
-                  ? /shift[-_\s]*1\b|set[-_\s]*1\b/i.test(`${test.title || ''} ${test.badge || ''}`)
+                {isGuestDemo || isLoginFreeTest(test)
+                  ? isGuestDemo && /shift[-_\s]*1\b|set[-_\s]*1\b/i.test(`${test.title || ''} ${test.badge || ''}`)
                     ? '🎯 FREE SHIFT-1'
                     : '🎯 FREE'
                   : 'UNLOCKED'}
