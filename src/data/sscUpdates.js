@@ -171,7 +171,7 @@ export const SSC_UPDATES = [
       { label: 'Answer key & result', value: 'After the exam ends — no official date yet', status: 'expected' },
     ],
     faqs: [],
-    funnel: { mockHref: '/ssc-chsl', mockLabel: 'SSC CHSL mock tests — 532 tests (81 free)', checkerRoute: 'tools/ssc-chsl-answer-key-calculator' },
+    funnel: { mockHref: '/ssc-chsl', mockLabel: 'SSC CHSL mock tests — 886 tests (151 free)', checkerRoute: 'tools/ssc-chsl-answer-key-calculator' },
   },
   {
     id: 'ssc-cgl-tier1-result-awaited-2026',
@@ -209,7 +209,7 @@ export const SSC_UPDATES = [
       { label: 'Apply online', value: 'Not open', status: 'expected' },
     ],
     faqs: [],
-    funnel: { mockHref: '/ssc-gd', mockLabel: 'SSC GD mock tests — 567 tests (67 free)', checkerRoute: 'tools/ssc-gd-answer-key-calculator' },
+    funnel: { mockHref: '/ssc-gd', mockLabel: 'SSC GD mock tests — 965 tests (121 free)', checkerRoute: 'tools/ssc-gd-answer-key-calculator' },
   },
   {
     id: 'ssc-mts-2026-notification-awaited',

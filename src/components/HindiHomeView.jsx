@@ -33,7 +33,7 @@ const RAILWAY_CARDS = [
 const SSC_CARDS = [
   {
     href: '/hi/ssc-gd', route: 'hi/ssc-gd', title: 'SSC GD Constable',
-    desc: '2026 की 60 शिफ्ट के 567 टेस्ट — फुल, सेक्शनल और चैप्टर टेस्ट हिंदी + English में, 67 टेस्ट मुफ़्त।',
+    desc: '102 शिफ्ट के 965 टेस्ट — फुल, सेक्शनल और चैप्टर टेस्ट हिंदी + English में, 121 टेस्ट मुफ़्त।',
   },
   {
     href: '/hi/ssc-mts', route: 'hi/ssc-mts', title: 'SSC MTS और Havaldar',
@@ -45,7 +45,7 @@ const SSC_CARDS = [
   },
   {
     href: '/hi/ssc-chsl', route: 'hi/ssc-chsl', title: 'SSC CHSL (Tier-I + Tier-II)',
-    desc: 'Tier-I 2025 की 50 शिफ्ट के 469 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 63 टेस्ट — कुल 532 टेस्ट हिंदी + English में, 81 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
+    desc: 'Tier-I 86 शिफ्ट के 808 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 886 टेस्ट हिंदी + English में, 151 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
   },
   {
     href: '/hi/ssc-delhi-police-constable', route: 'hi/ssc-delhi-police-constable', title: 'SSC Delhi Police Constable',

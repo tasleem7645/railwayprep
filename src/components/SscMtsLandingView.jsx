@@ -22,7 +22,7 @@ const COPY = {
       { icon: Layers, title: 'Session + Sectional + Chapter-wise', desc: '72 session tests, 144 sectional tests and 157 chapter-wise sets. Every chapter Part 1 is free.', href: '/mock-tests?exam=ssc-mts', tab: 'mock-tests', opts: { year: 'ssc-mts' }, cta: 'Browse 409 Tests' },
       { icon: FileCheck2, title: 'Answer Key Checker', desc: 'Check your SSC MTS Session-I qualifying status, Session-II merit score and expected cutoff after the exam.', href: '/tools/ssc-mts-answer-key-calculator', tab: 'tools/ssc-mts-answer-key-calculator', cta: 'Open Checker' },
       { icon: Gauge, title: 'Railway Daily Quiz', desc: 'Railway-focused daily quiz: 10 bilingual questions every day to keep Maths, Reasoning and GK sharp.', href: '/daily-quiz', tab: 'daily-quiz', cta: 'Play Today’s Quiz' },
-      { icon: Layers, title: 'Other SSC Exams — SSC GD Constable', desc: 'Preparing for SSC GD as well? 567 tests from 60 shifts of the 2026 cycle — full mocks, sectional and chapter-wise sets.', href: '/ssc-gd', tab: 'ssc-gd', cta: 'Open SSC GD', wide: true },
+      { icon: Layers, title: 'Other SSC Exams — SSC GD Constable', desc: 'Preparing for SSC GD as well? 965 tests from 102 shifts (2026 + 2025 cycles) — full mocks, sectional and chapter-wise sets.', href: '/ssc-gd', tab: 'ssc-gd', cta: 'Open SSC GD', wide: true },
     ],
     patternTitle: 'SSC MTS CBT Exam Pattern (Two Sessions)',
     patternNote: 'One computer-based test in two sessions on the same day. Session-I (Maths + Reasoning) is qualifying only with no negative marking. Session-II (General Awareness + English) decides merit with +3 / −1. The English section is in English only; the other sections can be switched between Hindi and English.',

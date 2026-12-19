@@ -29,7 +29,7 @@ export default function PassProValueSection({
 
   const freePoints = [
     'Railway: Shift 1 mock tests free without login; Shifts 2 & 3 free after login',
-    'SSC: 67 free GD tests + 72 free MTS tests (selected shifts + chapter Part 1s)',
+    'SSC: 121 free GD tests + 72 free MTS tests (selected shifts + chapter Part 1s)',
     'Railway Daily Quiz and current-affairs practice',
     'Answer-key checking with score and shift rank estimate',
     'Study tools, calculators and NCERT revision notes',
@@ -37,7 +37,7 @@ export default function PassProValueSection({
 
   const passProPoints = [
     `Railway: 3,110+ mocks, 15 ITI trades, CBAT — unlocked for ${validityDays} days`,
-    'SSC: 3,240 mocks (GD 567 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 469 + CHSL Tier-II 63 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187)',
+    'SSC: 4,500 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 808 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187)',
     `${PYQ_COUNT_LABEL} previous-year questions with solutions`,
     'Complete smart notes, formula vault & reading progress',
     'Answer-key analysis: marks distribution, top 10 & PDF export',

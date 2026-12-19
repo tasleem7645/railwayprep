@@ -428,7 +428,7 @@ export default function HomeExactA({
       sub: 'CHSL (10+2) · Tier-I Shifts + Tier-II PYQ + Typing',
       pill: 'Merit 360',
       pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-      meta: '532 Tests  •  Tier-I 469 + Tier-II 63  •  81 Free',
+      meta: '886 Tests  •  Tier-I 808 + Tier-II 78  •  151 Free',
       action: () => openAction('ssc-chsl'),
     },
     {

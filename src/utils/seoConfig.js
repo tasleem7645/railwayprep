@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28 & 29 Dec exams (29 Dec slip live 19 Dec), Section Controller result 813 reported with scorecard link live from 19 Dec, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28 & 29 Dec exams (29 Dec slip live 19 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
@@ -1190,7 +1190,7 @@ export const SEO_ROUTES = [
     path: '/ssc-chsl',
     title: 'SSC CHSL Mock Tests: Tier-I 50 Shifts + Tier-II PYQ Papers & Typing | RailwayPrep PRO',
     description:
-      'SSC CHSL (10+2) mock tests: Tier-I 86 shifts (2025 cycle 50 + 2024 cycle 36) as 808 tests plus Tier-II previous-year papers 2025, 2024, 2023 and 2022 as 78 full, sectional and chapter-wise tests — 532 tests, 81 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
+      'SSC CHSL (10+2) mock tests: Tier-I 86 shifts (2025 cycle 50 + 2024 cycle 36) as 808 tests plus Tier-II previous-year papers 2025, 2024, 2023 and 2022 as 78 full, sectional and chapter-wise tests — 886 tests, 151 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
     keywords:
       'SSC CHSL mock test, SSC CHSL Tier 1 previous year paper, SSC CHSL Tier 2 previous year paper, SSC CHSL test series, SSC CHSL typing test, SSC CHSL exam pattern, SSC CHSL 10+2',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
@@ -1516,7 +1516,7 @@ export const SEO_ROUTES = [
     lang: 'hi',
     title: 'SSC GD कांस्टेबल मॉक टेस्ट 2026: 60 शिफ्ट, पैटर्न और सिलेबस हिंदी में | RailwayPrep PRO',
     description:
-      'SSC GD कांस्टेबल पिछले वर्ष के पेपर: 2026 की 60 शिफ्ट, 567 द्विभाषी फुल, सेक्शनल और अध्यायवार टेस्ट (67 मुफ़्त)। पैटर्न 80 प्रश्न, 160 अंक, 60 मिनट, +2 / −0.25, Part-D English या हिंदी।',
+      'SSC GD कांस्टेबल पिछले वर्ष के पेपर: 102 शिफ्ट, 965 द्विभाषी फुल, सेक्शनल और अध्यायवार टेस्ट (121 मुफ़्त)। पैटर्न 80 प्रश्न, 160 अंक, 60 मिनट, +2 / −0.25, Part-D English या हिंदी।',
     keywords: 'SSC GD मॉक टेस्ट हिंदी, SSC GD पिछले वर्ष पेपर, SSC GD कांस्टेबल टेस्ट सीरीज़, SSC GD परीक्षा पैटर्न हिंदी',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
@@ -1556,7 +1556,7 @@ export const SEO_ROUTES = [
     lang: 'hi',
     title: 'SSC CHSL मॉक टेस्ट: Tier-I 50 शिफ्ट + Tier-II PYQ पेपर व टाइपिंग हिंदी में | RailwayPrep PRO',
     description:
-      'SSC CHSL (10+2) मॉक टेस्ट: Tier-I 2025 चक्र (12–30 नवंबर 2025 में आयोजित) की 50 शिफ्ट के 469 टेस्ट तथा Tier-II पिछले वर्ष के पेपर 2024, 2023 व 2022 के 63 फुल, सेक्शनल और अध्यायवार टेस्ट — कुल 532 टेस्ट, 81 मुफ़्त, मुफ़्त टाइपिंग अभ्यास सहित। Tier-I 100 प्रश्न / 200 अंक, 15+15+15+15 टाइमर, +2 / −0.50, केवल शॉर्टलिस्टिंग; Tier-II 135 प्रश्न, मेरिट 360, +3 / −1, Computer व टाइपिंग अर्हक, English अनुभाग केवल English।',
+      'SSC CHSL (10+2) मॉक टेस्ट: Tier-I 86 शिफ्ट के 808 टेस्ट तथा Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 886 टेस्ट, 151 मुफ़्त, मुफ़्त टाइपिंग अभ्यास सहित। Tier-I 100 प्रश्न / 200 अंक, 15+15+15+15 टाइमर, +2 / −0.50, केवल शॉर्टलिस्टिंग; Tier-II 135 प्रश्न, मेरिट 360, +3 / −1, Computer व टाइपिंग अर्हक, English अनुभाग केवल English।',
     keywords: 'SSC CHSL मॉक टेस्ट हिंदी, SSC CHSL Tier 1 पिछले वर्ष पेपर, SSC CHSL Tier 2 पिछले वर्ष पेपर, SSC CHSL टाइपिंग टेस्ट, SSC CHSL टेस्ट सीरीज़, SSC CHSL परीक्षा पैटर्न हिंदी',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
