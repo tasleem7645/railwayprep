@@ -656,7 +656,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${isSscLanding ? L.railwayPyq : L.pyq}</a>
         </p>
         ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 17 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)'}</h2>
+          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 19 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)'}</h2>
           <ul>
             <li><strong>${landing.lang === 'hi' ? 'Graduate CBT-1 परीक्षा (CEN 06/2026)' : 'Graduate CBT-1 exam (CEN 06/2026)'}:</strong> ${landing.lang === 'hi' ? '23, 24, 28, 29, 30, 31 दिसंबर 2026 (संभावित कार्यक्रम)' : '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)'}</li>
             <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? '23–24 दिसंबर वालों के लिए लाइव; 28 दिसंबर वालों के लिए लगभग 18 दिसंबर, बाकी चरणवार' : 'Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise'}</li>
@@ -1146,7 +1146,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
           <section style="margin-top:18px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 17 Dec 2026)</h2>
+            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)</h2>
             <ul>
               <li><strong>Graduate CBT-1 exam (CEN 06/2026):</strong> 23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)</li>
               <li><strong>City intimation slip:</strong> Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise</li>
