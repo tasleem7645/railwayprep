@@ -623,7 +623,7 @@ export const TOOL_SUBROUTES = [
     path: '/tools/rrb-admit-card-links',
     title: 'RRB NTPC Admit Card 2026 Out for 23 Dec Exam — E-Call Letter Direct Link',
     description:
-      'NTPC Graduate CBT-1 (23–31 Dec 2026): e-call letter reported out on 19 Dec for 23 Dec candidates, city slip live. Official RRB link, login steps, SC/ST travel authority and free NTPC mock test.',
+      'NTPC Graduate CBT-1 (23–31 Dec 2026): e-call letter reported out on 19 Dec for 23 Dec candidates, city slip out for 23, 24, 28 & 29 Dec exams. Official RRB link, login steps, SC/ST travel authority and free NTPC mock test.',
     keywords: 'RRB NTPC city intimation slip 2026, CEN 06/2026 exam city, RRB admit card direct link, 21 RRB official website list',
     changefreq: 'daily',
     priority: '0.92',
@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip live (CBT 23–31 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28 & 29 Dec exams (29 Dec slip live 19 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
@@ -1090,7 +1090,7 @@ export const SEO_ROUTES = [
     path: '/rrb-ntpc',
     title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'NTPC Graduate CBT-1 (CEN 06/2026) on 23, 24, 28–31 Dec 2026: city slip live, admit card out for 23 Dec exam. CBT-1/CBT-2 pattern, syllabus, free bilingual mock tests and previous-year questions.',
+      'NTPC Graduate CBT-1 (CEN 06/2026) on 23, 24, 28–31 Dec 2026: city slip out for 23, 24, 28 & 29 Dec exams, admit card out for 23 Dec exam. CBT-1/CBT-2 pattern, syllabus, free bilingual mock tests and previous-year questions.',
     keywords:
       'RRB NTPC CBT 1 pattern, RRB NTPC syllabus, NTPC Graduate mock test, NTPC UG mock test, RRB NTPC previous year questions',
     changefreq: 'weekly',
