@@ -1029,7 +1029,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 6,650+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,750+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1039,9 +1039,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (6,650+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    title: 'Railway & SSC CBT Mock Tests (6,750+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
     description:
-      'Attempt 6,650+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      'Attempt 6,750+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1223,11 +1223,11 @@ export const SEO_ROUTES = [
   {
     routeKey: 'ssc-je',
     path: '/ssc-je',
-    title: 'SSC JE Civil & Electrical Mock Tests: Paper-I + Paper-II Previous-Year Papers | RailwayPrep PRO',
+    title: 'SSC JE Civil, Electrical & Mechanical Mock Tests: Paper-I + Paper-II Previous-Year Papers | RailwayPrep PRO',
     description:
-      'SSC JE (Junior Engineer) Civil and Electrical previous-year papers: Civil Paper-I 12 shifts + Electrical Paper-I 7 shifts (2024, 2023, 2022) + Paper-II 2024 and 2023 for both branches as 303 full, sectional and chapter-wise tests (56 free), bilingual Hindi + English. Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Branch Technical 100, +1 / −0.25, qualifying only; Paper-II 100 branch technical questions, 300 marks, +3 / −1, alone decides merit. Mechanical branch coming next; separate from RRB JE.',
+      'SSC JE (Junior Engineer) Civil, Electrical and Mechanical previous-year papers: Civil Paper-I 12 shifts + Electrical Paper-I 7 shifts + Mechanical Paper-I 6 shifts (2024, 2023, 2022) + Paper-II 2024 and 2023 for all three branches as 411 full, sectional and chapter-wise tests (83 free), bilingual Hindi + English. Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Branch Technical 100, +1 / −0.25, qualifying only; Paper-II 100 branch technical questions, 300 marks, +3 / −1, alone decides merit. All three branches live; separate from RRB JE.',
     keywords:
-      'SSC JE mock test, SSC JE Civil previous year paper, SSC JE Electrical previous year paper, SSC JE Paper 1, SSC JE Paper 2, Junior Engineer Civil Electrical test series, SSC JE exam pattern',
+      'SSC JE mock test, SSC JE Civil previous year paper, SSC JE Electrical previous year paper, SSC JE Mechanical previous year paper, SSC JE Paper 1, SSC JE Paper 2, Junior Engineer Civil Electrical Mechanical test series, SSC JE exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1578,10 +1578,10 @@ export const SEO_ROUTES = [
   {
     routeKey: 'hi/ssc-je',
     path: '/hi/ssc-je',
-    title: 'SSC JE Civil व Electrical मॉक टेस्ट: Paper-I + Paper-II पिछले वर्ष के पेपर हिंदी में | RailwayPrep PRO',
+    title: 'SSC JE Civil, Electrical व Mechanical मॉक टेस्ट: Paper-I + Paper-II पिछले वर्ष के पेपर हिंदी में | RailwayPrep PRO',
     description:
-      'SSC JE (Junior Engineer) Civil व Electrical पिछले वर्ष के पेपर: Civil Paper-I 12 शिफ्ट + Electrical Paper-I 7 शिफ्ट (2024, 2023, 2022) + दोनों शाखाओं के Paper-II 2024 व 2023, कुल 303 फुल, सेक्शनल और अध्यायवार टेस्ट (56 मुफ़्त), हिंदी + English द्विभाषी। Paper-I 200 प्रश्न, 200 अंक, 120 मिनट, तर्कशक्ति 50 + सामान्य जागरूकता 50 + शाखा Technical 100, +1 / −0.25, केवल अर्हक; Paper-II 100 शाखा तकनीकी प्रश्न, 300 अंक, +3 / −1, यही मेरिट तय करता है। Mechanical शाखा आगे आ रही है; RRB JE से अलग।',
-    keywords: 'SSC JE मॉक टेस्ट हिंदी, SSC JE Civil पिछले वर्ष पेपर, SSC JE Electrical पिछले वर्ष पेपर, SSC JE Paper 1 हिंदी, SSC JE Paper 2, Junior Engineer Civil Electrical टेस्ट सीरीज़',
+      'SSC JE (Junior Engineer) Civil, Electrical व Mechanical पिछले वर्ष के पेपर: Civil Paper-I 12 शिफ्ट + Electrical Paper-I 7 शिफ्ट + Mechanical Paper-I 6 शिफ्ट (2024, 2023, 2022) + तीनों शाखाओं के Paper-II 2024 व 2023, कुल 411 फुल, सेक्शनल और अध्यायवार टेस्ट (83 मुफ़्त), हिंदी + English द्विभाषी। Paper-I 200 प्रश्न, 200 अंक, 120 मिनट, तर्कशक्ति 50 + सामान्य जागरूकता 50 + शाखा Technical 100, +1 / −0.25, केवल अर्हक; Paper-II 100 शाखा तकनीकी प्रश्न, 300 अंक, +3 / −1, यही मेरिट तय करता है। तीनों शाखाएँ लाइव; RRB JE से अलग।',
+    keywords: 'SSC JE मॉक टेस्ट हिंदी, SSC JE Civil पिछले वर्ष पेपर, SSC JE Electrical पिछले वर्ष पेपर, SSC JE Mechanical पिछले वर्ष पेपर, SSC JE Paper 1 हिंदी, SSC JE Paper 2, Junior Engineer Civil Electrical Mechanical टेस्ट सीरीज़',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1714,7 +1714,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,650+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,750+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
