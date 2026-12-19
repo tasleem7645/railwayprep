@@ -59,7 +59,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Accessible & Affordable Learning Model',
           paragraphs: [
-            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 6,860+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
+            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 7,600+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
           ],
         },
         {
@@ -323,7 +323,7 @@ export function getLegalPolicySections() {
         {
           heading: '5. Editorial Corrections & Institutional Feedback',
           paragraphs: [
-            `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 6,860+ mock papers and 21,483+ bilingual PYQ explanations.`,
+            `Teachers, coaching educators, and students who wish to report an answer-key discrepancy, syllabus update, copyright concern, or broken link can write directly to ${meta.supportEmail}. Validated academic corrections are prioritised across our 7,600+ mock papers and 21,483+ bilingual PYQ explanations.`,
           ],
         },
       ],

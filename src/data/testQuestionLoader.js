@@ -20,6 +20,7 @@ const questionModules = import.meta.glob([
   // SSC GD 2026 shift files + pooled chapter files.
   './sscgd/*.json',
   './sscgd/chapters/*.json',
+  './sscgd/chapters-2025/*.json',
   // SSC MTS 2025 shift files + pooled chapter files.
   './sscmts/*.json',
   './sscmts/chapters/*.json',
@@ -32,6 +33,8 @@ const questionModules = import.meta.glob([
   // SSC CHSL Tier-I 2025 shift files + pooled chapter files.
   './sscchsl/*.json',
   './sscchsl/chapters/*.json',
+  './sscchsl/chapters-2024/*.json',
+  './sscchsl/chapters-tier2-2025/*.json',
   // SSC CHSL Tier-II paper files (in sscchsl/) + pooled chapter files.
   './sscchsl/chapters-tier2/*.json',
   // SSC Delhi Police Constable 2025 shift files + pooled chapter files.

@@ -1,14 +1,16 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 6,865-test catalog (3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil + 129 SSC JE Electrical + 108 SSC JE Mechanical + 294 SSC SI Delhi Police & CAPF) loads lazily on first interaction, idle, or non-home navigation.
+// Full 7,617-test catalog (3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil + 129 SSC JE Electrical + 108 SSC JE Mechanical + 294 SSC SI Delhi Police & CAPF) loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
   total: 5867,
   'ssc-gd-2026': 567,
+  'ssc-gd-2025': 398,
   'ssc-mts-2025': 409,
   'ssc-cgl-tier1-2026': 498,
   'ssc-cgl-tier2': 160,
   'ssc-chsl-2025': 469,
-  'ssc-chsl-tier2': 63,
+  'ssc-chsl-2024': 339,
+  'ssc-chsl-tier2': 78,
   'ssc-dp-constable-2025': 383,
   'ssc-selection-post-matric': 70,
   'ssc-selection-post-hs': 70,
@@ -35,11 +37,11 @@ export const HOME_CATALOG_COUNTS = {
   'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (6,865 tests = 3,117 RRB + 567 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 469 SSC CHSL Tier-I + 63 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil, recounted 2026-12-18):
+// Real per-exam counts from the full catalog (7,617 tests = 3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 808 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil, recounted 2026-12-18):
 // NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27;
 // so NTPC Grad 459, NTPC UG 620); ALP 459; Group D 775 (2025 52 + 2024 723);
 // Technician 164 (Grade III 115 + Grade I 49); JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129);
-// RPF 366 (SI 113 + Constable 253); SSC GD 567; SSC MTS 409; SSC CGL Tier-I 498 (53 full + 212 sectional + 233 chapter); SSC CGL Tier-II 160 (13 full + 44 sectional + 103 chapter); SSC CHSL Tier-I 469 (50 full + 200 sectional + 219 chapter); SSC CHSL Tier-II 63 (4 full + 20 sectional + 39 chapter); SSC Delhi Police Constable 383 (39 full + 165 sectional incl. 9 partial-shift + 179 chapter, 30 chapters; 60 free / 323 PRO); SSC Selection Post Phase-13 201 (20 full + 80 sectional + 101 chapter, 46 level-wise chapters; Matriculation 70 + Higher Secondary 70 + Graduation 61; 61 free / 140 PRO); SSC Stenographer Grade C&D 187 (15 full + 45 sectional + 127 chapter; 37 free / 150 PRO); SSC JE Civil 174 (14 full + 36 sectional + 124 chapter, 41 chapters; 32 free / 142 PRO); SSC JE Electrical 129 (9 full + 21 sectional + 99 chapter, 61 chapters; 24 free / 105 PRO); SSC JE Mechanical 108 (8 full + 18 sectional + 82 chapter, 51 chapters; 27 free / 81 PRO); SSC SI Delhi Police & CAPF 294 (22 full + 88 sectional + 184 chapter, 18 chapters; 38 free / 256 PRO). SSC total 3,748.
+// RPF 366 (SI 113 + Constable 253); SSC GD 965 (2026 567 + 2025 398); SSC MTS 409; SSC CGL Tier-I 498 (53 full + 212 sectional + 233 chapter); SSC CGL Tier-II 160 (13 full + 44 sectional + 103 chapter); SSC CHSL Tier-I 808 (2025 469 + 2024 339); SSC CHSL Tier-II 78; SSC Delhi Police Constable 383 (39 full + 165 sectional incl. 9 partial-shift + 179 chapter, 30 chapters; 60 free / 323 PRO); SSC Selection Post Phase-13 201 (20 full + 80 sectional + 101 chapter, 46 level-wise chapters; Matriculation 70 + Higher Secondary 70 + Graduation 61; 61 free / 140 PRO); SSC Stenographer Grade C&D 187 (15 full + 45 sectional + 127 chapter; 37 free / 150 PRO); SSC JE Civil 174 (14 full + 36 sectional + 124 chapter, 41 chapters; 32 free / 142 PRO); SSC JE Electrical 129 (9 full + 21 sectional + 99 chapter, 61 chapters; 24 free / 105 PRO); SSC JE Mechanical 108 (8 full + 18 sectional + 82 chapter, 51 chapters; 27 free / 81 PRO); SSC SI Delhi Police & CAPF 294 (22 full + 88 sectional + 184 chapter, 18 chapters; 38 free / 256 PRO). SSC total 4,500.
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
@@ -48,10 +50,10 @@ export const HOME_EXAM_TEST_COUNTS = {
   technician: 164,
   je: 274,
   rpf: 366,
-  'ssc-gd': 567,
+  'ssc-gd': 965,
   'ssc-mts': 409,
   'ssc-cgl': 658,
-  'ssc-chsl': 532,
+  'ssc-chsl': 886,
   'ssc-dp-constable': 383,
   'ssc-selection-post': 201,
   'ssc-stenographer': 187,

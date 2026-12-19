@@ -1150,7 +1150,7 @@ export const SEO_ROUTES = [
     path: '/ssc-gd',
     title: 'SSC GD Constable Mock Tests 2026: 60 Shifts, Pattern & Syllabus | RailwayPrep PRO',
     description:
-      'SSC GD Constable previous-year papers: 60 shifts of 2026 as 567 bilingual full, sectional and chapter-wise tests (67 free). Pattern 80 questions, 160 marks, 60 minutes, +2 / −0.25, Part-D English or Hindi.',
+      'SSC GD Constable previous-year papers: 102 shifts (2026: 60, 2025: 42) as 965 bilingual full, sectional and chapter-wise tests (121 free). Pattern 80 questions, 160 marks, 60 minutes, +2 / −0.25, Part-D English or Hindi.',
     keywords:
       'SSC GD mock test, SSC GD previous year paper, SSC GD Constable test series, SSC GD shift wise paper 2026, SSC GD exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
@@ -1190,7 +1190,7 @@ export const SEO_ROUTES = [
     path: '/ssc-chsl',
     title: 'SSC CHSL Mock Tests: Tier-I 50 Shifts + Tier-II PYQ Papers & Typing | RailwayPrep PRO',
     description:
-      'SSC CHSL (10+2) mock tests: Tier-I 50 shifts of the 2025 cycle (held 12–30 Nov 2025) as 469 tests plus Tier-II previous-year papers 2024, 2023 and 2022 as 63 full, sectional and chapter-wise tests — 532 tests, 81 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
+      'SSC CHSL (10+2) mock tests: Tier-I 86 shifts (2025 cycle 50 + 2024 cycle 36) as 808 tests plus Tier-II previous-year papers 2025, 2024, 2023 and 2022 as 78 full, sectional and chapter-wise tests — 532 tests, 81 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
     keywords:
       'SSC CHSL mock test, SSC CHSL Tier 1 previous year paper, SSC CHSL Tier 2 previous year paper, SSC CHSL test series, SSC CHSL typing test, SSC CHSL exam pattern, SSC CHSL 10+2',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
@@ -1739,7 +1739,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,860+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 7,600+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
