@@ -944,6 +944,7 @@ const FREE_PAGE_COPY = [
   ['tools/ssc-cgl-dest-typing-test', 'SSC CGL DEST Typing Practice — 2,000 Key Depressions in 15 Minutes', 'SSC CGL DEST टाइपिंग अभ्यास — 15 मिनट में 2,000 की-डिप्रेशन', 'Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes, key-depression count and error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. Qualifying test, no login required.', 'मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, की-डिप्रेशन गिनती और UR 20%, OBC/EWS 25% व अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-chsl-typing-test', 'SSC CHSL Typing / Skill Practice — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'SSC CHSL टाइपिंग / स्किल अभ्यास — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm in Mangal font (10 minutes), DEO skill 8,000 and 15,000 key depressions per hour (15 minutes), with speed and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm Mangal फ़ॉन्ट में (10 मिनट), DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा (15 मिनट), गति और त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-stenographer-skill-test', 'SSC Stenographer Dictation Skill Tool — Grade C 100 wpm, Grade D 80 wpm', 'SSC Stenographer डिक्टेशन स्किल टूल — Grade C 100 wpm, Grade D 80 wpm', 'Free SSC Stenographer Grade C & D dictation skill practice: 10-minute dictation at 100 wpm (Grade C) and 80 wpm (Grade D) in English and Hindi, then transcription typing with official time presets (C 40/55 min, D 50/65 min, Hindi Mangal) and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC Stenographer Grade C व D डिक्टेशन स्किल अभ्यास: English व हिंदी में 100 wpm (Grade C) और 80 wpm (Grade D) पर 10 मिनट डिक्टेशन, फिर आधिकारिक समय (C 40/55 मिनट, D 50/65 मिनट, हिंदी Mangal) में ट्रांसक्रिप्शन टाइपिंग, त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-jht-descriptive-practice', 'SSC JHT Paper-II Descriptive Practice — Translation + Essays, 10 Sets', 'SSC JHT Paper-II Descriptive अभ्यास — अनुवाद + निबंध, 10 सेट', 'Free SSC JHT Paper-II descriptive practice: Hindi to English and English to Hindi translation plus Hindi and English essays in the 200-marks, 2-hour pattern, 10 original RailwayPrep sets with model translations, key terms, essay outlines, rubric and a 120-minute timer. Practice sets, not previous-year papers. No login required.', 'मुफ़्त SSC JHT Paper-II descriptive अभ्यास: 200 अंक, 2 घंटे पैटर्न में हिंदी से English और English से हिंदी अनुवाद, हिंदी व English निबंध, मॉडल अनुवाद, मुख्य शब्द, निबंध रूपरेखा, rubric और 120 मिनट टाइमर सहित 10 मौलिक RailwayPrep सेट। अभ्यास सेट हैं, पिछले वर्ष के पेपर नहीं। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test', 'Railway Typing Test', 'रेलवे टाइपिंग टेस्ट', 'Check your 60-second typing speed and accuracy for railway typing tests. No login required.', 'रेलवे टाइपिंग टेस्ट के लिए 60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute', 'Fix Questions, Earn Points — Student Contribution', 'प्रश्न सुधारें, पॉइंट अर्जित करें — छात्र योगदान', 'Correct an error, or submit a new question or notes, and earn points after review. 100 points give 7 days of Pass Pro.', 'कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें। 100 पॉइंट पर 7 दिन का Pass Pro मिलता है।'],
   ['open-question-bank', 'Open Question Bank for Teachers and Blogs', 'शिक्षकों और ब्लॉग के लिए खुला प्रश्न बैंक', 'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link.', 'शिक्षक, ब्लॉग और चैनल RailwayPrep के खुले पिछले वर्ष प्रश्न पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -1029,7 +1030,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 6,750+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,860+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1039,9 +1040,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (6,750+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    title: 'Railway & SSC CBT Mock Tests (6,860+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
     description:
-      'Attempt 6,750+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      'Attempt 6,860+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1238,6 +1239,16 @@ export const SEO_ROUTES = [
       'SSC Sub-Inspector (Delhi Police & CAPF) previous-year papers: Paper-I 20 shifts (2025: 2 genuine 9 Dec shifts, 2024: 9, 2023: 9; 2025 Similar Papers rejected) + Paper-II English 2023 and 2024 cycle papers as 294 full, sectional and chapter-wise tests (38 free), bilingual Hindi + English. Papers held on Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Quantitative Aptitude 50 + English 50 (English only), +1 / −0.25; Paper-II English 200 questions. 2026 pattern changed: Paper-I 100 questions with 15+15+15+15 sectional timer (shortlisting), Paper-II 160 questions / 320 marks decides merit. 1,871 vacancies in 2026; Paper-I held 23–28 Nov 2026, result awaited.',
     keywords:
       'SSC SI Delhi Police mock test, SSC CPO previous year paper, SSC CAPF SI test series, Delhi Police Sub Inspector paper, SSC SI Paper 1, SSC SI Paper 2 English, SSC CPO exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-jht',
+    path: '/ssc-jht',
+    title: 'SSC JHT Mock Tests: Paper-I 8 Papers + Descriptive Practice Tool | RailwayPrep PRO',
+    description:
+      'SSC Combined Hindi Translators (JHT) Paper-I previous-year papers 2025, 2024, 2023, 2022, 2020, 2019, 2018 cycle and 2017 as 106 full, sectional and chapter-wise tests (44 free). Paper-I 200 questions, 200 marks, 60+60 sectional timer, Part-I General Hindi 100 (Hindi only) + Part-II General English 100 (English only), +1 / −0.25. Free Paper-II descriptive practice tool: translation both ways + Hindi and English essays, 10 original sets with model answers. Final merit 50% Paper-I + 100% Paper-II. 2026: 303 vacancies, Paper-I result 17 Dec 2026, 2,488 shortlisted for Paper-II.',
+    keywords:
+      'SSC JHT mock test, SSC Junior Hindi Translator previous year paper, SSC JHT Paper 1, SSC JHT Paper 2 descriptive, Hindi translator test series, SSC JHT exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1595,6 +1606,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-jht',
+    path: '/hi/ssc-jht',
+    lang: 'hi',
+    title: 'SSC JHT मॉक टेस्ट: Paper-I 8 पेपर + Descriptive अभ्यास टूल हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Combined Hindi Translators (JHT) Paper-I पिछले वर्ष के पेपर 2025, 2024, 2023, 2022, 2020, 2019, 2018 चक्र व 2017, कुल 106 फुल, सेक्शनल और अध्यायवार टेस्ट (44 मुफ़्त)। Paper-I 200 प्रश्न, 200 अंक, 60+60 सेक्शनल टाइमर, Part-I General Hindi 100 (केवल हिंदी) + Part-II General English 100 (केवल English), +1 / −0.25। मुफ़्त Paper-II descriptive अभ्यास टूल: दोनों ओर अनुवाद + हिंदी व English निबंध, मॉडल उत्तरों सहित 10 मौलिक सेट। अंतिम मेरिट Paper-I का 50% + Paper-II का 100%। 2026: 303 रिक्तियाँ, Paper-I परिणाम 17 दिसंबर 2026, 2,488 शॉर्टलिस्ट।',
+    keywords: 'SSC JHT मॉक टेस्ट हिंदी, SSC Junior Hindi Translator पिछले वर्ष पेपर, SSC JHT Paper 1 हिंदी, SSC JHT Paper 2 descriptive, हिंदी अनुवादक टेस्ट सीरीज़',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1714,7 +1735,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,750+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,860+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1997,8 +2018,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf', 'ssc-jht',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf', 'hi/ssc-jht',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -2037,6 +2058,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-je': { en: '/ssc-je', hi: '/hi/ssc-je' },
   'ssc-si-delhi-police-capf': { en: '/ssc-si-delhi-police-capf', hi: '/hi/ssc-si-delhi-police-capf' },
   'hi/ssc-si-delhi-police-capf': { en: '/ssc-si-delhi-police-capf', hi: '/hi/ssc-si-delhi-police-capf' },
+  'ssc-jht': { en: '/ssc-jht', hi: '/hi/ssc-jht' },
+  'hi/ssc-jht': { en: '/ssc-jht', hi: '/hi/ssc-jht' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },

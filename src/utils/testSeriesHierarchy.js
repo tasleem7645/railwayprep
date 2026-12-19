@@ -69,6 +69,8 @@ export const SECTION_LABELS = {
   'si-ga': { label: 'General Knowledge & General Awareness (Part-B)', short: 'General Awareness' },
   'si-quant': { label: 'Quantitative Aptitude (Part-C)', short: 'Quant' },
   'si-english': { label: 'English Language & Comprehension (English only)', short: 'English' },
+  'jht-hindi': { label: 'Part-I General Hindi (Hindi only)', short: 'General Hindi' },
+  'jht-english': { label: 'Part-II General English (English only)', short: 'General English' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -689,6 +691,35 @@ export const EXAM_CATALOG_DEFS = [
       { key: 'pooled', label: 'Chapter-wise (Paper-I + Paper-II Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across Paper-I and Paper-II papers — pick Chapter-wise mode' },
     ],
   },
+  {
+    key: 'ssc-jht',
+    title: 'SSC JHT (Combined Hindi Translators)',
+    shortTitle: 'SSC JHT',
+    badge: '106 Tests · Paper-I 8 Papers (2025–2017) + Descriptive Tool',
+    sublabel: 'Paper-I General Hindi 100 + General English 100 · 60+60 sectional timer · Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    stages: [
+      {
+        key: 'paper1',
+        label: 'Paper-I (General Hindi + General English)',
+        shortLabel: 'Paper-I',
+        patternInfo: '200 Qs • 200 Marks • 120 Mins • Part-I General Hindi 100 (Hindi only) • Part-II General English 100 (English only) • +1 / −0.25 • 60+60 sectional timer with Submit Section',
+        years: ['2025', '2024', '2023', '2022', '2020', '2019', '2018', '2017', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      { key: '2025', label: '2025 Exam Cycle', shortLabel: '2025', subtitle: 'Paper-I held 12 Aug 2025 • Full + Sectional (FREE)' },
+      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: 'Paper-I held 9 Dec 2024 • Full + Sectional (FREE)' },
+      { key: '2023', label: '2023 Exam Cycle', shortLabel: '2023', subtitle: 'Paper-I held 16 Oct 2023 • Full + Sectional' },
+      { key: '2022', label: '2022 Exam Cycle', shortLabel: '2022', subtitle: 'Paper-I held 1 Oct 2022 • Full + Sectional' },
+      { key: '2020', label: '2020 Exam Cycle', shortLabel: '2020', subtitle: 'Paper-I held 19 Nov 2020 • Full + Sectional' },
+      { key: '2019', label: '2019 Exam Cycle', shortLabel: '2019', subtitle: 'Paper-I held 26 Nov 2019 • Full + Sectional' },
+      { key: '2018', label: '2018 Exam Cycle', shortLabel: '2018', subtitle: 'Paper-I held 13 Jan 2019 • Full + Sectional' },
+      { key: '2017', label: '2017 Exam Cycle', shortLabel: '2017', subtitle: 'Paper-I held 15 Jun 2017 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (All 8 Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Hindi 21 + English 17 chapter pools across all 8 papers — pick Chapter-wise mode' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -778,6 +809,12 @@ export function resolveSectionKey(test) {
     if (s.includes('civil')) return 'sscje-civil';
     if (s.includes('general awareness')) return 'sscje-ga';
     if (s.includes('reasoning') || s.includes('intelligence')) return 'sscje-reasoning';
+    return 'general';
+  }
+  if (id.startsWith('ssc-jht-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english')) return 'jht-english';
+    if (s.includes('hindi')) return 'jht-hindi';
     return 'general';
   }
   if (id.startsWith('ssc-si-dp-capf-')) {
@@ -886,6 +923,7 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-je-electrical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'electrical-p2', modeKey, sectionKey };
   if (ey === 'ssc-je-mechanical-p1') return { examKey: 'ssc-je', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'mechanical-p1', modeKey, sectionKey };
   if (ey === 'ssc-je-mechanical-p2') return { examKey: 'ssc-je', yearKey: String(test.examCycle || '2024'), cbtKey: 'mechanical-p2', modeKey, sectionKey };
+  if (ey === 'ssc-jht-p1') return { examKey: 'ssc-jht', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'paper1', modeKey, sectionKey };
   if (ey === 'ssc-si-p1') return { examKey: 'ssc-si-dp-capf', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'paper1', modeKey, sectionKey };
   if (ey === 'ssc-si-p2') return { examKey: 'ssc-si-dp-capf', yearKey: String(test.examCycle || '2024'), cbtKey: 'paper2', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
@@ -1149,6 +1187,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-stenographer' || k === 'stenographer' || k === 'ssc-steno') {
     return { examKey: 'ssc-stenographer', yearKey: null, cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-jht' || k === 'jht' || k === 'ssc-hindi-translator') {
+    return { examKey: 'ssc-jht', yearKey: null, cbtKey: 'paper1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-si-dp-capf' || k === 'ssc-si' || k === 'ssc-cpo' || k === 'ssc-cpo-si' || k === 'si-delhi-police') {
     return { examKey: 'ssc-si-dp-capf', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };

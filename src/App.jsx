@@ -231,7 +231,7 @@ const AdminPanel = lazyWithRetry(() => import('./components/AdminPanel'), lazy);
 const FREE_TOOLS_ROUTE_KEYS = [
   'tools/free-railway-tools', 'tools/railway-eligibility-checker',
   'tools/railway-salary-calculator', 'tools/railway-marks-normalisation-calculator',
-  'tools/rrb-zone-finder', 'tools/railway-typing-test', 'tools/ssc-cgl-dest-typing-test', 'tools/ssc-chsl-typing-test', 'tools/ssc-stenographer-skill-test',
+  'tools/rrb-zone-finder', 'tools/railway-typing-test', 'tools/ssc-cgl-dest-typing-test', 'tools/ssc-chsl-typing-test', 'tools/ssc-stenographer-skill-test', 'tools/ssc-jht-descriptive-practice',
   'contribute', 'open-question-bank',
 ];
 const REACH_ROUTE_KEYS = ['daily-quiz-widget', 'telegram-daily-question'];
@@ -337,7 +337,7 @@ function RouteLoadingFallback({ route }) {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#111827] dark:text-[#E2E8F0] tabular-nums">
-                  6,750+ CBT Mocks
+                  6,860+ CBT Mocks
                 </span>
               </div>
               <div className="space-y-2.5">

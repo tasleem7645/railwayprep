@@ -424,6 +424,13 @@ export default function SidePanel({
             onClick={() => go({ tab: 'ssc-si-delhi-police-capf', search: '' })}
           />
           <NavItem
+            icon={ShieldCheck}
+            label="SSC JHT Hindi Translators Mock Tests"
+            tab="ssc-jht"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-jht', search: '' })}
+          />
+          <NavItem
             icon={Radio}
             label="Live Contest"
             tab="live-tests"
