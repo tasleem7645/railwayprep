@@ -34,7 +34,10 @@ import {
   ChevronUp,
   Menu,
   LogOut,
+  Send,
 } from 'lucide-react';
+import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { FacebookIcon, YoutubeIcon } from './SocialIcons';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { isUserAdmin } from '../lib/supabaseConfig';
@@ -626,6 +629,26 @@ export default function SidePanel({
         <div className="space-y-0.5">
           <NavItem icon={Settings} label={user ? 'Dashboard & Settings' : 'Account & Settings'} onClick={openAccount} />
           <NavItem icon={HelpCircle} label="Help & Support" tab="support" onClick={() => go({ tab: 'support', search: '' })} />
+          <div className="flex items-center gap-2 px-1 pt-2 pb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400 mr-1">Follow us</span>
+            {[
+              { label: 'RailwayPrep on Telegram', href: MONETIZATION_CONFIG.community?.telegramChannelUrl, Icon: Send, bg: 'bg-[#229ED9] hover:bg-[#1B8AC2]' },
+              { label: 'RailwayPrep on YouTube', href: MONETIZATION_CONFIG.community?.youtubeChannelUrl, Icon: YoutubeIcon, bg: 'bg-[#FF0000] hover:bg-[#D90000]' },
+              { label: 'RailwayPrep on Facebook', href: MONETIZATION_CONFIG.community?.facebookPageUrl, Icon: FacebookIcon, bg: 'bg-[#1877F2] hover:bg-[#1466D6]' },
+            ].filter((s) => s.href).map(({ label, href, Icon, bg }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className={`inline-flex items-center justify-center w-9 h-9 rounded-[10px] ${bg} text-white transition-colors rp-keep-white`}
+              >
+                <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           {!isAndroidApp() && (
             <NavItem
               icon={Smartphone}
