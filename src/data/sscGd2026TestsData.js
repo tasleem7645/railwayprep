@@ -21122,5 +21122,14833 @@ export const SSC_GD_2026_TESTS = [
    ],
    "reindex": true
   }
+ },
+{
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 04 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "04 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 04 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 04 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 04 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 04 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 04 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "04 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 04 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 04 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 04 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 04 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 04 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "04 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 04 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 04 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 04 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-04-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 04 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "04 Feb 2025",
+  "shiftName": "04 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-04-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 05 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "05 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 05 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 05 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 05 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 05 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 05 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "05 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 05 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 05 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 05 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 05 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 05 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "05 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 05 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 05 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 05 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-05-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 05 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "05 Feb 2025",
+  "shiftName": "05 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-05-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 06 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "06 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 06 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 06 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 06 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 06 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 06 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "06 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 06 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 06 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 06 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 06 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 06 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "06 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 06 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 06 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 06 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-06-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 06 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "06 Feb 2025",
+  "shiftName": "06 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-06-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 07 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "07 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 07 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 07 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 07 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 07 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 07 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "07 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 07 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 07 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 07 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 07 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 07 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "07 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 07 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 07 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 07 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-07-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 07 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "07 Feb 2025",
+  "shiftName": "07 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-07-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 10 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "10 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 10 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 10 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 10 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 10 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 10 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "10 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 10 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 10 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 10 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 10 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 10 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "10 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 10 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 10 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 10 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-10-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 10 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "10 Feb 2025",
+  "shiftName": "10 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-10-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 11 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "11 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 11 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 11 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 11 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 11 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 11 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "11 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 11 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 11 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 11 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 11 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 11 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "11 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 11 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 11 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 11 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-11-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 11 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "11 Feb 2025",
+  "shiftName": "11 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-11-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 12 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "12 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 12 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 12 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 12 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 12 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 12 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "12 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 12 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 12 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 12 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 12 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 12 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "12 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 12 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 12 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 12 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-12-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 12 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "12 Feb 2025",
+  "shiftName": "12 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-12-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 13 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "13 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 13 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 13 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 13 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 13 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 13 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "13 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 13 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 13 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 13 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 13 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 13 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "13 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 13 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 13 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 13 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-13-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 13 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "13 Feb 2025",
+  "shiftName": "13 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-13-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 17 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "17 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 17 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 17 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 17 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 17 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 17 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "17 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 17 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 17 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 17 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 17 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 17 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "17 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 17 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 17 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 17 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-17-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 17 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "17 Feb 2025",
+  "shiftName": "17 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-17-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 18 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "18 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 18 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 18 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 18 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 18 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 18 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "18 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 18 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 18 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 18 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 18 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 18 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "18 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 18 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 18 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 18 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-18-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 18 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "18 Feb 2025",
+  "shiftName": "18 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-18-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 19 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "19 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 19 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 19 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 19 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 19 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 19 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "19 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 19 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 19 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 19 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 19 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 19 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "19 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 19 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 19 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 19 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-19-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 19 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "19 Feb 2025",
+  "shiftName": "19 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-19-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 20 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "20 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 20 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 20 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 20 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 20 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 20 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "20 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 20 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 20 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 20 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 20 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 20 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "20 Feb 2025 Shift 3 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 20 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 20 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 20 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-20-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 20 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "20 Feb 2025",
+  "shiftName": "20 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-20-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 21 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "21 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 21 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 21 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 21 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 21 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 21 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "21 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 21 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 21 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 21 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 21 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 21 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "21 Feb 2025 Shift 3 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 21 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 21 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 21 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-21-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 21 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "21 Feb 2025",
+  "shiftName": "21 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-21-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift1",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 25 Feb 2025 Shift 1 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "25 Feb 2025 Shift 1 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 1",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift1.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift1-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 25 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift1.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift1-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 25 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift1.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift1-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 25 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift1.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift1-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 25 Feb 2025 Shift 1",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 1",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift1.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift2",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 25 Feb 2025 Shift 2 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "25 Feb 2025 Shift 2 • Full Paper (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 2",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift2.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift2-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 25 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift2.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift2-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 25 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift2.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift2-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 25 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift2.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift2-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 25 Feb 2025 Shift 2",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (PRO)",
+  "badgeColor": "blue",
+  "isFreeDemo": false,
+  "accessTier": "pass",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 2",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift2.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift3",
+  "category": "full-mock",
+  "title": "SSC GD Constable 2025: 25 Feb 2025 Shift 3 (Full Paper)",
+  "subTitle": "80 Qs • 60 Mins • Reasoning, GK, Maths + English/Hindi (Part-D choice)",
+  "badge": "25 Feb 2025 Shift 3 • Full Paper (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 3",
+  "durationMinutes": 60,
+  "totalQuestions": 80,
+  "maxMarks": 160,
+  "sections": [
+   "General Intelligence & Reasoning",
+   "General Knowledge & General Awareness",
+   "Elementary Mathematics",
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20,
+   "General Knowledge & General Awareness": 20,
+   "Elementary Mathematics": 20,
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Reasoning: 20 | GK: 20 | Maths: 20 | English/Hindi: 20",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift3.json",
+   "partDVariantChoice": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift3-reasoning",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Reasoning Sectional — 25 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Intelligence & Reasoning",
+  "badge": "Sectional • Reasoning (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Intelligence & Reasoning"
+  ],
+  "sectionDistribution": {
+   "General Intelligence & Reasoning": 20
+  },
+  "sectionSummary": "Pure General Intelligence & Reasoning (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift3.json",
+   "sectionFilter": "General Intelligence & Reasoning",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift3-gk",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: GK & General Awareness Sectional — 25 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • General Knowledge & General Awareness",
+  "badge": "Sectional • GK & General Awareness (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "General Knowledge & General Awareness"
+  ],
+  "sectionDistribution": {
+   "General Knowledge & General Awareness": 20
+  },
+  "sectionSummary": "Pure General Knowledge & General Awareness (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift3.json",
+   "sectionFilter": "General Knowledge & General Awareness",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift3-maths",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: Elementary Mathematics Sectional — 25 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • Elementary Mathematics",
+  "badge": "Sectional • Elementary Mathematics (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "Elementary Mathematics"
+  ],
+  "sectionDistribution": {
+   "Elementary Mathematics": 20
+  },
+  "sectionSummary": "Pure Elementary Mathematics (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift3.json",
+   "sectionFilter": "Elementary Mathematics",
+   "reindex": true
+  }
+ },
+ {
+  "examYear": "ssc-gd-2025",
+  "examCycle": "2025",
+  "exam": "SSC GD Constable 2025",
+  "stage": "CBT",
+  "positiveMarks": 2,
+  "negativeMarks": 0.25,
+  "id": "ssc-gd-2025-2025-02-25-shift3-partd",
+  "category": "sectional",
+  "title": "SSC GD Constable 2025: English / Hindi (Part-D) Sectional — 25 Feb 2025 Shift 3",
+  "subTitle": "20 Qs • 15 Mins • English ya Hindi variant choose karo",
+  "badge": "Sectional • Part-D (FREE)",
+  "badgeColor": "emerald",
+  "isFreeDemo": true,
+  "accessTier": "free",
+  "shiftDate": "25 Feb 2025",
+  "shiftName": "25 Feb 2025 Shift 3",
+  "durationMinutes": 15,
+  "totalQuestions": 20,
+  "maxMarks": 40,
+  "sections": [
+   "English / Hindi"
+  ],
+  "sectionDistribution": {
+   "English / Hindi": 20
+  },
+  "sectionSummary": "Part-D English/Hindi variant (20 Official Questions)",
+  "questionSource": {
+   "file": "./sscgd/sscGd2025-2025-02-25-shift3.json",
+   "slice": [
+    60,
+    100
+   ],
+   "partDVariantChoice": true,
+   "reindex": true
+  }
+ },
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-geometry-mensuration-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-geometry-mensuration",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC GD Constable 2025 CBT: Geometry & Mensuration — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 43 Qs",
+ "badge": "Chapter Part 1/2 • Geometry & Mensuration (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-geometry-mensuration.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
  }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-geometry-mensuration-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-geometry-mensuration",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 43,
+ "title": "SSC GD Constable 2025 CBT: Geometry & Mensuration — Part 2 of 2",
+ "subTitle": "18 Qs • 14 Mins • Elementary Mathematics • Chapter pool 43 Qs",
+ "badge": "Chapter Part 2/2 • Geometry & Mensuration (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geometry & Mensuration",
+ "durationMinutes": 14,
+ "totalQuestions": 18,
+ "maxMarks": 36,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 18
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (18 of 43 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-geometry-mensuration.json",
+  "slice": [
+   25,
+   43
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-number-system-hcf-lcm-divisibility-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-number-system-hcf-lcm-divisibility",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 117,
+ "title": "SSC GD Constable 2025 CBT: Number System (HCF, LCM & Divisibility) — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 117 Qs",
+ "badge": "Chapter Part 1/5 • Number System (HCF, LCM & Divisibility) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number System (HCF, LCM & Divisibility)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 117 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-number-system-hcf-lcm-divisibility.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-number-system-hcf-lcm-divisibility-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-number-system-hcf-lcm-divisibility",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 117,
+ "title": "SSC GD Constable 2025 CBT: Number System (HCF, LCM & Divisibility) — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 117 Qs",
+ "badge": "Chapter Part 2/5 • Number System (HCF, LCM & Divisibility) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number System (HCF, LCM & Divisibility)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 117 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-number-system-hcf-lcm-divisibility.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-number-system-hcf-lcm-divisibility-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-number-system-hcf-lcm-divisibility",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 117,
+ "title": "SSC GD Constable 2025 CBT: Number System (HCF, LCM & Divisibility) — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 117 Qs",
+ "badge": "Chapter Part 3/5 • Number System (HCF, LCM & Divisibility) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number System (HCF, LCM & Divisibility)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 117 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-number-system-hcf-lcm-divisibility.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-number-system-hcf-lcm-divisibility-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-number-system-hcf-lcm-divisibility",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 117,
+ "title": "SSC GD Constable 2025 CBT: Number System (HCF, LCM & Divisibility) — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 117 Qs",
+ "badge": "Chapter Part 4/5 • Number System (HCF, LCM & Divisibility) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number System (HCF, LCM & Divisibility)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 117 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-number-system-hcf-lcm-divisibility.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-number-system-hcf-lcm-divisibility-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-number-system-hcf-lcm-divisibility",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 117,
+ "title": "SSC GD Constable 2025 CBT: Number System (HCF, LCM & Divisibility) — Part 5 of 5",
+ "subTitle": "17 Qs • 13 Mins • Elementary Mathematics • Chapter pool 117 Qs",
+ "badge": "Chapter Part 5/5 • Number System (HCF, LCM & Divisibility) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number System (HCF, LCM & Divisibility)",
+ "durationMinutes": 13,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 17
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (17 of 117 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-number-system-hcf-lcm-divisibility.json",
+  "slice": [
+   100,
+   117
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-percentage-discount-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-percentage-discount",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 107,
+ "title": "SSC GD Constable 2025 CBT: Percentage & Discount — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 107 Qs",
+ "badge": "Chapter Part 1/5 • Percentage & Discount (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Percentage & Discount",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 107 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-percentage-discount.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-percentage-discount-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-percentage-discount",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 107,
+ "title": "SSC GD Constable 2025 CBT: Percentage & Discount — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 107 Qs",
+ "badge": "Chapter Part 2/5 • Percentage & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Percentage & Discount",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 107 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-percentage-discount.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-percentage-discount-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-percentage-discount",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 107,
+ "title": "SSC GD Constable 2025 CBT: Percentage & Discount — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 107 Qs",
+ "badge": "Chapter Part 3/5 • Percentage & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Percentage & Discount",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 107 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-percentage-discount.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-percentage-discount-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-percentage-discount",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 107,
+ "title": "SSC GD Constable 2025 CBT: Percentage & Discount — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 107 Qs",
+ "badge": "Chapter Part 4/5 • Percentage & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Percentage & Discount",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 107 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-percentage-discount.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-percentage-discount-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-percentage-discount",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 107,
+ "title": "SSC GD Constable 2025 CBT: Percentage & Discount — Part 5 of 5",
+ "subTitle": "7 Qs • 5 Mins • Elementary Mathematics • Chapter pool 107 Qs",
+ "badge": "Chapter Part 5/5 • Percentage & Discount (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Percentage & Discount",
+ "durationMinutes": 5,
+ "totalQuestions": 7,
+ "maxMarks": 14,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 7
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (7 of 107 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-percentage-discount.json",
+  "slice": [
+   100,
+   107
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-profit-loss-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-profit-loss",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 105,
+ "title": "SSC GD Constable 2025 CBT: Profit & Loss — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 105 Qs",
+ "badge": "Chapter Part 1/5 • Profit & Loss (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Profit & Loss",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 105 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-profit-loss.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-profit-loss-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-profit-loss",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 105,
+ "title": "SSC GD Constable 2025 CBT: Profit & Loss — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 105 Qs",
+ "badge": "Chapter Part 2/5 • Profit & Loss (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Profit & Loss",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 105 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-profit-loss.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-profit-loss-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-profit-loss",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 105,
+ "title": "SSC GD Constable 2025 CBT: Profit & Loss — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 105 Qs",
+ "badge": "Chapter Part 3/5 • Profit & Loss (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Profit & Loss",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 105 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-profit-loss.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-profit-loss-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-profit-loss",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 105,
+ "title": "SSC GD Constable 2025 CBT: Profit & Loss — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 105 Qs",
+ "badge": "Chapter Part 4/5 • Profit & Loss (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Profit & Loss",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 105 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-profit-loss.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-profit-loss-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-profit-loss",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 105,
+ "title": "SSC GD Constable 2025 CBT: Profit & Loss — Part 5 of 5",
+ "subTitle": "5 Qs • 5 Mins • Elementary Mathematics • Chapter pool 105 Qs",
+ "badge": "Chapter Part 5/5 • Profit & Loss (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Profit & Loss",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 10,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 5
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (5 of 105 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-profit-loss.json",
+  "slice": [
+   100,
+   105
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 1 of 6",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 1/6 • Ratio, Proportion, Average & Mixture (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 2 of 6",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 2/6 • Ratio, Proportion, Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 3 of 6",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 3/6 • Ratio, Proportion, Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 4 of 6",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 4/6 • Ratio, Proportion, Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 5 of 6",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 5/6 • Ratio, Proportion, Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-ratio-proportion-average-mixture-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-ratio-proportion-average-mixture",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 135,
+ "title": "SSC GD Constable 2025 CBT: Ratio, Proportion, Average & Mixture — Part 6 of 6",
+ "subTitle": "10 Qs • 8 Mins • Elementary Mathematics • Chapter pool 135 Qs",
+ "badge": "Chapter Part 6/6 • Ratio, Proportion, Average & Mixture (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Ratio, Proportion, Average & Mixture",
+ "durationMinutes": 8,
+ "totalQuestions": 10,
+ "maxMarks": 20,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 10
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (10 of 135 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-ratio-proportion-average-mixture.json",
+  "slice": [
+   125,
+   135
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simple-compound-interest-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simple-compound-interest",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 124,
+ "title": "SSC GD Constable 2025 CBT: Simple & Compound Interest — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 124 Qs",
+ "badge": "Chapter Part 1/5 • Simple & Compound Interest (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 124 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simple-compound-interest.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simple-compound-interest-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simple-compound-interest",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 124,
+ "title": "SSC GD Constable 2025 CBT: Simple & Compound Interest — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 124 Qs",
+ "badge": "Chapter Part 2/5 • Simple & Compound Interest (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 124 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simple-compound-interest.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simple-compound-interest-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simple-compound-interest",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 124,
+ "title": "SSC GD Constable 2025 CBT: Simple & Compound Interest — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 124 Qs",
+ "badge": "Chapter Part 3/5 • Simple & Compound Interest (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 124 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simple-compound-interest.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simple-compound-interest-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simple-compound-interest",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 124,
+ "title": "SSC GD Constable 2025 CBT: Simple & Compound Interest — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 124 Qs",
+ "badge": "Chapter Part 4/5 • Simple & Compound Interest (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 124 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simple-compound-interest.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simple-compound-interest-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simple-compound-interest",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 124,
+ "title": "SSC GD Constable 2025 CBT: Simple & Compound Interest — Part 5 of 5",
+ "subTitle": "24 Qs • 18 Mins • Elementary Mathematics • Chapter pool 124 Qs",
+ "badge": "Chapter Part 5/5 • Simple & Compound Interest (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simple & Compound Interest",
+ "durationMinutes": 18,
+ "totalQuestions": 24,
+ "maxMarks": 48,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 24
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (24 of 124 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simple-compound-interest.json",
+  "slice": [
+   100,
+   124
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simplification-bodmas-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simplification-bodmas",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Simplification & BODMAS — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 69 Qs",
+ "badge": "Chapter Part 1/3 • Simplification & BODMAS (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simplification & BODMAS",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simplification-bodmas.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simplification-bodmas-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simplification-bodmas",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Simplification & BODMAS — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 69 Qs",
+ "badge": "Chapter Part 2/3 • Simplification & BODMAS (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simplification & BODMAS",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simplification-bodmas.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-simplification-bodmas-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-simplification-bodmas",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Simplification & BODMAS — Part 3 of 3",
+ "subTitle": "19 Qs • 14 Mins • Elementary Mathematics • Chapter pool 69 Qs",
+ "badge": "Chapter Part 3/3 • Simplification & BODMAS (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Simplification & BODMAS",
+ "durationMinutes": 14,
+ "totalQuestions": 19,
+ "maxMarks": 38,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 19
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (19 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-simplification-bodmas.json",
+  "slice": [
+   50,
+   69
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-speed-time-distance-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-speed-time-distance",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 95,
+ "title": "SSC GD Constable 2025 CBT: Speed, Time & Distance — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 95 Qs",
+ "badge": "Chapter Part 1/4 • Speed, Time & Distance (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 95 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-speed-time-distance.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-speed-time-distance-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-speed-time-distance",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 95,
+ "title": "SSC GD Constable 2025 CBT: Speed, Time & Distance — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 95 Qs",
+ "badge": "Chapter Part 2/4 • Speed, Time & Distance (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 95 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-speed-time-distance.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-speed-time-distance-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-speed-time-distance",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 95,
+ "title": "SSC GD Constable 2025 CBT: Speed, Time & Distance — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 95 Qs",
+ "badge": "Chapter Part 3/4 • Speed, Time & Distance (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 95 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-speed-time-distance.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-speed-time-distance-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-speed-time-distance",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 95,
+ "title": "SSC GD Constable 2025 CBT: Speed, Time & Distance — Part 4 of 4",
+ "subTitle": "20 Qs • 15 Mins • Elementary Mathematics • Chapter pool 95 Qs",
+ "badge": "Chapter Part 4/4 • Speed, Time & Distance (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Speed, Time & Distance",
+ "durationMinutes": 15,
+ "totalQuestions": 20,
+ "maxMarks": 40,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 20
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (20 of 95 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-speed-time-distance.json",
+  "slice": [
+   75,
+   95
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-time-work-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-time-work",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 45,
+ "title": "SSC GD Constable 2025 CBT: Time & Work — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • Elementary Mathematics • Chapter pool 45 Qs",
+ "badge": "Chapter Part 1/2 • Time & Work (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Time & Work",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 45 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-time-work.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-elementary-mathematics-time-work-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "elementary-mathematics-time-work",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 45,
+ "title": "SSC GD Constable 2025 CBT: Time & Work — Part 2 of 2",
+ "subTitle": "20 Qs • 15 Mins • Elementary Mathematics • Chapter pool 45 Qs",
+ "badge": "Chapter Part 2/2 • Time & Work (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Time & Work",
+ "durationMinutes": 15,
+ "totalQuestions": 20,
+ "maxMarks": 40,
+ "sections": [
+  "Elementary Mathematics"
+ ],
+ "sectionDistribution": {
+  "Elementary Mathematics": 20
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (20 of 45 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/elementary-mathematics-time-work.json",
+  "slice": [
+   25,
+   45
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-antonyms-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-antonyms",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 104,
+ "title": "SSC GD Constable 2025 CBT: Antonyms — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 104 Qs",
+ "badge": "Chapter Part 1/5 • Antonyms (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Antonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 104 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-antonyms.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-antonyms-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-antonyms",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 104,
+ "title": "SSC GD Constable 2025 CBT: Antonyms — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 104 Qs",
+ "badge": "Chapter Part 2/5 • Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Antonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 104 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-antonyms.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-antonyms-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-antonyms",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 104,
+ "title": "SSC GD Constable 2025 CBT: Antonyms — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 104 Qs",
+ "badge": "Chapter Part 3/5 • Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Antonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 104 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-antonyms.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-antonyms-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-antonyms",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 104,
+ "title": "SSC GD Constable 2025 CBT: Antonyms — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 104 Qs",
+ "badge": "Chapter Part 4/5 • Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Antonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 104 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-antonyms.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-antonyms-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-antonyms",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 104,
+ "title": "SSC GD Constable 2025 CBT: Antonyms — Part 5 of 5",
+ "subTitle": "4 Qs • 5 Mins • English Language • Chapter pool 104 Qs",
+ "badge": "Chapter Part 5/5 • Antonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Antonyms",
+ "durationMinutes": 5,
+ "totalQuestions": 4,
+ "maxMarks": 8,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 4
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (4 of 104 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-antonyms.json",
+  "slice": [
+   100,
+   104
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 1,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 1 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 1/7 • Cloze Test (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 2,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 2 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 2/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 3,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 3 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 3/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 4,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 4 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 4/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 5,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 5 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 5/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 6,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 6 of 7",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 6/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 7 (25 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-cloze-test-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-cloze-test",
+ "chapterPartNo": 7,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 165,
+ "title": "SSC GD Constable 2025 CBT: Cloze Test — Part 7 of 7",
+ "subTitle": "15 Qs • 11 Mins • English Language • Chapter pool 165 Qs",
+ "badge": "Chapter Part 7/7 • Cloze Test (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Cloze Test",
+ "durationMinutes": 11,
+ "totalQuestions": 15,
+ "maxMarks": 30,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 15
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 7 (15 of 165 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-cloze-test.json",
+  "slice": [
+   150,
+   165
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-idioms-phrases-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 62,
+ "title": "SSC GD Constable 2025 CBT: Idioms & Phrases — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 62 Qs",
+ "badge": "Chapter Part 1/3 • Idioms & Phrases (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 62 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-idioms-phrases.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-idioms-phrases-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 62,
+ "title": "SSC GD Constable 2025 CBT: Idioms & Phrases — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 62 Qs",
+ "badge": "Chapter Part 2/3 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 62 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-idioms-phrases.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-idioms-phrases-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-idioms-phrases",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 62,
+ "title": "SSC GD Constable 2025 CBT: Idioms & Phrases — Part 3 of 3",
+ "subTitle": "12 Qs • 9 Mins • English Language • Chapter pool 62 Qs",
+ "badge": "Chapter Part 3/3 • Idioms & Phrases (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Idioms & Phrases",
+ "durationMinutes": 9,
+ "totalQuestions": 12,
+ "maxMarks": 24,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 12
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (12 of 62 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-idioms-phrases.json",
+  "slice": [
+   50,
+   62
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-prepositions-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-prepositions",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 13,
+ "title": "SSC GD Constable 2025 CBT: Prepositions — Part 1 of 1",
+ "subTitle": "13 Qs • 10 Mins • English Language • Chapter pool 13 Qs",
+ "badge": "Chapter Part 1/1 • Prepositions (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Prepositions",
+ "durationMinutes": 10,
+ "totalQuestions": 13,
+ "maxMarks": 26,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 13
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (13 of 13 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-prepositions.json",
+  "slice": [
+   0,
+   13
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 1,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 1 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 1/10 • Sentence Improvement & Error Spotting (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 2,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 2 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 2/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 3,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 3 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 3/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 4,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 4 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 4/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 5,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 5 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 5/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 6,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 6 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 6/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 7,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 7 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 7/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 8,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 8 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 8/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 9,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 9 of 10",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 9/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 10 (25 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   200,
+   225
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-sentence-improvement-error-spotting-part10",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-sentence-improvement-error-spotting",
+ "chapterPartNo": 10,
+ "chapterPartCount": 10,
+ "chapterTotalQuestions": 248,
+ "title": "SSC GD Constable 2025 CBT: Sentence Improvement & Error Spotting — Part 10 of 10",
+ "subTitle": "23 Qs • 17 Mins • English Language • Chapter pool 248 Qs",
+ "badge": "Chapter Part 10/10 • Sentence Improvement & Error Spotting (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sentence Improvement & Error Spotting",
+ "durationMinutes": 17,
+ "totalQuestions": 23,
+ "maxMarks": 46,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 23
+ },
+ "sectionSummary": "Chapter-wise Part 10 of 10 (23 of 248 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-sentence-improvement-error-spotting.json",
+  "slice": [
+   225,
+   248
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-spelling-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 84,
+ "title": "SSC GD Constable 2025 CBT: Spelling — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 84 Qs",
+ "badge": "Chapter Part 1/4 • Spelling (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Spelling",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 84 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-spelling.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-spelling-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 84,
+ "title": "SSC GD Constable 2025 CBT: Spelling — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 84 Qs",
+ "badge": "Chapter Part 2/4 • Spelling (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Spelling",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 84 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-spelling.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-spelling-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 84,
+ "title": "SSC GD Constable 2025 CBT: Spelling — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 84 Qs",
+ "badge": "Chapter Part 3/4 • Spelling (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Spelling",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 84 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-spelling.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-spelling-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-spelling",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 84,
+ "title": "SSC GD Constable 2025 CBT: Spelling — Part 4 of 4",
+ "subTitle": "9 Qs • 7 Mins • English Language • Chapter pool 84 Qs",
+ "badge": "Chapter Part 4/4 • Spelling (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Spelling",
+ "durationMinutes": 7,
+ "totalQuestions": 9,
+ "maxMarks": 18,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 9
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (9 of 84 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-spelling.json",
+  "slice": [
+   75,
+   84
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-synonyms-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 80,
+ "title": "SSC GD Constable 2025 CBT: Synonyms — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 80 Qs",
+ "badge": "Chapter Part 1/4 • Synonyms (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Synonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 80 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-synonyms.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-synonyms-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 80,
+ "title": "SSC GD Constable 2025 CBT: Synonyms — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 80 Qs",
+ "badge": "Chapter Part 2/4 • Synonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Synonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 80 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-synonyms.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-synonyms-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 80,
+ "title": "SSC GD Constable 2025 CBT: Synonyms — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 80 Qs",
+ "badge": "Chapter Part 3/4 • Synonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Synonyms",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 80 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-synonyms.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-synonyms-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-synonyms",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 80,
+ "title": "SSC GD Constable 2025 CBT: Synonyms — Part 4 of 4",
+ "subTitle": "5 Qs • 5 Mins • English Language • Chapter pool 80 Qs",
+ "badge": "Chapter Part 4/4 • Synonyms (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Synonyms",
+ "durationMinutes": 5,
+ "totalQuestions": 5,
+ "maxMarks": 10,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 5
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (5 of 80 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-synonyms.json",
+  "slice": [
+   75,
+   80
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-vocabulary-miscellaneous-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-vocabulary-miscellaneous",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC GD Constable 2025 CBT: Vocabulary (Miscellaneous) — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 79 Qs",
+ "badge": "Chapter Part 1/4 • Vocabulary (Miscellaneous) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Vocabulary (Miscellaneous)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-vocabulary-miscellaneous.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-vocabulary-miscellaneous-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-vocabulary-miscellaneous",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC GD Constable 2025 CBT: Vocabulary (Miscellaneous) — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 79 Qs",
+ "badge": "Chapter Part 2/4 • Vocabulary (Miscellaneous) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Vocabulary (Miscellaneous)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-vocabulary-miscellaneous.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-vocabulary-miscellaneous-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-vocabulary-miscellaneous",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC GD Constable 2025 CBT: Vocabulary (Miscellaneous) — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • English Language • Chapter pool 79 Qs",
+ "badge": "Chapter Part 3/4 • Vocabulary (Miscellaneous) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Vocabulary (Miscellaneous)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-vocabulary-miscellaneous.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-english-language-vocabulary-miscellaneous-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "english-language-vocabulary-miscellaneous",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 79,
+ "title": "SSC GD Constable 2025 CBT: Vocabulary (Miscellaneous) — Part 4 of 4",
+ "subTitle": "4 Qs • 5 Mins • English Language • Chapter pool 79 Qs",
+ "badge": "Chapter Part 4/4 • Vocabulary (Miscellaneous) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Vocabulary (Miscellaneous)",
+ "durationMinutes": 5,
+ "totalQuestions": 4,
+ "maxMarks": 8,
+ "sections": [
+  "English Language"
+ ],
+ "sectionDistribution": {
+  "English Language": 4
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (4 of 79 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/english-language-vocabulary-miscellaneous.json",
+  "slice": [
+   75,
+   79
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-alphanumeric-analogy-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-alphanumeric-analogy",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 10,
+ "title": "SSC GD Constable 2025 CBT: Alphanumeric Analogy — Part 1 of 1",
+ "subTitle": "10 Qs • 8 Mins • General Intelligence & Reasoning • Chapter pool 10 Qs",
+ "badge": "Chapter Part 1/1 • Alphanumeric Analogy (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Alphanumeric Analogy",
+ "durationMinutes": 8,
+ "totalQuestions": 10,
+ "maxMarks": 20,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 10
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (10 of 10 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-alphanumeric-analogy.json",
+  "slice": [
+   0,
+   10
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-arithmetic-reasoning-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-arithmetic-reasoning",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 40,
+ "title": "SSC GD Constable 2025 CBT: Arithmetic Reasoning — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 40 Qs",
+ "badge": "Chapter Part 1/2 • Arithmetic Reasoning (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Arithmetic Reasoning",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 40 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-arithmetic-reasoning.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-arithmetic-reasoning-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-arithmetic-reasoning",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 40,
+ "title": "SSC GD Constable 2025 CBT: Arithmetic Reasoning — Part 2 of 2",
+ "subTitle": "15 Qs • 11 Mins • General Intelligence & Reasoning • Chapter pool 40 Qs",
+ "badge": "Chapter Part 2/2 • Arithmetic Reasoning (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Arithmetic Reasoning",
+ "durationMinutes": 11,
+ "totalQuestions": 15,
+ "maxMarks": 30,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 15
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (15 of 40 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-arithmetic-reasoning.json",
+  "slice": [
+   25,
+   40
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-blood-relations-syllogism-log-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-blood-relations-syllogism-log",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 74,
+ "title": "SSC GD Constable 2025 CBT: Blood Relations, Syllogism & Logic — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 74 Qs",
+ "badge": "Chapter Part 1/3 • Blood Relations, Syllogism & Logic (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 74 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-blood-relations-syllogism-log.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-blood-relations-syllogism-log-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-blood-relations-syllogism-log",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 74,
+ "title": "SSC GD Constable 2025 CBT: Blood Relations, Syllogism & Logic — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 74 Qs",
+ "badge": "Chapter Part 2/3 • Blood Relations, Syllogism & Logic (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 74 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-blood-relations-syllogism-log.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-blood-relations-syllogism-log-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-blood-relations-syllogism-log",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 74,
+ "title": "SSC GD Constable 2025 CBT: Blood Relations, Syllogism & Logic — Part 3 of 3",
+ "subTitle": "24 Qs • 18 Mins • General Intelligence & Reasoning • Chapter pool 74 Qs",
+ "badge": "Chapter Part 3/3 • Blood Relations, Syllogism & Logic (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Blood Relations, Syllogism & Logic",
+ "durationMinutes": 18,
+ "totalQuestions": 24,
+ "maxMarks": 48,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 24
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (24 of 74 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-blood-relations-syllogism-log.json",
+  "slice": [
+   50,
+   74
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-classification-odd-one-out-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-classification-odd-one-out",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 42,
+ "title": "SSC GD Constable 2025 CBT: Classification & Odd One Out — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 42 Qs",
+ "badge": "Chapter Part 1/2 • Classification & Odd One Out (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Classification & Odd One Out",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 42 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-classification-odd-one-out.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-classification-odd-one-out-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-classification-odd-one-out",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 42,
+ "title": "SSC GD Constable 2025 CBT: Classification & Odd One Out — Part 2 of 2",
+ "subTitle": "17 Qs • 13 Mins • General Intelligence & Reasoning • Chapter pool 42 Qs",
+ "badge": "Chapter Part 2/2 • Classification & Odd One Out (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Classification & Odd One Out",
+ "durationMinutes": 13,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 17
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (17 of 42 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-classification-odd-one-out.json",
+  "slice": [
+   25,
+   42
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-coding-decoding-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-coding-decoding",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 99,
+ "title": "SSC GD Constable 2025 CBT: Coding-Decoding — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 99 Qs",
+ "badge": "Chapter Part 1/4 • Coding-Decoding (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 99 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-coding-decoding.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-coding-decoding-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-coding-decoding",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 99,
+ "title": "SSC GD Constable 2025 CBT: Coding-Decoding — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 99 Qs",
+ "badge": "Chapter Part 2/4 • Coding-Decoding (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 99 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-coding-decoding.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-coding-decoding-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-coding-decoding",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 99,
+ "title": "SSC GD Constable 2025 CBT: Coding-Decoding — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 99 Qs",
+ "badge": "Chapter Part 3/4 • Coding-Decoding (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 99 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-coding-decoding.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-coding-decoding-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-coding-decoding",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 99,
+ "title": "SSC GD Constable 2025 CBT: Coding-Decoding — Part 4 of 4",
+ "subTitle": "24 Qs • 18 Mins • General Intelligence & Reasoning • Chapter pool 99 Qs",
+ "badge": "Chapter Part 4/4 • Coding-Decoding (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Coding-Decoding",
+ "durationMinutes": 18,
+ "totalQuestions": 24,
+ "maxMarks": 48,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 24
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (24 of 99 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-coding-decoding.json",
+  "slice": [
+   75,
+   99
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-letter-cluster-analogy-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-letter-cluster-analogy",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Letter & Letter-Cluster Analogy — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 69 Qs",
+ "badge": "Chapter Part 1/3 • Letter & Letter-Cluster Analogy (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter & Letter-Cluster Analogy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-letter-cluster-analogy.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-letter-cluster-analogy-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-letter-cluster-analogy",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Letter & Letter-Cluster Analogy — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 69 Qs",
+ "badge": "Chapter Part 2/3 • Letter & Letter-Cluster Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter & Letter-Cluster Analogy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-letter-cluster-analogy.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-letter-cluster-analogy-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-letter-cluster-analogy",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 69,
+ "title": "SSC GD Constable 2025 CBT: Letter & Letter-Cluster Analogy — Part 3 of 3",
+ "subTitle": "19 Qs • 14 Mins • General Intelligence & Reasoning • Chapter pool 69 Qs",
+ "badge": "Chapter Part 3/3 • Letter & Letter-Cluster Analogy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter & Letter-Cluster Analogy",
+ "durationMinutes": 14,
+ "totalQuestions": 19,
+ "maxMarks": 38,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 19
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (19 of 69 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-letter-cluster-analogy.json",
+  "slice": [
+   50,
+   69
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-series-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-series",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 82,
+ "title": "SSC GD Constable 2025 CBT: Letter Series — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 82 Qs",
+ "badge": "Chapter Part 1/4 • Letter Series (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 82 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-series.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-series-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-series",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 82,
+ "title": "SSC GD Constable 2025 CBT: Letter Series — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 82 Qs",
+ "badge": "Chapter Part 2/4 • Letter Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 82 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-series.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-series-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-series",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 82,
+ "title": "SSC GD Constable 2025 CBT: Letter Series — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 82 Qs",
+ "badge": "Chapter Part 3/4 • Letter Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 82 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-series.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-letter-series-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-letter-series",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 82,
+ "title": "SSC GD Constable 2025 CBT: Letter Series — Part 4 of 4",
+ "subTitle": "7 Qs • 5 Mins • General Intelligence & Reasoning • Chapter pool 82 Qs",
+ "badge": "Chapter Part 4/4 • Letter Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Letter Series",
+ "durationMinutes": 5,
+ "totalQuestions": 7,
+ "maxMarks": 14,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 7
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (7 of 82 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-letter-series.json",
+  "slice": [
+   75,
+   82
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 1 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 1/9 • Non-Verbal Reasoning (Figure Series & Analogy) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 2 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 2/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 3 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 3/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 4 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 4/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 5 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 5/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 6 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 6/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 7 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 7/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 8 of 9",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 8/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-non-verbal-reasoning-figure-s-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-non-verbal-reasoning-figure-s",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 211,
+ "title": "SSC GD Constable 2025 CBT: Non-Verbal Reasoning (Figure Series & Analogy) — Part 9 of 9",
+ "subTitle": "11 Qs • 8 Mins • General Intelligence & Reasoning • Chapter pool 211 Qs",
+ "badge": "Chapter Part 9/9 • Non-Verbal Reasoning (Figure Series & Analogy) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Non-Verbal Reasoning (Figure Series & Analogy)",
+ "durationMinutes": 8,
+ "totalQuestions": 11,
+ "maxMarks": 22,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 11
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (11 of 211 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-non-verbal-reasoning-figure-s.json",
+  "slice": [
+   200,
+   211
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-number-series-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-number-series",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 86,
+ "title": "SSC GD Constable 2025 CBT: Number Series — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 86 Qs",
+ "badge": "Chapter Part 1/4 • Number Series (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 86 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-number-series.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-number-series-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-number-series",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 86,
+ "title": "SSC GD Constable 2025 CBT: Number Series — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 86 Qs",
+ "badge": "Chapter Part 2/4 • Number Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 86 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-number-series.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-number-series-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-number-series",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 86,
+ "title": "SSC GD Constable 2025 CBT: Number Series — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 86 Qs",
+ "badge": "Chapter Part 3/4 • Number Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number Series",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 86 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-number-series.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-number-series-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-number-series",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 86,
+ "title": "SSC GD Constable 2025 CBT: Number Series — Part 4 of 4",
+ "subTitle": "11 Qs • 8 Mins • General Intelligence & Reasoning • Chapter pool 86 Qs",
+ "badge": "Chapter Part 4/4 • Number Series (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Number Series",
+ "durationMinutes": 8,
+ "totalQuestions": 11,
+ "maxMarks": 22,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 11
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (11 of 86 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-number-series.json",
+  "slice": [
+   75,
+   86
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-order-ranking-dictionary-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-order-ranking-dictionary",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 42,
+ "title": "SSC GD Constable 2025 CBT: Order, Ranking & Dictionary — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 42 Qs",
+ "badge": "Chapter Part 1/2 • Order, Ranking & Dictionary (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Order, Ranking & Dictionary",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 42 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-order-ranking-dictionary.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-order-ranking-dictionary-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-order-ranking-dictionary",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 42,
+ "title": "SSC GD Constable 2025 CBT: Order, Ranking & Dictionary — Part 2 of 2",
+ "subTitle": "17 Qs • 13 Mins • General Intelligence & Reasoning • Chapter pool 42 Qs",
+ "badge": "Chapter Part 2/2 • Order, Ranking & Dictionary (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Order, Ranking & Dictionary",
+ "durationMinutes": 13,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 17
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (17 of 42 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-order-ranking-dictionary.json",
+  "slice": [
+   25,
+   42
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-seating-arrangement-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-seating-arrangement",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 85,
+ "title": "SSC GD Constable 2025 CBT: Seating Arrangement — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 85 Qs",
+ "badge": "Chapter Part 1/4 • Seating Arrangement (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Seating Arrangement",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 85 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-seating-arrangement.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-seating-arrangement-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-seating-arrangement",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 85,
+ "title": "SSC GD Constable 2025 CBT: Seating Arrangement — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 85 Qs",
+ "badge": "Chapter Part 2/4 • Seating Arrangement (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Seating Arrangement",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 85 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-seating-arrangement.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-seating-arrangement-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-seating-arrangement",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 85,
+ "title": "SSC GD Constable 2025 CBT: Seating Arrangement — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Intelligence & Reasoning • Chapter pool 85 Qs",
+ "badge": "Chapter Part 3/4 • Seating Arrangement (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Seating Arrangement",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 85 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-seating-arrangement.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-intelligence-reasoning-seating-arrangement-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-intelligence-reasoning-seating-arrangement",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 85,
+ "title": "SSC GD Constable 2025 CBT: Seating Arrangement — Part 4 of 4",
+ "subTitle": "10 Qs • 8 Mins • General Intelligence & Reasoning • Chapter pool 85 Qs",
+ "badge": "Chapter Part 4/4 • Seating Arrangement (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Seating Arrangement",
+ "durationMinutes": 8,
+ "totalQuestions": 10,
+ "maxMarks": 20,
+ "sections": [
+  "General Intelligence & Reasoning"
+ ],
+ "sectionDistribution": {
+  "General Intelligence & Reasoning": 10
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (10 of 85 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-intelligence-reasoning-seating-arrangement.json",
+  "slice": [
+   75,
+   85
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 1,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 1 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 1/7 • Art, Culture & Literature (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 2,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 2 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 2/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 3,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 3 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 3/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 4,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 4 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 4/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 5,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 5 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 5/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 6,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 6 of 7",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 6/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 7 (25 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-art-culture-literature-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-art-culture-literature",
+ "chapterPartNo": 7,
+ "chapterPartCount": 7,
+ "chapterTotalQuestions": 152,
+ "title": "SSC GD Constable 2025 CBT: Art, Culture & Literature — Part 7 of 7",
+ "subTitle": "2 Qs • 5 Mins • General Knowledge & General Awareness • Chapter pool 152 Qs",
+ "badge": "Chapter Part 7/7 • Art, Culture & Literature (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Art, Culture & Literature",
+ "durationMinutes": 5,
+ "totalQuestions": 2,
+ "maxMarks": 4,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 2
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 7 (2 of 152 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-art-culture-literature.json",
+  "slice": [
+   150,
+   152
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-current-affairs-governme-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-current-affairs-governme",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 59,
+ "title": "SSC GD Constable 2025 CBT: Current Affairs & Government Schemes — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 59 Qs",
+ "badge": "Chapter Part 1/3 • Current Affairs & Government Schemes (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Current Affairs & Government Schemes",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 59 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-current-affairs-governme.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-current-affairs-governme-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-current-affairs-governme",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 59,
+ "title": "SSC GD Constable 2025 CBT: Current Affairs & Government Schemes — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 59 Qs",
+ "badge": "Chapter Part 2/3 • Current Affairs & Government Schemes (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Current Affairs & Government Schemes",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 59 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-current-affairs-governme.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-current-affairs-governme-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-current-affairs-governme",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 59,
+ "title": "SSC GD Constable 2025 CBT: Current Affairs & Government Schemes — Part 3 of 3",
+ "subTitle": "9 Qs • 7 Mins • General Knowledge & General Awareness • Chapter pool 59 Qs",
+ "badge": "Chapter Part 3/3 • Current Affairs & Government Schemes (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Current Affairs & Government Schemes",
+ "durationMinutes": 7,
+ "totalQuestions": 9,
+ "maxMarks": 18,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 9
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (9 of 59 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-current-affairs-governme.json",
+  "slice": [
+   50,
+   59
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-economy-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-economy",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 123,
+ "title": "SSC GD Constable 2025 CBT: Economy — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 123 Qs",
+ "badge": "Chapter Part 1/5 • Economy (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Economy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 123 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-economy.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-economy-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-economy",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 123,
+ "title": "SSC GD Constable 2025 CBT: Economy — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 123 Qs",
+ "badge": "Chapter Part 2/5 • Economy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Economy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 123 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-economy.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-economy-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-economy",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 123,
+ "title": "SSC GD Constable 2025 CBT: Economy — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 123 Qs",
+ "badge": "Chapter Part 3/5 • Economy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Economy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 123 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-economy.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-economy-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-economy",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 123,
+ "title": "SSC GD Constable 2025 CBT: Economy — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 123 Qs",
+ "badge": "Chapter Part 4/5 • Economy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Economy",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 123 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-economy.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-economy-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-economy",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 123,
+ "title": "SSC GD Constable 2025 CBT: Economy — Part 5 of 5",
+ "subTitle": "23 Qs • 17 Mins • General Knowledge & General Awareness • Chapter pool 123 Qs",
+ "badge": "Chapter Part 5/5 • Economy (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Economy",
+ "durationMinutes": 17,
+ "totalQuestions": 23,
+ "maxMarks": 46,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 23
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (23 of 123 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-economy.json",
+  "slice": [
+   100,
+   123
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-general-awareness-miscel-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-general-awareness-miscel",
+ "chapterPartNo": 1,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC GD Constable 2025 CBT: General Awareness (Miscellaneous) — Part 1 of 2",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 36 Qs",
+ "badge": "Chapter Part 1/2 • General Awareness (Miscellaneous) (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "General Awareness (Miscellaneous)",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 2 (25 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-general-awareness-miscel.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-general-awareness-miscel-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-general-awareness-miscel",
+ "chapterPartNo": 2,
+ "chapterPartCount": 2,
+ "chapterTotalQuestions": 36,
+ "title": "SSC GD Constable 2025 CBT: General Awareness (Miscellaneous) — Part 2 of 2",
+ "subTitle": "11 Qs • 8 Mins • General Knowledge & General Awareness • Chapter pool 36 Qs",
+ "badge": "Chapter Part 2/2 • General Awareness (Miscellaneous) (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "General Awareness (Miscellaneous)",
+ "durationMinutes": 8,
+ "totalQuestions": 11,
+ "maxMarks": 22,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 11
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 2 (11 of 36 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-general-awareness-miscel.json",
+  "slice": [
+   25,
+   36
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-geography-environment-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-geography-environment",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 114,
+ "title": "SSC GD Constable 2025 CBT: Geography & Environment — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 114 Qs",
+ "badge": "Chapter Part 1/5 • Geography & Environment (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geography & Environment",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 114 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-geography-environment.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-geography-environment-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-geography-environment",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 114,
+ "title": "SSC GD Constable 2025 CBT: Geography & Environment — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 114 Qs",
+ "badge": "Chapter Part 2/5 • Geography & Environment (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geography & Environment",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 114 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-geography-environment.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-geography-environment-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-geography-environment",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 114,
+ "title": "SSC GD Constable 2025 CBT: Geography & Environment — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 114 Qs",
+ "badge": "Chapter Part 3/5 • Geography & Environment (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geography & Environment",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 114 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-geography-environment.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-geography-environment-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-geography-environment",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 114,
+ "title": "SSC GD Constable 2025 CBT: Geography & Environment — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 114 Qs",
+ "badge": "Chapter Part 4/5 • Geography & Environment (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geography & Environment",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 114 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-geography-environment.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-geography-environment-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-geography-environment",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 114,
+ "title": "SSC GD Constable 2025 CBT: Geography & Environment — Part 5 of 5",
+ "subTitle": "14 Qs • 10 Mins • General Knowledge & General Awareness • Chapter pool 114 Qs",
+ "badge": "Chapter Part 5/5 • Geography & Environment (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Geography & Environment",
+ "durationMinutes": 10,
+ "totalQuestions": 14,
+ "maxMarks": 28,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 14
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (14 of 114 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-geography-environment.json",
+  "slice": [
+   100,
+   114
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-history-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-history",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 91,
+ "title": "SSC GD Constable 2025 CBT: History — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 91 Qs",
+ "badge": "Chapter Part 1/4 • History (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "History",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 91 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-history.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-history-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-history",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 91,
+ "title": "SSC GD Constable 2025 CBT: History — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 91 Qs",
+ "badge": "Chapter Part 2/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "History",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 91 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-history.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-history-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-history",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 91,
+ "title": "SSC GD Constable 2025 CBT: History — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 91 Qs",
+ "badge": "Chapter Part 3/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "History",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 91 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-history.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-history-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-history",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 91,
+ "title": "SSC GD Constable 2025 CBT: History — Part 4 of 4",
+ "subTitle": "16 Qs • 12 Mins • General Knowledge & General Awareness • Chapter pool 91 Qs",
+ "badge": "Chapter Part 4/4 • History (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "History",
+ "durationMinutes": 12,
+ "totalQuestions": 16,
+ "maxMarks": 32,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 16
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (16 of 91 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-history.json",
+  "slice": [
+   75,
+   91
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-polity-constitution-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-polity-constitution",
+ "chapterPartNo": 1,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 121,
+ "title": "SSC GD Constable 2025 CBT: Polity & Constitution — Part 1 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 121 Qs",
+ "badge": "Chapter Part 1/5 • Polity & Constitution (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Polity & Constitution",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 5 (25 of 121 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-polity-constitution.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-polity-constitution-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-polity-constitution",
+ "chapterPartNo": 2,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 121,
+ "title": "SSC GD Constable 2025 CBT: Polity & Constitution — Part 2 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 121 Qs",
+ "badge": "Chapter Part 2/5 • Polity & Constitution (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Polity & Constitution",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 5 (25 of 121 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-polity-constitution.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-polity-constitution-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-polity-constitution",
+ "chapterPartNo": 3,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 121,
+ "title": "SSC GD Constable 2025 CBT: Polity & Constitution — Part 3 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 121 Qs",
+ "badge": "Chapter Part 3/5 • Polity & Constitution (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Polity & Constitution",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 5 (25 of 121 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-polity-constitution.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-polity-constitution-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-polity-constitution",
+ "chapterPartNo": 4,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 121,
+ "title": "SSC GD Constable 2025 CBT: Polity & Constitution — Part 4 of 5",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 121 Qs",
+ "badge": "Chapter Part 4/5 • Polity & Constitution (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Polity & Constitution",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 5 (25 of 121 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-polity-constitution.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-polity-constitution-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-polity-constitution",
+ "chapterPartNo": 5,
+ "chapterPartCount": 5,
+ "chapterTotalQuestions": 121,
+ "title": "SSC GD Constable 2025 CBT: Polity & Constitution — Part 5 of 5",
+ "subTitle": "21 Qs • 16 Mins • General Knowledge & General Awareness • Chapter pool 121 Qs",
+ "badge": "Chapter Part 5/5 • Polity & Constitution (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Polity & Constitution",
+ "durationMinutes": 16,
+ "totalQuestions": 21,
+ "maxMarks": 42,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 21
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 5 (21 of 121 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-polity-constitution.json",
+  "slice": [
+   100,
+   121
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-science-technology-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-science-technology",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 67,
+ "title": "SSC GD Constable 2025 CBT: Science & Technology — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 67 Qs",
+ "badge": "Chapter Part 1/3 • Science & Technology (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Science & Technology",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 67 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-science-technology.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-science-technology-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-science-technology",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 67,
+ "title": "SSC GD Constable 2025 CBT: Science & Technology — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 67 Qs",
+ "badge": "Chapter Part 2/3 • Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Science & Technology",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 67 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-science-technology.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-science-technology-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-science-technology",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 67,
+ "title": "SSC GD Constable 2025 CBT: Science & Technology — Part 3 of 3",
+ "subTitle": "17 Qs • 13 Mins • General Knowledge & General Awareness • Chapter pool 67 Qs",
+ "badge": "Chapter Part 3/3 • Science & Technology (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Science & Technology",
+ "durationMinutes": 13,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 17
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (17 of 67 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-science-technology.json",
+  "slice": [
+   50,
+   67
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-sports-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-sports",
+ "chapterPartNo": 1,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC GD Constable 2025 CBT: Sports — Part 1 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 77 Qs",
+ "badge": "Chapter Part 1/4 • Sports (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sports",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-sports.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-sports-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-sports",
+ "chapterPartNo": 2,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC GD Constable 2025 CBT: Sports — Part 2 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 77 Qs",
+ "badge": "Chapter Part 2/4 • Sports (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sports",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-sports.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-sports-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-sports",
+ "chapterPartNo": 3,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC GD Constable 2025 CBT: Sports — Part 3 of 4",
+ "subTitle": "25 Qs • 19 Mins • General Knowledge & General Awareness • Chapter pool 77 Qs",
+ "badge": "Chapter Part 3/4 • Sports (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sports",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 4 (25 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-sports.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-general-knowledge-general-awareness-sports-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "general-knowledge-general-awareness-sports",
+ "chapterPartNo": 4,
+ "chapterPartCount": 4,
+ "chapterTotalQuestions": 77,
+ "title": "SSC GD Constable 2025 CBT: Sports — Part 4 of 4",
+ "subTitle": "2 Qs • 5 Mins • General Knowledge & General Awareness • Chapter pool 77 Qs",
+ "badge": "Chapter Part 4/4 • Sports (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "Sports",
+ "durationMinutes": 5,
+ "totalQuestions": 2,
+ "maxMarks": 4,
+ "sections": [
+  "General Knowledge & General Awareness"
+ ],
+ "sectionDistribution": {
+  "General Knowledge & General Awareness": 2
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 4 (2 of 77 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/general-knowledge-general-awareness-sports.json",
+  "slice": [
+   75,
+   77
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 1 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 1/9 • अपठित गद्यांश (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 2 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 2/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 3 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 3/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 4 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 4/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 5 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 5/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 6 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 6/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 7 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 7/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 8 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 8/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 215,
+ "title": "SSC GD Constable 2025 CBT: अपठित गद्यांश — Part 9 of 9",
+ "subTitle": "15 Qs • 11 Mins • Hindi Language • Chapter pool 215 Qs",
+ "badge": "Chapter Part 9/9 • अपठित गद्यांश (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "अपठित गद्यांश",
+ "durationMinutes": 11,
+ "totalQuestions": 15,
+ "maxMarks": 30,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 15
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (15 of 215 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   200,
+   215
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 1,
+ "chapterTotalQuestions": 12,
+ "title": "SSC GD Constable 2025 CBT: कार्यालयीन एवं सुरक्षा बोध — Part 1 of 1",
+ "subTitle": "12 Qs • 9 Mins • Hindi Language • Chapter pool 12 Qs",
+ "badge": "Chapter Part 1/1 • कार्यालयीन एवं सुरक्षा बोध (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "कार्यालयीन एवं सुरक्षा बोध",
+ "durationMinutes": 9,
+ "totalQuestions": 12,
+ "maxMarks": 24,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 12
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 1 (12 of 12 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   12
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 1 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 1/6 • पर्यायवाची एवं विलोम शब्द (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 2 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 2/6 • पर्यायवाची एवं विलोम शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 3 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 3/6 • पर्यायवाची एवं विलोम शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 4 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 4/6 • पर्यायवाची एवं विलोम शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 5 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 5/6 • पर्यायवाची एवं विलोम शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 149,
+ "title": "SSC GD Constable 2025 CBT: पर्यायवाची एवं विलोम शब्द — Part 6 of 6",
+ "subTitle": "24 Qs • 18 Mins • Hindi Language • Chapter pool 149 Qs",
+ "badge": "Chapter Part 6/6 • पर्यायवाची एवं विलोम शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "पर्यायवाची एवं विलोम शब्द",
+ "durationMinutes": 18,
+ "totalQuestions": 24,
+ "maxMarks": 48,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 24
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (24 of 149 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   125,
+   149
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 1 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 1/6 • वाक्यांश के लिए एक शब्द (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 6 (25 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 2 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 2/6 • वाक्यांश के लिए एक शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 6 (25 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 3 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 3/6 • वाक्यांश के लिए एक शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 6 (25 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 4,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 4 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 4/6 • वाक्यांश के लिए एक शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 6 (25 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 5,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 5 of 6",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 5/6 • वाक्यांश के लिए एक शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 6 (25 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 6,
+ "chapterPartCount": 6,
+ "chapterTotalQuestions": 126,
+ "title": "SSC GD Constable 2025 CBT: वाक्यांश के लिए एक शब्द — Part 6 of 6",
+ "subTitle": "1 Qs • 5 Mins • Hindi Language • Chapter pool 126 Qs",
+ "badge": "Chapter Part 6/6 • वाक्यांश के लिए एक शब्द (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "वाक्यांश के लिए एक शब्द",
+ "durationMinutes": 5,
+ "totalQuestions": 1,
+ "maxMarks": 2,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 1
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 6 (1 of 126 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   125,
+   126
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 65,
+ "title": "SSC GD Constable 2025 CBT: शब्दार्थ एवं शब्दावली — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 65 Qs",
+ "badge": "Chapter Part 1/3 • शब्दार्थ एवं शब्दावली (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शब्दार्थ एवं शब्दावली",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 65 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 65,
+ "title": "SSC GD Constable 2025 CBT: शब्दार्थ एवं शब्दावली — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 65 Qs",
+ "badge": "Chapter Part 2/3 • शब्दार्थ एवं शब्दावली (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शब्दार्थ एवं शब्दावली",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 65 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 65,
+ "title": "SSC GD Constable 2025 CBT: शब्दार्थ एवं शब्दावली — Part 3 of 3",
+ "subTitle": "15 Qs • 11 Mins • Hindi Language • Chapter pool 65 Qs",
+ "badge": "Chapter Part 3/3 • शब्दार्थ एवं शब्दावली (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शब्दार्थ एवं शब्दावली",
+ "durationMinutes": 11,
+ "totalQuestions": 15,
+ "maxMarks": 30,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 15
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (15 of 65 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   65
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 56,
+ "title": "SSC GD Constable 2025 CBT: शुद्ध वर्तनी — Part 1 of 3",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 56 Qs",
+ "badge": "Chapter Part 1/3 • शुद्ध वर्तनी (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शुद्ध वर्तनी",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 3 (25 of 56 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 56,
+ "title": "SSC GD Constable 2025 CBT: शुद्ध वर्तनी — Part 2 of 3",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 56 Qs",
+ "badge": "Chapter Part 2/3 • शुद्ध वर्तनी (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शुद्ध वर्तनी",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 3 (25 of 56 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 3,
+ "chapterTotalQuestions": 56,
+ "title": "SSC GD Constable 2025 CBT: शुद्ध वर्तनी — Part 3 of 3",
+ "subTitle": "6 Qs • 5 Mins • Hindi Language • Chapter pool 56 Qs",
+ "badge": "Chapter Part 3/3 • शुद्ध वर्तनी (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "शुद्ध वर्तनी",
+ "durationMinutes": 5,
+ "totalQuestions": 6,
+ "maxMarks": 12,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 6
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 3 (6 of 56 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   56
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part1",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 1,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 1 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 1/9 • हिंदी व्याकरण (FREE)",
+ "badgeColor": "emerald",
+ "isFreeDemo": true,
+ "accessTier": "free",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 1 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   0,
+   25
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part2",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 2,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 2 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 2/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 2 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   25,
+   50
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part3",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 3,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 3 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 3/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 3 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   50,
+   75
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part4",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 4,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 4 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 4/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 4 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   75,
+   100
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part5",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 5,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 5 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 5/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 5 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   100,
+   125
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part6",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 6,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 6 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 6/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 6 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   125,
+   150
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part7",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 7,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 7 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 7/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 7 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   150,
+   175
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part8",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 8,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 8 of 9",
+ "subTitle": "25 Qs • 19 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 8/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 19,
+ "totalQuestions": 25,
+ "maxMarks": 50,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 25
+ },
+ "sectionSummary": "Chapter-wise Part 8 of 9 (25 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   175,
+   200
+  ],
+  "reindex": true
+ }
+},
+{
+ "examYear": "ssc-gd-2025",
+ "examCycle": "2025",
+ "exam": "SSC GD Constable 2025",
+ "stage": "CBT",
+ "positiveMarks": 2,
+ "negativeMarks": 0.25,
+ "id": "ssc-gd-2025-chapter-hindi-language-part9",
+ "category": "chapter-wise",
+ "chapterSlug": "hindi-language",
+ "chapterPartNo": 9,
+ "chapterPartCount": 9,
+ "chapterTotalQuestions": 217,
+ "title": "SSC GD Constable 2025 CBT: हिंदी व्याकरण — Part 9 of 9",
+ "subTitle": "17 Qs • 13 Mins • Hindi Language • Chapter pool 217 Qs",
+ "badge": "Chapter Part 9/9 • हिंदी व्याकरण (PRO)",
+ "badgeColor": "blue",
+ "isFreeDemo": false,
+ "accessTier": "pass",
+ "shiftName": "42 Shifts (Feb 2025)",
+ "chapter": "हिंदी व्याकरण",
+ "durationMinutes": 13,
+ "totalQuestions": 17,
+ "maxMarks": 34,
+ "sections": [
+  "Hindi Language"
+ ],
+ "sectionDistribution": {
+  "Hindi Language": 17
+ },
+ "sectionSummary": "Chapter-wise Part 9 of 9 (17 of 217 chapter questions)",
+ "questionSource": {
+  "file": "./sscgd/chapters-2025/hindi-language.json",
+  "slice": [
+   200,
+   217
+  ],
+  "reindex": true
+ }
+}
 ];
