@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-20T00:56:17.223256+05:30",
+  "updated_at_ist": "2026-12-20T03:55:24.029545+05:30",
   "notices": [
     {
       "uid": "07c0a5e8558569f4",
@@ -24,12 +24,12 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "713379931039282a",
+      "uid": "15f9e994700dfb97",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Ajmer",
+      "source": "RRB Bengaluru",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -46,12 +46,12 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "15f9e994700dfb97",
+      "uid": "713379931039282a",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Bengaluru",
+      "source": "RRB Ajmer",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -68,45 +68,23 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "da0876c23ccc875c",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Bilaspur",
-      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
-      "published": "19-12-2026",
-      "dt_iso": "2026-12-19T23:59:00+05:30"
-    },
-    {
-      "uid": "61628c94ecbac659",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Gorakhpur",
-      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
-      "published": "19-12-2026",
-      "dt_iso": "2026-12-19T23:59:00+05:30"
-    },
-    {
-      "uid": "b8fa5c4017f11437",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Chennai",
-      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
-      "published": "19-12-2026",
-      "dt_iso": "2026-12-19T23:59:00+05:30"
-    },
-    {
       "uid": "1eada2436f30be52",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
       "source": "RRB Bhubaneswar",
+      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
+      "published": "19-12-2026",
+      "dt_iso": "2026-12-19T23:59:00+05:30"
+    },
+    {
+      "uid": "da0876c23ccc875c",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
+      "source": "RRB Bilaspur",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -123,12 +101,23 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "d8cf22167a49091d",
+      "uid": "b8fa5c4017f11437",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Kolkata",
+      "source": "RRB Chennai",
+      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
+      "published": "19-12-2026",
+      "dt_iso": "2026-12-19T23:59:00+05:30"
+    },
+    {
+      "uid": "61628c94ecbac659",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
+      "source": "RRB Gorakhpur",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -145,6 +134,17 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
+      "uid": "55bffffb92141096",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
+      "source": "RRB Mumbai",
+      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
+      "published": "19-12-2026",
+      "dt_iso": "2026-12-19T23:59:00+05:30"
+    },
+    {
       "uid": "9ef6e1359d346181",
       "kind": "official_rrb",
       "cen": "03/2026",
@@ -156,12 +156,12 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "7966fb76e9f87e95",
+      "uid": "d8cf22167a49091d",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Muzaffarpur",
+      "source": "RRB Kolkata",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -173,6 +173,17 @@
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
       "source": "RRB Malda",
+      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
+      "published": "19-12-2026",
+      "dt_iso": "2026-12-19T23:59:00+05:30"
+    },
+    {
+      "uid": "7966fb76e9f87e95",
+      "kind": "official_rrb",
+      "cen": "03/2026",
+      "category": "Exam Results",
+      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
+      "source": "RRB Muzaffarpur",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -211,12 +222,12 @@
       "dt_iso": "2026-12-19T23:59:00+05:30"
     },
     {
-      "uid": "55bffffb92141096",
+      "uid": "0d44d2ae990114ec",
       "kind": "official_rrb",
       "cen": "03/2026",
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Mumbai",
+      "source": "RRB Siliguri",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
@@ -228,17 +239,6 @@
       "category": "Exam Results",
       "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
       "source": "RRB Thiruvananthapuram",
-      "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
-      "published": "19-12-2026",
-      "dt_iso": "2026-12-19T23:59:00+05:30"
-    },
-    {
-      "uid": "0d44d2ae990114ec",
-      "kind": "official_rrb",
-      "cen": "03/2026",
-      "category": "Exam Results",
-      "headline": "CEN 03/2026: LINK FOR DOWNLOADING SCORECARD OF CBT FOR CEN 03/2026 SECTION CONTROLLER",
-      "source": "RRB Siliguri",
       "link": "https://cdn.digialm.com/EForms/configuredHtml/33128/102721/lM441ZzlGKrNhupJK6/login.html",
       "published": "19-12-2026",
       "dt_iso": "2026-12-19T23:59:00+05:30"
