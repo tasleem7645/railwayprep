@@ -49,6 +49,8 @@ const questionModules = import.meta.glob([
   // SSC JE Electrical Paper-I/Paper-II files + pooled chapter files.
   './sscjeelectrical/*.json',
   './sscjeelectrical/chapters/*.json',
+  './sscsi/*.json',
+  './sscsi/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

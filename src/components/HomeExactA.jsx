@@ -466,6 +466,15 @@ export default function HomeExactA({
       meta: '303 Tests  •  23 Papers  •  56 Free',
       action: () => openAction('ssc-je'),
     },
+    {
+      id: 'ssc-si-dp-capf',
+      title: 'SSC SI Delhi Police & CAPF',
+      sub: 'Paper-I 20 Shifts + Paper-II English · 2026 New Pattern',
+      pill: 'Paper-II /320 Decides Merit (2026)',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '294 Tests  •  22 Papers  •  38 Free',
+      action: () => openAction('ssc-si-delhi-police-capf'),
+    },
   ];
 
   const trendingItems = [
@@ -1046,7 +1055,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 6,350+ →
+              Browse All 6,650+ →
             </button>
           </div>
 

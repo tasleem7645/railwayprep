@@ -8,8 +8,8 @@ const HOME_FAQS = [
     a: 'हाँ। प्रत्येक रेलवे परीक्षा (RRB ALP, NTPC Graduate, NTPC UG, Group D व Technician Grade III) का Shift-1 पेपर बिना लॉग-इन के बिल्कुल फ्री है। साथ ही NCERT Class 9 व 10 विज्ञान के सभी टेक्स्ट नोट्स व Daily Rapid Quiz हमेशा 100% फ्री हैं।',
   },
   {
-    q: 'Shifts 2 & 3 और बाकी 6,350+ (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical) CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
-    a: `मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 6,350+ टेस्ट (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical), 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs आप सीमित ऑफर में Pay ₹49 / 18 Months (base ₹${MONETIZATION_CONFIG.payments.passProPrice}) में ले सकते हैं और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।`,
+    q: 'Shifts 2 & 3 और बाकी 6,650+ (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical, SI Delhi Police & CAPF) CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
+    a: `मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 6,650+ टेस्ट (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil & Electrical, SI Delhi Police & CAPF), 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs आप सीमित ऑफर में Pay ₹49 / 18 Months (base ₹${MONETIZATION_CONFIG.payments.passProPrice}) में ले सकते हैं और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।`,
   },
   {
     q: 'क्या सभी प्रश्न हिंदी और English (Bilingual) दोनों भाषाओं में उपलब्ध हैं?',

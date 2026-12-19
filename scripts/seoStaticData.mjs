@@ -977,6 +977,50 @@ EXAM_LANDING_STATIC['hi/ssc-je'] = {
   ],
 };
 
+EXAM_LANDING_STATIC['ssc-si-delhi-police-capf'] = {
+  board: 'ssc',
+  crumb: 'SSC SI Delhi Police & CAPF',
+  heading: 'SSC SI Delhi Police & CAPF Mock Tests — Paper-I 20 Shifts + Paper-II, 294 Tests',
+  syllabusIds: [],
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-si-dp-capf', label: 'SSC SI Delhi Police & CAPF tests (294 tests)' },
+    { href: '/tools/ssc-cpo-si-answer-key-calculator', label: 'SSC SI answer key checker (2026 pattern)' },
+  ],
+  guide: { href: '/ssc-si-delhi-police-capf', label: 'SSC SI pattern & syllabus' },
+  answerKey: { href: '/tools/ssc-cpo-si-answer-key-calculator', label: 'SSC SI answer key score checker' },
+  otherExam: { href: '/ssc-delhi-police-constable', label: 'SSC Delhi Police Constable' },
+  patternTitle: 'SSC SI Exam Pattern — Papers Here vs 2026 New Pattern',
+  patternNote: 'Papers here were held on the earlier pattern: Paper-I 200 questions for 200 marks in 120 minutes — Reasoning 50, General Awareness 50, Quantitative Aptitude 50, English 50 (English only); +1 / -0.25, single timer. Paper-II English 200 questions / 200 marks. Coverage: Paper-I 20 shifts (2025: 2 genuine 9 Dec shifts, 2024: 9, 2023: 9; 2025 Similar Papers rejected) + Paper-II 2023 and 2024 cycle papers = 22 papers as 294 tests (22 full + 88 sectional + 184 chapter-wise; 38 free). 2026 pattern changed: Paper-I 100 questions with 15+15+15+15 sectional timer (shortlisting only), Paper-II 160 questions / 320 marks alone decides merit. 1,871 vacancies in 2026; Paper-I held 23-28 Nov 2026, result awaited. Previous-year questions compiled for practice, not an official SSC publication.',
+  patternRows: [
+    ['Paper-I Part-A', 'General Intelligence & Reasoning', '50', '50'],
+    ['Paper-I Part-B', 'General Knowledge & General Awareness', '50', '50'],
+    ['Paper-I Part-C', 'Quantitative Aptitude', '50', '50'],
+    ['Paper-I Part-D', 'English Comprehension (English only)', '50', '50'],
+    ['Paper-II', 'English Language & Comprehension (English only)', '200', '200'],
+    ['2026 New', 'Paper-I 100 Qs sectional (shortlisting) + Paper-II 160 Qs / 320 (merit)', '100 + 160', '100 + 320'],
+  ],
+  faqs: [
+    ['What is the SSC SI Delhi Police & CAPF pattern now?', 'From 2026: Paper-I 100 questions with 15+15+15+15 sectional timer, +1 / -0.25, shortlisting only. Paper-II 160 questions / 320 marks, +2 / -0.50, alone decides merit. Papers here were held on the earlier 200-question pattern.'],
+    ['How many shifts and tests are available here?', 'Paper-I 20 shifts (2025: 2, 2024: 9, 2023: 9) + Paper-II English 2 papers = 294 tests. 2025 Similar Paper files were rejected, so this is 20 shifts, not all shifts.'],
+    ['Which SSC SI tests are free?', '38 tests are free: both 2025 Paper-I papers, the latest 2024 Paper-I paper, Paper-II 2024-cycle paper, their sectional tests and chapter Part 1 sets.'],
+    ['Is English locked in Hindi mode?', 'Yes — Paper-I Part-D and the whole Paper-II stay in English, like the real exam.'],
+  ],
+};
+
+EXAM_LANDING_STATIC['hi/ssc-si-delhi-police-capf'] = {
+  ...EXAM_LANDING_STATIC['ssc-si-delhi-police-capf'], lang: 'hi',
+  crumb: 'SSC SI Delhi Police & CAPF',
+  heading: 'SSC SI Delhi Police व CAPF मॉक टेस्ट — Paper-I 20 शिफ्ट + Paper-II, 294 टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ssc-si-dp-capf', label: 'SSC SI Delhi Police व CAPF टेस्ट (294 टेस्ट)' },
+    { href: '/tools/ssc-cpo-si-answer-key-calculator', label: 'SSC SI आंसर की चेकर (2026 पैटर्न)' },
+  ],
+  guide: { href: '/hi/ssc-si-delhi-police-capf', label: 'SSC SI पैटर्न व सिलेबस' },
+  answerKey: { href: '/tools/ssc-cpo-si-answer-key-calculator', label: 'SSC SI आंसर की स्कोर चेकर' },
+  patternTitle: 'SSC SI परीक्षा पैटर्न — यहाँ के पेपर बनाम 2026 नया पैटर्न',
+  patternNote: 'यहाँ के पेपर पहले वाले पैटर्न पर आयोजित हुए थे: Paper-I 120 मिनट में 200 अंकों के 200 प्रश्न — तर्कशक्ति 50, सामान्य जागरूकता 50, मात्रात्मक योग्यता 50, English 50 (केवल English); +1 / -0.25, एकल टाइमर। Paper-II English 200 प्रश्न / 200 अंक। कवरेज: Paper-I 20 शिफ्ट (2025: 9 दिसंबर की 2 असली शिफ्ट, 2024: 9, 2023: 9; 2025 Similar Paper अस्वीकार) + Paper-II 2023 व 2024 चक्र पेपर = 22 पेपर, 294 टेस्ट (22 फुल + 88 सेक्शनल + 184 अध्यायवार; 38 मुफ़्त)। 2026 पैटर्न बदला: Paper-I 100 प्रश्न 15+15+15+15 सेक्शनल टाइमर (केवल शॉर्टलिस्टिंग), Paper-II 160 प्रश्न / 320 अंक अकेला मेरिट तय करता है। 2026 में 1,871 रिक्तियाँ; Paper-I 23-28 नवंबर 2026 को हुआ, परिणाम प्रतीक्षित। पिछले वर्ष के प्रश्न अभ्यास के लिए संकलित हैं, SSC का आधिकारिक प्रकाशन नहीं।',
+};
+
 
 // Cutoff benchmark pages: tracks + FAQs mirror CutoffPageView.jsx verbatim so
 // the static body, FAQPage JSON-LD and SPA all show identical content.
