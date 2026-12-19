@@ -141,9 +141,9 @@ export default function Footer({ onNavigateTab }) {
                   href={community.telegramChannelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#229ED9] text-[13px] font-bold text-white hover:bg-[#1B8AC2] transition-colors rp-keep-white"
                 >
-                  <Send className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  <Send className="w-4 h-4 text-white" aria-hidden="true" />
                   Join Telegram
                 </a>
               )}
@@ -153,9 +153,9 @@ export default function Footer({ onNavigateTab }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="RailwayPrep on YouTube"
-                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#FF0000] text-[13px] font-bold text-white hover:bg-[#D90000] transition-colors rp-keep-white"
                 >
-                  <YoutubeIcon className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  <YoutubeIcon className="w-4 h-4 text-white" aria-hidden="true" />
                   YouTube
                 </a>
               )}
@@ -165,9 +165,9 @@ export default function Footer({ onNavigateTab }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="RailwayPrep on Facebook"
-                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
+                  className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#1877F2] text-[13px] font-bold text-white hover:bg-[#1466D6] transition-colors rp-keep-white"
                 >
-                  <FacebookIcon className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
+                  <FacebookIcon className="w-4 h-4 text-white" aria-hidden="true" />
                   Facebook
                 </a>
               )}
