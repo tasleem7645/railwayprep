@@ -100,6 +100,8 @@ const TOOL_TABS = [
   { key: 'ssc-chsl-typing', cat: 'ssc', label: 'SSC CHSL Typing / Skill Practice', badge: 'FREE', desc: 'LDC/JSA 35/30 wpm and DEO 8,000/15,000 key depressions practice', route: 'tools/ssc-chsl-typing-test' },
   { key: 'ssc-dp-constable-checker', cat: 'ssc', label: 'SSC Delhi Police Constable Answer Key Checker', badge: 'FREE', desc: 'CBE score (+1 / -0.25), category and gender-wise cutoff estimate', route: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
   { key: 'ssc-selection-post-checker', cat: 'ssc', label: 'SSC Selection Post Answer Key Checker', badge: 'FREE', desc: 'CBE score (+2 / -0.50), level and post-wise cutoff estimate', route: 'tools/ssc-selection-post-answer-key-calculator' },
+  { key: 'ssc-stenographer-checker', cat: 'ssc', label: 'SSC Stenographer Answer Key Checker', badge: 'FREE', desc: 'CBE score (+1 / -0.25), grade and category-wise cutoff estimate', route: 'tools/ssc-stenographer-answer-key-calculator' },
+  { key: 'ssc-stenographer-skill', cat: 'ssc', label: 'SSC Stenographer Dictation Skill Tool', badge: 'FREE', desc: 'Dictation 80/100 wpm + transcription practice (Grade D/C)', route: 'tools/ssc-stenographer-skill-test' },
   { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', badge: '⚡ TRENDING', desc: 'Estimated cutoff from real student scores, zone & category wise' },
   { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', badge: '⚡ TRENDING', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
   { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', badge: '🔥 HOT', desc: 'Toughest 100/150/200 questions from every shift, PDF and mock' },

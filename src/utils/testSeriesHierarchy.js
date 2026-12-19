@@ -57,6 +57,9 @@ export const SECTION_LABELS = {
   'sp-ga': { label: 'General Awareness (Part-B)', short: 'General Awareness' },
   'sp-quant': { label: 'Quantitative Aptitude (Part-C)', short: 'Quant' },
   'sp-english': { label: 'English Language (Part-D, English only)', short: 'English' },
+  'steno-reasoning': { label: 'General Intelligence & Reasoning (Part-A)', short: 'Reasoning' },
+  'steno-ga': { label: 'General Awareness (Part-B)', short: 'General Awareness' },
+  'steno-english': { label: 'English Language & Comprehension (Part-C, English only)', short: 'English' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -559,6 +562,28 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'ssc-stenographer',
+    title: 'SSC Stenographer Grade C & D',
+    shortTitle: 'SSC Stenographer',
+    badge: '187 Tests · 15 Papers (2025 + 2024)',
+    sublabel: 'Grade C & D CBE + Free Dictation Skill Tool · Full, Sectional & Chapter-wise Sets',
+    stages: [
+      {
+        key: 'cbe',
+        label: 'Computer Based Exam (CBE)',
+        shortLabel: 'CBE',
+        patternInfo: '200 Qs • 200 Marks • 120 Mins • Reasoning 50 • General Awareness 50 • English 100 (English only) • +1 / −0.25 • 30+30+60 sectional timer',
+        years: ['2025', '2024', 'pooled'],
+        modes: ['full', 'sectional', 'chapter'],
+      },
+    ],
+    years: [
+      { key: '2025', label: '2025 Exam Cycle', shortLabel: '2025', subtitle: '9 Shifts held 6–8 Aug 2025 (11 Aug shifts not available) • Full + Sectional' },
+      { key: '2024', label: '2024 Exam Cycle', shortLabel: '2024', subtitle: '6 Shifts held 10–11 Dec 2024 • Full + Sectional' },
+      { key: 'pooled', label: 'Chapter-wise (2025 + 2024 Papers)', shortLabel: 'Chapter-wise Pool', subtitle: 'Chapter pools combined across 2025 and 2024 papers — pick Chapter-wise mode' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -620,6 +645,13 @@ export function resolveSectionKey(test) {
     if (s.includes('quantitative')) return 'sp-quant';
     if (s.includes('general awareness')) return 'sp-ga';
     if (s.includes('intelligence')) return 'sp-gi';
+    return 'general';
+  }
+  if (id.startsWith('ssc-stenographer-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('english')) return 'steno-english';
+    if (s.includes('general awareness')) return 'steno-ga';
+    if (s.includes('reasoning') || s.includes('intelligence')) return 'steno-reasoning';
     return 'general';
   }
   if (id.startsWith('ssc-dp-constable-')) {
@@ -713,6 +745,7 @@ export function classifyCatalogTest(test) {
   if (ey === 'ssc-selection-post-matric') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'matric', modeKey, sectionKey };
   if (ey === 'ssc-selection-post-hs') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'hs', modeKey, sectionKey };
   if (ey === 'ssc-selection-post-grad') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'grad', modeKey, sectionKey };
+  if (ey === 'ssc-stenographer') return { examKey: 'ssc-stenographer', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2025'), cbtKey: 'cbe', modeKey, sectionKey };
   if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
   if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
@@ -971,6 +1004,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ssc-selection-post-grad' || k === 'ssc-selection-post-graduation' || k === 'selection-post-grad') {
     return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'grad', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-stenographer' || k === 'stenographer' || k === 'ssc-steno') {
+    return { examKey: 'ssc-stenographer', yearKey: null, cbtKey: 'cbe', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-selection-post' || k === 'selection-post' || k === 'sscsp') {
     return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };

@@ -403,6 +403,13 @@ export default function SidePanel({
             onClick={() => go({ tab: 'ssc-selection-post', search: '' })}
           />
           <NavItem
+            icon={ShieldCheck}
+            label="SSC Stenographer Mock Tests"
+            tab="ssc-stenographer"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-stenographer', search: '' })}
+          />
+          <NavItem
             icon={Radio}
             label="Live Contest"
             tab="live-tests"

@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient';
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
   'tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator',
-  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test',
+  'tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test',
   'contribute','open-question-bank',
 ];
 export const isFreeToolsRoute = (k='') => FREE_TOOL_KEYS.includes(String(k).replace(/^hi\//,''));
@@ -19,6 +19,7 @@ const TOOLS = [
   ['tools/rrb-zone-finder','RRB Zone Finder','अपना RRB ज़ोन खोजें','Select your state to find your nearest RRB zone and view its page.','अपना राज्य चुनें और निकटतम RRB ज़ोन तथा उसका पृष्ठ देखें।'],
   ['tools/ssc-cgl-dest-typing-test','SSC CGL DEST Typing Practice','SSC CGL DEST टाइपिंग अभ्यास','Free SSC CGL Tier-II DEST practice: about 2,000 key depressions in 15 minutes with error percentage against UR 20%, OBC/EWS 25% and other-category 30% caps. No login required.','मुफ़्त SSC CGL Tier-II DEST अभ्यास: 15 मिनट में लगभग 2,000 की-डिप्रेशन, UR 20%, OBC/EWS 25% और अन्य श्रेणी 30% सीमा के अनुसार त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-chsl-typing-test','SSC CHSL Typing / Skill Practice','SSC CHSL टाइपिंग / स्किल अभ्यास','Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm (Mangal) in 10 minutes, DEO skill 8,000 and 15,000 key depressions per hour in 15 minutes, with speed and error percentage. No login required.','मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm (Mangal) 10 मिनट में, DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा 15 मिनट में, गति और त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-stenographer-skill-test','SSC Stenographer Dictation Skill Tool','SSC Stenographer डिक्टेशन स्किल टूल','Free SSC Stenographer Grade C & D skill practice: dictation at 100 wpm (Grade C) and 80 wpm (Grade D) in English and Hindi, then transcription typing with official time presets and error percentage. No login required.','मुफ़्त SSC Stenographer Grade C व D स्किल अभ्यास: English व हिंदी में 100 wpm (Grade C) और 80 wpm (Grade D) डिक्टेशन, फिर आधिकारिक समय में ट्रांसक्रिप्शन टाइपिंग, त्रुटि प्रतिशत सहित। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test','Typing Test + CBAT','टाइपिंग टेस्ट + CBAT','Check your 60-second typing speed and accuracy. No login required.','60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute','Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें','Correct an error, or submit a new question or notes, and earn points after review.','कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें।'],
   ['open-question-bank','Open Question Bank','खुला प्रश्न बैंक','Teachers, blogs and channels may use our open PYQ pages with credit and a link.','शिक्षक, ब्लॉग और चैनल हमारे खुले PYQ पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -502,6 +503,143 @@ function OpenBank({lang,nav}) {
     <p className="text-xs text-[#5B6570]">{hi?'विद्यार्थियों द्वारा भेजे गए नोट्स और प्रश्न समीक्षा के बाद ही खुले बैंक में योगदानकर्ता के नाम सहित शामिल किए जाएँगे।':'Notes and questions submitted by students will be added to the open bank only after review, with the contributor’s name.'}</p>
   </div><Cta nav={nav} lang={lang} path="/open-question-bank" shareText="Use open railway PYQs with credit and a link:" /></div>;
 }
+// SSC Stenographer Grade C & D dictation skill practice — free tool.
+// Skill test is qualifying only: 10-minute dictation (Grade C 100 wpm,
+// Grade D 80 wpm, English or Hindi), transcription on computer
+// (Grade C EN 40 / HI 55 min; Grade D EN 50 / HI 65 min; Hindi Mangal
+// mandatory). Dictation uses the browser Web Speech API (free TTS);
+// speed is calibrated by words-per-minute rate. Passages are written by
+// RailwayPrep for practice. No official error cap is claimed — SSC fixes
+// the qualifying standard; this tool shows error % only.
+const STENO_EN_PASSAGE = 'The Staff Selection Commission conducts the Stenographer Grade C and D Examination every year to recruit stenographers for ministries, departments and organisations of the Government of India. The computer based examination contains questions from general intelligence and reasoning, general awareness and English language and comprehension. English carries one hundred questions and therefore half of the total marks, so a serious candidate gives this part the maximum practice time. After the written examination, shortlisted candidates appear in the skill test, which is qualifying in nature. In the skill test, a passage is dictated for ten minutes at a fixed speed, and the candidate first takes it down in shorthand and then transcribes it on the computer within the prescribed time. For Grade C the speed of dictation is one hundred words per minute, while for Grade D it is eighty words per minute. Accuracy matters as much as speed, because mistakes in transcription can lead to disqualification even after a good written score. Regular dictation practice, careful revision of shorthand outlines and honest checking of every transcription are the surest way to qualify. Candidates should also read the official notification completely, understand the eligibility conditions for both grades and keep their documents ready well before the document verification stage. A candidate who practises a little every day, measures speed honestly and works on accuracy before chasing higher speed will find the skill test far easier on the day of the examination.';
+const STENO_HI_PASSAGE = 'कर्मचारी चयन आयोग भारत सरकार के मंत्रालयों, विभागों और संगठनों में आशुलिपिकों की भर्ती के लिए हर वर्ष आशुलिपिक ग्रेड सी और डी परीक्षा आयोजित करता है। कंप्यूटर आधारित परीक्षा में सामान्य बुद्धिमत्ता और तर्कशक्ति, सामान्य जागरूकता तथा अंग्रेजी भाषा और समझ के प्रश्न होते हैं। अंग्रेजी में सौ प्रश्न होते हैं, इसलिए कुल अंकों का आधा भाग इसी से आता है और गंभीर अभ्यर्थी इस भाग को सबसे अधिक अभ्यास समय देता है। लिखित परीक्षा के बाद छँटे हुए अभ्यर्थी कौशल परीक्षण में सम्मिलित होते हैं, जो केवल अर्हक प्रकृति का होता है। कौशल परीक्षण में दस मिनट तक निश्चित गति से गद्यांश बोला जाता है और अभ्यर्थी पहले उसे आशुलिपि में लिखता है, फिर निर्धारित समय में कंप्यूटर पर उसका लिप्यंतरण करता है। ग्रेड सी के लिए डिक्टेशन की गति सौ शब्द प्रति मिनट और ग्रेड डी के लिए अस्सी शब्द प्रति मिनट होती है। शुद्धता गति जितनी ही महत्वपूर्ण है, क्योंकि लिप्यंतरण की गलतियाँ अच्छे लिखित अंक के बाद भी अयोग्यता का कारण बन सकती हैं। नियमित डिक्टेशन अभ्यास, आशुलिपि रूपरेखाओं का सावधानीपूर्वक दोहराव और हर लिप्यंतरण की ईमानदार जाँच ही अर्हता प्राप्त करने का सबसे अच्छा मार्ग है। अभ्यर्थियों को आधिकारिक अधिसूचना पूरी पढ़नी चाहिए, दोनों ग्रेडों की पात्रता शर्तें समझनी चाहिए और दस्तावेज सत्यापन से बहुत पहले अपने दस्तावेज तैयार रखने चाहिए।';
+const STENO_PRESETS = [
+  { key: 'd-en', grade: 'D', langCode: 'en-IN', wpm: 80, transcribeMin: 50, passage: STENO_EN_PASSAGE,
+    label: 'Grade D English — Dictation 80 wpm · Transcription 50 min', labelHi: 'Grade D English — डिक्टेशन 80 wpm · ट्रांसक्रिप्शन 50 मिनट' },
+  { key: 'c-en', grade: 'C', langCode: 'en-IN', wpm: 100, transcribeMin: 40, passage: STENO_EN_PASSAGE,
+    label: 'Grade C English — Dictation 100 wpm · Transcription 40 min', labelHi: 'Grade C English — डिक्टेशन 100 wpm · ट्रांसक्रिप्शन 40 मिनट' },
+  { key: 'd-hi', grade: 'D', langCode: 'hi-IN', wpm: 80, transcribeMin: 65, passage: STENO_HI_PASSAGE,
+    label: 'Grade D Hindi — Dictation 80 wpm · Transcription 65 min (Mangal)', labelHi: 'Grade D हिंदी — डिक्टेशन 80 wpm · ट्रांसक्रिप्शन 65 मिनट (Mangal)' },
+  { key: 'c-hi', grade: 'C', langCode: 'hi-IN', wpm: 100, transcribeMin: 55, passage: STENO_HI_PASSAGE,
+    label: 'Grade C Hindi — Dictation 100 wpm · Transcription 55 min (Mangal)', labelHi: 'Grade C हिंदी — डिक्टेशन 100 wpm · ट्रांसक्रिप्शन 55 मिनट (Mangal)' },
+];
+function StenoSkill({lang, nav}) {
+  const hi = lang === 'hi';
+  const [presetKey, setPresetKey] = useState('d-en');
+  const preset = STENO_PRESETS.find((p) => p.key === presetKey) || STENO_PRESETS[0];
+  const passage = preset.passage;
+  const words = passage.split(/\s+/).filter(Boolean);
+  const dictationSecs = Math.round((words.length / preset.wpm) * 60);
+  const [phase, setPhase] = useState('ready'); // ready | dictation | transcribe | done
+  const [text, setText] = useState('');
+  const [start, setStart] = useState(null);
+  const [now, setNow] = useState(null);
+  const [showPassage, setShowPassage] = useState(false);
+  const totalSecs = preset.transcribeMin * 60;
+  useEffect(() => {
+    if (phase !== 'transcribe' || !start) return undefined;
+    const t = setInterval(() => {
+      const n = Date.now(); setNow(n);
+      if (n - start >= totalSecs * 1000) setPhase('done');
+    }, 500);
+    return () => clearInterval(t);
+  }, [phase, start, totalSecs]);
+  useEffect(() => () => { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* noop */ } }, []);
+  const reset = (key) => {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* noop */ }
+    if (key) setPresetKey(key);
+    setPhase('ready'); setText(''); setStart(null); setNow(null); setShowPassage(false);
+  };
+  const speak = () => {
+    try {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      synth.cancel();
+      const utter = new SpeechSynthesisUtterance(passage);
+      utter.lang = preset.langCode;
+      // Calibrate: default TTS ~150-160 wpm at rate 1; scale to target wpm.
+      utter.rate = Math.max(0.4, Math.min(1.4, preset.wpm / 155));
+      const voices = synth.getVoices() || [];
+      const voice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(preset.langCode.slice(0, 2)));
+      if (voice) utter.voice = voice;
+      utter.onend = () => { setPhase('transcribe'); setStart(Date.now()); setNow(Date.now()); };
+      setPhase('dictation');
+      synth.speak(utter);
+    } catch (e) { /* TTS unavailable: user can reveal passage and transcribe */ }
+  };
+  const skipDictation = () => {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* noop */ }
+    setPhase('transcribe'); setStart(Date.now()); setNow(Date.now());
+  };
+  const elapsed = start ? Math.min(totalSecs, Math.max(1, Math.floor(((now || start) - start) / 1000))) : 0;
+  const remain = totalSecs - elapsed;
+  const mm = String(Math.floor(remain / 60)).padStart(2, '0');
+  const ss = String(remain % 60).padStart(2, '0');
+  const typedWords = text.trim() ? text.trim().split(/\s+/) : [];
+  const errors = typedWords.filter((w, i) => w !== words[i]).length + Math.max(0, words.length - typedWords.length);
+  const errorPct = words.length ? (100 * errors / words.length) : 0;
+  const accuracy = Math.max(0, 100 - errorPct);
+  return <div className="space-y-5"><div className={card}>
+    <p className="text-sm text-[#3D4A57] leading-relaxed">{hi
+      ? 'SSC Stenographer स्किल टेस्ट केवल अर्हक है और मेरिट CBE स्कोर से तय होती है। 10 मिनट का डिक्टेशन — Grade C 100 wpm, Grade D 80 wpm (English या हिंदी) — फिर कंप्यूटर पर ट्रांसक्रिप्शन: Grade C English 40 / हिंदी 55 मिनट, Grade D English 50 / हिंदी 65 मिनट। हिंदी ट्रांसक्रिप्शन Mangal फ़ॉन्ट में अनिवार्य है। नीचे प्रीसेट चुनें, डिक्टेशन सुनकर आशुलिपि में लिखें, फिर समय के अंदर ट्रांसक्रिप्शन टाइप करें। कोई आधिकारिक त्रुटि सीमा यहाँ नहीं बताई गई है — अंतिम अर्हक मानक SSC तय करता है; यह टूल त्रुटि प्रतिशत दिखाता है।'
+      : 'The SSC Stenographer skill test is qualifying only; merit is the CBE score. A 10-minute dictation — Grade C 100 wpm, Grade D 80 wpm (English or Hindi) — then transcription on computer: Grade C English 40 / Hindi 55 minutes, Grade D English 50 / Hindi 65 minutes. Hindi transcription must be in Mangal font. Choose a preset below, take the dictation down in shorthand, then type the transcription inside the time. No official error cap is claimed here — SSC fixes the qualifying standard; this tool shows your error percentage.'}</p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={hi ? 'स्किल प्रीसेट चुनें' : 'Choose skill preset'}>
+      {STENO_PRESETS.map((p) => (
+        <button key={p.key} onClick={() => reset(p.key)}
+          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43]' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}>
+          {hi ? p.labelHi : p.label}
+        </button>
+      ))}
+    </div>
+    {preset.langCode === 'hi-IN' && (
+      <p className="rounded-xl bg-[#FFF7F0] border border-[#F3C9A8] p-4 text-sm text-[#3D4A57] leading-relaxed">
+        {hi
+          ? 'महत्वपूर्ण: असली परीक्षा में हिंदी ट्रांसक्रिप्शन Mangal फ़ॉन्ट में InScript कीबोर्ड लेआउट पर होती है — दूसरा फ़ॉन्ट मूल्यांकित नहीं होगा। यहाँ अभ्यास के लिए अपने डिवाइस का हिंदी कीबोर्ड उपयोग कर सकते हैं, परंतु परीक्षा से पहले डेस्कटॉप/लैपटॉप पर InScript लेआउट का अभ्यास अवश्य करें। हिंदी आवाज़ आपके ब्राउज़र की हिंदी TTS आवाज़ पर निर्भर करती है।'
+          : 'Important: in the real exam, Hindi transcription is in Mangal font on the InScript keyboard layout — any other font will not be evaluated. You may practise here with your device Hindi keyboard, but practise the InScript layout on a desktop/laptop before the exam. The Hindi voice depends on your browser Hindi TTS voice.'}
+      </p>
+    )}
+    <p className="text-[#102A43] font-bold tabular-nums">
+      {hi ? 'गद्यांश' : 'Passage'}: {words.length} {hi ? 'शब्द' : 'words'} • {hi ? 'डिक्टेशन गति' : 'Dictation speed'}: {preset.wpm} wpm (~{Math.floor(dictationSecs / 60)}:{String(dictationSecs % 60).padStart(2, '0')}) • {hi ? 'ट्रांसक्रिप्शन समय' : 'Transcription time'}: {preset.transcribeMin} {hi ? 'मिनट' : 'min'}
+      {phase === 'transcribe' && <> • {hi ? 'शेष समय' : 'Time left'}: {mm}:{ss}</>}
+    </p>
+    {phase === 'ready' && (
+      <div className="flex flex-wrap gap-2">
+        <button onClick={speak} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi ? '▶ डिक्टेशन शुरू करें (सुनें व आशुलिपि में लिखें)' : '▶ Start Dictation (listen & take shorthand)'}</button>
+        <button onClick={skipDictation} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'डिक्टेशन छोड़कर ट्रांसक्रिप्शन अभ्यास' : 'Skip dictation, practise transcription'}</button>
+      </div>
+    )}
+    {phase === 'dictation' && (
+      <div className="space-y-3">
+        <p className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] font-bold">{hi ? 'डिक्टेशन चल रहा है… आशुलिपि में लिखते रहें। समाप्त होते ही ट्रांसक्रिप्शन टाइमर स्वतः शुरू होगा।' : 'Dictation playing… keep taking shorthand. The transcription timer starts automatically when it ends.'}</p>
+        <button onClick={skipDictation} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'डिक्टेशन समाप्त करें, ट्रांसक्रिप्शन शुरू करें' : 'End dictation, start transcription'}</button>
+      </div>
+    )}
+    {(phase === 'transcribe' || phase === 'done') && (
+      <>
+        <textarea disabled={phase === 'done'} rows={10} className={inp}
+          placeholder={hi ? 'अपनी आशुलिपि से यहाँ ट्रांसक्रिप्शन टाइप करें…' : 'Type your transcription from your shorthand notes here…'}
+          value={text} onChange={(e) => setText(e.target.value)} />
+        <p className="text-[#102A43] font-bold tabular-nums">
+          {hi ? 'टाइप किए शब्द' : 'Words typed'}: {typedWords.length} / {words.length} • {hi ? 'त्रुटियाँ (शब्द-वार)' : 'Errors (word-wise)'}: {errors} • {hi ? 'त्रुटि प्रतिशत' : 'Error %'}: {errorPct.toFixed(1)}% • {hi ? 'शुद्धता' : 'Accuracy'}: {accuracy.toFixed(1)}%
+        </p>
+      </>
+    )}
+    {phase === 'done' && (
+      <p className="rounded-xl p-4 font-bold bg-[#EFF5FB] text-[#102A43]">
+        {hi
+          ? `अभ्यास पूर्ण: ${typedWords.length}/${words.length} शब्द, त्रुटि ${errorPct.toFixed(1)}%, शुद्धता ${accuracy.toFixed(1)}%। अंतिम अर्हक मानक SSC तय करता है — रोज़ डिक्टेशन अभ्यास करें और फिर प्रयास करें।`
+          : `Practice complete: ${typedWords.length}/${words.length} words, errors ${errorPct.toFixed(1)}%, accuracy ${accuracy.toFixed(1)}%. SSC fixes the final qualifying standard — practise dictation daily and try again.`}
+      </p>
+    )}
+    {showPassage && <p className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] leading-relaxed" aria-label="Dictation passage">{passage}</p>}
+    <div className="flex flex-wrap gap-2">
+      {phase === 'transcribe' && <button onClick={() => setPhase('done')} className="px-3 py-2 rounded-lg bg-[#C24E0A] text-white text-sm font-bold">{hi ? 'जमा करें और परिणाम देखें' : 'Submit and see result'}</button>}
+      <button onClick={() => setShowPassage((v) => !v)} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{showPassage ? (hi ? 'गद्यांश छिपाएँ' : 'Hide passage') : (hi ? 'गद्यांश देखें (जाँच हेतु)' : 'Reveal passage (to check)')}</button>
+      <button onClick={() => reset()} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'पुनः प्रयास करें' : 'Try again'}</button>
+      <button onClick={() => nav('ssc-stenographer')} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi ? 'SSC Stenographer मॉक टेस्ट' : 'SSC Stenographer Mock Tests'}</button>
+    </div>
+  </div><Cta nav={nav} lang={lang} path="/tools/ssc-stenographer-skill-test" shareText={`My SSC Stenographer dictation practice (Grade ${preset.grade}, ${preset.wpm} wpm): ${accuracy.toFixed(1)}% transcription accuracy. Practise free without logging in:`} /></div>;
+}
 function Hub({lang,nav}) {
   const hi = lang==='hi';
   return <div className="space-y-5">
@@ -520,7 +658,7 @@ function Hub({lang,nav}) {
 const TITLES={
  'tools/free-railway-tools':['Free Railway Tools','मुफ़्त रेलवे टूल्स'],'tools/railway-eligibility-checker':['Railway Eligibility Checker','रेलवे पात्रता जाँच'],
  'tools/railway-salary-calculator':['Railway Salary Calculator','रेलवे वेतन कैलकुलेटर'],'tools/railway-marks-normalisation-calculator':['Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर'],
- 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],'tools/ssc-chsl-typing-test':['SSC CHSL Tier-II Typing / Skill Practice','SSC CHSL Tier-II टाइपिंग / स्किल अभ्यास'],
+ 'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],'tools/ssc-cgl-dest-typing-test':['SSC CGL Tier-II DEST Typing Practice','SSC CGL Tier-II DEST टाइपिंग अभ्यास'],'tools/ssc-chsl-typing-test':['SSC CHSL Tier-II Typing / Skill Practice','SSC CHSL Tier-II टाइपिंग / स्किल अभ्यास'],'tools/ssc-stenographer-skill-test':['SSC Stenographer Dictation Skill Tool','SSC Stenographer डिक्टेशन स्किल टूल'],
  'contribute':['Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें'],'open-question-bank':['Open Question Bank','खुला प्रश्न बैंक']};
 export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpenAuth}) {
   const lang=String(routeKey).startsWith('hi/')?'hi':'en';
@@ -542,6 +680,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/railway-typing-test' && <Typing lang={lang} nav={nav} />}
     {key==='tools/ssc-cgl-dest-typing-test' && <DestTyping lang={lang} nav={nav} />}
     {key==='tools/ssc-chsl-typing-test' && <ChslTyping lang={lang} nav={nav} />}
+    {key==='tools/ssc-stenographer-skill-test' && <StenoSkill lang={lang} nav={nav} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;

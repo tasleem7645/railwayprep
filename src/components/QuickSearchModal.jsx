@@ -76,6 +76,8 @@ const TRENDING_TERMS = [
   'SSC CHSL typing test',
   'SSC Delhi Police Constable mock test',
   'SSC Selection Post mock test',
+  'SSC Stenographer mock test',
+  'SSC Stenographer dictation skill test',
   'Answer Key Checker',
   'Railway salary calculator',
   'Current affairs today',
@@ -570,7 +572,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 5,860+ tests and 21,483+ PYQs
+            Search across 6,050+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

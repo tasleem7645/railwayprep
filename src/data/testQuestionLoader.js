@@ -40,6 +40,9 @@ const questionModules = import.meta.glob([
   // SSC Selection Post Phase-13 paper files + level-wise chapter files.
   './sscsp/*.json',
   './sscsp/chapters/*.json',
+  // SSC Stenographer Grade C&D 2025+2024 paper files + pooled chapter files.
+  './sscsteno/*.json',
+  './sscsteno/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

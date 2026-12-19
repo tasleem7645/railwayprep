@@ -157,6 +157,16 @@ export const NAV_SSC_EXAMS = [
     testSearch: '?exam=ssc-selection-post',
     answerKey: 'tools/ssc-selection-post-answer-key-calculator',
   },
+  {
+    id: 'ssc-stenographer',
+    label: 'SSC Stenographer Grade C & D',
+    labelHi: 'SSC Stenographer Grade C & D',
+    sub: '2025 + 2024 · 15 papers · 187 tests + Skill Tool',
+    subHi: '2025 + 2024 · 15 पेपर · 187 टेस्ट + स्किल टूल',
+    landing: 'ssc-stenographer',
+    testSearch: '?exam=ssc-stenographer',
+    answerKey: 'tools/ssc-stenographer-answer-key-calculator',
+  },
 ];
 
 // Sub-sections shown for one SSC exam (Exams menu / Explore SSC group).
@@ -239,6 +249,7 @@ const TEST_TRACKS = [
   { id: 'ssc-chsl', board: 'ssc', label: 'SSC CHSL (Tier-I + Tier-II)', sub: 'Tier-I 50 shifts + Tier-II PYQ + Typing · 532 tests', search: '?exam=ssc-chsl', landing: 'ssc-chsl', answerKey: 'tools/ssc-chsl-answer-key-calculator' },
   { id: 'ssc-dp-constable', board: 'ssc', label: 'SSC Delhi Police Constable', sub: '2025 · 39 shifts · 383 tests', search: '?exam=ssc-dp-constable', landing: 'ssc-delhi-police-constable', answerKey: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
   { id: 'ssc-selection-post', board: 'ssc', label: 'SSC Selection Post', sub: 'Phase-13 · 20 papers · 201 tests', search: '?exam=ssc-selection-post', landing: 'ssc-selection-post', answerKey: 'tools/ssc-selection-post-answer-key-calculator' },
+  { id: 'ssc-stenographer', board: 'ssc', label: 'SSC Stenographer Grade C & D', sub: '2025 + 2024 · 15 papers · 187 tests', search: '?exam=ssc-stenographer', landing: 'ssc-stenographer', answerKey: 'tools/ssc-stenographer-answer-key-calculator' },
 ];
 
 const RAILWAY_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'railway');
@@ -326,7 +337,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
           item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
         ], 'PRACTICE SETS', 'Railway Test Series'),
-        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II, Delhi Police Constable & Selection Post — free to start', { tab: 'ssc-gd' }, [
+        rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II, Delhi Police Constable, Selection Post & Stenographer — free to start', { tab: 'ssc-gd' }, [
           item('SSC GD Mock Tests', '60 shifts (2026) · 567 tests · 67 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
           item('SSC CGL Tier-I Mock Tests', '53 shifts (2026) · 498 tests · 77 free', { tab: 'ssc-cgl-tier-1' }, '✨ NEW'),
@@ -334,6 +345,10 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('SSC CHSL Mock Tests', 'Tier-I 469 + Tier-II 63 tests · 81 free · Typing practice', { tab: 'ssc-chsl' }, '✨ NEW'),
           item('SSC Delhi Police Constable Mock Tests', '39 shifts (2025) · 383 tests · 60 free', { tab: 'ssc-delhi-police-constable' }, '✨ NEW'),
           item('SSC Selection Post Mock Tests', 'Phase-13 · 20 papers · 201 tests · 61 free', { tab: 'ssc-selection-post' }, '✨ NEW'),
+          item('SSC Stenographer Answer Key Checker', 'CBE score (+1 / -0.25), grade and category-wise cutoff estimate', { tab: 'tools/ssc-stenographer-answer-key-calculator' }, 'FREE'),
+          item('SSC Stenographer Mock Tests', '2025 + 2024 · 15 papers · 187 tests · 37 free', { tab: 'ssc-stenographer' }, '✨ NEW'),
+          item('SSC Stenographer Dictation Skill Tool', 'Free 80/100 wpm dictation + transcription practice', { tab: 'tools/ssc-stenographer-skill-test' }, 'FREE'),
+          item('SSC Stenographer Mock Tests', '2025 + 2024 · 15 papers · 187 tests · 37 free + Dictation Skill Tool', { tab: 'ssc-stenographer' }, '✨ NEW'),
           item('SSC Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/ssc-gd-answer-key-calculator' }, 'FREE'),
         ], null, 'SSC Test Series'),
         ...SSC_TEST_TRACKS.map((t) => rail(
