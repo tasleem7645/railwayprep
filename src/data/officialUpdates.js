@@ -146,23 +146,23 @@ export const OFFICIAL_UPDATES = [
     id: 'ntpc-grad-city-slip-cen-06-2026',
     examKey: 'ntpc', kind: 'city-intimation-slip', route: 'rrb-ntpc-city-intimation-slip',
     group: 'City Slip & Admit Card', cen: '06/2026', status: 'live', statusLabel: 'City Slip Live',
-    headline: 'RRB NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
+    headline: 'RRB NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Out for 23 Dec Exam',
     title: 'RRB NTPC City Intimation Slip 2026 Live (CEN 06/2026): Check Exam City & Date',
-    description: 'RRB NTPC Graduate CEN 06/2026 exam city intimation link is live since 13 Dec 2026. CBT-1 on 23, 24, 28, 29, 30, 31 Dec 2026 (3,548 posts). Check your city about 10 days before your date; e-call letter expected about 4 days before, around 19 Dec for 23 Dec candidates.',
-    noticeDate: '2026-12-12', updatedAt: '2026-12-18', vacancy: '3,548 posts',
+    description: 'RRB NTPC Graduate CEN 06/2026 exam city intimation link is live since 13 Dec 2026. CBT-1 on 23, 24, 28, 29, 30, 31 Dec 2026 (3,548 posts). Check your city about 10 days before your date; e-call letter reported released on 19 Dec 2026 for 23 Dec candidates; later dates about 4 days before each exam.',
+    noticeDate: '2026-12-12', updatedAt: '2026-12-19', vacancy: '3,548 posts',
     officialUrl: RRB_HOME, officialPdfUrl: null,
-    sourceNote: 'Source: Official RRB city intimation notices dated 11–12 December 2026 (rrb.indianrailways.gov.in).',
-    quickAnswerEn: 'The exam city and date intimation link for RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is live on the official RRB website since 13 December 2026. CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. Each candidate sees the city about 10 days before their exam date, and the e-call letter about 4 days before — expected around 19 December for the 23 December exam.',
-    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) की परीक्षा शहर और तिथि सूचना का लिंक आधिकारिक RRB वेबसाइट पर 13 दिसंबर 2026 से लाइव है। CBT-1 परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को है। हर अभ्यर्थी को अपनी परीक्षा तिथि से लगभग 10 दिन पहले शहर दिखता है और ई-कॉल लेटर लगभग 4 दिन पहले आता है — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर अपेक्षित है।',
+    sourceNote: 'Source: Official RRB city intimation notices dated 11–12 December 2026 (rrb.indianrailways.gov.in). E-call release for the 23 December exam on 19 December 2026 is reported by multiple sources (Testbook, Jagran Josh, Karmasandhan) pointing to the official RRB/DigiALM candidate login; the official RRB site was unreachable from our check on 19 December, so download only from your official RRB login and treat that login as final confirmation.',
+    quickAnswerEn: 'The exam city and date intimation link for RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is live on the official RRB website since 13 December 2026. CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. Each candidate sees the city about 10 days before their exam date, and the e-call letter about 4 days before — reported released on 19 December 2026 for the 23 December exam, downloadable from the official RRB candidate login.',
+    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) की परीक्षा शहर और तिथि सूचना का लिंक आधिकारिक RRB वेबसाइट पर 13 दिसंबर 2026 से लाइव है। CBT-1 परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को है। हर अभ्यर्थी को अपनी परीक्षा तिथि से लगभग 10 दिन पहले शहर दिखता है और ई-कॉल लेटर लगभग 4 दिन पहले आता है — 23 दिसंबर वालों के लिए 19 दिसंबर 2026 को जारी होने की रिपोर्ट है, आधिकारिक RRB candidate login से डाउनलोड करें।',
     keyDates: [
       { label: 'CBT-1 exam dates (Graduate)', value: '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)', status: 'live' },
       { label: 'City intimation link', value: 'Live since 13 December 2026, phase-wise (about 10 days before your date)', status: 'live' },
-      { label: 'E-call letter (admit card)', value: 'Expected about 4 days before your exam date — around 19 December 2026 for 23 December candidates. Not out yet.', status: 'expected' },
+      { label: 'E-call letter (admit card)', value: 'Reported released on 19 December 2026 for 23 December candidates — download from the official RRB candidate login. Later exam dates: about 4 days before your date (tentative pattern)', status: 'live' },
       { label: 'Official mock test link', value: 'Released 12 December 2026 on the official RRB website', status: 'live' },
     ],
     faqs: [
       { q: 'Is the RRB NTPC Graduate city slip out for CEN 06/2026?', a: 'Yes. The exam city and date intimation link is live on the official RRB website since 13 December 2026. It opens phase-wise, about 10 days before each candidate exam date (23, 24, 28, 29, 30 and 31 December 2026), so if your date is later in the schedule, check again closer to your date.' },
-      { q: 'When will the RRB NTPC admit card (e-call letter) come?', a: 'The e-call letter is expected about 4 days before your exam date — around 19 December 2026 for candidates with the 23 December exam. This is the expected timing from the official schedule pattern; the admit card is out only when the official link goes live on your RRB website.' },
+      { q: 'When will the RRB NTPC admit card (e-call letter) come?', a: 'The e-call letter for the 23 December 2026 exam is reported released on 19 December 2026 — log in on the official RRB/DigiALM candidate portal with your registration number and date of birth to download it. For later exam dates (24, 28, 29, 30, 31 December), it is expected about 4 days before each date, phase-wise.' },
       { q: 'Can I enter the exam centre with the city intimation slip?', a: 'No. City intimation only tells you your exam city and date in advance for travel planning. Entry needs the e-call letter (admit card) printout and a valid original photo ID.' },
       { q: 'How do I check my NTPC exam city?', a: 'Open your zone RRB website from the official links hub, open the CEN 06/2026 city intimation link and log in with your registration number and date of birth as given in the official notice. RailwayPrep never asks for these details.' },
     ],
@@ -171,25 +171,25 @@ export const OFFICIAL_UPDATES = [
   {
     id: 'ntpc-grad-admit-card-cen-06-2026',
     examKey: 'ntpc', kind: 'admit-card', route: 'rrb-ntpc-admit-card',
-    group: 'City Slip & Admit Card', cen: '06/2026', status: 'expected', statusLabel: 'E-Call Expected Around 19 Dec',
-    headline: 'RRB NTPC Admit Card 2026 (CEN 06/2026) — City Slip Live, E-Call Expected Around 19 December',
-    title: 'RRB NTPC Admit Card 2026 (CEN 06/2026): City Slip Live, E-Call Expected Around 19 Dec',
-    description: 'RRB NTPC Graduate CEN 06/2026 CBT-1 is on 23, 24, 28–31 Dec 2026. City intimation is live since 13 Dec; the e-call letter is expected about 4 days before your exam date, around 19 Dec 2026 for 23 Dec candidates. Official RRB download links and steps.',
-    noticeDate: '2026-12-12', updatedAt: '2026-12-18', vacancy: '3,548 posts',
+    group: 'City Slip & Admit Card', cen: '06/2026', status: 'live', statusLabel: 'E-Call Out for 23 Dec Exam (Reported 19 Dec)',
+    headline: 'RRB NTPC Admit Card 2026 Out for 23 Dec Exam (CEN 06/2026) — Download E-Call Letter',
+    title: 'RRB NTPC Admit Card 2026 Out for 23 Dec Exam (CEN 06/2026): Download E-Call Letter',
+    description: 'RRB NTPC Graduate CEN 06/2026 e-call letter reported released on 19 Dec 2026 for 23 Dec CBT-1 candidates — download from the official RRB login. Later dates (24, 28–31 Dec) about 4 days before each exam. City slip live since 13 Dec.',
+    noticeDate: '2026-12-12', updatedAt: '2026-12-19', vacancy: '3,548 posts',
     officialUrl: RRB_HOME, officialPdfUrl: null,
-    sourceNote: 'Source: Official RRB notices dated 11–12 December 2026 (rrb.indianrailways.gov.in).',
-    quickAnswerEn: 'RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city intimation link is live since 13 December 2026. The e-call letter (admit card) is not out yet; it is expected about 4 days before your exam date — around 19 December 2026 for candidates with the 23 December exam — on the official RRB website.',
-    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को निर्धारित है। परीक्षा शहर सूचना का लिंक 13 दिसंबर 2026 से लाइव है। ई-कॉल लेटर (एडमिट कार्ड) अभी जारी नहीं हुआ है; यह आपकी परीक्षा तिथि से लगभग 4 दिन पहले अपेक्षित है — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर 2026 — आधिकारिक RRB वेबसाइट पर।',
+    sourceNote: 'Source: Official RRB notices dated 11–12 December 2026 (rrb.indianrailways.gov.in) for exam dates and city intimation. E-call release for the 23 December exam on 19 December 2026 is reported consistently by Testbook, Jagran Josh and Karmasandhan, all pointing to the official RRB/DigiALM candidate login (same login as the city slip). The official RRB site was unreachable from our check on 19 December 2026, so official-page confirmation is awaited — download only from your official RRB login, never from a third-party site.',
+    quickAnswerEn: 'RRB NTPC Graduate CBT-1 under CEN 06/2026 (3,548 posts) is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city intimation link is live since 13 December 2026. The e-call letter (admit card) for candidates with the 23 December exam is reported released on 19 December 2026 — download it from the official RRB candidate login (registration number + date of birth). For later exam dates (24, 28, 29, 30, 31 December), the e-call letter is expected about 4 days before each date, phase-wise.',
+    quickAnswerHi: 'RRB NTPC Graduate CBT-1 (CEN 06/2026, 3,548 पद) परीक्षा 23, 24, 28, 29, 30 और 31 दिसंबर 2026 को निर्धारित है। परीक्षा शहर सूचना का लिंक 13 दिसंबर 2026 से लाइव है। 23 दिसंबर परीक्षा वालों का ई-कॉल लेटर (एडमिट कार्ड) 19 दिसंबर 2026 को जारी होने की रिपोर्ट है — आधिकारिक RRB candidate login (registration number + जन्म तिथि) से डाउनलोड करें। बाद की तिथियों (24, 28, 29, 30, 31 दिसंबर) के लिए ई-कॉल लेटर हर तिथि से लगभग 4 दिन पहले चरणवार अपेक्षित है।',
     keyDates: [
       { label: 'CBT-1 exam dates (Graduate)', value: '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)', status: 'live' },
       { label: 'City intimation link', value: 'Live since 13 December 2026, phase-wise', status: 'live' },
-      { label: 'E-call letter (admit card)', value: 'Expected around 19 December 2026 for 23 December candidates (about 4 days before your date). Not out yet.', status: 'expected' },
+      { label: 'E-call letter (admit card)', value: 'Reported released on 19 December 2026 for 23 December candidates — download from the official RRB candidate login. Later dates: about 4 days before each exam date (tentative, phase-wise)', status: 'live' },
       { label: 'NTPC Undergraduate CBT-1 (CEN 07/2026)', value: '2, 4, 5, 6, 7, 8, 9, 11 January 2027; city slip expected from around 23 December 2026', status: 'expected' },
     ],
     faqs: [
-      { q: 'Is the RRB NTPC admit card 2026 out?', a: 'Not yet as of 18 December 2026. The city intimation link for CEN 06/2026 is live since 13 December 2026, and the e-call letter is expected about 4 days before each exam date — around 19 December 2026 for the 23 December exam. It will be out only when the official link goes live.' },
+      { q: 'Is the RRB NTPC admit card 2026 out?', a: 'For the 23 December 2026 exam, yes — the e-call letter is reported released on 19 December 2026 on the official RRB/DigiALM candidate login; log in with your registration number and date of birth to download it. Candidates with later exam dates (24, 28, 29, 30, 31 December) should expect their e-call letter about 4 days before their own date, phase-wise. The city intimation link is live since 13 December 2026.' },
       { q: 'What is the difference between city slip and admit card?', a: 'The city intimation slip tells you your exam city and date in advance so you can plan travel. The e-call letter (admit card) is the actual entry document with your centre, shift and reporting time. You need the e-call printout plus a valid original photo ID at the centre.' },
-      { q: 'Where do I download the NTPC e-call letter?', a: 'Only from your zone RRB official website, using your registration number and date of birth. All 21 official RRB links are on the RailwayPrep admit card links hub. RailwayPrep does not issue admit cards and never asks for your login details.' },
+      { q: 'Where do I download the NTPC e-call letter?', a: 'Only from the official RRB candidate login (the same DigiALM login used for the city slip) via your zone RRB official website, using your registration number and date of birth. All 21 official RRB links are on the RailwayPrep admit card links hub. RailwayPrep does not issue admit cards and never asks for your login details.' },
     ],
     related: ['rrb-ntpc-city-intimation-slip', 'rrb-ntpc-exam-date', 'rrb-ntpc-answer-key', 'tools/rrb-admit-card-links'],
   },
@@ -227,13 +227,13 @@ export const OFFICIAL_UPDATES = [
     noticeDate: '2026-12-18', updatedAt: '2026-12-19', vacancy: '119 posts',
     officialUrl: RRB_HOME, officialPdfUrl: null,
     sourceNote: 'Source: Official RRB zone result + cutoff notices dated 18 December 2026 (Chairman/RRB signature, CEN 03/2026) for 13 RRBs — Mumbai, Ahmedabad, Ranchi, Patna, Bhubaneswar, Malda, Gorakhpur, Siliguri, Prayagraj, Thiruvananthapuram, Bilaspur, Muzaffarpur and Ajmer. Blank cutoff cells mean that category has no separate cutoff in the zone notice. Confirm your own status from your zone official result PDF on rrb.indianrailways.gov.in and the official scorecard link.',
-    quickAnswerEn: 'The Railway Recruitment Boards declared the RRB Section Controller CBT result for CEN 03/2026 (119 posts) RRB-wise from 18 December 2026, shortlisting candidates for the Computer Based Aptitude Test (CBAT). In the 13 RRB notices verified so far, 626 candidates are shortlisted: Ranchi 117, Ahmedabad 89, Patna 51, Bhubaneswar 51, Mumbai 48, Gorakhpur 42, Siliguri 40, Prayagraj 33, Thiruvananthapuram 33, Bilaspur 32, Malda 58, Muzaffarpur 24 and Ajmer 8, with zone-wise category cutoff given below (UR cutoff highest at Patna 98.66667 and Ahmedabad 98.2938). The scorecard link is live on or before 19 December 2026 at 5 PM and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027; bring the original vision certificate (Annexure VI) issued within three months before CBAT.',
+    quickAnswerEn: 'The Railway Recruitment Boards declared the RRB Section Controller CBT result for CEN 03/2026 (119 posts) RRB-wise from 18 December 2026, shortlisting candidates for the Computer Based Aptitude Test (CBAT). In the 13 RRB notices verified so far, 626 candidates are shortlisted: Ranchi 117, Ahmedabad 89, Patna 51, Bhubaneswar 51, Mumbai 48, Gorakhpur 42, Siliguri 40, Prayagraj 33, Thiruvananthapuram 33, Bilaspur 32, Malda 58, Muzaffarpur 24 and Ajmer 8, with zone-wise category cutoff given below (UR cutoff highest at Patna 98.66667 and Ahmedabad 98.2938). The scorecard link will be live from 19 December 2026 at 5:00 PM (zone notices say on or before that time) and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027; bring the original vision certificate (Annexure VI) issued within three months before CBAT.',
     quickAnswerHi: 'रेलवे भर्ती बोर्डों ने CEN 03/2026 (119 पद) के लिए RRB Section Controller CBT परिणाम 18 दिसंबर 2026 से RRB-वार घोषित किया है, जिसमें अभ्यर्थियों को Computer Based Aptitude Test (CBAT) के लिए शॉर्टलिस्ट किया गया है। अब तक सत्यापित 13 RRB नोटिसों में कुल 626 अभ्यर्थी शॉर्टलिस्ट हुए हैं: Ranchi 117, Ahmedabad 89, Patna 51, Bhubaneswar 51, Mumbai 48, Malda 58, Gorakhpur 42, Siliguri 40, Prayagraj 33, Thiruvananthapuram 33, Bilaspur 32, Muzaffarpur 24 और Ajmer 8 — zone-वार category cutoff नीचे दिया है (UR cutoff सबसे अधिक Patna 98.66667 और Ahmedabad 98.2938)। स्कोरकार्ड लिंक 19 दिसंबर 2026 शाम 5 बजे तक लाइव होगा और 3 जनवरी 2027 तक उपलब्ध रहेगा। CBAT संभावित रूप से 27 जनवरी 2027 को है; CBAT से तीन महीने के भीतर जारी मूल vision certificate (Annexure VI) साथ लाना अनिवार्य है।',
     keyDates: [
       { label: 'CBT result (zone-wise)', value: 'Releasing RRB-wise from 18 December 2026 — check your zone official PDF', status: 'out' },
       { label: 'Shortlisted for CBAT (13 RRBs verified)', value: '626 total — Ranchi 117 · Ahmedabad 89 · Malda 58 · Patna 51 · Bhubaneswar 51 · Mumbai 48 · Gorakhpur 42 · Siliguri 40 · Prayagraj 33 · Thiruvananthapuram 33 · Bilaspur 32 · Muzaffarpur 24 · Ajmer 8', status: 'out' },
       { label: 'Circulating counts (official PDF awaited)', value: 'Chennai 73 · Bengaluru 65 · Secunderabad 41 · Guwahati 8 — reported 19 Dec 2026, cutoff awaited; reported total 813 across 17 RRBs. Remaining zones awaited', status: 'expected' },
-      { label: 'Scorecard link', value: 'Live on or before 19 December 2026, 5:00 PM; available till 3 January 2027, 11:55 PM — login with registration number + date of birth (DDMMYYYY)', status: 'expected' },
+      { label: 'Scorecard link', value: 'From 19 December 2026, 5:00 PM (on or before that time as per zone notices); available till 3 January 2027, 11:55 PM — login with registration number + date of birth (DDMMYYYY)', status: 'expected' },
       { label: 'Vision certificate for CBAT', value: 'Original Annexure VI certificate (VI-A for Ex-Servicemen) issued within 3 months before CBAT is compulsory — without it you will not be allowed in CBAT', status: 'live' },
       { label: 'CBAT (tentative)', value: '27 January 2027', status: 'expected' },
       { label: 'Final merit', value: '70% CBT + 30% CBAT; minimum T-score 42 in each CBAT battery', status: 'live' },
@@ -612,15 +612,15 @@ export const OFFICIAL_UPDATE_GROUPS = [
 // the board can never show a stale manual headline. CMS slides still show
 // in the same rotation; this never replaces the Pass Pro banner.
 export function noticeBoardOfficialSlide(isHindi = false) {
-  const u = OFFICIAL_UPDATES.find((x) => x.id === 'ntpc-grad-city-slip-cen-06-2026') || LATEST_OFFICIAL_UPDATES[0];
+  const u = OFFICIAL_UPDATES.find((x) => x.id === 'ntpc-grad-admit-card-cen-06-2026') || LATEST_OFFICIAL_UPDATES[0];
   return {
     id: `official-${u.id}`,
     category: isHindi ? 'आधिकारिक रेलवे अपडेट' : 'Official Railway Update',
     live: u.status === 'live' || u.status === 'out',
     timeLabel: isHindi ? '19 दिसंबर 2026' : '19 Dec 2026',
     headline: isHindi
-      ? 'NTPC Graduate सिटी स्लिप लाइव (CEN 06/2026) — परीक्षा 23–31 दिसंबर, ई-कॉल लगभग 19 दिसंबर अपेक्षित'
-      : 'NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
+      ? 'NTPC Graduate एडमिट कार्ड आउट (CEN 06/2026) — 23 दिसंबर परीक्षा का ई-कॉल जारी, आधिकारिक login से डाउनलोड करें'
+      : 'NTPC Graduate Admit Card Out (CEN 06/2026) — E-Call Released for 23 Dec Exam, Download from Official Login',
     subline: isHindi
       ? 'NTPC Graduate DV परिणाम (CEN 06/2025): Chennai 186, Siliguri 21 · Group D 35,600 रिक्तियाँ approved, CEN awaited'
       : 'NTPC Graduate DV result (CEN 06/2025): Chennai 186, Siliguri 21 · Group D 35,600 vacancies approved, CEN awaited',
@@ -633,7 +633,7 @@ export function noticeBoardOfficialSlide(isHindi = false) {
 // llms.txt lines — generated at build time from this same data.
 export function officialUpdatesLlmsLines() {
   const lines = [
-    '## Latest Railway updates (checked 18 December 2026; official RRB/RRC sources, circulating items clearly labelled with official confirmation awaited)',
+    '## Latest Railway updates (checked 19 December 2026; official RRB/RRC sources, circulating items clearly labelled with official confirmation awaited)',
     '- [Latest Railway Updates](https://railwayprep.com/railway-updates): All current official RRB updates in one place — results, city slips, admit cards, exam dates, answer keys and open vacancies, each with CEN number, status, key dates and official source link. Hindi version: https://railwayprep.com/hi/railway-updates',
   ];
   for (const u of LATEST_OFFICIAL_UPDATES) {

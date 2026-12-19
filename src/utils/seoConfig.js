@@ -621,9 +621,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'admit-links',
     routeKey: 'tools/rrb-admit-card-links',
     path: '/tools/rrb-admit-card-links',
-    title: 'RRB NTPC Admit Card 2026 Out? City Slip Live — E-Call Letter Date & Direct Link',
+    title: 'RRB NTPC Admit Card 2026 Out for 23 Dec Exam — E-Call Letter Direct Link',
     description:
-      'NTPC Graduate CBT-1 (23–31 Dec 2026): city intimation slip live for 23–24 Dec candidates, e-call letter expected around 19 Dec. Official RRB link, login steps, SC/ST travel authority and free NTPC mock test.',
+      'NTPC Graduate CBT-1 (23–31 Dec 2026): e-call letter reported out on 19 Dec for 23 Dec candidates, city slip live. Official RRB link, login steps, SC/ST travel authority and free NTPC mock test.',
     keywords: 'RRB NTPC city intimation slip 2026, CEN 06/2026 exam city, RRB admit card direct link, 21 RRB official website list',
     changefreq: 'daily',
     priority: '0.92',
@@ -1085,7 +1085,7 @@ export const SEO_ROUTES = [
     path: '/rrb-ntpc',
     title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'NTPC Graduate CBT-1 (CEN 06/2026) on 23, 24, 28–31 Dec 2026: city slip live, admit card expected around 19 Dec. CBT-1/CBT-2 pattern, syllabus, free bilingual mock tests and previous-year questions.',
+      'NTPC Graduate CBT-1 (CEN 06/2026) on 23, 24, 28–31 Dec 2026: city slip live, admit card out for 23 Dec exam. CBT-1/CBT-2 pattern, syllabus, free bilingual mock tests and previous-year questions.',
     keywords:
       'RRB NTPC CBT 1 pattern, RRB NTPC syllabus, NTPC Graduate mock test, NTPC UG mock test, RRB NTPC previous year questions',
     changefreq: 'weekly',

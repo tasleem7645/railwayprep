@@ -652,7 +652,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <ul>
             <li><strong>${landing.lang === 'hi' ? 'Graduate CBT-1 परीक्षा (CEN 06/2026)' : 'Graduate CBT-1 exam (CEN 06/2026)'}:</strong> ${landing.lang === 'hi' ? '23, 24, 28, 29, 30, 31 दिसंबर 2026 (संभावित कार्यक्रम)' : '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)'}</li>
             <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? '23–24 दिसंबर वालों के लिए लाइव; 28 दिसंबर वालों के लिए लगभग 18 दिसंबर, बाकी चरणवार' : 'Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise'}</li>
-            <li><strong>${landing.lang === 'hi' ? 'एडमिट कार्ड (ई-कॉल लेटर)' : 'Admit card (e-call letter)'}:</strong> ${landing.lang === 'hi' ? 'अभी लाइव नहीं; हर परीक्षा तिथि से लगभग 4 दिन पहले — 23 दिसंबर वालों के लिए लगभग 19 दिसंबर' : 'Not live yet; about 4 days before your exam date — around 19 December for the 23 December exam'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'एडमिट कार्ड (ई-कॉल लेटर)' : 'Admit card (e-call letter)'}:</strong> ${landing.lang === 'hi' ? '23 दिसंबर परीक्षा वालों के लिए जारी (19 दिसंबर रिपोर्ट) — आधिकारिक RRB login से डाउनलोड करें; बाकी तिथियों के लिए लगभग 4 दिन पहले' : 'Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam'}</li>
             <li><strong>${landing.lang === 'hi' ? 'परीक्षा केंद्र पर' : 'At the exam centre'}:</strong> ${landing.lang === 'hi' ? 'मूल आधार साथ रखें (अनलॉक रखें) — प्रवेश से पहले आधार-आधारित बायोमेट्रिक होगा' : 'Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry'}</li>
             <li><strong>${landing.lang === 'hi' ? 'सेक्शनल टाइम लिमिट' : 'Sectional time limit'}:</strong> ${landing.lang === 'hi' ? 'असली CBT-1 में कोई सेक्शनल टाइम लिमिट नहीं है' : 'There is no sectional time limit in the actual CBT-1'}</li>
             <li><strong>UG CBT-1 (CEN 07/2026):</strong> ${landing.lang === 'hi' ? '2, 4, 5, 6, 7, 8, 9, 11 जनवरी 2027 (संभावित)' : '2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)'}</li>
@@ -1141,7 +1141,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <ul>
               <li><strong>Graduate CBT-1 exam (CEN 06/2026):</strong> 23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)</li>
               <li><strong>City intimation slip:</strong> Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise</li>
-              <li><strong>Admit card (e-call letter):</strong> Not live yet; about 4 days before your exam date — around 19 December for the 23 December exam</li>
+              <li><strong>Admit card (e-call letter):</strong> Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam</li>
               <li><strong>At the exam centre:</strong> Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry</li>
               <li><strong>Sectional time limit:</strong> There is no sectional time limit in the actual CBT-1</li>
               <li><strong>UG CBT-1 (CEN 07/2026):</strong> 2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)</li>
@@ -1693,7 +1693,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       specificHtml = `
         <section style="margin-top:20px;">
           <h2>RRB NTPC Graduate City Intimation Slip 2026 Out (CEN 06/2026)</h2>
-          <p>CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city and date link is live on the official RRB website — candidates check their city about 10 days before their own exam date, so 23 December candidates can check now and later dates open phase-wise (around 14, 18, 19, 20 and 21 December respectively). The e-call letter is issued about 4 days before the exam date, around 19 December for the 23 December exam.</p>
+          <p>CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city and date link is live on the official RRB website — candidates check their city about 10 days before their own exam date, so 23 December candidates can check now and later dates open phase-wise (around 14, 18, 19, 20 and 21 December respectively). The e-call letter for the 23 December exam is reported released on 19 December 2026 (download from the official RRB login); for later dates it is issued about 4 days before each exam date.</p>
           <p><a href="https://rrb.indianrailways.gov.in/" style="color:#1D6FB8;">Check your exam city on the official RRB website</a> — open the CEN 06/2026 city and date link and log in with your registration number and date of birth / password, as asked on the official portal. SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card; the exact exam centre address comes with the e-call letter.</p>
         </section>
         <section style="margin-top:20px;">
