@@ -226,12 +226,12 @@ export function ChangePasswordCard({ user }) {
         <p className={sub + ' mt-1'}>You sign in with Google, so there is no RailwayPrep password to change. Your account stays protected by your Google account.</p>
       ) : (
         <form onSubmit={submit} className="mt-3 space-y-3">
-          <PasswordField id="change-current-password" label="Current Password" value={current} onChange={setCurrent} autoComplete="current-password" placeholder="Enter your current password" />
+          <PasswordField id="change-current-password" label="Current Password" value={current} onChange={(v) => { setCurrent(v); setError(''); }} autoComplete="current-password" placeholder="Enter your current password" />
           <div>
-            <PasswordField id="change-new-password" label="New Password" value={next} onChange={setNext} autoComplete="new-password" placeholder="At least 6 characters — anything you like" />
+            <PasswordField id="change-new-password" label="New Password" value={next} onChange={(v) => { setNext(v); setError(''); }} autoComplete="new-password" placeholder="At least 6 characters — anything you like" />
             <p className="mt-1.5 text-[12px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">At least 6 characters — anything you like. Only letters or only numbers is fine.</p>
           </div>
-          <PasswordField id="change-confirm-password" label="Confirm New Password" value={confirm} onChange={setConfirm} autoComplete="new-password" placeholder="Re-enter your new password" />
+          <PasswordField id="change-confirm-password" label="Confirm New Password" value={confirm} onChange={(v) => { setConfirm(v); setError(''); }} autoComplete="new-password" placeholder="Re-enter your new password" />
           {error && <p className="rounded-xl bg-[#FFF1F2] dark:bg-[#2A1218] p-3 text-[13px] font-bold text-[#BE123C] dark:text-rose-300" role="alert">{error}</p>}
           {success && <p className="rounded-xl bg-[#EEF5FC] dark:bg-[#1B2230] p-3 text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]" role="status">{success}</p>}
           <button type="submit" className={btn} disabled={busy || !current || !next || !confirm}>{busy ? 'Changing…' : 'Change Password'}</button>

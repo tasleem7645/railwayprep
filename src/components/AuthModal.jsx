@@ -268,6 +268,48 @@ export default function AuthModal({
   const clearFieldError = (key) =>
     setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: '' } : prev));
 
+  // Live re-validation while typing: a warning must never outlive the
+  // mistake. As soon as the new value is valid the warning and red border
+  // disappear; while it is still wrong the warning stays accurate.
+  // Server-side errors (already exists, incorrect password) cannot be
+  // re-checked locally, so editing the field clears them.
+  const fieldErrorFor = (key, value, compareTo = password) => {
+    const v = String(value ?? '');
+    if (key === 'name') return v.trim() ? '' : 'Please enter your name.';
+    if (key === 'email') {
+      const id = v.trim();
+      if (mode === 'login') {
+        if (!id) return 'Please enter your email or mobile number.';
+        if (id.includes('@')) return EMAIL_RE.test(id) ? '' : 'Please enter a valid email address.';
+        return normalizeIndianMobileInput(id)
+          ? ''
+          : 'Please enter a valid email address or 10-digit mobile number.';
+      }
+      return EMAIL_RE.test(id) ? '' : 'Please enter a valid email address.';
+    }
+    if (key === 'mobile') {
+      return !v.trim() || normalizeIndianMobileInput(v)
+        ? ''
+        : 'Please enter a valid 10-digit mobile number.';
+    }
+    if (key === 'password') {
+      if (mode === 'login') return v ? '' : 'Please enter your password.';
+      return v.length >= 6 ? '' : 'Password must be at least 6 characters.';
+    }
+    if (key === 'confirm') {
+      return v === compareTo ? '' : 'Passwords do not match. Please re-enter the same password.';
+    }
+    return '';
+  };
+
+  const revalidateField = (key, value, compareTo) => {
+    setFieldErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = fieldErrorFor(key, value, compareTo);
+      return next === prev[key] ? prev : { ...prev, [key]: next };
+    });
+  };
+
   const focusFirstFieldError = (errors) => {
     const ids = {
       name: 'auth-full-name',
@@ -546,7 +588,12 @@ export default function AuthModal({
           setFieldErrors({ email: 'Please enter a valid email address.' });
           focusFirstFieldError({ email: 'x' });
         } else if (/password.*(weak|short|at least|characters)|weak password/i.test(raw)) {
-          setFieldErrors({ password: 'Password must be at least 6 characters.' });
+          setFieldErrors({
+            password:
+              password.length >= 6
+                ? 'This password was not accepted. Please choose a different password of at least 6 characters.'
+                : 'Password must be at least 6 characters.',
+          });
           focusFirstFieldError({ password: 'x' });
         } else if (/invalid login credentials|invalid email or password/i.test(raw)) {
           setFieldErrors({ password: 'Incorrect email/mobile or password. Please check and try again, or tap Forgot password.' });
@@ -747,7 +794,12 @@ export default function AuthModal({
       }
     } catch (err) {
       if (/password.*(weak|short|at least|characters)|weak password/i.test(String(err?.message || ''))) {
-        setFieldErrors({ password: 'Password must be at least 6 characters.' });
+        setFieldErrors({
+            password:
+              password.length >= 6
+                ? 'This password was not accepted. Please choose a different password of at least 6 characters.'
+                : 'Password must be at least 6 characters.',
+          });
         focusFirstFieldError({ password: 'x' });
       } else {
         setFormError(
@@ -1059,7 +1111,7 @@ export default function AuthModal({
                 id="auth-full-name"
                 type="text"
                 value={fullName}
-                onChange={(e) => { setFullName(e.target.value); clearFieldError('name'); }}
+                onChange={(e) => { setFullName(e.target.value); revalidateField('name', e.target.value); }}
                 placeholder="Enter your full name"
                 autoComplete="name"
                 aria-invalid={Boolean(fieldErrors.name)}
@@ -1083,7 +1135,7 @@ export default function AuthModal({
                 type={mode === 'login' ? 'text' : 'email'}
                 inputMode={mode === 'login' ? 'text' : 'email'}
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); clearFieldError('email'); setAccountExists(false); }}
+                onChange={(e) => { setEmail(e.target.value); revalidateField('email', e.target.value); setAccountExists(false); }}
                 placeholder={mode === 'login' ? 'you@example.com or 10-digit mobile' : 'you@example.com'}
                 autoComplete={mode === 'login' ? 'username' : 'email'}
                 aria-invalid={Boolean(fieldErrors.email)}
@@ -1117,7 +1169,7 @@ export default function AuthModal({
                 inputMode="numeric"
                 maxLength={14}
                 value={mobileNumber}
-                onChange={(e) => { setMobileNumber(e.target.value); clearFieldError('mobile'); }}
+                onChange={(e) => { setMobileNumber(e.target.value); revalidateField('mobile', e.target.value); }}
                 placeholder="10-digit mobile number (e.g. 9876543210)"
                 autoComplete="tel-national"
                 aria-invalid={Boolean(fieldErrors.mobile)}
@@ -1151,7 +1203,7 @@ export default function AuthModal({
                 id="auth-password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => { setPassword(e.target.value); clearFieldError('password'); }}
+                onChange={(e) => { setPassword(e.target.value); revalidateField('password', e.target.value); if (mode === 'reset') revalidateField('confirm', confirmPassword, e.target.value); }}
                 placeholder={mode === 'login' ? 'Enter your password' : 'At least 6 characters — anything you like'}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 aria-invalid={Boolean(fieldErrors.password)}
@@ -1190,7 +1242,7 @@ export default function AuthModal({
                 id="auth-confirm-password"
                 type={showConfirmPassword ? 'text' : 'password'}
                 value={confirmPassword}
-                onChange={(e) => { setConfirmPassword(e.target.value); clearFieldError('confirm'); }}
+                onChange={(e) => { setConfirmPassword(e.target.value); revalidateField('confirm', e.target.value); }}
                 placeholder="Re-enter your new password"
                 autoComplete="new-password"
                 aria-invalid={Boolean(fieldErrors.confirm)}
