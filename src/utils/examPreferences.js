@@ -26,7 +26,7 @@ export const EXAM_CATALOG = [
   { id: 'ssc-cgl', board: 'SSC', label: 'SSC CGL', sub: 'Tier-I 53 shifts + Tier-II Paper-I/JSO/AAO/DEST · 658 tests', mockSearch: '?exam=ssc-cgl', checker: 'tools/ssc-cgl-answer-key-calculator', landing: 'ssc-cgl-tier-1' },
   { id: 'ssc-chsl', board: 'SSC', label: 'SSC CHSL', sub: 'Tier-I 50 shifts + Tier-II PYQ + Typing · 532 tests', mockSearch: '?exam=ssc-chsl', checker: 'tools/ssc-chsl-answer-key-calculator', landing: 'ssc-chsl' },
   { id: 'ssc-stenographer', board: 'SSC', label: 'SSC Stenographer', sub: 'Grade C & D', mockSearch: null, checker: 'tools/ssc-stenographer-answer-key-calculator', landing: 'tools/ssc-stenographer-answer-key-calculator' },
-  { id: 'ssc-je', board: 'SSC', label: 'SSC JE', sub: 'Junior Engineer', mockSearch: null, checker: 'tools/ssc-je-answer-key-calculator', landing: 'tools/ssc-je-answer-key-calculator' },
+  { id: 'ssc-je', board: 'SSC', label: 'SSC JE', sub: 'Junior Engineer (Civil live)', mockSearch: '?exam=ssc-je', checker: 'tools/ssc-je-answer-key-calculator', landing: 'ssc-je' },
   { id: 'ssc-selection-post', board: 'SSC', label: 'SSC Selection Post', sub: 'Phase-13 · 20 papers · 201 tests (Matriculation / Higher Secondary / Graduation)', mockSearch: '?exam=ssc-selection-post', checker: 'tools/ssc-selection-post-answer-key-calculator', landing: 'ssc-selection-post' },
   { id: 'ssc-delhi-police', board: 'SSC', label: 'SSC Delhi Police Constable', sub: 'Constable 2025 · 39 shifts · 383 tests (HC, Driver & SI checker too)', mockSearch: '?exam=ssc-dp-constable', checker: 'tools/ssc-delhi-police-constable-answer-key-calculator', landing: 'ssc-delhi-police-constable' },
   // Other government exams

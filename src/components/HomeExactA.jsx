@@ -457,6 +457,15 @@ export default function HomeExactA({
       meta: '187 Tests  •  15 Papers  •  37 Free',
       action: () => openAction('ssc-stenographer'),
     },
+    {
+      id: 'ssc-je',
+      title: 'SSC JE (Junior Engineer) — Civil',
+      sub: 'Paper-I Qualifying + Paper-II Merit · Electrical & Mechanical Coming',
+      pill: 'Paper-II /300 Decides Merit',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      meta: '174 Tests  •  14 Papers  •  32 Free',
+      action: () => openAction('ssc-je'),
+    },
   ];
 
   const trendingItems = [
@@ -1037,7 +1046,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 6,050+ →
+              Browse All 6,220+ →
             </button>
           </div>
 

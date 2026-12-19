@@ -77,6 +77,8 @@ const TRENDING_TERMS = [
   'SSC Delhi Police Constable mock test',
   'SSC Selection Post mock test',
   'SSC Stenographer mock test',
+  'SSC JE Civil mock test',
+  'SSC JE Paper-II Civil previous year paper',
   'SSC Stenographer dictation skill test',
   'Answer Key Checker',
   'Railway salary calculator',
@@ -572,7 +574,7 @@ export default function QuickSearchModal({
             <span>Esc Close</span>
           </p>
           <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
-            Search across 6,050+ tests and 21,483+ PYQs
+            Search across 6,220+ tests and 21,483+ PYQs
           </div>
         </div>
       </div>

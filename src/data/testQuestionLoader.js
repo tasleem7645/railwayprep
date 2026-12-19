@@ -43,6 +43,9 @@ const questionModules = import.meta.glob([
   // SSC Stenographer Grade C&D 2025+2024 paper files + pooled chapter files.
   './sscsteno/*.json',
   './sscsteno/chapters/*.json',
+  // SSC JE Civil Paper-I/Paper-II files + pooled chapter files.
+  './sscjecivil/*.json',
+  './sscjecivil/chapters/*.json',
 ]);
 
 const rawShiftCache = new Map();

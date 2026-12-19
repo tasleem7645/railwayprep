@@ -172,7 +172,7 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
       },
       icon: ClipboardList,
       tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-      tag: '6,050+ CBT MOCKS',
+      tag: '6,220+ CBT MOCKS',
       title: isHi ? `${ctx.examLabel} CBT टेस्ट सीरीज़` : `${ctx.examLabel} CBT Mock Test Series`,
       desc: isHi
         ? 'CBT-1, CBT-2, ट्रेड टेस्ट और साल-वार फुल/सेक्शनल पेपर हिंदी व अंग्रेज़ी में।'
@@ -243,8 +243,8 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
           <p className="text-xs text-slate-300 max-w-md">
             {ctx.isSsc
               ? isHi
-                ? 'SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post व Stenographer टेस्ट सीरीज़ और SSC आंसर की चेकर — हर पेज से 1 क्लिक में पहुँचें।'
-                : 'Jump straight into SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post & Stenographer mocks or the SSC answer key checker.'
+                ? 'SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer व JE Civil टेस्ट सीरीज़ और SSC आंसर की चेकर — हर पेज से 1 क्लिक में पहुँचें।'
+                : 'Jump straight into SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer & JE Civil mocks or the SSC answer key checker.'
               : isHi
                 ? 'टेस्ट सीरीज़, 21,483+ PYQ और Digialm आंसर की — हर पेज से 1 क्लिक में पहुँचें।'
                 : 'Jump straight into exam-wise CBT mocks, 21,483+ PYQs, or Digialm rank checking.'}

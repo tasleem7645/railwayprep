@@ -59,7 +59,7 @@ export const PASS_TYPES = {
     key: 'free', label: 'Free', shortLabel: 'Free', tierLabel: 'Grey Tier', totalDays: 0, vip: false, premium: false,
     badgeClass: 'bg-gradient-to-r from-[#E5E7EB] to-[#F9FAFB] text-[#374151] border border-[#9CA3AF]',
     rowClass: 'border-[#D1D5DB] bg-gradient-to-r from-[#F9FAFB] to-white',
-    avatarClass: 'bg-gradient-to-br from-[#9CA3AF] to-[#E5E7EB] text-[#1F2937] ring-1 ring-[#9CA3AF]',
+    avatarClass: 'bg-gradient-to-br from-[#9CA3AF] to-[#E5E7EB] text-[#1F3111] ring-1 ring-[#9CA3AF]',
     legendClass: 'bg-[#F9FAFB] text-[#374151] border-[#D1D5DB]',
     panelClass: 'border-[#9CA3AF] bg-gradient-to-br from-[#374151] to-[#6B7280] text-white',
     accentClass: 'text-[#4B5563]', tintClass: 'bg-[#E5E7EB] text-[#374151]',
