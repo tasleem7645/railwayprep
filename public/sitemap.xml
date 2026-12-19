@@ -141,6 +141,14 @@
     <priority>0.92</priority>
   </url>
   <url>
+    <loc>https://railwayprep.com/ssc-je</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-je"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-je"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-je"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://railwayprep.com/rrb-ntpc-cutoff</loc>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
@@ -162,13 +170,13 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-cutoff</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-cutoff</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.84</priority>
   </url>
@@ -292,6 +300,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-stenographer"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-stenographer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-stenographer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/ssc-je</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/ssc-je"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/ssc-je"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/ssc-je"/>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -1113,25 +1129,25 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1191,7 +1207,19 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-ntpc-result"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-ntpc-result"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-ntpc-result"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/rrb-ntpc-result</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-ntpc-result"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-ntpc-result"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-ntpc-result"/>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1215,43 +1243,43 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1296,7 +1324,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-group-d-vacancy"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-group-d-vacancy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-group-d-vacancy"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1305,49 +1333,49 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-group-d-vacancy"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-group-d-vacancy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-group-d-vacancy"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1371,49 +1399,49 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-rpf-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1437,49 +1465,49 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-technician-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1503,49 +1531,49 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-je-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1569,49 +1597,49 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-paramedical-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1635,25 +1663,25 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1677,19 +1705,19 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-station-master-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1713,25 +1741,25 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1755,19 +1783,19 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ministerial-result</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1791,43 +1819,43 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-vacancy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-notification</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-apply-online</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-application-status</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-exam-date</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-city-intimation-slip</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-section-controller-admit-card</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1836,7 +1864,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-section-controller-result"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-section-controller-result"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-section-controller-result"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1845,7 +1873,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-section-controller-result"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-section-controller-result"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-section-controller-result"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1872,7 +1900,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/railway-updates"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/railway-updates"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/railway-updates"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
@@ -1881,7 +1909,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/railway-updates"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/railway-updates"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/railway-updates"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>

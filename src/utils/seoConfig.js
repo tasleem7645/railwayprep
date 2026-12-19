@@ -1029,7 +1029,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 6,050+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 6,220+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1039,9 +1039,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway & SSC CBT Mock Tests (6,050+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
+    title: 'Railway & SSC CBT Mock Tests (6,220+ — Shift 1 Free): NTPC, ALP, Group D, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post',
     description:
-      'Attempt 6,050+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
+      'Attempt 6,220+ bilingual TCS iON pattern mock tests for RRB NTPC, ALP, Group D, Technician & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — shift papers, subject sectionals & 15 ITI Trades, grouped board-wise. RRB Shift-1 free without login, Shifts 2–3 free after signup; SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post free tests included.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1218,6 +1218,16 @@ export const SEO_ROUTES = [
       'SSC Stenographer Grade C & D previous-year papers: 9 shifts of 2025 (6–8 Aug 2025; 11 Aug shifts not available) + 6 shifts of 2024 (10–11 Dec 2024) as 187 full, sectional and chapter-wise tests (37 free) with a free dictation skill tool (Grade C 100 wpm / Grade D 80 wpm). Pattern 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + English 100, +1 / −0.25, Part-C English only, 30+30+60 sectional timer. 1,275 vacancies in 2026; result awaited.',
     keywords:
       'SSC Stenographer mock test, SSC Stenographer previous year paper, Stenographer Grade C D test series, SSC Stenographer dictation practice, stenographer skill test, SSC Stenographer exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-je',
+    path: '/ssc-je',
+    title: 'SSC JE Civil Mock Tests: Paper-I + Paper-II Previous-Year Papers | RailwayPrep PRO',
+    description:
+      'SSC JE (Junior Engineer) Civil previous-year papers: Paper-I 12 shifts (2024: 4, 2023: 4, 2022: 4) + Paper-II 2024 and 2023 as 174 full, sectional and chapter-wise tests (32 free), bilingual Hindi + English. Paper-I 200 questions, 200 marks, 120 minutes, Reasoning 50 + General Awareness 50 + Civil Technical 100, +1 / −0.25, qualifying only; Paper-II 100 Civil technical questions, 300 marks, +3 / −1, alone decides merit. Electrical and Mechanical branches coming next; separate from RRB JE.',
+    keywords:
+      'SSC JE mock test, SSC JE Civil previous year paper, SSC JE Paper 1 Civil, SSC JE Paper 2 Civil, Junior Engineer Civil test series, SSC JE exam pattern',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1556,6 +1566,15 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-je',
+    path: '/hi/ssc-je',
+    title: 'SSC JE Civil मॉक टेस्ट: Paper-I + Paper-II पिछले वर्ष के पेपर हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC JE (Junior Engineer) Civil पिछले वर्ष के पेपर: Paper-I 12 शिफ्ट (2024: 4, 2023: 4, 2022: 4) + Paper-II 2024 व 2023, कुल 174 फुल, सेक्शनल और अध्यायवार टेस्ट (32 मुफ़्त), हिंदी + English द्विभाषी। Paper-I 200 प्रश्न, 200 अंक, 120 मिनट, तर्कशक्ति 50 + सामान्य जागरूकता 50 + Civil Technical 100, +1 / −0.25, केवल अर्हक; Paper-II 100 Civil तकनीकी प्रश्न, 300 अंक, +3 / −1, यही मेरिट तय करता है। Electrical व Mechanical शाखाएँ आगे आ रही हैं; RRB JE से अलग।',
+    keywords: 'SSC JE मॉक टेस्ट हिंदी, SSC JE Civil पिछले वर्ष पेपर, SSC JE Paper 1 Civil हिंदी, SSC JE Paper 2 Civil, Junior Engineer Civil टेस्ट सीरीज़',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1675,7 +1694,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,050+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 6,220+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -1958,8 +1977,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -1994,6 +2013,8 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-selection-post': { en: '/ssc-selection-post', hi: '/hi/ssc-selection-post' },
   'ssc-stenographer': { en: '/ssc-stenographer', hi: '/hi/ssc-stenographer' },
   'hi/ssc-stenographer': { en: '/ssc-stenographer', hi: '/hi/ssc-stenographer' },
+  'ssc-je': { en: '/ssc-je', hi: '/hi/ssc-je' },
+  'hi/ssc-je': { en: '/ssc-je', hi: '/hi/ssc-je' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },

@@ -329,6 +329,7 @@ export default function LeaderboardView({
               if (sscExam === 'ssc-dp-constable') return t.includes('delhi police');
               if (sscExam === 'ssc-selection-post') return t.includes('selection post');
               if (sscExam === 'ssc-stenographer') return t.includes('stenographer');
+              if (sscExam === 'ssc-je') return t.includes('ssc') && (t.includes(' je') || t.includes('junior engineer'));
               return t.includes('ssc');
             });
             list = list.map((r, i) => ({ ...r, rank: i + 1 }));
@@ -401,7 +402,9 @@ export default function LeaderboardView({
               ? 'SSC Delhi Police Constable'
               : sscExam === 'ssc-selection-post'
                 ? 'SSC Selection Post'
-              : sscExam === 'ssc-stenographer'
+              : sscExam === 'ssc-je'
+                ? 'SSC JE'
+                : sscExam === 'ssc-stenographer'
                 ? 'SSC Stenographer'
               : scope === 'category' && categoryFilter !== 'all'
           ? `${categoryFilter} Category`
@@ -696,6 +699,7 @@ export default function LeaderboardView({
               { id: 'ssc-dp-constable', label: 'SSC Delhi Police' },
               { id: 'ssc-selection-post', label: 'SSC Selection Post' },
               { id: 'ssc-stenographer', label: 'SSC Stenographer' },
+              { id: 'ssc-je', label: 'SSC JE' },
             ].map((item) => {
               const active = sscExam === item.id;
               return (
@@ -784,7 +788,7 @@ export default function LeaderboardView({
               onClick={() => onNavigateTab?.('mock-tests')}
               className="min-h-[42px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer transition"
             >
-              Browse 6,050+ CBT Mocks →
+              Browse 6,220+ CBT Mocks →
             </button>
             <button
               type="button"
@@ -998,7 +1002,7 @@ export default function LeaderboardView({
             <div>
               <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                6,050+ CBT Mock Tests
+                6,220+ CBT Mock Tests
               </div>
               <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
@@ -1045,7 +1049,9 @@ export default function LeaderboardView({
                           ? 'SSC Delhi Police Constable'
                           : sscExam === 'ssc-selection-post'
                             ? 'SSC Selection Post'
-                            : sscExam === 'ssc-stenographer'
+                            : sscExam === 'ssc-je'
+                ? 'SSC JE'
+                : sscExam === 'ssc-stenographer'
                               ? 'SSC Stenographer'
                               : 'SSC GD / MTS / CGL / CHSL / Delhi Police / Selection Post / Stenographer'
               : profile?.target_exam || 'Railway CBT'
