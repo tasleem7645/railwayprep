@@ -945,6 +945,7 @@ const FREE_PAGE_COPY = [
   ['tools/ssc-chsl-typing-test', 'SSC CHSL Typing / Skill Practice — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'SSC CHSL टाइपिंग / स्किल अभ्यास — LDC/JSA 35/30 wpm, DEO 8,000/15,000', 'Free SSC CHSL Tier-II typing practice: LDC/JSA English 35 wpm and Hindi 30 wpm in Mangal font (10 minutes), DEO skill 8,000 and 15,000 key depressions per hour (15 minutes), with speed and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC CHSL Tier-II टाइपिंग अभ्यास: LDC/JSA English 35 wpm और हिंदी 30 wpm Mangal फ़ॉन्ट में (10 मिनट), DEO स्किल 8,000 और 15,000 की-डिप्रेशन प्रति घंटा (15 मिनट), गति और त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-stenographer-skill-test', 'SSC Stenographer Dictation Skill Tool — Grade C 100 wpm, Grade D 80 wpm', 'SSC Stenographer डिक्टेशन स्किल टूल — Grade C 100 wpm, Grade D 80 wpm', 'Free SSC Stenographer Grade C & D dictation skill practice: 10-minute dictation at 100 wpm (Grade C) and 80 wpm (Grade D) in English and Hindi, then transcription typing with official time presets (C 40/55 min, D 50/65 min, Hindi Mangal) and error percentage. Qualifying test, no login required.', 'मुफ़्त SSC Stenographer Grade C व D डिक्टेशन स्किल अभ्यास: English व हिंदी में 100 wpm (Grade C) और 80 wpm (Grade D) पर 10 मिनट डिक्टेशन, फिर आधिकारिक समय (C 40/55 मिनट, D 50/65 मिनट, हिंदी Mangal) में ट्रांसक्रिप्शन टाइपिंग, त्रुटि प्रतिशत सहित। अर्हक परीक्षा, लॉगिन आवश्यक नहीं है।'],
   ['tools/ssc-jht-descriptive-practice', 'SSC JHT Paper-II Descriptive Practice — Translation + Essays, 10 Sets', 'SSC JHT Paper-II Descriptive अभ्यास — अनुवाद + निबंध, 10 सेट', 'Free SSC JHT Paper-II descriptive practice: Hindi to English and English to Hindi translation plus Hindi and English essays in the 200-marks, 2-hour pattern, 10 original RailwayPrep sets with model translations, key terms, essay outlines, rubric and a 120-minute timer. Practice sets, not previous-year papers. No login required.', 'मुफ़्त SSC JHT Paper-II descriptive अभ्यास: 200 अंक, 2 घंटे पैटर्न में हिंदी से English और English से हिंदी अनुवाद, हिंदी व English निबंध, मॉडल अनुवाद, मुख्य शब्द, निबंध रूपरेखा, rubric और 120 मिनट टाइमर सहित 10 मौलिक RailwayPrep सेट। अभ्यास सेट हैं, पिछले वर्ष के पेपर नहीं। लॉगिन आवश्यक नहीं है।'],
+  ['tools/ssc-dp-head-constable-skill-test', 'SSC Delhi Police Head Constable Skill Practice — Typing + Dictation', 'SSC Delhi Police Head Constable स्किल अभ्यास — टाइपिंग + डिक्टेशन', 'Free Ministerial English/Hindi typing and AWO/TPO dictation practice with timer, live WPM and accuracy. Original RailwayPrep passages, not previous-year or official passages. No login required.', 'मुफ़्त Ministerial English/हिंदी टाइपिंग और AWO/TPO डिक्टेशन अभ्यास, टाइमर, लाइव WPM व सटीकता सहित। मौलिक RailwayPrep गद्यांश, पिछले वर्ष या आधिकारिक गद्यांश नहीं। लॉगिन आवश्यक नहीं है।'],
   ['tools/railway-typing-test', 'Railway Typing Test', 'रेलवे टाइपिंग टेस्ट', 'Check your 60-second typing speed and accuracy for railway typing tests. No login required.', 'रेलवे टाइपिंग टेस्ट के लिए 60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute', 'Fix Questions, Earn Points — Student Contribution', 'प्रश्न सुधारें, पॉइंट अर्जित करें — छात्र योगदान', 'Correct an error, or submit a new question or notes, and earn points after review. 100 points give 7 days of Pass Pro.', 'कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें। 100 पॉइंट पर 7 दिन का Pass Pro मिलता है।'],
   ['open-question-bank', 'Open Question Bank for Teachers and Blogs', 'शिक्षकों और ब्लॉग के लिए खुला प्रश्न बैंक', 'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link.', 'शिक्षक, ब्लॉग और चैनल RailwayPrep के खुले पिछले वर्ष प्रश्न पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
@@ -1253,6 +1254,24 @@ export const SEO_ROUTES = [
       'SSC Combined Hindi Translators (JHT) Paper-I previous-year papers 2025, 2024, 2023, 2022, 2020, 2019, 2018 cycle and 2017 as 106 full, sectional and chapter-wise tests (44 free). Paper-I 200 questions, 200 marks, 60+60 sectional timer, Part-I General Hindi 100 (Hindi only) + Part-II General English 100 (English only), +1 / −0.25. Free Paper-II descriptive practice tool: translation both ways + Hindi and English essays, 10 original sets with model answers. Final merit 50% Paper-I + 100% Paper-II. 2026: 303 vacancies, Paper-I result 17 Dec 2026, 2,488 shortlisted for Paper-II.',
     keywords:
       'SSC JHT mock test, SSC Junior Hindi Translator previous year paper, SSC JHT Paper 1, SSC JHT Paper 2 descriptive, Hindi translator test series, SSC JHT exam pattern',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-delhi-police-head-constable',
+    path: '/ssc-delhi-police-head-constable',
+    title: 'SSC Delhi Police Head Constable Mock Tests: Ministerial 23 + AWO/TPO 6 Shifts | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Head Constable previous-year papers: Ministerial 23 shifts and AWO/TPO 6 shifts (2022 cycle) as 303 full, sectional and chapter-wise tests (70 free), bilingual Hindi + English. Both CBTs 100 questions, 100 marks, 90 minutes, +1 / −0.25. Ministerial: GA 20 + Quant 20 + GI 25 + English 25 (English only) + Computer 10, typing follows. AWO/TPO: GA 20 + Science 25 + Maths 25 + Reasoning 20 + Computer 10, dictation/trade follows. Free typing + dictation practice tool included.',
+    keywords: 'SSC Delhi Police Head Constable mock test, HC Ministerial previous year paper, AWO TPO paper, Delhi Police Head Constable test series, HC typing test',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'ssc-delhi-police-driver',
+    path: '/ssc-delhi-police-driver',
+    title: 'SSC Delhi Police Driver Mock Tests: 3 Shifts, Road Sense & Traffic 50 Marks | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Constable (Driver) previous-year papers: 3 shifts held 21 Oct 2022 as 29 full, sectional and chapter-wise tests (9 free), bilingual Hindi + English. CBT 100 questions, 100 marks, 90 minutes, +1 / −0.25: GA 20 + GI 20 + Numerical 10 + Road Sense, Vehicle Maintenance, Traffic Rules/Signals and Pollution 50. Driving/trade test follows.',
+    keywords: 'SSC Delhi Police Driver mock test, Delhi Police Constable Driver previous year paper, traffic signs questions, road sense test series',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
@@ -1620,6 +1639,26 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
+    routeKey: 'hi/ssc-delhi-police-head-constable',
+    path: '/hi/ssc-delhi-police-head-constable',
+    lang: 'hi',
+    title: 'SSC Delhi Police Head Constable मॉक टेस्ट: Ministerial 23 + AWO/TPO 6 शिफ्ट हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Head Constable पिछले वर्ष के पेपर: Ministerial 23 शिफ्ट व AWO/TPO 6 शिफ्ट (2022 चक्र), कुल 303 फुल, सेक्शनल और अध्यायवार टेस्ट (70 मुफ़्त), हिंदी + English द्विभाषी। दोनों CBT 100 प्रश्न, 100 अंक, 90 मिनट, +1 / −0.25। Ministerial: GA 20 + Quant 20 + GI 25 + English 25 (केवल English) + Computer 10, फिर टाइपिंग। AWO/TPO: GA 20 + Science 25 + Maths 25 + Reasoning 20 + Computer 10, फिर डिक्टेशन/ट्रेड। मुफ़्त टाइपिंग + डिक्टेशन अभ्यास टूल सहित।',
+    keywords: 'SSC Delhi Police Head Constable मॉक टेस्ट हिंदी, HC Ministerial पिछले वर्ष पेपर, AWO TPO पेपर हिंदी, HC टाइपिंग टेस्ट',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/ssc-delhi-police-driver',
+    path: '/hi/ssc-delhi-police-driver',
+    lang: 'hi',
+    title: 'SSC Delhi Police Driver मॉक टेस्ट: 3 शिफ्ट, Road Sense व Traffic 50 अंक हिंदी में | RailwayPrep PRO',
+    description:
+      'SSC Delhi Police Constable (Driver) पिछले वर्ष के पेपर: 21 अक्टूबर 2022 की 3 शिफ्ट, कुल 29 फुल, सेक्शनल और अध्यायवार टेस्ट (9 मुफ़्त), हिंदी + English द्विभाषी। CBT 100 प्रश्न, 100 अंक, 90 मिनट, +1 / −0.25: GA 20 + GI 20 + Numerical 10 + Road Sense, Vehicle Maintenance, Traffic Rules/Signals व Pollution 50। इसके बाद ड्राइविंग/ट्रेड टेस्ट।',
+    keywords: 'SSC Delhi Police Driver मॉक टेस्ट हिंदी, Delhi Police Driver पिछले वर्ष पेपर, ट्रैफिक साइन प्रश्न हिंदी',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
     routeKey: 'hi/rrb-alp',
     path: '/hi/rrb-alp',
     lang: 'hi',
@@ -1739,7 +1778,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — Pay ₹49 for 18 Months',
     description:
-      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 7,600+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
+      'Pass Pro: Pay ₹49 / 18 Months (base ₹99) with ₹40 wallet + ₹10 gift applied. Unlock 7,940+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mocks, 21,483+ PYQs, 26 NCERT labs & PDFs.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series 99 offer, railway prep 18 months pass',
     changefreq: 'weekly',
     priority: '0.9',
@@ -2022,8 +2061,8 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf', 'ssc-jht',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf', 'hi/ssc-jht',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf', 'ssc-jht', 'ssc-delhi-police-head-constable', 'ssc-delhi-police-driver',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf', 'hi/ssc-jht', 'hi/ssc-delhi-police-head-constable', 'hi/ssc-delhi-police-driver',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -2064,6 +2103,10 @@ export const HREFLANG_PAIRS = {
   'hi/ssc-si-delhi-police-capf': { en: '/ssc-si-delhi-police-capf', hi: '/hi/ssc-si-delhi-police-capf' },
   'ssc-jht': { en: '/ssc-jht', hi: '/hi/ssc-jht' },
   'hi/ssc-jht': { en: '/ssc-jht', hi: '/hi/ssc-jht' },
+  'ssc-delhi-police-head-constable': { en: '/ssc-delhi-police-head-constable', hi: '/hi/ssc-delhi-police-head-constable' },
+  'hi/ssc-delhi-police-head-constable': { en: '/ssc-delhi-police-head-constable', hi: '/hi/ssc-delhi-police-head-constable' },
+  'ssc-delhi-police-driver': { en: '/ssc-delhi-police-driver', hi: '/hi/ssc-delhi-police-driver' },
+  'hi/ssc-delhi-police-driver': { en: '/ssc-delhi-police-driver', hi: '/hi/ssc-delhi-police-driver' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
