@@ -410,6 +410,13 @@ export default function SidePanel({
             onClick={() => go({ tab: 'ssc-stenographer', search: '' })}
           />
           <NavItem
+            icon={ShieldCheck}
+            label="SSC JE Civil Mock Tests"
+            tab="ssc-je"
+            badge="✨ NEW"
+            onClick={() => go({ tab: 'ssc-je', search: '' })}
+          />
+          <NavItem
             icon={Radio}
             label="Live Contest"
             tab="live-tests"
