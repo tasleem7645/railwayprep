@@ -1073,7 +1073,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 6,860+ →
+              Browse All 7,600+ →
             </button>
           </div>
 
