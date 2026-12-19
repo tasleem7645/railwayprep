@@ -1,4 +1,4 @@
-// Single source of truth for OFFICIAL RAILWAY UPDATES (18 Dec 2026).
+// Single source of truth for OFFICIAL RAILWAY UPDATES (19 Dec 2026).
 //
 // One entry here drives: the status block on the corresponding exam page,
 // SEO title/meta, static crawlable HTML, FAQ + Article schema
@@ -22,8 +22,8 @@
 //   cache). Where the PDF was not directly verified, officialUrl points
 //   to the official RRB portal instead — never a third-party PDF.
 
-export const OFFICIAL_UPDATES_VERIFIED_ON = '18 December 2026';
-export const OFFICIAL_UPDATES_VERIFIED_ISO = '2026-12-18';
+export const OFFICIAL_UPDATES_VERIFIED_ON = '19 December 2026';
+export const OFFICIAL_UPDATES_VERIFIED_ISO = '2026-12-19';
 
 const RRB_HOME = 'https://rrb.indianrailways.gov.in/';
 
@@ -46,11 +46,11 @@ export const OFFICIAL_UPDATES = [
   {
     id: 'group-d-level1-35600-circulating-2026',
     examKey: 'group-d', kind: 'vacancy', route: 'rrb-group-d-vacancy',
-    group: 'Vacancies & Apply', cen: 'Awaited', status: 'circulating', statusLabel: 'Circulating Notice — CEN Awaited',
-    headline: 'RRB Group D 35,600 Vacancies: Circulating Railway Board Letter, Official CEN Awaited',
-    title: 'RRB Group D 35,600 Vacancies 2026: Circulating Notice, CEN & Apply Dates Awaited',
+    group: 'Vacancies & Apply', cen: 'Awaited', status: 'circulating', statusLabel: 'Vacancies Approved — CEN Awaited',
+    headline: 'RRB Group D 35,600 Vacancies Approved by Railway Board, Official CEN Awaited',
+    title: 'RRB Group D 35,600 Vacancies 2026: Approved, CEN & Apply Dates Awaited, CCAA Rule Changed',
     description: 'A circulating Railway Board letter (No. E(MPP)/2026/20/8, dated 18 Dec 2026) approves 35,600 Level-1 (Group D) vacancies in 15 categories — Track Maintainer 14,000, Pointsman-B 12,000, Assistant S&T 3,000. This is not the official notification: the CEN and apply dates are awaited on the official RRB website.',
-    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '35,600 posts (circulating)',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-19', vacancy: '35,600 posts (approved, CEN awaited)',
     officialUrl: RRB_HOME, officialPdfUrl: null,
     circulatingNoticeUrl: 'https://www.sarkariexam.com/wp-content/uploads/2026/12/Approved-vacancies-of-Level-1-for-2026.pdf',
     circulatingNoticeLabel: 'Circulating notice PDF (official CEN awaited)',
@@ -62,6 +62,7 @@ export const OFFICIAL_UPDATES = [
       { label: 'Total vacancies (circulating)', value: '35,600 Level-1 posts in 15 categories', status: 'expected' },
       { label: 'Official CEN / notification', value: 'Awaited — not published on the official RRB website yet', status: 'expected' },
       { label: 'Apply online dates', value: 'Not announced. Applications are not open yet — do not pay anyone for this form', status: 'expected' },
+      { label: 'CCAA rule change (RBE 111/2026)', value: 'Railway Board letter RBE No. 111/2026 dated 18 Dec 2026: 20% horizontal reservation merit for Course Completed Act Apprentices will be based only on CBT marks; NAC certificate must be in hand by the CEN closing date; unfilled CCAA slots will not be carried forward. Applies from CEN 2026 onwards', status: 'live' },
       { label: 'Where it will be official', value: 'rrb.indianrailways.gov.in and your zone RRB website', status: 'live' },
     ],
     detailTable: {
@@ -90,9 +91,56 @@ export const OFFICIAL_UPDATES = [
       { q: 'Is the RRB Group D 35,600 vacancy notification officially out?', a: 'No. What is circulating is a Railway Board vacancy-approval letter (No. E(MPP)/2026/20/8, dated 18 December 2026) for 35,600 Level-1 posts. The official recruitment notification (CEN) with eligibility, fees and apply dates has not been published on the official RRB website yet. Treat any site claiming the apply link is live as unverified.' },
       { q: 'How many Group D vacancies are there in the circulating letter?', a: 'The circulating letter approves 35,600 Level-1 vacancies in 15 categories. The largest are Track Maintainer Grade-IV (14,000), Pointsman-B (12,000) and Assistant S&T (3,000). The final numbers will be confirmed in the official CEN.' },
       { q: 'When will RRB Group D apply online start?', a: 'Apply dates have not been announced. Applications open only after the official CEN is published on rrb.indianrailways.gov.in and the zone RRB websites. RailwayPrep will update this page with the exact dates once the official notification is out — do not pay any third-party website for this form.' },
+      { q: 'What is the new CCAA rule for Group D (RBE 111/2026)?', a: 'As per Railway Board letter RBE No. 111/2026 dated 18 December 2026, from CEN 2026 onwards the 20% horizontal reservation for Course Completed Act Apprentices (CCAA) trained in Railway establishments will be decided only on CBT marks. Your NAC certificate must be in hand by the CEN closing date to claim this benefit, and unfilled CCAA slots will not be carried forward — they will be filled from the combined merit list.' },
       { q: 'What should I do now for Group D preparation?', a: 'Start preparing with the previous cycle pattern (CBT: General Science, Mathematics, General Intelligence & Reasoning, General Awareness) using free Group D mock tests and notes on RailwayPrep. Final eligibility and exam pattern will be confirmed in the official CEN.' },
     ],
     related: ['rrb-group-d-notification', 'rrb-group-d-result', 'rrb-group-d-cutoff', 'railway-updates'],
+  },
+  {
+    id: 'ntpc-grad-result-cen-06-2025',
+    examKey: 'ntpc', kind: 'result', route: 'rrb-ntpc-result',
+    group: 'Results & Scorecards', cen: '06/2025', status: 'out', statusLabel: 'DV Shortlist Out — Chennai 186, Siliguri 21',
+    headline: 'RRB NTPC Graduate Result 2026 (CEN 06/2025) — DV Shortlist Out: Chennai 186, Siliguri 21, Cutoff & Scorecard Dates',
+    title: 'RRB NTPC Graduate Result 2026 (CEN 06/2025): DV Shortlist, Zone-Wise Cutoff, Chennai 186 & Siliguri 21',
+    description: 'RRB NTPC Graduate final DV shortlist for CEN 06/2025 is releasing zone-wise: RRB Chennai shortlisted 186 candidates and RRB Siliguri 21 candidates for Document Verification and Medical Examination (notices dated 18 Dec 2026) with category-wise cutoff. Chennai CBAT+CBTST scorecard from 22 Dec 2026, 7 PM for 15 days; Siliguri CBTST scorecard 22 Dec and CBAT scorecard 26 Dec 2026 as per its notice.',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-19', vacancy: 'CEN 06/2025 Graduate posts',
+    officialUrl: RRB_HOME, officialPdfUrl: null,
+    sourceNote: 'Source: Official RRB Chennai and RRB Siliguri result notices for CEN 06/2025 (NTPC Graduate) dated 18 December 2026, signed Chairman/RRB — Chennai 186 shortlisted for DV + Medical, Siliguri 21 shortlisted, with category-wise cutoff. This is the CEN 06/2025 cycle result; do not confuse it with the CEN 06/2026 city slip and CBT (23-31 Dec 2026). Confirm your own status from your zone official result PDF on rrb.indianrailways.gov.in.',
+    quickAnswerEn: 'The RRB NTPC Graduate (CEN 06/2025) final shortlist for Document Verification (DV) and Medical Examination is releasing zone-wise. RRB Chennai has shortlisted 186 candidates and RRB Siliguri 21 candidates (official notices dated 18 December 2026) with category-wise cutoff given below. Chennai candidates can view CBAT and CBTST scorecards from 22 December 2026 at 7:00 PM for 15 days; as per the Siliguri notice, its CBTST scorecard starts 22 December and CBAT scorecard 26 December 2026 at 7:00 PM. DV e-call letters will be sent by email/SMS and published on the zone RRB website; medical examination is generally the next day after DV (fee Rs 24), so keep documents ready for a 3-4 day stay. This is the CEN 06/2025 result — separate from the CEN 06/2026 exam whose city slip is live for the 23-31 December CBT.',
+    quickAnswerHi: 'RRB NTPC Graduate (CEN 06/2025) की Document Verification (DV) और Medical Examination के लिए अंतिम शॉर्टलिस्ट zone-वार जारी हो रही है। RRB Chennai ने 186 और RRB Siliguri ने 21 अभ्यर्थियों को शॉर्टलिस्ट किया है (आधिकारिक नोटिस दिनांक 18 दिसंबर 2026), category-वार cutoff नीचे दिया है। Chennai अभ्यर्थी CBAT और CBTST स्कोरकार्ड 22 दिसंबर 2026 शाम 7 बजे से 15 दिन तक देख सकते हैं; Siliguri नोटिस के अनुसार वहाँ CBTST स्कोरकार्ड 22 दिसंबर और CBAT स्कोरकार्ड 26 दिसंबर 2026 शाम 7 बजे से शुरू होगा। DV e-call letter email/SMS से आएगा और zone RRB वेबसाइट पर भी मिलेगा; medical आमतौर पर DV के अगले दिन होता है (शुल्क ₹24), इसलिए 3-4 दिन की तैयारी के साथ दस्तावेज़ तैयार रखें। यह CEN 06/2025 का परिणाम है — CEN 06/2026 परीक्षा (23-31 दिसंबर CBT, सिटी स्लिप लाइव) से अलग है।',
+    keyDates: [
+      { label: 'DV shortlist (zone-wise)', value: 'Releasing RRB-wise — Chennai 186 and Siliguri 21 shortlisted (notices dated 18 December 2026); other zones awaited', status: 'out' },
+      { label: 'Chennai scorecard (CBAT + CBTST)', value: '22 December 2026, 7:00 PM onwards for 15 days', status: 'expected' },
+      { label: 'Siliguri scorecard', value: 'CBTST from 22 December 2026, 7:00 PM; CBAT from 26 December 2026, 7:00 PM (as per Siliguri notice), each for 15 days', status: 'expected' },
+      { label: 'DV e-call letter', value: 'Sent by email/SMS and published on your zone RRB website — keep checking both', status: 'expected' },
+      { label: 'Medical examination', value: 'Generally the next day after DV; fee Rs 24; keep 3-4 days ready', status: 'live' },
+    ],
+    detailTable: {
+      title: 'Zone-wise DV shortlist + category cutoff (CEN 06/2025, notices dated 18 Dec 2026)',
+      columns: ['RRB zone / category', 'Shortlisted + cutoff'],
+      rows: [
+        ['RRB Chennai (total)', '186 shortlisted for DV + Medical'],
+        ['Chennai Cat 1 (SR)', 'SC 84.90028 · ST 81.03448 · OBC 83.76068 · ESM 66.66667'],
+        ['Chennai Cat 2 (SR)', 'SC 67.26212'],
+        ['Chennai Cat 3 (SR)', 'UR 87.46438 · OBC 72.70115'],
+        ['Chennai Cat 4 (ICF)', 'UR 84.04558 · SC 76.63818 · ST 67.23647 · OBC 83.19088 · EWS 80.62678 · ESM 48.71795'],
+        ['Chennai Cat 4 (SR)', 'UR 81.48148 · SC 74.07408 · ST 65.81197 · OBC 80.62678 · EWS 77.01149 · ESM 44.72934'],
+        ['Chennai Cat 5 (ICF)', 'UR 84.33048'],
+        ['Chennai Cat 5 (SR)', 'UR 80.62678 · SC 73.78918 · ST 66.38177 · OBC 80.62678 · EWS 77.58621 · ESM 45.86895'],
+        ['RRB Siliguri (total)', '21 shortlisted for DV + Medical'],
+        ['Siliguri Cat 3 (NFR)', 'UR 80.1724 · SC 77.4929 · OBC 79.2023'],
+        ['Siliguri Cat 4 (NFR)', 'UR 80.6268 · SC 77.4929 · ST 70.9402 · OBC 76.6382 · EWS 79.023 · ESM 47.1264'],
+        ['Other RRB zones', 'Awaited — zone notice not verified yet; check your RRB official website'],
+      ],
+      note: 'Cutoff is zone-wise, category-wise and post-category-wise; there is no All-India cutoff. A category missing in a row means the zone notice prints no separate cutoff for it. Your own qualifying status is confirmed only by your zone result PDF roll list and the official scorecard.',
+    },
+    faqs: [
+      { q: 'Is the RRB NTPC Graduate result for CEN 06/2025 out?', a: 'The final DV shortlist is releasing zone-wise. RRB Chennai (186 shortlisted) and RRB Siliguri (21 shortlisted) published their notices on 18 December 2026. Other zones are awaited — check your own RRB official website. This is the CEN 06/2025 cycle, separate from the CEN 06/2026 exam in December 2026.' },
+      { q: 'When can NTPC CEN 06/2025 candidates see their scorecard?', a: 'Chennai CBAT and CBTST scorecards are available from 22 December 2026 at 7:00 PM for 15 days. As per the Siliguri notice, its CBTST scorecard starts 22 December and CBAT scorecard 26 December 2026 at 7:00 PM, each for 15 days. Log in on the official scorecard link with your registration number and date of birth.' },
+      { q: 'What happens after the NTPC DV shortlist?', a: 'Shortlisted candidates receive the DV e-call letter by email/SMS and on the zone RRB website. Carry original documents for Document Verification; the medical examination is generally held the next day (fee Rs 24), so plan a 3-4 day stay at the DV venue.' },
+      { q: 'What is the NTPC Graduate cutoff for Chennai and Siliguri?', a: 'Cutoff is zone and category-wise. Chennai examples: Cat 3 UR 87.46438, Cat 4 (ICF) UR 84.04558, Cat 5 (SR) UR 80.62678. Siliguri: Cat 3 UR 80.1724 and Cat 4 UR 80.6268. The full category-wise table is given above.' },
+    ],
+    related: ['rrb-ntpc-city-intimation-slip', 'rrb-ntpc-admit-card', 'rrb-ntpc-cutoff', 'railway-updates'],
   },
   {
     id: 'ntpc-grad-city-slip-cen-06-2026',
@@ -172,11 +220,11 @@ export const OFFICIAL_UPDATES = [
   {
     id: 'section-controller-result-cen-03-2026',
     examKey: 'section-controller', kind: 'result', route: 'rrb-section-controller-result',
-    group: 'Results & Scorecards', cen: '03/2026', status: 'out', statusLabel: 'Result Out — 13 RRBs, 626 Shortlisted for CBAT',
-    headline: 'RRB Section Controller Result 2026 (CEN 03/2026) — 626 Shortlisted for CBAT in 13 RRBs, Zone-Wise Cutoff Out',
-    title: 'RRB Section Controller Result 2026 (CEN 03/2026): Zone-Wise Cutoff, 626 Shortlisted for CBAT, Scorecard & CBAT Date',
+    group: 'Results & Scorecards', cen: '03/2026', status: 'out', statusLabel: 'Result Out — 626 Verified (13 RRBs) + 114 Circulating (3 RRBs)',
+    headline: 'RRB Section Controller Result 2026 (CEN 03/2026) — 626 Shortlisted in 13 Verified RRBs, 740 Reported, Zone-Wise Cutoff',
+    title: 'RRB Section Controller Result 2026 (CEN 03/2026): Zone-Wise Cutoff, 740 Shortlisted Reported for CBAT, Scorecard & CBAT Date',
     description: 'RRB Section Controller CBT result for CEN 03/2026 (119 posts) is out RRB-wise from 18 Dec 2026: 626 candidates shortlisted for CBAT across 13 RRBs (Ranchi 117, Ahmedabad 89, Patna 51, Bhubaneswar 51, Mumbai 48) with zone-wise category cutoff. Scorecard by 19 Dec 2026, 5 PM, till 3 Jan 2027. CBAT tentatively 27 Jan 2027.',
-    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: '119 posts',
+    noticeDate: '2026-12-18', updatedAt: '2026-12-19', vacancy: '119 posts',
     officialUrl: RRB_HOME, officialPdfUrl: null,
     sourceNote: 'Source: Official RRB zone result + cutoff notices dated 18 December 2026 (Chairman/RRB signature, CEN 03/2026) for 13 RRBs — Mumbai, Ahmedabad, Ranchi, Patna, Bhubaneswar, Malda, Gorakhpur, Siliguri, Prayagraj, Thiruvananthapuram, Bilaspur, Muzaffarpur and Ajmer. Blank cutoff cells mean that category has no separate cutoff in the zone notice. Confirm your own status from your zone official result PDF on rrb.indianrailways.gov.in and the official scorecard link.',
     quickAnswerEn: 'The Railway Recruitment Boards declared the RRB Section Controller CBT result for CEN 03/2026 (119 posts) RRB-wise from 18 December 2026, shortlisting candidates for the Computer Based Aptitude Test (CBAT). In the 13 RRB notices verified so far, 626 candidates are shortlisted: Ranchi 117, Ahmedabad 89, Patna 51, Bhubaneswar 51, Mumbai 48, Gorakhpur 42, Siliguri 40, Prayagraj 33, Thiruvananthapuram 33, Bilaspur 32, Malda 58, Muzaffarpur 24 and Ajmer 8, with zone-wise category cutoff given below (UR cutoff highest at Patna 98.66667 and Ahmedabad 98.2938). The scorecard link is live on or before 19 December 2026 at 5 PM and remains available till 3 January 2027. The CBAT is tentatively scheduled on 27 January 2027; bring the original vision certificate (Annexure VI) issued within three months before CBAT.',
@@ -184,6 +232,7 @@ export const OFFICIAL_UPDATES = [
     keyDates: [
       { label: 'CBT result (zone-wise)', value: 'Releasing RRB-wise from 18 December 2026 — check your zone official PDF', status: 'out' },
       { label: 'Shortlisted for CBAT (13 RRBs verified)', value: '626 total — Ranchi 117 · Ahmedabad 89 · Malda 58 · Patna 51 · Bhubaneswar 51 · Mumbai 48 · Gorakhpur 42 · Siliguri 40 · Prayagraj 33 · Thiruvananthapuram 33 · Bilaspur 32 · Muzaffarpur 24 · Ajmer 8', status: 'out' },
+      { label: 'Circulating counts (official PDF awaited)', value: 'Bengaluru 65 · Secunderabad 41 · Guwahati 8 — reported 19 Dec 2026, cutoff awaited; reported total 740. Chennai and remaining zones awaited', status: 'expected' },
       { label: 'Scorecard link', value: 'Live on or before 19 December 2026, 5:00 PM; available till 3 January 2027, 11:55 PM — login with registration number + date of birth (DDMMYYYY)', status: 'expected' },
       { label: 'Vision certificate for CBAT', value: 'Original Annexure VI certificate (VI-A for Ex-Servicemen) issued within 3 months before CBAT is compulsory — without it you will not be allowed in CBAT', status: 'live' },
       { label: 'CBAT (tentative)', value: '27 January 2027', status: 'expected' },
@@ -206,9 +255,12 @@ export const OFFICIAL_UPDATES = [
         ['RRB Bilaspur', '32 shortlisted · UR 91.01054 · OBC 86.86869'],
         ['RRB Muzaffarpur', '24 shortlisted · SC 84.17205 · ST 85.83618 · OBC 93.58425'],
         ['RRB Ajmer', '8 shortlisted · SC 90.52648'],
-        ['Other RRB zones', 'Awaited — zone notice not verified yet; check your RRB official website'],
+        ['RRB Bengaluru', '65 shortlisted — circulating count, official PDF confirmation awaited (cutoff awaited)'],
+        ['RRB Secunderabad', '41 shortlisted — circulating count, official PDF confirmation awaited (cutoff awaited)'],
+        ['RRB Guwahati', '8 shortlisted — circulating count, official PDF confirmation awaited (cutoff awaited)'],
+        ['Other RRB zones (incl. Chennai)', 'Awaited — zone notice not verified yet; check your RRB official website'],
       ],
-      note: 'Cutoff is zone-wise and category-wise (CAT_NO 1, out of 100 normalised marks) — there is no All-India cutoff. A category missing in a zone row means the zone notice prints no separate cutoff for that category. Total of the 13 verified zones: 626 candidates. Your own qualifying status is confirmed only by your zone result PDF and the official scorecard.',
+      note: 'Cutoff is zone-wise and category-wise (CAT_NO 1, out of 100 normalised marks) — there is no All-India cutoff. A category missing in a zone row means the zone notice prints no separate cutoff for that category. Total of the 13 verified zones: 626 candidates. Bengaluru 65, Secunderabad 41 and Guwahati 8 are circulating counts reported on 19 December 2026 (official PDF confirmation awaited, cutoff not published yet), taking the reported total to 740. Your own qualifying status is confirmed only by your zone result PDF and the official scorecard.',
     },
     faqs: [
       { q: 'How many candidates are shortlisted for Section Controller CBAT zone-wise?', a: 'In the 13 official RRB zone notices dated 18 December 2026 verified so far, 626 candidates are shortlisted for CBAT under CEN 03/2026: Ranchi 117, Ahmedabad 89, Malda 58, Patna 51, Bhubaneswar 51, Mumbai 48, Gorakhpur 42, Siliguri 40, Prayagraj 33, Thiruvananthapuram 33, Bilaspur 32, Muzaffarpur 24 and Ajmer 8. Remaining zones are awaited. Confirm your status from your zone official result PDF and the scorecard link.' },
@@ -438,7 +490,7 @@ export const OFFICIAL_UPDATES = [
     quickAnswerHi: '2026 के लिए कोई नई RPF Sub-Inspector या Constable अधिसूचना, परीक्षा या उत्तर कुंजी नहीं है। पिछला RPF भर्ती चक्र CEN 01/2024 (SI) और CEN 02/2024 (Constable) था जिसमें 4,660 पद थे। अगली RPF भर्ती संशोधित RPF नियमों के तहत SSC CAPF प्रक्रिया से होने की अपेक्षा है, लेकिन अभी कोई आधिकारिक नोटिस प्रकाशित नहीं हुआ है — किसी अनाधिकारिक RPF रिक्ति पृष्ठ पर आवेदन न करें।',
     keyDates: [
       { label: 'Last RPF cycle', value: 'CEN 01/2024 (SI) & CEN 02/2024 (Constable) — 4,660 posts', status: 'closed' },
-      { label: 'New RPF notification', value: 'Not published yet (checked 18 December 2026)', status: 'expected' },
+      { label: 'New RPF notification', value: 'Not published yet (checked 19 December 2026)', status: 'expected' },
     ],
     faqs: [
       { q: 'Is there an RPF vacancy or answer key in 2026?', a: 'No. No new RPF notification has been published for 2026. The last cycle was CEN 01/2024 and CEN 02/2024. The next recruitment is expected through the SSC CAPF procedure; wait for the official notice on the RRB / SSC websites.' },
@@ -564,13 +616,13 @@ export function noticeBoardOfficialSlide(isHindi = false) {
     id: `official-${u.id}`,
     category: isHindi ? 'आधिकारिक रेलवे अपडेट' : 'Official Railway Update',
     live: u.status === 'live' || u.status === 'out',
-    timeLabel: isHindi ? '18 दिसंबर 2026' : '18 Dec 2026',
+    timeLabel: isHindi ? '19 दिसंबर 2026' : '19 Dec 2026',
     headline: isHindi
       ? 'NTPC Graduate सिटी स्लिप लाइव (CEN 06/2026) — परीक्षा 23–31 दिसंबर, ई-कॉल लगभग 19 दिसंबर अपेक्षित'
       : 'NTPC Graduate City Slip Live (CEN 06/2026) — CBT 23–31 Dec, E-Call Expected Around 19 Dec',
     subline: isHindi
-      ? 'Group D 35,600 रिक्तियाँ — circulating पत्र, CEN awaited · Section Controller zone counts भी अपडेट हैं'
-      : 'Group D 35,600 vacancies — circulating letter, CEN awaited · Section Controller zone counts also updated',
+      ? 'NTPC Graduate DV परिणाम (CEN 06/2025): Chennai 186, Siliguri 21 · Group D 35,600 रिक्तियाँ approved, CEN awaited'
+      : 'NTPC Graduate DV result (CEN 06/2025): Chennai 186, Siliguri 21 · Group D 35,600 vacancies approved, CEN awaited',
     cta: isHindi ? 'सभी अपडेट देखें' : 'View All Updates',
     action: 'cms',
     target: isHindi ? 'hi/railway-updates' : 'railway-updates',
@@ -596,6 +648,7 @@ export function officialUpdatesLlmsLines() {
 // The radar appends this page link to its post draft; nothing posts live
 // from here.
 export const CEN_PAGE_MAP = {
+  '06/2025': 'https://railwayprep.com/rrb-ntpc-result',
   '06/2026': 'https://railwayprep.com/rrb-ntpc-admit-card',
   '07/2026': 'https://railwayprep.com/rrb-ntpc-exam-date',
   '01/2026': 'https://railwayprep.com/rrb-alp-answer-key',
