@@ -275,7 +275,12 @@ export function buildStructuredData(route, meta, extra = {}) {
       url: SITE_ORIGIN,
       logo: `${SITE_ORIGIN}/logo.jpg`,
       email: meta.supportEmail,
-      sameAs: [meta.telegramChannelUrl, meta.telegramGroupUrl],
+      sameAs: [
+        meta.telegramChannelUrl,
+        meta.telegramGroupUrl,
+        'https://www.youtube.com/@RailwayPrepOfficial',
+        'https://www.facebook.com/1506011492597369',
+      ],
     },
     {
       '@context': 'https://schema.org',
