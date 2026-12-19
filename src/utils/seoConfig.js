@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28 & 29 Dec exams (29 Dec slip live 19 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 19 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28 & 29 Dec exams (29 Dec slip live 19 Dec), Section Controller result 813 reported with scorecard link live from 19 Dec, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
