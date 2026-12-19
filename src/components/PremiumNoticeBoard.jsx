@@ -267,7 +267,7 @@ export default function PremiumNoticeBoard({
               <p className="mt-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-white/90">
                 {isPaidPro
                   ? '₹40 per friend, up to 5 friends. Share your referral link today.'
-                  : '6,050+ mocks · 21,483+ PYQs · Ad-free · ₹40 Signup Bonus'}
+                  : '6,220+ mocks · 21,483+ PYQs · Ad-free · ₹40 Signup Bonus'}
               </p>
             </div>
             <button
