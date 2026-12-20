@@ -423,7 +423,7 @@ export default function HomeExactA({
       title: 'SSC GD Constable',
       sub: 'GD Constable · 2026 Shifts',
       pill: 'SSC CBT',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '567 Tests  •  60 Shifts  •  67 Free',
       action: () => openAction('ssc-gd'),
     },
@@ -432,7 +432,7 @@ export default function HomeExactA({
       title: 'SSC MTS & Havaldar',
       sub: 'MTS & Havaldar · 2025 Shifts',
       pill: 'Session I & II',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '409 Tests  •  36 Shifts  •  72 Free',
       action: () => openAction('ssc-mts'),
     },
@@ -441,7 +441,7 @@ export default function HomeExactA({
       title: 'SSC CGL (Tier-I + Tier-II)',
       sub: 'Tier-I 53 Shifts + Tier-II Paper-I/JSO/AAO/DEST',
       pill: 'Tier-I 200 · Merit 390 / 590',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '658 Tests  •  Tier-I 498 + Tier-II 160  •  163 Free',
       action: () => openAction('ssc-cgl-tier-1'),
     },
@@ -450,7 +450,7 @@ export default function HomeExactA({
       title: 'SSC CHSL (Tier-I + Tier-II)',
       sub: 'CHSL (10+2) · Tier-I Shifts + Tier-II PYQ + Typing',
       pill: 'Merit 360',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '1,261 Tests  •  Tier-I 1,183 + Tier-II 78  •  205 Free',
       action: () => openAction('ssc-chsl'),
     },
@@ -459,7 +459,7 @@ export default function HomeExactA({
       title: 'SSC Delhi Police Constable',
       sub: 'Constable (Executive) · 2025 Shifts',
       pill: 'GK 50 · No Sectional Timer',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '383 Tests  •  39 Shifts  •  60 Free',
       action: () => openAction('ssc-delhi-police-constable'),
     },
@@ -468,7 +468,7 @@ export default function HomeExactA({
       title: 'SSC Selection Post',
       sub: 'Phase-13 · Matriculation / Higher Secondary / Graduation',
       pill: '200 Marks · Part-D English Only',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '201 Tests  •  20 Papers  •  61 Free',
       action: () => openAction('ssc-selection-post'),
     },
@@ -477,7 +477,7 @@ export default function HomeExactA({
       title: 'SSC Stenographer Grade C & D',
       sub: '2025 + 2024 Papers · Free Dictation Skill Tool',
       pill: 'English 100 · Part-C English Only',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '187 Tests  •  15 Papers  •  37 Free',
       action: () => openAction('ssc-stenographer'),
     },
@@ -486,7 +486,7 @@ export default function HomeExactA({
       title: 'SSC JE (Junior Engineer) — Civil, Electrical & Mechanical',
       sub: 'Paper-I Qualifying + Paper-II Merit · All 3 Branches',
       pill: 'Paper-II /300 Decides Merit',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '411 Tests  •  31 Papers  •  83 Free',
       action: () => openAction('ssc-je'),
     },
@@ -495,7 +495,7 @@ export default function HomeExactA({
       title: 'SSC SI Delhi Police & CAPF',
       sub: 'Paper-I 20 Shifts + Paper-II English · 2026 New Pattern',
       pill: 'Paper-II /320 Decides Merit (2026)',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '294 Tests  •  22 Papers  •  38 Free',
       action: () => openAction('ssc-si-delhi-police-capf'),
     },
@@ -504,7 +504,7 @@ export default function HomeExactA({
       title: 'SSC JHT (Combined Hindi Translators)',
       sub: 'Paper-I 8 Papers · Free Descriptive Practice Tool',
       pill: 'Hindi 100 + English 100 · 60+60 Timer',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '106 Tests  •  8 Papers  •  44 Free',
       action: () => openAction('ssc-jht'),
     },
@@ -513,7 +513,7 @@ export default function HomeExactA({
       title: 'SSC Delhi Police Head Constable — Ministerial + AWO/TPO',
       sub: '23 + 6 Shifts · Free Typing & Dictation Tool',
       pill: '100 Qs · 90 Mins · +1 / −0.25',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '303 Tests  •  29 Papers  •  70 Free',
       action: () => openAction('ssc-delhi-police-head-constable'),
     },
@@ -522,7 +522,7 @@ export default function HomeExactA({
       title: 'SSC Delhi Police Constable (Driver)',
       sub: 'Road Sense & Traffic 50 Marks · 3 Shifts',
       pill: 'Traffic Signs Decide Rank',
-      pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+      pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
       meta: '29 Tests  •  3 Papers  •  9 Free',
       action: () => openAction('ssc-delhi-police-driver'),
     },
@@ -1237,9 +1237,7 @@ export default function HomeExactA({
                       onClick={() => setFocusedExamId(c.id)}
                       className={`min-h-[32px] px-3 rounded-lg text-[11.5px] font-extrabold border whitespace-nowrap cursor-pointer transition shrink-0 ${
                         active
-                          ? c.boardType === 'ssc'
-                            ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
-                            : 'bg-[#EA580C] text-white border-[#EA580C]'
+                          ? 'bg-[#EA580C] text-white border-[#EA580C] rp-keep-white'
                           : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                       }`}
                     >
@@ -1250,22 +1248,22 @@ export default function HomeExactA({
               </div>
             )}
 
-            {/* Quick Live Contest / All-India Prize Test Strip */}
-            <div className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-gradient-to-r from-[#FFF7EF] via-white to-[#FFF7EF] dark:from-[#1D1612] dark:via-[#141822] dark:to-[#1D1612] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="min-w-0 space-y-0.5">
+            {/* Quick Live Contest / All-India Prize Test Strip (matches Flagship Charcoal #181B22) */}
+            <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white shadow-xs">
+              <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
                     <Flame className="w-3 h-3" aria-hidden="true" />
                     {todaySlot?.state === 'live' ? 'LIVE NOW' : 'ALL-INDIA LIVE'}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50 text-[10px] font-extrabold">
+                  <span className="px-2 py-0.5 rounded-full bg-white/10 text-slate-100 border border-white/15 text-[10px] font-bold">
                     {cmsHome.leaderboardRewards?.homeBadgeText || 'Wallet Prizes + Winner Certificate'}
                   </span>
-                  <span className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
+                  <span className="text-[11px] font-bold text-slate-300 tabular-nums">
                     {liveCountdownCaption}: {liveCountdownText}
                   </span>
                 </div>
-                <p className="text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">
+                <p className="text-[13px] sm:text-[13.5px] font-extrabold text-white rp-keep-white truncate">
                   {activeFocusedId !== 'all'
                     ? `${displayedPersonalizedCards[0]?.title} — Mixed All-India Live Contest, Rank & Prizes`
                     : 'Today’s Mixed Live Contest (RRB + SSC Common Syllabus) · Win Prizes & Certificate'}
@@ -1275,48 +1273,54 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('live-tests')}
-                  className="min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[12px] font-extrabold whitespace-nowrap cursor-pointer transition"
+                  className="min-h-[38px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[12px] font-extrabold whitespace-nowrap cursor-pointer transition"
                 >
                   {todaySlot?.state === 'live' ? 'Join Live Test →' : 'Open Live Tests →'}
                 </button>
                 <button
                   type="button"
                   onClick={() => openAction('leaderboard')}
-                  className="min-h-[36px] px-3 rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] text-[12px] font-bold whitespace-nowrap cursor-pointer transition"
+                  className="min-h-[38px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white rp-keep-white text-[12px] font-bold whitespace-nowrap cursor-pointer transition"
                 >
                   Prizes & Rank
                 </button>
               </div>
             </div>
 
-            {/* All-in-One Exam Cockpit Cards */}
+            {/* All-in-One Exam Cockpit Cards (uniform Flagship Light + Cool Midnight Dark DNA) */}
             <div className={`grid grid-cols-1 gap-3.5 ${displayedPersonalizedCards.length === 1 ? 'md:grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-2'}`}>
               {displayedPersonalizedCards.map((card) => {
                 const links = getExamQuickLinks(card.id, examById(card.id));
                 const totalTests = getExamTotalTests(card.id, HOME_EXAM_TEST_COUNTS);
                 const stats = getExamProgressStats(card.id, attemptSummaries, savedSessions, totalTests);
-                const isSsc = card.boardType === 'ssc';
+                const boardTag = card.boardType === 'ssc' ? 'SSC' : card.boardType === 'railway' ? 'RRB' : 'EXAM';
 
                 return (
                   <div
                     key={card.id}
-                    className={`bg-white dark:bg-[#141822] rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col justify-between gap-3.5 ${
-                      isSsc
-                        ? 'border-[#DDD6FE] dark:border-violet-800/60'
-                        : 'border-[#F0C9A8] dark:border-[#EA580C]/45'
-                    }`}
+                    className="bg-white dark:bg-[#141822] rounded-2xl p-4 sm:p-5 border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50 shadow-xs flex flex-col justify-between gap-3.5 transition-colors"
                   >
                     {/* Header Row */}
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
-                          {card.title}
-                        </div>
-                        <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-                          {card.sub}
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <span className="w-9 h-9 rounded-xl bg-[#F5F8FC] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center shrink-0 text-[#EA580C]">
+                          <Target className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[15.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                              {card.title}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase tracking-wider bg-[#F1F5F9] text-[#475569] border border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
+                              {boardTag}
+                            </span>
+                          </div>
+                          <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                            {card.sub}
+                          </div>
                         </div>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                      <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
                         {card.pill}
                       </span>
                     </div>
@@ -1326,38 +1330,39 @@ export default function HomeExactA({
                       <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold">
                         <span className="text-[#4E5A68] dark:text-slate-300 tabular-nums">
                           {stats.attemptedCount > 0
-                            ? `${stats.attemptedCount}${totalTests > 0 ? ` / ${totalTests}` : ''} Tests Attempted`
+                            ? `${stats.attemptedCount}${totalTests > 0 ? ` / ${totalTests}` : ''} Tests · Avg ${stats.avgAccuracy}%`
                             : card.meta}
                         </span>
                         <span className={`font-extrabold tabular-nums ${
                           stats.attemptedCount > 0
-                            ? getProgressBarTone(stats.avgAccuracy).text
+                            ? 'text-[#16A34A] dark:text-[#22C55E]'
                             : 'text-[#16A34A] dark:text-[#4ADE80]'
                         }`}>
-                          {stats.attemptedCount > 0 ? `Avg ${stats.avgAccuracy}%` : 'Shift 1 Free'}
+                          {stats.attemptedCount > 0 ? `${stats.progressPct}%` : 'Shift 1 Free'}
                         </span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[#ECEFF4] dark:bg-[#232938] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
                             stats.attemptedCount > 0
-                              ? getProgressBarTone(stats.avgAccuracy).fill
-                              : 'bg-[#EA580C]/35 w-[8%]'
+                              ? 'bg-[#16A34A] dark:bg-[#22C55E]'
+                              : 'bg-[#EA580C]/30 w-[8%]'
                           }`}
                           style={stats.attemptedCount > 0 ? { width: `${stats.progressPct}%` } : undefined}
                         />
                       </div>
                     </div>
 
-                    {/* Resume Paused Session Row (if user paused a test for this exam) */}
+                    {/* Resume Paused Session Row (only if user paused a test for this exam) */}
                     {stats.pausedSession && (
                       <button
                         type="button"
                         onClick={() => onResumeTest?.(stats.pausedSession)}
-                        className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFF7EF] dark:bg-[#221712] border border-[#F0C9A8] dark:border-[#EA580C]/40 flex items-center justify-between gap-2 text-[12px] font-bold text-[#9A3412] dark:text-[#FDBA74] cursor-pointer hover:border-[#EA580C] transition"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] flex items-center justify-between gap-2 text-[12px] font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer transition"
                       >
-                        <span className="truncate">
-                          Resume: {stats.pausedSession.title || card.title}
+                        <span className="truncate flex items-center gap-1.5">
+                          <Play className="w-3.5 h-3.5 text-[#EA580C] shrink-0" aria-hidden="true" />
+                          <span>Resume: {stats.pausedSession.title || card.title}</span>
                         </span>
                         <span className="shrink-0 font-extrabold text-[#C24E0A] dark:text-[#FB923C]">
                           Q#{(Number(stats.pausedSession.currentIndex || 0) + 1)} →
@@ -1365,8 +1370,8 @@ export default function HomeExactA({
                       </button>
                     )}
 
-                    {/* All-in-One Quick Access Action Strip */}
-                    <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F1F5F9] dark:border-[#232938]">
+                    {/* All-in-One Quick Access Action Strip (clean 3-col grid on mobile, uniform neutral pills) */}
+                    <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F1F5F9] dark:border-[#232938]">
                       <button
                         type="button"
                         onClick={() => {
@@ -1374,19 +1379,17 @@ export default function HomeExactA({
                           if (links.mocks) openAction(links.mocks.tab, { search: links.mocks.search });
                           else card.action();
                         }}
-                        className={`min-h-[34px] px-3 rounded-lg text-[11.5px] font-extrabold text-white rp-keep-white cursor-pointer transition inline-flex items-center gap-1 ${
-                          isSsc ? 'bg-[#7C3AED] hover:bg-[#6D28D9]' : 'bg-[#EA580C] hover:bg-[#C24E0A]'
-                        }`}
+                        className="min-h-[38px] sm:min-h-[34px] px-2.5 sm:px-3 rounded-lg text-[11.5px] font-extrabold bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white cursor-pointer transition inline-flex items-center justify-center gap-1"
                       >
                         <span>{links.mocks?.label || 'Open'}</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </button>
 
                       {links.pyqs && (
                         <button
                           type="button"
                           onClick={() => openAction(links.pyqs.tab)}
-                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                          className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition truncate"
                         >
                           {links.pyqs.label}
                         </button>
@@ -1396,7 +1399,7 @@ export default function HomeExactA({
                         <button
                           type="button"
                           onClick={() => openAction(links.answerKey.tab)}
-                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                          className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition truncate"
                         >
                           {links.answerKey.label}
                         </button>
@@ -1406,7 +1409,7 @@ export default function HomeExactA({
                         <button
                           type="button"
                           onClick={() => openAction(links.cutoff.tab)}
-                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                          className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition truncate"
                         >
                           {links.cutoff.label}
                         </button>
@@ -1417,7 +1420,7 @@ export default function HomeExactA({
                           key={sp.label}
                           type="button"
                           onClick={() => openAction(sp.tab, { search: sp.search })}
-                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-sky-200 dark:border-sky-800/50 bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 hover:border-sky-400 cursor-pointer transition"
+                          className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition truncate"
                         >
                           {sp.label}
                         </button>
@@ -1426,9 +1429,9 @@ export default function HomeExactA({
                       <button
                         type="button"
                         onClick={() => openAction('live-tests')}
-                        className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:border-amber-400 cursor-pointer transition inline-flex items-center gap-1"
+                        className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition inline-flex items-center justify-center gap-1 truncate"
                       >
-                        <Trophy className="w-3 h-3" aria-hidden="true" />
+                        <Trophy className="w-3 h-3 text-[#EA580C] shrink-0" aria-hidden="true" />
                         <span>Live & Prizes</span>
                       </button>
                     </div>
@@ -1541,8 +1544,8 @@ export default function HomeExactA({
                 onClick={() => setGuestBoardTab('ssc')}
                 className={`min-h-[36px] px-4 rounded-xl text-[12.5px] font-extrabold border cursor-pointer transition ${
                   guestBoardTab === 'ssc'
-                    ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
-                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C] rp-keep-white'
+                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                 }`}
               >
                 SSC Exams ({sscExamCards.length})
@@ -1571,9 +1574,7 @@ export default function HomeExactA({
                     className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
                       isSelected
                         ? 'border-[#EA580C] ring-1 ring-[#EA580C]/20'
-                        : guestBoardTab === 'ssc'
-                          ? 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60'
-                          : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                        : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1720,7 +1721,7 @@ export default function HomeExactA({
                     <h3 className="text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                       SSC Exams
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50">
+                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
                       Separate Section
                     </span>
                   </div>
@@ -1730,7 +1731,7 @@ export default function HomeExactA({
                         key={card.id}
                         type="button"
                         onClick={card.action}
-                        className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60"
+                        className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
