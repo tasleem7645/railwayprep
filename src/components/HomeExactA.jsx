@@ -45,6 +45,13 @@ import {
   prefIdToHomeCardId,
   saveExamPreferences,
 } from '../utils/examPreferences';
+import {
+  filterUpdatesForCardIds,
+  getExamProgressStats,
+  getExamQuickLinks,
+  getExamTotalTests,
+  getUpdateStatusTone,
+} from '../utils/examCockpit';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
 import { NtpcHomeStrip } from './NtpcExamWindow';
 
@@ -109,6 +116,8 @@ export default function HomeExactA({
   const [showPrefEditor, setShowPrefEditor] = useState(false);
   const [prefBoardTab, setPrefBoardTab] = useState('Railway (RRB)');
   const [guestBoardTab, setGuestBoardTab] = useState('railway');
+  const [focusedExamId, setFocusedExamId] = useState('all');
+  const [examUpdatesData, setExamUpdatesData] = useState({ rrb: [], ssc: [] });
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [cmsHome, setCmsHome] = useState({
     announcement: '',
@@ -653,9 +662,50 @@ export default function HomeExactA({
     saveExamPreferences(next);
   };
 
+  // Keep focus switcher valid when user removes their previously focused exam.
+  const activeFocusedId =
+    focusedExamId !== 'all' && personalizedExamCards.some((c) => c.id === focusedExamId)
+      ? focusedExamId
+      : 'all';
+
+  const displayedPersonalizedCards =
+    activeFocusedId === 'all'
+      ? personalizedExamCards
+      : personalizedExamCards.filter((c) => c.id === activeFocusedId);
+
+  // Lazy-load official updates only for the boards present in the user's exams.
+  const needsRrbUpdates = personalizedExamCards.some((c) => c.boardType === 'railway');
+  const needsSscUpdates = personalizedExamCards.some((c) => c.boardType === 'ssc');
+  useEffect(() => {
+    let alive = true;
+    if (needsRrbUpdates && !examUpdatesData.rrb.length) {
+      import('../data/officialUpdates')
+        .then((m) => {
+          if (alive) setExamUpdatesData((prev) => ({ ...prev, rrb: m.OFFICIAL_UPDATES || [] }));
+        })
+        .catch(() => {});
+    }
+    if (needsSscUpdates && !examUpdatesData.ssc.length) {
+      import('../data/sscUpdates')
+        .then((m) => {
+          if (alive) setExamUpdatesData((prev) => ({ ...prev, ssc: m.SSC_UPDATES || [] }));
+        })
+        .catch(() => {});
+    }
+    return () => { alive = false; };
+  }, [needsRrbUpdates, needsSscUpdates, examUpdatesData.rrb.length, examUpdatesData.ssc.length]);
+
+  const filteredExamUpdates = useMemo(() => {
+    const targetIds = displayedPersonalizedCards.map((c) => c.id);
+    return filterUpdatesForCardIds(targetIds, examUpdatesData.rrb, examUpdatesData.ssc, 4);
+  }, [displayedPersonalizedCards, examUpdatesData.rrb, examUpdatesData.ssc]);
+
   const popularTests = useMemo(() => {
     if (!activePrefIds.length) return FEATURED_HOME_TESTS.slice(0, 4);
-    const wanted = activePrefIds.map((p) => prefIdToHomeCardId(p) || p);
+    const wanted =
+      activeFocusedId !== 'all'
+        ? [activeFocusedId]
+        : activePrefIds.map((p) => prefIdToHomeCardId(p) || p);
     const score = (t) => {
       const hay = `${t.id || ''} ${t.exam || ''} ${t.title || ''}`.toLowerCase();
       for (const w of wanted) {
@@ -667,7 +717,7 @@ export default function HomeExactA({
       return 1;
     };
     return [...FEATURED_HOME_TESTS].sort((a, b) => score(a) - score(b)).slice(0, 4);
-  }, [activePrefIds]);
+  }, [activePrefIds, activeFocusedId]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
@@ -1159,45 +1209,277 @@ export default function HomeExactA({
           </div>
         )}
 
-        {/* Personalized Selected Exams Grid */}
+        {/* Personalized Selected Exams Cockpit */}
         {personalizedExamCards.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {personalizedExamCards.map((card) => (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => {
-                  if (card.goal) onSelectGoal?.(card.goal);
-                  card.action();
-                }}
-                className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
-                  card.boardType === 'ssc'
-                    ? 'border-[#DDD6FE] dark:border-violet-800/60 hover:border-[#7C3AED]'
-                    : 'border-[#EA580C]/50 hover:border-[#EA580C]'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                      {card.title}
+          <div className="space-y-3.5">
+            {/* Top Focus Switcher (when user follows 2+ exams) */}
+            {personalizedExamCards.length > 1 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <button
+                  type="button"
+                  onClick={() => setFocusedExamId('all')}
+                  className={`min-h-[32px] px-3 rounded-lg text-[11.5px] font-extrabold border whitespace-nowrap cursor-pointer transition shrink-0 ${
+                    activeFocusedId === 'all'
+                      ? 'bg-[#181B22] text-white border-[#181B22] dark:bg-[#EA580C] dark:border-[#EA580C]'
+                      : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                  }`}
+                >
+                  All My Exams ({personalizedExamCards.length})
+                </button>
+                {personalizedExamCards.map((c) => {
+                  const active = activeFocusedId === c.id;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setFocusedExamId(c.id)}
+                      className={`min-h-[32px] px-3 rounded-lg text-[11.5px] font-extrabold border whitespace-nowrap cursor-pointer transition shrink-0 ${
+                        active
+                          ? c.boardType === 'ssc'
+                            ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
+                            : 'bg-[#EA580C] text-white border-[#EA580C]'
+                          : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                      }`}
+                    >
+                      {c.title.replace(' (Tier-I + Tier-II)', '').replace(' (Junior Engineer) — Civil, Electrical & Mechanical', ' JE')}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Quick Live Contest / All-India Prize Test Strip */}
+            <div className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-gradient-to-r from-[#FFF7EF] via-white to-[#FFF7EF] dark:from-[#1D1612] dark:via-[#141822] dark:to-[#1D1612] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+                    <Flame className="w-3 h-3" aria-hidden="true" />
+                    {todaySlot?.state === 'live' ? 'LIVE NOW' : 'ALL-INDIA LIVE'}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50 text-[10px] font-extrabold">
+                    {cmsHome.leaderboardRewards?.homeBadgeText || 'Wallet Prizes + Winner Certificate'}
+                  </span>
+                  <span className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
+                    {liveCountdownCaption}: {liveCountdownText}
+                  </span>
+                </div>
+                <p className="text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">
+                  {activeFocusedId !== 'all'
+                    ? `${displayedPersonalizedCards[0]?.title} — Mixed All-India Live Contest, Rank & Prizes`
+                    : 'Today’s Mixed Live Contest (RRB + SSC Common Syllabus) · Win Prizes & Certificate'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openAction('live-tests')}
+                  className="min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[12px] font-extrabold whitespace-nowrap cursor-pointer transition"
+                >
+                  {todaySlot?.state === 'live' ? 'Join Live Test →' : 'Open Live Tests →'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAction('leaderboard')}
+                  className="min-h-[36px] px-3 rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] text-[12px] font-bold whitespace-nowrap cursor-pointer transition"
+                >
+                  Prizes & Rank
+                </button>
+              </div>
+            </div>
+
+            {/* All-in-One Exam Cockpit Cards */}
+            <div className={`grid grid-cols-1 gap-3.5 ${displayedPersonalizedCards.length === 1 ? 'md:grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-2'}`}>
+              {displayedPersonalizedCards.map((card) => {
+                const links = getExamQuickLinks(card.id, examById(card.id));
+                const totalTests = getExamTotalTests(card.id, HOME_EXAM_TEST_COUNTS);
+                const stats = getExamProgressStats(card.id, attemptSummaries, savedSessions, totalTests);
+                const isSsc = card.boardType === 'ssc';
+
+                return (
+                  <div
+                    key={card.id}
+                    className={`bg-white dark:bg-[#141822] rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col justify-between gap-3.5 ${
+                      isSsc
+                        ? 'border-[#DDD6FE] dark:border-violet-800/60'
+                        : 'border-[#F0C9A8] dark:border-[#EA580C]/45'
+                    }`}
+                  >
+                    {/* Header Row */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                          {card.title}
+                        </div>
+                        <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                          {card.sub}
+                        </div>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                        {card.pill}
+                      </span>
                     </div>
-                    <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-                      {card.sub}
+
+                    {/* Honest Live Progress Bar */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold">
+                        <span className="text-[#4E5A68] dark:text-slate-300 tabular-nums">
+                          {stats.attemptedCount > 0
+                            ? `${stats.attemptedCount}${totalTests > 0 ? ` / ${totalTests}` : ''} Tests Attempted`
+                            : card.meta}
+                        </span>
+                        <span className={`font-extrabold tabular-nums ${
+                          stats.attemptedCount > 0
+                            ? getProgressBarTone(stats.avgAccuracy).text
+                            : 'text-[#16A34A] dark:text-[#4ADE80]'
+                        }`}>
+                          {stats.attemptedCount > 0 ? `Avg ${stats.avgAccuracy}%` : 'Shift 1 Free'}
+                        </span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-[#ECEFF4] dark:bg-[#232938] overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${
+                            stats.attemptedCount > 0
+                              ? getProgressBarTone(stats.avgAccuracy).fill
+                              : 'bg-[#EA580C]/35 w-[8%]'
+                          }`}
+                          style={stats.attemptedCount > 0 ? { width: `${stats.progressPct}%` } : undefined}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Resume Paused Session Row (if user paused a test for this exam) */}
+                    {stats.pausedSession && (
+                      <button
+                        type="button"
+                        onClick={() => onResumeTest?.(stats.pausedSession)}
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FFF7EF] dark:bg-[#221712] border border-[#F0C9A8] dark:border-[#EA580C]/40 flex items-center justify-between gap-2 text-[12px] font-bold text-[#9A3412] dark:text-[#FDBA74] cursor-pointer hover:border-[#EA580C] transition"
+                      >
+                        <span className="truncate">
+                          Resume: {stats.pausedSession.title || card.title}
+                        </span>
+                        <span className="shrink-0 font-extrabold text-[#C24E0A] dark:text-[#FB923C]">
+                          Q#{(Number(stats.pausedSession.currentIndex || 0) + 1)} →
+                        </span>
+                      </button>
+                    )}
+
+                    {/* All-in-One Quick Access Action Strip */}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F1F5F9] dark:border-[#232938]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (card.goal) onSelectGoal?.(card.goal);
+                          if (links.mocks) openAction(links.mocks.tab, { search: links.mocks.search });
+                          else card.action();
+                        }}
+                        className={`min-h-[34px] px-3 rounded-lg text-[11.5px] font-extrabold text-white rp-keep-white cursor-pointer transition inline-flex items-center gap-1 ${
+                          isSsc ? 'bg-[#7C3AED] hover:bg-[#6D28D9]' : 'bg-[#EA580C] hover:bg-[#C24E0A]'
+                        }`}
+                      >
+                        <span>{links.mocks?.label || 'Open'}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+
+                      {links.pyqs && (
+                        <button
+                          type="button"
+                          onClick={() => openAction(links.pyqs.tab)}
+                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                        >
+                          {links.pyqs.label}
+                        </button>
+                      )}
+
+                      {links.answerKey && (
+                        <button
+                          type="button"
+                          onClick={() => openAction(links.answerKey.tab)}
+                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                        >
+                          {links.answerKey.label}
+                        </button>
+                      )}
+
+                      {links.cutoff && (
+                        <button
+                          type="button"
+                          onClick={() => openAction(links.cutoff.tab)}
+                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                        >
+                          {links.cutoff.label}
+                        </button>
+                      )}
+
+                      {links.special.map((sp) => (
+                        <button
+                          key={sp.label}
+                          type="button"
+                          onClick={() => openAction(sp.tab, { search: sp.search })}
+                          className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-sky-200 dark:border-sky-800/50 bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 hover:border-sky-400 cursor-pointer transition"
+                        >
+                          {sp.label}
+                        </button>
+                      ))}
+
+                      <button
+                        type="button"
+                        onClick={() => openAction('live-tests')}
+                        className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:border-amber-400 cursor-pointer transition inline-flex items-center gap-1"
+                      >
+                        <Trophy className="w-3 h-3" aria-hidden="true" />
+                        <span>Live & Prizes</span>
+                      </button>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
-                    {card.pill}
-                  </span>
-                </div>
+                );
+              })}
+            </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
-                  <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
-                    {card.meta}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+            {/* Filtered Official Updates Strip (STRICTLY for user's chosen/focused exams) */}
+            {filteredExamUpdates.length > 0 && (
+              <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-[13.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    <span>
+                      Latest Updates for {activeFocusedId !== 'all' ? displayedPersonalizedCards[0]?.title : 'Your Exams'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openAction(needsSscUpdates && !needsRrbUpdates ? 'ssc-updates' : 'railway-updates')}
+                    className="text-[11.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+                  >
+                    View All →
+                  </button>
                 </div>
-              </button>
-            ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {filteredExamUpdates.map((u) => (
+                    <button
+                      key={u.id}
+                      type="button"
+                      onClick={() => openAction(u.route)}
+                      className="text-left p-2.5 rounded-xl border border-[#ECEFF4] dark:border-[#232938] bg-[#F8FAFC] dark:bg-[#0B0E14]/60 hover:border-[#EA580C]/60 flex items-start justify-between gap-2 cursor-pointer transition"
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-extrabold border ${getUpdateStatusTone(u.status)}`}>
+                            {u.statusLabel}
+                          </span>
+                          <span className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+                            {u.board}
+                          </span>
+                        </div>
+                        <div className="text-[12px] font-bold text-[#102A43] dark:text-[#F8FAFC] line-clamp-2">
+                          {u.headline}
+                        </div>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0 mt-1" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           /* First-time Guest: Clean Tabbed View (Railway OR SSC — never dump 18 cards at once) */
