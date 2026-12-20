@@ -1,8 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import '@fontsource-variable/noto-sans-devanagari';
-import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import { isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { initAnalytics } from './analytics';
@@ -95,3 +93,17 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 );
+
+// Load secondary variable fonts (Devanagari & JetBrains Mono) after first
+// paint so they never block FCP/LCP on slow mobile connections.
+if (typeof window !== 'undefined') {
+  const loadDeferredFonts = () => {
+    import('@fontsource-variable/noto-sans-devanagari').catch(() => {});
+    import('@fontsource-variable/jetbrains-mono').catch(() => {});
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(loadDeferredFonts, { timeout: 1500 });
+  } else {
+    setTimeout(loadDeferredFonts, 150);
+  }
+}

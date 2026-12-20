@@ -46,7 +46,7 @@ import {
   getStudyGuideBySlug,
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
-import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
+import { getExamInfoPage, getPyqPaper, isExamInfoRoute, isPyqPaperRoute, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
 import {
   EXAM_CYCLE,
   LATEST_OFFICIAL_UPDATES,
@@ -62,7 +62,7 @@ import {
   ALP_CBAT_SCORECARD,
   ALP_CBAT_ZONES,
 } from '../src/data/alpCbatResultData.js';
-import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
+import { getNtpcPost, isNtpcPostRoute, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import {
   LATEST_SSC_UPDATES,
   SSC_UPDATES_VERIFIED_ON,
@@ -2106,6 +2106,22 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('RrbZonePageView-');
   } else if (isExamLandingRoute(rk)) {
     prefixes.push('ExamLandingView-');
+  } else if (isExamInfoRoute(rk)) {
+    prefixes.push('ExamInfoPageView-');
+  } else if (isPyqPaperRoute(rk)) {
+    prefixes.push('PyqPaperPageView-');
+  } else if (isNtpcPostRoute(rk)) {
+    prefixes.push('NtpcPostPageView-');
+  } else if (isCutoffRoute(rk)) {
+    prefixes.push('CutoffPageView-');
+  } else if (rk === 'railway-updates') {
+    prefixes.push('LatestRailwayUpdatesView-');
+  } else if (rk === 'ssc-updates') {
+    prefixes.push('SscUpdatesView-');
+  } else if (rk === 'live-tests') {
+    prefixes.push('LiveTestsView-');
+  } else if (rk === 'leaderboard') {
+    prefixes.push('LeaderboardView-');
   } else if (rk === 'syllabus') {
     prefixes.push('SyllabusView-');
   } else if (rk === 'daily-quiz' || rk === 'hi/daily-quiz') {

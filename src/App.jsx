@@ -5,9 +5,9 @@ import PremiumNoticeBoard, {
   shouldPlaceNoticeBoardBelowContent,
 } from './components/PremiumNoticeBoard';
 import MobileBottomNav from './components/MobileBottomNav';
-import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
-import TestSeriesPromo from './components/TestSeriesPromo';
+const SidePanel = lazyWithRetry(() => import('./components/SidePanel'), lazy);
+const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
@@ -2522,33 +2522,51 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733] dark:bg-[#0B0E14] dark:text-[#F8FAFC]">
-      <SidePanel
-        variant="desktop"
-        open={desktopSidebarOpen && !activeTest}
-        onOpenDesktop={() => setDesktopSidebarOpen(true)}
-        onClose={() => setDesktopSidebarOpen(false)}
-        activeTab={activeTab}
-        user={session?.user || null}
-        profile={profile}
-        hasPassPro={hasPassPro}
-        selectedLang={selectedLang}
-        setSelectedLang={setSelectedLang}
-        onNavigate={handleNavAction}
-        onOpenAuth={() => openAuthPrompt('')}
-        onOpenDashboard={() => setIsDashboardOpen(true)}
-        onOpenPassPro={(tab) => openPassProModal(tab || null)}
-        onOpenMistakes={() => setIsMistakeModalOpen(true)}
-        attemptSummaries={attemptSummaries}
-        studyStreak={displayStreak}
-        savedSessions={savedSessions}
-        railwayTests={railwayTests}
-        onResumeTest={handleResumeTest}
-        onStartMock={handleStartMock}
-        loadingTestId={loadingTestId}
-        canInstallApp={Boolean(deferredInstallPrompt)}
-        onInstallApp={handleInstallPwa}
-        onLogout={handleLogout}
-      />
+      {desktopSidebarOpen && !activeTest ? (
+        <Suspense fallback={null}>
+          <SidePanel
+            variant="desktop"
+            open
+            onOpenDesktop={() => setDesktopSidebarOpen(true)}
+            onClose={() => setDesktopSidebarOpen(false)}
+            activeTab={activeTab}
+            user={session?.user || null}
+            profile={profile}
+            hasPassPro={hasPassPro}
+            selectedLang={selectedLang}
+            setSelectedLang={setSelectedLang}
+            onNavigate={handleNavAction}
+            onOpenAuth={() => openAuthPrompt('')}
+            onOpenDashboard={() => setIsDashboardOpen(true)}
+            onOpenPassPro={(tab) => openPassProModal(tab || null)}
+            onOpenMistakes={() => setIsMistakeModalOpen(true)}
+            attemptSummaries={attemptSummaries}
+            studyStreak={displayStreak}
+            savedSessions={savedSessions}
+            railwayTests={railwayTests}
+            onResumeTest={handleResumeTest}
+            onStartMock={handleStartMock}
+            loadingTestId={loadingTestId}
+            canInstallApp={Boolean(deferredInstallPrompt)}
+            onInstallApp={handleInstallPwa}
+            onLogout={handleLogout}
+          />
+        </Suspense>
+      ) : !activeTest ? (
+        <button
+          type="button"
+          onClick={() => setDesktopSidebarOpen(true)}
+          aria-label="Open menu sidebar slider"
+          title="Open navigation menu"
+          className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 w-11 xl:w-12 min-h-[120px] py-3.5 px-1.5 flex-col items-center justify-center gap-1.5 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_22px_rgba(15,23,42,0.35)] cursor-pointer transition-all print:hidden"
+        >
+          <svg className="w-5 h-5 text-white rp-keep-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg className="w-5 h-5 text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span className="text-[11px] font-black tracking-[0.18em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
+            MENU
+          </span>
+        </button>
+      ) : null}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
       {siteOverrides?.maintenance?.enabled && siteOverrides?.maintenance?.message ? (
@@ -2591,17 +2609,19 @@ export default function App() {
         {/* Free test-series promo at the top of the landing page only
             (inline card, same design as site cards; not a pop-up). */}
         {activeTab !== 'home' && activeTab !== 'hi' && (
-          <TestSeriesPromo
-            activeTab={activeTab}
-            suppressed={promoSuppressed || noticeBoardVisible}
-            onNavigateTab={handleNavigateFromFooter}
-            onOpenFreeTests={(search) => {
-              const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
-              setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
-              setActiveTab('mock-tests', search || '');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
+          <Suspense fallback={null}>
+            <TestSeriesPromo
+              activeTab={activeTab}
+              suppressed={promoSuppressed || noticeBoardVisible}
+              onNavigateTab={handleNavigateFromFooter}
+              onOpenFreeTests={(search) => {
+                const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+                setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+                setActiveTab('mock-tests', search || '');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </Suspense>
         )}
         {!session?.user && pendingRefCode && (
           <Suspense fallback={null}>
@@ -3274,31 +3294,35 @@ export default function App() {
       />
 
       {/* Side panel (Design A): hamburger opens this on all pages */}
-      <SidePanel
-        open={isSidePanelOpen}
-        onClose={() => setIsSidePanelOpen(false)}
-        activeTab={activeTab}
-        user={session?.user || null}
-        profile={profile}
-        hasPassPro={hasPassPro}
-        selectedLang={selectedLang}
-        setSelectedLang={setSelectedLang}
-        onNavigate={handleNavAction}
-        onOpenAuth={() => openAuthPrompt('')}
-        onOpenDashboard={() => setIsDashboardOpen(true)}
-        onOpenPassPro={(tab) => openPassProModal(tab || null)}
-        onOpenMistakes={() => setIsMistakeModalOpen(true)}
-        attemptSummaries={attemptSummaries}
-        studyStreak={displayStreak}
-        savedSessions={savedSessions}
-        railwayTests={railwayTests}
-        onResumeTest={handleResumeTest}
-        onStartMock={handleStartMock}
-        loadingTestId={loadingTestId}
-        canInstallApp={Boolean(deferredInstallPrompt)}
-        onInstallApp={handleInstallPwa}
-        onLogout={handleLogout}
-      />
+      {isSidePanelOpen && (
+        <Suspense fallback={null}>
+          <SidePanel
+            open={isSidePanelOpen}
+            onClose={() => setIsSidePanelOpen(false)}
+            activeTab={activeTab}
+            user={session?.user || null}
+            profile={profile}
+            hasPassPro={hasPassPro}
+            selectedLang={selectedLang}
+            setSelectedLang={setSelectedLang}
+            onNavigate={handleNavAction}
+            onOpenAuth={() => openAuthPrompt('')}
+            onOpenDashboard={() => setIsDashboardOpen(true)}
+            onOpenPassPro={(tab) => openPassProModal(tab || null)}
+            onOpenMistakes={() => setIsMistakeModalOpen(true)}
+            attemptSummaries={attemptSummaries}
+            studyStreak={displayStreak}
+            savedSessions={savedSessions}
+            railwayTests={railwayTests}
+            onResumeTest={handleResumeTest}
+            onStartMock={handleStartMock}
+            loadingTestId={loadingTestId}
+            canInstallApp={Boolean(deferredInstallPrompt)}
+            onInstallApp={handleInstallPwa}
+            onLogout={handleLogout}
+          />
+        </Suspense>
+      )}
 
       {/* Full-screen Explore selector: bottom-nav centre button */}
       {isExploreOpen && (
