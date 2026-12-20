@@ -547,6 +547,20 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Today's Daily Quiz</a>
             <a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#181B22;color:#ffffff;font-weight:600;text-decoration:none;">Admit card alerts on Telegram</a>
           </p>
+          <h3 style="color:#102A43;margin:14px 0 8px;font-size:15px;">Check your RRB zone portal &amp; city slip updates</h3>
+          <p style="margin:0;">
+            ${[
+              ['bilaspur', 'RRB Bilaspur'],
+              ['ranchi', 'RRB Ranchi'],
+              ['chennai', 'RRB Chennai'],
+              ['gorakhpur', 'RRB Gorakhpur'],
+              ['patna', 'RRB Patna'],
+              ['chandigarh', 'RRB Chandigarh'],
+              ['kolkata', 'RRB Kolkata'],
+              ['muzaffarpur', 'RRB Muzaffarpur'],
+            ].map(([slug, label]) => `<a href="/rrb/${slug}" style="display:inline-block;margin:0 8px 8px 0;padding:7px 12px;border-radius:8px;background:#F7F9FB;color:#102A43;border:1px solid #DFE3E8;font-weight:600;font-size:13px;text-decoration:none;">${label}</a>`).join('')}
+            <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:7px 12px;color:#C24E0A;font-weight:700;font-size:13px;text-decoration:none;">All 21 RRB zones →</a>
+          </p>
         </section>` : ''}
         ${info && info.kind === 'apply-online' && EXAM_CYCLE[exam.key]?.applyClosed ? `<p style="border:1px solid #FECACA;background:#FEF2F2;border-radius:8px;padding:12px 16px;color:#991B1B;"><strong>Applications Closed</strong> — ${escapeHtml(EXAM_CYCLE[exam.key].applyClosedLabel)}. Do not pay any website for this form; check the current stage (exam date, city slip, admit card, answer key or result) on the linked pages.</p>` : ''}
         ${alpCbatHtml}

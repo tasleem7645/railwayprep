@@ -29,6 +29,18 @@ export function isPremiumNoticeBoardVisible(activeTab = 'home', suppressed = fal
   return !suppressed && !EXCLUDED_ROUTES.has(baseRoute) && !baseRoute.startsWith('embed/');
 }
 
+// Move the stacked banners below main content on high-intent SEO landing
+// pages so the H1 and primary actions render above the fold on mobile.
+export function shouldPlaceNoticeBoardBelowContent(activeTab = 'home') {
+  const baseRoute = String(activeTab || 'home').toLowerCase().replace(/^hi\//, '');
+  return (
+    baseRoute === 'mock-tests' ||
+    baseRoute === 'rrb' ||
+    baseRoute.startsWith('rrb/') ||
+    baseRoute === 'rrb-ntpc-city-intimation-slip'
+  );
+}
+
 /**
  * Two separate permanent banners below the navbar (no close buttons):
  *  1. Pass Pro Focus Banner — always visible, never rotates, visually
@@ -48,6 +60,7 @@ export default function PremiumNoticeBoard({
   activeTab = 'home',
   suppressed = false,
   isPaidPro = false,
+  placement = 'top',
   onOpenOffer,
   onOpenRefer,
   onOpenLiveTests,
@@ -55,6 +68,7 @@ export default function PremiumNoticeBoard({
 }) {
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [activeIndex, setActiveIndex] = useState(0);
+  const [animateSlide, setAnimateSlide] = useState(false);
   const [paused, setPaused] = useState(false);
   const [cmsSlides, setCmsSlides] = useState([]);
   const touchStartX = useRef(null);
@@ -175,6 +189,7 @@ export default function PremiumNoticeBoard({
   useEffect(() => {
     if (paused || notices.length < 2) return undefined;
     const id = window.setInterval(() => {
+      setAnimateSlide(true);
       setActiveIndex((prev) => (prev + 1) % notices.length);
     }, 5000);
     return () => window.clearInterval(id);
@@ -210,10 +225,18 @@ export default function PremiumNoticeBoard({
     }
   };
 
-  const goTo = (idx) => setActiveIndex(((idx % notices.length) + notices.length) % notices.length);
+  const goTo = (idx) => {
+    setAnimateSlide(true);
+    setActiveIndex(((idx % notices.length) + notices.length) % notices.length);
+  };
+
+  const wrapperClass =
+    placement === 'below'
+      ? 'print:hidden px-3 sm:px-6 lg:px-8 pt-2 pb-5'
+      : 'print:hidden px-3 sm:px-6 lg:px-8 pt-3';
 
   return (
-    <div className="print:hidden px-3 sm:px-6 lg:px-8 pt-3">
+    <div className={wrapperClass}>
       <div className="max-w-7xl mx-auto flex flex-col gap-2.5">
         {/* 1) Pass Pro Focus Banner — separate, always visible, no rotation,
             no close button. Selling focus stays constant. */}
@@ -288,7 +311,7 @@ export default function PremiumNoticeBoard({
             role="region"
             aria-label="RailwayPrep Notice Board"
             aria-live="off"
-            className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl border-l-[5px] border-l-[#F97316] bg-gradient-to-r from-[#071A33] via-[#102F57] to-[#173F6D] text-white shadow-[0_10px_28px_rgba(15,23,42,0.22)]"
+            className="rp-notice-board rp-notice-board-rotating rp-keep-dark relative overflow-hidden rounded-2xl border-l-[5px] border-l-[#F97316] bg-gradient-to-r from-[#071A33] via-[#102F57] to-[#173F6D] text-white shadow-[0_10px_28px_rgba(15,23,42,0.22)]"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onTouchStart={(e) => {
@@ -309,9 +332,9 @@ export default function PremiumNoticeBoard({
               className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-28 h-28 text-white/[0.07] rotate-[-8deg] pointer-events-none"
               aria-hidden="true"
             />
-            <div key={notice.id} className="rp-notice-slide relative z-[1] px-4 py-3 sm:px-5">
+            <div key={notice.id} className={`${animateSlide ? 'rp-notice-slide ' : ''}relative z-[1] px-4 py-3 sm:px-5`}>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white rp-keep-white">
                   {notice.live ? (
                     <span className="rp-notice-live-dot" aria-hidden="true" />
                   ) : (
@@ -324,11 +347,11 @@ export default function PremiumNoticeBoard({
                 </span>
               </div>
 
-              <h2 className="mt-1.5 text-[15.5px] sm:text-lg font-black leading-snug tracking-tight">
+              <h2 className="mt-1.5 text-[15.5px] sm:text-lg font-black leading-snug tracking-tight text-white rp-keep-white">
                 {notice.headline}
               </h2>
               {notice.subline ? (
-                <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-relaxed text-white/85">
+                <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-relaxed text-slate-100 rp-keep-white">
                   {notice.subline}
                 </p>
               ) : null}
@@ -337,7 +360,7 @@ export default function PremiumNoticeBoard({
                 <button
                   type="button"
                   onClick={handleCta}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] px-4 py-1.5 text-[12.5px] font-black text-white rp-keep-white cursor-pointer transition-colors"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] px-4 py-1.5 text-[12.5px] font-black text-white rp-keep-white cursor-pointer transition-colors"
                 >
                   {notice.cta}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

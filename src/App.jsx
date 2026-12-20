@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import PremiumNoticeBoard, { isPremiumNoticeBoardVisible } from './components/PremiumNoticeBoard';
+import PremiumNoticeBoard, {
+  isPremiumNoticeBoardVisible,
+  shouldPlaceNoticeBoardBelowContent,
+} from './components/PremiumNoticeBoard';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
@@ -2495,7 +2498,26 @@ export default function App() {
     activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
   );
   const noticeBoardVisible = isPremiumNoticeBoardVisible(activeTab, promoSuppressed);
+  const noticeBoardBelow = shouldPlaceNoticeBoardBelowContent(activeTab);
   const cookieBaseRoute = String(activeTab || '').toLowerCase().replace(/^hi\//, '');
+  const noticeBoardNode = (
+    <PremiumNoticeBoard
+      activeTab={activeTab}
+      suppressed={promoSuppressed}
+      isPaidPro={isPaidPro}
+      placement={noticeBoardBelow ? 'below' : 'top'}
+      onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
+      onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
+      onOpenLiveTests={() => {
+        setActiveTab('live-tests', '');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+      onNavigateTab={(tab) => {
+        handleNavigateFromFooter(tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+    />
+  );
 
   return (
     <ErrorBoundary>
@@ -2561,21 +2583,7 @@ export default function App() {
         onOpenMenu={handleOpenMenu}
       />
 
-      <PremiumNoticeBoard
-        activeTab={activeTab}
-        suppressed={promoSuppressed}
-        isPaidPro={isPaidPro}
-        onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
-        onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
-        onOpenLiveTests={() => {
-          setActiveTab('live-tests', '');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onNavigateTab={(tab) => {
-          handleNavigateFromFooter(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      />
+      {!noticeBoardBelow && noticeBoardNode}
 
       {/* Main Content Areas */}
       <main className="rp-main-clearance flex-1 min-w-0">
@@ -3219,6 +3227,8 @@ export default function App() {
           </Suspense>
         )}
       </main>
+
+      {noticeBoardBelow && noticeBoardNode}
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>

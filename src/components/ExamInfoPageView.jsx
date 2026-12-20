@@ -706,6 +706,42 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
                 {lang === 'hi' ? 'Telegram पर एडमिट कार्ड अलर्ट' : 'Admit card alerts on Telegram'}
               </a>
             </div>
+            <div className="mt-4 pt-3.5 border-t border-[#DFE3E8] dark:border-[#252B3B]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h3 className="text-[13.5px] sm:text-[14px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                  {lang === 'hi' ? 'प्रमुख RRB ज़ोन वेबसाइट व अपडेट लिंक' : 'Check your RRB zone portal & city slip updates'}
+                </h3>
+                <a
+                  href="/rrb"
+                  onClick={nav('rrb')}
+                  className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline"
+                >
+                  {lang === 'hi' ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { slug: 'bilaspur', label: 'RRB Bilaspur' },
+                  { slug: 'ranchi', label: 'RRB Ranchi' },
+                  { slug: 'chennai', label: 'RRB Chennai' },
+                  { slug: 'gorakhpur', label: 'RRB Gorakhpur' },
+                  { slug: 'patna', label: 'RRB Patna' },
+                  { slug: 'chandigarh', label: 'RRB Chandigarh' },
+                  { slug: 'kolkata', label: 'RRB Kolkata' },
+                  { slug: 'muzaffarpur', label: 'RRB Muzaffarpur' },
+                ].map((z) => (
+                  <a
+                    key={z.slug}
+                    href={`/rrb/${z.slug}`}
+                    onClick={nav(`rrb/${z.slug}`)}
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 text-[#111827] dark:text-[#F8FAFC] text-[12.5px] font-bold transition-colors"
+                  >
+                    {z.label}
+                  </a>
+                ))}
+              </div>
+            </div>
           </section>
         )}
         {exam.key === 'alp' && kind === 'result' && (
