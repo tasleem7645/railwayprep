@@ -45,7 +45,7 @@ const SSC_CARDS = [
   },
   {
     href: '/hi/ssc-chsl', route: 'hi/ssc-chsl', title: 'SSC CHSL (Tier-I + Tier-II)',
-    desc: 'Tier-I 126 शिफ्ट के 1,183 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 886 टेस्ट हिंदी + English में, 151 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
+    desc: 'Tier-I 126 शिफ्ट के 1,183 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 1,261 टेस्ट हिंदी + English में, 205 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
   },
   {
     href: '/hi/ssc-delhi-police-constable', route: 'hi/ssc-delhi-police-constable', title: 'SSC Delhi Police Constable',

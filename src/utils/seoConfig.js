@@ -1191,7 +1191,7 @@ export const SEO_ROUTES = [
     path: '/ssc-chsl',
     title: 'SSC CHSL Mock Tests: Tier-I 50 Shifts + Tier-II PYQ Papers & Typing | RailwayPrep PRO',
     description:
-      'SSC CHSL (10+2) mock tests: Tier-I 86 shifts (2025 cycle 50 + 2024 cycle 36) as 808 tests plus Tier-II previous-year papers 2025, 2024, 2023 and 2022 as 78 full, sectional and chapter-wise tests — 886 tests, 151 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
+      'SSC CHSL (10+2) mock tests: Tier-I 126 shifts (2025 cycle 50 + 2024 cycle 36 + 2023 cycle 40) as 1,183 tests plus Tier-II previous-year papers 2025, 2024, 2023 and 2022 as 78 full, sectional and chapter-wise tests — 1,261 tests, 205 free, with free typing practice. Tier-I 100 questions / 200 marks, 15+15+15+15 timer, +2 / −0.50, shortlisting only; Tier-II 135 questions, merit 360, +3 / −1, Computer and Typing qualifying, English section English only.',
     keywords:
       'SSC CHSL mock test, SSC CHSL Tier 1 previous year paper, SSC CHSL Tier 2 previous year paper, SSC CHSL test series, SSC CHSL typing test, SSC CHSL exam pattern, SSC CHSL 10+2',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
